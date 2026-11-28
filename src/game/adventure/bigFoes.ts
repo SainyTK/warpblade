@@ -76,11 +76,12 @@ function bigFoeDown(run: Defense, fallen: BigFoeOnField): void {
   run.bigFoes = run.bigFoes.filter((entry) => entry !== fallen);
   run.bigFoesDefeated++;
   if (fallen.kind === "mini") run.miniDefeated = true;
+  if (fallen.kind === "boss") run.bossDefeated = true;
   game.cleared++;
   game.clearedAt = game.clock;
   feat({ kind: "waveCleared", wave: game.wave, hero: character.id });
-  openPicks();
   sfx.gate();
+  if (!run.bossDefeated) openPicks();
 }
 
 const settled = (entry: BigFoeOnField): boolean => entry.foe.hp <= 0 && (entry.kind === "elite" || bossFightSettled());

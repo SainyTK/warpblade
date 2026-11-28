@@ -66,7 +66,7 @@ npm run -s playtest -- bot [--hero <id>|all] [--runs N] [--policy mash|skilled] 
 ```
 
 An autopilot plays whole runs with real keys, one decision every 50 ms of game time, until the run ends or the time limit is reached.
-In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the clock reaches 0:00.
+In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls or the clock reaches 0:00.
 Each run starts from the start menu in a fresh session.
 
 `mash` walks to the nearest foe and mashes J, and takes the first card of every skill pick.

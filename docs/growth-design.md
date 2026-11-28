@@ -126,7 +126,7 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
 The crystal stands at the center with 1200 HP, plus 15% per stage tier above the first (`CRYSTAL`).
-The run is lost when it shatters and cleared when the clock reaches 0 with it standing.
+The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
@@ -163,7 +163,7 @@ On top of that, every `eliteEvery` foe over the run is an elite (18, or the stag
 
 Big foes come at fixed times (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 1:35, the mini boss at 4:15 and the stage boss at 7:30.
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.
-When the clock runs out the field clears and the stage counts as cleared; The Unblinking no longer appears.
+When the stage boss falls, after its finale card, or when the clock runs out, the field clears and the stage counts as cleared; no cards open after the boss, and The Unblinking no longer appears.
 
 ### Revives
 

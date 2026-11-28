@@ -54,7 +54,7 @@ Later stages are tougher: foe HP and damage rise by tier, from x1 in the Sunlit 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
 They turn on a hero who comes close, so the hero runs from side to side to meet them.
-The stage is cleared when the clock runs out with the crystal standing, and lost when the crystal shatters.
+The stage is cleared when its boss falls or the clock runs out with the crystal standing, and lost when the crystal shatters.
 
 The clock sets how strong the foes are and how many come:
 

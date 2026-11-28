@@ -71,7 +71,7 @@ The cost is video softness on a slow link and about one round trip plus a video 
 A hero whose HP runs out lies down and is skipped by foes, coins and orbs.
 Their status line reads "Standing up at the crystal".
 Each fallen hero stands up at the crystal on their own countdown, which grows with their own falls (see "Revives" in `growth-design.md`).
-The run ends when the crystal shatters or the clock runs out.
+The run ends when the crystal shatters, the stage boss falls or the clock runs out.
 Each player past the first adds 40% more minions to every pack and tougher foes.
 
 ## Skill cards

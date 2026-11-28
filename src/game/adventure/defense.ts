@@ -58,6 +58,7 @@ export interface Defense {
   bigFoes: BigFoeOnField[];
   bigFoesDefeated: number;
   miniDefeated: boolean;
+  bossDefeated: boolean;
   band: number;
   foesSpawned: number;
   foesDefeated: number;
@@ -102,6 +103,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     bigFoes: [],
     bigFoesDefeated: 0,
     miniDefeated: false,
+    bossDefeated: false,
     band: 1,
     foesSpawned: 0,
     foesDefeated: 0,

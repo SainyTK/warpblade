@@ -104,6 +104,10 @@ function updateClock(run: Defense, dt: number): void {
   updateFronts(run);
   updateSpawns(run, dt);
   updateBigFoes(run);
+  if (run.bossDefeated) {
+    holdCrystal(run);
+    return;
+  }
   updatePicks(run, dt);
 }
 
