@@ -7,8 +7,9 @@ Order inside a list is priority order.
 ## Next big patches
 
 Patch 0.11.0 set the roster at nine sword heroes (the charter's Roster section), and big patches keep the charter's three-day cadence.
-The next big patch is due on 2 December, since 0.15.0 shipped on 29 November.
-0.15.0 was a new-system headline with new-foes beside it, so the next big patch should rotate to a hero rework, an effect rework or a new boss unless players ask otherwise.
+The next big patch is due on 3 December, since 0.16.0 shipped on 30 November.
+0.15.0 and 0.16.0 were both new-system headlines (both owner day work), so the next big patch should rotate to a hero rework, an effect rework or a new boss unless players or the owner ask otherwise.
+Class advancement round two stays first for the next new-system headline.
 
 - A foe record in the Codex: every foe and boss seen, with kills per foe from `TrackedStats.foes`. (Vampire Survivors collection, pillar 4)
 - New system: class advancement round two. A second job for two more heroes, Cerise and Aldric suggested, since their parry and shield give a job room to change defence. Each gets its own look, 3rd blow and finisher, mark and ultimate addition, opened by defeating Oakheart with that hero. First in line for the next new-system headline. (Grand Chase, pillars 2 and 4)
@@ -19,18 +20,23 @@ The next big patch is due on 2 December, since 0.15.0 shipped on 29 November.
 
 ## Fun score
 
-Definition 3 has its first readings from 0.15.0 (base 49.3, patch 49.3), so 0.15.1 tunes the crystal defense from them.
+0.16.0 scored 52.6 on the base and 52.6 on the patch, and the analyst read the boss fights on the five-minute base, so the next small patch tunes from those numbers.
 
-- The defense's big foe fights, from the first v3 bossFights readings: M2.1 skilled clear rate 50 percent (3 of 6 fights), M2.2 96.3 percent of HP lost after a tell, M2.4 fights at 8.1 times their designed kill time, and M6.1 -0.24 (the mash bot removes 3.83 bosses of HP against 3.09 for the skilled bot). Bring fight length toward the design and make skilled play beat mashing, and check it with the bossFights job. (challenge and mastery, pillar 1)
+- The five-minute stage's big foe fights, from the 0.16.0 base bossFights job (Kael in the Sunlit Ruins, Cinder Foundry and Veil Spires): the skilled bot cleared 0 of 6 fights and the crystal shattered in all twelve runs; M6.1 read -10.263 (the skilled bot removed 0.08 bosses of HP against 0.9 for the mash bot); M2.4 had no reading because the skilled bot removed no boss HP in most fights. Re-read M2.1 to M2.4 with the job, then plan the next small patch from those numbers, aiming at mastery (M6.1, R6) and boss fight length (M2.4). (challenge and mastery, pillar 1)
+- For the owner: the boss arrives at 3:45 with 75 s left and a designed kill time of 150 s (`TIME_TO_KILL.boss`). Most boss fights now end on the clock by design, and M2.1 and M2.4 count that as a lost or slow fight. Ask whether the definition or the boss timing should change.
+- For the owner: M7.1 Decisions per run tops out at 27 (26 picks plus the stage) under the new pick schedule, which scores about 34 against a band built for 60. Ask whether the band should follow the new design, since M7.4 Choice weight now measures pick quality.
+- For the studio: the 0.16.0 evidence stills showed none of the 'Next from every side' warning, the Sky and Below marks or a side banner after the stage name, so R4 could not see two of the night's three clarity changes. When a patch changes something on screen, check that the evidence job captures it.
 - The stage run's reward rhythm (M3.2): a reward every 3.98 s on the base and 4.09 s on the patch, and every judge wrote that the pick overlay keeps cutting into combat. (progress and control, pillar 3)
 - For the studio: the 0.15.0 patch judges found every evidence still pixel-identical to the base and no still with the new 'Next from' banner, and menu-start.png still showed v0.14.2. Check that the evidence job films the patch build before trusting its rubric.
 
 ## Small patch candidates
 
-- Edge marks for the Sky and Below sides, which show only a banner today since `sideWay` returns 0 for them. (clarity, pillar 1)
+- Packs after the swarm (QA, 0.16.0, day work and the same on the base). After 3:30 the field sits at its foe cap, so the West and East sent no new foes from 218 s to 300 s while 'West surges' and 'East surges' kept naming them. Either let the fronts send foes past the swarm or stop naming a surging side that sends nothing. (clarity and challenge, pillar 1)
+- README lines 171 and 290 (QA, 0.16.0). Line 290 still gives the old pick levels (2, 4, 7, 10, then every fourth), and line 171 says level-ups do not pause, while the cards pause the game 0.35 s later. Line 168 also says level-ups bank points without pausing. Fix the wording once the owner answers the card question below. (README accuracy)
+- Side order in two-side banners (QA, 0.16.0). They list sides in the order they were chosen, so they read 'the East and the West' or 'the Sky and the West'. Sort them West, East, Sky, Below in `src/utils/sidesText.ts`. (clarity)
+- Sky chevrons on a phone held sideways (QA, 0.16.0). At 844 by 390 the HUD reaches far down, so the Sky marks sit mid-screen at the height of the hero's charge bar and can overlap the skill name label over the hero, such as 'CRYSTAL CRESCENT'. (clarity, pillar 1)
+- A misplaced doc comment in `src/ui/fitStage.ts` (QA, 0.16.0): `reachInStage` was inserted between `heightAt`'s doc comment and `heightAt`.
 - The v1 save carry-over runs only when no v2 save exists (QA, 0.15.0). If main with the day work was deployed before 0.15.0, a player who earned anything on that build has a v2 save and never gets the 0.14.2 bank and purchases back. Check whether that build was live, and if so carry v1 over once into an existing v2 save. (save rule)
-- The stage name banner at run start never shows (QA, 0.15.0): 'Foes from the West' overwrites it on the first tick, so the stage name is only in the HUD corner. (clarity, pillar 1)
-- Long and overwritten side banners (QA, 0.15.0). The 5:56 warning reads 'Next from the West and East and Sky and Below' across the whole screen; 'Next from every side' would read better. Level-up banners also overwrite side banners within a second (at 6:01 it already read 'Level 61'). (clarity, pillar 1)
 - Pale foes under constant hits (QA, 0.15.0). In heavy late fights a foe under constant procs stays near white from the per-hit flash in `src/scene/drawActors.ts`, so large foes read as pale shapes (`?stage=citadel&section=7&level=85`). (pillar 1)
 - The README late build still (QA, 0.15.0). `docs/media/shot-late-build.png` has no crystal in frame and its foes are washed pale by the per-hit flash, the opposite of the skill light cap. Replace it with a capture that shows the crystal. (pillar 5)
 - The touch Switch button's icon reads as an empty dark circle on the Controls screen and in a run (QA, 0.15.0). (pillar 1)
@@ -87,6 +93,7 @@ Definition 3 has its first readings from 0.15.0 (base 49.3, patch 49.3), so 0.15
 
 Patches 0.4.0 to 0.10.0 each added a hero that carried no sword; patch 0.11.0 removed those heroes and the shared hooks only they used.
 
+- 0.16.0 Five Minutes to Hold: five-minute stages with the rift swarm at 3:30, fronts open after it, a win on the clock or the boss, a frailer crystal and boss HP brought back down; strategic picks at 26 levels with skills in four ranks and Mastery only from chests; chests that open without pausing; the Prism Knight on the drill engine with his own cut-in; all day work. Studio: banner priorities so the stage name and side warnings show, short side banners, and Sky and Below edge marks.
 - 0.15.0 Hold the Crystal: the crystal defense, the monster ladder (which covers new foes for the Abyss), the shared skill light cap with mastery marks, and the Rift campaign with Resonance (which covers the new stage item), all day work; plus the save check that carries 0.14.2 saves over with refunds, the touch legend fix with the Leave and Esc rows, Esc on the cards no longer opening the pause menu, the 'Next from' warning before every new front, and the README refresh.
 - 0.14.2 Oakheart and the Bog Hulk ease up: wave 5 (open again after 0.14.1), with Oakheart's rest 1.25 to 1.5 times the base above half HP (a developer deviation, +20 percent) and 0.65 to 0.8 once enraged, so skilled gets 3, 4 and 4 of 9 heroes past wave 5 across three seeds (was 2 of 9) and mash 2, 2 and 3; the Bog Hulk at wave 10, with a 1.25 times rest before it sinks, slam, mud wave and glob 22, 18 and 14 to 18, 14 and 11, and base HP 430 to 350; the level 1 badge in the smallest compact slots crisp (QA, 0.14.1); and the scene lint rule catching a namespace import (QA, 0.14.1).
 - 0.14.1 Fair randomness and fixes: cosmetic particles off the gameplay random generator (QA, 0.13.2), with every cosmetic draw and the screen shake on their own generator `fxRng`, burning chunks never dropped at the particle cap and a lint rule that keeps `rng` out of scene code; the Bog Rush path mark readable on phones (QA, 0.14.0), with longer outlined dashes, a taller end post and a near-white flash in the last 0.25 s of the wind-up; and the compact HUD's smallest slots (QA, 0.13.2), with every level badge inside its own slot.
