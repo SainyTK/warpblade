@@ -1,5 +1,6 @@
 import {
   BELOW_RIFT_DISTANCE,
+  BIG_FIGHT_PACE,
   COOP_ALIVE_CAP_SCALE,
   FIELD,
   FRONTS,
@@ -8,25 +9,36 @@ import {
   SIDE_WARNING_SECONDS,
   SKY_RIFT_DISTANCE,
   SURGING_SIDE_SHARE,
+  SWARM,
 } from "../../constants/defense";
-import { ENEMIES } from "../../constants/enemies";
-import { FOE_BAND } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
 import type { EnemyType } from "../../types/enemy";
-import { aliveCap, foesPerSecond, frontAt, levelAtSecond, packSize } from "../../utils/defenseClock";
+import {
+  aliveCap,
+  foesPerSecond,
+  frontAt,
+  levelAtSecond,
+  levelAtShare,
+  packSize,
+  secondsAt,
+  shareAt,
+} from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
-import { xpBudget } from "../../utils/stageArc";
+import { bandXp, foeStrength, xpBudget } from "../../utils/stageArc";
 import { coop } from "../coopHooks";
 import { createRift } from "../effects/rift";
 import { kindOf } from "../enemies/kinds";
 import { game, showBanner } from "../state";
-import { type Defense, defense } from "./defense";
-import { claimFoe, stageFoe } from "./foes";
+import { shake } from "../world";
+import { type Defense, defense, type Swarm } from "./defense";
+import { claimFoe, stageFoe, stageFoeHp } from "./foes";
 
 const PACK_STAGGER = 0.35;
 const PACK_SPREAD = 10;
 const SIDE_BANNER = 2;
+const SWARM_BANNER = 3;
+const SWARM_SHAKE = { time: 0.7, amp: 5 } as const;
 
 function rungLevel(run: Defense, level: number, back: number): number {
   const rungs = [...new Set(run.stage.ladder.map((entry) => entry.level).filter((l) => l <= level))].sort(
@@ -58,9 +70,9 @@ function openFront(run: Defense, index: number): void {
   fronts.index = index;
   fronts.open = fronts.next ?? chooseSides(run, front);
   fronts.next = null;
-  fronts.turnAt = front.turnEvery ? run.elapsed + front.turnEvery : Number.POSITIVE_INFINITY;
+  fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
   fronts.surging = null;
-  fronts.surgeAt = front.surgeEvery ? run.elapsed + front.surgeEvery : Number.POSITIVE_INFINITY;
+  fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
   showBanner(`Foes from the ${sidesText(fronts.open)}`, SIDE_BANNER);
   sfx.surge();
 }
@@ -74,7 +86,7 @@ function turnFronts(run: Defense, front: Front): void {
   if (fronts.next && run.elapsed >= fronts.turnAt) {
     fronts.open = fronts.next;
     fronts.next = null;
-    fronts.turnAt = run.elapsed + (front.turnEvery ?? Number.POSITIVE_INFINITY);
+    fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
     sfx.surge();
   }
 }
@@ -83,7 +95,7 @@ function surgeFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (run.elapsed < fronts.surgeAt) return;
   fronts.surging = run.random.pick(front.sides);
-  fronts.surgeAt = run.elapsed + (front.surgeEvery ?? Number.POSITIVE_INFINITY);
+  fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
   showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER);
   sfx.surge();
 }
@@ -102,7 +114,8 @@ export function updateFronts(run: Defense): void {
     return;
   }
   const coming = FRONTS[index + 1];
-  if (coming && !run.fronts.next && run.elapsed >= coming.from - SIDE_WARNING_SECONDS) warnNextFront(run, coming);
+  if (coming && !run.fronts.next && run.elapsed >= secondsAt(coming.from) - SIDE_WARNING_SECONDS)
+    warnNextFront(run, coming);
   if (front.turnEvery) turnFronts(run, front);
   if (front.surgeEvery) surgeFronts(run, front);
 }
@@ -130,19 +143,17 @@ function eliteNext(run: Defense, side: DefenseSide): boolean {
   return sideElite || total % run.mods.eliteEvery === 0;
 }
 
-function sendPack(run: Defense, side: DefenseSide, soloSize: number, interval: number): void {
+function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: number, rungsBack?: number): void {
   const style = SIDE_STYLE[side];
   const level = levelAtSecond(run.elapsed);
-  const solo = Array.from({ length: soloSize }, () => ladderFoeFor(run, level, style.flies, style.rungsBack));
+  const back = rungsBack ?? style.rungsBack;
+  const solo = Array.from({ length: soloSize }, () => ladderFoeFor(run, level, style.flies, back));
   const foes = coop()?.scaleFoes(solo) ?? solo;
   const elites = foes.map(() => eliteNext(run, side));
-  const until = run.elapsed + interval;
   const xp = xpBudget(
-    levelAtSecond(run.xpPaidTo),
-    levelAtSecond(until),
-    foes.map((type, i) => ({ level, weight: ENEMIES[type].xp * (elites[i] ? FOE_BAND.eliteWeight : 1) })),
+    xpTotal,
+    foes.map((type, i) => foeStrength(stageFoeHp(type, level, elites[i], run.mods), level, run.mods)),
   );
-  run.xpPaidTo = until;
   const x = spawnX(run, side);
   foes.forEach((type, i) => {
     const rift = kindOf(type).rift;
@@ -159,15 +170,58 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, interval: n
 
 const alive = (): number => game.enemies.filter((e) => e.hp > 0).length + game.fx.filter((f) => f.rift).length;
 
+const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
+
+const packSizeFor = (run: Defense, side: DefenseSide): number =>
+  Math.max(1, Math.round(packSize(run.elapsed) * SIDE_STYLE[side].packScale));
+
+/** the rifts tear open: every side at once, and packs pour in until the field holds the swarm's cap */
+function tearOpen(run: Defense): void {
+  const from = levelAtShare(SWARM.at);
+  run.swarm = { xpLeft: bandXp(from, levelAtShare(SWARM.at + SWARM.xpShare)), pourIn: 0 };
+  run.fronts.open = [...SWARM.sides];
+  run.fronts.next = null;
+  run.fronts.surging = null;
+  showBanner(SWARM.banner, SWARM_BANNER);
+  shake(SWARM_SHAKE.time, SWARM_SHAKE.amp);
+  sfx.bossRoar();
+  sfx.surge();
+}
+
+function pourSwarm(run: Defense, swarm: Swarm, dt: number): void {
+  swarm.pourIn -= dt;
+  if (swarm.pourIn > 0) return;
+  swarm.pourIn = SWARM.every;
+  const cap = roomCap(SWARM.cap);
+  if (alive() >= cap) {
+    run.swarm = "poured";
+    return;
+  }
+  const side = run.random.pick(SWARM.sides);
+  const size = packSizeFor(run, side);
+  const xp = (swarm.xpLeft * size) / cap;
+  swarm.xpLeft -= xp;
+  sendPack(run, side, size, xp, SWARM.rungsBack);
+}
+
 export function updateSpawns(run: Defense, dt: number): void {
+  if (!run.swarm && shareAt(run.elapsed) >= SWARM.at) tearOpen(run);
+  if (run.swarm && run.swarm !== "poured") {
+    pourSwarm(run, run.swarm, dt);
+    return;
+  }
   run.packIn -= dt;
   if (run.packIn > 0) return;
   const side = packSide(run);
-  const size = Math.max(1, Math.round(packSize(run.elapsed) * SIDE_STYLE[side].packScale));
-  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd);
+  const size = packSizeFor(run, side);
+  const fighting = run.bigFoes.some((entry) => entry.kind !== "elite");
+  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (fighting ? BIG_FIGHT_PACE : 1));
   run.packIn = interval;
-  if (alive() >= aliveCap(run.elapsed) * (coop() ? COOP_ALIVE_CAP_SCALE : 1)) return;
-  sendPack(run, side, size, interval);
+  if (alive() >= roomCap(aliveCap(run.elapsed))) return;
+  const until = run.elapsed + interval;
+  const xp = bandXp(levelAtSecond(run.xpPaidTo), levelAtSecond(until));
+  run.xpPaidTo = until;
+  sendPack(run, side, size, xp);
 }
 
 export const openSides = (): readonly DefenseSide[] => defense?.fronts.open ?? [];

@@ -137,7 +137,7 @@ export function updateHud(): void {
   stamina.style.width = `${(hero.stamina / progress.stats.stamina) * 100}%`;
   staminaBar.classList.toggle("empty", hero.staminaFlash > 0);
   staminaBar.style.setProperty("--dash-share", `${(STAMINA.dashCost / progress.stats.stamina) * 100}%`);
-  const need = xpToNext(progress.level);
+  const need = xpToNext(progress.level, !isAdventure());
   xp.style.width = need ? `${(progress.xp / need) * 100}%` : "100%";
   level.textContent = `LV ${progress.level}`;
   chain.innerHTML = pips(comboLimit, (i) => i < hero.chain);

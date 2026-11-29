@@ -1,12 +1,11 @@
-import { BIG_FOE_CALLS, BIG_FOE_XP_SECONDS, type BigFoeCall } from "../../constants/defense";
+import { BIG_FOE_CALLS, BIG_FOE_XP_SHARE, type BigFoeCall } from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
 import { sfx } from "../../services/audio";
 import { ARTS } from "../../stages/arts";
 import type { BossCard } from "../../types/bossFight";
 import type { EnemyType } from "../../types/enemy";
-import { levelAtSecond } from "../../utils/defenseClock";
-import { xpToReach } from "../../utils/progression";
-import { bigFoeHp } from "../../utils/stageArc";
+import { levelAtSecond, secondsAt, shareAt } from "../../utils/defenseClock";
+import { bandXp, bigFoeHp } from "../../utils/stageArc";
 import { bossArrived, bossFightSettled, bossProfile, openBossFight } from "../bossFight";
 import { coop } from "../coopHooks";
 import { createRift } from "../effects/rift";
@@ -49,7 +48,7 @@ function callBigFoe(run: Defense, call: BigFoeCall): void {
   const name = bigFoeName(run, call, type);
   const epic = openFight(run, call, type, name);
   if (!epic) showBanner(call.kind === "elite" ? `Elite ${name}` : name, BANNER);
-  const xp = xpToReach(levelAtSecond(run.elapsed + BIG_FOE_XP_SECONDS[call.kind])) - xpToReach(level);
+  const xp = bandXp(level, levelAtSecond(run.elapsed + secondsAt(BIG_FOE_XP_SHARE[call.kind])));
   const way = run.fronts.open.includes("east") && !run.fronts.open.includes("west") ? 1 : -1;
   const x = run.field.center + way * call.distance;
   const rift = kindOf(type).rift;
@@ -86,12 +85,13 @@ function bigFoeDown(run: Defense, fallen: BigFoeOnField): void {
 
 const settled = (entry: BigFoeOnField): boolean => entry.foe.hp <= 0 && (entry.kind === "elite" || bossFightSettled());
 
-export const callsBefore = (seconds: number): number => BIG_FOE_CALLS.filter((call) => call.at < seconds).length;
+export const callsBefore = (seconds: number): number =>
+  BIG_FOE_CALLS.filter((call) => call.at < shareAt(seconds)).length;
 
 export function updateBigFoes(run: Defense): void {
   for (const entry of run.bigFoes.filter(settled)) bigFoeDown(run, entry);
   const next = BIG_FOE_CALLS[run.bigFoeCall];
-  if (!next || run.bigFoeArriving || run.elapsed < next.at) return;
+  if (!next || run.bigFoeArriving || run.elapsed < secondsAt(next.at)) return;
   if (next.kind !== "elite" && !bossFightSettled()) return;
   run.bigFoeCall++;
   callBigFoe(run, next);

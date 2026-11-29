@@ -1,17 +1,19 @@
 import {
-  ALIVE_CAP_BY_SECOND,
+  ALIVE_CAP_BY_SHARE,
   DEFENSE_SECONDS,
-  FOES_PER_SECOND,
+  FOES_PER_HUNDREDTH,
   FRONTS,
   type Front,
-  LEVEL_BY_SECOND,
-  PACK_SIZE_BY_SECOND,
+  LEVEL_BY_SHARE,
+  PACK_SIZE_BY_SHARE,
   REVIVE,
 } from "../constants/defense";
 import { MAX_LEVEL } from "../constants/growth";
 import { clamp } from "./math";
 
 type Anchors = readonly (readonly [number, number])[];
+
+const LOOKS = 10;
 
 export function alongAnchors(anchors: Anchors, at: number): number {
   const next = anchors.findIndex(([x]) => x >= at);
@@ -22,22 +24,29 @@ export function alongAnchors(anchors: Anchors, at: number): number {
   return y0 + ((y1 - y0) * (at - x0)) / (x1 - x0);
 }
 
-export const levelAtSecond = (seconds: number): number =>
-  clamp(alongAnchors(LEVEL_BY_SECOND, clamp(seconds, 0, DEFENSE_SECONDS)), 1, MAX_LEVEL);
+/** how far into the stage a moment is, from 0 to 1 */
+export const shareAt = (seconds: number): number => clamp(seconds / DEFENSE_SECONDS);
 
-const DEFENSE_MINUTES = DEFENSE_SECONDS / 60;
+/** the moment a share of the stage is reached */
+export const secondsAt = (share: number): number => share * DEFENSE_SECONDS;
 
-export const lookShareAt = (seconds: number): number => clamp(Math.floor(seconds / 60) / (DEFENSE_MINUTES - 1));
+export const levelAtShare = (share: number): number => clamp(alongAnchors(LEVEL_BY_SHARE, clamp(share)), 1, MAX_LEVEL);
 
-export const foesPerSecond = (seconds: number): number => alongAnchors(FOES_PER_SECOND, seconds);
+export const levelAtSecond = (seconds: number): number => levelAtShare(shareAt(seconds));
 
-export const aliveCap = (seconds: number): number => Math.round(alongAnchors(ALIVE_CAP_BY_SECOND, seconds));
+export const lookShareAt = (seconds: number): number => clamp(Math.floor(shareAt(seconds) * LOOKS) / (LOOKS - 1));
 
-export const packSize = (seconds: number): number => alongAnchors(PACK_SIZE_BY_SECOND, seconds);
+export const foesPerSecond = (seconds: number): number =>
+  (alongAnchors(FOES_PER_HUNDREDTH, shareAt(seconds)) * 100) / DEFENSE_SECONDS;
+
+export const aliveCap = (seconds: number): number => Math.round(alongAnchors(ALIVE_CAP_BY_SHARE, shareAt(seconds)));
+
+export const packSize = (seconds: number): number => alongAnchors(PACK_SIZE_BY_SHARE, shareAt(seconds));
 
 export function frontAt(seconds: number): Front {
+  const share = shareAt(seconds);
   let found = FRONTS[0];
-  for (const front of FRONTS) if (front.from <= seconds) found = front;
+  for (const front of FRONTS) if (front.from <= share) found = front;
   return found;
 }
 

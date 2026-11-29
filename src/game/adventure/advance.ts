@@ -97,7 +97,8 @@ function updateClock(run: Defense, dt: number): void {
   run.elapsed += dt;
   run.band = levelAtSecond(run.elapsed);
   game.wave = waveFor(run.band);
-  if (secondsLeft(run.elapsed) <= 0) {
+  const bossStands = run.bigFoes.some((entry) => entry.kind === "boss");
+  if (secondsLeft(run.elapsed) <= 0 && !bossStands) {
     holdCrystal(run);
     return;
   }

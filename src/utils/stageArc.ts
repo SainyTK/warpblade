@@ -7,6 +7,7 @@ import {
   FOE_HIT,
   HERO_DPS_AT_LEVEL_1,
   HYPER,
+  PACK_HITS,
   TIER_SCALE,
   TIME_TO_KILL,
 } from "../constants/stageArc";
@@ -15,7 +16,7 @@ import { STAGE_WAVES } from "../constants/waves";
 import type { ArmoryRates } from "../types/armory";
 import type { LadderFoe, StageDef } from "../types/campaign";
 import { clamp } from "./math";
-import { xpToNext, xpToReach } from "./progression";
+import { xpToReach } from "./progression";
 
 export interface StageMods {
   hp: number;
@@ -67,19 +68,22 @@ export const bandDamage = (level: number, mods: StageMods): number =>
   (1 + FOE_BAND.damagePerLevel * (clamp(level, 1, MAX_LEVEL) - 1)) * mods.damage;
 
 export const ladderHp = (entry: LadderFoe, mods: StageMods): number =>
-  entry.hits <= 1 ? FOE_HIT : Math.max(1, Math.round(entry.hits * FOE_HIT * crowdDamage(entry.level) * mods.hp));
+  entry.hits <= 1
+    ? FOE_HIT
+    : Math.max(1, Math.round(entry.hits * PACK_HITS * FOE_HIT * crowdDamage(entry.level) * mods.hp));
 
 export const bigFoeHp = (level: number, kind: Exclude<keyof typeof TIME_TO_KILL, "minion">, mods: StageMods): number =>
   Math.round(HERO_DPS_AT_LEVEL_1 * expectedDamage(level) * TIME_TO_KILL[kind] * mods.hp);
 
-export interface XpClaim {
-  level: number;
-  weight: number;
-}
+/** how strong a foe is: the hits a hero on the level band needs to fell it */
+export const foeStrength = (hp: number, level: number, mods: StageMods): number =>
+  hp / (FOE_HIT * crowdDamage(level) * mods.hp);
 
-export function xpBudget(from: number, to: number, claims: readonly XpClaim[]): number[] {
-  const total = Math.max(0, xpToReach(to) - xpToReach(from));
-  const raw = claims.map((c) => c.weight * Math.max(1, xpToNext(Math.round(c.level))));
-  const sum = raw.reduce((a, b) => a + b, 0);
-  return sum > 0 ? raw.map((r) => (total * r) / sum) : claims.map(() => 0);
+/** the experience the band gains from level `from` to `to` */
+export const bandXp = (from: number, to: number): number => Math.max(0, xpToReach(to) - xpToReach(from));
+
+/** experience shared by foes in proportion to their strength */
+export function xpBudget(total: number, strengths: readonly number[]): number[] {
+  const sum = strengths.reduce((a, b) => a + b, 0);
+  return sum > 0 ? strengths.map((s) => (total * s) / sum) : strengths.map(() => 0);
 }

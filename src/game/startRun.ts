@@ -57,7 +57,9 @@ export function startRun(banner: string, next: StageChoice = choice): void {
     game.wave = Math.min(playtest.wave, STAGE_WAVES) - 1;
   }
   if (!playtest) return;
-  if (playtest.level > progress.level) gainXp(xpToReach(playtest.level) - xpToReach(progress.level));
+  const arena = !isAdventure();
+  if (playtest.level > progress.level)
+    gainXp(xpToReach(playtest.level, arena) - xpToReach(progress.level, arena) - progress.xp);
   if (playtest.build) {
     Object.assign(progress.build, parseStartBuild(playtest.build, character));
     refreshGrowing();

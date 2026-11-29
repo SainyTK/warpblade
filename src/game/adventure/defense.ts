@@ -38,6 +38,12 @@ export interface BigFoeOnField {
   kind: BigFoeCall["kind"];
 }
 
+/** the swarm while it pours in: the experience its packs still carry, and seconds to the next pack */
+export interface Swarm {
+  xpLeft: number;
+  pourIn: number;
+}
+
 export interface Defense {
   id: number;
   random: Rng;
@@ -67,6 +73,8 @@ export interface Defense {
   cameras: Map<number, number>;
   pickIn: number | null;
   authored: WeakSet<Enemy>;
+  /** none before the rifts tear open, then pouring, then poured */
+  swarm: Swarm | "poured" | null;
 }
 
 export let defense: Defense | null = null;
@@ -113,6 +121,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     cameras: new Map(),
     pickIn: null,
     authored: new WeakSet(),
+    swarm: null,
   };
 }
 

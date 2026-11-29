@@ -1,58 +1,80 @@
 import type { DefenseSide } from "../types/defense";
 
-type Anchors = readonly (readonly [seconds: number, value: number])[];
+/** anchors over the stage's progress, from 0 at the start to 1 when the clock runs out */
+type Anchors = readonly (readonly [share: number, value: number])[];
 
-export const DEFENSE_SECONDS = 600;
+export const DEFENSE_SECONDS = 300;
 
 export const FIELD = { screens: 4, edgeClear: 70, crystalClear: 70, spawnInset: 18 } as const;
 
-export const LEVEL_BY_SECOND: Anchors = [
+/** the level band: fast early, slower toward the top, since each level costs more experience */
+export const LEVEL_BY_SHARE: Anchors = [
   [0, 1],
-  [90, 15],
-  [270, 44],
-  [480, 80],
-  [570, 94],
-  [600, 99],
+  [0.1, 22],
+  [0.25, 42],
+  [0.45, 60],
+  [0.7, 78],
+  [0.85, 89],
+  [1, 99],
 ];
 
-export const FOES_PER_SECOND: Anchors = [
-  [0, 0.55],
-  [85, 0.75],
-  [95, 0.3],
-  [270, 0.42],
-  [480, 0.55],
-  [600, 0.7],
+/** foes that come through the rifts per hundredth of the stage, so a shorter stage brings the same foes faster; the
+ *  dip is where the ladder's second step, at 20 hits, takes over */
+export const FOES_PER_HUNDREDTH: Anchors = [
+  [0, 3.3],
+  [0.06, 4.5],
+  [0.07, 1.8],
+  [0.45, 2.52],
+  [0.8, 3.3],
+  [1, 4.2],
 ];
 
-export const ALIVE_CAP_BY_SECOND: Anchors = [
-  [0, 12],
-  [270, 18],
-  [600, 26],
+export const ALIVE_CAP_BY_SHARE: Anchors = [
+  [0, 17],
+  [0.45, 25],
+  [1, 36],
 ];
 
-export const PACK_SIZE_BY_SECOND: Anchors = [
+export const PACK_SIZE_BY_SHARE: Anchors = [
   [0, 2],
-  [200, 3],
-  [450, 4],
-  [600, 5],
+  [0.33, 3],
+  [0.75, 4],
+  [1, 5],
 ];
+
+/** the rifts tear open at `at`: the two edges open, the alive cap jumps to `cap` and packs of the ladder's older,
+ *  weaker foes (`rungsBack` steps back) pour in every `every` seconds until it is reached; the burst carries `xpShare` of
+ *  the stage's experience on top. Every rift is at an edge, so the swarm has to cross the field to reach the crystal */
+export const SWARM = {
+  at: 0.7,
+  cap: 48,
+  every: 0.12,
+  xpShare: 0.05,
+  rungsBack: 2,
+  sides: ["west", "east"],
+  banner: "The rifts tear open",
+} as const;
 
 export interface Front {
   from: number;
   sides: readonly DefenseSide[];
   openAtOnce: number;
+  /** shares of the stage between swaps and surges */
   turnEvery?: number;
   surgeEvery?: number;
 }
 
 export const FRONTS: readonly Front[] = [
   { from: 0, sides: ["west"], openAtOnce: 1 },
-  { from: 90, sides: ["west", "east"], openAtOnce: 1, turnEvery: 30 },
-  { from: 210, sides: ["west", "east", "sky"], openAtOnce: 2, turnEvery: 25 },
-  { from: 360, sides: ["west", "east", "sky", "below"], openAtOnce: 4, surgeEvery: 20 },
+  { from: 0.15, sides: ["west", "east"], openAtOnce: 1, turnEvery: 0.05 },
+  { from: 0.35, sides: ["west", "east", "sky"], openAtOnce: 2, turnEvery: 0.042 },
+  { from: 0.6, sides: ["west", "east", "sky", "below"], openAtOnce: 4, surgeEvery: 0.033 },
 ];
 
 export const SURGING_SIDE_SHARE = 0.6;
+
+/** while a mini boss or the boss stands, packs come at this share of the clock's rate */
+export const BIG_FIGHT_PACE = 0.5;
 
 export const SIDE_WARNING_SECONDS = 4;
 
@@ -76,18 +98,20 @@ export const BELOW_RIFT_DISTANCE = { near: 70, far: 150 } as const;
 export const SKY_RIFT_DISTANCE = { near: 110, far: 260 } as const;
 
 export interface BigFoeCall {
+  /** share of the stage */
   at: number;
   kind: "elite" | "mini" | "boss";
   distance: number;
 }
 
 export const BIG_FOE_CALLS: readonly BigFoeCall[] = [
-  { at: 95, kind: "elite", distance: 240 },
-  { at: 255, kind: "mini", distance: 260 },
-  { at: 450, kind: "boss", distance: 280 },
+  { at: 0.16, kind: "elite", distance: 240 },
+  { at: 0.3, kind: "mini", distance: 260 },
+  { at: 0.75, kind: "boss", distance: 280 },
 ];
 
-export const BIG_FOE_XP_SECONDS = { elite: 12, mini: 25, boss: 40 } as const;
+/** a big foe carries the experience of this share of the stage's clock */
+export const BIG_FOE_XP_SHARE = { elite: 0.02, mini: 0.042, boss: 0.067 } as const;
 
 /** in a stage a called elite and the mini boss always leave a chest; any other elite only every `eliteEvery` elites */
 export const STAGE_CHEST = { eliteEvery: 3 } as const;
@@ -97,7 +121,7 @@ export const COOP_ALIVE_CAP_SCALE = 1.5;
 export const HERO_HUNT_RANGE = { minion: 70, mini: 150, boss: 200 } as const;
 
 export const CRYSTAL = {
-  hp: 1200,
+  hp: 1500,
   hpPerTier: 0.15,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.35,

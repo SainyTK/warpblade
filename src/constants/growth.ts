@@ -6,8 +6,8 @@ export const SKILL_MAX_LEVEL = 8;
 /** the skill level each rank reaches: a skill card raises a skill by one rank, so a skill tops out in four picks */
 export const SKILL_RANK_LEVELS: readonly number[] = [1, 4, 6, 8];
 export const SKILL_RANKS = SKILL_RANK_LEVELS.length;
-/** hero levels that give a pick: one about every 25 seconds of a stage */
-export const PICK_LEVELS: readonly number[] = [2, 4, 7, 10, ...Array.from({ length: 22 }, (_, i) => 14 + 4 * i)];
+/** picks a stage gives, at the levels the band reaches at even steps of the clock */
+export const STAGE_PICKS = 26;
 /** the wave arena levels by kills and opens its picks when a wave is cleared: a pick every level to `everyLevelTo`,
  *  then every `thenEvery` levels */
 export const ARENA_PICKS = { everyLevelTo: 30, thenEvery: 2 } as const;
@@ -19,8 +19,10 @@ export const ATTUNEMENT = { levels: 3, resonance: 3 } as const;
 export const EVOLVE_PARTNER_LEVEL = 4;
 /** foes one pull-off of a precise skill pays off on: the foe the hard move was aimed at (docs/skill-design.md) */
 export const PRECISE_TARGETS = 1;
-/** experience for the next level: base + step x (level - 1) */
-export const XP_CURVE = { base: 15, step: 10 } as const;
+/** experience for the next level in a stage: base x growth^(level - 1), so every level costs more than the last */
+export const XP_CURVE = { base: 15, growth: 1.08 } as const;
+/** the wave arena pays fixed experience a foe, growing by wave: base + step x (level - 1) */
+export const ARENA_XP_CURVE = { base: 15, step: 10 } as const;
 export const MAX_LEVEL = 99;
 /** attack damage and ability power multiply by this every level */
 export const HERO_LEVEL_POWER = 1.025;

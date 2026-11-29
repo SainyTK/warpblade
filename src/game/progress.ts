@@ -91,8 +91,9 @@ export function gainXp(amount: number): void {
   if (progress.level >= MAX_LEVEL) return;
   progress.xp += amount;
   const from = progress.level;
-  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level)) {
-    progress.xp -= xpToNext(progress.level);
+  const arena = !isAdventure();
+  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level, arena)) {
+    progress.xp -= xpToNext(progress.level, arena);
     progress.level++;
   }
   if (progress.level >= MAX_LEVEL) progress.xp = 0;
@@ -102,7 +103,7 @@ export function gainXp(amount: number): void {
   refreshProgress();
   hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * restore);
   hero.mp = Math.min(progress.stats.mp, hero.mp + progress.stats.mp * restore);
-  const gained = picksBetween(from, progress.level, !isAdventure());
+  const gained = picksBetween(from, progress.level, arena);
   celebrateLevel(gained > 0);
   progress.picks += gained;
   if (gained > 0) notePicksDue();

@@ -27,9 +27,12 @@ export const CROWD_TOUGHNESS: readonly (readonly [level: number, times: number])
 
 export const HERO_DPS_AT_LEVEL_1 = 30;
 
-export const TIME_TO_KILL = { elite: 20, mini: 170, boss: 150 } as const;
+export const TIME_TO_KILL = { elite: 20, mini: 170, boss: 450 } as const;
 
 export const FOE_HIT = 10;
+
+/** a pack foe takes this share of its ladder step's hits, since a stage brings all its foes in five minutes */
+export const PACK_HITS = 0.5;
 
 export const OFF_LADDER_HITS = 4;
 
@@ -48,7 +51,6 @@ export const FLYER_TOUGHNESS = 0.5;
 
 export const FOE_BAND = {
   damagePerLevel: 0.015,
-  eliteWeight: 3,
   goldShare: 0.4,
   summonXpOfLevel: 0.1,
 } as const;
