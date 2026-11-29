@@ -1,0 +1,418 @@
+{
+  "version": "0.16.0",
+  "kind": "big",
+  "date": "2026-11-30",
+  "title": "Five Minutes to Hold",
+  "tagline": "A stage is now a five-minute defense of the Warp crystal, with a rift swarm at 3:30 and every front open to the end. Level-up picks come at 26 set levels, each one raises a skill by a whole rank, and only chests give Mastery.",
+  "intro": "A 10-minute stage asked a lot of an evening, and its quiet stretches were too long, so a stage now lasts five minutes and the pressure keeps climbing to the last second. At 3:30 the rifts tear open and a swarm floods the field, and you win by holding the crystal until 0:00 or by felling the boss first. Picks were coming so often that most of them stopped feeling like choices. Now there are 26 of them in a stage, each one moves a skill a whole rank, and you can never max every slot, so each card is a real call between a wider build and a deeper one. We also sorted out the banners, so the stage name shows at the start and the warning about where foes come next stays on screen long enough to read.",
+  "highlights": [
+    {
+      "title": "Five minutes to hold",
+      "text": "The clock starts at 5:00 and you hold the Warp crystal until it runs out. Everything comes faster: the East opens at 0:45, the Sky at 1:45 and every side at 3:00, an elite arrives at 0:48, the mini boss at 1:30 and the boss at 3:45. The crystal has 150 HP, so a side you leave alone costs you quickly. Hold to 0:00, or fell the boss before then, and the field clears with 'Crystal held'.",
+      "media": {
+        "kind": "image",
+        "file": "crystal-held.png",
+        "alt": "The clock reaches 0:00 and the banner 'Crystal held' crosses the screen. Crystal-blue embers scatter from the Warp crystal as the last foes break apart beside Kael.",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "The rift swarm",
+      "text": "At 3:30 the banner 'The rifts tear open' shakes the screen, and packs of older, weaker foes pour in from the West and the East edges until 48 stand on the field. They have to cross the field to reach the crystal, so you meet them on the way. After the swarm, all four fronts stay open until the clock ends or the boss falls.",
+      "media": {
+        "kind": "video",
+        "file": "rift-swarm.mp4",
+        "poster": "rift-swarm.png",
+        "alt": "Kael fights in the Sunlit Ruins at 3:30. The banner 'Sky surges' gives way to 'The rifts tear open', and a wall of shielded foes pours in from the East toward Kael and the crystal while damage numbers rise from his blows.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Strategic picks",
+      "text": "A stage now gives 26 picks, from level 9 to 97, about one every 11 seconds. Every skill card raises a skill by one rank, and a skill has four ranks, at levels 1, 4, 6 and 8. Eight slots of four ranks would need 32 picks, so you choose what to deepen and what to leave. When both are possible, one card is a new skill and one is the next rank of a skill you hold. Mastery now comes only from chests.",
+      "media": {
+        "kind": "image",
+        "file": "strategic-picks.png",
+        "alt": "The Upgrade Skills screen at level 28, with the build slots in a row above the cards. Two cards offer new skills, Reaping Sweep and Crystal Familiar. The third offers the next rank of a held skill: Phantom Edge, rank 1 to 2. Each card lists its element and role tags, such as Crowd, Air and Boss.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Kael: the Prism Knight",
+          "tag": "rework",
+          "summary": "The Prism Knight now plays as a slower, harder hitting knight on the stage moveset, and his ultimate shows his own portrait.",
+          "context": "The Prism Knight should feel like a different way to play Kael, not the Warp Knight in a new coat. Heavier swings, a heavy guard and a stronger, slower warp give him a weight of his own.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "His three ground slashes hit for 1.75, 1.75 and 2.8 times a base blow, against 1, 1 and 1.6 for the Warp Knight, and each swing takes longer (0.42, 0.42 and 0.6 s, against 0.29, 0.25 and 0.37 s)."
+            },
+            {
+              "kind": "note",
+              "text": "The second slash lodges a prism shard in the foe, and the third shatters every shard nearby. A parry also lodges a shard in the attacker."
+            },
+            {
+              "kind": "note",
+              "text": "His warp strike deals 1.5 times the damage on a 1.5 times longer recharge, and his guard lets little through."
+            },
+            {
+              "kind": "stat",
+              "label": "Ultimate cut-in portrait",
+              "before": "Kael's portrait",
+              "after": "The Prism Knight's own portrait"
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "prism-knight-cut-in.png",
+            "alt": "Kael fights as the Prism Knight in the Sunlit Ruins and releases his charged skill. The left side of the screen shows the Prism Knight's own portrait: silver hair, a lavender coat with silver trim, a violet scarf and a crystal pauldron. On the right he slashes through two foes, and damage numbers rise from them.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Crystal defense",
+          "tag": "rework",
+          "summary": "A stage is a five-minute defense, won when the clock runs out or the boss falls, and the crystal breaks much sooner if you leave it.",
+          "context": "Ten minutes left long stretches where little changed. Five minutes keeps every part of the run busy, and a frailer crystal makes the choice of which side to meet matter. Felling the boss early is now a win of its own.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Defense clock",
+              "before": "10:00",
+              "after": "5:00"
+            },
+            {
+              "kind": "stat",
+              "label": "Crystal HP",
+              "before": "1200, +15 percent per stage tier above the first",
+              "after": "150, +15 percent per stage tier above the first"
+            },
+            {
+              "kind": "stat",
+              "label": "Stage clear",
+              "before": "Hold the crystal until 0:00",
+              "after": "Hold the crystal until 0:00, or fell the stage's boss"
+            },
+            {
+              "kind": "stat",
+              "label": "Hero level",
+              "before": "1 to 99 over 10 minutes",
+              "after": "1 to 99 over 5 minutes: about 22 at 0:30, 42 at 1:15, 60 at 2:15, 78 at 3:30 and 89 at 4:15"
+            },
+            {
+              "kind": "note",
+              "text": "In a stage each level costs 8 percent more experience than the one before, so levels come fast early and slow down toward 99."
+            },
+            {
+              "kind": "note",
+              "text": "Boss HP is set so the elite takes about 20 s to fell, the mini boss about 170 s and the boss about 150 s."
+            }
+          ]
+        },
+        {
+          "name": "The rift swarm",
+          "tag": "new",
+          "summary": "At 3:30 the rifts tear open and a swarm of older foes pours in from the West and the East.",
+          "context": "The last stretch of a stage needed a moment that feels like the whole field turning against you. Older foes fall quickly to a level 78 hero, so the swarm is a chance to cut through a crowd, as long as it does not reach the crystal first.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Swarm",
+              "before": "None",
+              "after": "At 3:30, packs from two ladder steps back pour in from the West and East edges every 0.12 s until 48 foes stand on the field (72 in a co-op room)"
+            },
+            {
+              "kind": "stat",
+              "label": "Swarm experience",
+              "before": "None",
+              "after": "5 percent of the stage's experience on top"
+            },
+            {
+              "kind": "note",
+              "text": "The banner 'The rifts tear open' shows for 3 s with a screen shake, the boss roar and the surge sound, and it replaces any warning that is showing."
+            }
+          ]
+        },
+        {
+          "name": "Fronts",
+          "tag": "adjusted",
+          "summary": "Sides open and turn twice as fast, and every side stays open after the swarm until the end.",
+          "context": "The fronts keep their order on the shorter clock, so you still learn one side at a time before you hold all four. Each change still comes with a 4 s warning.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "West only",
+              "before": "0:00 to 1:30",
+              "after": "0:00 to 0:45"
+            },
+            {
+              "kind": "stat",
+              "label": "West or East, one at a time",
+              "before": "From 1:30, turning every 30 s",
+              "after": "From 0:45, turning every 15 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Two of West, East and Sky",
+              "before": "From 3:30, turning every 25 s",
+              "after": "From 1:45, turning every 12.6 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Every side, one side surging",
+              "before": "From 6:00, a surge every 20 s",
+              "after": "From 3:00, a surge every 10 s, and the fronts stay open after the swarm"
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: after the swarm the field often sits at its foe limit, so a surging side can send few new foes while its banner shows."
+            },
+            {
+              "kind": "note",
+              "text": "Times count from the start of the stage."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "fronts-after-swarm.png",
+            "alt": "After the boss arrives, Oakheart's HP bar runs along the bottom of the screen. A pack of winged and ground foes presses in from the West and more foes come from the East. Pink downward chevrons mark the Sky at the top of both edges, upward chevrons mark Below on the ground, and red chevrons mark the West and the East.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Big foes on the clock",
+          "tag": "adjusted",
+          "summary": "The elite, the mini boss and the boss arrive in half the time.",
+          "context": "The big fights keep their place in the arc of the stage on the shorter clock. Packs come at half pace while the mini boss or boss stands, so you can give the fight your attention.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Elite",
+              "before": "1:35",
+              "after": "0:48"
+            },
+            {
+              "kind": "stat",
+              "label": "Mini boss",
+              "before": "4:15",
+              "after": "1:30"
+            },
+            {
+              "kind": "stat",
+              "label": "Boss",
+              "before": "7:30",
+              "after": "3:45"
+            }
+          ]
+        },
+        {
+          "name": "Level-up cards",
+          "tag": "rework",
+          "summary": "Fewer picks, each worth more: 26 per stage, every skill card a whole rank, and Mastery only from chests.",
+          "context": "With a point at almost every level, picks came so often that they stopped feeling like decisions. Now a stage gives fewer picks than a full build needs, so every card asks whether to widen your build or deepen it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Picks in a stage",
+              "before": "Every level up to 30, then every second level, plus one at 50, 75 and 99",
+              "after": "26 set levels from 9 to 97, about one every 11 s"
+            },
+            {
+              "kind": "stat",
+              "label": "A skill card",
+              "before": "Raises a skill one level, up to 8",
+              "after": "Raises a skill one rank: level 1, 4, 6 and 8"
+            },
+            {
+              "kind": "stat",
+              "label": "Mastery",
+              "before": "Offered on cards for a skill at level 8",
+              "after": "Only from chests, for a skill at rank 4"
+            },
+            {
+              "kind": "stat",
+              "label": "Honing stat cards",
+              "before": "Offered on cards",
+              "after": "Removed"
+            },
+            {
+              "kind": "note",
+              "text": "When you have an open slot and a skill below rank 4, one card is a new skill and one is the next rank of a skill you hold."
+            },
+            {
+              "kind": "note",
+              "text": "The cards open 0.35 s after a pick level and when an elite or mini boss falls. The game pauses while they are open, and presses in the first 0.45 s are ignored so a held attack does not take a card by accident."
+            },
+            {
+              "kind": "note",
+              "text": "A level up without a pick shows a soft ring at your feet. The wave arena keeps its schedule: a pick every level to 30, then every second level."
+            }
+          ]
+        },
+        {
+          "name": "Chests",
+          "tag": "adjusted",
+          "summary": "Chests open the moment you touch them, and the fight goes on while a small panel lists what you got.",
+          "context": "Stopping the game for every chest broke up the tightest moments of a five-minute stage. The rewards are still shown, out of the way under your bars.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Opening a chest",
+              "before": "Paused the game",
+              "after": "Opens on touch while play goes on"
+            },
+            {
+              "kind": "stat",
+              "label": "Reward panel",
+              "before": "None",
+              "after": "Under the HUD bars for 3.5 s plus 0.8 s per reward, then fades"
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "chest-no-pause.mp4",
+            "poster": "chest-no-pause.png",
+            "alt": "Kael runs over a chest after the elite falls. A panel under the HUD bars lists 'Chest: 3 upgrades': Gloam Lantern, Rime Fang and Gloam Lantern again. Meanwhile foes keep charging and Kael keeps fighting, with no pause.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Side banners",
+          "tag": "adjusted",
+          "summary": "Side warnings are short enough to read in a fight, and four sides read 'every side'.",
+          "context": "The warning before every side opened ran across the whole screen and was hard to take in mid-fight.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Two sides",
+              "before": "Foes from the West and East",
+              "after": "Foes from the West and the East"
+            },
+            {
+              "kind": "stat",
+              "label": "Three sides",
+              "before": "Next from the West and East and Sky",
+              "after": "Next from the West, the East and the Sky"
+            },
+            {
+              "kind": "stat",
+              "label": "Four sides",
+              "before": "Next from the West and East and Sky and Below",
+              "after": "Next from every side"
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: two sides are named in the order they were chosen, so a banner can read 'the East and the West'."
+            }
+          ]
+        },
+        {
+          "name": "Edge marks for the Sky and Below",
+          "tag": "new",
+          "summary": "The Sky and Below now get chevrons like the West and East, so all four sides show on screen before and while they send foes.",
+          "context": "From 1:45 the Sky and from 3:00 Below send foes, but only a banner announced them. The new marks use the same shape, colours and blink as the side chevrons: pink and blinking before a side opens, red once it is open.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Sky",
+              "before": "Banner only",
+              "after": "Downward chevron pairs over the sky rifts, just below the HUD"
+            },
+            {
+              "kind": "stat",
+              "label": "Below",
+              "before": "Banner only",
+              "after": "Upward chevron pairs on the ground on both sides of the crystal"
+            },
+            {
+              "kind": "note",
+              "text": "When a rift is off screen, its mark sits at the screen edge just inside the West or East chevrons."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: on a phone held sideways the Sky marks sit lower, at the height of the hero's charge bar, and can touch the skill name shown over the hero."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "sky-below-marks.png",
+            "alt": "At 2:04 on the clock, the warning 'Next from every side' sits on one line across the screen. Pink downward chevron pairs mark the Sky near the top left, beside the West mark on the left edge, while Kael fights a group of foes on the right.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Stage name at run start",
+          "tag": "fix",
+          "summary": "The stage name shows at the start of every stage, and 'Foes from the West' follows it.",
+          "context": "The first side warning replaced the stage name on the very first frame, so it never showed.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Run start",
+              "before": "'Foes from the West' replaced the stage name at once",
+              "after": "The stage name shows for 2.2 s, then 'Foes from the West'"
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "stage-name-banner.png",
+            "alt": "The first second of a fresh run in the Sunlit Ruins, with the clock at 4:59. The banner 'Sunlit Ruins' sits across the middle of the screen. Kael stands beside the Warp crystal among sunlit stone ruins, and a red chevron on the left edge marks the West.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Banners overwriting warnings",
+          "tag": "fix",
+          "summary": "Side, swarm and big foe warnings stay on screen, and the 'Level N' banner gives way to them.",
+          "context": "Any banner used to replace the one showing, and with a pick level about every 11 s and fronts turning every 12 to 15 s, 'Level N' kept wiping out the warning you needed. Banners now take turns by how much they matter.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "'Level N' during a warning",
+              "before": "Replaced the warning",
+              "after": "Dropped; it shows only when no other banner is showing"
+            },
+            {
+              "kind": "stat",
+              "label": "Two banners at once",
+              "before": "The newer one replaced the older at once",
+              "after": "The more important one shows; the other waits its turn"
+            },
+            {
+              "kind": "note",
+              "text": "Run endings come first, then 'The rifts tear open', then warnings about sides, big foes and the stage, then build news such as Fusions, evolutions and shards, then notes such as 'Level N' and 'Sound on'."
+            },
+            {
+              "kind": "note",
+              "text": "Up to 3 banners wait in line, the same text is never queued twice, and a waiting banner older than 4 s is dropped, so you never see a warning for a side that has already turned. A warning of the same weight may replace another after 1 s."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

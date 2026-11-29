@@ -1,7 +1,8 @@
 import { TARGET_RESPAWN, TRAINING_TARGETS, TRAINING_WAVE } from "../../constants/training";
 import type { Enemy } from "../../types/enemy";
+import { showBanner } from "../banners";
 import { makeEnemy } from "../enemies/enemy";
-import { game, showBanner } from "../state";
+import { game } from "../state";
 
 interface Post {
   target: (typeof TRAINING_TARGETS)[number];
@@ -28,7 +29,7 @@ export function resetTraining(): void {
 export function beginTraining(): void {
   game.wave = TRAINING_WAVE;
   posts = TRAINING_TARGETS.map((target) => ({ target, enemy: stand(target), standsAt: 0 }));
-  showBanner("Training ground", BANNER_TIME);
+  showBanner("Training ground", BANNER_TIME, "note");
 }
 
 export function updateTraining(): void {

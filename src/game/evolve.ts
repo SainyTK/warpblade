@@ -2,9 +2,10 @@ import { EVOLVE_CELEBRATION as C } from "../constants/evolutions";
 import { COIN_GOLD } from "../constants/palette";
 import { sfx } from "../services/audio";
 import { PK } from "../types/particle";
+import { showBanner } from "./banners";
 import { createFloorRing } from "./effects/floorRing";
 import { objectMemory, rememberPerSeat } from "./seatMemory";
-import { fxRng, game, hero, lights, particles, showBanner } from "./state";
+import { fxRng, game, hero, lights, particles } from "./state";
 
 /** names of evolutions gained in a pick or a chest, celebrated on the next step of play */
 const pending: { waiting: string[] } = { waiting: [] };
@@ -35,7 +36,7 @@ function celebrate(name: string): void {
         size: fxRng.range(1, 2.5),
       },
     );
-  showBanner(name, C.banner);
+  showBanner(name, C.banner, "build");
   sfx.levelUp();
 }
 

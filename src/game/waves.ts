@@ -7,6 +7,7 @@ import type { Point } from "../types/world";
 import { eraOf } from "../utils/eras";
 import { pickSpawn } from "../utils/spawnPoint";
 import { aliveCap, streamLeft, wavePlan } from "../utils/waves";
+import { showBanner } from "./banners";
 import { coop, eachStanding } from "./coopHooks";
 import { createRift } from "./effects/rift";
 import { endWave, fightOver, settleWave } from "./endWave";
@@ -14,7 +15,7 @@ import { makeEnemy } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { feat } from "./feat";
 import { endRun } from "./runEnd";
-import { game, hero, rng, showBanner } from "./state";
+import { game, hero, rng } from "./state";
 import { clearWave } from "./waveClear";
 import { shake } from "./world";
 
@@ -92,7 +93,7 @@ function startWave(): void {
     : era.first === game.wave && game.wave > 1
       ? `Wave ${game.wave}: ${era.name}`
       : `Wave ${game.wave}`;
-  showBanner(title, title === `Wave ${game.wave}` ? 1.4 : 2.2);
+  showBanner(title, title === `Wave ${game.wave}` ? 1.4 : 2.2, "threat");
   // the leader comes first, then as many of the stream as there are places, a beat apart
   if (plan.leader) openRift(plan.leader, 0);
   const first = Math.min(game.stream.cap - (plan.leader ? 1 : 0), foes.length);
@@ -103,7 +104,7 @@ function startWave(): void {
 function clearStage(): void {
   game.mode = "clear";
   game.waveTimer = FINALE.clear;
-  showBanner(`${ENEMIES[FINALE.foe].name} sleeps`, FINALE.clear);
+  showBanner(`${ENEMIES[FINALE.foe].name} sleeps`, FINALE.clear, "threat");
   sfx.levelUp();
 }
 
@@ -115,7 +116,7 @@ function updateFinale(dt: number): void {
   if (game.finale === "none") {
     game.finale = "quiet";
     game.waveTimer = FINALE.quiet;
-    showBanner(`Stage ${game.stage} clear  ${clearWave()}`, FINALE.quiet);
+    showBanner(`Stage ${game.stage} clear  ${clearWave()}`, FINALE.quiet, "threat");
     sfx.levelUp();
     return;
   }
@@ -126,7 +127,7 @@ function updateFinale(dt: number): void {
   game.waveTimer -= dt;
   if (game.waveTimer > 0) return;
   game.finale = "beyond";
-  showBanner(ENEMIES[FINALE.foe].name, 2.6);
+  showBanner(ENEMIES[FINALE.foe].name, 2.6, "threat");
   shake(0.6, 3);
   sfx.boom();
   openRift(FINALE.foe, 0.4);

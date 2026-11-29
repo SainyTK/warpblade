@@ -60,10 +60,13 @@ The stage is cleared when its boss falls or when the clock runs out with the cry
 The clock sets how strong the foes are and how many come:
 
 - in the first 45 seconds they come only from the West;
-- then from the West or the East, one side at a time, with a warning before the side changes;
+- then from the West or the East, one side at a time, with a warning banner and a blinking edge mark before the side changes;
 - from 1:45, from two sides at once, and flyers from the Sky;
 - from 3:00, from every side, with foes rising from Below near the crystal and one side surging at a time;
 - at 3:30 the rifts tear open, and a swarm of older, weaker foes pours in from the West and the East until 48 stand on the field.
+
+Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.
+Warnings about sides and big foes always win over the level-up banner, and the stage name shows at the start of every stage.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
@@ -105,7 +108,7 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
 
 In a stage, 26 levels give a skill point, from level 9 to 97, at the levels the clock reaches at even steps: about one every 11 seconds.
 In the wave arena every level up to 30 gives a point, then every second level.
-A level up with a point gets the banner and a chime; the others only a soft ring at your feet.
+A level up with a point gets a chime, and the "Level N" banner when no warning is showing; the others only a soft ring at your feet.
 Points open on three cards as soon as you level up: one is always a new skill and one the next rank of a skill you hold, so each pick weighs a wider build against a deeper one.
 
 Every skill and every Rift Art belongs to one of five elements: Blaze, Frost, Storm, Venom and Void.

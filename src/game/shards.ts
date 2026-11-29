@@ -6,12 +6,13 @@ import type { Enemy } from "../types/enemy";
 import type { Shard, ShardKind } from "../types/game";
 import { PK } from "../types/particle";
 import { isAdventure } from "./adventure";
+import { showBanner } from "./banners";
 import { fall, home } from "./coins";
 import { coop } from "./coopHooks";
 import { createFloorRing } from "./effects/floorRing";
 import { fightOver } from "./endWave";
 import { refreshGrowing } from "./progress";
-import { fxRng, game, hero, lights, particles, progress, rng, showBanner } from "./state";
+import { fxRng, game, hero, lights, particles, progress, rng } from "./state";
 import { spriteTouchesHero } from "./world";
 
 const SHARD_RAMP = { heart: PAL.heart, mana: PAL.crystal } as const;
@@ -45,7 +46,7 @@ function gainShard(s: Shard): void {
   const label = s.kind === "heart" ? "HP" : "MP";
   const room = coop();
   const who = room ? `P${room.slot() + 1} ` : "";
-  showBanner(`${who}${SHARD_NAME[s.kind]} +${SHARD_GAIN[s.kind]} max ${label}`, 1.6);
+  showBanner(`${who}${SHARD_NAME[s.kind]} +${SHARD_GAIN[s.kind]} max ${label}`, 1.6, "build");
   game.fx.push(createFloorRing(hero.x, hero.y, 26, rp, 0.5));
   lights.add(hero.x, hero.y - 18, 50, rp[4], 0.9, 0.5);
   for (let i = 0; i < 14; i++)

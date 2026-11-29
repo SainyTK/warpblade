@@ -170,7 +170,16 @@ Fronts (`FRONTS`):
 | 35% (1:45) | West, East, Sky | two open at a time, swapping every 4.2% (12.5 s) |
 | 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges and takes 60% of the packs |
 
-Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from the ..." banner, and the West and East edge chevrons blink for a side about to open.
+Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from ..." banner, and the side's edge mark blinks pink before it opens and glows red while it is open.
+The banners name the sides in short: "Foes from the West", "Next from the West and the East", "Next from the West, the East and the Sky", and "Foes from every side" when all four are open or coming.
+Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
+A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
+
+Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then "The rifts tear open", then threats (the stage name, sides, big foes, staggers, enrages, a fallen hero and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+A higher priority replaces the banner showing at once, and an equal threat or build banner replaces it once it has shown for 1 s.
+Any other threat or build banner waits in a queue of at most 3, in order of priority, and a waiting banner older than 4 s is dropped, so a stale side warning never shows after the side has turned.
+A note never waits: it shows only when nothing else, or another note, is showing.
+So at the start of a stage the stage name shows for 2.2 s and "Foes from the West" follows it.
 
 Each side sends a different kind of pack (`SIDE_STYLE`): the West 1.5 times the pack size from one ladder step back, the East two thirds of the size from the newest steps with every third foe an elite, the Sky flyers through rifts 110 to 260 px from the crystal, and Below walkers through rifts 70 to 150 px from it.
 On top of that, every `eliteEvery` foe over the run is an elite (18, or the stage twist's own).
@@ -207,7 +216,7 @@ The swarm adds 5% of the clock's experience on top ("The swarm").
 Summoned adds give a tenth of a level each times their share (`FOE_BAND.summonXpOfLevel`).
 Cards open 0.35 s after a level up that gives a point (`PICK_DELAY_SECONDS`), and after a big foe falls.
 The picks of `PICK_LEVELS` fall at even steps of the clock, about one every 11 s ("Pick budget").
-A level up that gives a pick shows the "Level N" banner, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
+A level up that gives a pick shows the "Level N" banner when no other banner is showing, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
 
 ### Co-op
 

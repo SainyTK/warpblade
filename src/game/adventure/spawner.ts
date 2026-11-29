@@ -25,11 +25,13 @@ import {
   shareAt,
 } from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
+import { sidesText } from "../../utils/sidesText";
 import { bandXp, foeStrength, xpBudget } from "../../utils/stageArc";
+import { showBanner } from "../banners";
 import { coop } from "../coopHooks";
 import { createRift } from "../effects/rift";
 import { kindOf } from "../enemies/kinds";
-import { game, showBanner } from "../state";
+import { game } from "../state";
 import { shake } from "../world";
 import { type Defense, defense, type Swarm } from "./defense";
 import { claimFoe, stageFoe, stageFoeHp } from "./foes";
@@ -54,8 +56,6 @@ export function ladderFoeFor(run: Defense, level: number, flies: boolean, back =
   return pickLadderFoe(choices, run.random.next());
 }
 
-const sidesText = (sides: readonly DefenseSide[]): string => sides.map((side) => SIDE_STYLE[side].label).join(" and ");
-
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
   const fresh = front.sides.filter((side) => !run.fronts.open.includes(side));
@@ -73,7 +73,7 @@ function openFront(run: Defense, index: number): void {
   fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
   fronts.surging = null;
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
-  showBanner(`Foes from the ${sidesText(fronts.open)}`, SIDE_BANNER);
+  showBanner(`Foes from ${sidesText(fronts.open)}`, SIDE_BANNER, "threat");
   sfx.surge();
 }
 
@@ -81,7 +81,7 @@ function turnFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (!fronts.next && run.elapsed >= fronts.turnAt - SIDE_WARNING_SECONDS) {
     fronts.next = chooseSides(run, front);
-    showBanner(`Next from the ${sidesText(fronts.next)}`, SIDE_BANNER);
+    showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
   }
   if (fronts.next && run.elapsed >= fronts.turnAt) {
     fronts.open = fronts.next;
@@ -96,14 +96,14 @@ function surgeFronts(run: Defense, front: Front): void {
   if (run.elapsed < fronts.surgeAt) return;
   fronts.surging = run.random.pick(front.sides);
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
-  showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER);
+  showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER, "threat");
   sfx.surge();
 }
 
 function warnNextFront(run: Defense, coming: Front): void {
   const fronts = run.fronts;
   fronts.next = chooseSides(run, coming);
-  showBanner(`Next from the ${sidesText(fronts.next)}`, SIDE_BANNER);
+  showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
 }
 
 export function updateFronts(run: Defense): void {
@@ -179,7 +179,7 @@ const packSizeFor = (run: Defense, side: DefenseSide): number =>
 function tearOpen(run: Defense): void {
   const from = levelAtShare(SWARM.at);
   run.swarm = { xpLeft: bandXp(from, levelAtShare(SWARM.at + SWARM.xpShare)), pourIn: 0 };
-  showBanner(SWARM.banner, SWARM_BANNER);
+  showBanner(SWARM.banner, SWARM_BANNER, "alarm");
   shake(SWARM_SHAKE.time, SWARM_SHAKE.amp);
   sfx.bossRoar();
   sfx.surge();
