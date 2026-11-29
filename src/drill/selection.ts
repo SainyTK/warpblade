@@ -6,8 +6,11 @@ import { heroModule } from "../heroes/registry";
 import { roomView } from "../store/coop";
 import type { DrillProfile } from "../types/drill";
 
-export const heroDrill = (): DrillProfile | undefined =>
-  heroJob() === null ? heroModule(character.id).drill : undefined;
+export function heroDrill(): DrillProfile | undefined {
+  const profile = heroModule(character.id).drill;
+  const job = heroJob();
+  return job === null ? profile : profile?.jobs?.[job];
+}
 
 const roomPlaying = (): boolean => roomView().phase === "playing";
 

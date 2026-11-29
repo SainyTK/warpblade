@@ -4,7 +4,7 @@ import { skin } from "../../game/hero/skin";
 import { spendRiposte } from "../../game/meleeHit";
 import { emitSkillEvent } from "../../game/skills/events";
 import { hero, progress } from "../../game/state";
-import type { DrillSpell, Fighter, Session, Side } from "../../types/drill";
+import type { DrillForce, DrillSpell, Fighter, Session, Side } from "../../types/drill";
 import type { Enemy } from "../../types/enemy";
 import { INFUSION_HITS } from "../constants";
 import { sparkRamp } from "../sparkRamp";
@@ -23,6 +23,7 @@ export function hitWithSword(
   finisher = false,
   keen = false,
   heavy = finisher,
+  force?: DrillForce,
 ): boolean {
   const { fighter, profile, modifiers } = session;
   const spell = fighter.swordInfusion?.spell ?? null;
@@ -30,7 +31,7 @@ export function hitWithSword(
     ? Math.ceil(((spell.damage * modifiers.spellDamage) / INFUSION_HITS) * (spell.damageScale?.(enemy) ?? 1))
     : 0;
   const look = { sparks: spell ? sparkRamp(spell.color, spell.core) : skin.sparks, heavy };
-  if (!strikeEnemy(profile, enemy, damage + bonus, fighter.x, "attacks", finisher, finisher, keen, look)) {
+  if (!strikeEnemy(profile, enemy, damage + bonus, fighter.x, "attacks", finisher, finisher, keen, look, force)) {
     return false;
   }
   hero.mp = Math.min(progress.stats.mp, hero.mp + MP_PER_HIT);

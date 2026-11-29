@@ -6,9 +6,10 @@ AD and AP mean Kael's attack damage and ability power (both 10 at hero level 1, 
 
 ## Drill set
 
-Solo Adventure runs base Kael on the shared drill engine (`src/drill`).
+Solo Adventure runs base Kael on the shared drill engine (`src/drill`), as the Warp Knight and as the Prism Knight.
 All 20 skills are offered there and each one upgrades a drill mechanic; the reward pool has no filter.
-The rows keep the numbers the native kit reads (Prism Knight, the wave arena, co-op), so the sections after this one still describe Kael's native kit, and the card text is the drill's.
+The Prism Knight's drill hooks call every skill's hook as the Warp Knight's do, so each skill works the same for both jobs; the slashes it reads are his own (`first`, `second`, `third`).
+The rows keep the numbers the native kit reads (the wave arena, co-op), so the sections after this one still describe Kael's native kit, and the card text is the drill's.
 Drill code: `src/heroes/kael/game/drill/skills/` (one file per redesigned skill), folded into `KAEL_DRILL` by `game/drill/hooks.ts`.
 
 | Id | Name | Mechanic | Level 1 | Levels 2 to 8 | Evolution (partner) |

@@ -47,3 +47,5 @@ export const PRISM_BEAMS = {
   /** the beams leave from Kael's chest */
   chest: 18,
 } as const;
+
+export const PRISM_DEFENSE = { taken: 0.65, chip: 0.5, cost: 0.7 } as const;

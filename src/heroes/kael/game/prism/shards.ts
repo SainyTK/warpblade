@@ -68,14 +68,19 @@ function burst(x: number, y: number): void {
  * ahead loses all its shards, each bursting, and takes the shatter's damage for them in one hit of his attacks
  */
 export function shatterShards(): void {
-  if (!isPrism()) return;
   const gx = hero.x + hero.face * SHATTER.ahead;
   const gy = hero.y;
+  shatterWhere((e) => {
+    const [cx, cy] = enemyCenter(e);
+    return Math.hypot(cx - gx, cy - gy) <= SHATTER.reach;
+  });
+}
+
+export function shatterWhere(near: (e: Enemy) => boolean): void {
+  if (!isPrism()) return;
   for (const e of [...game.enemies]) {
     const n = e.hp > 0 ? stacksOf(e, SHARDS.source) : 0;
-    if (!n) continue;
-    const [cx, cy] = enemyCenter(e);
-    if (Math.hypot(cx - gx, cy - gy) > SHATTER.reach) continue;
+    if (!n || !near(e)) continue;
     for (const [x, y] of shardSpots(e, n)) burst(x, y);
     consumeStacks(e, SHARDS.source);
     dealDamage(e, progress.stats.ad * SHATTER.power * n, { fromX: hero.x, source: "attacks" });

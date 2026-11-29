@@ -375,9 +375,11 @@ Kael (`src/heroes/kael/game/drill/`) is the reference and the only profile with 
 
 ### When the engine runs
 
-The engine runs for a hero whose module has a `drill` profile, in every solo run (solo runs are always the Adventure) and on the training ground, while the hero plays their own job.
+The engine runs for a hero whose module has a `drill` profile, in every solo run (solo runs are always the Adventure) and on the training ground.
 `drillProfile()` in `src/drill/selection.ts` is the one gate.
-A job such as Kael's Prism Knight keeps the hero's native kit, and so does every co-op room and the playtest wave arena (`localStorage["warpblade-playtest"]` without `?section=`), since the engine keeps one session for the hero in play and is not per seat yet.
+While the hero plays a job, the gate picks the job's own profile from the hero's `drill.jobs` by the job's id, so Kael's Prism Knight plays on the engine too.
+A job with no entry in `drill.jobs` keeps the hero's native kit.
+Every co-op room and the playtest wave arena (`localStorage["warpblade-playtest"]` without `?section=`) keep the native kit, since the engine keeps one session for the hero in play and is not per seat yet.
 A hero without a profile keeps the native kit everywhere.
 
 While it runs, `updateDrill` (`src/drill/adventure.ts`) replaces the shared hero loop, and the HUD, the ability tabs, the warp tab, the touch buttons, the keyboard map, the Controls screen and the touch legend read only the profile and the live session.
@@ -420,12 +422,13 @@ export interface DrillProfile {
   clips?: Partial<DrillClips>;
   art?: EffectHero;
   hooks?: DrillHooks;
+  jobs?: Readonly<Record<string, DrillProfile>>;
 }
 ```
 
 | Field | What it holds |
 | --- | --- |
-| `strikes` | `first`, `second`, `third` and `air`: timing (`hit`, `duration`), `reach`, `height`, forward `step`, `next` in the chain, `damage` as a multiple of one plain slash, `finisher`, the four `poses` the slash blends through (left out when `clips.strikes` gives the frames) and the trail `arc` |
+| `strikes` | `first`, `second`, `third` and `air`: timing (`hit`, `duration`), `reach`, `height`, forward `step`, `next` in the chain, `damage` as a multiple of one plain slash, `finisher`, an optional `force` (`push` in pixels per second, `stagger` seconds, and `heavy`, which breaks guards and wind-ups) for a weightier blow, the four `poses` the slash blends through (left out when `clips.strikes` gives the frames) and the trail `arc` |
 | `attack` | the drill's damage unit; every damage number in the profile is divided by it and multiplied by the hero's AD (slashes) or AP (spells, tiers). Kael and Cerise use 10 |
 | `spells` | the spell set in O order: `id` (also the touch art id and the `cast` event's ability), `name` (the HUD tab), `color`, `core`, `damage`, `radius`, `range`, `speed` (a travelling bolt) or `null` with a `delay` (strikes the nearest foe ahead), `look` (`flame`, `shard` or `spark`), `freeze` seconds, an optional `status(foe)` that both the spell and every infused hit apply, optional `drawBolt` and `drawImpact` that replace the shared look, and an optional effect sprite `art` slot |
 | `known()` | the spells known now; skills that unlock a spell filter here |
@@ -441,6 +444,7 @@ export interface DrillProfile {
 | `clips` | motion clips, one pose per animation frame, that replace what the engine would bake from `poses`, `strikes` and `tiers` (next section) |
 | `art` | the hero's effect atlas in `src/effectArt/`; with it the engine stamps each spell's `art` sprite under its bolt and impact, the hero's `infusion` sprite along the infused weapon, and each tier's `art` sprite under its strike (scaled in, held, faded, with an additive flash). The hero's own draw hooks and the shared particles draw on top. Kael has none |
 | `hooks` | `spellHit(foe, spell)`, `dashed(foes)`, `swordHit(foe, infusion)`, `slashed(strike, landed)`, `released(cast)`, `tick(dt)`, `drawBack()`, `draw()`, `reset()` for anything the shared engine does not do |
+| `jobs` | the profile of each of the hero's jobs by job id, read by the gate while that job is chosen; leave it out on the job profiles themselves |
 
 Poses for strikes use `pose()` from `src/constants/hero.ts` and the stance and hand helpers in `src/constants/drillPose.ts` (`DRILL_STANCE`, `frontHand`, `rearHand`), so strike data can live in the hero's `constants/` folder.
 A hero whose native clips already have the right shapes can sample them, as Cerise does with `sampleKeys`.
@@ -531,7 +535,7 @@ Cerise keeps her rapier, Rose Mark, Rose Tempest and her portrait, in five small
 ## Jobs
 
 A hero can grow into further jobs (class advancement).
-A job is the same hero on the same buttons, with the same stats, skills, warp, guard, dodge, abilities and ultimate, and with their own look, Controls lines and the moves the hero's kit plays while it is chosen.
+A job is the same hero on the same buttons, with the same stats, skills, abilities and ultimate, and with their own look, Controls lines, drill profile and the moves the hero's kit plays while it is chosen.
 Kael's Prism Knight is the worked example (`docs/heroes/kael.md`).
 
 The data goes on the hero's `CharacterDef`:
@@ -549,15 +553,18 @@ Where a job lives in the hero's folder:
 | the `JobDef` list | `constants/jobs.ts` |
 | the look | `look/prism/`: colours over the hero's and any parts or extras of its own |
 | numbers and Controls lines | `constants/prism.ts`, `constants/prismControls.ts` |
-| clips | `constants/clips/prism.ts`, added to the hero's `clips.actions` |
-| moves | `game/moves/prism.ts`, added to the hero's `moves` |
-| what the job changes in play | `game/prism/` and the ultimate's wrapper `game/ultimate/castUltimate.ts` |
+| drill numbers | `constants/drill/prism.ts` (motion, strikes, warp), `constants/drill/prismTiers.ts`, `constants/drill/prismPoses.ts` |
+| drill profile | `game/drill/prism/`: the profile built over the Warp Knight's, its clips and its hooks, placed in `KAEL_DRILL.jobs` |
+| clips | `constants/clips/prism.ts`, added to the hero's `clips.actions`, and sampled into the drill strikes |
+| moves | `game/moves/prism.ts`, added to the hero's `moves` for the native kit |
+| what the job changes in play | `game/prism/`: shards, the shatter, the motes and the job's defence, and the ultimate's wrapper `game/ultimate/castUltimate.ts` |
 | icon | `ui/icons/job.ts` |
 
 In play the kit asks which job is fighting with `heroJob()` (`src/game/hero/job.ts`): null for the hero's own job, otherwise the job's id.
+A job that changes how much the hero takes or how the guard holds answers it in one reader in the hero's folder, which the kit's `hurtScale` and the guard's `chip` and `blockCost` read (Kael's `jobDefense()`).
 It is set when a solo run starts, from the job chosen on the hero screen (or `?job=<id>` on the dev server), and it is per seat and always null in a co-op room.
 The kit reads it wherever the job differs: `chooseMove` picks the job's blows, effects check it before they act.
-The shared code reads only the data: the look on the stage and the portrait come from `jobSkin`, and the Controls screen and the touch controller from `jobControls` (`src/utils/jobs.ts`).
+The shared code reads only the data: the look on the stage and the portrait come from `jobSkin`, the Controls screen and the touch controller from `jobControls` (`src/utils/jobs.ts`), and on the drill engine from the job's drill profile.
 The choice per hero is owned by `src/store/jobs.ts` and kept under `warpblade-jobs`.
 
 ## Run and playtest one hero

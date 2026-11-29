@@ -29,12 +29,13 @@ function impact(session: Session, swing: Swing): void {
   const reach = strike.reach * modifiers.strikeReach;
   const damage =
     profile.attack * strike.damage * modifiers.strikeDamage * (strike.finisher ? modifiers.finisherDamage : 1);
+  const heavy = strike.finisher || strike.force?.heavy === true;
   let landed = false;
   const near = h.x - h.face * TARGET_RADIUS;
   const far = h.x + h.face * (reach + TARGET_RADIUS);
   for (const enemy of game.enemies) {
     if (swingTouches(enemy, near, far, h.y, strike.height)) {
-      if (hitWithSword(session, enemy, h.face, damage, strike.finisher, keen)) {
+      if (hitWithSword(session, enemy, h.face, damage, strike.finisher, keen, heavy, strike.force)) {
         landed = true;
       }
     }

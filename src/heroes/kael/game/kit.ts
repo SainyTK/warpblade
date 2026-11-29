@@ -15,6 +15,7 @@ import { KAEL_GUARD } from "./guardStyle";
 import { alwaysKeen, keenWindow } from "./keen";
 import { cutPassed, endPassingCut, startPassingCut } from "./passingCut";
 import { kaelPose } from "./pose";
+import { jobDefense } from "./prism/defense";
 import { drawShards } from "./prism/shards";
 import { readActions } from "./readActions";
 import { shapeHit } from "./shapeHit";
@@ -52,17 +53,17 @@ export const KAEL_KIT: HeroKit = {
   airDodge: () => !!skillValues("k_skydance").airDash,
   dodge: { started: startPassingCut, passed: cutPassed, ended: endPassingCut },
   draw: () => {
+    drawShards();
     if (usesDrill()) {
       drawAegis();
       return;
     }
-    drawShards();
     drawCast();
     drawAegis();
     drawCounter();
   },
   stride: (running) => (running ? STRIDE.run : STRIDE.walk),
-  hurtScale: () => 1,
+  hurtScale: () => jobDefense().taken,
   drivesMotion: () => false,
   gravityScale: () => 1,
   reset: () => {

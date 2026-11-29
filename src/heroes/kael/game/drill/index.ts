@@ -5,10 +5,12 @@ import { heroClips } from "../../../motion";
 import { KAEL_SPELLS } from "../../constants/drill/spells";
 import { KAEL_STRIKES } from "../../constants/drill/strikes";
 import { KAEL_TIERS } from "../../constants/drill/tiers";
+import { PRISM_JOB } from "../../constants/prism";
 import { KAEL_DRILL_HOOKS, kaelModifiers } from "./hooks";
+import { prismDrill } from "./prism";
 import { drawThrownSword } from "./thrownSword";
 
-export const KAEL_DRILL: DrillProfile = {
+const WARP_KNIGHT_DRILL: DrillProfile = {
   strikes: KAEL_STRIKES,
   attack: 10,
   spells: KAEL_SPELLS,
@@ -25,4 +27,9 @@ export const KAEL_DRILL: DrillProfile = {
   modifiers: () => kaelModifiers(NEUTRAL_MODIFIERS),
   hooks: KAEL_DRILL_HOOKS,
   clips: heroClips("kael"),
+};
+
+export const KAEL_DRILL: DrillProfile = {
+  ...WARP_KNIGHT_DRILL,
+  jobs: { [PRISM_JOB]: prismDrill(WARP_KNIGHT_DRILL) },
 };

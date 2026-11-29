@@ -46,11 +46,12 @@ He stands in the shared rest pose, and the longer sword still fits the portrait 
 
 Kael is the first hero with a second job (`docs/hero-module.md`, Jobs).
 His own job is the Warp Knight, and it plays exactly as above.
-The Prism Knight is the warp knight who set his crystal into his own guard: the same buttons, warp, dodge, abilities, stats and ultimate, with a string that lodges prism shards in foes and finishers that break them.
+The Prism Knight is the warp knight who set his crystal into his own guard: the same buttons, abilities, stats and skills, with a string that lodges prism shards in foes and finishers that break them.
+He is slower than the Warp Knight, hits much harder and takes less.
 Nothing in the job turns him around, carries him far or attacks on its own.
+In solo runs and on the training ground he plays on the drill engine, as the Warp Knight does (next section); co-op rooms and the playtest wave arena keep the native kit described after it.
 
-It opens when Kael defeats Oakheart in a solo run (`{ kind: "heroWave", hero: "kael", need: 5 }`, unlock id `job-kael-prism`).
-A save that has already cleared wave 5 with Kael has it open on first load.
+It opens when Kael defeats Oakheart in a solo run (`{ kind: "hero", stat: "kael.stage.prologue", need: 1 }`, unlock id `job-kael-prism`).
 The data is `KAEL_JOBS` in `constants/jobs.ts`; the job id is `PRISM_JOB` in `constants/prism.ts`.
 
 ### Look
@@ -71,6 +72,46 @@ Hero screen title: "The prism knight".
 Blurb: "The warp knight who set his crystal into his own guard. His blade lodges prism shards in foes, and his finishers break them."
 Chip colour: `#b9a2ff`.
 
+### On the drill engine
+
+His drill profile is built over the Warp Knight's in `game/drill/prism/` and sits in `KAEL_DRILL.jobs`, so the gate picks it while the job is chosen.
+It keeps the Warp Knight's spells, thrown sword and skill code, and his hooks call every Kael skill hook, so the drill fires the same `slash`, `warp`, `ultimate`, `parry` and `block` events and every skill card works for him.
+The numbers are in `constants/drill/prism.ts`, `constants/drill/prismTiers.ts` and the job's defence in `PRISM_DEFENSE` (`constants/prism.ts`).
+
+| | Warp Knight | Prism Knight |
+| --- | --- | --- |
+| Run speed | 110 px/s | 92 px/s |
+| Ground acceleration, brake | 3200, 3800 | 2300, 3000 |
+| Jump rise, fall gravity | 331, 1200 | 318, 1300 |
+| Dash speed, recovery | 278 px/s, 0.26 s | 250 px/s, 0.36 s |
+| Dash jump, wall kick | 220, 176 | 196, 166 |
+| Landing recovery | 1 | 1.4 times as long |
+| 1st slash: hit, length, damage | 0.075 s, 0.29 s, 1 | 0.131 s, 0.42 s, 1.75 |
+| 2nd slash: hit, length, damage | 0.075 s, 0.25 s, 1 | 0.162 s, 0.42 s, 1.75 |
+| 3rd slash (finisher): hit, length, damage | 0.117 s, 0.37 s, 1.6 | 0.263 s, 0.6 s, 2.8 |
+| Air slash: hit, length, damage | 0.058 s, 0.25 s, 1 | 0.079 s, 0.34 s, 1.6 |
+| Warp strike damage, recharge | 1, 1 | 1.5, 1.5 times |
+| Tiers: charge thresholds | 0.46, 0.86, 1.27, 1.72 s | 0.54, 1, 1.46, 1.96 s |
+| Tiers: damage | 34, 68, 112, 180 | 55, 110, 180, 290 |
+| Damage taken | all | 0.65 |
+| Block: share through, stamina | 0.2, 14 | 0.1, 9.8 |
+
+Every blow of his weighs more: each slash pushes the foe back (40 to 110 px/s), staggers a minion for 0.4 to 0.6 seconds, and Prism Thrust and Shatterfall break guards and wind-ups as heavy blows.
+A full ground chain deals 6.3 slashes' worth in about 1.2 seconds against the Warp Knight's 3.6 in about 0.75, a little more per second before any shard.
+
+The chain is his own:
+
+- The 1st slash is the step cut (`atk1`), slowed and ending in his planted guard.
+- The 2nd slash is Prism Thrust (`prismThrust`), reaching 44 pixels, and lodges a shard in every foe it strikes.
+- The 3rd slash is Shatterfall (`shatterfall`): four prism motes gather on the raised blade through the wind-up, and the cut into the floor raises the floor ring, dust and rubble and shatters every shard nearby.
+- The warp strike lodges a shard in each foe it strikes, and so does a parry in the attacker.
+- Tiers I and II (Prism Crescent, Prism Spires) lodge a shard in each foe they reach; tiers III and IV (Shatter Rift, Crystal Nova) shatter the shards of every foe they reach.
+
+His strike clips are sampled from the native clips (`game/drill/prism/clips.ts`) so the hit lands on the same frame share.
+His idle, landing and brake are baked from his own planted poses (`constants/drill/prismPoses.ts`): lower in the hips, the feet wider and the sword held forward and low in both hands; his run, guard and parry are Kael's dropped a pixel or more into the hips.
+The jumps, dashes, warp and tiers keep Kael's clips.
+The cut-in shows the Warp Knight's portrait, since the job has no portrait of its own yet.
+
 ### Prism shards
 
 A per-foe stack, `k_prism`, at most 3 per foe.
@@ -88,7 +129,7 @@ Any finisher of the ground string shatters them: Shatterfall, and Keen Edge's ho
 On the finisher's hit frame every foe within 56 pixels of the impact point (22 pixels ahead of Kael, at his feet) loses all its shards and takes 0.55 times attack damage per shard in one hit of his attacks, which can crit.
 Each shard bursts with a white flash, 4 to 6 prism flecks and a light that falls away over 0.25 seconds, and each foe rings once with a high glassy tone.
 
-### The string
+### The string (native kit)
 
 The step cut and the rising backhand are unchanged.
 Skills that replace blows keep their place and win over the job: Reaping Sweep (level 5) and Phase Cut as the 3rd blow, the hop cleave and Skybreaker as the finisher.
@@ -123,7 +164,8 @@ The beams are added in `castKaelUltimate` (`game/ultimate/castUltimate.ts`), so 
 
 ### Controls
 
-The Attack and Guard lines on the Controls screen and the touch controller say what the shards do (`constants/prismControls.ts`); every other line is Kael's own.
+On the drill engine the Attack and Guard lines come from his drill profile's `text` and say what the shards do and that his guard holds better; every other line is the Warp Knight's.
+In the native kit they come from `constants/prismControls.ts`.
 
 ### Co-op
 

@@ -211,8 +211,9 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **Class advancement.** A hero can grow a second job with its own look, its own end to the string and a new edge on their ultimate.
   Kael is the first: defeat Oakheart with him in a solo run and the Prism Knight opens on the hero screen.
   The Prism Knight wears a pale violet coat with a crystal pauldron and fights in prism light.
-  His third blow becomes Prism Thrust, a long lunge that lodges a prism shard in the foe, and his finisher becomes Shatterfall, an overhead cut into the floor that shatters every shard nearby for extra damage.
-  His warp, his parry's riposte and his Crystal Nova, which now also fires six prism beams, lodge shards too.
+  He plays on the same new controls as the Warp Knight, but he is a heavier knight: he runs, dashes and swings slower, hits about 1.75 times as hard with every slash, pushes and staggers foes, and takes about a third less damage with a guard that lets less through.
+  His second slash is Prism Thrust, a long lunge that lodges a prism shard in the foe, and his third is Shatterfall, an overhead cut into the floor that shatters every shard nearby for extra damage.
+  His warp strike, his parries and his first two charged tiers lodge shards too, and his last two tiers shatter them.
   The Warp Knight, Kael's own job, plays as before, and co-op rooms play every hero's own job.
 - **Stage hazards and pits.** Lava vents, falling icicles, wind gusts, poison pools, ink tides, mud vents, grave hands and rift tears, each warned before it strikes.
   Falling into a pit costs some HP and sets you back on firm ground, and foes knocked into one are gone.

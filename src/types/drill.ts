@@ -22,6 +22,12 @@ export interface DrillStrikePoses {
   settle: number;
 }
 
+export interface DrillForce {
+  push: number;
+  stagger: number;
+  heavy: boolean;
+}
+
 export interface DrillStrike {
   hit: number;
   duration: number;
@@ -31,6 +37,7 @@ export interface DrillStrike {
   next: DrillStrikeId | null;
   damage: number;
   finisher: boolean;
+  force?: DrillForce;
   poses?: DrillStrikePoses;
   arc: Omit<SlashShape, "R">;
 }
@@ -186,6 +193,7 @@ export interface DrillProfile {
   clips?: Partial<DrillClips>;
   art?: EffectHero;
   hooks?: DrillHooks;
+  jobs?: Readonly<Record<string, DrillProfile>>;
 }
 
 export interface DrillInput {
