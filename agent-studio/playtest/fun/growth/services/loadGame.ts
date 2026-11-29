@@ -1,6 +1,18 @@
 import { pathToFileURL } from "node:url";
 import { GAME_MODULES } from "../constants";
-import type { BigFoeCall, BigFoeKind, Game, Random, ResonanceRules, StageDef, StageMods } from "../types/game";
+import type {
+  BigFightKind,
+  BigFoeCall,
+  BigFoeKind,
+  Game,
+  Random,
+  ResonanceRules,
+  ShardDrop,
+  SideRules,
+  StageDef,
+  StageMods,
+  SwarmRules,
+} from "../types/game";
 
 type Fn = (...args: never[]) => unknown;
 
@@ -33,19 +45,28 @@ export async function loadGame(bundleFile: string): Promise<Game> {
     loaded.ranks,
     "resonanceRanks",
   );
-  const sideStyle = value<Record<string, { eliteEvery: number }>>(loaded.defense, "SIDE_STYLE");
+  const sideStyle = value<Record<string, SideRules>>(loaded.defense, "SIDE_STYLE");
   const charge = value<{ damage: number }>(loaded.growth, "CHARGE_RANK");
+  const enemies = value<Record<string, { name: string } | undefined>>(loaded.enemies, "ENEMIES");
+  const expectedDamage = fn<(level: number) => number>(loaded.stageArc, "expectedDamage");
+  const heroDpsAtLevel1 = value<number>(loaded.arc, "HERO_DPS_AT_LEVEL_1");
 
   return {
     heroes: value(loaded.roster, "CHARACTERS"),
     stageOrder: value(loaded.graph, "STAGE_ORDER"),
+    stageTier: value(loaded.graph, "STAGE_TIER"),
     stages: value(loaded.stages, "STAGES"),
+    foeName: (foe) => enemies[foe]?.name ?? foe,
+    shardDrop: value<ShardDrop>(loaded.vitals, "SHARD_DROP"),
     defense: {
       seconds: value(loaded.defense, "DEFENSE_SECONDS"),
       calls: value<readonly BigFoeCall[]>(loaded.defense, "BIG_FOE_CALLS"),
-      xpSeconds: value<Record<BigFoeKind, number>>(loaded.defense, "BIG_FOE_XP_SECONDS"),
-      eliteEveryBySide: Object.fromEntries(Object.entries(sideStyle).map(([side, style]) => [side, style.eliteEvery])),
+      xpShare: value<Record<BigFoeKind, number>>(loaded.defense, "BIG_FOE_XP_SHARE"),
+      swarm: value<SwarmRules>(loaded.defense, "SWARM"),
+      bigFightPace: value(loaded.defense, "BIG_FIGHT_PACE"),
+      sides: sideStyle,
       eliteChestEvery: value<{ eliteEvery: number }>(loaded.defense, "STAGE_CHEST").eliteEvery,
+      timeToKill: value<Record<BigFightKind, number>>(loaded.arc, "TIME_TO_KILL"),
     },
     flyerToughness: value(loaded.arc, "FLYER_TOUGHNESS"),
     maxLevel: value(loaded.growth, "MAX_LEVEL"),
@@ -66,10 +87,16 @@ export async function loadGame(bundleFile: string): Promise<Game> {
     boons: value(loaded.boons, "BOONS"),
     random: (seed) => new Rng(seed),
     stageMods: (stage) => stageModsOf(stage, false),
+    secondsAt: fn(loaded.clock, "secondsAt"),
     levelAtSecond: fn(loaded.clock, "levelAtSecond"),
     foesPerSecond: fn(loaded.clock, "foesPerSecond"),
+    aliveCap: fn(loaded.clock, "aliveCap"),
+    packSize: fn(loaded.clock, "packSize"),
     frontAt: fn(loaded.clock, "frontAt"),
-    xpToReach: fn(loaded.progression, "xpToReach"),
+    xpToReach: (level) => fn<(level: number, arena: boolean) => number>(loaded.progression, "xpToReach")(level, false),
+    bandXp: fn(loaded.stageArc, "bandXp"),
+    bigFoeHp: fn(loaded.stageArc, "bigFoeHp"),
+    bandDps: (level) => heroDpsAtLevel1 * expectedDamage(level),
     ladderChoices: fn(loaded.ladder, "ladderChoices"),
     ladderHp: fn(loaded.stageArc, "ladderHp"),
     flies: (foe) => kindOf(foe).flies === true,

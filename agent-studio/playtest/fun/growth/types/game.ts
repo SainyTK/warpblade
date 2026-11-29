@@ -83,6 +83,7 @@ export interface MiniBoss {
 
 export interface StageDef {
   id: string;
+  name: string;
   boss: string;
   hazard?: unknown;
   mini: MiniBoss;
@@ -101,12 +102,29 @@ export interface Front {
   sides: readonly string[];
 }
 
+export type BigFightKind = Exclude<BigFoeKind, "elite">;
+
+export interface SwarmRules {
+  at: number;
+  cap: number;
+  xpShare: number;
+  sides: readonly string[];
+}
+
+export interface SideRules {
+  eliteEvery: number;
+  packScale: number;
+}
+
 export interface DefenseRules {
   seconds: number;
   calls: readonly BigFoeCall[];
-  xpSeconds: Readonly<Record<BigFoeKind, number>>;
-  eliteEveryBySide: Readonly<Record<string, number>>;
+  xpShare: Readonly<Record<BigFoeKind, number>>;
+  swarm: SwarmRules;
+  bigFightPace: number;
+  sides: Readonly<Record<string, SideRules>>;
   eliteChestEvery: number;
+  timeToKill: Readonly<Record<BigFightKind, number>>;
 }
 
 export interface ResonanceRules {
@@ -163,10 +181,18 @@ export interface GrowthRules {
   fusionRank: number;
 }
 
+export interface ShardDrop {
+  eliteChance: number;
+  minionChance: number;
+}
+
 export interface Game {
   heroes: readonly HeroDef[];
   stageOrder: readonly string[];
+  stageTier: Readonly<Record<string, number>>;
   stages: Readonly<Record<string, StageDef>>;
+  foeName(foe: string): string;
+  shardDrop: ShardDrop;
   defense: DefenseRules;
   flyerToughness: number;
   maxLevel: number;
@@ -175,10 +201,16 @@ export interface Game {
   boons: readonly unknown[];
   random(seed: number): Random;
   stageMods(stage: StageDef): StageMods;
+  secondsAt(share: number): number;
   levelAtSecond(seconds: number): number;
   foesPerSecond(seconds: number): number;
+  aliveCap(seconds: number): number;
+  packSize(seconds: number): number;
   frontAt(seconds: number): Front;
   xpToReach(level: number): number;
+  bandXp(from: number, to: number): number;
+  bigFoeHp(level: number, kind: BigFightKind, mods: StageMods): number;
+  bandDps(level: number): number;
   ladderChoices(
     ladder: readonly LadderFoe[],
     level: number,

@@ -12,7 +12,7 @@ export function runWorker<Input, Output>(entry: URL, input: Input): Promise<Outp
       if (result) {
         resolve(result.value);
       } else {
-        reject(new Error(`the growth worker exited with code ${code} and no readings`));
+        reject(new Error(`the worker exited with code ${code} and no result`));
       }
     });
   });

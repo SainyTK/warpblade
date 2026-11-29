@@ -14,6 +14,7 @@ export function quietField(session: Session): Promise<void> {
       }
       defense.packIn = Number.POSITIVE_INFINITY;
       defense.bigFoeCall = Number.MAX_SAFE_INTEGER;
+      defense.swarm = "poured";
       game.enemies = [];
       game.fx = game.fx.filter((effect) => !effect.rift);
     },

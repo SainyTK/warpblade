@@ -72,7 +72,7 @@ A Fusion's name stays ??? on cards and in the Codex until the player has made it
 - The shard counts live in `progress`, so each player in a room keeps their own.
 
 Tuning: in a crystal defense the sure shards come from the mini boss and the boss on the clock.
-The rest come from elites: the elite called at 1:35, every third foe from the East (`SIDE_STYLE`), and every foe at the stage's own elite rate (`eliteEvery` in its modifiers), so stages with more elites give more shards.
+The rest come from elites: the elite called at 16% of the stage (0:48), every third foe from the East (`SIDE_STYLE`), and every foe at the stage's own elite rate (`eliteEvery` in its modifiers), so stages with more elites give more shards.
 
 ## Pacts: drain and regeneration
 
@@ -117,9 +117,12 @@ Rules:
 - 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt halves them.
 - The HUD shows the bar and the multiplier.
 
-## Stage arc: crystal defense, level 1 to 99 in 10 minutes
+## Stage arc: crystal defense, level 1 to 99 in 5 minutes
 
-Owner decision of 28 November 2026: a stage is a defense of the Warp crystal at its center for 10 minutes (`DEFENSE_SECONDS`), replacing the road of areas, packs, rooms and Rift Surges.
+Owner decision of 28 November 2026: a stage is a defense of the Warp crystal at its center, replacing the road of areas, packs, rooms and Rift Surges.
+Since 29 November 2026 it lasts 5 minutes (`DEFENSE_SECONDS`, 300), with the same foes as the first 10 minute stage coming twice as fast.
+Every clock anchor is a share of the stage, from 0 at the start to 1 when the clock runs out (`shareAt` and `secondsAt` in `src/utils/defenseClock.ts`), so the stage length is one number.
+Times below give the share and the clock time at 5 minutes.
 The level, skill points, skills and run stats reset when a stage starts.
 The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defenseClock.ts`; the run is `src/game/adventure/`.
 
@@ -127,8 +130,9 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 1200 HP, plus 15% per stage tier above the first (`CRYSTAL`).
-The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing.
+The crystal stands at the center with 1500 HP, plus 15% per stage tier above the first (`CRYSTAL`).
+The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing and no stage boss on the field.
+While the stage boss stands the fight goes on past 0:00, and its enrage timer still applies.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
@@ -136,36 +140,55 @@ Its blows land on the crystal at 35% of their damage to a hero, at most once a s
 
 ### The clock
 
-The clock drives the level band, the spawn rate and the sides:
+The clock drives the level band, the spawn rate and the sides.
+The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `ALIVE_CAP_BY_SHARE` and `PACK_SIZE_BY_SHARE`; the table reads them at the level band's anchors and the rate's:
 
-| Seconds | Level band | Foes a second | Most foes alive | Pack size |
-| --- | --- | --- | --- | --- |
-| 0 | 1 | 0.55 | 12 | 2 |
-| 90 | 15 | 0.75 to 0.3 | 14 | 2.5 |
-| 270 | 44 | 0.42 | 18 | 3.2 |
-| 480 | 80 | 0.55 | 22 | 4.1 |
-| 600 | 99 | 0.7 | 26 | 5 |
+| Share | Clock | Level band | Foes a hundredth | Foes a second | Most foes alive | Pack size |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0% | 0:00 | 1 | 3.3 | 1.1 | 17 | 2 |
+| 6% | 0:18 | 14 | 4.5 | 1.5 | 18 | 2.2 |
+| 7% | 0:21 | 16 | 1.8 | 0.6 | 18 | 2.2 |
+| 10% | 0:30 | 22 | 1.9 | 0.62 | 19 | 2.3 |
+| 25% | 1:15 | 42 | 2.1 | 0.71 | 21 | 2.8 |
+| 45% | 2:15 | 60 | 2.52 | 0.84 | 25 | 3.3 |
+| 70% | 3:30 | 78 | 3.1 | 1.03 | 30 | 3.9 |
+| 80% | 4:00 | 85 | 3.3 | 1.1 | 32 | 4.2 |
+| 85% | 4:15 | 89 | 3.5 | 1.17 | 33 | 4.4 |
+| 100% | 5:00 | 99 | 4.2 | 1.4 | 36 | 5 |
 
 Values between the anchors are linear.
-The rate drops at 90 s because step-2 foes take 20 hits.
+The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
+It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 15, take 20 hits.
+The level band is concave: it rises fast early and slows toward the top, since each level costs 8% more experience than the last ("Experience and cards").
+While a mini boss or the stage boss stands, packs come at half the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
 
 Fronts (`FRONTS`):
 
 | From | Sides | Rule |
 | --- | --- | --- |
-| 0:00 | West | one side |
-| 1:30 | West, East | one open at a time, swapping every 30 s, announced 4 s ahead |
-| 3:30 | West, East, Sky | two open at a time, swapping every 25 s |
-| 6:00 | all four | all open; every 20 s one side surges and takes 60% of the packs |
+| 0% (0:00) | West | one side |
+| 15% (0:45) | West, East | one open at a time, swapping every 5% (15 s), announced 4 s ahead |
+| 35% (1:45) | West, East, Sky | two open at a time, swapping every 4.2% (12.5 s) |
+| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges and takes 60% of the packs |
 
 Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from the ..." banner, and the West and East edge chevrons blink for a side about to open.
 
 Each side sends a different kind of pack (`SIDE_STYLE`): the West 1.5 times the pack size from one ladder step back, the East two thirds of the size from the newest steps with every third foe an elite, the Sky flyers through rifts 110 to 260 px from the crystal, and Below walkers through rifts 70 to 150 px from it.
 On top of that, every `eliteEvery` foe over the run is an elite (18, or the stage twist's own).
 
-Big foes come at fixed times (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 1:35, the mini boss at 4:15 and the stage boss at 7:30.
+### The swarm
+
+At 70% (3:30) the rifts tear open (`SWARM`): a "The rifts tear open" banner, a screen shake and a roar.
+Packs of the ladder's older, weaker foes, two steps back, pour in from the West and East edges every 0.12 s until 48 foes stand (x1.5 in a room).
+The packs keep their side's size and elites, and the normal packs wait while the swarm pours.
+Every rift is at an edge, so the swarm has to cross the field to reach the crystal.
+The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
+Once 48 stand, spawning returns to the clock's packs.
+The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
+
+Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.
-When the stage boss falls, after its finale card, or when the clock runs out, the field clears and the stage counts as cleared; no cards open after the boss, and The Unblinking no longer appears.
+When the stage boss falls, after its finale card, or when the clock runs out with no stage boss on the field, the field clears and the stage counts as cleared; no cards open after the boss, and The Unblinking no longer appears.
 
 ### Revives
 
@@ -175,12 +198,16 @@ Falls count per player in co-op.
 
 ### Experience and cards
 
-Each pack carries the experience from the level band at the end of the last pack to the band at the time the next pack is due, `xpToReach(to) - xpToReach(from)`, shared by `xpBudget` over its foes by weight.
+In a stage each level costs 8% more experience than the last: `XP_CURVE` is `15 x 1.08^(level - 1)`, rounded, so level 1 costs 15, level 50 costs 651 and level 98 costs 26,194.
+The wave arena keeps its linear curve, `15 + 10 x (level - 1)` (`ARENA_XP_CURVE`); `xpToNext(level, arena)` in `src/utils/progression.ts` picks the curve.
+Each pack carries the experience from the level band at the end of the last pack to the band at the time the next pack is due (`bandXp` in `src/utils/stageArc.ts`).
+`xpBudget` shares it over the pack's foes in proportion to their strength (`foeStrength`: the hits a hero on the band needs to fell the foe), so elites and foes from newer ladder steps give more.
 A hero who kills everything follows the level band; foes left alive leave the hero behind it.
-A big foe adds the experience of 12 (elite), 25 (mini boss) or 40 (boss) seconds of the clock.
+A big foe adds the band's experience over a share of the clock (`BIG_FOE_XP_SHARE`): 2% (6 s) for an elite, 4.2% (12.5 s) for the mini boss and 6.7% (20 s) for the boss.
+The swarm adds 5% of the clock's experience on top ("The swarm").
 Summoned adds give a tenth of a level each times their share (`FOE_BAND.summonXpOfLevel`).
 Cards open 0.35 s after a level up that gives a point (`PICK_DELAY_SECONDS`), and after a big foe falls.
-The level clock runs about 6 s a level, so the picks of `PICK_LEVELS` come about every 25 s ("Pick budget").
+The picks of `PICK_LEVELS` fall at even steps of the clock, about one every 11 s ("Pick budget").
 A level up that gives a pick shows the "Level N" banner, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
 
 ### Co-op
@@ -203,14 +230,16 @@ On 29 November 2026 each anchor was multiplied by the growth model's measured po
 A well-planned build faces about the same difficulty as before, and a random build falls further behind.
 
 - Minion HP is fixed per foe type for the whole run (owner rule, 28 November 2026): each stage has a ladder of foe types (`StageDef.ladder`) on 8 steps (`LADDER_RUNGS`: levels 1, 15, 26, 38, 48, 53, 62, 78).
-  A foe's HP = its step's hits x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
+  A foe's HP = its step's hits x 0.5 (`PACK_HITS`) x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
+  Pack foes take half their step's hits because a stage brings all its foes in 5 minutes.
   Step 1 foes always have 10 HP (5 for flyers), so one level-1 hit kills them on every stage and in co-op.
   Steps sit where crowd damage grows about 3 to 5 times, so a type falls from its step's hits to a few hits by the next step, when a tougher type takes over.
   Spawns pick from the newest three steps open at the current level, weighted 4, 2 and 1 (`src/utils/ladder.ts`).
   Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 45, x5.8 at 55, x0.97 at 80 and x0.36 at 99: crowd clearing jumps around level 50 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
-- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 170, boss 150) x the stage's HP multiplier.
+- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 170, boss 450) x the stage's HP multiplier.
+  The stage boss had 150 until 29 November 2026; its three times the HP holds it for a real fight in the 5 minute stage, and later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
 - Damage = `1 + 0.015 x (level - 1)` (x2.47 at 99) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 98`, through the existing aggression scaling.
@@ -311,6 +340,21 @@ Wave arena, skilled bot:
 | Brynn | cleared wave 30 | fell at wave 20 |
 | Cerise | reached wave 25 at the limit | reached wave 25 at the limit |
 
+### Tuning record (5 minute stage, 29 November 2026)
+
+Measured on 29 November 2026 with the playtest harness, one run each, with a scenario that samples the crystal every 10 s.
+
+| Stage | Bot | Result |
+| --- | --- | --- |
+| Sunlit Ruins | Skilled Cerise | cleared at 4:55 with 516 of 1,500 crystal HP, the boss killed in about 66 s |
+| Sunlit Ruins | Skilled Kael | crystal held at 539 HP, the boss at 39% when the run limit stopped the run in overtime |
+| Sunlit Ruins | Skilled Brynn | crystal lost as the boss arrived |
+| Sunlit Ruins | Mash Kael | crystal lost during the swarm |
+| Storm Marsh | Skilled Kael | crystal lost at 3:05 |
+
+Before the mini boss moved to 30% (1:30), every bot lost the crystal during the mini boss fight.
+The concave band had put the crowd toughness peak (level 55) on top of it.
+
 ## Experience and picks
 
 - In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
@@ -323,17 +367,18 @@ Wave arena, skilled bot:
 ## Pick budget
 
 One stage runs from level 1 to 99 (`docs/pick-pacing.md`).
-A pick comes only at the hero levels in `PICK_LEVELS` (`src/constants/growth.ts`, read by `picksAtLevel` in `src/utils/cardSupply.ts`): 2, 4, 7 and 10, then every 4 levels from 14 to 98.
-That is 26 picks over a stage, about one every 25 seconds.
+A stage gives 26 picks (`STAGE_PICKS` in `src/constants/growth.ts`), at the hero levels the band reaches at even steps of the clock (`PICK_LEVELS` in `src/utils/cardSupply.ts`, read by `picksAtLevel`): 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97.
+That is about one every 11 seconds of a 5 minute stage.
+Earlier on 29 November 2026, in the 10 minute stage, the levels were 2, 4, 7 and 10, then every 4 levels from 14 to 98, about one every 25 seconds.
 Until 29 November 2026 a pick came every level up to 30, then every second level, plus milestones at 50, 75 and 99: 66 picks, which the owner found spammy, with choices that did not matter.
 
 | Levels | Picks | Open slots | What the cards offer |
 | --- | --- | --- | --- |
-| 2 to 15 | 5 | 4, 5th at 15 | new skills, then their ranks |
-| 16 to 30 | 4 | 5, 6th at 30 | a new skill per slot opened, ranks |
+| 2 to 15 | 1 | 4, 5th at 15 | new skills, then their ranks |
+| 16 to 30 | 3 | 5, 6th at 30 | a new skill per slot opened, ranks |
 | 31 to 50 | 5 | 6, 7th at 45 | a new skill per slot opened, ranks |
-| 51 to 79 | 7 | 7, 8th at 60 | a new skill per slot opened, ranks |
-| 80 to 99 | 5 | 8 | ranks, charge ranks, attunements |
+| 51 to 79 | 10 | 7, 8th at 60 | a new skill per slot opened, ranks |
+| 80 to 99 | 7 | 8 | ranks, charge ranks, attunements |
 | Total | 26 | | |
 
 Charge ranks and attunements can be dealt at any level, by weight.
@@ -398,7 +443,7 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 ## Chests
 
 - In the wave arena, dropped by every elite, each mini boss and the wave 20 boss.
-- In a stage, the elite called at 1:35 and the mini boss always drop one; any other elite drops one only every third elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
+- In a stage, the elite called at 16% (0:48) and the mini boss always drop one; any other elite drops one only every third elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
   With a chest from every elite, a stage gave about 45 chests and about 50 random ranks, which filled every held skill by about 7:15, so the picks did not matter.
   With every third elite a stage gives about 17 chests, and a planned build fills up near level 95.
 - Touching the chest opens it.

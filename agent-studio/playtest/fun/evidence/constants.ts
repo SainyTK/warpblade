@@ -25,10 +25,10 @@ export const BUILDS: Readonly<Record<string, string>> = {
 
 export const BOSS_LEVEL = 80;
 export const BOSS_SHARDS = { hearts: 12, manas: 6 } as const;
-export const BOSS_SECTION = 8;
-export const SIEGE_LEVEL = 60;
+export const BOSS_SECTION = 4;
+export const SIEGE_LEVEL = 70;
 export const SIEGE_SHARDS = { hearts: 8, manas: 4 } as const;
-export const SIEGE_SECTION = 7;
+export const SIEGE_SECTION = 4;
 export const SIEGE_FOES = 6;
 
 export const BOT_TICK_MS = 50;

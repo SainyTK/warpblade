@@ -1,4 +1,4 @@
-import type { SkillRole } from "./game";
+import type { BigFoeKind, SkillRole } from "./game";
 
 export type CardPolicy = "random" | "planned" | "strongest";
 
@@ -14,7 +14,33 @@ export interface Chest {
   least: number;
 }
 
-export type StepKind = "field" | "elite" | "mini" | "boss";
+export type StepKind = "field" | "swarm" | BigFoeKind;
+
+export interface CalledFoe {
+  kind: BigFoeKind;
+  due: number;
+  at: number;
+  end: number;
+  xp: number;
+}
+
+export interface SwarmBurst {
+  at: number;
+  foes: number;
+  elites: number;
+  xp: number;
+}
+
+export interface DefenseTimeline {
+  end: number;
+  called: readonly CalledFoe[];
+  swarm: SwarmBurst;
+}
+
+export interface FoeFlow {
+  foes: number;
+  elites: number;
+}
 
 export interface StageStep {
   kind: StepKind;
@@ -24,12 +50,15 @@ export interface StageStep {
   seconds: number;
   chests: readonly Chest[];
   foes: readonly string[];
+  flow: FoeFlow;
   bigFoe: string | null;
 }
 
 export interface StagePlan {
   id: string;
   parSeconds: number;
+  called: readonly CalledFoe[];
+  swarm: SwarmBurst;
   hazard: boolean;
   steps: readonly StageStep[];
   sides: readonly { id: string; seconds: number }[];

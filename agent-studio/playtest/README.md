@@ -65,11 +65,11 @@ Each check has `name`, `ok`, and when they apply `hero`, `skipped` and `detail`.
 npm run -s playtest -- bot [--hero <id>|all] [--runs N] [--policy mash|skilled] [--max-minutes M] [--start-stage <id> | --start-wave N [--start-level L]] [--root <dir>] [--out <file>]
 ```
 
-A playtest session plays the wave arena unless `--start-stage` names a stage (for example `prologue`, the Sunlit Ruins), which plays that stage's 10 minute crystal defense from level 1.
+A playtest session plays the wave arena unless `--start-stage` names a stage (for example `prologue`, the Sunlit Ruins), which plays that stage's 5 minute crystal defense from level 1.
 `--start-wave` starts the wave arena at a later wave and `--start-level` at a higher level.
 
 An autopilot plays whole runs with real keys, one decision every 50 ms of game time, until the run ends or the time limit is reached.
-In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls or the clock reaches 0:00.
+In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls, or when the clock reaches 0:00 with no boss standing.
 Each run starts from the start menu in a fresh session.
 
 `mash` walks to the nearest foe and mashes J, and takes the first card of every skill pick.
@@ -141,18 +141,26 @@ Measurement sessions start with drawing turned off (`?paint=off`), except the ev
 Every job plays the crystal defense:
 
 - `presses` starts each hero at 0:00 and stops the spawner and the big foe calls, so no foe disturbs the press trials.
-- `bossFights` plays each sampled stage's mini boss and boss fight with the skilled bot (and the mash bot for M6.1). Each fight starts at the minute before its call (`?section=5` for the mini boss, `?section=8` for the boss), raises the hero step by step to the level the clock and the skipped big foes give by then, spends the picks, opens the chests the elites would leave (the called elite always, other elites every `STAGE_CHEST.eliteEvery`th from `src/constants/defense.ts`) and grants the expected shards. The fight then plays out with foes still coming at the crystal; it is won when the big foe falls and lost when the clock clears the field or the crystal shatters.
+- `bossFights` plays each sampled stage's mini boss and boss fight with the skilled bot (and the mash bot for M6.1).
+  Each fight starts at the minute before its call (`?section=2` for the mini boss at 1:30, `?section=4` for the boss at 3:45 on the 5 minute clock), raises the hero step by step to the level the clock and the skipped big foes give by then, spends the picks, opens the chests the elites would leave (the called elite always, other elites every `STAGE_CHEST.eliteEvery`th from `src/constants/defense.ts`) and grants the expected shards.
+  The plan comes from the growth model's defense timeline (below), so the steps, chests and shards follow the same clock, swarm and big-fight pace.
+  The fight then plays out with foes still coming at the crystal; it is won when the big foe falls and lost when the crystal shatters, or for the mini boss when the clock clears the field first. The clock never clears the field while the stage boss stands.
 - `stageRun` plays a defense from 0:00 with the skilled bot kept at half HP or more and records every reward.
 - `growth` simulates defense runs outside the browser from the game's own clock, calls and card rules.
+  Its defense timeline reads every clock anchor as a share of `DEFENSE_SECONDS` through the game's `defenseClock` helpers.
+  The elite, mini boss and boss come at their `BIG_FOE_CALLS` shares, each paying `BIG_FOE_XP_SHARE` of the band's experience; the boss waits for the mini boss to fall, and the stage ends when the boss falls, or at the clock's end when the boss never came.
+  A mini boss or boss falls when the level band's damage (`HERO_DPS_AT_LEVEL_1` times `expectedDamage`, rising with the clock) has dealt its `bigFoeHp`, and packs come at `BIG_FIGHT_PACE` while it stands.
+  At `SWARM.at` the rifts tear open: the swarm brings the foes from the alive cap up to `SWARM.cap` from its two sides and `SWARM.xpShare` of the band's experience.
+  Levels follow the stage's experience curve (`xpToReach`), and elites from the field and the swarm leave chests on the stage rules.
   It builds the game's own modules (`dealCards`, the stage pick schedule in `picksBetween`, `rollChest`, `readyEvolutions`, `STAGE_CHEST` and the rest) into one bundle and plays each sampled hero's runs with up to three card pickers, as the measures need them.
   `random` takes a random card from every pick.
   `planned` plays like a sensible player: it takes cards that make an evolution ready, then ranks for a skill and its evolution partner, new partners of held skills, new skills that cover a role the stage needs (`crowd`, `boss` and `survival`, plus `air` when the stage has flyers), ranks for its core of four skills, and cards that cross a resonance threshold or open a fusion; among new skills it leans to elements still below the fusion threshold, and a boon comes last.
   `strongest` takes the card that raises the model's damage per second most.
   Runs with the same seed play the same stage and the same clock under every picker, so pickers are compared run by run.
-  The job folder gets `runs.json` (every run under each picker), `stages.json`, `novelty.json`, `summary.json` and, when M7.4 is measured, `policies.json`.
+  The job folder gets `runs.json` (every run under each picker), `stages.json` (each stage's calls with their due and actual times and fight ends, its swarm, its length and levels), `novelty.json`, `summary.json` and, when M7.4 is measured, `policies.json`.
   `policies.json` has, per hero and for `all`, each picker's damage per second at hero levels 15, 44, 80 and 99 and at the boss call (`low` and `high` are the 10th and 90th percentiles, with the `median`), its evolutions (`median`, `mean`, `anyShare` of runs with at least one), the median picks that dealt a boon (`boonPicks`) and took one (`boonsTaken`), and `overRandom`: the median over paired runs of the planned and strongest pickers' power over the random picker's.
   To compare the pickers for every hero, measure M7.4 alone with the picks `[{ "id": "M7.4", "sample": { "heroes": ["aldric", "brynn", "calder", "cerise", "kael", "saya", "vesper", "yun", "zafir"], "stages": [], "runs": 100 } }]`; it takes a few seconds.
-- `evidence` films the start at the crystal, a fight, the level-up cards, the crystal under siege at 6:00, the boss arriving and fighting at 7:30, and the result screen after the defense ends.
+- `evidence` films the start at the crystal, a fight, the level-up cards, the crystal under siege from 3:00, when foes come from all four sides, the boss arriving at 3:45 and fighting, and the result screen after the defense ends.
 
 The folder gets `jobs.json`, `measurement.json` (jobs, readings, evidence list and CPU use), `readings.json`, `jobs.log` and one folder per job.
 
@@ -234,8 +242,9 @@ npm run -s playtest -- scenario /tmp/patch-12/kael.ts --hero kael
 
 ## Reaching later content
 
-A stage is a 10-minute defense of the Warp crystal at the field's center.
-`start: { stage, section, level }` begins the defense at minute `section` (section 1 is 0:00, section 5 is 4:00) at that level; big foe calls before that minute are skipped, so section 5 reaches the mini boss call at 4:15 and section 8 the boss call at 7:30.
+A stage is a 5-minute defense of the Warp crystal at the field's center (`DEFENSE_SECONDS` in `src/constants/defense.ts`); every clock anchor there is a share of it.
+The elite comes at 0:48, the mini boss at 1:30, all four sides open at 3:00, the rifts tear open at 3:30 and the boss comes at 3:45; the stage clears when the boss falls, and at 5:00 only when no boss stands.
+`start: { stage, section, level }` begins the defense at minute `section` (section 1 is 0:00, section 4 is 3:00) at that level; big foe calls before that minute are skipped, so section 2 reaches the mini boss call at 1:30 and section 4 the boss call at 3:45, with the swarm on the way.
 The level is not raised to the clock's level band by itself, so pass a `level` that fits the minute.
 `jumpToWave(n)` reaches later waves of the wave mode through real play, which is slow for deep waves and can fail when the bot falls.
 For anything else, a scenario can read state with `evaluate` to wait for the right moment; `/src/game/adventure/defense.ts` holds the run (`defense.elapsed`, `defense.crystal`, `defense.bigFoes`).

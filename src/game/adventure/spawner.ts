@@ -175,13 +175,10 @@ const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 
 const packSizeFor = (run: Defense, side: DefenseSide): number =>
   Math.max(1, Math.round(packSize(run.elapsed) * SIDE_STYLE[side].packScale));
 
-/** the rifts tear open: every side at once, and packs pour in until the field holds the swarm's cap */
+/** the rifts tear open at both edges, and packs pour in until the field holds the swarm's cap */
 function tearOpen(run: Defense): void {
   const from = levelAtShare(SWARM.at);
   run.swarm = { xpLeft: bandXp(from, levelAtShare(SWARM.at + SWARM.xpShare)), pourIn: 0 };
-  run.fronts.open = [...SWARM.sides];
-  run.fronts.next = null;
-  run.fronts.surging = null;
   showBanner(SWARM.banner, SWARM_BANNER);
   shake(SWARM_SHAKE.time, SWARM_SHAKE.amp);
   sfx.bossRoar();

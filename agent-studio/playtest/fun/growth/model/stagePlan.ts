@@ -5,14 +5,16 @@ import {
   FIELD_STEP_SECONDS,
   HIGHEST_WAVE,
 } from "../constants";
-import type { BigFoeCall, Game, SkillRole, StageDef, StageMods } from "../types/game";
-import type { Chest, StagePlan, StageStep } from "../types/model";
+import type { Game, SkillRole, StageDef, StageMods } from "../types/game";
+import type { CalledFoe, Chest, DefenseTimeline, StagePlan, StageStep } from "../types/model";
+import { defenseTimeline, foeFlow } from "./defenseTimeline";
 import { fieldFoeHp } from "./fieldFoeHp";
 
 interface PlanContext {
   game: Game;
   stage: StageDef;
   mods: StageMods;
+  timeline: DefenseTimeline;
   bonusXp: number;
   elites: number;
   elitesOpened: number;
@@ -39,36 +41,46 @@ function fieldFoes(context: PlanContext, level: number): string[] {
   return [...new Set([...walkers, ...flyers].map((choice) => choice.foe))];
 }
 
-function elitesIn(context: PlanContext, from: number, to: number): number {
-  const { game, mods } = context;
-  const eastEvery = game.defense.eliteEveryBySide.east ?? 0;
-  let elites = 0;
-  for (let second = from; second < to; second++) {
-    const foes = game.foesPerSecond(second) * mods.crowd;
-    const sides = game.frontAt(second).sides;
-    const east = sides.includes("east") && eastEvery > 0 ? foes / sides.length / eastEvery : 0;
-    elites += foes / mods.eliteEvery + east;
-  }
-  return elites;
+function chestsFor(context: PlanContext, elites: number, level: number): Chest[] {
+  context.elites += elites;
+  const opened = Math.floor(context.elites / context.game.defense.eliteChestEvery) - context.elitesOpened;
+  context.elitesOpened += opened;
+  const wave = waveFor(context.game, level);
+  return Array.from({ length: opened }, () => ({ level, wave, least: ELITE_CHEST_LEAST }));
 }
 
 function fieldStep(context: PlanContext, at: number, until: number): StageStep {
   const from = levelAt(context, at);
   const to = levelAt(context, until);
-  context.elites += elitesIn(context, at, until);
-  const opened = Math.floor(context.elites / context.game.defense.eliteChestEvery) - context.elitesOpened;
-  context.elitesOpened += opened;
-  const wave = waveFor(context.game, to);
-  const chests: Chest[] = Array.from({ length: opened }, () => ({ level: to, wave, least: ELITE_CHEST_LEAST }));
-  return { kind: "field", at, from, to, seconds: until - at, chests, foes: fieldFoes(context, to), bigFoe: null };
+  const flow = foeFlow(context.game, context.mods, context.timeline, at, until);
+  const chests = chestsFor(context, flow.elites, to);
+  return { kind: "field", at, from, to, seconds: until - at, chests, foes: fieldFoes(context, to), flow, bigFoe: null };
 }
 
-function bigFoeStep(context: PlanContext, call: BigFoeCall): StageStep {
+function swarmStep(context: PlanContext): StageStep {
+  const { swarm } = context.timeline;
+  const from = levelAt(context, swarm.at);
+  context.bonusXp += swarm.xp;
+  const to = levelAt(context, swarm.at);
+  const chests = chestsFor(context, swarm.elites, to);
+  const flow = { foes: swarm.foes, elites: swarm.elites };
+  return {
+    kind: "swarm",
+    at: swarm.at,
+    from,
+    to,
+    seconds: 0,
+    chests,
+    foes: fieldFoes(context, from),
+    flow,
+    bigFoe: null,
+  };
+}
+
+function bigFoeStep(context: PlanContext, call: CalledFoe): StageStep {
   const { game, stage } = context;
   const from = levelAt(context, call.at);
-  context.bonusXp +=
-    game.xpToReach(game.levelAtSecond(call.at + game.defense.xpSeconds[call.kind])) -
-    game.xpToReach(game.levelAtSecond(call.at));
+  context.bonusXp += call.xp;
   const to = levelAt(context, call.at);
   const least = call.kind === "boss" ? BOSS_CHEST_LEAST : ELITE_CHEST_LEAST;
   const foe = call.kind === "boss" ? stage.boss : call.kind === "mini" ? stage.mini.base : null;
@@ -78,6 +90,7 @@ function bigFoeStep(context: PlanContext, call: BigFoeCall): StageStep {
       : call.kind === "mini"
         ? [stage.mini.base, ...stage.mini.adds]
         : fieldFoes(context, from);
+  const elite = call.kind === "elite" ? 1 : 0;
   return {
     kind: call.kind,
     at: call.at,
@@ -86,8 +99,19 @@ function bigFoeStep(context: PlanContext, call: BigFoeCall): StageStep {
     seconds: 0,
     chests: [{ level: to, wave: waveFor(game, to), least }],
     foes,
+    flow: { foes: elite, elites: elite },
     bigFoe: foe,
   };
+}
+
+function eventSteps(context: PlanContext, at: number, until: number): StageStep[] {
+  const { called, swarm } = context.timeline;
+  const inStep = (second: number): boolean => second >= at && second < until;
+  const events = [
+    ...called.filter((call) => inStep(call.at)).map((call) => ({ at: call.at, step: () => bigFoeStep(context, call) })),
+    ...(inStep(swarm.at) ? [{ at: swarm.at, step: () => swarmStep(context) }] : []),
+  ];
+  return events.sort((a, b) => a.at - b.at).map((event) => event.step());
 }
 
 function sideOpenings(game: Game): { id: string; seconds: number }[] {
@@ -110,15 +134,14 @@ function neededRoles(game: Game, stage: StageDef): SkillRole[] {
 export function planStage(game: Game, stageId: string): StagePlan {
   const stage = game.stages[stageId];
   const mods = game.stageMods(stage);
-  const context: PlanContext = { game, stage, mods, bonusXp: 0, elites: 0, elitesOpened: 0 };
-  const total = game.defense.seconds;
+  const timeline = defenseTimeline(game, mods);
+  const context: PlanContext = { game, stage, mods, timeline, bonusXp: 0, elites: 0, elitesOpened: 0 };
+  const total = timeline.end;
   const steps: StageStep[] = [];
   for (let at = 0; at < total; at += FIELD_STEP_SECONDS) {
     const until = Math.min(total, at + FIELD_STEP_SECONDS);
     steps.push(fieldStep(context, at, until));
-    for (const call of game.defense.calls.filter((entry) => entry.at >= at && entry.at < until)) {
-      steps.push(bigFoeStep(context, call));
-    }
+    steps.push(...eventSteps(context, at, until));
   }
   const openingActEnd = steps.findIndex((step) => step.kind === "elite");
   const bossStep = steps.findIndex((step) => step.kind === "boss");
@@ -130,6 +153,8 @@ export function planStage(game: Game, stageId: string): StagePlan {
   return {
     id: stageId,
     parSeconds: total,
+    called: timeline.called,
+    swarm: timeline.swarm,
     hazard: Boolean(stage.hazard),
     steps,
     sides: sideOpenings(game),

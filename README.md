@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://warpblade.sainytk.com"><img alt="Play in your browser" src="https://img.shields.io/badge/%E2%96%B6%20PLAY-warpblade.sainytk.com-7fe3ff?style=for-the-badge&labelColor=0c0a18"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/LICENSE-MIT-e0ac48?style=for-the-badge&labelColor=0c0a18"></a>
-  <img alt="10 minutes a stage" src="https://img.shields.io/badge/STAGE-10%20minutes-b4a8ff?style=for-the-badge&labelColor=0c0a18">
+  <img alt="5 minutes a stage" src="https://img.shields.io/badge/STAGE-5%20minutes-b4a8ff?style=for-the-badge&labelColor=0c0a18">
 </p>
 
 ---
@@ -31,9 +31,10 @@ Eight rifts have torn open across the land, each guarded by a lord that came thr
 
 ## Stages
 
-A run is one stage: hold the Warp crystal at its center for 10 minutes.
+A run is one stage: hold the Warp crystal at its center for 5 minutes.
 Choose a hero, then a stage: a new player has the Sunlit Ruins, and every stage you clear opens the next ones.
-Your level, skills and skill points start over with each stage, and you grow from level 1 to 99 over its 10 minutes.
+Your level, skills and skill points start over with each stage, and you grow from level 1 to 99 over its 5 minutes.
+Levels come fast early and slow toward the top, since each level costs more experience than the last.
 
 | Stage | Mini boss | Boss | Twist |
 | --- | --- | --- | --- |
@@ -54,17 +55,20 @@ Later stages are tougher: foe HP and damage rise by tier, from x1 in the Sunlit 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
 They turn on a hero who comes close, so the hero runs from side to side to meet them.
-The stage is cleared when its boss falls or the clock runs out with the crystal standing, and lost when the crystal shatters.
+The stage is cleared when its boss falls, or when the clock runs out with the crystal standing and no boss on the field, and lost when the crystal shatters.
+While the boss stands the fight goes on past 0:00.
 
 The clock sets how strong the foes are and how many come:
 
-- in the first minute and a half they come only from the West;
+- in the first 45 seconds they come only from the West;
 - then from the West or the East, one side at a time, with a warning before the side changes;
-- from minute three and a half, from two sides at once, and flyers from the Sky;
-- from minute six, from every side, with foes rising from Below near the crystal and one side surging at a time.
+- from 1:45, from two sides at once, and flyers from the Sky;
+- from 3:00, from every side, with foes rising from Below near the crystal and one side surging at a time;
+- at 3:30 the rifts tear open, and a swarm of older, weaker foes pours in from the West and the East until 48 stand on the field.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
-An elite comes at about minute one and a half, the stage's mini boss at about minute four, and its boss at minute seven and a half.
+An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
+While the mini boss or the boss stands, foes come at half the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
@@ -100,7 +104,7 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
 
 ## Growth: Resonance and Fusions
 
-In a stage, levels 2, 4, 7 and 10 give a skill point, then every fourth level from 14 to 98: 26 points, about one every 25 seconds.
+In a stage, 26 levels give a skill point, from level 9 to 97, at the levels the clock reaches at even steps: about one every 11 seconds.
 In the wave arena every level up to 30 gives a point, then every second level.
 A level up with a point gets the banner and a chime; the others only a soft ring at your feet.
 Points open on three cards as soon as you level up: one is always a new skill and one the next rank of a skill you hold, so each pick weighs a wider build against a deeper one.
@@ -168,7 +172,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
   The header of each skill card shows what the skill is good for in a crystal defense: Crowd, Boss, Air or Survival.
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
-  In a stage the elite called at 1:35 and the mini boss always drop one, and the other elites one in every three.
+  In a stage the elite called at 0:48 and the mini boss always drop one, and the other elites one in every three.
   Touch a chest to open it.
   The game plays on: a small panel under the HUD bars lists what the chest gave for a few seconds, then fades.
   A chest raises held skills by a rank and Rift Arts by a level, sometimes three or five at once, and a stage boss's chest always raises at least three.

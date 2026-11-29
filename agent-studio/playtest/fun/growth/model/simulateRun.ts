@@ -82,7 +82,7 @@ function openChests(setup: RunSetup, state: RunState, step: StageStep): void {
   const { game, hero } = setup;
   const span = Math.max(1, step.to - step.from);
   for (const chest of step.chests) {
-    if (step.kind === "field") {
+    if (step.kind === "field" || step.kind === "swarm") {
       bankLevels(state, game, chest.level);
     }
     state.chests++;

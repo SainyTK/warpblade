@@ -32,6 +32,8 @@ export const HIGHEST_WAVE = 30;
 
 export const FIELD_STEP_SECONDS = 15;
 
+export const FIGHT_SECONDS_LIMIT = 1200;
+
 export const EVOLVED_INVESTMENT = 3;
 
 export const KEY_LEVELS: readonly number[] = [15, 44, 80, 99];
@@ -133,14 +135,27 @@ export const GAME_MODULES = {
   roster: { path: "/src/heroes/roster.ts", names: ["CHARACTERS"] },
   stages: { path: "/src/stages/index.ts", names: ["STAGES"] },
   arts: { path: "/src/stages/arts.ts", names: ["ARTS"] },
-  graph: { path: "/src/constants/stageGraph.ts", names: ["STAGE_ORDER"] },
-  arc: { path: "/src/constants/stageArc.ts", names: ["FLYER_TOUGHNESS"] },
+  graph: { path: "/src/constants/stageGraph.ts", names: ["STAGE_ORDER", "STAGE_TIER"] },
+  arc: { path: "/src/constants/stageArc.ts", names: ["FLYER_TOUGHNESS", "TIME_TO_KILL", "HERO_DPS_AT_LEVEL_1"] },
   defense: {
     path: "/src/constants/defense.ts",
-    names: ["DEFENSE_SECONDS", "BIG_FOE_CALLS", "BIG_FOE_XP_SECONDS", "SIDE_STYLE", "STAGE_CHEST"],
+    names: [
+      "DEFENSE_SECONDS",
+      "BIG_FOE_CALLS",
+      "BIG_FOE_XP_SHARE",
+      "SWARM",
+      "BIG_FIGHT_PACE",
+      "SIDE_STYLE",
+      "STAGE_CHEST",
+    ],
   },
-  clock: { path: "/src/utils/defenseClock.ts", names: ["levelAtSecond", "foesPerSecond", "frontAt"] },
+  clock: {
+    path: "/src/utils/defenseClock.ts",
+    names: ["secondsAt", "levelAtSecond", "foesPerSecond", "aliveCap", "packSize", "frontAt"],
+  },
   progression: { path: "/src/utils/progression.ts", names: ["xpToReach"] },
+  enemies: { path: "/src/constants/enemies.ts", names: ["ENEMIES"] },
+  vitals: { path: "/src/constants/vitals.ts", names: ["SHARD_DROP"] },
   growth: {
     path: "/src/constants/growth.ts",
     names: ["MAX_LEVEL", "SKILL_MAX_LEVEL", "SKILL_SLOTS", "CHARGE_RANK", "EVOLVE_PARTNER_LEVEL"],
@@ -151,7 +166,10 @@ export const GAME_MODULES = {
   },
   boons: { path: "/src/constants/boons.ts", names: ["BOONS"] },
   ladder: { path: "/src/utils/ladder.ts", names: ["ladderChoices"] },
-  stageArc: { path: "/src/utils/stageArc.ts", names: ["stageMods", "ladderHp", "bandWave"] },
+  stageArc: {
+    path: "/src/utils/stageArc.ts",
+    names: ["stageMods", "ladderHp", "bandWave", "bandXp", "bigFoeHp", "expectedDamage"],
+  },
   kinds: { path: "/src/game/enemies/kinds/index.ts", names: ["kindOf"] },
   bossFight: { path: "/src/game/bossFight/profiles.ts", names: ["bossProfile"] },
   rng: { path: "/src/utils/rng.ts", names: ["Rng"] },

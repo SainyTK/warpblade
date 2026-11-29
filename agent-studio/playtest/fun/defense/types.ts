@@ -54,3 +54,9 @@ export interface FightPlan {
   steps: PlanStep[];
   designedKillSeconds: number;
 }
+
+export interface FightPlanRequest {
+  root: string;
+  stages: readonly string[];
+  kinds: readonly FightKind[];
+}

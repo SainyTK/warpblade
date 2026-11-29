@@ -8,16 +8,17 @@ A level up that gives a point shows the "Level N" banner with a chime and a burs
 
 ## How many picks a stage gives
 
-- Experience in a stage is budgeted by the clock so that a hero who kills everything follows the level band: 15 at 1:30, 44 at 4:30, 80 at 8:00 and 99 at 10:00 (`docs/growth-design.md`).
+- Experience in a stage is budgeted by the clock so that a hero who kills everything follows the level band: 22 at 10% of the stage (0:30), 42 at 25% (1:15), 60 at 45% (2:15), 78 at 70% (3:30), 89 at 85% (4:15) and 99 at the end of the 5 minutes (`docs/growth-design.md`).
+  Each level costs 8% more experience than the last, so the band rises fast early and slows toward the top.
 - Experience drops as orbs; left orbs fly to the hero, so none is lost.
-- In a stage, only the levels in `PICK_LEVELS` give a pick: 2, 4, 7 and 10, then every 4 levels from 14 to 98, 26 picks from level 1 to 99 (`docs/growth-design.md`, "Pick budget").
-  The level clock runs about 6 seconds a level, so a pick comes about every 25 seconds.
+- In a stage, only the levels in `PICK_LEVELS` give a pick: the 26 levels (`STAGE_PICKS`) the band reaches at even steps of the clock, from 9 to 97 (`docs/growth-design.md`, "Pick budget").
+  A pick comes about every 11 seconds.
 - A pick deals new skills, skill ranks, Deeper Charge ranks, Attunements and Rift Art levels (`dealCards` in `src/utils/cards.ts`).
   Whenever both are open, one card is a new skill and one is the next rank of a held skill.
   New skills wait for a slot opened by the level, and picks have no prerequisites.
 - The wave arena (solo waves and co-op) keeps its own schedule (`ARENA_PICKS` in `src/constants/growth.ts`): a pick every level up to 30, then every second level.
   There the cards open only when a wave is cleared and a fall ends the run, so the picks never felt spammy, and the stage schedule left the early waves short of skills.
-  `XP_CURVE` (`15 + 10 x (level - 1)`) and the wave experience are unchanged: a full 30-wave run reaches about level 84, which is 56 picks.
+  The arena keeps the linear experience curve (`ARENA_XP_CURVE`, `15 + 10 x (level - 1)`) and its wave experience: a full 30-wave run reaches about level 84, which is 56 picks.
 
 ## Evolutions
 
