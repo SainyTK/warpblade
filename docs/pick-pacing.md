@@ -4,7 +4,7 @@ A solo run is one stage, from level 1 to 99 (`docs/growth-design.md`, "Stage arc
 Every level on the pick schedule gives the hero one skill point, and the points bank while the hero fights.
 In a stage, the cards open 0.35 seconds after a level up that gives a point (`PICK_DELAY_SECONDS` in `src/constants/defense.ts`), and when a big foe falls.
 The game pauses while the cards are open.
-A level up that gives a point shows the "Level N" banner with a chime and a burst; any other level up shows only a soft ring at the hero's feet.
+A level up that gives a point shows the "Level N" banner (when no other banner is showing) with a chime and a burst; any other level up shows only a soft ring at the hero's feet.
 
 ## How many picks a stage gives
 
