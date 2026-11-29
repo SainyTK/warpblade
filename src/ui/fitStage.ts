@@ -1,6 +1,7 @@
 import { HUD_PLACE } from "../constants/hudPlace";
 import { H, W } from "../constants/stage";
 import { paintBackdrop } from "../scene/backdrop";
+import { setHudReach } from "../scene/hudReach";
 import { onSceneChange } from "../scene/scenery";
 import type { HudPlace, Insets } from "../types/layout";
 import { hudPlace } from "../utils/hudPlace";
@@ -31,6 +32,13 @@ const px = (devicePx: number, dpr: number): string => `${devicePx / dpr}px`;
  * differently. The HUD keeps room for a full build strip and every tab the hero can learn, so this is its largest
  * height in the run and a pick never moves it.
  */
+function reachInStage(): number {
+  if (!hud || document.body.dataset.hud !== "inside") return 0;
+  const top = stage.getBoundingClientRect().top;
+  const artPx = stage.getBoundingClientRect().height / H;
+  return (hud.getBoundingClientRect().bottom - top) / artPx;
+}
+
 function heightAt(place: HudPlace): number {
   if (!hud) return Number.POSITIVE_INFINITY;
   document.body.dataset.hud = place;
@@ -86,6 +94,7 @@ export function fitStage(): void {
     document.documentElement.style.setProperty("--stage-top", px(layout.stageY, dpr));
     const heights = { outside: heightAt("outside"), compact: heightAt("compact") };
     document.body.dataset.hud = hudPlace(layout.stageY / dpr, safe.top, heights);
+    setHudReach(reachInStage());
     const key = [cols, rows, layout.artLeft, layout.artTop].join();
     if (!ctx || key === painted) return;
     painted = key;
