@@ -130,9 +130,8 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 1500 HP, plus 15% per stage tier above the first (`CRYSTAL`).
-The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing and no stage boss on the field.
-While the stage boss stands the fight goes on past 0:00, and its enrage timer still applies.
+The crystal stands at the center with 150 HP, plus 15% per stage tier above the first (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
@@ -188,7 +187,7 @@ The swarm leaves the fronts as they are, so every side keeps sending its packs a
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.
-When the stage boss falls, after its finale card, or when the clock runs out with no stage boss on the field, the field clears and the stage counts as cleared; no cards open after the boss, and The Unblinking no longer appears.
+When the stage boss falls, after its finale card, or when the clock runs out, the field clears and the stage counts as cleared; no cards open after the boss, and The Unblinking no longer appears.
 
 ### Revives
 
@@ -238,8 +237,8 @@ A well-planned build faces about the same difficulty as before, and a random bui
   Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 45, x5.8 at 55, x0.97 at 80 and x0.36 at 99: crowd clearing jumps around level 50 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
-- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 170, boss 450) x the stage's HP multiplier.
-  The stage boss had 150 until 29 November 2026; its three times the HP holds it for a real fight in the 5 minute stage, and later stages and Hyper keep their multipliers on top.
+- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 170, boss 150) x the stage's HP multiplier.
+  On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
 - Damage = `1 + 0.015 x (level - 1)` (x2.47 at 99) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 98`, through the existing aggression scaling.

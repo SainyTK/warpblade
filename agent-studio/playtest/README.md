@@ -69,7 +69,7 @@ A playtest session plays the wave arena unless `--start-stage` names a stage (fo
 `--start-wave` starts the wave arena at a later wave and `--start-level` at a higher level.
 
 An autopilot plays whole runs with real keys, one decision every 50 ms of game time, until the run ends or the time limit is reached.
-In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls, or when the clock reaches 0:00 with no boss standing.
+In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls or the clock reaches 0:00.
 Each run starts from the start menu in a fresh session.
 
 `mash` walks to the nearest foe and mashes J, and takes the first card of every skill pick.
@@ -148,7 +148,7 @@ Every job plays the crystal defense:
 - `stageRun` plays a defense from 0:00 with the skilled bot kept at half HP or more and records every reward.
 - `growth` simulates defense runs outside the browser from the game's own clock, calls and card rules.
   Its defense timeline reads every clock anchor as a share of `DEFENSE_SECONDS` through the game's `defenseClock` helpers.
-  The elite, mini boss and boss come at their `BIG_FOE_CALLS` shares, each paying `BIG_FOE_XP_SHARE` of the band's experience; the boss waits for the mini boss to fall, and the stage ends when the boss falls, or at the clock's end when the boss never came.
+  The elite, mini boss and boss come at their `BIG_FOE_CALLS` shares, each paying `BIG_FOE_XP_SHARE` of the band's experience; the boss waits for the mini boss to fall, and the stage ends when the boss falls or the clock runs out, whichever comes first.
   A mini boss or boss falls when the level band's damage (`HERO_DPS_AT_LEVEL_1` times `expectedDamage`, rising with the clock) has dealt its `bigFoeHp`, and packs come at `BIG_FIGHT_PACE` while it stands.
   At `SWARM.at` the rifts tear open: the swarm brings the foes from the alive cap up to `SWARM.cap` from its two sides and `SWARM.xpShare` of the band's experience.
   Levels follow the stage's experience curve (`xpToReach`), and elites from the field and the swarm leave chests on the stage rules.
@@ -243,7 +243,7 @@ npm run -s playtest -- scenario /tmp/patch-12/kael.ts --hero kael
 ## Reaching later content
 
 A stage is a 5-minute defense of the Warp crystal at the field's center (`DEFENSE_SECONDS` in `src/constants/defense.ts`); every clock anchor there is a share of it.
-The elite comes at 0:48, the mini boss at 1:30, all four sides open at 3:00, the rifts tear open at 3:30 and the boss comes at 3:45; the stage clears when the boss falls, and at 5:00 only when no boss stands.
+The elite comes at 0:48, the mini boss at 1:30, all four sides open at 3:00, the rifts tear open at 3:30 and the boss comes at 3:45; the stage clears when the boss falls or at 5:00.
 `start: { stage, section, level }` begins the defense at minute `section` (section 1 is 0:00, section 4 is 3:00) at that level; big foe calls before that minute are skipped, so section 2 reaches the mini boss call at 1:30 and section 4 the boss call at 3:45, with the swarm on the way.
 The level is not raised to the clock's level band by itself, so pass a `level` that fits the minute.
 `jumpToWave(n)` reaches later waves of the wave mode through real play, which is slow for deep waves and can fail when the bot falls.

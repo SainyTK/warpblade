@@ -56,7 +56,7 @@ export function defenseTimeline(game: Game, mods: StageMods): DefenseTimeline {
   const called = callFoes(game, mods);
   const boss = called.find((call) => call.kind === "boss");
   return {
-    end: boss?.end ?? game.defense.seconds,
+    end: Math.min(boss?.end ?? game.defense.seconds, game.defense.seconds),
     called,
     swarm: swarmBurst(game, mods),
   };
