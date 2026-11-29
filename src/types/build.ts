@@ -51,8 +51,7 @@ export interface Build {
   /** Flow stacks and seconds since the hero's last hit */
   flow: number;
   flowIdle: number;
-  /** what the last chest opened gave, while its screen is still up; empty otherwise */
-  chest: ChestReward[];
+  chest: OpenedChest | null;
 }
 
 /** one card of a pick: a skill or charm at the level it reaches, or a boon */
@@ -70,3 +69,8 @@ export type ChestReward =
   | { type: "art"; id: ArtId; level: number }
   | { type: "mastery"; id: string; level: number }
   | { type: "heal" };
+
+export interface OpenedChest {
+  at: number;
+  rewards: ChestReward[];
+}

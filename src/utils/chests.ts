@@ -1,5 +1,5 @@
-import { CHEST, MASTERY, SKILL_MAX_LEVEL } from "../constants/growth";
-import type { Build, ChestReward } from "../types/build";
+import { CHEST, CHEST_NOTICE, MASTERY, SKILL_MAX_LEVEL } from "../constants/growth";
+import type { Build, ChestReward, OpenedChest } from "../types/build";
 import type { ArtId } from "../types/campaign";
 import type { CharacterDef } from "../types/character";
 import type { Rng } from "./rng";
@@ -44,4 +44,10 @@ export function rollChest(c: CharacterDef, b: Build, wave: number, luck: number,
     rewards.push(up);
   }
   return rewards.length ? rewards : [{ type: "heal" }];
+}
+
+export function chestNoticeUp(chest: OpenedChest | null, clock: number): chest is OpenedChest {
+  if (!chest) return false;
+  const life = CHEST_NOTICE.seconds + CHEST_NOTICE.perReward * (chest.rewards.length - 1);
+  return clock >= chest.at && clock < chest.at + life;
 }

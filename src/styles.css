@@ -94,6 +94,7 @@ body {
 /* the bars keep to their column: no bar's own content may push its track past the column's right edge, where the
    right column's tabs begin */
 .bars {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 5px;

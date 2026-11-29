@@ -73,7 +73,6 @@ In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` on
 Each run starts from the start menu in a fresh session.
 
 `mash` walks to the nearest foe and mashes J, and takes the first card of every skill pick.
-Both policies close a chest screen with J once its input lock has passed.
 
 `skilled` adds a few general rules that work for any hero:
 

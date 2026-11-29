@@ -34,7 +34,6 @@ export const SIEGE_FOES = 6;
 export const BOT_TICK_MS = 50;
 export const CRYSTAL_REACH = 60;
 export const ENGAGE_RANGE = 60;
-export const CHEST_WAIT_MS = 600;
 export const WALK_STEP_MS = 60;
 export const WALK_STEPS = 80;
 export const WALK_TOLERANCE = 10;

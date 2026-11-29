@@ -68,12 +68,18 @@ function grant(rewards: readonly ChestReward[]): void {
   }
 }
 
-/** the hero in play opens a chest: a burst of gold, the rewards are theirs, and the game waits on the chest screen */
+function remember(rewards: ChestReward[]): void {
+  const last = progress.build.chest;
+  const sameStep = last !== null && last.at === game.clock;
+  progress.build.chest = { at: game.clock, rewards: sameStep ? [...last.rewards, ...rewards] : rewards };
+}
+
+/** the hero in play opens a chest: a burst of gold, the rewards are theirs at once, and play goes on */
 function open(c: Chest): void {
   c.opened = true;
   const rewards = rollChest(character, progress.build, game.wave, currentBuildStats().luck, rng, c.least);
   grant(rewards);
-  progress.build.chest = rewards;
+  remember(rewards);
   feat({ kind: "chestOpened", upgrades: rewards.filter((r) => r.type === "skill" || r.type === "art").length });
   lights.add(c.x, c.y - 6, 70, COIN_GOLD[3], 1, 0.5);
   for (let i = 0; i < 16; i++)
@@ -90,7 +96,6 @@ function open(c: Chest): void {
       },
     );
   sfx.chest();
-  game.mode = "chest";
 }
 
 /** a standing hero whose feet reach the chest */

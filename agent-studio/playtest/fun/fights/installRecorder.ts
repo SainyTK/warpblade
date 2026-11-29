@@ -22,6 +22,7 @@ export function installRecorder(session: Session): Promise<void> {
       let lastShards = progress.heartShards + progress.manaShards;
       let lastEvolved = progress.build.evolved.length;
       let lastMode = game.mode;
+      let lastChest = progress.build.chest?.at ?? null;
       const reward = (t: number, kind: Reward["kind"]) => recording.rewards.push({ t, kind });
       const windupOf = (chain: Chain | undefined, now: number): number | null => {
         if (!chain) return null;
@@ -77,12 +78,14 @@ export function installRecorder(session: Session): Promise<void> {
         if (progress.level > lastLevel) reward(t, "level");
         if (progress.heartShards + progress.manaShards > lastShards) reward(t, "shard");
         if (progress.build.evolved.length > lastEvolved) reward(t, "evolution");
-        if (game.mode === "chest" && lastMode !== "chest") reward(t, "chest");
+        const chest = progress.build.chest?.at ?? null;
+        if (chest !== null && chest !== lastChest) reward(t, "chest");
         if (game.mode === "pick" && lastMode !== "pick") reward(t, "pick");
         lastLevel = progress.level;
         lastShards = progress.heartShards + progress.manaShards;
         lastEvolved = progress.build.evolved.length;
         lastMode = game.mode;
+        lastChest = chest;
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);

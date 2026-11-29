@@ -6,7 +6,7 @@ import { createFloorRing } from "./effects/floorRing";
 import { objectMemory, rememberPerSeat } from "./seatMemory";
 import { fxRng, game, hero, lights, particles, showBanner } from "./state";
 
-/** names of evolutions gained in a pick or a chest still open, celebrated once play resumes */
+/** names of evolutions gained in a pick or a chest, celebrated on the next step of play */
 const pending: { waiting: string[] } = { waiting: [] };
 rememberPerSeat(objectMemory(pending));
 

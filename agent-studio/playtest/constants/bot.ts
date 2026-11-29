@@ -34,8 +34,6 @@ export const WARP_REST_MS = 2100;
 export const NEAR_EVOLUTION_RANK = 2;
 /** otherwise it takes a new skill by kind in this order, then the highest skill rank, then any other card before a boon */
 export const PICK_PRIORITY = ["ultimate", "attack", "summon", "spell", "dot", "movement", "passive"] as const;
-/** a chest screen ignores input for a moment after it opens; the bot waits this long before it presses J */
-export const CHEST_WAIT_MS = 600;
 /** a pick ignores input for a moment after it opens; try again this often, this many times */
 export const PICK_RETRY_MS = 100;
 export const PICK_RETRIES = 30;

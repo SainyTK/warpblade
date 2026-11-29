@@ -170,12 +170,6 @@ function banishCard(card: Card): void {
   progress.build.banished = [...progress.build.banished, cardKey(card)];
 }
 
-/** the chest screen was seen: its rewards are put away and play goes on */
-export function seeChest(): void {
-  progress.build.chest = [];
-  if (game.mode === "chest") game.mode = "play";
-}
-
 /** a player's answer to the cards; a reroll or banish only spends the tool, and the cards are dealt again by the dialog */
 export function answerPick(answer: PickAnswer<Card>): void {
   if (progress.picks <= 0) return;
