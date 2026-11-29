@@ -8,12 +8,13 @@ import { PK } from "../../types/particle";
 import { levelAtSecond, secondsLeft } from "../../utils/defenseClock";
 import { clamp } from "../../utils/math";
 import { bandWave } from "../../utils/stageArc";
+import { showBanner } from "../banners";
 import { resetBossFight, updateBossFight } from "../bossFight";
 import { coop, heroSlot } from "../coopHooks";
 import { feat } from "../feat";
 import { openPicks } from "../progress";
 import { endRun } from "../runEnd";
-import { fxRng, game, hero, particles, showBanner } from "../state";
+import { fxRng, game, hero, particles } from "../state";
 import { callsBefore, updateBigFoes } from "./bigFoes";
 import { updateSiege } from "./crystal";
 import { type Defense, defense } from "./defense";
@@ -42,7 +43,7 @@ export function startAdventureAt(section: number, offset = 0): void {
   resetFalls();
   resetBossFight();
   resetStageHazard();
-  showBanner(run.hyper ? `${run.stage.name}  Hyper` : run.stage.name, BANNER);
+  showBanner(run.hyper ? `${run.stage.name}  Hyper` : run.stage.name, BANNER, "threat");
 }
 
 function heroSpots(): HeroSpot[] {
@@ -83,7 +84,7 @@ function holdCrystal(run: Defense): void {
   game.fx = game.fx.filter((f) => !f.rift);
   resetBossFight();
   feat({ kind: "waveReached", wave: game.wave });
-  showBanner("Crystal held", CRYSTAL.shatterSeconds);
+  showBanner("Crystal held", CRYSTAL.shatterSeconds, "outcome");
   sfx.levelUp();
 }
 

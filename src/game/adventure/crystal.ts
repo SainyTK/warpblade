@@ -4,10 +4,11 @@ import { PAL } from "../../constants/palette";
 import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
+import { showBanner } from "../banners";
 import { createFloorRing } from "../effects/floorRing";
 import { kindOf } from "../enemies/kinds";
 import { besiegingFoe, setBesiegingFoe } from "../foeTarget";
-import { game, hero, lights, showBanner } from "../state";
+import { game, hero, lights } from "../state";
 import { shake } from "../world";
 import { defense } from "./defense";
 
@@ -50,7 +51,7 @@ function shatter(): void {
   lights.add(run.crystal.x, y, 120, PAL.crystal[4], 1, 1.2);
   shake(0.6, 4);
   sfx.defeat();
-  showBanner("The Warp crystal shattered", CRYSTAL.shatterSeconds);
+  showBanner("The Warp crystal shattered", CRYSTAL.shatterSeconds, "outcome");
 }
 
 export function damageCrystal(amount: number): void {

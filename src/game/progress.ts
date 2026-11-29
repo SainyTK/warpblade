@@ -19,6 +19,7 @@ import { withShards } from "../utils/shards";
 import { growthRows, heldRows } from "../utils/skills";
 import { computeStats } from "../utils/stats";
 import { isAdventure, notePicksDue } from "./adventure";
+import { showBanner } from "./banners";
 import { raiseCard } from "./build/raise";
 import { currentBuildStats } from "./build/stats";
 import { coop } from "./coopHooks";
@@ -26,7 +27,7 @@ import { createFloorRing } from "./effects/floorRing";
 import { forgetEvolutions } from "./evolve";
 import { feat } from "./feat";
 import { airLimit } from "./skills/airLimit";
-import { character, freshProgress, fxRng, game, hero, lights, particles, progress, showBanner } from "./state";
+import { character, freshProgress, fxRng, game, hero, lights, particles, progress } from "./state";
 
 /** recompute everything derived from the level and the build, keeping HP and MP inside the new maxima */
 export function refreshProgress(): void {
@@ -56,20 +57,20 @@ export function refreshProgress(): void {
 function announceMilestones(before: Ranks, after: Ranks): void {
   for (const milestone of RESONANCE_MILESTONES) {
     if (before[milestone.element] < milestone.rank && after[milestone.element] >= milestone.rank)
-      showBanner(`${ELEMENTS[milestone.element].name} ${milestone.rank}: ${milestone.name}`, 2);
+      showBanner(`${ELEMENTS[milestone.element].name} ${milestone.rank}: ${milestone.name}`, 2, "build");
   }
 }
 
 function announceFusion(id: FusionId): void {
   learnFusion(id);
-  showBanner(`Fusion: ${FUSIONS.find((f) => f.id === id)?.name ?? id}`, 2);
+  showBanner(`Fusion: ${FUSIONS.find((f) => f.id === id)?.name ?? id}`, 2, "build");
 }
 
 /** a level that gives a pick gets the banner, the chime and a full burst; any other level only a soft ring */
 function celebrateLevel(pick: boolean): void {
   game.fx.push(createFloorRing(hero.x, hero.y, 34, PAL.heal, pick ? 0.6 : 0.3));
   if (!pick) return;
-  showBanner(`Level ${progress.level}`, 1.4);
+  showBanner(`Level ${progress.level}`, 1.4, "note");
   lights.add(hero.x, hero.y - 18, 60, PAL.heal[3], 0.8, 0.6);
   for (let i = 0; i < 18; i++)
     particles.spawn(

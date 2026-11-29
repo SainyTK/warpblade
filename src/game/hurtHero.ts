@@ -3,6 +3,7 @@ import { SPARKS } from "../constants/palette";
 import { dodgeWithDrill, hurtDrill, usesDrill } from "../drill";
 import { sfx } from "../services/audio";
 import { strikeCrystal } from "./adventure";
+import { showBanner } from "./banners";
 import { hurtFlow } from "./build/flow";
 import { coop, heroSlot } from "./coopHooks";
 import { createImpact } from "./effects/impact";
@@ -13,7 +14,7 @@ import { kit } from "./hero/kits";
 import { perfectDodge } from "./hero/perfectDodge";
 import { loseHitCount } from "./hitCount";
 import { emitSkillEvent } from "./skills/events";
-import { character, game, hero, progress, showBanner } from "./state";
+import { character, game, hero, progress } from "./state";
 import { hitStop, shake } from "./world";
 
 export function hurtHero(dmg: number, fromX: number): void {
@@ -51,5 +52,5 @@ export function hurtHero(dmg: number, fromX: number): void {
   sfx.hurt();
   if (hero.hp <= 0) sfx.defeat();
   // in a room two players can play the same hero, so the banner names the player
-  if (hero.hp <= 0) showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2);
+  if (hero.hp <= 0) showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2, "threat");
 }

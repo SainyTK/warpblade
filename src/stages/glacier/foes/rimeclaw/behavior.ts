@@ -1,7 +1,8 @@
 import { GROUND } from "../../../../constants/stage";
 import { clampStageX } from "../../../../game/adventure";
+import { showBanner } from "../../../../game/banners";
 import { facesHero, turnToHero } from "../../../../game/enemies/facing";
-import { fxRng, game, hero, particles, rng, showBanner } from "../../../../game/state";
+import { fxRng, game, hero, particles, rng } from "../../../../game/state";
 import { shake } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy, EnemyState } from "../../../../types/enemy";
@@ -81,7 +82,7 @@ function shift(e: Enemy): void {
   Object.assign(e, { state: "summon", st: 0, vx: 0 });
   shake(0.6, 4);
   sfx.thunder();
-  showBanner("Rimeclaw bares its crystal spines", 1.8);
+  showBanner("Rimeclaw bares its crystal spines", 1.8, "threat");
 }
 
 function rest(e: Enemy): void {

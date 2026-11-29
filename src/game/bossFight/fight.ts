@@ -12,8 +12,9 @@ import { BIG_FOE_POWER } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
 import type { BossCard, BossMoment, BossProfile } from "../../types/bossFight";
 import type { Enemy, EnemyState } from "../../types/enemy";
+import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
-import { game, rng, showBanner } from "../state";
+import { game, rng } from "../state";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
 import { burst, callAdds, deflect, finaleFlash, roar, shiftBlast, telegraph } from "./moments";
 import { freshPoise, type Poise, updatePoise } from "./poise";
@@ -162,7 +163,7 @@ function enrage(f: BossFight, boss: Enemy): void {
   if (f.enraged || limit === null || f.clock < limit) return;
   f.enraged = true;
   boss.power *= BOSS_FRENZY.enragedPower;
-  showBanner(`${boss.title ?? ""} is enraged`, 2);
+  showBanner(`${boss.title ?? ""} is enraged`, 2, "threat");
   sfx.bossRoar();
 }
 

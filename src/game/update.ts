@@ -3,6 +3,7 @@ import { BRAZIERS } from "../constants/stage";
 import { scene, updateScenery } from "../scene/scenery";
 import { PF, PK } from "../types/particle";
 import { isAdventure, updateAdventure } from "./adventure";
+import { updateBanners } from "./banners";
 import { updateBlazes } from "./blazes";
 import { updateChests } from "./build/chests";
 import { updateFlow } from "./build/flow";
@@ -117,6 +118,6 @@ export function update(dt: number): void {
   lights.update(world);
   game.shake = Math.max(0, game.shake - dt);
   game.flash = Math.max(0, game.flash - dt);
-  game.banner.time = Math.max(0, game.banner.time - dt);
+  updateBanners(dt);
   eachHero(() => agePresses(keptPresses()));
 }

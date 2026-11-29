@@ -3,6 +3,7 @@ import { GROUND } from "../constants/stage";
 import { resetDrill } from "../drill";
 import { emptyStream } from "../utils/waves";
 import { resetAdventure } from "./adventure";
+import { clearBanners, showBanner } from "./banners";
 import { clearChests } from "./build/chests";
 import { bankCoins } from "./coins";
 import { resetLedger } from "./damageLedger";
@@ -18,7 +19,7 @@ import { resetProgress } from "./progress";
 import { resetResonance } from "./resonance";
 import { clearWards } from "./shotWards";
 import { forgetSkills } from "./skills/runtime";
-import { freshHero, game, hero, ponytail, progress, scarf, showBanner } from "./state";
+import { freshHero, game, hero, ponytail, progress, scarf } from "./state";
 import { clearFields } from "./timeFields";
 import { resetTraining } from "./training";
 
@@ -72,5 +73,6 @@ export function resetRun(banner = "Rise again"): void {
   clearTakeoff();
   resetWound();
   resetDanger();
-  showBanner(banner, banner ? 1.2 : 0);
+  clearBanners();
+  if (banner) showBanner(banner, 1.2, "note");
 }

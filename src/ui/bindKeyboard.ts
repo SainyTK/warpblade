@@ -1,7 +1,8 @@
 import { KEYMAP, MENU_KEYMAP } from "../constants/input";
 import { DRILL_KEYMAP, usesDrill } from "../drill";
+import { showBanner } from "../game/banners";
 import { press, release, releaseAll } from "../game/input";
-import { game, showBanner } from "../game/state";
+import { game } from "../game/state";
 import { sfx } from "../services/audio";
 import { toggleFullscreen } from "../services/fullscreen";
 import { settings, toggleSound } from "../store/settings";
@@ -29,7 +30,7 @@ export function bindKeyboard(): void {
         return;
       }
       toggleSound();
-      showBanner(settings.sound ? "Sound on" : "Sound off", 1);
+      showBanner(settings.sound ? "Sound on" : "Sound off", 1, "note");
       return;
     }
     if (isMenuOpen()) {

@@ -202,7 +202,3 @@ const MAX_BLAZES = 24;
 particles.onLand = (x, y) => {
   if (game.blazes.length < MAX_BLAZES) game.blazes.push({ x, y, life: 1.6, max: 1.6, tick: 0 });
 };
-
-export function showBanner(text: string, seconds: number): void {
-  game.banner = { text, time: seconds };
-}
