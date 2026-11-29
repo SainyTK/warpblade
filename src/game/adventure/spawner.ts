@@ -25,6 +25,7 @@ import {
   shareAt,
 } from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
+import { sidesText } from "../../utils/sidesText";
 import { bandXp, foeStrength, xpBudget } from "../../utils/stageArc";
 import { showBanner } from "../banners";
 import { coop } from "../coopHooks";
@@ -55,8 +56,6 @@ export function ladderFoeFor(run: Defense, level: number, flies: boolean, back =
   return pickLadderFoe(choices, run.random.next());
 }
 
-const sidesText = (sides: readonly DefenseSide[]): string => sides.map((side) => SIDE_STYLE[side].label).join(" and ");
-
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
   const fresh = front.sides.filter((side) => !run.fronts.open.includes(side));
@@ -74,7 +73,7 @@ function openFront(run: Defense, index: number): void {
   fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
   fronts.surging = null;
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
-  showBanner(`Foes from the ${sidesText(fronts.open)}`, SIDE_BANNER, "threat");
+  showBanner(`Foes from ${sidesText(fronts.open)}`, SIDE_BANNER, "threat");
   sfx.surge();
 }
 
@@ -82,7 +81,7 @@ function turnFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (!fronts.next && run.elapsed >= fronts.turnAt - SIDE_WARNING_SECONDS) {
     fronts.next = chooseSides(run, front);
-    showBanner(`Next from the ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
+    showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
   }
   if (fronts.next && run.elapsed >= fronts.turnAt) {
     fronts.open = fronts.next;
@@ -104,7 +103,7 @@ function surgeFronts(run: Defense, front: Front): void {
 function warnNextFront(run: Defense, coming: Front): void {
   const fronts = run.fronts;
   fronts.next = chooseSides(run, coming);
-  showBanner(`Next from the ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
+  showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
 }
 
 export function updateFronts(run: Defense): void {
