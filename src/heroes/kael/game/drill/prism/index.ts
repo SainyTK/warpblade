@@ -1,13 +1,16 @@
+import { loadGeneratedHeroPortrait } from "../../../../../generatedHeroArt";
 import type { DrillProfile } from "../../../../../types/drill";
 import { PRISM_MOTION, PRISM_STRIKES, PRISM_WARP } from "../../../constants/drill/prism";
 import { PRISM_POSES } from "../../../constants/drill/prismPoses";
 import { PRISM_TIERS } from "../../../constants/drill/prismTiers";
+import { PRISM_JOB } from "../../../constants/prism";
 import { PRISM_DRILL_CLIPS } from "./clips";
 import { PRISM_DRILL_HOOKS } from "./hooks";
 
 export function prismDrill(warpKnight: DrillProfile): DrillProfile {
   return {
     ...warpKnight,
+    portrait: () => loadGeneratedHeroPortrait(`kael-${PRISM_JOB}`),
     strikes: PRISM_STRIKES,
     tiers: PRISM_TIERS,
     warpSlash: { ...warpKnight.warpSlash, R: 28, W: 13, hold: 0.08 },

@@ -110,7 +110,7 @@ The chain is his own:
 His strike clips are sampled from the native clips (`game/drill/prism/clips.ts`) so the hit lands on the same frame share.
 His idle, landing and brake are baked from his own planted poses (`constants/drill/prismPoses.ts`): lower in the hips, the feet wider and the sword held forward and low in both hands; his run, guard and parry are Kael's dropped a pixel or more into the hips.
 The jumps, dashes, warp and tiers keep Kael's clips.
-The cut-in shows the Warp Knight's portrait, since the job has no portrait of its own yet.
+The cut-in shows his own portrait (`src/generatedHeroArt/assets/kael-prism/portrait.webp`): Kael in the pale lavender coat with silver trim, the violet scarf and the crystal pauldron, loaded by `portrait` in `game/drill/prism/index.ts`.
 
 ### Prism shards
 
