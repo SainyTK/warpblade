@@ -38,6 +38,7 @@ export const LINGERING_LINE: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "I",
+  roles: ["boss"],
   text: "Infused hits leave a bleeding ink line in the foe.",
   levels: DRILL,
   evolution: {

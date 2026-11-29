@@ -3,7 +3,7 @@ import type { Build, ChestReward } from "../types/build";
 import type { ArtId } from "../types/campaign";
 import type { CharacterDef } from "../types/character";
 import type { Rng } from "./rng";
-import { readyEvolutions } from "./skills";
+import { nextRankLevel, readyEvolutions } from "./skills";
 
 const ART_MAX_LEVEL = 5;
 
@@ -14,8 +14,8 @@ function upgradeCount(luck: number, rng: Rng, least: number): number {
 }
 
 /**
- * What a chest gives: from `CHEST.evolveFromWave` it evolves a ready skill; otherwise it raises random held skills and
- * charms below their top level, one at a time, and heals fully when nothing can be raised.
+ * What a chest gives: from `CHEST.evolveFromWave` it evolves a ready skill; otherwise it raises random held skills by a
+ * rank, Mastery on skills at their top rank and Rift Arts, one at a time, and heals fully when nothing can be raised.
  */
 export function rollChest(c: CharacterDef, b: Build, wave: number, luck: number, rng: Rng, least = 1): ChestReward[] {
   const ready = readyEvolutions(c, b);
@@ -28,7 +28,7 @@ export function rollChest(c: CharacterDef, b: Build, wave: number, luck: number,
     const open: ChestReward[] = [
       ...Object.entries(skills)
         .filter(([id, level]) => level < SKILL_MAX_LEVEL && !b.evolved.includes(id))
-        .map(([id, level]): ChestReward => ({ type: "skill", id, level: level + 1 })),
+        .map(([id, level]): ChestReward => ({ type: "skill", id, level: nextRankLevel(level) })),
       ...Object.entries(skills)
         .filter(([id, level]) => level >= SKILL_MAX_LEVEL && (mastery[id] ?? 0) < MASTERY.levels)
         .map(([id]): ChestReward => ({ type: "mastery", id, level: (mastery[id] ?? 0) + 1 })),

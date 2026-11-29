@@ -32,6 +32,7 @@ export const ANVIL_WEIGHT: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["crowd", "boss"],
   text: "The third slash, Anvil Slam, sends a shockwave along the floor.",
   levels: LEVELS,
   evolution: {

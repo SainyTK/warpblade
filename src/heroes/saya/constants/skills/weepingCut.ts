@@ -25,6 +25,7 @@ export const WEEPING_CUT: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["boss", "crowd"],
   pact: PACT.blood,
   text: "Released cuts keep weeping: the foe bleeds for a while after each release.",
   levels: LEVELS,

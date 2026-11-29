@@ -23,6 +23,7 @@ export const HOT_BRASS: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "Every sixth round fired flings hot casings at foes nearby, burning them.",
   levels: LEVELS,
   evolution: {

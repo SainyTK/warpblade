@@ -25,6 +25,7 @@ export const TWIN_PHANTOM: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A parry or perfect dodge calls a phantom of you to cut the nearest foe.",
   levels: LEVELS,
   evolution: {

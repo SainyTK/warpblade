@@ -31,6 +31,7 @@ export const PASSING_CUT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "air"],
   text: "Dashing through foes cuts every foe passed.",
   levels: LEVELS,
   evolution: {

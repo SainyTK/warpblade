@@ -1,4 +1,6 @@
-export type CardPolicy = "random" | "strongest";
+import type { SkillRole } from "./game";
+
+export type CardPolicy = "random" | "planned" | "strongest";
 
 export interface Crowd {
   foesInReach: number;
@@ -36,6 +38,7 @@ export interface StagePlan {
   openingLevel: number;
   bossLevel: number;
   foeHpGrowth: number;
+  roles: readonly SkillRole[];
 }
 
 export interface FirstSeen {
@@ -57,12 +60,16 @@ export interface RunRecord {
   fullAtSeconds: number | null;
   picks: number;
   picksBeforeFull: number;
+  boonPicks: number;
+  boonsTaken: number;
   chests: number;
   chestUpgrades: number;
   chestEvolutions: number;
   core: string;
   skillsFirstOffered: readonly FirstSeen[];
   evolutions: readonly FirstSeen[];
+  bossPower: number;
+  powerAt: Readonly<Record<string, number>>;
 }
 
 export interface StageNovelty {
@@ -86,6 +93,34 @@ export interface GrowthSample {
 export interface GrowthData {
   plans: readonly StagePlan[];
   randomRuns: readonly RunRecord[];
+  plannedRuns: readonly RunRecord[];
   strongestRuns: readonly RunRecord[];
   novelty: readonly StageNovelty[];
+  comparison: PolicyComparison | null;
+}
+
+export interface Spread {
+  low: number | null;
+  median: number | null;
+  high: number | null;
+}
+
+export interface PolicyStats {
+  runs: number;
+  power: Record<string, Spread>;
+  evolutions: { median: number | null; mean: number; anyShare: number };
+  boonPicks: number | null;
+  boonsTaken: number | null;
+}
+
+export interface HeroComparison {
+  hero: string;
+  policies: Partial<Record<CardPolicy, PolicyStats>>;
+  overRandom: Partial<Record<CardPolicy, Record<string, number | null>>>;
+}
+
+export interface PolicyComparison {
+  levels: readonly number[];
+  heroes: HeroComparison[];
+  overall: HeroComparison;
 }

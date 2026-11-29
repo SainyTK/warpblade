@@ -23,6 +23,7 @@ export const JADE_HERON: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "Casting may call a jade heron that flies through the line ahead.",
   levels: LEVELS,
   evolution: {

@@ -33,6 +33,7 @@ export const RESOLVE: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["survival", "air"],
   pact: PACT.mending,
   text: "More air dashes, healing dashes and a harder blow after each dash.",
   levels: LEVELS,

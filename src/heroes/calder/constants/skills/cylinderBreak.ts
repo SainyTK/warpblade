@@ -32,6 +32,7 @@ export const CYLINDER_BREAK: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "U",
+  roles: ["crowd", "boss"],
   text: "Breach Cut, Buckshot Wall, Green Line and Cylinder Break, the four charged skills on held J, hit harder.",
   levels: DRILL_LEVELS,
   evolution: {

@@ -32,6 +32,7 @@ export const IRON_RETORT: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A longer parry window, and the parry strikes back with the shield.",
   levels: LEVELS,
   evolution: {

@@ -32,6 +32,7 @@ export const DRUM_CYLINDER: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "L",
+  roles: ["survival", "air"],
   text: "More air dashes, and dashes that leave rounds behind.",
   levels: DRILL_LEVELS,
   evolution: {

@@ -34,6 +34,7 @@ export const UNBROKEN_WHIRL: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "L",
+  roles: ["crowd"],
   text: "The warp feeds the Whirl and the blade: an arrival fills the Whirl and pours the selected spell into the scimitar.",
   levels: LEVELS,
   evolution: {

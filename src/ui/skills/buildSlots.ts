@@ -8,7 +8,7 @@ import type { Build } from "../../types/build";
 import type { ArtId } from "../../types/campaign";
 import { skillSlots } from "../../utils/cardSupply";
 import { resonanceRanks } from "../../utils/resonance";
-import { skillOf } from "../../utils/skills";
+import { skillOf, skillRank } from "../../utils/skills";
 import { el } from "../dom";
 import { iconUrl, skillIcon } from "./icons/iconImage";
 import { levelPips } from "./levelPips";
@@ -46,8 +46,8 @@ function skillSlot(build: Build, id: string, level: number): HTMLElement {
   const mastery = build.mastery[id] ?? 0;
   const def = skillOf(character, id);
   const name = evolved ? (def?.evolution.name ?? id) : (def?.name ?? id);
-  const step = mastery ? `${MASTERY_KIND} ${mastery}` : evolved ? "" : `level ${level}`;
-  const mark = mastery ? masteryMark(mastery) : evolved ? null : levelMark(level);
+  const step = mastery ? `${MASTERY_KIND} ${mastery}` : evolved ? "" : `rank ${skillRank(level)}`;
+  const mark = mastery ? masteryMark(mastery) : evolved ? null : levelMark(skillRank(level));
   return slot("skill", skillIcon(id, evolved), step ? `${name}, ${step}` : name, mark, evolved);
 }
 

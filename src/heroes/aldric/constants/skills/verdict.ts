@@ -32,6 +32,7 @@ export const VERDICT: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "J",
+  roles: ["air", "boss"],
   text: "More Sky cuts in the air, and each one that lands calls swords of light down on its foe.",
   levels: LEVELS,
   evolution: {

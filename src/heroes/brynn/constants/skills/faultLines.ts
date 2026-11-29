@@ -35,6 +35,7 @@ export const FAULT_LINES: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "The third slash and her shockwaves leave burning cracks in the floor.",
   levels: LEVELS,
   evolution: {

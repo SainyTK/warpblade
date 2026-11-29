@@ -37,6 +37,7 @@ export const IRON_SKIN: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["survival"],
   pact: PACT.mending,
   text: "Her dash and air dash cannot be hurt, and she gets more air dashes.",
   levels: LEVELS,

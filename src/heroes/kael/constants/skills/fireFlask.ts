@@ -33,6 +33,7 @@ export const FIRE_FLASK: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Fire sets foes burning, and the sword makes burning foes flare.",
   levels: LEVELS,
   evolution: {

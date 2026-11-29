@@ -35,6 +35,7 @@ export const EMBER_ARC: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Ember Arc burns longer and blasts what it hits.",
   levels: LEVELS,
   evolution: {

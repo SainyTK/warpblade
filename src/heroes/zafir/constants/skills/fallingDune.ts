@@ -31,6 +31,7 @@ export const FALLING_DUNE: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air slashes and air dashes, and landing after an air slash throws a ring of sand both ways.",
   levels: LEVELS,
   evolution: {

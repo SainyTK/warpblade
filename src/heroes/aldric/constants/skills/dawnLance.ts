@@ -33,6 +33,7 @@ export const DAWN_LANCE: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "I",
+  roles: ["boss", "crowd"],
   text: "Dawn Lance strikes harder, burns, marks deeper and bursts.",
   levels: LEVELS,
   evolution: {

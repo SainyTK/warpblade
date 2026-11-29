@@ -1,5 +1,4 @@
-import { ATTUNEMENT, CARD_WEIGHT, CHARGE_RANK, MASTERY, PICK_COUNT, SKILL_MAX_LEVEL } from "../constants/growth";
-import { HONING_IDS } from "../constants/honing";
+import { ATTUNEMENT, CARD_WEIGHT, CHARGE_RANK, PICK_COUNT, SKILL_MAX_LEVEL } from "../constants/growth";
 import { ARTS } from "../stages/arts";
 import type { Build, Card } from "../types/build";
 import type { ArtId, ElementId } from "../types/campaign";
@@ -8,6 +7,7 @@ import type { Boon } from "../types/skill";
 import { skillSlots } from "./cardSupply";
 import { type Ranks, resonanceRanks } from "./resonance";
 import type { Rng } from "./rng";
+import { nextRankLevel } from "./skills";
 
 export interface CardView {
   build: Build;
@@ -45,12 +45,12 @@ function skillCards(c: CharacterDef, v: CardView, ranks: Ranks): Weighted[] {
   for (const s of c.skills) {
     const level = b.skills[s.id] ?? 0;
     const pull = pullOf(ranks, s.element);
-    if (level >= SKILL_MAX_LEVEL) {
-      const mastery = b.mastery[s.id] ?? 0;
-      if (mastery < MASTERY.levels)
-        out.push({ card: { type: "mastery", id: s.id, level: mastery + 1 }, weight: CARD_WEIGHT.mastery * pull });
-    } else if (level) {
-      out.push({ card: { type: "skill", id: s.id, level: level + 1 }, weight: CARD_WEIGHT.skillLevel * pull });
+    if (level >= SKILL_MAX_LEVEL) continue;
+    if (level) {
+      out.push({
+        card: { type: "skill", id: s.id, level: nextRankLevel(level) },
+        weight: CARD_WEIGHT.skillLevel * pull,
+      });
     } else if (!full && !(s.kind === "ultimate" && ultimate) && isAvailable(s.id)) {
       out.push({ card: { type: "skill", id: s.id, level: 1 }, weight: CARD_WEIGHT.newSkill * pull });
     }
@@ -83,21 +83,9 @@ function attunementCards(b: Build, ranks: Ranks): Weighted[] {
   return out;
 }
 
-const honingCards = (b: Build): Weighted[] =>
-  HONING_IDS.map((id) => ({
-    card: { type: "honing", id, level: (b.honing[id] ?? 0) + 1 },
-    weight: CARD_WEIGHT.honing,
-  }));
-
 function weightedCards(c: CharacterDef, v: CardView): Weighted[] {
   const ranks = resonanceRanks(v.build, c, ARTS);
-  return [
-    ...skillCards(c, v, ranks),
-    ...artCards(v.build),
-    ...chargeCards(v),
-    ...attunementCards(v.build, ranks),
-    ...honingCards(v.build),
-  ];
+  return [...skillCards(c, v, ranks), ...artCards(v.build), ...chargeCards(v), ...attunementCards(v.build, ranks)];
 }
 
 export function availableCards(c: CharacterDef, v: CardView): Card[] {
@@ -124,9 +112,14 @@ function drawWeighted(pool: Weighted[], count: number, rng: Rng): Card[] {
   return out;
 }
 
+const isNewSkill = (card: Card): boolean => card.type === "skill" && card.level === 1;
+const isRankUp = (card: Card): boolean => card.type === "skill" && card.level > 1;
+
 /** cards in a pick: three, and a fourth at `1 - 1/luck` */
 export const cardCount = (luck: number, rng: Rng): number => PICK_COUNT + (rng.chance(1 - 1 / luck) ? 1 : 0);
 
+/** a pick deals one new skill and one rank of a held skill whenever both are open, so it always weighs wide against
+ *  deep; the other cards are drawn by weight */
 export function dealCards(
   c: CharacterDef,
   v: CardView,
@@ -140,5 +133,15 @@ export function dealCards(
     return !v.build.banished.includes(key) && !without.includes(key);
   };
   const fill = boons.map((boon): Card => ({ type: "boon", id: boon.id }));
-  return [...drawWeighted(weightedCards(c, v).filter(open), count, rng), ...fill].slice(0, count);
+  const pool = weightedCards(c, v).filter(open);
+  const seeded = [isNewSkill, isRankUp].flatMap((kind) =>
+    drawWeighted(
+      pool.filter((w) => kind(w.card)),
+      1,
+      rng,
+    ),
+  );
+  const rest = pool.filter((w) => !seeded.includes(w.card));
+  const drawn = [...seeded, ...drawWeighted(rest, count - seeded.length, rng)];
+  return [...rng.shuffle(drawn), ...fill].slice(0, count);
 }

@@ -31,6 +31,7 @@ export const KEEN_EDGE: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "The third slash of the chain is Keen: it hits far harder.",
   levels: LEVELS,
   evolution: {

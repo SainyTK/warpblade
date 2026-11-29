@@ -32,6 +32,7 @@ export const FLOWING_WATER: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "J",
+  roles: ["crowd"],
   text: "Willow Cut, the first cut, sends a qi wave ahead.",
   levels: DRILL_LEVELS,
   evolution: {

@@ -31,6 +31,7 @@ export const AFTERGLOW: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "Foes your dash passes glow with dusk that burns each tick.",
   levels: LEVELS,
   evolution: {

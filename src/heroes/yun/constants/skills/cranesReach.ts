@@ -32,6 +32,7 @@ export const CRANES_REACH: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A wider parry window, and parries send a qi wave at the attacker.",
   levels: DRILL_LEVELS,
   evolution: {

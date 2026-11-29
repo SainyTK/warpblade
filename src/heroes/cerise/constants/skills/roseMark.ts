@@ -35,6 +35,7 @@ export const ROSE_MARK: SkillDef = {
   element: "void",
   risk: "timed",
   button: "U",
+  roles: ["boss", "air"],
   text: "The warp strike hits harder, recharges sooner and sets the Rose mark.",
   levels: LEVELS,
   evolution: {

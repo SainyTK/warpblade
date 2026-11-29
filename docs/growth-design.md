@@ -9,12 +9,14 @@ Numbers here are starting values; balance changes them in the constants files, n
 
 ## Words
 
-- **Skill**: one of a hero's 20 skills, levels 1 to 8, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
+- **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 4 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
+- **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4, rank 3 level 6 and rank 4 level 8 (`SKILL_RANK_LEVELS`).
+  The HUD build strip, the chest screen and the card pips show ranks.
 - **Resonance**: an element's rank, from the skills and Arts held in it.
 - **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.
-- **Card**: one choice in a pick. A card offers a new skill, a held skill's next level, a new charm or a charm's next level.
-- **Build**: the skills, charms and evolutions a hero holds in a run. It lives in `progress.build` and resets with the run.
-- **Chest**: dropped by elites, mini bosses and the wave 20 boss. Opening it raises held skills and charms, or evolves a skill.
+- **Card**: one choice in a pick. A card offers a new skill, a held skill's next rank, a Deeper Charge rank, an Attunement level or a Rift Art's next level.
+- **Build**: the skills, Arts and evolutions a hero holds in a run. It lives in `progress.build` and resets with the run.
+- **Chest**: dropped by mini bosses, bosses and elites (in a stage only some elites, "Chests"). Opening it raises held skills by a rank, gives Mastery or raises Rift Arts, or evolves a skill.
 - **Flow**: a multiplier on all damage that the hero's own hits build and getting hurt breaks.
 - **Source**: what dealt a hit, for the end of run screen: `attacks`, `abilities`, `ultimate`, or the id of a skill that dealt the hit on its own.
 
@@ -178,6 +180,8 @@ A hero who kills everything follows the level band; foes left alive leave the he
 A big foe adds the experience of 12 (elite), 25 (mini boss) or 40 (boss) seconds of the clock.
 Summoned adds give a tenth of a level each times their share (`FOE_BAND.summonXpOfLevel`).
 Cards open 0.35 s after a level up that gives a point (`PICK_DELAY_SECONDS`), and after a big foe falls.
+The level clock runs about 6 s a level, so the picks of `PICK_LEVELS` come about every 25 s ("Pick budget").
+A level up that gives a pick shows the "Level N" banner, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
 
 ### Co-op
 
@@ -187,8 +191,16 @@ Each player's camera follows their own hero, so players can split up and defend 
 ### Foe power by level band
 
 A foe's level band is the clock's level band when it comes through its rift.
-The hero's expected damage at a level is a table of anchors interpolated geometrically (`EXPECTED_HERO_DAMAGE`): x1 at level 1, x3 at 15, x40 at 30, x300 at 50, x24,000 at 80 and x150,000 at 99.
-The late anchors are that high because a full stage's build compounds: skills, masteries, chests, evolutions, Resonance procs and Flow multiply each other, and the scripted runs below killed a 21 million HP Oakheart in 6 to 7 s at level 93 before this table.
+The hero's expected damage at a level is a table of anchors interpolated geometrically (`EXPECTED_HERO_DAMAGE` in `src/constants/stageArc.ts`):
+
+| Level | 1 | 15 | 30 | 50 | 80 | 99 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Expected damage | x1 | x1.7 | x4.8 | x14 | x1,200 | x16,000 |
+| Before 29 November 2026 | x1 | x3 | x40 | x300 | x24,000 | x150,000 |
+
+The late anchors are high because a full stage's build compounds: skill ranks, Mastery, chests, evolutions, Resonance procs and Flow multiply each other.
+On 29 November 2026 each anchor was multiplied by the growth model's measured power of a planned build under the new pick rules divided by its power under the old ones: x0.57 at 15, x0.12 at 30, x0.046 at 50, x0.05 at 80 and x0.11 at 99.
+A well-planned build faces about the same difficulty as before, and a random build falls further behind.
 
 - Minion HP is fixed per foe type for the whole run (owner rule, 28 November 2026): each stage has a ladder of foe types (`StageDef.ladder`) on 8 steps (`LADDER_RUNGS`: levels 1, 15, 26, 38, 48, 53, 62, 78).
   A foe's HP = its step's hits x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
@@ -277,10 +289,33 @@ The runs vary a lot with the cards the bot is dealt (compare runs 2 and 3, same 
 A Storm Marsh run (tier 2) on the run 2 curve took 5.7 min to level 15 and 5.4 min more to the mini boss.
 One Frostglass Caverns run on the final curve reached level 73 at 23 min.
 
+### Tuning record (pick rules of 29 November 2026)
+
+Measured on 29 November 2026 with the playtest harness (`bot --start-stage prologue`), one run per row, since the harness is deterministic.
+"Old" is the build before the pick and chest changes of that day, "new" the build after them.
+The mash bot takes the first card of every pick.
+
+Sunlit Ruins stage:
+
+| Bot | Old | New |
+| --- | --- | --- |
+| Skilled Kael | crystal lost at 11:06 game time, level 91, 61 picks | cleared at level 92, 24 picks |
+| Mash Kael | still going at the 12 minute limit, level 96, 64 picks | crystal lost at level 83, 22 picks |
+| Skilled Cerise | cleared at level 96, 63 picks | cleared at level 99, 26 picks |
+
+Wave arena, skilled bot:
+
+| Hero | Old | New |
+| --- | --- | --- |
+| Kael | fell at wave 20 | cleared wave 30 |
+| Brynn | cleared wave 30 | fell at wave 20 |
+| Cerise | reached wave 25 at the limit | reached wave 25 at the limit |
+
 ## Experience and picks
 
-- In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls.
-- A pick deals 3 cards, 4 with luck, drawn without repeats by weight (`CARD_WEIGHT`).
+- In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
+- A pick deals 3 cards, 4 with luck, without repeats (`dealCards` in `src/utils/cards.ts`).
+- Whenever both are open, one card is a new skill and one is the next rank of a held skill, so every pick weighs wide against deep. The other cards are drawn by weight (`CARD_WEIGHT`).
 - Picks have no prerequisites; once an ultimate skill is held no other ultimate skill is dealt.
 - Every run starts with 2 rerolls, 2 skips and 1 banish. Reroll deals new cards without the ones shown. Skip spends the point for nothing. Banish removes one card from the run and deals again.
 - When nothing is left to offer, Second Wind fills the cards.
@@ -288,43 +323,53 @@ One Frostglass Caverns run on the final curve reached level 73 at 23 min.
 ## Pick budget
 
 One stage runs from level 1 to 99 (`docs/pick-pacing.md`).
-A level up gives a pick every level up to 30, then every second level, plus a milestone pick at 50, 75 and 99 (`PICK_SCHEDULE`, `picksAtLevel` in `src/utils/cardSupply.ts`).
+A pick comes only at the hero levels in `PICK_LEVELS` (`src/constants/growth.ts`, read by `picksAtLevel` in `src/utils/cardSupply.ts`): 2, 4, 7 and 10, then every 4 levels from 14 to 98.
+That is 26 picks over a stage, about one every 25 seconds.
+Until 29 November 2026 a pick came every level up to 30, then every second level, plus milestones at 50, 75 and 99: 66 picks, which the owner found spammy, with choices that did not matter.
 
 | Levels | Picks | Open slots | What the cards offer |
 | --- | --- | --- | --- |
-| 2 to 15 | 14 | 4, 5th at 15 | new skills, then their levels |
-| 16 to 30 | 15 | 5, 6th at 30 | a new skill per slot, levels, first masteries |
-| 31 to 50 | 11 | 6, 7th at 45 | levels, masteries, charge ranks |
-| 51 to 79 | 15 | 7, 8th at 60 | levels, masteries |
-| 80 to 99 | 11 | 8 | masteries, charge ranks, attunements |
-| Total | 66 | | |
+| 2 to 15 | 5 | 4, 5th at 15 | new skills, then their ranks |
+| 16 to 30 | 4 | 5, 6th at 30 | a new skill per slot opened, ranks |
+| 31 to 50 | 5 | 6, 7th at 45 | a new skill per slot opened, ranks |
+| 51 to 79 | 7 | 7, 8th at 60 | a new skill per slot opened, ranks |
+| 80 to 99 | 5 | 8 | ranks, charge ranks, attunements |
+| Total | 26 | | |
+
+Charge ranks and attunements can be dealt at any level, by weight.
+
+The wave arena (solo waves and co-op) has its own schedule (`ARENA_PICKS`, `picksBetween(from, to, arena)`): a pick every level up to 30, then every second level.
+There a fall ends the run and the cards open only when a wave is cleared, so the picks never felt spammy, and the stage schedule left its early waves short of skills.
+A full 30-wave run reaches about level 84, which is 56 picks.
 
 Card kinds and their supply:
 
-| Card | Weight | Levels | When it is dealt |
+| Card | Weight | Steps | When it is dealt |
 | --- | --- | --- | --- |
-| New skill | 100 | 1 | an open slot is free and the skill is available |
-| Skill level | 14 | 2 to 8 | the skill is held below level 8 |
-| Mastery | 10 | 4 per skill | the skill is at level 8, evolved or not; each level adds +5% attack and ability power and +2 Resonance in its element |
+| New skill | 100 | rank 1 | an open slot is free and the skill is available |
+| Skill rank | 14 | ranks 2 to 4 | the skill is held below rank 4; the card shows the lines of every level the rank passes |
 | Deeper Charge | 10 | 6 | solo play; each rank makes the charged skill (held J) deal +15% and charge 6% faster |
 | Attunement | 8 | 3 per element | the hero ranks in that element; each level adds +3 Resonance |
 | Rift Art level | 45 | 2 to 5 | an Art is held |
-| Honing | 2 | no top | always: Whetstone (+4% attack), Focus (+4% ability power), Keen Eye (+1.5% crit) |
 
-Supply at level 99: 8 skills give 64 levels and 32 masteries, plus 6 charge ranks and up to 15 attunements, about 115 cards for 66 picks.
-With only 5 skills open (a new player), 40 levels, 20 masteries, 6 charge ranks and the attunements still cover the 66 picks; Honing never runs out, so Second Wind only fills a fourth card.
+Mastery is no longer a card: it comes only from chests, on a skill at its top rank, evolved or not (4 levels, each +5% attack and ability power and +2 Resonance in its element, `MASTERY`).
+Honing was removed from the game on 29 November 2026.
+
+Supply in a stage: 8 slots of 4 ranks give 32 skill cards for 26 picks, plus 6 charge ranks in solo play and up to 15 attunements.
+Picks alone cannot take every skill to its top rank, so each pick chooses between a deeper skill and a wider build.
+Chests add random ranks on top, which is why a stage holds them to about 17 ("Chests").
+With a new save's 5 skills open, the skills give 20 cards, plus the charge ranks in solo play and the attunements.
 Rift Arts are not counted, since they no longer carry between stages.
-A chest can also raise a mastery level.
+When a pick has nothing left for a card, Second Wind fills it.
 
 The skill pool takes an availability filter: `CardView.isAvailable(skillId)` in `src/utils/cards.ts`, all skills when not given.
 The game passes `isSkillOpen`, so a new save deals each hero's five starting skills only (`docs/unlocks.md`).
 
-Checked with `docs/growth-review/skill-sim.mts`: 500 stages per hero, a greedy player, chests at levels 15, 45, 70, 85 and 99.
-Load it through the dev server (`await import("/docs/growth-review/skill-sim.mts")` in the browser console) and read `PICK_BUDGET`.
-Every hero, with all 20 skills or the first 5 only, gets 66 picks and never lands on Second Wind or Honing for want of cards.
-With 20 skills the last 20 levels still offer skill levels and masteries; with 5 skills they offer masteries, charge ranks and attunements.
-
 ## Skill cards and evolutions
+
+The method and tables below measured the rules before 29 November 2026: a skill level per card, 75 picks over 30 waves, Mastery and Honing cards and charms.
+They no longer describe the game.
+A pick-policy comparison in `agent-studio/playtest/fun/growth/` is being added to replace them.
 
 Target (`docs/skill-design.md`): over a full run, a player who takes the best card each time and uses no tools evolves 1 to 2 skills (median); a player who steers with skips, banishes and rerolls evolves 3 (median), and 4 or more in under 10% of runs.
 
@@ -334,7 +379,7 @@ The hero is synthetic: 20 skills, 2 of them ultimates, with partners either in m
 The greedy player knows no partners and uses no tools: a new skill while a slot is free, then the highest skill level, then a charm.
 The steering player knows every partner: it raises skills whose partner it holds (and partners to level 4), takes new skills that complete a pair, and otherwise rerolls, then banishes a lone new skill, then skips once it holds four skills.
 
-Results with the weights in the game (new skill 100, skill level 9, starting tools 2 rerolls, 2 skips, 1 banish):
+Results with the weights of that time (new skill 100, skill level 9, starting tools 2 rerolls, 2 skips, 1 banish):
 
 | Player | Partners | Median | 4 or more | 0 / 1 / 2 / 3 / 4 / 5 evolutions, of 2,000 |
 | --- | --- | --- | --- | --- |
@@ -352,9 +397,16 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 
 ## Chests
 
-- Dropped by the elite of a wave, each mini boss and the wave 20 boss. Touching the chest opens it.
-- From wave 8, a chest evolves one skill if any is ready (level 8 and its partner held at level 4 or more, `EVOLVE_PARTNER_LEVEL`).
-- Otherwise it gives 1 upgrade, 3 with chance `0.10 x luck`, 5 with chance `0.03 x luck`: each a random held skill or charm below its maximum. With nothing to raise it heals fully.
+- In the wave arena, dropped by every elite, each mini boss and the wave 20 boss.
+- In a stage, the elite called at 1:35 and the mini boss always drop one; any other elite drops one only every third elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
+  With a chest from every elite, a stage gave about 45 chests and about 50 random ranks, which filled every held skill by about 7:15, so the picks did not matter.
+  With every third elite a stage gives about 17 chests, and a planned build fills up near level 95.
+- Touching the chest opens it.
+- From wave 8, a chest evolves one skill if any is ready (at rank 4 with its partner held at rank 2 or more, which are levels 8 and 4, `EVOLVE_PARTNER_LEVEL`).
+- Otherwise it gives 1 upgrade, 3 with chance `0.10 x luck`, 5 with chance `0.03 x luck` (`rollChest` in `src/utils/chests.ts`).
+  Each upgrade is one of: a random held skill below its top rank raised by one rank, a Mastery level on a skill at its top rank, or a held Rift Art's next level.
+  With nothing to raise it heals fully.
+- Chests are the only source of Mastery.
 - Opening pauses the game on a chest screen that lists what changed; J or a tap continues.
 
 ## Waves
@@ -381,7 +433,7 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 Owner request on 7 November 2026: not everything is there on day one, and the game keeps much of it a mystery, like Vampire Survivors.
 A new player starts with four charms (Might, Haste, Vigor, Insight) and three charm slots; every skill can be dealt from the first run.
 Every other charm and charm slot unlocks when a goal is met; the Codex in the main menu shows locked ones as silhouettes with a short cryptic hint, and a few as "???".
-A skill's evolution partner stays hidden ("Evolves with ???") until the player has made that evolution once.
+Until the player has made an evolution once, its card and Codex entry name only the partner's element ("Evolves with a Frost skill").
 The goals, their exact rules and the pacing are in `docs/unlocks.md`.
 
 ## Ownership while building

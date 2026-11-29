@@ -40,6 +40,7 @@ export interface DefenseRulesModule {
   BIG_FOE_CALLS: readonly BigFoeCallFields[];
   BIG_FOE_XP_SECONDS: Record<BigFoeKind, number>;
   SIDE_STYLE: Record<string, { eliteEvery: number }>;
+  STAGE_CHEST: { eliteEvery: number };
 }
 
 export interface ClockModule {

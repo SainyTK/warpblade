@@ -38,6 +38,7 @@ export const SHADE: SkillDef = {
   element: "void",
   risk: "precise",
   button: "K",
+  roles: ["boss"],
   text: "A parry or a perfect dodge may leave an ink shade of her that draws once on the nearest foe.",
   levels: DRILL,
   evolution: {

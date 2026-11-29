@@ -35,6 +35,7 @@ export const SWORD_CAGE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "I",
+  roles: ["crowd", "boss"],
   text: "Sword Lotus holds foes longer and cuts again.",
   levels: DRILL_LEVELS,
   evolution: {

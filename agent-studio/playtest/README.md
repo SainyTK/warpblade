@@ -62,8 +62,11 @@ Each check has `name`, `ok`, and when they apply `hero`, `skipped` and `detail`.
 ### bot
 
 ```sh
-npm run -s playtest -- bot [--hero <id>|all] [--runs N] [--policy mash|skilled] [--max-minutes M] [--root <dir>] [--out <file>]
+npm run -s playtest -- bot [--hero <id>|all] [--runs N] [--policy mash|skilled] [--max-minutes M] [--start-stage <id> | --start-wave N [--start-level L]] [--root <dir>] [--out <file>]
 ```
+
+A playtest session plays the wave arena unless `--start-stage` names a stage (for example `prologue`, the Sunlit Ruins), which plays that stage's 10 minute crystal defense from level 1.
+`--start-wave` starts the wave arena at a later wave and `--start-level` at a higher level.
 
 An autopilot plays whole runs with real keys, one decision every 50 ms of game time, until the run ends or the time limit is reached.
 In a stage a fallen hero revives at the crystal, so a stage run ends `fallen` only when the crystal shatters and `clear` when the stage boss falls or the clock reaches 0:00.
@@ -82,7 +85,7 @@ Both policies close a chest screen with J once its input lock has passed.
 - it holds J for the warp when the WARP tab is ready and a foe it faces is at a distance;
 - after an ultimate it waits 1.5 s, and after a warp 2.1 s, before the next one, so U or J goes up between two charges;
 - it jumps over a foe on the ground that faces the hero, to strike its back;
-- it raises a held skill already at level 5 or more, so it heads for an evolution; otherwise it takes a new skill by kind in this order: ultimate, attack, summon, spell, dot, movement, passive; then the highest skill level, then a charm, then a boon.
+- it takes a rank card that lifts a held skill to rank 3 or 4 (of 4), so it heads for an evolution; otherwise it takes a new skill by kind in this order: ultimate, attack, summon, spell, dot, movement, passive; then the highest skill rank, then any other card, then a boon.
 
 The bot reads only the hero's position, HP and MP, the foes' positions, states and facing, and the HUD.
 Tab readiness comes from the HUD, so a new hero whose tabs or keys differ still gets used sensibly.
@@ -105,7 +108,7 @@ A change to the game's code, including changes other agents save while a command
 ### scenario
 
 ```sh
-npm run -s playtest -- scenario <file.ts> [--hero <id>] [--viewport WxH] [--max-minutes M] [--root <dir>] [--out <file>]
+npm run -s playtest -- scenario <file.ts> [--hero <id>] [--viewport WxH] [--max-minutes M] [--start-stage <id> | --start-wave N [--start-level L]] [--root <dir>] [--out <file>]
 ```
 
 Runs a script whose default export is `async (session) => {...}` against a fresh session.
@@ -139,9 +142,17 @@ Measurement sessions start with drawing turned off (`?paint=off`), except the ev
 Every job plays the crystal defense:
 
 - `presses` starts each hero at 0:00 and stops the spawner and the big foe calls, so no foe disturbs the press trials.
-- `bossFights` plays each sampled stage's mini boss and boss fight with the skilled bot (and the mash bot for M6.1). Each fight starts at the minute before its call (`?section=5` for the mini boss, `?section=8` for the boss), raises the hero step by step to the level the clock and the skipped big foes give by then, spends the picks, opens the chests the elites would leave and grants the expected shards. The fight then plays out with foes still coming at the crystal; it is won when the big foe falls and lost when the clock clears the field or the crystal shatters.
+- `bossFights` plays each sampled stage's mini boss and boss fight with the skilled bot (and the mash bot for M6.1). Each fight starts at the minute before its call (`?section=5` for the mini boss, `?section=8` for the boss), raises the hero step by step to the level the clock and the skipped big foes give by then, spends the picks, opens the chests the elites would leave (the called elite always, other elites every `STAGE_CHEST.eliteEvery`th from `src/constants/defense.ts`) and grants the expected shards. The fight then plays out with foes still coming at the crystal; it is won when the big foe falls and lost when the clock clears the field or the crystal shatters.
 - `stageRun` plays a defense from 0:00 with the skilled bot kept at half HP or more and records every reward.
 - `growth` simulates defense runs outside the browser from the game's own clock, calls and card rules.
+  It builds the game's own modules (`dealCards`, the stage pick schedule in `picksBetween`, `rollChest`, `readyEvolutions`, `STAGE_CHEST` and the rest) into one bundle and plays each sampled hero's runs with up to three card pickers, as the measures need them.
+  `random` takes a random card from every pick.
+  `planned` plays like a sensible player: it takes cards that make an evolution ready, then ranks for a skill and its evolution partner, new partners of held skills, new skills that cover a role the stage needs (`crowd`, `boss` and `survival`, plus `air` when the stage has flyers), ranks for its core of four skills, and cards that cross a resonance threshold or open a fusion; among new skills it leans to elements still below the fusion threshold, and a boon comes last.
+  `strongest` takes the card that raises the model's damage per second most.
+  Runs with the same seed play the same stage and the same clock under every picker, so pickers are compared run by run.
+  The job folder gets `runs.json` (every run under each picker), `stages.json`, `novelty.json`, `summary.json` and, when M7.4 is measured, `policies.json`.
+  `policies.json` has, per hero and for `all`, each picker's damage per second at hero levels 15, 44, 80 and 99 and at the boss call (`low` and `high` are the 10th and 90th percentiles, with the `median`), its evolutions (`median`, `mean`, `anyShare` of runs with at least one), the median picks that dealt a boon (`boonPicks`) and took one (`boonsTaken`), and `overRandom`: the median over paired runs of the planned and strongest pickers' power over the random picker's.
+  To compare the pickers for every hero, measure M7.4 alone with the picks `[{ "id": "M7.4", "sample": { "heroes": ["aldric", "brynn", "calder", "cerise", "kael", "saya", "vesper", "yun", "zafir"], "stages": [], "runs": 100 } }]`; it takes a few seconds.
 - `evidence` films the start at the crystal, a fight, the level-up cards, the crystal under siege at 6:00, the boss arriving and fighting at 7:30, and the result screen after the defense ends.
 
 The folder gets `jobs.json`, `measurement.json` (jobs, readings, evidence list and CPU use), `readings.json`, `jobs.log` and one folder per job.

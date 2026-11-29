@@ -31,6 +31,7 @@ export const ASCENDING_STEP: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air dashes, and the wall kick cuts what it passes.",
   levels: LEVELS,
   evolution: {

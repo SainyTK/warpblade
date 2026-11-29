@@ -22,6 +22,7 @@ export const STATIC_CHARGE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "Dash through foes to charge them; they crackle, and your sword sets them off.",
   levels: LEVELS,
   evolution: {

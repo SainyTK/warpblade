@@ -32,6 +32,7 @@ export const SHOULDER_CHARGE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "air"],
   text: "The dash shoulders every foe it passes through.",
   levels: LEVELS,
   evolution: {

@@ -25,6 +25,7 @@ export const MIRROR_BLADE: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A parry or a perfect dodge can call a glass rapier that lunges through the foe.",
   levels: LEVELS,
   evolution: {

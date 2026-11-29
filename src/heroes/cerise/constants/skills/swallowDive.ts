@@ -34,6 +34,7 @@ export const SWALLOW_DIVE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air thrusts, a cutting wall kick and a stomp after an air thrust.",
   levels: LEVELS,
   evolution: {

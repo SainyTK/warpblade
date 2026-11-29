@@ -36,6 +36,7 @@ export const MENDING_LIGHT: SkillDef = {
   element: "void",
   risk: "easy",
   button: "I",
+  roles: ["survival", "crowd"],
   text: "Mending Light heals more, pushes foes away and leaves burning light.",
   levels: LEVELS,
   evolution: {

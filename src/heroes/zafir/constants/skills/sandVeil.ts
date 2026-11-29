@@ -31,6 +31,7 @@ export const SAND_VEIL_SKILL: SkillDef = {
   element: "void",
   risk: "timed",
   button: "K",
+  roles: ["survival"],
   text: "Your veil of sand parries more easily, blocks more for less, blinds attackers, and your mirage bursts wider and harder.",
   levels: LEVELS,
   evolution: {

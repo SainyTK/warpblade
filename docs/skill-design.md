@@ -12,9 +12,15 @@ Numbers here are starting values; balance changes them in the constants files an
 
 ## Words
 
-- **Skill**: one of a hero's 20 skills. Levels 1 to 8, then one evolution.
+- **Skill**: one of a hero's 20 skills. Levels 1 to 8, taken in 4 ranks, then one evolution.
+- **Rank**: one skill card's step. Rank 1 is level 1, rank 2 level 4, rank 3 level 6 and rank 4 level 8 (`SKILL_RANK_LEVELS` in `src/constants/growth.ts`).
+- **Role**: what a skill answers in a crystal defense (`SkillDef.roles`). Every skill has one or two, the main one first:
+  - Crowd: packs of minions.
+  - Boss: one big foe, or armored foes.
+  - Air: flyers.
+  - Survival: keeping the hero standing.
 - **Partner**: the other skill of the same hero a skill needs to evolve.
-- **Evolution**: the skill's final form, given by a chest once the skill is at level 8 and its partner is owned at level 4 or more.
+- **Evolution**: the skill's final form, given by a chest once the skill is at rank 4 (level 8) and its partner is owned at rank 2 (level 4) or more.
 - **Charm**: a passive that multiplies a stat for every source (Might, Haste). Charms stay as they are; the ones that worked only on relics now work on skills.
 - **Base kit**: what a hero can do with no skill at all. Every button does something from the first second of a run.
 - **Build**: the skills, charms and evolutions a hero holds in a run, in `progress.build`, reset with the run.
@@ -66,6 +72,7 @@ The rest are the designer's choice.
 - Level 1 to level 8 must feel almost completely different.
   At least four of a skill's seven level ups add a new property (another projectile, pierce, a status, a new shape, a second trigger, a follow-up hit); the others are large number steps.
 - The card says what the next level changes in one short line.
+  A rank card shows the lines of every level the rank passes: rank 2 shows levels 2 to 4, rank 3 levels 5 and 6, rank 4 levels 7 and 8.
 - Level 8 is about 6 to 12 times level 1 on its intended target; `dot` and `summon` skills may go up to 25 times.
 - Ultimates are budgeted per cast against the base special, not per second: level 8 about 6 times the special, evolved about 15 times.
 - A skill's `values` may name the stat it scales with (attack damage or ability power), for example `power` as a multiple of `progress.stats.ad` or `spellPower` of `progress.stats.ap`.
@@ -148,24 +155,27 @@ The base kit is the drill with no skill: every spell of the set is known from th
 
 ## Evolution
 
-- A skill at level 8 with its partner owned at level 4 or more (`EVOLVE_PARTNER_LEVEL`) is ready.
+- A skill at rank 4 (level 8) with its partner owned at rank 2 (level 4) or more (`EVOLVE_PARTNER_LEVEL`) is ready.
+  The Codex recipe names the ranks.
 - From wave 8, a chest evolves one ready skill, as it evolved relics before.
 - Partners are other skills of the same hero, so evolutions shape which skills a player keeps together.
-- The partner of a skill is hidden ("Evolves with ???") on cards and in the Codex until the player has made that evolution once.
+- Until the player has made an evolution once, cards and the Codex name only the partner's element ("Evolves with a Frost skill").
 - Target: in most runs a player evolves at most three skills, and only by steering with skips, banishes and rerolls. Evolving all eight is possible in theory and almost never happens.
 
 ## Slots and cards
 
 - Skill slots open with the hero level: 4 at the start, then one each at 15, 30, 45 and 60 (`SKILL_SLOT_LEVELS`).
-- A pick deals 3 cards, 4 with luck.
-- A skill at level 8 keeps growing through 4 mastery levels, and the cards also offer charge ranks, attunements and Honing stat cards that never run out.
+- A pick deals 3 cards, 4 with luck: one new skill and one rank of a held skill whenever both are open, the rest by weight.
+- A skill card raises a skill by one rank, so a skill tops out in four picks. The cards also offer Deeper Charge ranks, Attunements and Rift Art levels.
+- A skill card shows its roles in the coloured header band after its kind and risk ("FROST SPELL, TIMED  BOSS  CROWD"), and 4 pips for its ranks.
   The supply and weights are in `docs/growth-design.md`, "Pick budget".
 - Reroll, skip and banish work as before.
 
 ## Chests
 
 - From wave 8 a chest evolves one ready skill if there is one.
-- Otherwise it gives 1 upgrade (3 or 5 with luck): each a random owned skill or charm below its maximum. With nothing to raise it heals fully.
+- Otherwise it gives 1 upgrade (3 or 5 with luck): each a random owned skill below its top rank raised by one rank, a Mastery level on a skill at its top rank, or a Rift Art's next level. With nothing to raise it heals fully.
+- Mastery comes only from chests: 4 levels per skill, each +5% attack and ability power and +2 Resonance in the skill's element.
 
 ## Damage sources and Flow
 
@@ -176,7 +186,7 @@ The base kit is the drill with no skill: every spell of the set is known from th
 
 ## Code
 
-- `src/types/skill.ts`: `SkillDef`, `SkillLevel`, `SkillEvolution`, `SkillKind`, `SkillRisk`, `SkillButton`.
+- `src/types/skill.ts`: `SkillDef`, `SkillLevel`, `SkillEvolution`, `SkillKind`, `SkillRisk`, `SkillButton`, `SkillRole`.
 - `src/types/skillBehavior.ts`: `SkillBehavior`, `SkillEvents`, `SkillMemory`, `SkillState`.
 - `CharacterDef.skills` holds the hero's 20 skills and `CharacterDef.comboHits` the length of the ground string.
 - Skill data: `src/heroes/<id>/constants/skills/<skill>.ts`, one file per skill, and `index.ts` in the same folder listing all 20.
@@ -201,6 +211,7 @@ Crystal Familiar (`k_familiar`) is the reference summon: data in `src/heroes/kae
 
 Write a `SkillDef` in `src/heroes/<id>/constants/skills/<skill>.ts` and list it in that folder's `index.ts`, which the hero's `CharacterDef.skills` reads.
 `id` is unique across every hero, since recipes and damage sources are kept by id: it starts with the hero's prefix (`k_` for Kael; the others are listed in `docs/hero-module.md`).
+`roles` holds one or two of `crowd`, `boss`, `air` and `survival`, the main one first, each with the meaning under Words.
 `levels` has eight rows, and each row is the skill's whole state at that level.
 A row's `text` is the card line for reaching that level; `stats` and `scale` are stats the hero has while at that level; `values` are the numbers the skill's code reads.
 `evolution.row` replaces the level 8 row once evolved, and `evolution.partner` is another skill of the same hero.

@@ -32,6 +32,7 @@ export const HEAVENS_GROVE: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "J",
+  roles: ["crowd", "air"],
   text: "Jade Rain on held J hits harder, charges faster and drops spirit swords on the foes near you.",
   levels: DRILL_LEVELS,
   evolution: {

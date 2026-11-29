@@ -10,11 +10,11 @@ export const TIER_SCALE: Readonly<Record<StageTier, { hp: number; damage: number
 
 export const EXPECTED_HERO_DAMAGE: readonly (readonly [level: number, times: number])[] = [
   [1, 1],
-  [15, 3],
-  [30, 40],
-  [50, 300],
-  [80, 24000],
-  [99, 150000],
+  [15, 1.7],
+  [30, 4.8],
+  [50, 14],
+  [80, 1200],
+  [99, 16000],
 ];
 
 export const CROWD_TOUGHNESS: readonly (readonly [level: number, times: number])[] = [

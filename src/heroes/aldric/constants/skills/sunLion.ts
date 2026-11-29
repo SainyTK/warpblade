@@ -23,6 +23,7 @@ export const SUN_LION: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "A foe falling may call a lion of light that pounces on foes.",
   levels: LEVELS,
   evolution: {

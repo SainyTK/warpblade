@@ -1,5 +1,11 @@
-import { BOSS_CHEST_LEAST, ELITE_CHEST_LEAST, FIELD_STEP_SECONDS, HIGHEST_WAVE } from "../constants";
-import type { BigFoeCall, Game, StageDef, StageMods } from "../types/game";
+import {
+  ALWAYS_NEEDED_ROLES,
+  BOSS_CHEST_LEAST,
+  ELITE_CHEST_LEAST,
+  FIELD_STEP_SECONDS,
+  HIGHEST_WAVE,
+} from "../constants";
+import type { BigFoeCall, Game, SkillRole, StageDef, StageMods } from "../types/game";
 import type { Chest, StagePlan, StageStep } from "../types/model";
 import { fieldFoeHp } from "./fieldFoeHp";
 
@@ -50,7 +56,7 @@ function fieldStep(context: PlanContext, at: number, until: number): StageStep {
   const from = levelAt(context, at);
   const to = levelAt(context, until);
   context.elites += elitesIn(context, at, until);
-  const opened = Math.floor(context.elites) - context.elitesOpened;
+  const opened = Math.floor(context.elites / context.game.defense.eliteChestEvery) - context.elitesOpened;
   context.elitesOpened += opened;
   const wave = waveFor(context.game, to);
   const chests: Chest[] = Array.from({ length: opened }, () => ({ level: to, wave, least: ELITE_CHEST_LEAST }));
@@ -96,6 +102,11 @@ function sideOpenings(game: Game): { id: string; seconds: number }[] {
   return [...seen].map(([id, seconds]) => ({ id, seconds }));
 }
 
+function neededRoles(game: Game, stage: StageDef): SkillRole[] {
+  const flyers = stage.ladder.some((rung) => game.flies(rung.foe));
+  return flyers ? [...ALWAYS_NEEDED_ROLES, "air"] : [...ALWAYS_NEEDED_ROLES];
+}
+
 export function planStage(game: Game, stageId: string): StagePlan {
   const stage = game.stages[stageId];
   const mods = game.stageMods(stage);
@@ -127,5 +138,6 @@ export function planStage(game: Game, stageId: string): StagePlan {
     openingLevel,
     bossLevel,
     foeHpGrowth: fieldFoeHp(game, stage, mods, bossLevel) / fieldFoeHp(game, stage, mods, openingLevel),
+    roles: neededRoles(game, stage),
   };
 }

@@ -31,6 +31,7 @@ export const DUSK_SIGIL: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["boss"],
   text: "Your cuts lay dusk sigils that cut the foe on each tick.",
   levels: LEVELS,
   evolution: {

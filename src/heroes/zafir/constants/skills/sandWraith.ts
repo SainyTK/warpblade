@@ -31,6 +31,7 @@ export const SAND_WRAITH: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "A slash that lands may call a sand wraith that whirls through the foes ahead.",
   levels: LEVELS,
   evolution: {

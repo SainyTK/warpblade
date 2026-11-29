@@ -25,6 +25,7 @@ export const CRYSTAL_FAMILIAR: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "auto",
+  roles: ["air", "crowd"],
   text: "Casting may call a crystal familiar that fires homing shards.",
   levels: LEVELS,
   evolution: {

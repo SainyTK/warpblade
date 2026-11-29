@@ -35,6 +35,7 @@ export const BRAND_PILLARS: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "I",
+  roles: ["crowd"],
   text: "Quake raises crimson pillars under the foe it shakes.",
   levels: LEVELS,
   evolution: {

@@ -32,6 +32,7 @@ export const SANCTUARY: SkillDef = {
   element: "void",
   risk: "easy",
   button: "U",
+  roles: ["crowd", "survival"],
   text: "The four charged skills hit harder, draw foes in, charge faster and echo.",
   levels: LEVELS,
   evolution: {

@@ -34,6 +34,7 @@ export const CALM_MIND: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A wider parry, and a parry draws the blade at the attacker.",
   levels: DRILL,
   evolution: {

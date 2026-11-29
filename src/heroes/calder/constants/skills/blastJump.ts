@@ -32,6 +32,7 @@ export const BLAST_JUMP: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "One more air cut, and jumps blast off the floor.",
   levels: DRILL_LEVELS,
   evolution: {

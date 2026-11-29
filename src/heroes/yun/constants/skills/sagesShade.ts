@@ -32,6 +32,7 @@ export const SAGES_SHADE: SkillDef = {
   element: "void",
   risk: "precise",
   button: "K",
+  roles: ["boss"],
   text: "A parry calls your shade behind the attacker for a heavy cut.",
   levels: DRILL_LEVELS,
   evolution: {

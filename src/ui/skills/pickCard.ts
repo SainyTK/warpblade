@@ -31,6 +31,8 @@ export function pickCard(face: CardFace, index: number): HTMLButtonElement {
   for (const note of face.notes) body.append(el("span", `pick-note pick-${note.tone}`, note.text));
   const key = el("span", "pick-key", String(index + 1));
   key.setAttribute("aria-hidden", "true");
-  b.append(el("span", "pick-path", face.path), frame, body, key);
+  const path = el("span", "pick-path", face.path);
+  if (face.roles) path.append(...face.roles.map((role) => el("i", "pick-role", role)));
+  b.append(path, frame, body, key);
   return b;
 }

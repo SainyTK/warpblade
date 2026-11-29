@@ -33,6 +33,7 @@ export const BELLOWS: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "I",
+  roles: ["boss", "crowd"],
   pact: PACT.blood,
   text: "Rend cuts deeper bleeding wounds.",
   levels: LEVELS,

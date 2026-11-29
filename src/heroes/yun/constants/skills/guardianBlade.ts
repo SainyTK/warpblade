@@ -23,6 +23,7 @@ export const GUARDIAN_BLADE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "A landed blow may call a guardian blade that circles you and strikes foes near.",
   levels: LEVELS,
   evolution: {

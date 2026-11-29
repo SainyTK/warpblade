@@ -35,6 +35,7 @@ export const CLEAN_SHEATHE: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "J",
+  roles: ["boss"],
   text: "The sheathe, the last of the chain, hits harder and its release pays more.",
   levels: DRILL,
   evolution: {

@@ -32,6 +32,7 @@ export const BULWARK_ARRIVAL: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss", "air"],
   text: "The warp strike hits harder, recharges faster and lands in a ring of light.",
   levels: LEVELS,
   evolution: {

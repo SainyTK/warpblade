@@ -31,6 +31,7 @@ export const SKY_DANCE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "One more air slash, wall kicks that cut, and a stomp after air slashes.",
   levels: LEVELS,
   evolution: {

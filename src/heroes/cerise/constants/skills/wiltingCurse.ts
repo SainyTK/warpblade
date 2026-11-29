@@ -37,6 +37,7 @@ export const WILTING_CURSE: SkillDef = {
   element: "venom",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A parry curses the attacker, and the curse eats at it.",
   levels: LEVELS,
   evolution: {

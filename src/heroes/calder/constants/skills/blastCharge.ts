@@ -35,6 +35,7 @@ export const BLAST_CHARGE: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "I",
+  roles: ["boss", "crowd"],
   text: "Blast Charge hits harder and throws foes.",
   levels: DRILL_LEVELS,
   evolution: {

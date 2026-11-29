@@ -23,6 +23,7 @@ export const DESERT_HAWK: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "auto",
+  roles: ["crowd", "air"],
   text: "A foe you fell may call a desert hawk that dives on the nearest foe and opens its wounds.",
   levels: LEVELS,
   evolution: {

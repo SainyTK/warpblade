@@ -35,6 +35,7 @@ export const FALLING_MOON: SkillDef = {
   element: "void",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air slashes, and landing after one releases her stored cuts.",
   levels: DRILL,
   evolution: {

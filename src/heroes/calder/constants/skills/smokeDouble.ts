@@ -23,6 +23,7 @@ export const SMOKE_DOUBLE: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A round fired into the wound may leave a double of gunsmoke that fires it again.",
   levels: LEVELS,
   evolution: {

@@ -34,9 +34,7 @@ export async function loadGame(bundleFile: string): Promise<Game> {
     "resonanceRanks",
   );
   const sideStyle = value<Record<string, { eliteEvery: number }>>(loaded.defense, "SIDE_STYLE");
-  const mastery = value<{ levels: number }>(loaded.growth, "MASTERY");
-  const charge = value<{ ranks: number; damage: number }>(loaded.growth, "CHARGE_RANK");
-  const attunement = value<{ levels: number }>(loaded.growth, "ATTUNEMENT");
+  const charge = value<{ damage: number }>(loaded.growth, "CHARGE_RANK");
 
   return {
     heroes: value(loaded.roster, "CHARACTERS"),
@@ -47,16 +45,16 @@ export async function loadGame(bundleFile: string): Promise<Game> {
       calls: value<readonly BigFoeCall[]>(loaded.defense, "BIG_FOE_CALLS"),
       xpSeconds: value<Record<BigFoeKind, number>>(loaded.defense, "BIG_FOE_XP_SECONDS"),
       eliteEveryBySide: Object.fromEntries(Object.entries(sideStyle).map(([side, style]) => [side, style.eliteEvery])),
+      eliteChestEvery: value<{ eliteEvery: number }>(loaded.defense, "STAGE_CHEST").eliteEvery,
     },
     flyerToughness: value(loaded.arc, "FLYER_TOUGHNESS"),
     maxLevel: value(loaded.growth, "MAX_LEVEL"),
     growth: {
       skillMaxLevel: value(loaded.growth, "SKILL_MAX_LEVEL"),
       skillSlots: value(loaded.growth, "SKILL_SLOTS"),
-      masteryLevels: mastery.levels,
-      chargeRanks: charge.ranks,
       chargeDamage: charge.damage,
-      attunementLevels: attunement.levels,
+      evolvePartnerLevel: value(loaded.growth, "EVOLVE_PARTNER_LEVEL"),
+      fusionRank: value(loaded.resonance, "FUSION_RANK"),
     },
     resonance: {
       blaze: value<ResonanceRules["blaze"]>(loaded.resonance, "BLAZE"),
@@ -81,6 +79,8 @@ export async function loadGame(bundleFile: string): Promise<Game> {
     cardCount: fn(loaded.cards, "cardCount"),
     dealCards: fn(loaded.cards, "dealCards"),
     picksBetween: fn(loaded.supply, "picksBetween"),
+    skillSlotsAt: fn(loaded.supply, "skillSlots"),
+    readyEvolutions: fn(loaded.skills, "readyEvolutions"),
     rollChest: fn(loaded.chests, "rollChest"),
     computeStats: fn(loaded.stats, "computeStats"),
     heldRows: fn(loaded.skills, "heldRows"),

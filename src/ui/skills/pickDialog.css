@@ -225,10 +225,6 @@
   --accent: var(--heal);
   --accent-dark: #123a2a;
 }
-.pick[data-branch="honing"] {
-  --accent: var(--iron);
-  --accent-dark: #262c34;
-}
 /* Banishing: every card turns rust red, and Second Wind, which cannot be banished, steps back. */
 .level-up.banishing .pick {
   --accent: var(--rust);
@@ -319,6 +315,13 @@
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--volt);
+}
+.pick-role {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-style: normal;
+  color: var(--accent);
+  background: var(--night);
 }
 .pick-text {
   font-size: 13px;
@@ -493,6 +496,11 @@
     margin: 0 -10px;
     padding: 2px 0 3px 10px;
     font-size: 9px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .pick-role {
+    margin-left: 4px;
   }
   .pick-name {
     font-size: 15px;

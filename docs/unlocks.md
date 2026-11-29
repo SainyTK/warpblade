@@ -20,7 +20,7 @@ Hero jobs keep their own goal on `CharacterDef.jobs` (`docs/hero-module.md`) and
 ## Starting skills
 
 Locked skills are never dealt: `cardView()` passes `isSkillOpen` as the card pool's `isAvailable` filter.
-With five skills open the pick budget is still covered by levels, masteries, Deeper Charge, Attunement and Honing (`docs/growth-design.md`).
+Five open skills give 20 rank cards for a stage's 26 picks; Deeper Charge ranks (solo) and Attunements add to them, and Second Wind fills a card when nothing is left (`docs/growth-design.md`, "Pick budget").
 Each hero's five starters include a partner pair, so an evolution is possible from the first runs.
 
 | Hero | Starting skills |
@@ -208,7 +208,9 @@ A playtest session (`warpblade-playtest`) has everything found and finds nothing
 
 ## Recipes
 
-A skill card shows its evolution's name and "Evolves with ???" until the player has made that evolution once.
+A skill card shows its evolution's name.
+Until the player has made that evolution once, the card and the Codex entry name only the partner's element ("Evolves with a Frost skill").
+Once made, the card names the partner and the Codex shows the recipe in ranks.
 Core calls `learnRecipe(id)` when a skill evolves and `learnFusion(id)` when a Fusion forms.
 Recipes and Fusions are kept in the save's `recipes`.
 

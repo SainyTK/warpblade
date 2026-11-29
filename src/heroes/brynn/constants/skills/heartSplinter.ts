@@ -22,6 +22,7 @@ export const HEART_SPLINTER: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["air", "boss"],
   text: "A warp strike splinters the crystal in Anvilheart, and the red splinters dart at foes on their own.",
   levels: LEVELS,
   evolution: {

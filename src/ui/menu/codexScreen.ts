@@ -23,7 +23,7 @@ import type { ArtId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { MenuView } from "../../types/menu";
 import type { SkillDef } from "../../types/skill";
-import { skillOf } from "../../utils/skills";
+import { skillOf, skillRank } from "../../utils/skills";
 import { iconUrl, skillIcon } from "../skills/icons/iconImage";
 import { type CodexEntry, codexRow } from "../unlocks/codexRow";
 import { unlockEntry } from "../unlocks/unlockEntry";
@@ -44,12 +44,16 @@ const skillEntry = (s: SkillDef): CodexEntry =>
 const itemEntry = (item: ArmoryItem): CodexEntry =>
   unlockEntry(itemUnlock(item.id), { icon: iconUrl(item.id), name: item.name, text: item.levelText });
 
-/** an evolution shows its name and partner once it has been made; until then a silhouette and "Evolves with ???" */
+/** an evolution shows its name and partner once it has been made; until then a silhouette and the element of its partner */
 function evolutionEntry(c: CharacterDef, s: SkillDef): CodexEntry {
   const icon = iconUrl(skillIcon(s.id, true));
-  if (!knowsRecipe(s.id)) return { state: "locked", icon, hint: "Evolves with ???" };
-  const partner = skillOf(c, s.evolution.partner)?.name ?? "???";
-  const recipe = `${s.name} level ${SKILL_MAX_LEVEL} with ${partner} level ${EVOLVE_PARTNER_LEVEL}`;
+  const partnerDef = skillOf(c, s.evolution.partner);
+  if (!knowsRecipe(s.id)) {
+    const hint = partnerDef ? `Evolves with a ${ELEMENTS[partnerDef.element].name} skill` : "Evolves with ???";
+    return { state: "locked", icon, hint };
+  }
+  const partner = partnerDef?.name ?? "???";
+  const recipe = `${s.name} rank ${skillRank(SKILL_MAX_LEVEL)} with ${partner} rank ${skillRank(EVOLVE_PARTNER_LEVEL)}`;
   return { state: "found", icon, name: s.evolution.name, text: s.evolution.text, recipe };
 }
 

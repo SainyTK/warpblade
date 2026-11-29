@@ -1,27 +1,25 @@
 import { BOONS } from "../../constants/boons";
 import { ELEMENTS } from "../../constants/elements";
-import { ATTUNEMENT, CHARGE_RANK, MASTERY, SKILL_MAX_LEVEL } from "../../constants/growth";
-import { HONING } from "../../constants/honing";
+import { ATTUNEMENT, CHARGE_RANK, SKILL_RANKS } from "../../constants/growth";
 import { FUSION_RANK, FUSIONS } from "../../constants/resonance";
 import {
   ART_KIND,
   ATTUNEMENT_KIND,
   BOON_KIND,
   CHARGE_KIND,
-  HONING_KIND,
   KIND_LABEL,
-  MASTERY_KIND,
   RISK_LABEL,
+  ROLE_LABEL,
 } from "../../constants/skillLabels";
 import { ARTS } from "../../stages/arts";
 import { knowsFusion, knowsRecipe } from "../../store/unlocks";
-import type { Build, Card, HoningId } from "../../types/build";
+import type { Build, Card } from "../../types/build";
 import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
 import { pactAt, rateFigure } from "../../utils/pacts";
 import { type Ranks, resonanceRanks } from "../../utils/resonance";
-import { skillOf } from "../../utils/skills";
+import { rankLines, skillOf, skillRank } from "../../utils/skills";
 import { artOr, skillIcon } from "./icons/iconImage";
 
 /** a line under a card's text: an evolution whose partner the hero holds (gold), or one still to find */
@@ -44,6 +42,8 @@ export interface CardFace {
   /** level pips: how many in all and how many are held before this card */
   pips?: { total: number; had: number };
   text: string;
+  /** what a skill answers in a stage: packs, one big foe, flyers, staying up */
+  roles?: string[];
   notes: CardNote[];
   isNew: boolean;
 }
@@ -94,14 +94,21 @@ function pactNotes(def: SkillDef, level: number): CardNote[] {
   ].filter((note): note is CardNote => note !== null);
 }
 
-/** the level line of a skill card: new, or the step it takes */
-const skillLine = (level: number): string => (level === 1 ? "New skill" : `Level ${level - 1} to ${level}`);
+/** the rank line of a skill card: new, or the step it takes */
+function skillLine(level: number): string {
+  const rank = skillRank(level);
+  return rank === 1 ? "New skill" : `Rank ${rank - 1} to ${rank}`;
+}
 
 /** the evolution a skill leads to, with its partner once that evolution was made before */
 export function evolutionNote(c: CharacterDef, def: SkillDef, build: Build): CardNote {
   const evo = def.evolution;
-  if (!knowsRecipe(def.id)) return { text: `${evo.name}: evolves with ???`, tone: "partner" };
-  const partner = skillOf(c, evo.partner)?.name ?? "???";
+  const partnerDef = skillOf(c, evo.partner);
+  if (!knowsRecipe(def.id)) {
+    const hint = partnerDef ? `a ${ELEMENTS[partnerDef.element].name} skill` : "???";
+    return { text: `${evo.name}: evolves with ${hint}`, tone: "partner" };
+  }
+  const partner = partnerDef?.name ?? "???";
   return { text: `${evo.name}: evolves with ${partner}`, tone: build.skills[evo.partner] ? "recipe" : "partner" };
 }
 
@@ -109,6 +116,7 @@ function skillFace(c: CharacterDef, id: string, level: number, build: Build): Ca
   const def = skillOf(c, id);
   if (!def) throw new Error(`No skill ${id} for ${c.name}`);
   const ranks = resonanceRanks(build, c, ARTS);
+  const held = build.skills[id] ?? 0;
   return {
     branch: def.element,
     kind: def.kind,
@@ -116,9 +124,14 @@ function skillFace(c: CharacterDef, id: string, level: number, build: Build): Ca
     icon: skillIcon(id, false),
     name: def.name,
     line: skillLine(level),
-    pips: { total: SKILL_MAX_LEVEL, had: level - 1 },
-    text: level === 1 ? def.text : def.levels[level - 1].text,
-    notes: [...pactNotes(def, level), ...resonanceNotes(def.element, 1, ranks), evolutionNote(c, def, build)],
+    pips: { total: SKILL_RANKS, had: skillRank(held) },
+    text: level === 1 ? def.text : rankLines(def, held, level).join(" "),
+    roles: def.roles.map((role) => ROLE_LABEL[role]),
+    notes: [
+      ...pactNotes(def, level),
+      ...resonanceNotes(def.element, level - held, ranks),
+      evolutionNote(c, def, build),
+    ],
     isNew: level === 1,
   };
 }
@@ -142,24 +155,6 @@ const stepLine = (label: string, level: number): string =>
   level === 1 ? `${label} 1` : `${label} ${level - 1} to ${level}`;
 
 const percentOf = (share: number): string => `${Math.round(share * 100)}%`;
-
-function masteryFace(c: CharacterDef, id: string, level: number, build: Build): CardFace {
-  const def = skillOf(c, id);
-  if (!def) throw new Error(`No skill ${id} for ${c.name}`);
-  const evolved = build.evolved.includes(id);
-  const element = ELEMENTS[def.element].name;
-  return {
-    branch: def.element,
-    path: `${element} ${MASTERY_KIND.toLowerCase()}`,
-    icon: skillIcon(id, evolved),
-    name: evolved ? def.evolution.name : def.name,
-    line: stepLine(MASTERY_KIND, level),
-    pips: { total: MASTERY.levels, had: level - 1 },
-    text: `Attack and ability power +${percentOf(MASTERY.power)}, ${element} resonance +${MASTERY.resonance}.`,
-    notes: resonanceNotes(def.element, MASTERY.resonance, resonanceRanks(build, c, ARTS)),
-    isNew: false,
-  };
-}
 
 function chargeFace(c: CharacterDef, level: number): CardFace {
   const ultimate = c.skills.find((s) => s.kind === "ultimate");
@@ -191,28 +186,12 @@ function attunementFace(c: CharacterDef, element: ElementId, level: number, buil
   };
 }
 
-function honingFace(id: HoningId, level: number): CardFace {
-  const def = HONING[id];
-  return {
-    branch: "honing",
-    path: HONING_KIND,
-    icon: artOr(`honing_${id}`, def.icon),
-    name: def.name,
-    line: stepLine("Rank", level),
-    text: def.text,
-    notes: [],
-    isNew: false,
-  };
-}
-
 /** what one card shows, from the hero's skills and build */
 export function cardFace(c: CharacterDef, card: Card, build: Build): CardFace {
   if (card.type === "skill") return skillFace(c, card.id, card.level, build);
   if (card.type === "art") return artFace(c, card.id, card.level, build);
-  if (card.type === "mastery") return masteryFace(c, card.id, card.level, build);
   if (card.type === "charge") return chargeFace(c, card.level);
   if (card.type === "attunement") return attunementFace(c, card.id, card.level, build);
-  if (card.type === "honing") return honingFace(card.id, card.level);
   const boon = BOONS.find((b) => b.id === card.id) ?? BOONS[0];
   return { branch: "boon", path: BOON_KIND, icon: boon.id, name: boon.name, text: boon.text, notes: [], isNew: false };
 }

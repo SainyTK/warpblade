@@ -35,6 +35,7 @@ export const MEASURED_TOUCH: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "J",
+  roles: ["boss"],
   text: "The first thrust of the chain is a measured touch that strikes again.",
   levels: LEVELS,
   evolution: {

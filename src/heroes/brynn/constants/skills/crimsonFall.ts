@@ -35,6 +35,7 @@ export const CRIMSON_FALL: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "J",
+  roles: ["crowd", "boss"],
   text: "The four tiers of Crimson Fall on held J hit harder, reach farther and charge faster.",
   levels: LEVELS,
   evolution: {

@@ -34,6 +34,7 @@ export const FEINT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "J",
+  roles: ["boss"],
   text: "The second thrust is a feint that opens the foe to your next blows.",
   levels: LEVELS,
   evolution: {

@@ -35,6 +35,7 @@ export const INK_FLOW: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["crowd"],
   text: "A warp arrival pours ink into the blade, and spell cooldowns are shorter.",
   levels: DRILL,
   evolution: {

@@ -21,6 +21,7 @@ export const THOUSAND_CUTS: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["boss"],
   pact: PACT.blood,
   text: "Your sword arts' cuts leave bleeding wounds.",
   levels: LEVELS,

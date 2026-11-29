@@ -32,6 +32,7 @@ export const BREECH_SLAM: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "The third cut slams down hard enough to shake the floor.",
   levels: DRILL_LEVELS,
   evolution: {

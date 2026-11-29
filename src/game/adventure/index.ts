@@ -16,6 +16,7 @@ export {
   crystalView,
   crystalWatch,
   currentStage,
+  eliteLeavesChest,
   heroCameraX,
   inStageView,
   isAdventure,

@@ -34,6 +34,7 @@ export const PINNING_POINT: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "J",
+  roles: ["air", "boss"],
   text: "The air thrust pins its foe and strikes again.",
   levels: LEVELS,
   evolution: {

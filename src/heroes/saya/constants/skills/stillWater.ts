@@ -39,6 +39,7 @@ export const STILL_WATER: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "I",
+  roles: ["crowd"],
   pact: PACT.focus,
   text: "Still Water holds foes longer and hits harder.",
   levels: DRILL,

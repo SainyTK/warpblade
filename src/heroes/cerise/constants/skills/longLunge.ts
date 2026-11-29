@@ -34,6 +34,7 @@ export const LONG_LUNGE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "The lunge that ends the chain hits harder and pins.",
   levels: LEVELS,
   evolution: {

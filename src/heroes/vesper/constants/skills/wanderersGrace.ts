@@ -32,6 +32,7 @@ export const WANDERERS_GRACE: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["survival"],
   pact: PACT.mending,
   text: "Untouchable while dashing, with more air dashes and a dusk shade left behind.",
   levels: LEVELS,

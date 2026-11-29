@@ -31,6 +31,7 @@ export const SKYBREAKER: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["air"],
   text: "The third slash launches foes, and air slashes hit harder and spike them down.",
   levels: LEVELS,
   evolution: {

@@ -32,6 +32,7 @@ export const CLOUD_STEP: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air cuts, cutting wall kicks and a qi ring where you land.",
   levels: DRILL_LEVELS,
   evolution: {

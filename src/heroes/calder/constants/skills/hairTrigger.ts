@@ -32,6 +32,7 @@ export const HAIR_TRIGGER: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "J",
+  roles: ["boss"],
   text: "The first cut fires a round into the wound.",
   levels: DRILL_LEVELS,
   evolution: {

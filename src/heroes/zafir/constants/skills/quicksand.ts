@@ -31,6 +31,7 @@ export const QUICKSAND_SKILL: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Sandspout sinks what it catches: it hits harder, holds foes in place and opens more wounds.",
   levels: LEVELS,
   evolution: {

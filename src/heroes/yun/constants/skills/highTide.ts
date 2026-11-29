@@ -32,6 +32,7 @@ export const HIGH_TIDE: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "J",
+  roles: ["crowd"],
   text: "Returning Tide, the third cut, runs a qi crescent along the floor.",
   levels: DRILL_LEVELS,
   evolution: {

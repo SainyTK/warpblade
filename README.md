@@ -100,8 +100,10 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
 
 ## Growth: Resonance and Fusions
 
-Every level up to 30 gives a skill point, then every second level, with an extra point at levels 50, 75 and 99.
-Points open on one of three cards as soon as you level up: a new skill, the next level of a held skill, or the next level of a Rift Art.
+In a stage, levels 2, 4, 7 and 10 give a skill point, then every fourth level from 14 to 98: 26 points, about one every 25 seconds.
+In the wave arena every level up to 30 gives a point, then every second level.
+A level up with a point gets the banner and a chime; the others only a soft ring at your feet.
+Points open on three cards as soon as you level up: one is always a new skill and one the next rank of a skill you hold, so each pick weighs a wider build against a deeper one.
 
 Every skill and every Rift Art belongs to one of five elements: Blaze, Frost, Storm, Venom and Void.
 An element's rank is the sum of the levels you hold in it, and every rank adds to every hit you land:
@@ -159,16 +161,20 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **Stamina.** The green stamina bar pays for dodges and blocks.
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
-- **Hero skills.** Every hero has 20 skills of their own, each with eight levels, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
+- **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in four ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
   In solo play, level-ups bank skill points without pausing the game.
   A build holds 4 skills at first and up to 8 as levels 15, 30, 45 and 60 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
-  A skill at level 8 keeps growing through four mastery levels, and the cards also offer ranks for the charged skill, element attunements and stat cards, so every pick up to level 99 has something to take.
+  A skill card raises a skill by one rank, and a skill has four ranks, so 8 skills would need 32 picks and a stage gives 26: picks alone cannot max them all.
+  The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
+  The header of each skill card shows what the skill is good for in a crystal defense: Crowd, Boss, Air or Survival.
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
+  In a stage the elite called at 1:35 and the mini boss always drop one, and the other elites one in every three.
   Touch a chest to open it.
-  A chest raises held skills and Rift Arts, sometimes three or five at once, and a stage boss's chest always raises at least three.
-  Later in a stage a chest can evolve a skill at level 8 whose partner skill is held at level 4 or more.
+  A chest raises held skills by a rank and Rift Arts by a level, sometimes three or five at once, and a stage boss's chest always raises at least three.
+  Only chests give Mastery: four more steps of power and Resonance for a skill at its top rank.
+  Later in a stage a chest can evolve a skill at rank 4 whose partner skill is held at rank 2 or more.
   Kael's Fire Flask evolves with Crystal Familiar into Sunflask.
-  A card says "Evolves with ???" until the player has made that evolution once.
+  Until the player has made an evolution once, a card names only the partner's element: "evolves with a Frost skill".
 - **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge adds five, and getting hurt halves it.
 - **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. Walk over them to collect them; any left behind fly to the hero after 4 seconds, or in a room to the nearest standing hero.
   Attack and ability power grow 2.5% with every level, compounding; levels leave max HP and MP as they are.
@@ -178,7 +184,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   The card shows the drain in red and the regeneration in green, and the HUD shows the net HP a second next to the HP bar.
   A drain never takes the last point of HP.
 - **Damage by source.** The result screen lists every source of damage with its level, total damage and damage per second: the hero's attacks, abilities and ultimate, each skill that strikes on its own, and each element's Resonance.
-- **The Codex.** The Codex on the start menu lists the five elements, the Fusions, the Rift Arts and every hero's skills and evolutions, with Fusions and evolutions not yet made shown as silhouettes with their recipe or ???.
+- **The Codex.** The Codex on the start menu lists the five elements, the Fusions, the Rift Arts and every hero's skills and evolutions, with Fusions and evolutions not yet made shown as silhouettes, an evolution with its partner's element and a Fusion as ???.
 - **Gold and the Armory.** Foes drop pixel coins that the hero picks up by touch, and any left behind fly to them after a moment.
   Runs unlock Armory items through goals; each then costs gold that rises a little with every purchase, refunds in full and can be switched off.
   It sells stats in levels, more rerolls, skips and banishes, Lodestone and Aftershock, and Curse, Greed and Growth, which trade harder foes or more gold and experience.
@@ -273,7 +279,7 @@ Move through the menu with the arrow keys or `W` `S`, pick with `J` or `Enter`, 
 The Controls screen lists every key from the game's key map, and on touch screens the stick and buttons as they look on screen.
 Options holds sound, volume, music volume, screen shake, damage numbers, vibration on devices that can vibrate, and fullscreen, saved in this browser.
 
-Level ups give skill points: every level up to 30, then every second level, and one more at 50, 75 and 99.
+In a stage, level ups give skill points at levels 2, 4, 7 and 10, then every fourth level from 14 to 98; in the wave arena, every level up to 30, then every second level.
 The skill choices open when you level up.
 Leave, or `Esc`, puts the cards away with your points kept; they open again at the next level up that gives a point, or when a big foe falls.
 In co-op the cards open for every player with points.
@@ -380,7 +386,7 @@ docs/
   meta-progress.md gold, the Armory items and their prices
   achievements.md  the achievements, how they are tracked, hero unlock prices and how a hero adds its own
   motion-standard.md the rules every hero's animation follows
-  pick-pacing.md   when picks come, how long the skill pool lasts and Second Wind after it
+  pick-pacing.md   when picks come, how far the skill cards go and Second Wind after them
   growth-design.md in-run growth: experience, cards, Resonance, Fusions, Flow and chests
   multiplayer.md   co-op rooms: who runs the game, what crosses the network, downs, picks, coins and what is left for later
   media/           README banner, gameplay GIF and screenshots

@@ -29,6 +29,7 @@ export const CRUSHING_WEIGHT: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "auto",
+  roles: ["boss", "crowd"],
   text: "Her second and third slashes crush foes, and crushed foes bleed.",
   levels: LEVELS,
   evolution: {

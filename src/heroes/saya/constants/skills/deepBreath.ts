@@ -34,6 +34,7 @@ export const DEEP_BREATH: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "Wall kicks and dash-jumps cut, and she gains air dashes and air slashes.",
   levels: DRILL,
   evolution: {

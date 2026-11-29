@@ -6,10 +6,15 @@ export type ElementId = "blaze" | "frost" | "storm" | "venom" | "void";
 
 export type Ranks = Record<ElementId, number>;
 
+export type SkillRole = "crowd" | "boss" | "air" | "survival";
+
 export interface SkillDef {
   id: string;
   kind: SkillKind;
   risk: SkillRisk;
+  element: ElementId;
+  roles: readonly SkillRole[];
+  evolution: { partner: string };
 }
 
 export interface HeroDef {
@@ -25,7 +30,6 @@ export interface Build {
   mastery: Record<string, number>;
   chargeRank: number;
   attunement: Record<string, number>;
-  honing: Record<string, number>;
   banished: string[];
 }
 
@@ -38,6 +42,7 @@ export interface Card {
 export interface ChestReward {
   type: string;
   id?: string;
+  level?: number;
 }
 
 export interface Random {
@@ -101,6 +106,7 @@ export interface DefenseRules {
   calls: readonly BigFoeCall[];
   xpSeconds: Readonly<Record<BigFoeKind, number>>;
   eliteEveryBySide: Readonly<Record<string, number>>;
+  eliteChestEvery: number;
 }
 
 export interface ResonanceRules {
@@ -111,6 +117,7 @@ export interface ResonanceRules {
     stacksPerRank: number;
     every: number;
     duration: number;
+    wildfireRank: number;
   };
   frost: {
     baseHitsToFreeze: number;
@@ -119,6 +126,7 @@ export interface ResonanceRules {
     freeze: number;
     frozenTaken: number;
     frozenTakenPerRank: number;
+    shatterRank: number;
   };
   storm: {
     chance: number;
@@ -135,6 +143,7 @@ export interface ResonanceRules {
     tickShare: number;
     every: number;
     duration: number;
+    plagueRank: number;
   };
   void: {
     chance: number;
@@ -149,10 +158,9 @@ export interface ResonanceRules {
 export interface GrowthRules {
   skillMaxLevel: number;
   skillSlots: number;
-  masteryLevels: number;
-  chargeRanks: number;
   chargeDamage: number;
-  attunementLevels: number;
+  evolvePartnerLevel: number;
+  fusionRank: number;
 }
 
 export interface Game {
@@ -190,6 +198,8 @@ export interface Game {
     boons: readonly unknown[],
   ): Card[];
   picksBetween(from: number, to: number): number;
+  skillSlotsAt(level: number): number;
+  readyEvolutions(hero: HeroDef, build: Build): readonly string[];
   rollChest(hero: HeroDef, build: Build, wave: number, luck: number, random: Random, least: number): ChestReward[];
   computeStats(
     hero: HeroDef,

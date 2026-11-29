@@ -31,6 +31,7 @@ export const SCOURING_SAND: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "The sand ring grinds grit into foes that bleeds on its own; full of grit, they fuse to glass and shatter.",
   levels: LEVELS,
   evolution: {

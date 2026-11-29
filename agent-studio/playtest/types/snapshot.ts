@@ -53,7 +53,7 @@ export interface PickCard {
   kind: string;
   branch: string;
   name: string;
-  /** the level the card reaches (a new skill or charm is 1); 0 for a boon */
+  /** the pips the card fills: the rank a skill card reaches (a new skill is 1, its top is 4), the level of a charm; 0 for a boon */
   level: number;
   selected: boolean;
 }

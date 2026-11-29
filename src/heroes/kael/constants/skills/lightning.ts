@@ -33,6 +33,7 @@ export const LIGHTNING: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Thunder arcs on to more foes, and thunder-infused slashes arc too.",
   levels: LEVELS,
   evolution: {

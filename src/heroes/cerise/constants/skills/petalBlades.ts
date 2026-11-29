@@ -25,6 +25,7 @@ export const PETAL_BLADES: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["air"],
   text: "Casting a spell can call petal blades that dart at foes round you.",
   levels: LEVELS,
   evolution: {

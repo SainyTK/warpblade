@@ -35,6 +35,7 @@ export const PHOSPHOR_SHELL: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Phosphor Shell hits harder and its green fire spreads.",
   levels: DRILL_LEVELS,
   evolution: {

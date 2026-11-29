@@ -1,9 +1,9 @@
 import { BOONS } from "../../constants/boons";
-import { MASTERY, SKILL_MAX_LEVEL } from "../../constants/growth";
+import { MASTERY, SKILL_RANKS } from "../../constants/growth";
 import { character, progress } from "../../game/state";
 import { ARTS } from "../../stages/arts";
 import type { ChestReward } from "../../types/build";
-import { skillOf } from "../../utils/skills";
+import { previousRankLevel, rankLines, skillOf, skillRank } from "../../utils/skills";
 import { el } from "../dom";
 import { iconUrl, skillIcon } from "../skills/icons/iconImage";
 
@@ -24,7 +24,7 @@ function rewardFace(r: ChestReward): { kind: string; icon: string; name: string;
       kind: "skill",
       icon: skillIcon(r.id, false),
       name: def?.name ?? r.id,
-      line: `Level ${r.level} of ${SKILL_MAX_LEVEL}. ${def?.levels[r.level - 1].text ?? ""}`,
+      line: `Rank ${skillRank(r.level)} of ${SKILL_RANKS}. ${def ? rankLines(def, previousRankLevel(r.level), r.level).join(" ") : ""}`,
     };
   }
   if (r.type === "mastery") {

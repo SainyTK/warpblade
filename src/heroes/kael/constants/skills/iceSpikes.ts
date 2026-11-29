@@ -33,6 +33,7 @@ export const ICE_SPIKES: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "I",
+  roles: ["boss", "crowd"],
   text: "Ice freezes longer, and a slash shatters a frozen foe.",
   levels: LEVELS,
   evolution: {

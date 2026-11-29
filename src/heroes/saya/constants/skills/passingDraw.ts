@@ -35,6 +35,7 @@ export const PASSING_DRAW: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "L",
+  roles: ["boss", "air"],
   text: "The warp strike recharges faster, hits harder and stores more.",
   levels: DRILL,
   evolution: {

@@ -32,6 +32,7 @@ export const SHIELD_STEP: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "air"],
   text: "Dashing through foes bashes them with the shield.",
   levels: LEVELS,
   evolution: {

@@ -36,6 +36,7 @@ export const RALLYING_CRY: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Sunpillar stuns longer, strikes harder, burns and falls in a row.",
   levels: LEVELS,
   evolution: {

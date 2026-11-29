@@ -38,6 +38,7 @@ export const WAR_CRY: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "A warp arrival roars and pours the selected spell into the blade.",
   levels: LEVELS,
   evolution: {

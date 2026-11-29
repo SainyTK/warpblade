@@ -20,6 +20,7 @@ export const SCORCH_ROUNDS: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "auto",
+  roles: ["boss"],
   text: "A round fired into the wound sets the foe burning green.",
   levels: LEVELS,
   evolution: {

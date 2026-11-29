@@ -20,6 +20,7 @@ export const DESERT_THIRST: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["boss", "survival"],
   text: "Bleeding foes take more from everything, more for each wound; felling them gives back HP.",
   levels: LEVELS,
   evolution: {

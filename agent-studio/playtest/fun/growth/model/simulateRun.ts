@@ -1,5 +1,5 @@
-import { FOES_IN_REACH_HIGH, FOES_IN_REACH_LOW, LUCK } from "../constants";
-import type { Build, Game, HeroDef, Random } from "../types/game";
+import { FOES_IN_REACH_HIGH, FOES_IN_REACH_LOW, KEY_LEVELS, LUCK } from "../constants";
+import type { Build, Game, HeroDef, Random, SkillRole } from "../types/game";
 import type { CardPolicy, Crowd, FirstSeen, RunRecord, StagePlan, StageStep } from "../types/model";
 import { applyCard, canGrow } from "./buildEdits";
 import { chooseCard } from "./chooseCard";
@@ -29,6 +29,8 @@ interface RunState {
   clock: number;
   picks: number;
   picksBeforeFull: number;
+  boonPicks: number;
+  boonsTaken: number;
   chests: number;
   chestUpgrades: number;
   chestEvolutions: number;
@@ -36,6 +38,7 @@ interface RunState {
   takenOrder: string[];
   skillsFirstOffered: Map<string, number>;
   evolutions: FirstSeen[];
+  powerAt: Record<string, number>;
 }
 
 function bankLevels(state: RunState, game: Game, level: number): void {
@@ -45,7 +48,7 @@ function bankLevels(state: RunState, game: Game, level: number): void {
   }
 }
 
-function spendPicks(setup: RunSetup, state: RunState): void {
+function spendPicks(setup: RunSetup, state: RunState, roles: readonly SkillRole[]): void {
   const { game, hero, policy, crowd } = setup;
   while (state.banked > 0) {
     state.banked--;
@@ -55,17 +58,23 @@ function spendPicks(setup: RunSetup, state: RunState): void {
     if (state.fullAtSeconds === null) {
       state.picksBeforeFull++;
     }
+    if (cards.some((card) => card.type === "boon")) {
+      state.boonPicks++;
+    }
     for (const card of cards) {
       if (card.type === "skill" && !state.skillsFirstOffered.has(card.id)) {
         state.skillsFirstOffered.set(card.id, state.clock);
       }
     }
-    const context = { game, hero, level: state.level, build: state.build, crowd, random: state.random };
+    const context = { game, hero, level: state.level, build: state.build, crowd, random: state.random, roles };
     const pick = chooseCard(policy, context, cards);
+    if (pick.type === "boon") {
+      state.boonsTaken++;
+    }
     if (pick.type === "skill" && pick.level === 1) {
       state.takenOrder.push(pick.id);
     }
-    applyCard(state.build, pick, game.growth);
+    applyCard(state.build, pick);
   }
 }
 
@@ -87,8 +96,16 @@ function openChests(setup: RunSetup, state: RunState, step: StageStep): void {
         }
       } else if (reward.type !== "heal" && reward.id !== undefined) {
         state.chestUpgrades++;
-        applyCard(state.build, { type: reward.type, id: reward.id }, game.growth);
+        applyCard(state.build, { type: reward.type, id: reward.id, level: reward.level });
       }
+    }
+  }
+}
+
+function recordPower(setup: RunSetup, state: RunState): void {
+  for (const key of KEY_LEVELS) {
+    if (state.level >= key && state.powerAt[key] === undefined) {
+      state.powerAt[key] = heroDps(setup.game, setup.hero, state.level, state.build, setup.crowd);
     }
   }
 }
@@ -111,6 +128,8 @@ export function simulateRun(setup: RunSetup): RunRecord {
     clock: 0,
     picks: 0,
     picksBeforeFull: 0,
+    boonPicks: 0,
+    boonsTaken: 0,
     chests: 0,
     chestUpgrades: 0,
     chestEvolutions: 0,
@@ -118,6 +137,7 @@ export function simulateRun(setup: RunSetup): RunRecord {
     takenOrder: [],
     skillsFirstOffered: new Map(),
     evolutions: [],
+    powerAt: {},
   };
   const crowdDps = (): CrowdDps => {
     const at = (foesInReach: number): number =>
@@ -134,8 +154,9 @@ export function simulateRun(setup: RunSetup): RunRecord {
     bankLevels(state, game, step.to);
     state.clock += step.seconds;
     markFull(setup, state);
-    spendPicks(setup, state);
+    spendPicks(setup, state, plan.roles);
     markFull(setup, state);
+    recordPower(setup, state);
     if (index === plan.openingActEnd) {
       openingDps = crowdDps();
     }
@@ -157,11 +178,15 @@ export function simulateRun(setup: RunSetup): RunRecord {
     fullAtSeconds: state.fullAtSeconds,
     picks: state.picks,
     picksBeforeFull: state.picksBeforeFull,
+    boonPicks: state.boonPicks,
+    boonsTaken: state.boonsTaken,
     chests: state.chests,
     chestUpgrades: state.chestUpgrades,
     chestEvolutions: state.chestEvolutions,
     core: coreOfFour(state.build, state.takenOrder),
     skillsFirstOffered: [...state.skillsFirstOffered].map(([id, seconds]) => ({ id, seconds })),
     evolutions: state.evolutions,
+    bossPower: bossDps.assumed,
+    powerAt: state.powerAt,
   };
 }

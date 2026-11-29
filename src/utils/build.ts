@@ -14,7 +14,6 @@ export function freshBuild(extra: Partial<Record<PickToolKey, number>> = {}): Bu
     mastery: {},
     chargeRank: 0,
     attunement: {},
-    honing: {},
     banished: [],
     rerolls: PICK_TOOLS.rerolls + (extra.rerolls ?? 0),
     skips: PICK_TOOLS.skips + (extra.skips ?? 0),

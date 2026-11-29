@@ -32,6 +32,7 @@ export const COUNTER_CLEAVE: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A parry answers with a heavy cleave on every foe in front of her.",
   levels: LEVELS,
   evolution: {

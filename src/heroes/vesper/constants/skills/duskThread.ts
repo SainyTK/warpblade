@@ -31,6 +31,7 @@ export const DUSK_THREAD: SkillDef = {
   element: "void",
   risk: "timed",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Dusk Thread hits harder and runs on to more foes.",
   levels: LEVELS,
   evolution: {

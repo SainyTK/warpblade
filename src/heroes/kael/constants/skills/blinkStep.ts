@@ -31,6 +31,7 @@ export const BLINK_STEP: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["survival", "air"],
   text: "Kael stays untouchable after each dash, leaves a cutting afterimage, and gains air dashes.",
   levels: LEVELS,
   evolution: {

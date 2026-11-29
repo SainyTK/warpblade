@@ -34,6 +34,7 @@ export const HONED_DRAW: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "The draw cut, the first of the chain, hits harder and stores more in the foe.",
   levels: DRILL,
   evolution: {

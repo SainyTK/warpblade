@@ -32,6 +32,7 @@ export const FALLING_NIGHT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "auto",
+  roles: ["air", "boss"],
   pact: PACT.blood,
   text: "Foes you strike in the air carry night that keeps cutting them.",
   levels: LEVELS,

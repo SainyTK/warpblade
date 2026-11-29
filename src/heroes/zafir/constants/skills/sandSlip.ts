@@ -31,6 +31,7 @@ export const SAND_SLIP: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "L",
+  roles: ["survival"],
   text: "More air dashes, a dash nothing can touch, and a cloud of sand that blinds the foes you slip past.",
   levels: LEVELS,
   evolution: {

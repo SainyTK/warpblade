@@ -33,6 +33,7 @@ export const PENANCE: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "K",
+  roles: ["boss", "survival"],
   pact: PACT.blood,
   text: "A foe whose blow you block burns with Penance. Grows with ability power.",
   levels: LEVELS,

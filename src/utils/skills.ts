@@ -1,10 +1,8 @@
-import { EVOLVE_PARTNER_LEVEL, MASTERY, SKILL_MAX_LEVEL } from "../constants/growth";
-import { HONING, HONING_IDS } from "../constants/honing";
+import { EVOLVE_PARTNER_LEVEL, MASTERY, SKILL_MAX_LEVEL, SKILL_RANK_LEVELS } from "../constants/growth";
 import { CHARACTERS } from "../heroes/roster";
 import type { Build } from "../types/build";
 import type { CharacterDef } from "../types/character";
 import type { SkillDef, SkillLevel } from "../types/skill";
-import type { Stats } from "../types/stats";
 
 /** one of the hero's skills by id */
 export const skillOf = (c: CharacterDef, id: string): SkillDef | undefined => c.skills.find((s) => s.id === id);
@@ -29,17 +27,21 @@ export function heldRows(c: CharacterDef, b: Build): SkillLevel[] {
 export function growthRows(b: Build): Pick<SkillLevel, "stats" | "scale">[] {
   const mastered = Object.values(b.mastery).reduce((sum, level) => sum + level, 0);
   const power = mastered * MASTERY.power;
-  const honed = HONING_IDS.map((id) => {
-    const ranks = b.honing[id] ?? 0;
-    const def = HONING[id];
-    return { stats: timesRanks(def.stats, ranks), scale: timesRanks(def.scale, ranks) };
-  });
-  return [{ scale: { ad: power, ap: power } }, ...honed];
+  return [{ scale: { ad: power, ap: power } }];
 }
 
-function timesRanks(stats: Partial<Stats> | undefined, ranks: number): Partial<Stats> {
-  return Object.fromEntries(Object.entries(stats ?? {}).map(([key, value]) => [key, value * ranks]));
-}
+/** a skill's rank at a level: 0 when not held, `SKILL_RANKS` at its top */
+export const skillRank = (level: number): number => SKILL_RANK_LEVELS.filter((at) => level >= at).length;
+
+/** the level a held skill reaches with one more rank */
+export const nextRankLevel = (level: number): number => SKILL_RANK_LEVELS.find((at) => at > level) ?? SKILL_MAX_LEVEL;
+
+/** the level a skill was at one rank below `level`: 0 for its first rank */
+export const previousRankLevel = (level: number): number => SKILL_RANK_LEVELS.filter((at) => at < level).at(-1) ?? 0;
+
+/** what a rank brings: the card lines of every level it passes, from the level after `from` to `to` */
+export const rankLines = (def: SkillDef, from: number, to: number): string[] =>
+  def.levels.slice(Math.max(1, from + 1) - 1, to).map((row) => row.text);
 
 /** skills ready to evolve: at their top level, not evolved yet, with their partner held at `EVOLVE_PARTNER_LEVEL` */
 export function readyEvolutions(c: CharacterDef, b: Build): string[] {

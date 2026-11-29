@@ -25,6 +25,7 @@ export const CRYSTAL_SPLINTERS: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "auto",
+  roles: ["boss", "crowd"],
   text: "Sword blows lodge crystal splinters that bleed. Weak at first, a crowd shredder late.",
   levels: LEVELS,
   evolution: {

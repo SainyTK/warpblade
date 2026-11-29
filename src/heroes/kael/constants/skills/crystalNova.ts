@@ -31,6 +31,7 @@ export const CRYSTAL_NOVA: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "J",
+  roles: ["crowd", "air"],
   text: "The four charged skills on held J hit harder, reach further and charge faster.",
   levels: LEVELS,
   evolution: {

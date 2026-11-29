@@ -38,6 +38,7 @@ export const THORN_WOUNDS: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["boss"],
   pact: PACT.blood,
   text: "Thrusts leave bleeding thorns.",
   levels: LEVELS,

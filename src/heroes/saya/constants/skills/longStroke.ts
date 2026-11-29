@@ -35,6 +35,7 @@ export const LONG_STROKE: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "L",
+  roles: ["crowd", "air"],
   text: "Dashing through foes cuts them like a brush stroke.",
   levels: DRILL,
   evolution: {

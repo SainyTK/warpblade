@@ -34,6 +34,7 @@ export const ROSE_TEMPEST: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "J",
+  roles: ["crowd", "air"],
   text: "The four Rose Tempest charged skills on held J hit harder.",
   levels: LEVELS,
   evolution: {

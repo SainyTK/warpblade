@@ -33,6 +33,7 @@ export const REAPING_SWEEP: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The first slash sweeps and drags foes into the chain.",
   levels: LEVELS,
   evolution: {

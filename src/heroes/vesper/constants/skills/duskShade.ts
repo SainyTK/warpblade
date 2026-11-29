@@ -24,6 +24,7 @@ export const DUSK_SHADE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "Your blows may call a shade of you that dashes through the foe.",
   levels: LEVELS,
   evolution: {

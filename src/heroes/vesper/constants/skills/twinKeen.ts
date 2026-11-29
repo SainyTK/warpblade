@@ -31,6 +31,7 @@ export const TWIN_KEEN: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "J",
+  roles: ["boss"],
   text: "The rising pair, your second cut, is followed by a quick short-blade cut.",
   levels: LEVELS,
   evolution: {

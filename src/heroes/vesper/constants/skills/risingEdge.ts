@@ -31,6 +31,7 @@ export const RISING_EDGE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss"],
   text: "The dusk cross, your first cut, bites deeper and leaves night echoes.",
   levels: LEVELS,
   evolution: {

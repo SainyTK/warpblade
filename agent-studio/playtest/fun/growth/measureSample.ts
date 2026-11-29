@@ -1,7 +1,7 @@
 import type { MeasureReading } from "../types";
 import { FIRST_RUN_SEED, FOES_IN_REACH, HITS_PER_FOE, MINION_SHARE, OUTPUT_FILES } from "./constants";
 import { planStage, simulateRuns, stageNovelty } from "./model";
-import { needsRandomRuns, needsStrongestRuns, readGrowth } from "./readings";
+import { needsRuns, policyComparison, readGrowth } from "./readings";
 import { installBrowserStubs } from "./services/browserStubs";
 import { gameBundle } from "./services/gameBundle";
 import { loadGame } from "./services/loadGame";
@@ -22,14 +22,15 @@ function sampledHeroes(game: Game, ids: readonly string[]): HeroDef[] {
 }
 
 function runsWhen(
-  needed: boolean,
   game: Game,
   heroes: readonly HeroDef[],
   sample: GrowthSample,
   plans: readonly StagePlan[],
   policy: CardPolicy,
 ): RunRecord[] {
-  return needed ? simulateRuns({ game, heroes, runs: sample.runs, plans, policy, crowd: CROWD }) : [];
+  return needsRuns(policy, sample.measures)
+    ? simulateRuns({ game, heroes, runs: sample.runs, plans, policy, crowd: CROWD })
+    : [];
 }
 
 export async function measureSample(sample: GrowthSample): Promise<MeasureReading[]> {
@@ -40,12 +41,16 @@ export async function measureSample(sample: GrowthSample): Promise<MeasureReadin
   const loadedSeconds = (performance.now() - startedAt) / 1000;
   const heroes = sampledHeroes(game, sample.heroes);
   const plans = game.stageOrder.map((id) => planStage(game, id));
-  const randomRuns = runsWhen(needsRandomRuns(sample.measures), game, heroes, sample, plans, "random");
-  const strongestRuns = runsWhen(needsStrongestRuns(sample.measures), game, heroes, sample, plans, "strongest");
+  const randomRuns = runsWhen(game, heroes, sample, plans, "random");
+  const plannedRuns = runsWhen(game, heroes, sample, plans, "planned");
+  const strongestRuns = runsWhen(game, heroes, sample, plans, "strongest");
   const novelty = randomRuns.length ? plans.map((plan) => stageNovelty(game, plan, randomRuns)) : [];
-  const data: GrowthData = { plans, randomRuns, strongestRuns, novelty };
+  const comparison = plannedRuns.length
+    ? policyComparison({ random: randomRuns, planned: plannedRuns, strongest: strongestRuns })
+    : null;
+  const data: GrowthData = { plans, randomRuns, plannedRuns, strongestRuns, novelty, comparison };
   const readings = readGrowth(sample.measures, data);
-  writeJson(sample.outDir, OUTPUT_FILES.runs, { random: randomRuns, strongest: strongestRuns });
+  writeJson(sample.outDir, OUTPUT_FILES.runs, { random: randomRuns, planned: plannedRuns, strongest: strongestRuns });
   writeJson(
     sample.outDir,
     OUTPUT_FILES.stages,
@@ -56,6 +61,9 @@ export async function measureSample(sample: GrowthSample): Promise<MeasureReadin
     })),
   );
   writeJson(sample.outDir, OUTPUT_FILES.novelty, novelty);
+  if (comparison) {
+    writeJson(sample.outDir, OUTPUT_FILES.policies, comparison);
+  }
   writeJson(sample.outDir, OUTPUT_FILES.summary, {
     root: sample.root,
     bundle: { key: bundle.key, built: bundle.built },

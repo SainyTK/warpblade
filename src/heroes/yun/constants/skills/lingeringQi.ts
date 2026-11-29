@@ -32,6 +32,7 @@ export const LINGERING_QI: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["boss"],
   text: "Your cuts leave qi wounds that cut foes over time.",
   levels: DRILL_LEVELS,
   evolution: {

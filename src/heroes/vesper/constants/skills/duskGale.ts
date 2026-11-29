@@ -31,6 +31,7 @@ export const DUSK_GALE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Dusk Gale hits harder and blows in more gusts.",
   levels: LEVELS,
   evolution: {

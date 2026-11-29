@@ -32,6 +32,7 @@ export const WIDE_ARC: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The first slash, Wide Sweep, cuts harder and drags the crowd into the chain.",
   levels: LEVELS,
   evolution: {

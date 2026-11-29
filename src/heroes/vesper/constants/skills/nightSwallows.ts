@@ -25,6 +25,7 @@ export const NIGHT_SWALLOWS: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "auto",
+  roles: ["air", "crowd"],
   text: "Throwing a foe up may send dusk swallows diving at foes in the air.",
   levels: LEVELS,
   evolution: {

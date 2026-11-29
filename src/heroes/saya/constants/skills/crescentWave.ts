@@ -38,6 +38,7 @@ export const CRESCENT_WAVE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Crescent Wave hits harder and stores a cut in every foe it strikes.",
   levels: DRILL,
   evolution: {

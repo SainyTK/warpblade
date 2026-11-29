@@ -31,6 +31,7 @@ export const SIROCCO_TIMING: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "J",
+  roles: ["air", "crowd"],
   text: "The spinning descent, the air slash, hits harder, comes more often and sends hot gusts along the floor.",
   levels: LEVELS,
   evolution: {

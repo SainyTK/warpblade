@@ -33,6 +33,7 @@ export const SPEED_LOADER: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "L",
+  roles: ["crowd"],
   pact: PACT.focus,
   text: "A warp arrival loads the selected shell into the blade.",
   levels: DRILL_LEVELS,

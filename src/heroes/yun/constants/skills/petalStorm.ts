@@ -32,6 +32,7 @@ export const PETAL_STORM: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["air", "crowd"],
   text: "More air cuts, and each one that lands scatters cutting petals below.",
   levels: DRILL_LEVELS,
   evolution: {

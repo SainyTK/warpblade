@@ -35,6 +35,7 @@ export const SHADOW_STEP: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["survival", "air"],
   text: "She cannot be hit while dashing, and gains air dashes and an afterimage cut.",
   levels: DRILL,
   evolution: {

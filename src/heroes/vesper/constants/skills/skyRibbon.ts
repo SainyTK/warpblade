@@ -31,6 +31,7 @@ export const SKY_RIBBON: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["air"],
   text: "One more air cut per jump, and air cuts hit harder.",
   levels: LEVELS,
   evolution: {

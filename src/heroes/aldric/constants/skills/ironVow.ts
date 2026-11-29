@@ -35,6 +35,7 @@ export const IRON_VOW: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["crowd"],
   text: "Each warp arrival pours the selected spell into the sword, and spell cooldowns are shorter.",
   levels: LEVELS,
   evolution: {

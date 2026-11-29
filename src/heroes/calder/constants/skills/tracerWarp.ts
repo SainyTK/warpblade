@@ -32,6 +32,7 @@ export const TRACER_WARP: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["boss", "air"],
   text: "A faster, harder warp strike that leaves a cutting tracer.",
   levels: DRILL_LEVELS,
   evolution: {

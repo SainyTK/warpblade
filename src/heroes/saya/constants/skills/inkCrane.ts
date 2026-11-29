@@ -25,6 +25,7 @@ export const INK_CRANE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["air", "crowd"],
   text: "When stored cuts release, an ink crane may fold itself from the splash and fly at a foe.",
   levels: LEVELS,
   evolution: {

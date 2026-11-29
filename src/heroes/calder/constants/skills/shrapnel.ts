@@ -20,6 +20,7 @@ export const SHRAPNEL: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["boss", "crowd"],
   text: "Every round's blast leaves shrapnel that bleeds the foes it struck.",
   levels: LEVELS,
   evolution: {

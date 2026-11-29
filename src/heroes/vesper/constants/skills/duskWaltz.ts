@@ -31,6 +31,7 @@ export const DUSK_WALTZ: SkillDef = {
   element: "void",
   risk: "easy",
   button: "U",
+  roles: ["crowd"],
   text: "Dusk Waltz, the four charged tiers, grows: harder, faster to charge, with more dancing cuts.",
   levels: LEVELS,
   evolution: {

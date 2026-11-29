@@ -37,6 +37,7 @@ export const RIPOSTE_CHAIN: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A parry answers at once with a riposte, and the parry window grows.",
   levels: LEVELS,
   evolution: {

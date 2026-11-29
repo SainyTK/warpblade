@@ -31,6 +31,7 @@ export const SLIPSTREAM: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "survival"],
   text: "Dashing through foes cuts them.",
   levels: LEVELS,
   evolution: {

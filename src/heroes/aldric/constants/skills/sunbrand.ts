@@ -32,6 +32,7 @@ export const SUNBRAND: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "J",
+  roles: ["boss"],
   text: "The Shield bash brands the foes it strikes with burning light that stacks.",
   levels: LEVELS,
   evolution: {

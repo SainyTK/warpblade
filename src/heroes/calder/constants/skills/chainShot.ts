@@ -32,6 +32,7 @@ export const CHAIN_SHOT: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "I",
+  roles: ["crowd"],
   text: "Chain Shot hits harder and arcs on to more foes.",
   levels: DRILL_LEVELS,
   evolution: {

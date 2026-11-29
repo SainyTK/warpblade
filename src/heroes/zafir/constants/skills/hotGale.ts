@@ -32,6 +32,7 @@ export const HOT_GALE: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["boss"],
   pact: PACT.focus,
   text: "The crescent rides a hot gale: it hits harder, comes back for a second cut and bleeds what it touches.",
   levels: LEVELS,

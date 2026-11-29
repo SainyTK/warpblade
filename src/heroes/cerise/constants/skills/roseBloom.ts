@@ -36,6 +36,7 @@ export const ROSE_BLOOM: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Rose Bloom strikes harder and leaves a ring of cutting petals.",
   levels: LEVELS,
   evolution: {

@@ -32,6 +32,7 @@ export const BREAKING_BASH: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "The Shield bash, the second blow of the chain, staggers, shocks the foes behind and leaves them open.",
   levels: LEVELS,
   evolution: {

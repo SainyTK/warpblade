@@ -23,6 +23,7 @@ export const MIRAGE_DANCER: SkillDef = {
   element: "void",
   risk: "precise",
   button: "K",
+  roles: ["crowd", "boss"],
   text: "A parry may call a mirage dancer beside the attacker that spins through it and the foes round it.",
   levels: LEVELS,
   evolution: {

@@ -31,6 +31,7 @@ export const FALLING_MOON: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Falling Moon strikes harder and drops more moons.",
   levels: LEVELS,
   evolution: {

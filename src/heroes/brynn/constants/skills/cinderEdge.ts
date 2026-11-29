@@ -19,6 +19,7 @@ export const CINDER_EDGE: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "auto",
+  roles: ["boss", "crowd"],
   text: "Her slashes lay searing embers, and the third slash lays the most.",
   levels: LEVELS,
   evolution: {

@@ -25,6 +25,7 @@ export const THORN_SENTINEL: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["crowd"],
   text: "The lunge can plant a rapier of light in the floor that keeps thrusting at foes.",
   levels: LEVELS,
   evolution: {

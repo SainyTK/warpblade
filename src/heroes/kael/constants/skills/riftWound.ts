@@ -23,6 +23,7 @@ export const RIFT_WOUND: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["boss"],
   pact: PACT.blood,
   text: "Warp strikes open rift wounds that drain the foe; each warp deepens them.",
   levels: LEVELS,

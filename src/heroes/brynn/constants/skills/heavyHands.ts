@@ -35,6 +35,7 @@ export const HEAVY_HANDS: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "J",
+  roles: ["air", "crowd"],
   text: "The air slash, Falling Slam, hits harder and comes more often.",
   levels: LEVELS,
   evolution: {

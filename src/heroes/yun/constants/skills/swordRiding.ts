@@ -32,6 +32,7 @@ export const SWORD_RIDING: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["air", "boss"],
   text: "The warp strike recharges faster and hits harder, and spirit swords follow you in.",
   levels: DRILL_LEVELS,
   evolution: {

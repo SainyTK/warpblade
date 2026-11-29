@@ -1,5 +1,5 @@
 import type { BigFoeCall } from "../../constants/defense";
-import { CRYSTAL, DEFENSE_SECONDS } from "../../constants/defense";
+import { CRYSTAL, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
 import { STAGE_TIER } from "../../constants/stageGraph";
 import { STAGES } from "../../stages";
 import { runRates } from "../../store/meta";
@@ -57,6 +57,7 @@ export interface Defense {
   bigFoeArriving: boolean;
   bigFoes: BigFoeOnField[];
   bigFoesDefeated: number;
+  elitesDefeated: number;
   miniDefeated: boolean;
   bossDefeated: boolean;
   band: number;
@@ -102,6 +103,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     bigFoeArriving: false,
     bigFoes: [],
     bigFoesDefeated: 0,
+    elitesDefeated: 0,
     miniDefeated: false,
     bossDefeated: false,
     band: 1,
@@ -196,6 +198,14 @@ export function recordStageDamage(enemy: Enemy, amount: number): void {
 export function recordStageKill(enemy: Enemy): void {
   if (!defense?.authored.delete(enemy)) return;
   defense.foesDefeated++;
+}
+
+/** a fallen elite leaves a chest: outside a stage always, in a stage when it was called or every few elites */
+export function eliteLeavesChest(enemy: Enemy): boolean {
+  if (!defense) return true;
+  if (defense.bigFoes.some((entry) => entry.foe === enemy)) return true;
+  defense.elitesDefeated++;
+  return defense.elitesDefeated % STAGE_CHEST.eliteEvery === 0;
 }
 
 const NO_MODS: Pick<StageMods, "pace" | "coins" | "heartChance"> = { pace: 1, coins: 1, heartChance: 1 };

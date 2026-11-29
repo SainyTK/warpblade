@@ -31,6 +31,7 @@ export const UNBROKEN_RHYTHM: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "L",
+  roles: ["air", "survival"],
   text: "Landed cuts shorten the warp's recharge, and arrivals speed up your spells.",
   levels: LEVELS,
   evolution: {

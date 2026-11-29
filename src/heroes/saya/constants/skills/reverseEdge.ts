@@ -38,6 +38,7 @@ export const REVERSE_EDGE: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The return cut, the second of the chain, also cuts the foes behind her.",
   levels: DRILL,
   evolution: {

@@ -33,6 +33,7 @@ export const MIRROR_GUARD: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "I",
+  roles: ["crowd"],
   text: "Rose Line strikes harder and its light mirrors back from the foe it hits.",
   levels: LEVELS,
   evolution: {

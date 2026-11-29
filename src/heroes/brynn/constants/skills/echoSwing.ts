@@ -25,6 +25,7 @@ export const ECHO_SWING: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A parry calls a crimson echo of her behind the attacker that brings down a heavy cleave.",
   levels: LEVELS,
   evolution: {

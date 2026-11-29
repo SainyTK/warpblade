@@ -23,6 +23,7 @@ export const SCRAP_HOUND: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["crowd", "air"],
   text: "A foe falling may call a clockwork hound that runs down and bites the nearest foe.",
   levels: LEVELS,
   evolution: {

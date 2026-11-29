@@ -34,6 +34,7 @@ export const SPELLWARP: SkillDef = {
   element: "void",
   risk: "timed",
   button: "U",
+  roles: ["crowd"],
   pact: PACT.focus,
   text: "Warp Strike pours the selected spell into the sword, and spell cooldowns are shorter.",
   levels: LEVELS,

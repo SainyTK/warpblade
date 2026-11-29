@@ -23,6 +23,7 @@ export const INK_STAIN: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["boss"],
   text: "A cut waiting in a foe stains it: the foe takes a share of it every second until the sheathe.",
   levels: LEVELS,
   evolution: {

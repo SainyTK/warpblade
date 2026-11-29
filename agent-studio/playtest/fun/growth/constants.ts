@@ -1,3 +1,5 @@
+import type { CardPolicy } from "./types/model";
+
 export const FIRST_RUN_SEED = 10_000;
 
 export const STAGE_CHOICES_PER_RUN = 1;
@@ -31,6 +33,31 @@ export const HIGHEST_WAVE = 30;
 export const FIELD_STEP_SECONDS = 15;
 
 export const EVOLVED_INVESTMENT = 3;
+
+export const KEY_LEVELS: readonly number[] = [15, 44, 80, 99];
+
+export const BOSS_CALL = "boss";
+
+export const COMPARED_POLICIES: readonly CardPolicy[] = ["random", "planned", "strongest"];
+
+export const SPREAD_QUANTILES = { low: 0.1, high: 0.9 } as const;
+
+export const PLANNED_PICK = {
+  readiesEvolution: 100,
+  evolutionPair: 75,
+  coreRank: 65,
+  newPartner: 80,
+  newRole: 60,
+  newCore: 50,
+  otherRank: 30,
+  otherCard: 25,
+  newSpare: 10,
+  boon: 0,
+  thresholdCrossed: 30,
+  fusionElement: 15,
+} as const;
+
+export const ALWAYS_NEEDED_ROLES = ["crowd", "boss", "survival"] as const;
 
 export const DPS_MODEL = {
   baseKit: 85,
@@ -84,6 +111,7 @@ export const MEASURE_IDS = {
   buildSpread: "M7.2",
   chosenGrowth: "M7.3",
   noveltyRate: "M8.1",
+  choiceWeight: "M7.4",
 } as const;
 
 export const BUNDLE = {
@@ -97,6 +125,7 @@ export const OUTPUT_FILES = {
   runs: "runs.json",
   stages: "stages.json",
   novelty: "novelty.json",
+  policies: "policies.json",
   summary: "summary.json",
 } as const;
 
@@ -108,15 +137,18 @@ export const GAME_MODULES = {
   arc: { path: "/src/constants/stageArc.ts", names: ["FLYER_TOUGHNESS"] },
   defense: {
     path: "/src/constants/defense.ts",
-    names: ["DEFENSE_SECONDS", "BIG_FOE_CALLS", "BIG_FOE_XP_SECONDS", "SIDE_STYLE"],
+    names: ["DEFENSE_SECONDS", "BIG_FOE_CALLS", "BIG_FOE_XP_SECONDS", "SIDE_STYLE", "STAGE_CHEST"],
   },
   clock: { path: "/src/utils/defenseClock.ts", names: ["levelAtSecond", "foesPerSecond", "frontAt"] },
   progression: { path: "/src/utils/progression.ts", names: ["xpToReach"] },
   growth: {
     path: "/src/constants/growth.ts",
-    names: ["MAX_LEVEL", "SKILL_MAX_LEVEL", "SKILL_SLOTS", "MASTERY", "CHARGE_RANK", "ATTUNEMENT"],
+    names: ["MAX_LEVEL", "SKILL_MAX_LEVEL", "SKILL_SLOTS", "CHARGE_RANK", "EVOLVE_PARTNER_LEVEL"],
   },
-  resonance: { path: "/src/constants/resonance.ts", names: ["BLAZE", "FROST", "STORM", "VENOM", "VOID"] },
+  resonance: {
+    path: "/src/constants/resonance.ts",
+    names: ["BLAZE", "FROST", "STORM", "VENOM", "VOID", "FUSION_RANK"],
+  },
   boons: { path: "/src/constants/boons.ts", names: ["BOONS"] },
   ladder: { path: "/src/utils/ladder.ts", names: ["ladderChoices"] },
   stageArc: { path: "/src/utils/stageArc.ts", names: ["stageMods", "ladderHp", "bandWave"] },
@@ -125,10 +157,10 @@ export const GAME_MODULES = {
   rng: { path: "/src/utils/rng.ts", names: ["Rng"] },
   build: { path: "/src/utils/build.ts", names: ["freshBuild"] },
   cards: { path: "/src/utils/cards.ts", names: ["dealCards", "cardCount"] },
-  supply: { path: "/src/utils/cardSupply.ts", names: ["picksBetween"] },
+  supply: { path: "/src/utils/cardSupply.ts", names: ["picksBetween", "skillSlots"] },
   chests: { path: "/src/utils/chests.ts", names: ["rollChest"] },
   stats: { path: "/src/utils/stats.ts", names: ["computeStats"] },
-  skills: { path: "/src/utils/skills.ts", names: ["heldRows", "growthRows"] },
+  skills: { path: "/src/utils/skills.ts", names: ["heldRows", "growthRows", "readyEvolutions"] },
   pacts: { path: "/src/utils/pacts.ts", names: ["pactTotals"] },
   ranks: { path: "/src/utils/resonance.ts", names: ["resonanceRanks", "resonanceStats", "activeFusions"] },
 } as const;

@@ -1,16 +1,16 @@
-import { MAX_LEVEL, PICK_SCHEDULE, SKILL_SLOT_LEVELS } from "../constants/growth";
+import { ARENA_PICKS, MAX_LEVEL, PICK_LEVELS, SKILL_SLOT_LEVELS } from "../constants/growth";
 
 export const skillSlots = (level: number): number => SKILL_SLOT_LEVELS.filter((at) => level >= at).length;
 
-export function picksAtLevel(level: number): number {
-  if (level <= 1 || level > MAX_LEVEL) return 0;
-  const regular = level <= PICK_SCHEDULE.everyLevelTo || level % PICK_SCHEDULE.thenEvery === 0 ? 1 : 0;
-  const milestone = (PICK_SCHEDULE.milestones as readonly number[]).includes(level) ? 1 : 0;
-  return regular + milestone;
+/** a level gives a pick on the stage schedule, or every few levels in the wave arena */
+function picksAtLevel(level: number, arena: boolean): number {
+  if (level < 2 || level > MAX_LEVEL) return 0;
+  if (arena) return level <= ARENA_PICKS.everyLevelTo || level % ARENA_PICKS.thenEvery === 0 ? 1 : 0;
+  return PICK_LEVELS.includes(level) ? 1 : 0;
 }
 
-export function picksBetween(from: number, to: number): number {
+export function picksBetween(from: number, to: number, arena = false): number {
   let picks = 0;
-  for (let level = from + 1; level <= to; level++) picks += picksAtLevel(level);
+  for (let level = from + 1; level <= to; level++) picks += picksAtLevel(level, arena);
   return picks;
 }

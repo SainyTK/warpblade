@@ -31,6 +31,7 @@ export const WARPCRAFT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "U",
+  roles: ["boss", "air"],
   text: "Warp Strike recharges faster and hits harder, and its arrival blasts the foes around.",
   levels: LEVELS,
   evolution: {

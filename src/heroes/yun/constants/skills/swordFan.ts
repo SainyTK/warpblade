@@ -35,6 +35,7 @@ export const SWORD_FAN: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "I",
+  roles: ["crowd"],
   text: "Sword Stream cuts harder and fans out into more spirit swords.",
   levels: DRILL_LEVELS,
   evolution: {

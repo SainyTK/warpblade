@@ -23,6 +23,7 @@ export const DAWN_FALCON: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "auto",
+  roles: ["crowd", "air"],
   text: "Casting a spell may send a falcon of light swooping through the foes ahead.",
   levels: LEVELS,
   evolution: {

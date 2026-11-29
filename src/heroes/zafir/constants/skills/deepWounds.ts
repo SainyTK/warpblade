@@ -20,6 +20,7 @@ export const DEEP_WOUNDS: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "auto",
+  roles: ["boss"],
   text: "Your wounds bleed harder, go deeper and stay open longer.",
   levels: LEVELS,
   evolution: {

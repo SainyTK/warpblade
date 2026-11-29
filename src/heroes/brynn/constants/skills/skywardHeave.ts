@@ -32,6 +32,7 @@ export const SKYWARD_HEAVE: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "J",
+  roles: ["air", "crowd"],
   text: "The second slash, Rising Heave, throws foes up for the slam and the air slash.",
   levels: LEVELS,
   evolution: {

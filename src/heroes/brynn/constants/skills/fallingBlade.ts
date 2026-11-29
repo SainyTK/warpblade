@@ -25,6 +25,7 @@ export const FALLING_BLADE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "Kills may call a phantom greatsword down from the sky onto the next foe.",
   levels: LEVELS,
   evolution: {

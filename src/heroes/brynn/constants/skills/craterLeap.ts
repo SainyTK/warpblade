@@ -32,6 +32,7 @@ export const CRATER_LEAP: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "jump",
+  roles: ["crowd", "air"],
   text: "A hard landing from a jump craters the floor round her.",
   levels: LEVELS,
   evolution: {

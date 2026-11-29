@@ -32,6 +32,7 @@ export const RECOIL_DASH: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "air"],
   text: "Dashing through foes fires a round into each.",
   levels: DRILL_LEVELS,
   evolution: {

@@ -31,6 +31,7 @@ export const PHASE_CUT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "J",
+  roles: ["boss", "survival"],
   text: "When the second slash lands, Kael phases through the foe, so the third slash strikes its back.",
   levels: LEVELS,
   evolution: {

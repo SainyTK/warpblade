@@ -34,6 +34,7 @@ export const MIRROR_KNIGHT: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A parry or a perfect dodge calls a mirror knight that warp-strikes the attacker first, then the nearest foes.",
   levels: LEVELS,
   evolution: {

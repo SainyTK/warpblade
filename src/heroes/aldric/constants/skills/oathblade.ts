@@ -32,6 +32,7 @@ export const OATHBLADE: SkillDef = {
   element: "void",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "Oath cut, the first blow of the chain, adds a cut of light and later throws waves.",
   levels: LEVELS,
   evolution: {

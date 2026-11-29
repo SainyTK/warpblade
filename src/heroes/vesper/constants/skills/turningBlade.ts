@@ -31,6 +31,7 @@ export const TURNING_BLADE: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   text: "A longer parry window, and a parry turns into a short-blade cut.",
   levels: LEVELS,
   evolution: {

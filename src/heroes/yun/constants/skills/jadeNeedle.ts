@@ -20,6 +20,7 @@ export const JADE_NEEDLE: SkillDef = {
   element: "venom",
   risk: "precise",
   button: "K",
+  roles: ["boss"],
   text: "A parry lodges jade needles in the attacker that bleed qi.",
   levels: LEVELS,
   evolution: {

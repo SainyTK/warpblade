@@ -32,6 +32,7 @@ export const SPINNING_THROW: SkillDef = {
   element: "void",
   risk: "timed",
   button: "J",
+  roles: ["boss", "air"],
   text: "The warp strike recharges sooner, hits harder and lands with a shock ring.",
   levels: LEVELS,
   evolution: {

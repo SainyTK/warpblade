@@ -7,6 +7,8 @@ export type SkillKind = "attack" | "movement" | "spell" | "dot" | "summon" | "pa
 export type SkillRisk = "easy" | "timed" | "precise";
 /** the button a skill attaches to, or `auto` for one that runs on its own */
 export type SkillButton = "J" | "K" | "L" | "I" | "O" | "U" | "jump" | "auto";
+/** what a skill answers in a crystal defense: packs, one big foe, flyers, or the hero staying up */
+export type SkillRole = "crowd" | "boss" | "air" | "survival";
 
 /** one level of a skill, or its evolution: the card line and what the skill's code reads */
 export interface SkillLevel {
@@ -45,6 +47,8 @@ export interface SkillDef {
   element: ElementId;
   risk: SkillRisk;
   button: SkillButton;
+  /** one or two roles, the main one first */
+  roles: readonly [SkillRole] | readonly [SkillRole, SkillRole];
   /** what the skill does, shown on the card of a skill not held yet */
   text: string;
   /** levels 1 to 8, index 0 is level 1 */

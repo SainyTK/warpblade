@@ -35,6 +35,7 @@ export const SKYFALL: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "jump",
+  roles: ["air", "crowd"],
   text: "More air slashes, a cutting wall kick, and a shield slam where you land.",
   levels: LEVELS,
   evolution: {

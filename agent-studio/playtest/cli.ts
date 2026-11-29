@@ -12,8 +12,8 @@ import type { Report } from "./types/report";
 
 const USAGE = `Usage: npm run playtest -- <command> [flags]
   smoke    [--hero <id>|all]
-  bot      [--hero <id>|all] [--runs N] [--policy mash|skilled] [--max-minutes M] [--start-wave N [--start-level L]]
-  scenario <file.ts> [--hero <id>] [--viewport WxH] [--max-minutes M] [--start-wave N [--start-level L]]
+  bot      [--hero <id>|all] [--runs N] [--policy mash|skilled] [--max-minutes M] [--start-stage <id> | --start-wave N [--start-level L]]
+  scenario <file.ts> [--hero <id>] [--viewport WxH] [--max-minutes M] [--start-stage <id> | --start-wave N [--start-level L]]
   fun measure --out-dir <folder> (--picks <picks.json> | --all)
   fun score --readings <readings.json> [--judge <judge.json>]...
   fun refit
@@ -29,6 +29,7 @@ const { positionals, values } = parseArgs({
     policy: { type: "string", default: "mash" },
     "max-minutes": { type: "string", default: String(DEFAULT_MAX_MINUTES) },
     viewport: { type: "string" },
+    "start-stage": { type: "string" },
     "start-wave": { type: "string" },
     "start-level": { type: "string" },
     "out-dir": { type: "string" },
@@ -47,8 +48,9 @@ const positiveNumber = (text: string, flag: string): number => {
   return value;
 };
 
-/** --start-wave and --start-level as a run start, or none */
+/** --start-stage, or --start-wave and --start-level, as a run start, or none */
 function runStart() {
+  if (values["start-stage"]) return { stage: values["start-stage"] };
   if (!values["start-wave"]) return undefined;
   const wave = Math.floor(positiveNumber(values["start-wave"], "start-wave"));
   const level = values["start-level"] ? Math.floor(positiveNumber(values["start-level"], "start-level")) : 1;

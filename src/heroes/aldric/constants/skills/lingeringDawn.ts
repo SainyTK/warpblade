@@ -32,6 +32,7 @@ export const LINGERING_DAWN: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "I",
+  roles: ["crowd", "survival"],
   text: "Sunpillar leaves burning light on the floor where it falls. Grows with ability power.",
   levels: LEVELS,
   evolution: {

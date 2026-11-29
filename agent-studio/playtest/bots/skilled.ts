@@ -1,7 +1,7 @@
 import {
   DODGE_GAP_MS,
   HIGH_FOE,
-  NEAR_EVOLUTION_LEVEL,
+  NEAR_EVOLUTION_RANK,
   PICK_PRIORITY,
   SPELL_RANGE,
   STRIKE_REACH,
@@ -87,9 +87,10 @@ export const skilledPolicy: Policy = {
   name: "skilled",
   decide,
   choosePick(cards) {
-    const levels = cards.filter((c) => c.branch !== "charm" && c.branch !== "boon" && c.level > 1);
-    const highest = [...levels].sort((a, b) => b.level - a.level)[0];
-    if (highest && highest.level > NEAR_EVOLUTION_LEVEL) {
+    const skillKinds: readonly string[] = PICK_PRIORITY;
+    const ranks = cards.filter((c) => skillKinds.includes(c.kind) && c.level > 1);
+    const highest = [...ranks].sort((a, b) => b.level - a.level)[0];
+    if (highest && highest.level > NEAR_EVOLUTION_RANK) {
       return highest.index;
     }
     for (const kind of PICK_PRIORITY) {
@@ -98,6 +99,6 @@ export const skilledPolicy: Policy = {
         return card.index;
       }
     }
-    return (highest ?? cards.find((c) => c.branch === "charm") ?? cards[0]).index;
+    return (highest ?? cards.find((c) => c.branch !== "boon") ?? cards[0]).index;
   },
 };

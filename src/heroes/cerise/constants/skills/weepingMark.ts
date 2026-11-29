@@ -34,6 +34,7 @@ export const WEEPING_MARK: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "auto",
+  roles: ["boss"],
   text: "Foes carrying your Rose mark bleed.",
   levels: LEVELS,
   evolution: {

@@ -33,6 +33,7 @@ export const HARMONY: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["crowd"],
   pact: PACT.mending,
   text: "The warp and the sword arts move as one: arrivals fill the jian, and art cooldowns are shorter.",
   levels: DRILL_LEVELS,

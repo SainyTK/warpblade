@@ -3,7 +3,15 @@
 export const SKILL_SLOT_LEVELS: readonly number[] = [1, 1, 1, 1, 15, 30, 45, 60];
 export const SKILL_SLOTS = SKILL_SLOT_LEVELS.length;
 export const SKILL_MAX_LEVEL = 8;
-export const PICK_SCHEDULE = { everyLevelTo: 30, thenEvery: 2, milestones: [50, 75, 99] } as const;
+/** the skill level each rank reaches: a skill card raises a skill by one rank, so a skill tops out in four picks */
+export const SKILL_RANK_LEVELS: readonly number[] = [1, 4, 6, 8];
+export const SKILL_RANKS = SKILL_RANK_LEVELS.length;
+/** hero levels that give a pick: one about every 25 seconds of a stage */
+export const PICK_LEVELS: readonly number[] = [2, 4, 7, 10, ...Array.from({ length: 22 }, (_, i) => 14 + 4 * i)];
+/** the wave arena levels by kills and opens its picks when a wave is cleared: a pick every level to `everyLevelTo`,
+ *  then every `thenEvery` levels */
+export const ARENA_PICKS = { everyLevelTo: 30, thenEvery: 2 } as const;
+/** Mastery comes only from chests, on a skill at its top rank */
 export const MASTERY = { levels: 4, resonance: 2, power: 0.05 } as const;
 export const CHARGE_RANK = { ranks: 6, damage: 0.15, chargeRate: 0.06 } as const;
 export const ATTUNEMENT = { levels: 3, resonance: 3 } as const;
@@ -19,11 +27,9 @@ export const HERO_LEVEL_POWER = 1.025;
 export const CARD_WEIGHT = {
   newSkill: 100,
   skillLevel: 14,
-  mastery: 10,
   chargeRank: 10,
   attunement: 8,
   artLevel: 45,
-  honing: 2,
   resonancePull: 0.03,
 } as const;
 export const PICK_COUNT = 3;

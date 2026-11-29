@@ -40,6 +40,7 @@ export const GRACE: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "U",
+  roles: ["survival"],
   text: "The warp's arrival pours the selected spell into the rapier and heals you.",
   levels: LEVELS,
   evolution: {

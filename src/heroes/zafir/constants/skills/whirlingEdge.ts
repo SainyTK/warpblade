@@ -31,6 +31,7 @@ export const WHIRLING_EDGE: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The sweep turn, the first slash of the chain, hits harder and throws sand crescents out both sides.",
   levels: LEVELS,
   evolution: {

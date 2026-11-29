@@ -34,6 +34,7 @@ export const PASSING_TOUCH: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["crowd", "air"],
   text: "Dashing through foes cuts them.",
   levels: LEVELS,
   evolution: {

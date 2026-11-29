@@ -32,6 +32,7 @@ export const OPENED_VEINS: SkillDef = {
   element: "venom",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   pact: PACT.blood,
   text: "The twin turn, the chain's finisher, hits harder for each wound on the foe, then tears the wounds open.",
   levels: LEVELS,

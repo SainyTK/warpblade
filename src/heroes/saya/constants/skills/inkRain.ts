@@ -38,6 +38,7 @@ export const INK_RAIN: SkillDef = {
   element: "void",
   risk: "easy",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Ink Rain hits harder, holds foes longer and marks them.",
   levels: DRILL,
   evolution: {

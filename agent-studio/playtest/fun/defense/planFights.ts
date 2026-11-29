@@ -89,7 +89,7 @@ export function planFights(
               elites += fresh;
               minions += count - fresh;
             }
-            const eliteChests = Math.floor(elitesSoFar) - elitesOpened;
+            const eliteChests = Math.floor(elitesSoFar / rules.STAGE_CHEST.eliteEvery) - elitesOpened;
             elitesOpened += eliteChests;
             const called = rules.BIG_FOE_CALLS.filter((entry) => entry.at >= from && entry.at < to);
             for (const entry of called) {

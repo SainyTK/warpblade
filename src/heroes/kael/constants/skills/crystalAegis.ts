@@ -26,6 +26,7 @@ export const CRYSTAL_AEGIS: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   text: "Every blow Kael blocks sets a crystal in his guard, and his next parry shatters them all at the attacker.",
   levels: LEVELS,
   evolution: {

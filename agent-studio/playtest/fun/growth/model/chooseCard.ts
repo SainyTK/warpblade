@@ -1,33 +1,15 @@
-import type { Build, Card, Game, HeroDef, Random } from "../types/game";
-import type { CardPolicy, Crowd } from "../types/model";
-import { applyCard, cloneBuild } from "./buildEdits";
-import { heroDps } from "./heroDps";
+import type { Card } from "../types/game";
+import type { CardPolicy } from "../types/model";
+import type { PickContext } from "./pickContext";
+import { plannedCard } from "./plannedCard";
+import { strongestCard } from "./strongestCard";
 
-export interface PickContext {
-  game: Game;
-  hero: HeroDef;
-  level: number;
-  build: Build;
-  crowd: Crowd;
-  random: Random;
-}
-
-function strongestCard(context: PickContext, cards: readonly Card[]): Card {
-  const { game, hero, level, build, crowd } = context;
-  let best = cards[0];
-  let bestDps = -1;
-  for (const card of cards) {
-    const trial = cloneBuild(build);
-    applyCard(trial, card, game.growth);
-    const dps = heroDps(game, hero, level, trial, crowd);
-    if (dps > bestDps) {
-      bestDps = dps;
-      best = card;
-    }
-  }
-  return best;
-}
+const CHOOSERS: Readonly<Record<CardPolicy, (context: PickContext, cards: readonly Card[]) => Card>> = {
+  random: (context, cards) => context.random.pick(cards),
+  planned: plannedCard,
+  strongest: strongestCard,
+};
 
 export function chooseCard(policy: CardPolicy, context: PickContext, cards: readonly Card[]): Card {
-  return policy === "strongest" ? strongestCard(context, cards) : context.random.pick(cards);
+  return CHOOSERS[policy](context, cards);
 }

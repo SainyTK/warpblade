@@ -32,6 +32,7 @@ export const VENT_BLAST: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The second cut vents a blast from the chamber ahead.",
   levels: DRILL_LEVELS,
   evolution: {

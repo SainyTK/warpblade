@@ -33,6 +33,7 @@ export const POINT_BLANK: SkillDef = {
   element: "storm",
   risk: "precise",
   button: "K",
+  roles: ["survival", "boss"],
   pact: PACT.blood,
   text: "A wider parry, and a parry answers with a heavy round.",
   levels: DRILL_LEVELS,

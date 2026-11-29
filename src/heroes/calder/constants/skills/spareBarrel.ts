@@ -23,6 +23,7 @@ export const SPARE_BARREL: SkillDef = {
   element: "frost",
   risk: "precise",
   button: "K",
+  roles: ["crowd", "air"],
   text: "A parry may plant a spare barrel on legs that shoots the nearest foe.",
   levels: LEVELS,
   evolution: {

@@ -31,6 +31,7 @@ export const TWO_FACED_CUT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "J",
+  roles: ["crowd", "boss"],
   text: "The rising turn, the second slash, hits harder, and every cut behind you hits harder too.",
   levels: LEVELS,
   evolution: {

@@ -26,6 +26,7 @@ export const PAPER_BLADES: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "auto",
+  roles: ["crowd"],
   text: "A foe that falls may leave a paper blade that circles her and cuts.",
   levels: LEVELS,
   evolution: {

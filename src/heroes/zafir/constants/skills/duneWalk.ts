@@ -31,6 +31,7 @@ export const DUNE_WALK: SkillDef = {
   element: "blaze",
   risk: "easy",
   button: "L",
+  roles: ["crowd"],
   text: "Dashing through foes cuts them, and stepping through your slashes leaves a trail of sand that cuts.",
   levels: LEVELS,
   evolution: {

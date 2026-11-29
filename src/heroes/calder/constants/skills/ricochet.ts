@@ -32,6 +32,7 @@ export const RICOCHET: SkillDef = {
   element: "void",
   risk: "timed",
   button: "J",
+  roles: ["air", "crowd"],
   text: "Air cuts fire a round that ricochets on to other foes.",
   levels: DRILL_LEVELS,
   evolution: {

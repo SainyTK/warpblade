@@ -34,6 +34,7 @@ export const WHIRLWIND_ARRIVAL: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "L",
+  roles: ["air", "crowd"],
   text: "The warp strike recharges sooner and hits harder, and the arrival spins a ring of sand round you.",
   levels: LEVELS,
   evolution: {

@@ -8,7 +8,7 @@ import type { Enemy } from "../types/enemy";
 import { PK } from "../types/particle";
 import { WHITE } from "../utils/color";
 import { TAU } from "../utils/math";
-import { isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
+import { eliteLeavesChest, isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
 import { dropChest } from "./build/chests";
 import { dropCoins } from "./coins";
 import { createKillBurst } from "./effects/killBurst";
@@ -58,7 +58,7 @@ function lightShare(k: number): number {
 const BOSS_CHEST_LEAST = 3;
 
 const leavesChest = (e: Enemy): boolean =>
-  e.elite ||
+  (e.elite && eliteLeavesChest(e)) ||
   e.rank === "mini" ||
   (e.rank === "boss" && (isAdventure() ? e.type !== FINALE.foe : game.wave < STAGE_WAVES));
 

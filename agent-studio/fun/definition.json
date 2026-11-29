@@ -417,6 +417,26 @@
             ]
           },
           "basis": "v1 guess"
+        },
+        {
+          "id": "M7.4",
+          "name": "Choice weight",
+          "method": "worst sampled hero's median, over simulated runs paired by seed and stage, of hero damage per second at the boss call with planned picks over the same with random picks; the planned picker builds toward evolutions it can see, covers the roles the stage needs, puts ranks into a core of four skills and takes cards that cross a resonance or fusion threshold",
+          "unit": "ratio",
+          "band": {
+            "scale": "linear",
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                100
+              ]
+            ]
+          },
+          "basis": "at 1 choosing well gives nothing over picking blind; on 29 November 2026 planned picks gave 1.93x over all heroes (1.23x for the worst) and the strongest-card picker 3.3x, so 2x for every hero is a clear gap that a sensible player can reach"
         }
       ],
       "rubric": {
@@ -485,7 +505,8 @@
     "1, 27 November 2026: nine PXI-based dimensions, equal weights, weighted geometric mean; before the first score, M3.1 became power against foe growth with an upper limit, and Growth runway and Chosen growth were added.",
     "2, 28 November 2026: after round 2 the judges' gut fell 18 points while the formula fell 2, because bosses became walls and runs outgrew a session without any measure seeing it. Added M2.4 Boss fight length and M3.4 Run length; M6.1 always uses boss HP removed; M4.1 Blind route dropped until it can be automated; the benchmark is one stage per run; bands became machine-readable. The owner agreed with the round 2 assessment.",
     "2, 28 November 2026 (owner request, same day): no full runs. An analyst picks at most five measures a night by impact, each runs as one minimal sampled job, at most five jobs at a time within 25 percent of the CPU, and the rest carry over from the ledger. M3.1 counts from the end of the opening act, because the opening act's one-hit fodder made the ratio meaningless.",
-    "3, 28 November 2026: the stage became a 10-minute defense of the Warp crystal; boss rooms, Rift Surges, mentors and The Unblinking are gone. The bossRooms job became bossFights: M2.1 to M2.4 and M6.1 measure each sampled stage's mini boss and boss fight as they come in a defense run, started at the minute before the call with the level, picks, chests and shards the clock gives by then, with foes still coming at the crystal; a fight is lost when the clock clears the field or the crystal shatters, since fallen heroes revive. M3.2 measures a defense run, 11 game minutes by default so the whole run fits. M3.1 counts from the elite call at 1:35 to the boss call at 7:30. M3.3 and M3.4 use the defense clock, so M3.4 reads 10 minutes for every stage. M8.1 counts newly opened sides as places and no longer counts The Unblinking. The evidence job films the crystal under siege in place of a Rift Surge and the level-up cards in place of the mentor's pick, and its result screen follows a held defense. The owner protocol is one 10-minute defense."
+    "3, 28 November 2026: the stage became a 10-minute defense of the Warp crystal; boss rooms, Rift Surges, mentors and The Unblinking are gone. The bossRooms job became bossFights: M2.1 to M2.4 and M6.1 measure each sampled stage's mini boss and boss fight as they come in a defense run, started at the minute before the call with the level, picks, chests and shards the clock gives by then, with foes still coming at the crystal; a fight is lost when the clock clears the field or the crystal shatters, since fallen heroes revive. M3.2 measures a defense run, 11 game minutes by default so the whole run fits. M3.1 counts from the elite call at 1:35 to the boss call at 7:30. M3.3 and M3.4 use the defense clock, so M3.4 reads 10 minutes for every stage. M8.1 counts newly opened sides as places and no longer counts The Unblinking. The evidence job films the crystal under siege in place of a Rift Surge and the level-up cards in place of the mentor's pick, and its result screen follows a held defense. The owner protocol is one 10-minute defense.",
+    "3, 29 November 2026: level-up picks come at 26 set hero levels, skills rise by four ranks, Mastery comes only from chests and Honing is gone. Added M7.4 Choice weight, read by the growth job from runs with a random, a planned and a strongest-card picker."
   ],
   "budget": {
     "maxPicks": 5,
@@ -562,6 +583,7 @@
         "M7.1",
         "M7.2",
         "M7.3",
+        "M7.4",
         "M8.1"
       ],
       "default": {

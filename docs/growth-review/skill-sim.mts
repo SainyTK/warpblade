@@ -1,11 +1,18 @@
-import { BOONS } from "../../src/constants/boons";
-import { MAX_LEVEL } from "../../src/constants/growth";
-import { CHARACTERS } from "../../src/heroes/roster";
-import { freshBuild } from "../../src/utils/build";
-import { cardCount, dealCards } from "../../src/utils/cards";
-import { picksAtLevel, skillSlots } from "../../src/utils/cardSupply";
-import { rollChest } from "../../src/utils/chests";
-import { Rng } from "../../src/utils/rng";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { gameBundle, installBrowserStubs } from "../../agent-studio/playtest/fun/growth/index.ts";
+
+installBrowserStubs();
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const game = await import(pathToFileURL((await gameBundle(root)).file).href);
+const { BOONS } = game.boons;
+const { MAX_LEVEL } = game.growth;
+const { CHARACTERS } = game.roster;
+const { freshBuild } = game.build;
+const { cardCount, dealCards } = game.cards;
+const { picksBetween, skillSlots } = game.supply;
+const { rollChest } = game.chests;
+const { Rng } = game.rng;
+const picksAtLevel = (level: number): number => picksBetween(level - 1, level);
 
 const CHEST_LEVELS = [15, 45, 70, 85, 99];
 const PHASES = [
@@ -23,11 +30,9 @@ function choose(cards: any[], c: any, b: any) {
   const rank = (k: any) => {
     if (k.type === "skill" && k.level === 1) return 100;
     if (k.type === "skill") return 60 + (b.skills[partnerOf(c, k.id)] ? 10 : 0) + b.skills[k.id];
-    if (k.type === "mastery") return 50;
     if (k.type === "charge") return 45;
     if (k.type === "attunement") return 40;
     if (k.type === "art") return 30;
-    if (k.type === "honing") return 10;
     return 0;
   };
   return [...cards].sort((x, y) => rank(y) - rank(x))[0];
@@ -38,7 +43,7 @@ function apply(b: any, k: any) {
   else if (k.type === "mastery") b.mastery[k.id] = k.level;
   else if (k.type === "charge") b.chargeRank = k.level;
   else if (k.type === "attunement") b.attunement[k.id] = k.level;
-  else if (k.type === "honing") b.honing[k.id] = k.level;
+  else if (k.type === "art") b.arts[k.id] = k.level;
 }
 
 function run(seed: number, c: any, open: Set<string> | null) {

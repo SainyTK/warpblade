@@ -32,6 +32,7 @@ export const CRESTFALL: SkillDef = {
   element: "blaze",
   risk: "timed",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "Crest breaker, the last blow of the chain, hits far harder, knocks down and shakes the floor.",
   levels: LEVELS,
   evolution: {

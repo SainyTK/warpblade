@@ -33,6 +33,7 @@ export const NEEDLE_RAIN: SkillDef = {
   element: "storm",
   risk: "timed",
   button: "I",
+  roles: ["boss", "air"],
   text: "Flurry calls needles of light down on its foe.",
   levels: LEVELS,
   evolution: {

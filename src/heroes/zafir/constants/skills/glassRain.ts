@@ -31,6 +31,7 @@ export const GLASS_RAIN: SkillDef = {
   element: "frost",
   risk: "timed",
   button: "I",
+  roles: ["crowd", "air"],
   text: "Glass Rain scours harder: longer blindness, shards that rain on the foes round the target, and shorter spell cooldowns.",
   levels: LEVELS,
   evolution: {

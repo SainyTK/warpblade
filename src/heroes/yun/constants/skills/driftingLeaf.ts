@@ -32,6 +32,7 @@ export const DRIFTING_LEAF: SkillDef = {
   element: "venom",
   risk: "easy",
   button: "L",
+  roles: ["crowd", "survival"],
   text: "Dashing through foes cuts them.",
   levels: DRILL_LEVELS,
   evolution: {

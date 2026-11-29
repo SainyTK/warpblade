@@ -31,6 +31,7 @@ export const THROWN_DUSK: SkillDef = {
   element: "void",
   risk: "timed",
   button: "L",
+  roles: ["air", "boss"],
   text: "The warp strike recharges faster and hits harder, and the arrival cuts in a cross.",
   levels: LEVELS,
   evolution: {

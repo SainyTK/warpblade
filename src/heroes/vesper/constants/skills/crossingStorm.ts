@@ -31,6 +31,7 @@ export const CROSSING_STORM: SkillDef = {
   element: "storm",
   risk: "easy",
   button: "J",
+  roles: ["crowd"],
   text: "The moonrise, your third cut, hits harder and sends crossing dusk waves.",
   levels: LEVELS,
   evolution: {

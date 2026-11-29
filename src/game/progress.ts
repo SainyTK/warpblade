@@ -18,7 +18,7 @@ import { activeFusions, type Ranks, resonanceRanks, resonanceStats } from "../ut
 import { withShards } from "../utils/shards";
 import { growthRows, heldRows } from "../utils/skills";
 import { computeStats } from "../utils/stats";
-import { notePicksDue } from "./adventure";
+import { isAdventure, notePicksDue } from "./adventure";
 import { raiseCard } from "./build/raise";
 import { currentBuildStats } from "./build/stats";
 import { coop } from "./coopHooks";
@@ -65,8 +65,11 @@ function announceFusion(id: FusionId): void {
   showBanner(`Fusion: ${FUSIONS.find((f) => f.id === id)?.name ?? id}`, 2);
 }
 
-function celebrateLevel(): void {
-  game.fx.push(createFloorRing(hero.x, hero.y, 34, PAL.heal, 0.6));
+/** a level that gives a pick gets the banner, the chime and a full burst; any other level only a soft ring */
+function celebrateLevel(pick: boolean): void {
+  game.fx.push(createFloorRing(hero.x, hero.y, 34, PAL.heal, pick ? 0.6 : 0.3));
+  if (!pick) return;
+  showBanner(`Level ${progress.level}`, 1.4);
   lights.add(hero.x, hero.y - 18, 60, PAL.heal[3], 0.8, 0.6);
   for (let i = 0; i < 18; i++)
     particles.spawn(
@@ -99,9 +102,8 @@ export function gainXp(amount: number): void {
   refreshProgress();
   hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * restore);
   hero.mp = Math.min(progress.stats.mp, hero.mp + progress.stats.mp * restore);
-  showBanner(`Level ${progress.level}`, 1.4);
-  celebrateLevel();
-  const gained = picksBetween(from, progress.level);
+  const gained = picksBetween(from, progress.level, !isAdventure());
+  celebrateLevel(gained > 0);
   progress.picks += gained;
   if (gained > 0) notePicksDue();
 }

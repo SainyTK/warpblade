@@ -35,6 +35,7 @@ export const TWIN_ECHO: SkillDef = {
   element: "void",
   risk: "easy",
   button: "J",
+  roles: ["boss", "crowd"],
   text: "Crane Wheel, the second cut, sends your spirit swords thrusting ahead.",
   levels: DRILL_LEVELS,
   evolution: {

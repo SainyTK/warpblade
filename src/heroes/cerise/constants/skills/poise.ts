@@ -34,6 +34,7 @@ export const POISE: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["survival", "air"],
   pact: PACT.mending,
   text: "More air dashes, an untouchable dash, and a stronger thrust after it.",
   levels: LEVELS,

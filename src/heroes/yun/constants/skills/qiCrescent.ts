@@ -35,6 +35,7 @@ export const QI_CRESCENT: SkillDef = {
   element: "void",
   risk: "timed",
   button: "I",
+  roles: ["crowd"],
   text: "Qi Crescent cuts harder and carries on past its target.",
   levels: DRILL_LEVELS,
   evolution: {

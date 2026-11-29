@@ -25,6 +25,7 @@ export const PHANTOM_EDGE: SkillDef = {
   element: "void",
   risk: "precise",
   button: "auto",
+  roles: ["boss"],
   text: "A sword blow from behind may call a phantom of Kael that repeats the blow.",
   levels: LEVELS,
   evolution: {

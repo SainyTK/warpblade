@@ -23,6 +23,7 @@ export const OATHSWORN: SkillDef = {
   element: "void",
   risk: "precise",
   button: "K",
+  roles: ["boss", "survival"],
   text: "A parry may call a knight of light who cuts the attacker.",
   levels: LEVELS,
   evolution: {

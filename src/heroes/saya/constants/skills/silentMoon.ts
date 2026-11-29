@@ -35,6 +35,7 @@ export const SILENT_MOON_SKILL: SkillDef = {
   element: "void",
   risk: "easy",
   button: "J",
+  roles: ["crowd", "boss"],
   text: "The four charged skills on held J hit harder, charge faster, and store and release her cuts.",
   levels: DRILL,
   evolution: {

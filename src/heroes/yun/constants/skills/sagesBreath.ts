@@ -32,6 +32,7 @@ export const SAGES_BREATH: SkillDef = {
   element: "frost",
   risk: "easy",
   button: "L",
+  roles: ["air", "survival"],
   text: "More air dashes, and each dash ends in a ring of qi.",
   levels: DRILL_LEVELS,
   evolution: {
