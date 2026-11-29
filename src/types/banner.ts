@@ -1,4 +1,4 @@
-export type BannerPriority = "note" | "build" | "threat" | "outcome";
+export type BannerPriority = "note" | "build" | "threat" | "alarm" | "outcome";
 
 export interface BannerShowing {
   priority: BannerPriority;

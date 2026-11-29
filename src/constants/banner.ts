@@ -4,7 +4,8 @@ export const BANNER_RANK: Readonly<Record<BannerPriority, number>> = {
   note: 0,
   build: 1,
   threat: 2,
-  outcome: 3,
+  alarm: 3,
+  outcome: 4,
 };
 
 export const BANNER_QUEUE = {

@@ -179,7 +179,7 @@ const packSizeFor = (run: Defense, side: DefenseSide): number =>
 function tearOpen(run: Defense): void {
   const from = levelAtShare(SWARM.at);
   run.swarm = { xpLeft: bandXp(from, levelAtShare(SWARM.at + SWARM.xpShare)), pourIn: 0 };
-  showBanner(SWARM.banner, SWARM_BANNER, "threat");
+  showBanner(SWARM.banner, SWARM_BANNER, "alarm");
   shake(SWARM_SHAKE.time, SWARM_SHAKE.amp);
   sfx.bossRoar();
   sfx.surge();
