@@ -68,8 +68,6 @@ export type GuestMessage =
   | { t: "loadout"; loadout: Loadout }
   | { t: "key"; a: InputAction; d: boolean }
   | { t: "pick"; answer: PickAnswer<PickWire> }
-  /** the guest has seen what their chest gave */
-  | { t: "chestSeen" }
   | { t: "ping" }
   /** the host's probe sent straight back, so the host can time the round trip */
   | { t: "probe"; at: number }

@@ -14,6 +14,7 @@ import { minutesSeconds } from "../utils/runReport";
 import { updateAbilityTabs } from "./abilityTabs";
 import { updateBossCard } from "./bossCard";
 import { updateBuildStrip } from "./buildStrip";
+import { updateChestNotice } from "./chest/chestNotice";
 import { updateCoinCount } from "./coinCount";
 import { updateCrystalWatch } from "./crystalWatch";
 import { byId } from "./dom";
@@ -71,6 +72,7 @@ export function updateHud(): void {
   updateVitalBars();
   updateBossCard();
   updateCrystalWatch();
+  updateChestNotice();
   const session = usesDrill() ? drillSession() : undefined;
   const drill = session !== undefined;
   const fighter = session?.fighter;

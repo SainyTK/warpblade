@@ -5,7 +5,7 @@ import { KEYS } from "../../constants/keys";
 import type { Intent } from "../../types/bot";
 import type { Session } from "../../types/session";
 import { readDefense } from "../defense";
-import { BOT_TICK_MS, CHEST_WAIT_MS, CRYSTAL_REACH } from "./constants";
+import { BOT_TICK_MS, CRYSTAL_REACH } from "./constants";
 import type { PlayEnd, PlayOptions, PlayResult } from "./types";
 
 const toward = (from: number, to: number): Intent => ({ hold: [to < from ? KEYS.left : KEYS.right], tap: [] });
@@ -32,12 +32,6 @@ export async function playOn(session: Session, options: PlayOptions): Promise<Pl
     if (state.menu.context === "pause") {
       await driver.releaseAll();
       await session.tap(KEYS.pause);
-      continue;
-    }
-    if (state.mode === "chest") {
-      await driver.releaseAll();
-      await session.advance(CHEST_WAIT_MS);
-      await session.tap(KEYS.attack);
       continue;
     }
     if (state.pick.length > 0) {

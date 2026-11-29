@@ -86,8 +86,8 @@ export interface DamageNumber {
   punch: number;
 }
 /** play runs the simulation; pick pauses it while Kael chooses a skill when a wave is cleared with skill points waiting;
- *  chest pauses it while an opened chest shows what it gave; clear is the end of the stage */
-export type GameMode = "play" | "pick" | "chest" | "clear";
+ *  clear is the end of the stage */
+export type GameMode = "play" | "pick" | "clear";
 
 export interface GameState {
   mode: GameMode;
@@ -108,7 +108,7 @@ export interface GameState {
   waveTimer: number;
   stream: WaveStream;
   kills: number;
-  /** real seconds of play this run: menus, skill picks and opened chests stop it */
+  /** real seconds of play this run: menus and skill picks stop it */
   clock: number;
   /** waves cleared this run, and the run clock when the last of them was cleared */
   cleared: number;

@@ -11,6 +11,7 @@ export interface FoeFields {
 export interface BuildFields {
   arts: Record<string, number>;
   evolved: string[];
+  chest: { at: number } | null;
 }
 
 export interface StateModule {

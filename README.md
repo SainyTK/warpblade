@@ -170,6 +170,7 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
   In a stage the elite called at 1:35 and the mini boss always drop one, and the other elites one in every three.
   Touch a chest to open it.
+  The game plays on: a small panel under the HUD bars lists what the chest gave for a few seconds, then fades.
   A chest raises held skills by a rank and Rift Arts by a level, sometimes three or five at once, and a stage boss's chest always raises at least three.
   Only chests give Mastery: four more steps of power and Resonance for a skill at its top rank.
   Later in a stage a chest can evolve a skill at rank 4 whose partner skill is held at rank 2 or more.

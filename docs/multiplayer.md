@@ -82,6 +82,9 @@ Cards open for every player with points waiting when anyone levels up and when a
 The game pauses for everyone while those players choose, and each player may Leave the cards and keep their points.
 A player with nothing to choose reads "Waiting for P2 to pick".
 Anyone may still open the pause menu, for instance to leave the room; open cards step aside under the menu and come back the same.
+A chest goes to the first standing hero who touches it, and its rewards are that player's alone.
+Opening one never pauses the room.
+The panel that lists what it gave shows only on that player's screen, since it reads the last chest from the player's own hero memory.
 A guest's choice travels to the host as a skill id, and the host checks that the hero can still learn it before applying it.
 
 ## Coins, the Armory and unlocks

@@ -20,7 +20,7 @@ export function freshBuild(extra: Partial<Record<PickToolKey, number>> = {}): Bu
     banishes: PICK_TOOLS.banishes + (extra.banishes ?? 0),
     flow: 0,
     flowIdle: 0,
-    chest: [],
+    chest: null,
   };
 }
 

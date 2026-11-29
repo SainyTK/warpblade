@@ -10,7 +10,6 @@ import { postNote, resetRoom, roomView, updateRoom } from "../../store/coop";
 import type { StageChoice } from "../../types/campaign";
 import type { GuestMessage, Loadout, SeatInfo } from "../../types/coop";
 import type { RunOutcome } from "../../types/run";
-import { setChestSource, syncChestDialog } from "../../ui/chest/chestDialog";
 import { syncCoopStatus } from "../../ui/coop/coopStatus";
 import { drawDangerGlow } from "../../ui/dangerGlow";
 import { paintScene } from "../../ui/gameCanvas";
@@ -158,7 +157,6 @@ export class HostSession {
     if (!this.run || !seat) return;
     if (msg.t === "key") this.run.applyKey(seat, () => (msg.d ? press(msg.a) : release(msg.a)));
     else if (msg.t === "pick") this.run.answerFor(seat, msg.answer, readAnswer);
-    else if (msg.t === "chestSeen") this.run.chestSeenFor(seat);
   }
 
   /** a probe came back: the guest's round trip, smoothed, also on its seat in a run under way */
@@ -224,10 +222,6 @@ export class HostSession {
       answer: (answer) => this.run?.answerHome(answer),
       stageRun: stageRunId,
     });
-    setChestSource({
-      waiting: () => game.mode === "chest" && progress.build.chest.length > 0 && !isMenuOpen(),
-      seen: () => this.run?.chestSeenHome(),
-    });
     this.last = performance.now();
     this.acc = 0;
     setFrameDriver((now) => this.frame(now));
@@ -252,7 +246,6 @@ export class HostSession {
     drawDangerGlow(true);
     updateHud();
     syncPickDialog();
-    syncChestDialog();
     syncTouch(!isMenuOpen() && game.mode === "play" && hero.state !== "dead");
     // the line sits where the pause menu opens, so it waits under the menu
     syncCoopStatus(!isMenuOpen());
@@ -305,7 +298,6 @@ export class HostSession {
     syncCoopStatus(false);
     updateRoom({ downed: false, choosing: [] });
     setPickSource(null);
-    setChestSource(null);
     for (const view of this.views.values()) view.stream.stop();
     this.views.clear();
   }

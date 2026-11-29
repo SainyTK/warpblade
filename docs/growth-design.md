@@ -11,7 +11,7 @@ Numbers here are starting values; balance changes them in the constants files, n
 
 - **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 4 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
 - **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4, rank 3 level 6 and rank 4 level 8 (`SKILL_RANK_LEVELS`).
-  The HUD build strip, the chest screen and the card pips show ranks.
+  The HUD build strip, the chest notice and the card pips show ranks.
 - **Resonance**: an element's rank, from the skills and Arts held in it.
 - **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.
 - **Card**: one choice in a pick. A card offers a new skill, a held skill's next rank, a Deeper Charge rank, an Attunement level or a Rift Art's next level.
@@ -407,7 +407,12 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
   Each upgrade is one of: a random held skill below its top rank raised by one rank, a Mastery level on a skill at its top rank, or a held Rift Art's next level.
   With nothing to raise it heals fully.
 - Chests are the only source of Mastery.
-- Opening pauses the game on a chest screen that lists what changed; J or a tap continues.
+- Opening never pauses the game, so chests add no stops to those of the level-up picks.
+  The rewards apply at once, with the chest sound and a burst of gold.
+  A small panel under the HUD bars lists what changed, one row per reward, for 3.5 seconds of play plus 0.8 for each reward after the first, then fades (`CHEST_NOTICE` in `src/constants/growth.ts`, `src/ui/chest/chestNotice.ts`).
+  The pause menu and the level-up cards hold that time, since the run clock stops under them.
+  A newer chest replaces the panel, and chests one hero opens in the same step share it.
+  An evolution keeps its own celebration on the hero: a floor ring, rising stars, the evolution's name as a banner and the level-up sound, none of which pause the game.
 
 ## Waves
 

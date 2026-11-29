@@ -61,3 +61,8 @@ export const CHEST_MOTION = {
   /** seconds between glints */
   glint: 1.4,
 } as const;
+
+export const CHEST_NOTICE = {
+  seconds: 3.5,
+  perReward: 0.8,
+} as const;

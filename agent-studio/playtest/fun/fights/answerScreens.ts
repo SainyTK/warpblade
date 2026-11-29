@@ -1,5 +1,4 @@
 import type { KeyDriver } from "../../bots/keyDriver";
-import { CHEST_WAIT_MS } from "../../constants/bot";
 import { KEYS } from "../../constants/keys";
 import type { Policy } from "../../types/bot";
 import type { Session } from "../../types/session";
@@ -15,12 +14,6 @@ export async function answerScreens(
   if (state.menu.context === "pause") {
     await driver.releaseAll();
     await session.tap(KEYS.pause);
-    return true;
-  }
-  if (state.mode === "chest") {
-    await driver.releaseAll();
-    await session.advance(CHEST_WAIT_MS);
-    await session.tap(KEYS.attack);
     return true;
   }
   if (state.pick.length > 0) {
