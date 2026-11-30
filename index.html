@@ -57,9 +57,18 @@
           <div class="ult"><span id="ultName"></span><span class="pips" id="ultPips"></span></div>
         </div>
       </div>
-      <div class="crystal-watch" id="crystalWatch" hidden>
+      <div class="crystal-watch" id="crystalWatch" role="group" aria-label="Crystal" hidden>
         <b id="crystalClock"></b>
-        <div class="track"><div class="fill" id="crystalFill"></div></div>
+        <div class="crystal-bar">
+          <svg class="gem" viewBox="0 0 7 9" width="7" height="9" aria-hidden="true">
+            <path class="edge" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
+            <path class="core" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
+            <path class="glint" d="M2 3h1v2h-1z" />
+          </svg>
+          <div class="track" id="crystalMeter" role="meter" aria-label="Crystal HP" aria-valuemin="0" aria-valuemax="100">
+            <div class="fill" id="crystalFill"></div>
+          </div>
+        </div>
       </div>
       <div class="boss" id="boss" hidden>
         <span class="boss-head"><span id="bossName"></span><span class="boss-enrage" id="bossEnrage"></span></span>
