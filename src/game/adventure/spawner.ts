@@ -56,6 +56,12 @@ export function ladderFoeFor(run: Defense, level: number, flies: boolean, back =
   return pickLadderFoe(choices, run.random.next());
 }
 
+const alive = (): number => game.enemies.filter((e) => e.hp > 0).length + game.fx.filter((f) => f.rift).length;
+
+const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
+
+const fieldFull = (run: Defense): boolean => alive() >= roomCap(aliveCap(run.elapsed));
+
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
   const fresh = front.sides.filter((side) => !run.fronts.open.includes(side));
@@ -94,6 +100,7 @@ function turnFronts(run: Defense, front: Front): void {
 function surgeFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (run.elapsed < fronts.surgeAt) return;
+  if (fieldFull(run)) return;
   fronts.surging = run.random.pick(front.sides);
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
   showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER, "threat");
@@ -168,10 +175,6 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: nu
   });
 }
 
-const alive = (): number => game.enemies.filter((e) => e.hp > 0).length + game.fx.filter((f) => f.rift).length;
-
-const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
-
 const packSizeFor = (run: Defense, side: DefenseSide): number =>
   Math.max(1, Math.round(packSize(run.elapsed) * SIDE_STYLE[side].packScale));
 
@@ -214,7 +217,7 @@ export function updateSpawns(run: Defense, dt: number): void {
   const fighting = run.bigFoes.some((entry) => entry.kind !== "elite");
   const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (fighting ? BIG_FIGHT_PACE : 1));
   run.packIn = interval;
-  if (alive() >= roomCap(aliveCap(run.elapsed))) return;
+  if (fieldFull(run)) return;
   const until = run.elapsed + interval;
   const xp = bandXp(levelAtSecond(run.xpPaidTo), levelAtSecond(until));
   run.xpPaidTo = until;
