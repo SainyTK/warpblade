@@ -1,0 +1,196 @@
+{
+  "version": "0.16.1",
+  "kind": "small",
+  "date": "2026-12-01",
+  "title": "Crystal relief and clearer banners",
+  "tagline": "Foes wear the crystal down more slowly, and packs come slower while a mini boss or boss stands. Surge banners only name a side when it can send foes, two-side banners always read in the same order, and the crystal bar under the clock now shows a crystal.",
+  "intro": "Since 0.16.0 the crystal has been breaking just as the mini boss arrives, often before you could turn and face it. A crowd pressing on the crystal wore it down in seconds, so this patch cuts both the steady wear from a crowd and the share of each blow that lands on it, and slows packs a little more during the big fights. The crystal keeps its 150 HP, so every foe that reaches it still matters. For several heroes the gain is only a few seconds, and we will keep working on the mini boss stretch. The rest of the patch makes the screen tell the truth: no more surge warnings for sides that send nothing, side names in a fixed order, and a crystal mark on the bar that shows the crystal's HP.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "The crystal",
+          "tag": "buff",
+          "summary": "Foes that reach the crystal wear it down more slowly, so you have more time to deal with them before it shatters.",
+          "context": "A crowd of ten foes around the crystal at level 37 emptied its 150 HP in about 6.5 s, faster than a hero could run back from a mini boss. In our boss fight runs the crystal shattered in all 12 fights, and in two stages it broke before the boss even arrived. We kept the crystal's HP, so a single foe that gets through is still a threat.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Wear from each foe within 60 px of the crystal",
+              "before": "1.5 HP a second, times the foe's damage multiplier",
+              "after": "1.125 HP a second, times the foe's damage multiplier"
+            },
+            {
+              "kind": "stat",
+              "label": "A foe's blow on the crystal",
+              "before": "35 percent of the blow's damage to a hero",
+              "after": "26.25 percent of the blow's damage to a hero"
+            },
+            {
+              "kind": "note",
+              "text": "Crystal HP stays at 150, plus 15 percent per stage tier above the first, and each foe can still strike it at most once a second."
+            },
+            {
+              "kind": "note",
+              "text": "In our skilled bot runs in the Sunlit Ruins, the crystal now lasts about 48 s longer with Kael and Zafir and 27 s longer with Saya, but only 2 to 4 s longer with Aldric, Vesper, Yun, Brynn and Calder. Cerise's run went a different way and her crystal fell 25 s sooner than in her unusually long base run."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the crystal still often falls during the mini boss fight. We are looking at the mini boss stretch next."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "crystal-bar-low.png",
+            "alt": "At 2:59, with the crystal down to under a fifth of its HP, the crystal gem and the bar under the clock have turned red as a warning, while Kael is still mid-combo on the mini boss.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Big foes on the clock",
+          "tag": "adjusted",
+          "summary": "Packs come a little slower while the mini boss or the boss stands, so you can give the big fight more of your attention.",
+          "context": "The crystal was falling between about 1:30 and 1:55, right when the mini boss arrives, so half pace was not enough to let a player turn and fight it. With fewer packs during the big fights, how well you fight the big foe decides more of the outcome.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Pack pace while a mini boss or the boss stands",
+              "before": "Half the clock's pace",
+              "after": "0.4 of the clock's pace"
+            },
+            {
+              "kind": "note",
+              "text": "The elite still does not slow the packs, and the rift swarm at 3:30 still pours in until 48 foes stand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "The crystal bar",
+          "tag": "adjusted",
+          "summary": "The bar under the clock now starts with a small crystal gem, so you can tell at a glance that it shows the crystal's HP.",
+          "context": "The crystal's HP was already on screen, but nothing said the bar belonged to the crystal, and testers who looked at the fight screen missed it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Left end of the bar",
+              "before": "Nothing",
+              "after": "A pixel crystal gem in the crystal's blue, with a shaded facet, a glint and an outline"
+            },
+            {
+              "kind": "stat",
+              "label": "When the crystal runs low",
+              "before": "The bar turns red and blinks",
+              "after": "The bar and the gem turn red and blink together"
+            },
+            {
+              "kind": "stat",
+              "label": "When the crystal is struck",
+              "before": "The bar's outline turns white",
+              "after": "The outline of the bar and the gem turn white"
+            },
+            {
+              "kind": "note",
+              "text": "Screen readers now announce the bar as the crystal's HP, with its current share."
+            },
+            {
+              "kind": "note",
+              "text": "The gem fits inside the space the bar already had, so the bar itself is a little shorter, and the clock and bar sit a little taller."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "crystal-bar.png",
+            "alt": "Kael fights the Bramble Tusk mini boss in the Sunlit Ruins at 3:01 on the clock. Under the clock, the crystal bar now starts with a small blue crystal gem, and the bar is a little under half full. The mini boss's HP bar runs along the bottom of the screen.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Surge banners after the swarm",
+          "tag": "fix",
+          "summary": "A side is only named as surging when it can actually send foes.",
+          "context": "After the swarm the field sits at its foe limit, so a side named in a 'West surges' or 'East surges' banner could send nothing for over a minute. A warning for a threat that never comes teaches you to ignore warnings, and this one was a known issue in 0.16.0.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "A surge while the field is full",
+              "before": "The banner and sound played, and the side sent no new foes",
+              "after": "The surge waits, and starts with its banner and sound as soon as the field has room"
+            },
+            {
+              "kind": "note",
+              "text": "Packs, the foe limit and the swarm are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: during the boss fight packs come slowly, so now and then a surging side sends nothing in its 10 s."
+            }
+          ]
+        },
+        {
+          "name": "Side order in banners",
+          "tag": "fix",
+          "summary": "Banners always name the sides in the same order: the West, the East, the Sky, then Below.",
+          "context": "Two-side banners named the sides in the order they were chosen, so the same pair could read 'the East and the West' one time and 'the West and the East' the next. A fixed order lets you read them at a glance. This was a known issue in 0.16.0.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "West and East opening together",
+              "before": "Next from the East and the West, or Next from the West and the East",
+              "after": "Always Next from the West and the East"
+            },
+            {
+              "kind": "note",
+              "text": "'Foes from every side' is unchanged."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "side-banner-order.png",
+            "alt": "The banner across the middle of the Sunlit Ruins reads 'Next from the West and the Sky', with the West named first. Red chevrons mark the arrival points at the screen edges and in the sky, while Kael lands a 38-hit combo.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "README",
+          "tag": "fix",
+          "summary": "The README describes the stage as it plays today.",
+          "context": "A few lines still described picks and co-op from before 0.16.0.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Pick levels in a stage",
+              "before": "2, 4, 7 and 10, then every fourth level from 14 to 98",
+              "after": "26 set levels: 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97"
+            },
+            {
+              "kind": "stat",
+              "label": "Level-ups in a solo stage",
+              "before": "Said to bank skill points without pausing",
+              "after": "The cards open 0.35 s after a pick level and pause the game while open"
+            },
+            {
+              "kind": "note",
+              "text": "The README now also explains the crystal bar under the clock, and the co-op guide speaks of a stage's packs in place of the old rift surges."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
