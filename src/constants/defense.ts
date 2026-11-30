@@ -74,7 +74,7 @@ export const FRONTS: readonly Front[] = [
 export const SURGING_SIDE_SHARE = 0.6;
 
 /** while a mini boss or the boss stands, packs come at this share of the clock's rate */
-export const BIG_FIGHT_PACE = 0.5;
+export const BIG_FIGHT_PACE = 0.4;
 
 export const SIDE_WARNING_SECONDS = 4;
 
@@ -124,9 +124,9 @@ export const CRYSTAL = {
   hp: 150,
   hpPerTier: 0.15,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.35,
+  strikeShare: 0.2625,
   siegeReach: 60,
-  siegeDamagePerSecond: 1.5,
+  siegeDamagePerSecond: 1.125,
   lowShare: 0.3,
   flashSeconds: 0.25,
   shatterSeconds: 2.2,

@@ -135,7 +135,7 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
-Its blows land on the crystal at 35% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.5 HP a second times its damage multiplier, so ranged foes count too.
+Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
 
 ### The clock
 
@@ -159,7 +159,7 @@ Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
 It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 15, take 20 hits.
 The level band is concave: it rises fast early and slows toward the top, since each level costs 8% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at half the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
+While a mini boss or the stage boss stands, packs come at 0.4 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
 
 Fronts (`FRONTS`):
 
@@ -168,7 +168,7 @@ Fronts (`FRONTS`):
 | 0% (0:00) | West | one side |
 | 15% (0:45) | West, East | one open at a time, swapping every 5% (15 s), announced 4 s ahead |
 | 35% (1:45) | West, East, Sky | two open at a time, swapping every 4.2% (12.5 s) |
-| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges and takes 60% of the packs |
+| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges and takes 60% of the packs; a surge waits while the field is full |
 
 Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from ..." banner, and the side's edge mark blinks pink before it opens and glows red while it is open.
 The banners name the sides in short: "Foes from the West", "Next from the West and the East", "Next from the West, the East and the Sky", and "Foes from every side" when all four are open or coming.

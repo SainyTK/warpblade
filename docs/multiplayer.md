@@ -97,7 +97,8 @@ When the run ends, every player banks their own coins in their own browser, reco
 
 ## More players, more foes
 
-Each player past the first adds 40% more minions to every rift surge, and lets as many more stand at once (up to 30, `ALIVE_CAP.coopMost` in `src/constants/waves.ts`).
+Each player past the first adds 40% more minions to every pack of a stage and every wave of the wave arena.
+A co-op stage lets half again as many foes stand at once (`COOP_ALIVE_CAP_SCALE` in `src/constants/defense.ts`), and the wave arena as many more, up to 30 (`ALIVE_CAP.coopMost` in `src/constants/waves.ts`).
 Each player past the first also adds a quarter to every minion's HP, half to a mini boss's and three fifths to a boss's.
 The numbers live in `COOP_SCALING` in `src/constants/coop.ts`.
 

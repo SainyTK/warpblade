@@ -54,6 +54,7 @@ Later stages are tougher: foe HP and damage rise by tier, from x1 in the Sunlit 
 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
+The clock at the top of the screen counts down the stage, and the bar under it, marked with a small crystal, shows the crystal's HP and turns red when it runs low.
 They turn on a hero who comes close, so the hero runs from side to side to meet them.
 The stage is cleared when its boss falls or when the clock runs out with the crystal standing, and lost when the crystal shatters.
 
@@ -70,7 +71,7 @@ Warnings about sides and big foes always win over the level-up banner, and the s
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
-While the mini boss or the boss stands, foes come at half the pace.
+While the mini boss or the boss stands, foes come at 0.4 of the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
@@ -168,7 +169,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
 - **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in four ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
-  In solo play, level-ups bank skill points without pausing the game.
+  In a solo stage, the cards open 0.35 s after a level that gives a pick and pause the game while they are open.
   A build holds 4 skills at first and up to 8 as levels 15, 30, 45 and 60 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
   A skill card raises a skill by one rank, and a skill has four ranks, so 8 skills would need 32 picks and a stage gives 26: picks alone cannot max them all.
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
@@ -287,7 +288,7 @@ Move through the menu with the arrow keys or `W` `S`, pick with `J` or `Enter`, 
 The Controls screen lists every key from the game's key map, and on touch screens the stick and buttons as they look on screen.
 Options holds sound, volume, music volume, screen shake, damage numbers, vibration on devices that can vibrate, and fullscreen, saved in this browser.
 
-In a stage, level ups give skill points at levels 2, 4, 7 and 10, then every fourth level from 14 to 98; in the wave arena, every level up to 30, then every second level.
+In a stage, 26 levels give a skill point: 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97; in the wave arena, every level up to 30, then every second level.
 The skill choices open when you level up.
 Leave, or `Esc`, puts the cards away with your points kept; they open again at the next level up that gives a point, or when a big foe falls.
 In co-op the cards open for every player with points.

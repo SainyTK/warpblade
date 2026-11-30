@@ -398,8 +398,30 @@ body {
 body[data-hud="outside"] .crystal-watch {
   top: 6px;
 }
-.crystal-watch .track {
+.crystal-watch .crystal-bar {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.crystal-watch .gem {
+  flex: none;
+  shape-rendering: crispEdges;
+}
+.crystal-watch .gem .edge {
+  fill: var(--line);
+}
+.crystal-watch .gem .core {
+  fill: var(--crystal);
+}
+.crystal-watch .gem .shade {
+  fill: var(--crystal-shade);
+}
+.crystal-watch .gem .glint {
+  fill: var(--text);
+}
+.crystal-watch .track {
+  flex: 1;
   height: 6px;
   background: var(--hud-bg);
   border: 1px solid var(--line);
@@ -416,8 +438,20 @@ body[data-hud="outside"] .crystal-watch {
   box-shadow: 0 0 6px var(--danger);
   animation: crystal-low 600ms steps(2) infinite;
 }
+.crystal-watch.low .gem .core {
+  fill: var(--hp);
+}
+.crystal-watch.low .gem .shade {
+  fill: var(--danger);
+}
+.crystal-watch.low .gem {
+  animation: crystal-low 600ms steps(2) infinite;
+}
 .crystal-watch.struck .track {
   border-color: var(--text);
+}
+.crystal-watch.struck .gem .edge {
+  fill: var(--text);
 }
 @keyframes crystal-low {
   50% {

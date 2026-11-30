@@ -27,11 +27,6 @@ function safeInsets(): Insets {
 
 const px = (devicePx: number, dpr: number): string => `${devicePx / dpr}px`;
 
-/**
- * The HUD's height laid out in one place above the stage, where it is wider than inside and its tabs may wrap
- * differently. The HUD keeps room for a full build strip and every tab the hero can learn, so this is its largest
- * height in the run and a pick never moves it.
- */
 function reachInStage(): number {
   if (!hud || document.body.dataset.hud !== "inside") return 0;
   const top = stage.getBoundingClientRect().top;
@@ -39,6 +34,11 @@ function reachInStage(): number {
   return (hud.getBoundingClientRect().bottom - top) / artPx;
 }
 
+/**
+ * The HUD's height laid out in one place above the stage, where it is wider than inside and its tabs may wrap
+ * differently. The HUD keeps room for a full build strip and every tab the hero can learn, so this is its largest
+ * height in the run and a pick never moves it.
+ */
 function heightAt(place: HudPlace): number {
   if (!hud) return Number.POSITIVE_INFINITY;
   document.body.dataset.hud = place;

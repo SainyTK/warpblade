@@ -7,6 +7,7 @@ import { byId } from "./dom";
 const watch = byId("crystalWatch");
 const clock = byId("crystalClock");
 const fill = byId("crystalFill");
+const meter = byId("crystalMeter");
 let shown = "";
 
 export function updateCrystalWatch(): void {
@@ -19,6 +20,7 @@ export function updateCrystalWatch(): void {
   if (!view) return;
   clock.textContent = minutesSeconds(left);
   fill.style.width = `${view.share * 100}%`;
+  meter.setAttribute("aria-valuenow", String(Math.round(view.share * 100)));
   watch.classList.toggle("low", view.low);
   watch.classList.toggle("struck", view.struck);
 }
