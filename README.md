@@ -71,7 +71,7 @@ Warnings about sides and big foes always win over the level-up banner, and the s
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
-While the mini boss or the boss stands, foes come at half the pace.
+While the mini boss or the boss stands, foes come at 0.4 of the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
