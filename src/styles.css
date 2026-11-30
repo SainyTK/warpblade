@@ -414,6 +414,9 @@ body[data-hud="outside"] .crystal-watch {
 .crystal-watch .gem .core {
   fill: var(--crystal);
 }
+.crystal-watch .gem .shade {
+  fill: var(--crystal-shade);
+}
 .crystal-watch .gem .glint {
   fill: var(--text);
 }
@@ -436,6 +439,9 @@ body[data-hud="outside"] .crystal-watch {
   animation: crystal-low 600ms steps(2) infinite;
 }
 .crystal-watch.low .gem .core {
+  fill: var(--hp);
+}
+.crystal-watch.low .gem .shade {
   fill: var(--danger);
 }
 .crystal-watch.low .gem {
