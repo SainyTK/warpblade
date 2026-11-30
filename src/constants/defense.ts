@@ -124,7 +124,7 @@ export const CRYSTAL = {
   hp: 150,
   hpPerTier: 0.15,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.35,
+  strikeShare: 0.2625,
   siegeReach: 60,
   siegeDamagePerSecond: 1.125,
   lowShare: 0.3,
