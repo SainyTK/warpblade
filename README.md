@@ -168,7 +168,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
 - **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in four ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
-  In solo play, level-ups bank skill points without pausing the game.
+  In a solo stage, the cards open 0.35 s after a level that gives a pick and pause the game while they are open.
   A build holds 4 skills at first and up to 8 as levels 15, 30, 45 and 60 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
   A skill card raises a skill by one rank, and a skill has four ranks, so 8 skills would need 32 picks and a stage gives 26: picks alone cannot max them all.
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
@@ -287,7 +287,7 @@ Move through the menu with the arrow keys or `W` `S`, pick with `J` or `Enter`, 
 The Controls screen lists every key from the game's key map, and on touch screens the stick and buttons as they look on screen.
 Options holds sound, volume, music volume, screen shake, damage numbers, vibration on devices that can vibrate, and fullscreen, saved in this browser.
 
-In a stage, level ups give skill points at levels 2, 4, 7 and 10, then every fourth level from 14 to 98; in the wave arena, every level up to 30, then every second level.
+In a stage, 26 levels give a skill point: 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97; in the wave arena, every level up to 30, then every second level.
 The skill choices open when you level up.
 Leave, or `Esc`, puts the cards away with your points kept; they open again at the next level up that gives a point, or when a big foe falls.
 In co-op the cards open for every player with points.
