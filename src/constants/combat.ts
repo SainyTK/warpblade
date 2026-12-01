@@ -98,6 +98,9 @@ export const STAGGER = {
 /** The hit counter: the hero's hits in a row, shown from `from` hits, lost after `window` seconds without one or when hurt */
 export const HIT_COUNT = { from: 3, window: 2, tiers: [10, 25, 50] } as const;
 
+/** a hit that is not the hero's own blow flashes a foe at most this often, in seconds */
+export const SKILL_FLASH_GAP = 0.3;
+
 export const DAMAGE = {
   crit: 1.75,
   back: 1.5,

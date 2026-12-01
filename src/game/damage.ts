@@ -1,5 +1,13 @@
 import { FOE_MATERIAL } from "../constants/audio";
-import { DAMAGE, ENEMY_AIR, GUARD, IGNITION_RADIUS, JUGGLE_LIMIT, SHATTER_REACH } from "../constants/combat";
+import {
+  DAMAGE,
+  ENEMY_AIR,
+  GUARD,
+  IGNITION_RADIUS,
+  JUGGLE_LIMIT,
+  SHATTER_REACH,
+  SKILL_FLASH_GAP,
+} from "../constants/combat";
 import { HERO_SOURCES } from "../constants/damageSources";
 import { ENEMIES } from "../constants/enemies";
 import { FLOW } from "../constants/growth";
@@ -33,6 +41,15 @@ import { emitSkillEvent } from "./skills/events";
 import { skillValues } from "./skills/query";
 import { explode } from "./spells/explosion";
 import { game, hero, progress, rng } from "./state";
+
+function flashFoe(e: Enemy, fromHero: boolean, dot: boolean): void {
+  if (dot) return;
+  if (!fromHero) {
+    if (game.t - e.skillFlashAt < SKILL_FLASH_GAP) return;
+    e.skillFlashAt = game.t;
+  }
+  e.flash = 0.1;
+}
 
 export interface HitOptions {
   /** where the blow comes from, for back attacks and guards */
@@ -188,7 +205,7 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     addFlow(FLOW.perHit);
     countHit();
   }
-  e.flash = 0.1;
+  flashFoe(e, fromHero, !!o.dot);
   e.guardHits = 0;
   if (o.melee && fromHero) sfx.strike(FOE_MATERIAL[e.type] ?? "flesh", !!o.heavy || !!o.finisher, crit);
   // a skill's own hit is quiet and never drawn big, so a crowd of them does not drown out the hero's own
