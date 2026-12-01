@@ -169,7 +169,7 @@ Fronts (`FRONTS`):
 | 0% (0:00) | West | one side |
 | 15% (0:45) | West, East | one open at a time, swapping every 5% (15 s), announced 4 s ahead |
 | 35% (1:45) | West, East, Sky | two open at a time, swapping every 4.2% (12.5 s) |
-| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges and takes 60% of the packs; a surge waits while the field is full |
+| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges, sends a pack at once and takes 60% of the packs after it; a surge waits while the field is full |
 
 Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from ..." banner, and the side's edge mark blinks pink before it opens and glows red while it is open.
 The banners name the sides in short: "Foes from the West", "Next from the West and the East", "Next from the West, the East and the Sky", and "Foes from every side" when all four are open or coming.
