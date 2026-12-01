@@ -27,7 +27,7 @@ export const CROWD_TOUGHNESS: readonly (readonly [level: number, times: number])
 
 export const HERO_DPS_AT_LEVEL_1 = 30;
 
-export const TIME_TO_KILL = { elite: 20, mini: 170, boss: 150 } as const;
+export const TIME_TO_KILL = { elite: 20, mini: 128, boss: 150 } as const;
 
 export const FOE_HIT = 10;
 

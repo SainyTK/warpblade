@@ -130,7 +130,8 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 150 HP, plus 15% per stage tier above the first (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The crystal stands at the center with 187 HP, plus 15% per stage tier above the first (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
@@ -246,7 +247,7 @@ A well-planned build faces about the same difficulty as before, and a random bui
   Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 45, x5.8 at 55, x0.97 at 80 and x0.36 at 99: crowd clearing jumps around level 50 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
-- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 170, boss 150) x the stage's HP multiplier.
+- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 128, boss 150) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
 - Damage = `1 + 0.015 x (level - 1)` (x2.47 at 99) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
@@ -321,6 +322,7 @@ Full runs of the Sunlit Ruins from the stage screen, game time:
 | 5 | final curve | 3.5 min | 5.4 min | 25 s | 11.5 min | 95 s | 22.6 min |
 
 After run 5 the mini boss time to kill was doubled (85 to 170) for a 45 to 60 s fight.
+The five-minute stage cut it from 170 to 128 in 0.16.2, so a mini boss felled on pace falls before the boss call.
 The bot never dodges and cannot die, so a player is slower in every column; the targets (about 25 minutes, a 45 to 60 s mini boss, a 2 to 3 min boss) are set against the bot at about 0.8 of a player's time.
 The runs vary a lot with the cards the bot is dealt (compare runs 2 and 3, same tuning): a build that stacks one element snowballs.
 A Storm Marsh run (tier 2) on the run 2 curve took 5.7 min to level 15 and 5.4 min more to the mini boss.
