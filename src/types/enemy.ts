@@ -79,6 +79,8 @@ export interface Enemy {
   /** how long the hero has been on the side it is not facing */
   turn: number;
   flash: number;
+  /** game time of the last flash from a hit that is not the hero's own blow */
+  skillFlashAt: number;
   struck: HitWeight;
   frozen: number;
   burn: number;

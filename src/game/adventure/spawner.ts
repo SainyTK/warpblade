@@ -78,6 +78,7 @@ function openFront(run: Defense, index: number): void {
   fronts.next = null;
   fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
   fronts.surging = null;
+  fronts.surgeOwed = false;
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
   showBanner(`Foes from ${sidesText(fronts.open)}`, SIDE_BANNER, "threat");
   sfx.surge();
@@ -102,6 +103,7 @@ function surgeFronts(run: Defense, front: Front): void {
   if (run.elapsed < fronts.surgeAt) return;
   if (fieldFull(run)) return;
   fronts.surging = run.random.pick(front.sides);
+  fronts.surgeOwed = true;
   fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
   showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER, "threat");
   sfx.surge();
@@ -204,24 +206,36 @@ function pourSwarm(run: Defense, swarm: Swarm, dt: number): void {
   sendPack(run, side, size, xp, SWARM.rungsBack);
 }
 
+function sendTimedPack(run: Defense, side: DefenseSide): void {
+  const size = packSizeFor(run, side);
+  const fighting = run.bigFoes.some((entry) => entry.kind !== "elite");
+  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (fighting ? BIG_FIGHT_PACE : 1));
+  run.packIn = interval;
+  if (fieldFull(run)) return;
+  const until = Math.max(run.xpPaidTo, run.elapsed + interval);
+  const xp = bandXp(levelAtSecond(run.xpPaidTo), levelAtSecond(until));
+  run.xpPaidTo = until;
+  sendPack(run, side, size, xp);
+}
+
+function sendSurgePack(run: Defense): boolean {
+  const { surging, surgeOwed } = run.fronts;
+  if (!surgeOwed || !surging) return false;
+  run.fronts.surgeOwed = false;
+  sendTimedPack(run, surging);
+  return true;
+}
+
 export function updateSpawns(run: Defense, dt: number): void {
   if (!run.swarm && shareAt(run.elapsed) >= SWARM.at) tearOpen(run);
+  if (sendSurgePack(run)) return;
   if (run.swarm && run.swarm !== "poured") {
     pourSwarm(run, run.swarm, dt);
     return;
   }
   run.packIn -= dt;
   if (run.packIn > 0) return;
-  const side = packSide(run);
-  const size = packSizeFor(run, side);
-  const fighting = run.bigFoes.some((entry) => entry.kind !== "elite");
-  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (fighting ? BIG_FIGHT_PACE : 1));
-  run.packIn = interval;
-  if (fieldFull(run)) return;
-  const until = run.elapsed + interval;
-  const xp = bandXp(levelAtSecond(run.xpPaidTo), levelAtSecond(until));
-  run.xpPaidTo = until;
-  sendPack(run, side, size, xp);
+  sendTimedPack(run, packSide(run));
 }
 
 export const openSides = (): readonly DefenseSide[] => defense?.fronts.open ?? [];

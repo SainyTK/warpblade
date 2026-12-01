@@ -48,6 +48,7 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     face: -1,
     turn: 0,
     flash: 0,
+    skillFlashAt: Number.NEGATIVE_INFINITY,
     struck: "light",
     frozen: 0,
     burn: 0,

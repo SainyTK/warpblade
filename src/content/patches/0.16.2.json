@@ -1,0 +1,205 @@
+{
+  "version": "0.16.2",
+  "kind": "small",
+  "date": "2026-12-02",
+  "title": "The mini boss stretch",
+  "tagline": "Mini bosses have a quarter less HP and the crystal a quarter more, so the mini boss fight fits before the boss arrives. Surge banners always bring foes, foes keep their colours under constant skill hits, and the crystal bar is back to full length.",
+  "intro": "The mini boss arrives at 1:30 and the boss at 3:45, but the mini boss was built for a 170 s fight, so beating it on pace pushed the boss back and left you very little time with it. This patch cuts the mini boss to fit that window and gives the crystal more HP to last through it. The crystal still falls if foes are left alone, and in our tests it still often falls before the boss arrives, so we will keep working on this stretch. The rest of the patch makes the screen tell the truth: a surging side now sends foes the moment its banner shows, burns and skill hits no longer turn foes white for seconds at a time, and the crystal bar gets back the length the gem took from it in 0.16.1.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "The crystal",
+          "tag": "buff",
+          "summary": "The crystal has about a quarter more HP, so it holds a little longer while you fight the mini boss.",
+          "context": "After 0.16.1, five of nine heroes still lost the crystal 50 to 55 s after the mini boss arrived. The crystal's wear, the share of each blow it takes and the pack pace during big fights all moved as far as one patch allows in 0.16.1, so HP was the remaining lever. At 187 HP the crystal is still fragile, and every foe that reaches it still matters.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Crystal HP in a tier 1 stage",
+              "before": "150",
+              "after": "187"
+            },
+            {
+              "kind": "stat",
+              "label": "Crystal HP in tiers 1 to 5",
+              "before": "150, 173, 195, 218 and 240",
+              "after": "187, 215, 243, 271 and 299"
+            },
+            {
+              "kind": "note",
+              "text": "Wear from nearby foes, the share of a blow that lands on the crystal and the limit of one strike a second per foe are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "In our skilled bot runs in the Sunlit Ruins, the crystal lasted 1.2 to 5.2 s longer for seven heroes and 33 s longer for Cerise, and fell 4.2 s sooner for Zafir."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: in our test runs the crystal still often falls between the mini boss and the boss, mostly from foes wearing it down while the hero is away fighting."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "crystal-watch.png",
+            "alt": "Sunlit Ruins at 3:12 while Kael fights the Bramble Tusk mini boss. At the top of the screen, under the clock, the crystal gem sits just left of a full-length crystal bar that is a little over half full.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Mini bosses",
+          "tag": "nerf",
+          "summary": "Every mini boss has about a quarter less HP, so a fight on pace ends before the boss is due.",
+          "context": "The boss waits until the mini boss fight is over, and the window between them is 135 s. A mini boss built for 170 s pushed the boss back to about 4:20, left only 40 s to fight it, and spent its last 80 s enraged and hitting the crystal. At 128 s the fight fits the window, and the enraged stretch is about half as long.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Designed time to fell a mini boss",
+              "before": "170 s",
+              "after": "128 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Bramble Tusk HP at level 37",
+              "before": "59,209",
+              "after": "44,581"
+            },
+            {
+              "kind": "note",
+              "text": "Every stage's mini boss loses the same share of its HP. Elites and bosses are unchanged, and so are the mini boss's attacks and enrage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Hit flash",
+          "tag": "adjusted",
+          "summary": "Foes and bosses keep their own colours under constant burns and skill hits, and your own blows are the ones that flash.",
+          "context": "Every hit flashed a foe white, including each burn tick and each skill that strikes on its own. In heavy late fights a foe never left its flash, so large foes and bosses read as pale shapes for seconds at a time.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Burns and other damage over time",
+              "before": "Flash the foe white on every tick",
+              "after": "Never flash the foe"
+            },
+            {
+              "kind": "stat",
+              "label": "Hits from skills that strike on their own, summons and Resonance",
+              "before": "Flash the foe white on every hit",
+              "after": "Flash a foe at most once every 0.3 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Share of frames the Abyss Sovereign is drawn flashing, with Kael on a full skill build",
+              "before": "61 percent",
+              "after": "24 percent"
+            },
+            {
+              "kind": "note",
+              "text": "Your own attacks, abilities and ultimate flash a foe on every hit as before, with the same recoil and squash, and guard flashes are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: a frozen foe still shows a pale ice tint between blows."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "hit-flash-after.png",
+            "alt": "In the Abyss Citadel, Kael on a full skill build fights the Abyss Sovereign. Between Kael's blows, the boss shows its own steel armour, crown, outline and raised sword through the skill hits.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "The crystal bar",
+          "tag": "fix",
+          "summary": "The crystal bar under the clock is back to its full length beside the gem, which is easier to read on a phone.",
+          "context": "The crystal gem added in 0.16.1 took its space out of the bar, so the bar became 11 to 22 percent shorter, and shortest on a phone, where reading it matters most.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Bar length at 1280 by 720",
+              "before": "133 px",
+              "after": "150 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Bar length on a phone held upright (390 by 844)",
+              "before": "60 px",
+              "after": "77 px"
+            },
+            {
+              "kind": "note",
+              "text": "The gem, the red low warning and the white outline when struck are unchanged, and the bar stays centred under the clock."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "crystal-watch-phone.png",
+            "alt": "The Sunlit Ruins mini boss fight on a portrait phone screen. Below the HUD, the clock reads 3:12, and under it the crystal gem sits beside a crystal bar that is a little over half full and touches no other HUD element.",
+            "width": 320,
+            "height": 476
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Surge banners during the boss fight",
+          "tag": "fix",
+          "summary": "When a side surges, it sends a pack of foes as soon as its banner shows.",
+          "context": "Packs come at 0.4 pace while the boss stands, so one pack could take longer than the 10 s a surge lasts, and a banner such as 'West surges' could name a side that sent nothing. A warning for a threat that never comes teaches you to ignore warnings. This was a known issue in 0.16.1.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "First foes from a surging side",
+              "before": "With the side's next timed pack, which could come after the surge ended",
+              "after": "A pack of the usual size at once, arriving within about half a second of the banner"
+            },
+            {
+              "kind": "note",
+              "text": "After that first pack, the surging side still takes 60 percent of the packs, and surge timing, pack sizes, experience and the swarm are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "In our tests, all 19 surges in the Sunlit Ruins and Cinder Foundry, 12 of them during the boss fight, brought foes from the named side within 0.16 to 0.52 s."
+            }
+          ]
+        },
+        {
+          "name": "README",
+          "tag": "fix",
+          "summary": "The README's stage explanation reads in the right order again.",
+          "context": "The sentence about the crystal bar sat between the foes and 'They turn on a hero who comes close', so 'They' seemed to mean the clock and the bar.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The crystal bar sentence now comes after the sentences about foes, so 'They' points to the foes."
+            },
+            {
+              "kind": "note",
+              "text": "The design notes now give the crystal's 187 HP, the mini boss's 128 s, the hit flash rule and the first surge pack."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

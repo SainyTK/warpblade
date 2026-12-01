@@ -29,6 +29,7 @@ export interface Fronts {
   turnAt: number;
   surging: DefenseSide | null;
   surgeAt: number;
+  surgeOwed: boolean;
 }
 
 export type DefenseEnd = "held" | "shattered";
@@ -103,7 +104,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     end: null,
     endIn: 0,
     crystal: freshCrystal(stage, field.center),
-    fronts: { index: -1, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0 },
+    fronts: { index: -1, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0, surgeOwed: false },
     packIn: 0,
     xpPaidTo: 0,
     sideFoes: { west: 0, east: 0, sky: 0, below: 0 },
