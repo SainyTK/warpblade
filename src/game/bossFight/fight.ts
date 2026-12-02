@@ -14,6 +14,7 @@ import type { BossCard, BossMoment, BossProfile } from "../../types/bossFight";
 import type { Enemy, EnemyState } from "../../types/enemy";
 import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
+import { kindOf } from "../enemies/kinds";
 import { game, rng } from "../state";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
 import { burst, callAdds, deflect, finaleFlash, roar, shiftBlast, telegraph } from "./moments";
@@ -137,6 +138,13 @@ function press(f: BossFight, boss: Enemy, dt: number): void {
 function sign(f: BossFight, boss: Enemy, dt: number): void {
   const signature = f.profile.signature;
   if (!signature || boss.stun > 0) return;
+  if (kindOf(boss.type).holdsSignature?.(boss)) {
+    if (f.charging > 0) {
+      f.charging = 0;
+      f.signatureIn = 0;
+    }
+    return;
+  }
   if (f.charging > 0) {
     f.charging -= dt;
     if (f.charging > 0) return;

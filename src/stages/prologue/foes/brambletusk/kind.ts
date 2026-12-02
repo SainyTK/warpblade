@@ -4,7 +4,7 @@ import { DAY_COLORS } from "../../../../game/enemies/day/colors";
 import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { TUSK_LOOK } from "./constants";
 import { drawBrambleTusk } from "./draw";
-import { steadyTusk, trotting, tuskTakes, updateBrambleTusk } from "./moves";
+import { steadyTusk, stumbling, trotting, tuskTakes, updateBrambleTusk } from "./moves";
 
 export const brambletusk: EnemyKind = {
   flies: false,
@@ -20,6 +20,7 @@ export const brambletusk: EnemyKind = {
   guarding: trotting,
   takes: tuskTakes,
   steady: steadyTusk,
+  holdsSignature: stumbling,
   orbs: 4,
   heartChance: 0.3,
 };

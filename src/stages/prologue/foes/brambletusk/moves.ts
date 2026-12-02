@@ -22,6 +22,9 @@ export const steadyTusk = (e: Enemy): boolean => e.state === "wind" || e.state =
 
 export const tuskTakes = (e: Enemy, dmg: number): number => (tangled(e) ? dmg * TUSK.tangleTaken : dmg);
 
+export const stumbling = (e: Enemy): boolean =>
+  e.state === "recover" && (e.n === TUSK_REST.skid || e.n === TUSK_REST.tangle || e.n === TUSK_REST.wrench);
+
 export const trotting = (e: Enemy): boolean => e.state === "walk";
 
 function backOff(e: Enemy, dt: number): boolean {
