@@ -5,7 +5,7 @@ import { foeSees } from "../../../../game/enemies/awareness";
 import { DAY_SPARKS } from "../../../../game/enemies/day/colors";
 import { facesHero, turnToHero } from "../../../../game/enemies/facing";
 import { besiegingFoe } from "../../../../game/foeTarget";
-import { fxRng, hero, particles } from "../../../../game/state";
+import { fxRng, game, hero, particles } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
 import { approach } from "../../../../utils/math";
@@ -21,9 +21,6 @@ export const tangled = (e: Enemy): boolean => e.state === "recover" && e.n === T
 export const steadyTusk = (e: Enemy): boolean => e.state === "wind" || e.state === "lunge";
 
 export const tuskTakes = (e: Enemy, dmg: number): number => (tangled(e) ? dmg * TUSK.tangleTaken : dmg);
-
-export const stumbling = (e: Enemy): boolean =>
-  e.state === "recover" && (e.n === TUSK_REST.skid || e.n === TUSK_REST.tangle || e.n === TUSK_REST.wrench);
 
 export const trotting = (e: Enemy): boolean => e.state === "walk";
 
@@ -48,11 +45,14 @@ function backOff(e: Enemy, dt: number): boolean {
 function prowl(e: Enemy, dt: number): void {
   if (backOff(e, dt)) return;
   turnToHero(e, dt);
+  const memory = tuskMemory(e);
   const rearing = bossCharging(e) > 0;
+  if (memory.rearing && !rearing) memory.calmUntil = game.t + TUSK.afterVolley;
+  memory.rearing = rearing;
   const gap = Math.abs(hero.x - e.x);
   const moving = (!foeSees(e) || gap > TUSK.stand) && e.halt <= 0 && !rearing;
   e.vx = approach(e.vx, moving ? e.face * TUSK.pace : 0, 200 * dt);
-  if (rearing || hero.state === "dead" || !foeSees(e)) return;
+  if (rearing || game.t < memory.calmUntil || hero.state === "dead" || !foeSees(e)) return;
   if (e.cd <= 0 && facesHero(e) && gap < TUSK.chargeRange) startGore(e, 0);
   else if (hookReady(e)) startHook(e);
 }

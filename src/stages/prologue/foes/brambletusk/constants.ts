@@ -29,6 +29,7 @@ export const TUSK = {
   hookCooldown: 1.4,
   hookAfter: 0.6,
   tangleTaken: 1.5,
+  afterVolley: 1,
 } as const;
 
 export const TUSK_TRAMPLE = { share: 0.3, push: 140, lift: -170, leaves: 4 } as const;

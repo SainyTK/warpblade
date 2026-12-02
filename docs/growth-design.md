@@ -302,7 +302,7 @@ When it besieges the crystal it trots back for a run-up first, so its charge tra
 From phase 2 a missed charge turns and charges back once before the tangle.
 The charge tramples minions in its path for 30% of their HP and throws them aside.
 Close in front of a hero it hooks with its tusks, never twice without a charge between, and its signature move is the Bramble Volley of 5 thorns (7 from phase 2).
-The Volley waits while it skids, stands tangled or wrenches free, and its telegraph starts again once it walks.
+The Volley comes only while it walks: it waits through every other move, and its telegraph starts again once it walks.
 
 | Stage | Mini boss | Built from | Moves |
 | --- | --- | --- | --- |
