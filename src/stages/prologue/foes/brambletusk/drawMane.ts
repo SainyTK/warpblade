@@ -49,7 +49,7 @@ function tendril(s: SpriteCanvas, f: BodyFrame, p: TuskPose, i: number): Pt {
   const ty = y - Math.cos(angle) * len * raise;
   const [ax, ay] = f.at(x, y);
   const [bx, by] = f.at(tx, ty);
-  s.taper(ax, ay, bx, by, 1.5, 0.4, B[1], i % 2 ? 0.6 : -0.6);
+  s.taper(ax, ay, bx, by, 1.1, 0.3, B[1], i % 2 ? 1.4 : -1.2);
   return [bx, by];
 }
 
@@ -58,12 +58,13 @@ function thornsOn(s: SpriteCanvas, f: BodyFrame, p: TuskPose, tips: readonly Pt[
   MANE.forEach(([x], i) => {
     const [ax, ay] = f.at(x, backTop(x) + 1.5);
     const [bx, by] = tips[i];
-    for (const u of [0.35, 0.65]) {
+    for (const u of [0.3, 0.55, 0.8]) {
       const px = ax + (bx - ax) * u;
       const py = ay + (by - ay) * u;
-      const side = (i + (u > 0.5 ? 1 : 0)) % 2 ? 1 : -1;
-      s.set(px + side, py - 0.5, DC.thornShade);
-      s.set(px + side * 1.5, py - 1, tip);
+      const side = (i + Math.round(u * 4)) % 2 ? 1 : -1;
+      s.set(px + side, py, DC.thornShade);
+      s.set(px + side * 1.5, py - 0.5, DC.thorn);
+      s.set(px + side * 2, py - 1, tip);
     }
     s.set(bx, by, DC.brambleLit);
     if (i % 3 === 1) {
@@ -89,21 +90,19 @@ export function drawSnares(s: SpriteCanvas, f: BodyFrame, p: TuskPose, time: num
   const apexes: Pt[] = [];
   s.begin();
   for (const x of SNARES) {
-    const ground: Pt = [x + 6 + p.lean, -0.5];
+    const low = f.at(x + 4, -12);
     const apex = f.at(x, backTop(x) - 2.5);
-    const far = f.at(x - 5, backTop(x - 5) + 5);
-    s.taper(ground[0], ground[1], apex[0], apex[1], 1.2, 0.9, B[2], -2);
-    s.taper(apex[0], apex[1], far[0], far[1], 0.9, 0.5, B[2], -1);
+    const far = f.at(x - 4.5, backTop(x - 4.5) + 4);
+    s.taper(low[0], low[1], apex[0], apex[1], 1, 0.8, B[2], -1.5);
+    s.taper(apex[0], apex[1], far[0], far[1], 0.8, 0.4, B[2], -1);
     apexes.push(apex);
   }
   s.shadeEdges(B[2], DC.brambleLit, B[0]);
   s.commit();
   s.begin();
-  SNARES.forEach((x, i) => {
-    const [ax, ay] = apexes[i];
+  apexes.forEach(([ax, ay], i) => {
     s.set(ax - 1, ay - 1, DC.thorn);
     s.set(ax + 1.5, ay + 2, DC.thornTip);
-    s.set(x + 5 + p.lean, -4, DC.thorn);
     s.set(ax, ay, (Math.floor(time * 6) + i) % 2 ? hot : DC.crackHot);
   });
   s.commit(false);

@@ -13,6 +13,14 @@ const MASSES: readonly (readonly [number, number, number])[] = [
   [6, -16, 10.5],
 ];
 
+const BELLY: readonly Pt[] = [
+  [-13, -9],
+  [-7, -8],
+  [-1, -8],
+  [5, -8.5],
+  [10, -9.5],
+];
+
 const HUMP: readonly (readonly [number, number, number])[] = [
   [-5, -19, 6],
   [6, -20.5, 6.5],
@@ -50,15 +58,20 @@ function hide(s: SpriteCanvas, f: BodyFrame, p: TuskPose): void {
     const [cx, cy] = f.at(x, y);
     s.dot(cx, cy, r + (i === 0 ? 0 : p.breath), H[1]);
   });
+  for (const [x, y] of BELLY) {
+    const [cx, cy] = f.at(x, y);
+    s.dot(cx, cy, 2, H[0]);
+  }
   s.shadeEdges(H[1], H[2], H[0], 3);
   for (const [x, y, r] of HUMP) {
     const [cx, cy] = f.at(x, y);
     s.dot(cx, cy, r, H[2]);
   }
   s.shadeEdges(H[2], DC.hideLit, H[2]);
-  const [bx0, by0] = f.at(-12, -6.5);
-  const [bx1, by1] = f.at(10, -7);
-  s.stroke(bx0, by0, bx1, by1, 0.8, H[0]);
+  for (let x = -16; x <= 12; x += 3) {
+    const [ax, ay] = f.at(x + grain(x, 3) * 1.5, -16 + grain(3, x) * 4);
+    s.hairline(ax, ay, ax - 2, ay + 1.5, H[0]);
+  }
   for (let y = -25; y <= -6; y += 1.5)
     for (let x = -20; x <= 15; x += 1.5) {
       const jx = x + grain(x, y) * 0.8;

@@ -5,7 +5,7 @@ import { DAY_SPARKS } from "../../../../game/enemies/day/colors";
 import { enemyBox } from "../../../../game/enemies/enemy";
 import { besiegingFoe } from "../../../../game/foeTarget";
 import { hurtHero } from "../../../../game/hurtHero";
-import { fxRng, hero, particles, rng } from "../../../../game/state";
+import { fxRng, game, hero, particles, rng } from "../../../../game/state";
 import { boxHit, dust, heroBox, shake } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
@@ -51,6 +51,7 @@ export function windGore(e: Enemy, dt: number): void {
   if (e.st < wind) return;
   memory.struck.clear();
   memory.trampled.clear();
+  memory.aimed = (hero.x - e.x) * e.face > 0;
   Object.assign(e, { state: "lunge", st: 0, ax: e.x, vx: e.face * TUSK.speed });
   sfx.lunge();
   dust(e.x - e.face * 10, GROUND, 6, -e.face);
@@ -79,6 +80,7 @@ function missed(e: Enemy, edge: boolean): void {
   const memory = tuskMemory(e);
   if (edge) {
     memory.edge = true;
+    memory.tangledAt = game.t;
     Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.tangle, vx: -e.face * 30 });
     shake(0.3, 3);
     sfx.block();
@@ -91,6 +93,8 @@ function missed(e: Enemy, edge: boolean): void {
 
 const atEdge = (e: Enemy): boolean =>
   (e.face < 0 && e.x <= stageLeft() + TUSK.edge) || (e.face > 0 && e.x >= stageRight() - TUSK.edge);
+
+const overshot = (e: Enemy): boolean => tuskMemory(e).aimed && (e.x - hero.x) * e.face > TUSK.overshoot;
 
 export function chargeGore(e: Enemy, ts: number): void {
   if (e.pinned > 0) {
@@ -110,7 +114,7 @@ export function chargeGore(e: Enemy, ts: number): void {
     return;
   }
   if (atEdge(e)) missed(e, true);
-  else if (Math.abs(e.x - e.ax) >= TUSK.reach) missed(e, false);
+  else if (Math.abs(e.x - e.ax) >= TUSK.reach || overshot(e)) missed(e, false);
 }
 
 function wrenchFree(e: Enemy): void {
@@ -150,7 +154,8 @@ export function restGore(e: Enemy, dt: number): void {
       startGore(e, 1);
       return;
     }
+    memory.tangledAt = game.t;
     Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.tangle });
-  } else if (e.n === TUSK_REST.tangle && e.st >= tangleTime(e)) wrenchFree(e);
+  } else if (e.n === TUSK_REST.tangle && game.t - tuskMemory(e).tangledAt >= tangleTime(e)) wrenchFree(e);
   else if (e.n === TUSK_REST.wrench && e.st >= TUSK.wrench) walkOn(e);
 }

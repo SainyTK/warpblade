@@ -8,6 +8,7 @@ export const TUSK = {
   paws: 3,
   speed: 230,
   reach: 220,
+  overshoot: 36,
   edge: 16,
   blown: 0.5,
   skid: 0.25,

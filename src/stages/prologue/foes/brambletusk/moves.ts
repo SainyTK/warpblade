@@ -15,7 +15,7 @@ import { tuskMemory } from "./memory";
 
 export const raging = (e: Enemy): boolean => e.hp / e.max <= TUSK_LOOK.rageAt;
 
-export const tangled = (e: Enemy): boolean => e.state === "recover" && e.n === TUSK_REST.tangle;
+export const tangled = (e: Enemy): boolean => e.state === "recover" && e.n === TUSK_REST.tangle && e.stun <= 0;
 
 export const steadyTusk = (e: Enemy): boolean => e.state === "wind" || e.state === "lunge";
 

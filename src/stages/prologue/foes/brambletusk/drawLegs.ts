@@ -56,8 +56,8 @@ function leg(s: SpriteCanvas, f: BodyFrame, p: TuskPose, l: Leg, near: boolean):
   const ky = (hy + fy) / 2 - 0.5;
   const base = near ? H[2] : H[0];
   s.begin();
-  s.taper(hx, hy, kx, ky, l.front ? 2.8 : 3.3, 2, base);
-  s.taper(kx, ky, fx, fy - 1.5, 1.9, 1.4, base);
+  s.taper(hx, hy, kx, ky, l.front ? 2.5 : 3, 1.7, base);
+  s.taper(kx, ky, fx, fy - 1.5, 1.6, 1.25, base);
   s.shadeEdges(base, near ? DC.hideLit : H[1], near ? H[1] : DC.hideDeep, 2);
   s.commit();
   hoof(s, fx, fy, near);

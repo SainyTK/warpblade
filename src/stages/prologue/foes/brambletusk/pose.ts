@@ -63,7 +63,7 @@ const HIND_PIVOT = [-12, -6] as const;
 const FRONT_PIVOT = [18, -2] as const;
 const TANGLE_PITCH = 0.2;
 const TANGLE_HEAD = 0.42;
-const REAR_PITCH = -0.42;
+const REAR_PITCH = -0.3;
 
 function rest(): void {
   Object.assign(pose, {
