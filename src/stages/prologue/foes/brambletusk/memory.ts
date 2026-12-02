@@ -4,6 +4,7 @@ export interface TuskMemory {
   hookCd: number;
   hooked: boolean;
   chain: number;
+  backing: boolean;
   aimed: boolean;
   edge: boolean;
   tangledAt: number;
@@ -20,6 +21,7 @@ export function tuskMemory(e: Enemy): TuskMemory {
     hookCd: 0,
     hooked: false,
     chain: 0,
+    backing: false,
     aimed: false,
     edge: false,
     tangledAt: 0,

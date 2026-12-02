@@ -4,12 +4,13 @@ import { bossCharging } from "../../../../game/bossFight";
 import { foeSees } from "../../../../game/enemies/awareness";
 import { DAY_SPARKS } from "../../../../game/enemies/day/colors";
 import { facesHero, turnToHero } from "../../../../game/enemies/facing";
+import { besiegingFoe } from "../../../../game/foeTarget";
 import { fxRng, hero, particles } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
 import { approach } from "../../../../utils/math";
 import { TUSK, TUSK_LOOK, TUSK_MOVE, TUSK_REST } from "./constants";
-import { chargeGore, restGore, startGore, windGore } from "./gore";
+import { atFieldEdge, chargeGore, restGore, startGore, windGore } from "./gore";
 import { hookReady, restHook, startHook, swingHook, windHook } from "./hook";
 import { tuskMemory } from "./memory";
 
@@ -23,7 +24,26 @@ export const tuskTakes = (e: Enemy, dmg: number): number => (tangled(e) ? dmg * 
 
 export const trotting = (e: Enemy): boolean => e.state === "walk";
 
+function backOff(e: Enemy, dt: number): boolean {
+  const memory = tuskMemory(e);
+  const gap = Math.abs(hero.x - e.x);
+  if (besiegingFoe() !== e || e.cd > 0 || (!memory.backing && gap >= TUSK.runUp)) {
+    memory.backing = false;
+    return false;
+  }
+  if (gap >= TUSK.runUp || atFieldEdge(e)) {
+    memory.backing = false;
+    e.face = Math.sign(hero.x - e.x) || e.face;
+    return false;
+  }
+  memory.backing = true;
+  e.face = -(Math.sign(hero.x - e.x) || e.face);
+  e.vx = approach(e.vx, e.face * TUSK.pace, 200 * dt);
+  return true;
+}
+
 function prowl(e: Enemy, dt: number): void {
+  if (backOff(e, dt)) return;
   turnToHero(e, dt);
   const rearing = bossCharging(e) > 0;
   const gap = Math.abs(hero.x - e.x);

@@ -2,6 +2,7 @@ export const TUSK = {
   pace: 38,
   stand: 22,
   chargeRange: 170,
+  runUp: 110,
   wind: 0.8,
   turnWind: 0.4,
   flash: 0.25,

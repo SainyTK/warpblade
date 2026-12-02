@@ -57,16 +57,19 @@ export function windGore(e: Enemy, dt: number): void {
   dust(e.x - e.face * 10, GROUND, 6, -e.face);
 }
 
-function goreHeroes(e: Enemy): boolean {
+type Gore = "none" | "hero" | "crystal";
+
+function goreTargets(e: Enemy): Gore {
   const struck = tuskMemory(e).struck;
-  let landed = false;
+  let landed: Gore = "none";
   eachStanding(() => {
-    if (landed || struck.has(heroSlot()) || !boxHit(enemyBox(e), heroBox())) return;
+    if (landed !== "none" || struck.has(heroSlot()) || !boxHit(enemyBox(e), heroBox())) return;
     struck.add(heroSlot());
     const before = hero.hp;
     const crystal = besiegingFoe() === e;
     hurtHero(TUSK_HITS.gore * e.power, e.x - e.face * 20);
-    landed = crystal || hero.hp < before;
+    if (crystal) landed = "crystal";
+    else if (hero.hp < before) landed = "hero";
   });
   return landed;
 }
@@ -76,9 +79,9 @@ function blown(e: Enemy): void {
   shake(0.25, 3);
 }
 
-function missed(e: Enemy, edge: boolean): void {
+function endCharge(e: Enemy, crashed: boolean): void {
   const memory = tuskMemory(e);
-  if (edge) {
+  if (crashed) {
     memory.edge = true;
     memory.tangledAt = game.t;
     Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.tangle, vx: -e.face * 30 });
@@ -91,14 +94,14 @@ function missed(e: Enemy, edge: boolean): void {
   chips(e, TUSK_LOOK.skidChips, 60);
 }
 
-const atEdge = (e: Enemy): boolean =>
+export const atFieldEdge = (e: Enemy): boolean =>
   (e.face < 0 && e.x <= stageLeft() + TUSK.edge) || (e.face > 0 && e.x >= stageRight() - TUSK.edge);
 
 const overshot = (e: Enemy): boolean => tuskMemory(e).aimed && (e.x - hero.x) * e.face > TUSK.overshoot;
 
 export function chargeGore(e: Enemy, ts: number): void {
   if (e.pinned > 0) {
-    missed(e, false);
+    endCharge(e, false);
     return;
   }
   e.vx = e.face * TUSK.speed;
@@ -109,12 +112,17 @@ export function chargeGore(e: Enemy, ts: number): void {
     });
   if (fxRng.chance(0.25 * ts)) dust(e.x - e.face * 16, GROUND, 1, -e.face);
   trampleCrossed(e);
-  if (goreHeroes(e)) {
+  const gore = goreTargets(e);
+  if (gore === "hero") {
     blown(e);
     return;
   }
-  if (atEdge(e)) missed(e, true);
-  else if (Math.abs(e.x - e.ax) >= TUSK.reach || overshot(e)) missed(e, false);
+  if (gore === "crystal") {
+    endCharge(e, true);
+    return;
+  }
+  if (atFieldEdge(e)) endCharge(e, true);
+  else if (Math.abs(e.x - e.ax) >= TUSK.reach || overshot(e)) endCharge(e, false);
 }
 
 function wrenchFree(e: Enemy): void {

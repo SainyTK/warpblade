@@ -296,10 +296,12 @@ A mini boss is one of its stage's own foes, or a foe of its own, drawn with its 
 The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
 It has no contact damage.
 Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
-A charge that misses, because the hero dodged through or jumped it, leaves it tangled for 2.4 s (2.8 s against the field's edge), taking 1.5 times the damage.
+A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.5 times the damage.
+A charge into the field's edge or the crystal crashes and tangles it for 2.8 s; the crystal takes the blow.
+When it besieges the crystal it trots back for a run-up first, so its charge tramples the foes around the crystal.
 From phase 2 a missed charge turns and charges back once before the tangle.
 The charge tramples minions in its path for 30% of their HP and throws them aside.
-Close in front it hooks with its tusks, never twice without a charge between, and its signature move is the Bramble Volley of 5 thorns (7 from phase 2).
+Close in front of a hero it hooks with its tusks, never twice without a charge between, and its signature move is the Bramble Volley of 5 thorns (7 from phase 2).
 
 | Stage | Mini boss | Built from | Moves |
 | --- | --- | --- | --- |

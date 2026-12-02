@@ -2,6 +2,7 @@ import { GROUND } from "../../../../constants/stage";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { createSlash } from "../../../../game/effects/slash";
 import { DAY_COLORS } from "../../../../game/enemies/day/colors";
+import { besiegingFoe } from "../../../../game/foeTarget";
 import { hurtHero } from "../../../../game/hurtHero";
 import { game, hero } from "../../../../game/state";
 import { boxHit, heroBox } from "../../../../game/world";
@@ -16,6 +17,7 @@ import { hookWindTime } from "./timing";
 const HOOK_RAMP = [DAY_COLORS.thornShade, DAY_COLORS.tuskShade, DAY_COLORS.tusk, DAY_COLORS.thornTip];
 
 export function hookReady(e: Enemy): boolean {
+  if (besiegingFoe() === e) return false;
   const memory = tuskMemory(e);
   const ahead = (hero.x - e.x) * e.face;
   return (
