@@ -2,7 +2,6 @@ import { GROUND } from "../../../../constants/stage";
 import { stageLeft, stageRight } from "../../../../game/adventure";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { DAY_SPARKS } from "../../../../game/enemies/day/colors";
-import { enemyBox } from "../../../../game/enemies/enemy";
 import { besiegingFoe } from "../../../../game/foeTarget";
 import { hurtHero } from "../../../../game/hurtHero";
 import { fxRng, game, hero, particles, rng } from "../../../../game/state";
@@ -10,6 +9,7 @@ import { boxHit, dust, heroBox, shake } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
+import type { Box } from "../../../../types/world";
 import { approach } from "../../../../utils/math";
 import { TUSK, TUSK_HITS, TUSK_LOOK, TUSK_MOVE, TUSK_REST } from "./constants";
 import { tuskMemory } from "./memory";
@@ -59,11 +59,16 @@ export function windGore(e: Enemy, dt: number): void {
 
 type Gore = "none" | "hero" | "crystal";
 
+function goreBox(e: Enemy): Box {
+  const tip = e.x + e.face * TUSK.goreReach;
+  return [Math.min(e.x, tip), GROUND - 26, Math.max(e.x, tip), GROUND];
+}
+
 function goreTargets(e: Enemy): Gore {
   const struck = tuskMemory(e).struck;
   let landed: Gore = "none";
   eachStanding(() => {
-    if (landed !== "none" || struck.has(heroSlot()) || !boxHit(enemyBox(e), heroBox())) return;
+    if (landed !== "none" || struck.has(heroSlot()) || !boxHit(goreBox(e), heroBox())) return;
     struck.add(heroSlot());
     const before = hero.hp;
     const crystal = besiegingFoe() === e;

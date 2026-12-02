@@ -18,6 +18,7 @@ export const TUSK = {
   wrench: 0.2,
   rest: [1, 1.6],
   front: 20,
+  goreReach: 24,
   hookRange: 40,
   hookHeight: 34,
   hookWind: 0.45,
