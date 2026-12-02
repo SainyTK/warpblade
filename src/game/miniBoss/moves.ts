@@ -1,4 +1,5 @@
 import { MINI_MOVES } from "../../constants/miniBoss";
+import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
 import type { MiniBossDef, MiniMove } from "../../types/campaign";
 import type { Enemy } from "../../types/enemy";
@@ -7,9 +8,11 @@ import { createRift } from "../effects/rift";
 import { lightLook } from "../enemies/abyss/strikeLook";
 import { createVoidPillar } from "../enemies/abyss/voidPillar";
 import { createVoidSpikes } from "../enemies/abyss/voidSpikes";
+import { createThorn } from "../enemies/day/thorn";
+import { enemyBox } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { game, hero, rng } from "../state";
-import { shake } from "../world";
+import { dust, shake } from "../world";
 
 const raging = (e: Enemy): boolean => e.phase > 1;
 
@@ -49,7 +52,22 @@ function call(def: MiniBossDef, e: Enemy): void {
   sfx.surge();
 }
 
-const MOVES: Readonly<Record<MiniMove, (def: MiniBossDef, e: Enemy) => void>> = { pillars, spikes, call };
+function thorns(_def: MiniBossDef, e: Enemy): void {
+  const m = MINI_MOVES.thorns;
+  const n = raging(e) ? m.enraged : m.count;
+  const [, top] = enemyBox(e);
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? e.face : -e.face;
+    const reach = m.near + ((m.far - m.near) * i) / (n - 1);
+    const x = clampStageX(e.x + side * reach, 10);
+    game.fx.push(createThorn(e.x + side * 4, top - 4, x, i * m.beat, m.hit * e.power));
+  }
+  dust(e.x, GROUND, 6);
+  shake(0.15, 1.5);
+  sfx.swingHeavy(0.6);
+}
+
+const MOVES: Readonly<Record<MiniMove, (def: MiniBossDef, e: Enemy) => void>> = { pillars, spikes, call, thorns };
 
 export function castMiniMove(def: MiniBossDef, e: Enemy, count: number): void {
   const move = def.moves[count % def.moves.length];

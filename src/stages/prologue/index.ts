@@ -22,10 +22,10 @@ export const prologue: StageDef = {
   mini: {
     name: "Bramble Tusk",
     epithet: "Eldest of the Thornbacks",
-    base: "thornback",
+    base: "brambletusk",
     light: 0xff7a5a,
     power: 1,
-    moves: ["spikes", "call"],
+    moves: ["thorns"],
     adds: ["thornback", "moth"],
   },
   twist: { name: "Kind Sun", text: "Foes hit softer.", foeDamage: 0.6 },

@@ -1,0 +1,63 @@
+import { GROUND } from "../../../../constants/stage";
+import { clampStageX } from "../../../../game/adventure";
+import { bossCharging } from "../../../../game/bossFight";
+import { foeSees } from "../../../../game/enemies/awareness";
+import { DAY_SPARKS } from "../../../../game/enemies/day/colors";
+import { facesHero, turnToHero } from "../../../../game/enemies/facing";
+import { fxRng, hero, particles } from "../../../../game/state";
+import type { Enemy } from "../../../../types/enemy";
+import { PK } from "../../../../types/particle";
+import { approach } from "../../../../utils/math";
+import { TUSK, TUSK_LOOK, TUSK_MOVE, TUSK_REST } from "./constants";
+import { chargeGore, restGore, startGore, windGore } from "./gore";
+import { hookReady, restHook, startHook, swingHook, windHook } from "./hook";
+import { tuskMemory } from "./memory";
+
+export const raging = (e: Enemy): boolean => e.hp / e.max <= TUSK_LOOK.rageAt;
+
+export const tangled = (e: Enemy): boolean => e.state === "recover" && e.n === TUSK_REST.tangle;
+
+export const steadyTusk = (e: Enemy): boolean => e.state === "wind" || e.state === "lunge";
+
+export const tuskTakes = (e: Enemy, dmg: number): number => (tangled(e) ? dmg * TUSK.tangleTaken : dmg);
+
+export const trotting = (e: Enemy): boolean => e.state === "walk";
+
+function prowl(e: Enemy, dt: number): void {
+  turnToHero(e, dt);
+  const rearing = bossCharging(e) > 0;
+  const gap = Math.abs(hero.x - e.x);
+  const moving = (!foeSees(e) || gap > TUSK.stand) && e.halt <= 0 && !rearing;
+  e.vx = approach(e.vx, moving ? e.face * TUSK.pace : 0, 200 * dt);
+  if (rearing || hero.state === "dead" || !foeSees(e)) return;
+  if (e.cd <= 0 && facesHero(e) && gap < TUSK.chargeRange) startGore(e, 0);
+  else if (hookReady(e)) startHook(e);
+}
+
+function embers(e: Enemy, ts: number): void {
+  const rate = TUSK_LOOK.emberChance * (raging(e) ? 2 : 1);
+  if (fxRng.chance(rate * ts))
+    particles.spawn(PK.EMBER, e.x + fxRng.range(-12, 12), e.y - fxRng.range(8, 24), 0, -10, fxRng.range(0.4, 0.8), {
+      sparks: DAY_SPARKS.rift,
+    });
+}
+
+function act(e: Enemy, dt: number, ts: number): void {
+  if (e.state === "walk") prowl(e, dt);
+  else if (e.state === "wind" && e.n === TUSK_MOVE.hook) windHook(e, dt);
+  else if (e.state === "wind") windGore(e, dt);
+  else if (e.state === "lunge") chargeGore(e, ts);
+  else if (e.state === "swipe") swingHook(e);
+  else if (e.state === "recover" && e.n === TUSK_REST.hook) restHook(e, dt);
+  else if (e.state === "recover") restGore(e, dt);
+  else Object.assign(e, { state: "walk", st: 0, n: 0 });
+}
+
+export function updateBrambleTusk(e: Enemy, dt: number, ts: number): void {
+  const memory = tuskMemory(e);
+  memory.hookCd = Math.max(0, memory.hookCd - dt);
+  act(e, dt, ts);
+  e.x = clampStageX(e.x + e.vx * dt, 14);
+  e.y = GROUND;
+  embers(e, ts);
+}

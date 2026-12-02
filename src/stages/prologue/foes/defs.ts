@@ -10,4 +10,5 @@ export const PROLOGUE_DEFS = {
   ivygargoyle: { rank: "minion", hp: 50, xp: 22, weight: 0.5, launchable: true, name: "Ivy Gargoyle" },
   rootcaller: { rank: "minion", hp: 80, xp: 26, weight: 0.6, launchable: true, name: "Rootcaller" },
   sunbasilisk: { rank: "minion", hp: 120, xp: 30, weight: 0.9, launchable: false, name: "Sunscale Basilisk" },
+  brambletusk: { rank: "mini", hp: 400, xp: 120, weight: 0.95, launchable: false, name: "Bramble Tusk" },
 } satisfies Record<PrologueFoe, EnemyDef>;
