@@ -291,11 +291,19 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 - Crowd control shortens on repeat: each new stun, freeze, hold or pin lasts x0.6 per earlier one, and one is forgotten every 8 s (`CONTROL_RESIST`). Stagger breaks count.
 - Enrage timer: a mini boss enrages after 90 s and a boss after 240 s: x2.4 haste and x1.5 damage. The HUD shows the time left in the last 30 s.
 
-A mini boss is one of its stage's own foes, drawn with its art inside a ring in its own light, with a name, an epithet card, the boss bar and two telegraphed moves it casts every 6.5 s (4.5 s from phase 2): a floor ring and light flare for 0.75 s, then pillars of light onto the hero, a row of floor spikes both ways, or a call of two or three adds (`src/game/miniBoss/`).
+A mini boss is one of its stage's own foes, or a foe of its own, drawn with its art inside a ring in its own light, with a name, an epithet card, the boss bar and telegraphed moves it casts every 6.5 s (4.5 s from phase 2): a floor ring and light flare for 0.75 s, then pillars of light onto the hero, a row of floor spikes both ways, a call of two or three adds, or a fan of thorns to both sides (`src/game/miniBoss/`).
+
+The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
+It has no contact damage.
+Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
+A charge that misses, because the hero dodged through or jumped it, leaves it tangled for 2.4 s (2.8 s against the field's edge), taking 1.5 times the damage.
+From phase 2 a missed charge turns and charges back once before the tangle.
+The charge tramples minions in its path for 30% of their HP and throws them aside.
+Close in front it hooks with its tusks, never twice without a charge between, and its signature move is the Bramble Volley of 5 thorns (7 from phase 2).
 
 | Stage | Mini boss | Built from | Moves |
 | --- | --- | --- | --- |
-| Sunlit Ruins | Bramble Tusk | Thornback | spikes, call |
+| Sunlit Ruins | Bramble Tusk | its own foe | thorns |
 | Storm Marsh | The Mire King | Mire Toad | spikes, call |
 | Cinder Foundry | Forge Marshal | Forgeguard | pillars, spikes |
 | Frostglass Caverns | Rime Oracle | Cryomancer | pillars, call |
