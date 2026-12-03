@@ -50,6 +50,7 @@ export function windGore(e: Enemy, dt: number): void {
   if (e.pinned > 0) e.st = Math.min(e.st, wind * 0.9);
   if (e.st < wind) return;
   memory.struck.clear();
+  memory.cleared.clear();
   memory.trampled.clear();
   memory.aimed = (hero.x - e.x) * e.face > 0;
   Object.assign(e, { state: "lunge", st: 0, ax: e.x, vx: e.face * TUSK.speed });
@@ -61,14 +62,20 @@ type Gore = "none" | "hero" | "crystal";
 
 function goreBox(e: Enemy): Box {
   const tip = e.x + e.face * TUSK.goreReach;
-  return [Math.min(e.x, tip), GROUND - 26, Math.max(e.x, tip), GROUND];
+  return [Math.min(e.x, tip), GROUND - TUSK.goreHeight, Math.max(e.x, tip), GROUND];
 }
 
+const tipPassed = (e: Enemy): boolean => (e.x + e.face * TUSK.goreReach - hero.x) * e.face > 0;
+
 function goreTargets(e: Enemy): Gore {
-  const struck = tuskMemory(e).struck;
+  const { struck, cleared } = tuskMemory(e);
   let landed: Gore = "none";
   eachStanding(() => {
-    if (landed !== "none" || struck.has(heroSlot()) || !boxHit(goreBox(e), heroBox())) return;
+    if (landed !== "none" || struck.has(heroSlot()) || cleared.has(heroSlot())) return;
+    if (!boxHit(goreBox(e), heroBox())) {
+      if (tipPassed(e)) cleared.add(heroSlot());
+      return;
+    }
     struck.add(heroSlot());
     const before = hero.hp;
     const crystal = besiegingFoe() === e;

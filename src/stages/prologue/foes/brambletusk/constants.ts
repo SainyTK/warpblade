@@ -19,6 +19,7 @@ export const TUSK = {
   rest: [1, 1.6],
   front: 20,
   goreReach: 24,
+  goreHeight: 14,
   hookRange: 40,
   hookHeight: 34,
   hookWind: 0.45,
