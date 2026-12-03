@@ -1,0 +1,367 @@
+{
+  "version": "0.17.0",
+  "kind": "big",
+  "date": "2026-12-03",
+  "title": "The Bramble Tusk",
+  "tagline": "The Sunlit Ruins' mini boss is now a boss of its own: a huge bramble boar that paws the ground, then charges. Dodge through it or jump it and it stands tangled in its own mane, taking 1.5 times the damage.",
+  "intro": "Until now every stage's mini boss was one of the stage's own foes inside a ring, and standing in front of it and pressing attack worked as well as anything else. The Sunlit Ruins is the first stage everyone meets, so its mini boss goes first. The Bramble Tusk is a new foe with its own art and its own moves, and every hit it lands comes after a tell you can read. Watch for the three paws, get through the charge with a dodge or a jump, and you get a short window to hit it hard. Its charge also flattens the smaller foes in its way, so leading it through a crowd near the crystal can help you. Frozen bosses also keep their own colours now, with a lighter touch of ice.",
+  "highlights": [
+    {
+      "title": "Eldest of the Thornbacks",
+      "text": "At 1:30 a rift opens and the Bramble Tusk steps out: a bramble boar about twice the size of a Thornback, with long tusks, a tall mane of thorns and a violet crack down its flank. It no longer hurts you when you walk into it. Every attack it makes starts with a tell.",
+      "media": {
+        "kind": "image",
+        "file": "bramble-tusk-arrives.png",
+        "alt": "Kael stands in the Sunlit Ruins as the huge Bramble Tusk, a bramble-maned boar with long tusks and a violet crack down its flank, appears on the left under the title card Bramble Tusk, Eldest of the Thornbacks.",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "Gore Charge",
+      "text": "The Tusk lowers its head and paws the ground three times, its tusks flash, and it charges up to 220 px. Stand in front of it and you take the hit and get tossed. Dodge through it or jump it and it runs past you and skids to a stop.",
+      "media": {
+        "kind": "video",
+        "file": "bramble-tusk-gore-dodge.mp4",
+        "poster": "bramble-tusk-gore-dodge.png",
+        "alt": "The Bramble Tusk paws the ground and charges at Kael, Kael dodges straight through it with a Perfect, and the Tusk skids past and digs its tusks into the ground, tangled.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Tangled",
+      "text": "A charge that misses leaves the Tusk with its tusks in the dirt and its mane snagged in brambles for 2.4 s. Everything you hit it with in that time does 1.5 times the damage. Below 70 percent HP it turns and charges back once before it tangles, so be ready to dodge twice.",
+      "media": {
+        "kind": "video",
+        "file": "bramble-tusk-tangled.mp4",
+        "poster": "bramble-tusk-tangled.png",
+        "alt": "Kael runs up to the tangled Bramble Tusk, its rear raised and mane snagged in brambles, and lands a string of slashes with back-hit damage numbers until it wrenches free and walks off.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Tusk Breaker",
+      "text": "A new achievement in the Foes group: slay the Bramble Tusk 3 times for 40 coins.",
+      "media": {
+        "kind": "image",
+        "file": "tusk-breaker.png",
+        "alt": "The Achievements screen's Foes group with the new Tusk Breaker row selected: Slay the Bramble Tusk 3 times, 0 of 3, worth 40 coins.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Bramble Tusk",
+          "tag": "new",
+          "summary": "The Sunlit Ruins' mini boss is now its own foe, bigger and faster, and it never hurts you just for touching it.",
+          "context": "The old Bramble Tusk was a Thornback with a ring around it, and it hurt anyone who walked into it with no warning. We wanted a fight where reading the boss and moving well pays off, and that starts with every hit having a tell.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Built from",
+              "before": "A Thornback at mini boss strength",
+              "after": "Its own foe, a bramble boar about twice a Thornback's size"
+            },
+            {
+              "kind": "stat",
+              "label": "Hit box",
+              "before": "24 by 18 px",
+              "after": "40 by 26 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Walk speed",
+              "before": "26 px/s",
+              "after": "38 px/s"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage when you touch it while it walks",
+              "before": "6",
+              "after": "None"
+            },
+            {
+              "kind": "stat",
+              "label": "Moves",
+              "before": "Charge, plus the shared spikes and call",
+              "after": "Gore Charge, Tusk Hook and the Bramble Volley"
+            },
+            {
+              "kind": "stat",
+              "label": "MP orbs when it falls",
+              "before": "2",
+              "after": "4"
+            },
+            {
+              "kind": "note",
+              "text": "Its HP, the 1:30 arrival, the three phases, the stagger bar, the enrage timer and its 10 coins are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Below 70 percent HP the crack in its flank widens and glows, and below 35 percent its eyes burn and it sheds embers twice as often."
+            },
+            {
+              "kind": "note",
+              "text": "Damage numbers in these notes are base values, before the stage's foe strength and the Kind Sun twist."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "bramble-tusk-arrives.png",
+            "alt": "Kael stands in the Sunlit Ruins as the huge Bramble Tusk, a bramble-maned boar with long tusks and a violet crack down its flank, appears on the left under the title card Bramble Tusk, Eldest of the Thornbacks.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Bramble Tusk: Gore Charge",
+          "tag": "new",
+          "summary": "A longer, clearer wind-up and a faster, harder charge that only hits what is in front of its tusks.",
+          "context": "The charge is the heart of the fight, so it needs a tell you can learn and a real cost when you ignore it. A hero who dodges through it during the wind-up ends up behind the Tusk, and the charge now leaves them alone.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Wind-up",
+              "before": "0.7 s",
+              "after": "0.8 s, with three paws and a tusk flash in the last 0.25 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Starts when a hero is within",
+              "before": "130 px",
+              "after": "170 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Speed",
+              "before": "165 px/s",
+              "after": "230 px/s"
+            },
+            {
+              "kind": "stat",
+              "label": "Length",
+              "before": "140 px",
+              "after": "Up to 220 px, ending 36 px past the hero it aimed at"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage",
+              "before": "15",
+              "after": "22, and the hero is tossed"
+            },
+            {
+              "kind": "stat",
+              "label": "Who it hits",
+              "before": "Anyone its body touches",
+              "after": "Heroes up to 24 px ahead of it"
+            },
+            {
+              "kind": "stat",
+              "label": "After it hits a hero",
+              "before": "Stands winded for 0.95 s",
+              "after": "Stops, recovers for 0.5 s and walks on, with no tangle"
+            },
+            {
+              "kind": "note",
+              "text": "It cannot be knocked down or stunned during the wind-up or the charge. A pin ends the charge at once and counts as a miss."
+            },
+            {
+              "kind": "note",
+              "text": "When it goes for the crystal, it trots back for a run-up first. A charge into the crystal or the field's edge crashes it, and the crystal takes the blow."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: jumping the charge only works with a held jump pressed while the Tusk is 45 to 65 px away. A dodge works from about 30 to 89 px."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "bramble-tusk-gore-dodge.mp4",
+            "poster": "bramble-tusk-gore-dodge.png",
+            "alt": "The Bramble Tusk paws the ground and charges at Kael, Kael dodges straight through it with a Perfect, and the Tusk skids past and digs its tusks into the ground, tangled.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Bramble Tusk: Tangled",
+          "tag": "new",
+          "summary": "Make it miss and it stands stuck in its own mane, taking 1.5 times the damage.",
+          "context": "Getting through the charge should feel like a win, and it should be the fastest way to bring the Tusk down. A hero who stands in front and mashes takes the hit and never gets this window.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "After a missed charge",
+              "before": "Stands winded for 0.95 s",
+              "after": "Skids for 0.25 s, then stands tangled for 2.4 s"
+            },
+            {
+              "kind": "stat",
+              "label": "After a crash into the field's edge or the crystal",
+              "before": "Stands winded for 0.95 s",
+              "after": "Stands tangled for 2.8 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage it takes while tangled",
+              "before": "1 times",
+              "after": "1.5 times"
+            },
+            {
+              "kind": "note",
+              "text": "Below 70 percent HP a missed charge is followed by a quick turn (0.4 s wind-up) and a second charge back. It tangles after the second one misses. A hit on either charge ends the chain with no tangle."
+            },
+            {
+              "kind": "note",
+              "text": "It wrenches free in 0.2 s with a ring of leaves and waits 1 to 1.6 s before its next charge."
+            },
+            {
+              "kind": "note",
+              "text": "Burns and other damage over time also get the 1.5 times bonus. Known issue: if its stagger bar breaks while it skids or is tangled, the stun replaces the tangle and the bonus is lost."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "bramble-tusk-tangled.mp4",
+            "poster": "bramble-tusk-tangled.png",
+            "alt": "Kael runs up to the tangled Bramble Tusk, its rear raised and mane snagged in brambles, and lands a string of slashes with back-hit damage numbers until it wrenches free and walks off.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Bramble Tusk: Trample",
+          "tag": "new",
+          "summary": "Smaller foes in the charge's path are thrown aside and lose a third of their HP.",
+          "context": "The crystal falls fast in this stretch of the stage. Leading the Tusk's charge through the pack around the crystal now thins it out, which gives you a new way to protect the crystal during the fight.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Minions in the charge's path",
+              "before": "Untouched",
+              "after": "Lose 30 percent of their max HP and are thrown along the charge"
+            },
+            {
+              "kind": "note",
+              "text": "Elites and big foes are not trampled, and each foe is trampled once per charge. Foes that fall to a trample drop their usual orbs."
+            }
+          ]
+        },
+        {
+          "name": "Bramble Tusk: Tusk Hook",
+          "tag": "new",
+          "summary": "Stay close in front of it between charges and it hooks you with its tusks after a short tell.",
+          "context": "Standing right at its face should not be the safe spot. The Hook has its own clear tell, and it never comes twice without a charge in between.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Close attack",
+              "before": "None",
+              "after": "Tusk Hook: a 0.45 s wind-up, then 16 damage in a 48 px arc in front"
+            },
+            {
+              "kind": "note",
+              "text": "The head draws back and down, and the tusks flash in the last 0.15 s. After the hook it holds its head high for 0.5 s. The Hook has a 1.4 s cooldown and only targets heroes."
+            }
+          ]
+        },
+        {
+          "name": "Bramble Tusk: Bramble Volley",
+          "tag": "new",
+          "summary": "Its signature move is now a fan of thorns thrown to both sides, which land in the floor.",
+          "context": "The shared spikes and call did not fit a boar. The Volley keeps the same ring telegraph and timing as other mini boss signatures, so you can see it coming.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Signature moves",
+              "before": "Spikes (5, or 7 from phase 2, for 14 damage) and a call of 2 or 3 adds",
+              "after": "Bramble Volley: 5 thorns (7 from phase 2) for 10 damage each"
+            },
+            {
+              "kind": "note",
+              "text": "It rears up and shakes its mane under the 0.75 s ring telegraph, then throws thorns 0.08 s apart that land 30 to 150 px away on both sides and stay in the ground for 0.6 s."
+            },
+            {
+              "kind": "note",
+              "text": "It casts the Volley every 6.5 s (4.5 s from phase 2), only while it walks, and waits 1 s after the thorns land before its next attack. The Volley is rare against a hero who keeps it charging."
+            },
+            {
+              "kind": "note",
+              "text": "Every other stage's mini boss keeps its moves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Tusk Breaker",
+          "tag": "new",
+          "summary": "A new achievement for felling the Bramble Tusk three times.",
+          "context": "The new fight deserves a goal of its own, next to Shepherd's End and Bog Breaker in the Foes group. Kill counts per foe were already saved, so any save works with it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Tusk Breaker",
+              "before": "None",
+              "after": "Slay the Bramble Tusk 3 times: 40 coins"
+            },
+            {
+              "kind": "stat",
+              "label": "Achievements",
+              "before": "42, paying 3,010 coins",
+              "after": "43, paying 3,050 coins"
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "tusk-breaker.png",
+            "alt": "The Achievements screen's Foes group with the new Tusk Breaker row selected: Slay the Bramble Tusk 3 times, 0 of 3, worth 40 coins.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Frozen bosses",
+          "tag": "fix",
+          "summary": "Mini bosses and bosses frozen by a frost build keep their own colours under a lighter touch of ice.",
+          "context": "Under a frost build the Abyss Sovereign turned pale blue-white for as long as it stayed frozen, which hid its armour. Frozen minions keep the stronger tint, so you can still tell at a glance which ones are frozen.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Ice tint on a frozen mini boss or boss",
+              "before": "Pale ice at 50 percent",
+              "after": "A softer ice shade at 25 percent"
+            },
+            {
+              "kind": "note",
+              "text": "Frozen minions are unchanged at 50 percent."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "frozen-sovereign-after.png",
+            "alt": "After the fix: the same frozen moment with a lighter ice tint, so the Abyss Sovereign's dark armor and blade stay readable.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

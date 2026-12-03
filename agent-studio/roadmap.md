@@ -7,11 +7,11 @@ Order inside a list is priority order.
 ## Next big patches
 
 Patch 0.11.0 set the roster at nine sword heroes (the charter's Roster section), and big patches keep the charter's three-day cadence.
-The next big patch is due on 3 December, since 0.16.0 shipped on 30 November.
-0.15.0 and 0.16.0 were both new-system headlines (both owner day work), so the next big patch should rotate to a hero rework, an effect rework or a new boss unless players or the owner ask otherwise.
-Class advancement round two stays first for the next new-system headline.
+The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
+0.17.0 was a new-boss headline, so the next big patch can be a new-system headline (class advancement round two first), a hero rework or an effect rework.
 
-- A foe record in the Codex: every foe and boss seen, with kills per foe from `TrackedStats.foes`. (Vampire Survivors collection, pillar 4)
+- Bespoke mini bosses for the other stages, one per new-boss headline, built on the Bramble Tusk's pattern: a readable main attack that a dodge or jump turns into a punish window. Cinder Foundry's Forge Marshal goes next, since the benchmark samples the foundry. (Grand Chase, pillars 1 and 5)
+- A foe record in the Codex: every foe and boss seen, including the Bramble Tusk, with kills per foe from `TrackedStats.foes`. (Vampire Survivors collection, pillar 4)
 - New system: class advancement round two. A second job for two more heroes, Cerise and Aldric suggested, since their parry and shield give a job room to change defence. Each gets its own look, 3rd blow and finisher, mark and ultimate addition, opened by defeating Oakheart with that hero. First in line for the next new-system headline. (Grand Chase, pillars 2 and 4)
 - Job choice in co-op rooms: the lobby and host session carry the job id beside the hero id; job state is already per seat. (pillar 4, feedback 10)
 - Co-op round two: player names, rejoining a run, a guest joining between waves, hit-stop that freezes only the striking hero and its foes, and client-side prediction for the guest's own hero. Per-player cameras shipped in 0.15.0. (pillars 1 and 4, feedback 10)
@@ -20,7 +20,10 @@ Class advancement round two stays first for the next new-system headline.
 
 ## Fun score
 
-0.16.2 scored 50.3 on the base and 50.3 on the patch; no dimension moved, with challenge at 30.9 and mastery at 13.
+0.17.0 scored 47.7 on the base and 49.5 on the patch; challenge rose from 19.1 to 26.6 (M2.2 Fair hits 0 to 100, M2.1 Boss clear rate 25 to 0), and mastery held at 13 with M6.1 at -0.41.
+
+- For the analyst and QA: the Tusk's tangle window is only visible to R6 and R2 if the evidence job films the prologue mini boss fight. Check that it does before trusting the rubric. In 0.17.0 all five R5 stills matched the base pixel for pixel, so no judge saw the Tusk. In 0.16.2 the skilled Kael bot never touched the old Tusk in 40 s (hits empty, hpLost 0) while the crystal fell, so M6.1 changes show mostly in the Brynn fights. (mastery and challenge, pillar 1)
+- For the owner: the skilled bot only targets the nearest foe and never moves to defend the crystal, so Kael loses the crystal before the boss arrives in every sampled fight. In 0.17.0 skilled Brynn removed about 71 percent of the Tusk's HP and lost the crystal while the mash bot cleared it. Ask whether the bot should weigh foes at the crystal (`agent-studio/playtest` belongs to the owner).
 
 - The five-minute stage's big foe fights after 0.16.2's mini boss kill time (170 to 128 s) and crystal HP (150 to 187), from the bossFights job (Kael and Brynn in the Sunlit Ruins and Cinder Foundry): M2.1 stays 1 of 8 on both builds, M2.4 still has no reading, and M6.1 rose from -0.087 to 0 with its score still at the floor of 1. The crystal held 2.1 to 3.4 s longer in the mini boss fights, and in 6 of 8 boss fights it shattered within 11.3 s of the boss arriving or before, on both builds. QA found a focused Kael fells the mini boss in about 22 s at level 37, so crystal wear while the hero is away limits the stretch, not mini boss HP. Siege chip, blow share, big fight pace, crystal HP and mini boss kill time have now all moved by the 25 percent step, so the next crystal or mini boss change waits three patches or for the owner. (challenge and mastery, pillar 1)
 - For the owner: the 170 s mini boss came from the road loop, where it gave a 45 to 60 s fight (`docs/growth-design.md` tuning record), and the five-minute stage gives it a 135 s window. 0.16.2's cut to 128 s fits the window; the owner may want to set the mini boss and boss kill times for the five-minute stage directly.
@@ -37,7 +40,12 @@ Class advancement round two stays first for the next new-system headline.
 
 - The touch Switch button's icon reads as an empty dark circle on the Controls screen and in a run (QA, 0.15.0). Next in line for a clarity small patch; look at the icon art in `src/ui/touch/buttonLook.ts` on a real phone layout first. (pillar 1)
 - Crystal pressure in the mini boss to boss stretch (QA, 0.16.2). In all nine skilled bot runs in the Sunlit Ruins the crystal still shatters 35 to 114 s after the mini boss arrives, before the boss call. A focused Kael fells the mini boss in about 22 s at level 37, so the crystal wear while the hero is away limits the fight, not mini boss HP. Crystal HP and mini boss kill time moved by the 25 percent step in 0.16.2, so look at a different lever, such as how foes pick the crystal over a nearby hero, or wait three patches. (challenge, pillar 1)
-- A frozen boss reads pale between blows (QA, 0.16.2). Under a frost build the Abyss Sovereign is drawn bluish-white while frozen (`tintAmount` 0.5 in `src/scene/drawActors.ts`), a separate cause from the hit flash 0.16.2 fixed (`?stage=citadel&section=4&level=85` with `evolve:k_volt,evolve:k_familiar,k_flame:8,k_frost:8,k_echo:8,k_static:8`). (pillars 1 and 5)
+- Jumping the Gore Charge (QA, 0.17.0). A held jump clears the Bramble Tusk's charge only when pressed with the Tusk 45 to 65 px away, about 0.09 s, and a tapped jump never does, against a dodge window of about 30 to 89 px. Lowering the gore box top while it charges would widen the window (`scratch/qa3/jump2.mts`). (mastery, pillar 1)
+- The tangle bonus and poise stuns (QA, 0.17.0). A stagger break that lands while the Tusk skids or stands tangled replaces the tangle, so the 1.5 times window is lost; burns and other damage over time also take the 1.5 times bonus. Decide whether both should stay. (mastery, pillar 1)
+- The Bramble Volley in skilled play (QA, 0.17.0). The Volley's timer runs only while the Tusk walks, so a hero who keeps it charging sees it about once in 49 s, against the planned every 6.5 s. (challenge, pillar 1)
+- Saya against the new Tusk (QA, 0.17.0). With the skilled bot her crystal falls at 147.7 s on 0.17.0 against 170.5 s on the base; the bot is deterministic, so this is one sample per build. Every other hero ends within about 8 s of the base or later. (challenge, pillar 1)
+- The Tusk's coins (QA, 0.17.0). It takes the mini boss rank's 10 coins, where the plan asked for 8. Keep 10 or add an entry in `src/constants/coins.ts`.
+- Trample attribution: check on the result screen that the Tusk's trample kills never show under the hero's Damage by source.
 - The crystal gem near the Flow multiplier at 640 by 360 (QA, 0.16.2). The wider crystal watch puts the gem about 4 px from the Flow multiplier text (x1.0), against 13 px on base. They do not touch, but it is tight. (clarity)
 - For the studio: the late fight repro URL (QA, 0.16.2). `?stage=citadel&section=7&level=85` is past the five-minute clock, so the run ends at once and no fight happens; use `section=4`, which reaches the boss, in plans and repro steps.
 - Packs after the swarm (QA, 0.16.0). The false surge banner is fixed in 0.16.1: a surge waits while the field is at its foe cap. Whether the fronts should send packs past the swarm waits for the next bossFights and stageRun readings. (clarity and challenge, pillar 1)
@@ -98,6 +106,7 @@ Class advancement round two stays first for the next new-system headline.
 
 Patches 0.4.0 to 0.10.0 each added a hero that carried no sword; patch 0.11.0 removed those heroes and the shared hooks only they used.
 
+- 0.17.0 The Bramble Tusk: the Sunlit Ruins' mini boss as its own boss with Gore Charge, the tangle punish window, trample, Tusk Hook and Bramble Volley, the shared thorns mini move, and the Tusk Breaker achievement; frozen big foes keep their colours (QA, 0.16.2).
 - 0.16.2 The mini boss stretch: mini boss kill time 170 to 128 s and crystal HP 150 to 187 (QA, 0.16.1); a surge sends its first pack from the named side at once (QA, 0.16.1); damage over time and skill procs no longer hold foes pale (QA, 0.15.0); the crystal bar back to full length beside the gem (QA, 0.16.1); README and growth design fixes.
 - 0.16.1 Crystal relief and clearer banners: crystal siege chip 1.5 to 1.125, blow share 35 to 26.25 percent and big fight pace 0.5 to 0.4 (QA, 0.16.0 bossFights); the false surge banner after the swarm (QA, 0.16.0); side order in two-side banners (QA, 0.16.0); a crystal gem on the crystal bar (judges, 0.16.0); README lines 171 and 290, `docs/multiplayer.md` rift surges and the `fitStage.ts` doc comment (QA, 0.15.0 and 0.16.0).
 - 0.16.0 Five Minutes to Hold: five-minute stages with the rift swarm at 3:30, fronts open after it, a win on the clock or the boss, a frailer crystal and boss HP brought back down; strategic picks at 26 levels with skills in four ranks and Mastery only from chests; chests that open without pausing; the Prism Knight on the drill engine with his own cut-in; all day work. Studio: banner priorities so the stage name and side warnings show, short side banners, and Sky and Below edge marks.
