@@ -134,7 +134,7 @@ The crystal stands at the center with 187 HP, plus 15% per stage tier above the 
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
-Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
+Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
 
@@ -177,6 +177,7 @@ Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/dra
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
 Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then "The rifts tear open", then threats (the stage name, sides, big foes, staggers, enrages, a fallen hero and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
 A higher priority replaces the banner showing at once, and an equal threat or build banner replaces it once it has shown for 1 s.
 Any other threat or build banner waits in a queue of at most 3, in order of priority, and a waiting banner older than 4 s is dropped, so a stale side warning never shows after the side has turned.
 A note never waits: it shows only when nothing else, or another note, is showing.
@@ -296,8 +297,10 @@ A mini boss is one of its stage's own foes, or a foe of its own, drawn with its 
 The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
 It has no contact damage.
 Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
-A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.5 times the damage.
+A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.75 times the damage from the hero's own blows and skills (damage over time gets no bonus).
 A charge into the field's edge or the crystal crashes and tangles it for 2.8 s; the crystal takes the blow.
+A stagger break during the skid or the tangle keeps it tangled until the stun or the tangle ends, whichever is later.
+A jump clears the charge once the tusks have passed under the hero; the gore box reaches 14 px up, the height of its lowered tusks.
 When it besieges the crystal it trots back for a run-up first, so its charge tramples the foes around the crystal.
 From phase 2 a missed charge turns and charges back once before the tangle.
 The charge tramples minions in its path for 30% of their HP and throws them aside.

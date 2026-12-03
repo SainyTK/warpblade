@@ -760,8 +760,17 @@ body[data-hud="inside"] .build-reserve {
 }
 .banner {
   position: absolute;
-  inset: 38% 0 auto 0;
+  top: 38%;
+  left: 50%;
+  translate: -50% 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - var(--art) * 16);
+  padding: calc(var(--art) * 2) calc(var(--art) * 6);
+  border-block: var(--art) solid color-mix(in srgb, var(--crystal) 60%, transparent);
+  background: color-mix(in srgb, var(--night) 80%, transparent);
   text-align: center;
+  text-wrap: balance;
   font-family: var(--display);
   font-size: clamp(16px, 4vw, 30px);
   text-shadow: 0 0 12px rgba(180, 168, 255, 0.6);

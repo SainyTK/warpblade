@@ -11,6 +11,7 @@ export interface TuskMemory {
   edge: boolean;
   tangledAt: number;
   struck: Set<number>;
+  cleared: Set<number>;
   trampled: Set<Enemy>;
 }
 
@@ -30,6 +31,7 @@ export function tuskMemory(e: Enemy): TuskMemory {
     edge: false,
     tangledAt: 0,
     struck: new Set(),
+    cleared: new Set(),
     trampled: new Set(),
   };
   memories.set(e, fresh);

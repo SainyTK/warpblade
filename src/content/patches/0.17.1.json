@@ -1,0 +1,180 @@
+{
+  "version": "0.17.1",
+  "kind": "small",
+  "date": "2026-12-04",
+  "title": "The tangle window",
+  "tagline": "Beating the Bramble Tusk's charge pays off more: a tapped jump now clears it, a stagger no longer ends the tangle, and your own blows on a tangled Tusk deal 1.75 times the damage. Minions near the crystal turn on you sooner, and banners sit on a dark plate the damage numbers cannot bury.",
+  "intro": "The Bramble Tusk is built around one skill test: get through its Gore Charge, then punish it while it stands tangled. In 0.17.0 that test did not pay enough, and in our tests a hero who stood and traded blows did as well as one who dodged. Worse, the hardest punish could fill its stagger bar, and the stun then took away the tangle and its bonus. This patch fixes that, raises the reward for your own blows, and lets a quick jump work as a second answer to the charge. It also draws the pack onto a hero who guards the crystal from a little further out, and puts every banner on a plate so you can read it in a busy fight.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Bramble Tusk: Tangled",
+          "tag": "adjusted",
+          "summary": "Your blows, abilities and ultimate hit a tangled Tusk harder, and the bonus now goes only to them.",
+          "context": "Dodging the charge and punishing the tangle should clearly beat standing in front of the Tusk and trading blows, and in 0.17.0 it did not. Keeping the bonus to your own presses makes the reward follow the punish you land.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Damage it takes while tangled from your blows, abilities and ultimate",
+              "before": "1.5 times",
+              "after": "1.75 times"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage it takes while tangled from burns, other damage over time and skills from level-up picks",
+              "before": "1.5 times",
+              "after": "1 times"
+            },
+            {
+              "kind": "note",
+              "text": "In our tests a heavy blow did 236 on average to a walking Tusk and 415 to a tangled one."
+            },
+            {
+              "kind": "note",
+              "text": "The tangle times are unchanged: 2.4 s after a missed charge and 2.8 s after a crash into the field's edge or the crystal."
+            }
+          ]
+        },
+        {
+          "name": "Minions near the crystal",
+          "tag": "adjusted",
+          "summary": "Minions heading for the crystal turn on you from a little further away, so standing guard by the crystal draws the pack to you.",
+          "context": "A player who fights beside the crystal should protect it. Crystal HP, the crystal's wear and the mini boss's HP have all moved as far as we allow for now, so this is the lever we had left for crystal pressure.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Distance at which a minion turns from the crystal to a standing hero",
+              "before": "70 px",
+              "after": "84 px"
+            },
+            {
+              "kind": "note",
+              "text": "Mini bosses (150 px) and bosses (200 px) are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "In our bot runs in the Sunlit Ruins, Zafir's crystal held for the full 3 minutes where it fell at 156 s before, and the other heroes lost it at about the same point as before."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Banners",
+          "tag": "fix",
+          "summary": "Every banner in a run, from the stage name to side warnings and 'Staggered', sits on a dark plate, so you can read it over a busy fight.",
+          "context": "Banners were drawn straight over the fight with only a soft glow, so stacks of damage numbers behind them read through the letters and could hide a warning you needed.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Behind the banner text",
+              "before": "Nothing, the letters sit straight on the fight",
+              "after": "A dark plate with a thin crystal line above and below"
+            },
+            {
+              "kind": "note",
+              "text": "On a narrow screen a long banner wraps to two lines, centred on the plate. The font, size, glow and fade are unchanged, and the plate hides with the banner."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: at 640 by 360, a long two-line warning such as 'Next from the North, the East, the West and the Sky' covers the skill icons and the charged skill gauge while it shows."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "banner-plate-after.png",
+            "alt": "During a busy fight at 1:04 in the Sunlit Ruins, the warning WEST SURGES sits on a dark plate with thin crystal lines above and below. Damage numbers from Kael's blows, including CRIT 411, rise behind it and the plate keeps the words clear.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Bramble Tusk: a stagger during the tangle",
+          "tag": "fix",
+          "summary": "Breaking the Tusk's stagger bar while it is tangled no longer ends the tangle, so your hardest punish keeps its window and its bonus.",
+          "context": "A charged blow or a finisher in the tangle is exactly what fills the stagger bar. Before, the stun replaced the tangle, the bonus switched off, and the Tusk walked away the moment the stun ended, so the player who punished hardest lost the most.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "When the stagger bar breaks while it skids or stands tangled",
+              "before": "The stun replaces the tangle, the bonus is lost, and it walks on when the stun ends",
+              "after": "It stays tangled, with the bonus, until the stun or the tangle ends, whichever is later"
+            },
+            {
+              "kind": "note",
+              "text": "A stagger during the skid turns into the full tangle when the stun ends. Below 70 percent HP, that skid no longer turns into the charge back."
+            },
+            {
+              "kind": "note",
+              "text": "It keeps its tangled pose through the stun, then wrenches free in 0.2 s and walks on as before. The 'Staggered' banner, the stagger bar and the shake still show."
+            },
+            {
+              "kind": "note",
+              "text": "The stun can run longer than its 2.6 s while the Tusk is slowed, so in our test fights a stagger in the tangle kept it tangled for 6.5 to 7.6 s."
+            }
+          ]
+        },
+        {
+          "name": "Bramble Tusk: jumping the Gore Charge",
+          "tag": "fix",
+          "summary": "A tapped jump now clears the Gore Charge, and a cleared charge skids into the same tangle a dodge gives you.",
+          "context": "A jump is the first thing most players try against a charging boar, and in 0.17.0 a tapped jump never worked. The charge's hit box reached higher than its lowered tusks, and a short jump came down onto it after the tusks had passed.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Height of the charge's hit box",
+              "before": "26 px above the floor",
+              "after": "14 px above the floor, the height of its lowered tusks"
+            },
+            {
+              "kind": "stat",
+              "label": "After the tusks pass under a hero without a hit",
+              "before": "The rest of the charge can still hit them",
+              "after": "That hero is safe for the rest of the charge"
+            },
+            {
+              "kind": "stat",
+              "label": "Gap at which a short tapped jump clears it, for Kael",
+              "before": "Never",
+              "after": "37 to 89 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Gap at which a held jump clears it, for Kael",
+              "before": "50 to 88 px",
+              "after": "37 to 119 px"
+            },
+            {
+              "kind": "note",
+              "text": "The charge's reach, damage and wind-up, the trample, and the Tusk Hook are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the quickest possible tap still lifts the hero too little to clear it. With a short tap the boar's back passes through the hero's legs, and a held jump reads more clearly as a jump over it."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "gore-charge-jump.mp4",
+            "poster": "gore-charge-jump.png",
+            "alt": "In the Sunlit Ruins the Bramble Tusk paws the ground on the left and charges at Kael with its tusks lowered. Kael taps jump, the boar runs under him without a hit, skids and digs its tusks into the ground, tangled. Kael turns and slashes its back, with BACK and CRIT damage numbers rising.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

@@ -16,11 +16,13 @@ import { tuskMemory } from "./memory";
 
 export const raging = (e: Enemy): boolean => e.hp / e.max <= TUSK_LOOK.rageAt;
 
-export const tangled = (e: Enemy): boolean => e.state === "recover" && e.n === TUSK_REST.tangle && e.stun <= 0;
+export const tangled = (e: Enemy): boolean =>
+  e.state === "recover" && (e.n === TUSK_REST.tangle || (e.n === TUSK_REST.skid && e.stun > 0));
 
 export const steadyTusk = (e: Enemy): boolean => e.state === "wind" || e.state === "lunge";
 
-export const tuskTakes = (e: Enemy, dmg: number): number => (tangled(e) ? dmg * TUSK.tangleTaken : dmg);
+export const tuskTakes = (e: Enemy, dmg: number, loud: boolean): number =>
+  loud && tangled(e) ? dmg * TUSK.tangleTaken : dmg;
 
 export const trotting = (e: Enemy): boolean => e.state === "walk";
 
