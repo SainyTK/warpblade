@@ -35,9 +35,9 @@ export const HIT_WEIGHTS: Readonly<Record<HitWeight, HitWeightFeel>> = {
   },
 };
 
-export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce: 8 } as const;
+export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce: 4 } as const;
 
-export const STAGE_PULSE = { radius: 96, strength: 0.2, life: 0.2, whiteRadius: 26, whiteStrength: 0.35 } as const;
+export const STAGE_PULSE = { radius: 72, strength: 0.16, life: 0.2, whiteRadius: 26, whiteStrength: 0.35 } as const;
 
 export const HIT_SPARK = {
   life: 0.12,

@@ -83,7 +83,7 @@ export function killEnemy(e: Enemy, source?: SourceId): void {
   const shine = lightShare(glow);
   if (shine > 0) lights.add(x, y, big ? 110 : 56 * Math.sqrt(share), S[4], glow * shine, big ? 0.9 : 0.5);
   if (share === 1 && shine > 0) lights.add(x, y, 18, WHITE, 0.8 * shine, 0.1);
-  for (let i = 0; i < (big ? 48 : many(16)); i++) {
+  for (let i = 0; i < (big ? KILL_BURST.motes.big : many(KILL_BURST.motes.minion)); i++) {
     const a = fxRng.range(0, TAU);
     const sp = fxRng.range(40, big ? 260 : 160);
     particles.spawn(PK.MOTE, x, y, Math.cos(a) * sp, Math.sin(a) * sp, fxRng.range(0.3, 0.7), {
@@ -91,7 +91,7 @@ export function killEnemy(e: Enemy, source?: SourceId): void {
       size: 0.8,
     });
   }
-  for (let i = 0; i < (big ? 18 : many(7)); i++)
+  for (let i = 0; i < (big ? KILL_BURST.smoke.big : many(KILL_BURST.smoke.minion)); i++)
     particles.spawn(
       PK.SMOKE,
       x + fxRng.range(-5, 5),
