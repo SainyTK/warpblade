@@ -3,9 +3,13 @@ import type { CueWord, DamageTag } from "../types/game";
 /** Damage numbers over the foes: how they merge, stack and stay readable when many hits land at once. */
 export const DAMAGE_NUMBERS = {
   /** hits on the same foe within this many seconds of a number popping add into it */
-  merge: 0.3,
+  merge: 0.45,
   /** at most this many numbers show at once; the oldest quiet one, then the oldest plain one, then the oldest gives way */
-  cap: 28,
+  cap: 14,
+  /** at most this many of them are a skill's quiet numbers, and at most `perFoe` sit over one foe; past either the
+   *  oldest such number gives way */
+  quietCap: 5,
+  perFoe: 3,
   /** a new number moves up past numbers this recent until it overlaps none, in steps, at most this many times */
   stackFresh: 0.4,
   stackStep: 5,
