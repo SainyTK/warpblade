@@ -157,6 +157,20 @@ function walkOn(e: Enemy): void {
 
 export const tangleTime = (e: Enemy): number => (tuskMemory(e).edge ? TUSK.edgeTangle : TUSK.tangle);
 
+export const tangleLeft = (e: Enemy): number => Math.max(e.stun, tuskMemory(e).tangledAt + tangleTime(e) - game.t);
+
+function snare(e: Enemy): void {
+  tuskMemory(e).tangledAt = game.t;
+  Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.tangle });
+}
+
+export function wakeTusk(e: Enemy): boolean {
+  if (e.state !== "recover" || (e.n !== TUSK_REST.skid && e.n !== TUSK_REST.tangle)) return false;
+  if (e.n === TUSK_REST.skid) snare(e);
+  e.st = Math.max(e.st, TUSK_LOOK.snare);
+  return true;
+}
+
 export function restGore(e: Enemy, dt: number): void {
   e.vx = approach(e.vx, 0, (e.n === TUSK_REST.skid ? 900 : 300) * dt);
   if (e.n === TUSK_REST.blown && e.st >= TUSK.blown) walkOn(e);
@@ -167,8 +181,7 @@ export function restGore(e: Enemy, dt: number): void {
       startGore(e, 1);
       return;
     }
-    memory.tangledAt = game.t;
-    Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.tangle });
-  } else if (e.n === TUSK_REST.tangle && game.t - tuskMemory(e).tangledAt >= tangleTime(e)) wrenchFree(e);
+    snare(e);
+  } else if (e.n === TUSK_REST.tangle && tangleLeft(e) <= 0) wrenchFree(e);
   else if (e.n === TUSK_REST.wrench && e.st >= TUSK.wrench) walkOn(e);
 }

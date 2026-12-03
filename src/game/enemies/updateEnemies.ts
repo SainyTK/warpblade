@@ -29,7 +29,7 @@ function updateStunned(e: Enemy, dt: number): boolean {
   e.stun -= dt;
   e.vx -= e.vx * 5 * dt;
   e.x += e.vx * dt;
-  if (e.stun <= 0) Object.assign(e, { state: kindOf(e.type).rest, st: 0, cd: 0.4 });
+  if (e.stun <= 0 && !kindOf(e.type).afterStun?.(e)) Object.assign(e, { state: kindOf(e.type).rest, st: 0, cd: 0.4 });
   return true;
 }
 

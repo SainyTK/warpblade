@@ -1,10 +1,10 @@
 import { bossCharging } from "../../../../game/bossFight";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
-import { TUSK, TUSK_MOVE, TUSK_REST } from "./constants";
-import { pawBeat, tangleTime } from "./gore";
+import { TUSK, TUSK_LOOK, TUSK_MOVE, TUSK_REST } from "./constants";
+import { pawBeat, tangleLeft } from "./gore";
 import { tuskMemory } from "./memory";
-import { raging } from "./moves";
+import { raging, tangled } from "./moves";
 import { goreWindTime, hookWindTime } from "./timing";
 
 export type TailMood = "wag" | "stiff" | "stream" | "limp";
@@ -152,6 +152,14 @@ function recoverPose(e: Enemy, time: number): void {
     pose.tail = "stiff";
     return;
   }
+  if (tangled(e)) {
+    tangleLean(1);
+    pose.tangle = (e.stun > 0 ? 1 : clamp(e.st / TUSK_LOOK.snare)) * clamp(tangleLeft(e) / TUSK_LOOK.unsnare);
+    pose.tail = "limp";
+    pose.maneShake = Math.sin(time * 9) * 0.3;
+    pose.headX = Math.sin(time * 5) * 0.4;
+    return;
+  }
   if (e.n === TUSK_REST.skid) {
     const k = clamp(e.st / TUSK.skid);
     pose.pivotX = FRONT_PIVOT[0];
@@ -160,15 +168,6 @@ function recoverPose(e: Enemy, time: number): void {
     pose.headTilt = 0.2 + 0.1 * k;
     pose.stride = -2;
     pose.tail = "stream";
-    return;
-  }
-  if (e.n === TUSK_REST.tangle) {
-    const left = tangleTime(e) - e.st;
-    tangleLean(1);
-    pose.tangle = clamp(e.st / 0.15) * clamp(left / 0.1);
-    pose.tail = "limp";
-    pose.maneShake = Math.sin(time * 9) * 0.3;
-    pose.headX = Math.sin(time * 5) * 0.4;
     return;
   }
   const k = 1 - clamp(e.st / TUSK.wrench);

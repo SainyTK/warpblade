@@ -29,7 +29,7 @@ export const TUSK = {
   hookRest: 0.5,
   hookCooldown: 1.4,
   hookAfter: 0.6,
-  tangleTaken: 1.5,
+  tangleTaken: 1.75,
   afterVolley: 1,
 } as const;
 
@@ -45,6 +45,8 @@ export const TUSK_LOOK = {
   rageAt: 0.35,
   emberChance: 0.06,
   glowRadius: 34,
+  snare: 0.15,
+  unsnare: 0.1,
   skidChips: 6,
   edgeChips: 8,
   wrenchLeaves: 6,
