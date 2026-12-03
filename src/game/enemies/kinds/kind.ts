@@ -41,6 +41,8 @@ export interface EnemyKind {
   takes?(e: Enemy, dmg: number, loud: boolean): number;
   /** true while nothing can knock it down: a stun that lands then is dropped */
   steady?(e: Enemy): boolean;
+  /** settles it as a stun wears off: true when it carried on with its own move; left out or false, it goes back to its rest state */
+  afterStun?(e: Enemy): boolean;
   /** true while a boss fight's signature move must wait: neither its telegraph starts nor its cast lands */
   holdsSignature?(e: Enemy): boolean;
   /** MP orbs it drops, when not the rank's usual count */
