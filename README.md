@@ -68,12 +68,13 @@ The clock sets how strong the foes are and how many come:
 
 Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.
 Warnings about sides and big foes always win over the level-up banner, and the stage name shows at the start of every stage.
+Every banner sits on a dark plate, so the damage numbers behind it never bury it.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
 While the mini boss or the boss stands, foes come at 0.4 of the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
-The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge.
+The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge; a stagger in the tangle keeps it tangled.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
 
