@@ -9,7 +9,6 @@ import { drawCracks, drawScorch, makeCracks, makeScorch, spawnAftermath } from "
 import { castFeel, castLights } from "./feel";
 import { drawMasteryMarks } from "./mastery";
 import { MOVING_SHAPES, SHAPE_LIFE, SHAPES } from "./shapes";
-import { threatVeil } from "./veil";
 
 const AFTERIMAGE_STEP = 0.07;
 const CRACK_LIFE = 1.6;
@@ -66,7 +65,7 @@ export function createSkillEffect(
     draw() {
       if (t < 0 || t > life) return;
       const u = t / life;
-      const fade = (1 - smooth(FADE_FROM, 1, u)) * threatVeil(at.x, at.y, extent, t);
+      const fade = 1 - smooth(FADE_FROM, 1, u);
       place(at.x, at.y, flip);
       for (let k = afterimages; k >= 1; k--) {
         const back = u - k * AFTERIMAGE_STEP;

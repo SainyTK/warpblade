@@ -1,16 +1,19 @@
-import { SKY_FLASH } from "../constants/effectLook";
+import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
 import { drawDrillOver } from "../drill";
 import { beginFrame, composite, setCameraX, setShake, setViewX } from "../engine/frame";
 import { drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/build/chests";
 import { coop, eachHero } from "../game/coopHooks";
+import { isFoeFx } from "../game/foeFx";
 import { shownKit } from "../game/hero/kits";
 import { drawSkills, drawSkillsBack } from "../game/skills/runtime";
 import { fxRng, game, hero, lights, particles } from "../game/state";
 import { settings } from "../store/settings";
+import type { Effect } from "../types/effect";
 import { adventureBackdrop } from "./adventureBackdrop";
 import { drawAdventureTerrain } from "./adventureTerrain";
+import { beginHeroLayer, drawFoeLayer, endHeroLayer } from "./calmLayer";
 import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
 import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbience";
 import { drawCoins } from "./drawCoins";
@@ -44,25 +47,32 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
     drawBossArenaBack();
   }
   const room = coop();
-  for (const f of game.fx) {
-    room?.owner(f);
-    f.drawBack?.();
-  }
+  const foeFx = game.fx.filter(isFoeFx);
+  const heroFx = foeFx.length ? game.fx.filter((f) => !isFoeFx(f)) : game.fx;
+  const drawFx = (list: readonly Effect[], back: boolean) => {
+    for (const f of list) {
+      room?.owner(f);
+      if (back) f.drawBack?.();
+      else f.draw();
+    }
+  };
+  drawFx(heroFx, true);
   particles.draw("back");
   drawSkillsBack();
+  if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, true));
   drawChests();
   drawShadows();
   eachHero(() => shownKit().drawFloor?.());
   drawEnemies();
   room?.drawUnderlay();
   eachHero(drawHeroLayer);
-  for (const f of game.fx) {
-    room?.owner(f);
-    f.draw();
-  }
+  beginHeroLayer();
+  drawFx(heroFx, false);
   drawSkills();
-  eachHero(() => hero.sword?.draw());
   particles.draw("front");
+  lights.draw();
+  endHeroLayer();
+  eachHero(() => hero.sword?.draw());
   drawPickups();
   drawCoins();
   drawXpOrbs();
@@ -72,15 +82,15 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawWeather();
   drawMist();
   setCameraX(cameraX);
-  lights.draw();
   if (!arena) drawBossArenaFront();
   drawNumbers();
+  if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
   if (!arena) eachHero(drawReviveCountdown);
   drawDrillOver(cameraX);
   eachHero(() => shownKit().drawOver?.());
   room?.drawOverlay();
   setCameraX(0);
   if (!arena) drawDefenseMarks(cameraX);
-  const bolt = game.flash > 0 ? game.flash / SKY_FLASH : 0;
-  composite(out, Math.min(1, bolt + sceneFlash()) * FLASH_STRENGTH);
+  const bolt = game.flash > 0 ? Math.min(1, game.flash / SKY_FLASH) * SKY_FLASH_LIGHT : 0;
+  composite(out, Math.min(FLASH_STRENGTH, bolt + sceneFlash() * FLASH_STRENGTH));
 }

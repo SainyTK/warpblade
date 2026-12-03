@@ -12,6 +12,7 @@ import { updateCoins } from "./coins";
 import { coop, eachHero } from "./coopHooks";
 import { updateEnemies } from "./enemies/updateEnemies";
 import { celebrateEvolutions } from "./evolve";
+import { asFoe, isFoeFx } from "./foeFx";
 import { keptPresses } from "./hero/keptPresses";
 import { updateHero } from "./hero/updateHero";
 import { updateHitCount } from "./hitCount";
@@ -67,7 +68,7 @@ function updateEffects(dt: number): void {
   const room = coop();
   const kept = running.filter((f) => {
     room?.owner(f);
-    return f.update(dt);
+    return isFoeFx(f) ? asFoe(() => f.update(dt)) : f.update(dt);
   });
   game.fx = kept.concat(game.fx);
 }
