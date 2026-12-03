@@ -41,6 +41,8 @@ export interface EnemyKind {
   takes?(e: Enemy, dmg: number, loud: boolean): number;
   /** true while nothing can knock it down: a stun that lands then is dropped */
   steady?(e: Enemy): boolean;
+  /** true while a boss fight's signature move must wait: neither its telegraph starts nor its cast lands */
+  holdsSignature?(e: Enemy): boolean;
   /** MP orbs it drops, when not the rank's usual count */
   orbs?: number;
   /** chance of a heal orb, when not the usual 6% */

@@ -6,4 +6,5 @@ export type PrologueFoe =
   | "ruinsentinel"
   | "ivygargoyle"
   | "rootcaller"
-  | "sunbasilisk";
+  | "sunbasilisk"
+  | "brambletusk";

@@ -1,6 +1,7 @@
 import type { EnemyKind } from "../../../game/enemies/kinds/kind";
 import { amberwasp } from "./amberwasp/kind";
 import { bat } from "./bat/kind";
+import { brambletusk } from "./brambletusk/kind";
 import type { PrologueFoe } from "./ids";
 import { ivygargoyle } from "./ivygargoyle/kind";
 import { rootcaller } from "./rootcaller/kind";
@@ -18,4 +19,5 @@ export const PROLOGUE_KINDS = {
   ivygargoyle,
   rootcaller,
   sunbasilisk,
+  brambletusk,
 } satisfies Record<PrologueFoe, EnemyKind>;

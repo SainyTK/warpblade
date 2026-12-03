@@ -58,7 +58,7 @@ export interface StageTwist {
   coins?: number;
 }
 
-export type MiniMove = "pillars" | "spikes" | "call";
+export type MiniMove = "pillars" | "spikes" | "call" | "thorns";
 
 export interface MiniBossDef {
   name: string;

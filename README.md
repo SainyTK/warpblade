@@ -73,6 +73,7 @@ The West sends crowds of weaker foes, the East fewer and tougher ones with more 
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
 While the mini boss or the boss stands, foes come at 0.4 of the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
+The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
 

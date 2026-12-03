@@ -113,6 +113,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     hiddenUntil: "wave-10",
   },
   {
+    id: "brambletusk",
+    name: "Tusk Breaker",
+    text: "Slay the Bramble Tusk 3 times.",
+    group: "Foes",
+    goal: { kind: "foeKills", foe: "brambletusk", need: 3 },
+    reward: 40,
+  },
+  {
     id: "warden",
     name: "Warden's End",
     text: "Slay the Rift Warden.",

@@ -53,6 +53,12 @@ export const REDUCED_SQUASH = 0.5;
 
 export const SQUASH_BY_RANK = { minion: 1, mini: 0.65, boss: 0.4 } as const;
 
+export const FROZEN_TINT_BY_RANK = {
+  minion: { shade: 4, amount: 0.5 },
+  mini: { shade: 3, amount: 0.25 },
+  boss: { shade: 3, amount: 0.25 },
+} as const;
+
 export const BIG_KILL = {
   stop: 0.09,
   bossStop: 0.14,

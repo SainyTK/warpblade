@@ -1,7 +1,7 @@
 import { STAGGER } from "../constants/combat";
 import { HP_BAR, MOTE_COLORS, STUN_STAR, STUN_STAR_DIM } from "../constants/effectColors";
 import { HERO_CANVAS } from "../constants/hero";
-import { HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
+import { FROZEN_TINT_BY_RANK, HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { ULT_LEVELS } from "../constants/ultimate";
@@ -124,10 +124,20 @@ export function drawEnemies(): void {
         : away * STAGGER.lean * clamp(e.stagger / STAGGER.leanEase);
     const at = e.x + tremble + recoil;
     const time = timeTint(e);
+    const frozen = FROZEN_TINT_BY_RANK[e.rank];
     const tint =
-      e.flash > 0 ? WHITE : e.frozen > 0 ? PAL.ice[4] : time.amount ? time.tint : e.chill > 0 ? PAL.ice[3] : 0;
+      e.flash > 0
+        ? WHITE
+        : e.frozen > 0
+          ? PAL.ice[frozen.shade]
+          : time.amount
+            ? time.tint
+            : e.chill > 0
+              ? PAL.ice[3]
+              : 0;
     const struck = HIT_FLASH.rest + (struckFeel.flash - HIT_FLASH.rest) * blow;
-    const tintAmount = e.flash > 0 ? struck : e.frozen > 0 ? 0.5 : time.amount ? time.amount : e.chill > 0 ? 0.3 : 0;
+    const tintAmount =
+      e.flash > 0 ? struck : e.frozen > 0 ? frozen.amount : time.amount ? time.amount : e.chill > 0 ? 0.3 : 0;
     const light = miniLight(e);
     const charge = bossCharging(e);
     if (light !== null) drawEliteRing(e, s, at, ringRamp(light), miniRingWidth(charge));
