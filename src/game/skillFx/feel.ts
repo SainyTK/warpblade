@@ -1,9 +1,8 @@
-import { SKY_FLASH } from "../../constants/effectLook";
 import { FX_BUDGET, FX_REDUCED_MOTION } from "../../constants/skillFx";
 import { sfx } from "../../services/audio";
 import { prefersReducedMotion } from "../../services/reducedMotion";
 import type { FxAt, FxCast } from "../../types/skillFx";
-import { game, lights } from "../state";
+import { lights } from "../state";
 import { hitStop, shake } from "../world";
 import { lightAllowed, shakeReady, soundReady, stopReady } from "./budget";
 
@@ -34,6 +33,5 @@ export function castFeel(cast: FxCast): void {
     shake(feel.shake[0], Math.min(FX_BUDGET.maxShakeAmp, feel.shake[1] * (1 + 0.25 * cast.gradeInTier)));
   }
   if (feel.stop > 0 && stopReady()) hitStop(feel.stop * (reduced ? FX_REDUCED_MOTION.stopScale : 1));
-  if (feel.flash > 0 && !reduced) game.flash = Math.max(game.flash, SKY_FLASH * feel.flash);
   playLayers(cast);
 }
