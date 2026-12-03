@@ -42,8 +42,8 @@ export interface CardFace {
   /** level pips: how many in all and how many are held before this card */
   pips?: { total: number; had: number };
   text: string;
-  /** what a skill answers in a stage: packs, one big foe, flyers, staying up */
-  roles?: string[];
+  /** the threat a skill answers in a stage, its main role: packs, one big foe, flyers, staying up */
+  lane?: string;
   notes: CardNote[];
   isNew: boolean;
 }
@@ -126,7 +126,7 @@ function skillFace(c: CharacterDef, id: string, level: number, build: Build): Ca
     line: skillLine(level),
     pips: { total: SKILL_RANKS, had: skillRank(held) },
     text: level === 1 ? def.text : rankLines(def, held, level).join(" "),
-    roles: def.roles.map((role) => ROLE_LABEL[role]),
+    lane: ROLE_LABEL[def.roles[0]],
     notes: [
       ...pactNotes(def, level),
       ...resonanceNotes(def.element, level - held, ranks),

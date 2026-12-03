@@ -20,7 +20,7 @@ Hero jobs keep their own goal on `CharacterDef.jobs` (`docs/hero-module.md`) and
 ## Starting skills
 
 Locked skills are never dealt: `cardView()` passes `isSkillOpen` as the card pool's `isAvailable` filter.
-Five open skills give 20 rank cards for a stage's 26 picks; Deeper Charge ranks (solo) and Attunements add to them, and Second Wind fills a card when nothing is left (`docs/growth-design.md`, "Pick budget").
+Five open skills give 15 rank cards for a stage's 12 picks; Deeper Charge ranks (solo) and Attunements add to them, and Second Wind fills a card when nothing is left (`docs/growth-design.md`, "Pick budget").
 Each hero's five starters include a partner pair, so an evolution is possible from the first runs.
 
 | Hero | Starting skills |
@@ -51,7 +51,7 @@ The two hunted foes give each hero a reason to visit other stages.
 | 4 | Defeat a mini boss with the hero | |
 | 5 | Slay 900 foes with the hero | |
 | 6 | Slay 1,400 foes with the hero | 150 |
-| 7 | Reach level 70 with the hero | |
+| 7 | Reach level 21 with the hero | |
 | 8 | Slay 2,000 foes with the hero | |
 | 9 | Evolve a skill with the hero | |
 | 10 | Slay 600 of the first hunted foe | |
@@ -95,10 +95,10 @@ Each item appears in the Armory when its goal is met; the prices and effects are
 | Item | Goal |
 | --- | --- |
 | Vitality | Slay 25 foes |
-| Honed Edge | Reach level 12 |
+| Honed Edge | Reach level 4 |
 | Arcana | Bank 150 gold from runs |
 | Skip | Slay 400 foes |
-| Wellspring | Reach level 30 |
+| Wellspring | Reach level 10 |
 | Reroll | Slay 1,000 foes |
 | Precision | Defeat a mini boss |
 | Light Boots | Slay 500 Glimmer Moths |

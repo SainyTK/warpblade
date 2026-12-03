@@ -52,7 +52,7 @@ const LADDER: readonly Step[] = [
   { goal: heroGoal("minis", 1) },
   { goal: heroGoal("kills", 900) },
   { goal: heroGoal("kills", 1400), price: 150 },
-  { goal: heroGoal("level", 70) },
+  { goal: heroGoal("level", 21) },
   { goal: heroGoal("kills", 2000) },
   { goal: heroGoal("evolutions", 1) },
   { goal: huntGoal(0, 600) },

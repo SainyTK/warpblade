@@ -14,10 +14,10 @@ const stagesCleared = (need: number): Goal => ({
 
 const ITEM_GOALS: Readonly<Record<string, { goal: Goal; secret?: boolean }>> = {
   vitality: { goal: { kind: "count", stat: "kills", need: 25 } },
-  edge: { goal: { kind: "best", stat: "level", need: 12 } },
+  edge: { goal: { kind: "best", stat: "level", need: 4 } },
   arcana: { goal: { kind: "count", stat: "coinsBanked", need: 150 } },
   skips: { goal: { kind: "count", stat: "kills", need: 400 } },
-  wellspring: { goal: { kind: "best", stat: "level", need: 30 } },
+  wellspring: { goal: { kind: "best", stat: "level", need: 10 } },
   rerolls: { goal: { kind: "count", stat: "kills", need: 1000 } },
   precision: { goal: { kind: "count", stat: "miniKills", need: 1 } },
   fleet: { goal: { kind: "foeKills", foe: "moth", need: 500 } },

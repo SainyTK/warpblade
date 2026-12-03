@@ -12,15 +12,15 @@ Numbers here are starting values; balance changes them in the constants files an
 
 ## Words
 
-- **Skill**: one of a hero's 20 skills. Levels 1 to 8, taken in 4 ranks, then one evolution.
-- **Rank**: one skill card's step. Rank 1 is level 1, rank 2 level 4, rank 3 level 6 and rank 4 level 8 (`SKILL_RANK_LEVELS` in `src/constants/growth.ts`).
+- **Skill**: one of a hero's 20 skills. Levels 1 to 8, taken in 3 ranks, then one evolution.
+- **Rank**: one skill card's step. Rank 1 is level 1, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS` in `src/constants/growth.ts`).
 - **Role**: what a skill answers in a crystal defense (`SkillDef.roles`). Every skill has one or two, the main one first:
   - Crowd: packs of minions.
   - Boss: one big foe, or armored foes.
   - Air: flyers.
   - Survival: keeping the hero standing.
 - **Partner**: the other skill of the same hero a skill needs to evolve.
-- **Evolution**: the skill's final form, given by a chest once the skill is at rank 4 (level 8) and its partner is owned at rank 2 (level 4) or more.
+- **Evolution**: the skill's final form, given by a chest once the skill is at rank 3 (level 8) and its partner is owned at rank 2 (level 4) or more.
 - **Charm**: a passive that multiplies a stat for every source (Might, Haste). Charms stay as they are; the ones that worked only on relics now work on skills.
 - **Base kit**: what a hero can do with no skill at all. Every button does something from the first second of a run.
 - **Build**: the skills, charms and evolutions a hero holds in a run, in `progress.build`, reset with the run.
@@ -72,7 +72,7 @@ The rest are the designer's choice.
 - Level 1 to level 8 must feel almost completely different.
   At least four of a skill's seven level ups add a new property (another projectile, pierce, a status, a new shape, a second trigger, a follow-up hit); the others are large number steps.
 - The card says what the next level changes in one short line.
-  A rank card shows the lines of every level the rank passes: rank 2 shows levels 2 to 4, rank 3 levels 5 and 6, rank 4 levels 7 and 8.
+  A rank card shows the lines of every level the rank passes: rank 2 shows levels 2 to 4 and rank 3 levels 5 to 8.
 - Level 8 is about 6 to 12 times level 1 on its intended target; `dot` and `summon` skills may go up to 25 times.
 - Ultimates are budgeted per cast against the base special, not per second: level 8 about 6 times the special, evolved about 15 times.
 - A skill's `values` may name the stat it scales with (attack damage or ability power), for example `power` as a multiple of `progress.stats.ad` or `spellPower` of `progress.stats.ap`.
@@ -155,7 +155,7 @@ The base kit is the drill with no skill: every spell of the set is known from th
 
 ## Evolution
 
-- A skill at rank 4 (level 8) with its partner owned at rank 2 (level 4) or more (`EVOLVE_PARTNER_LEVEL`) is ready.
+- A skill at rank 3 (level 8) with its partner owned at rank 2 (level 4) or more (`EVOLVE_PARTNER_LEVEL`) is ready.
   The Codex recipe names the ranks.
 - From wave 8, a chest evolves one ready skill, as it evolved relics before.
 - Partners are other skills of the same hero, so evolutions shape which skills a player keeps together.

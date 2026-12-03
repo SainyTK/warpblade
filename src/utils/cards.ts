@@ -3,11 +3,11 @@ import { ARTS } from "../stages/arts";
 import type { Build, Card } from "../types/build";
 import type { ArtId, ElementId } from "../types/campaign";
 import type { CharacterDef } from "../types/character";
-import type { Boon } from "../types/skill";
+import type { Boon, SkillRole } from "../types/skill";
 import { skillSlots } from "./cardSupply";
 import { type Ranks, resonanceRanks } from "./resonance";
 import type { Rng } from "./rng";
-import { nextRankLevel } from "./skills";
+import { nextRankLevel, skillOf } from "./skills";
 
 export interface CardView {
   build: Build;
@@ -118,8 +118,15 @@ const isRankUp = (card: Card): boolean => card.type === "skill" && card.level > 
 /** cards in a pick: three, and a fourth at `1 - 1/luck` */
 export const cardCount = (luck: number, rng: Rng): number => PICK_COUNT + (rng.chance(1 - 1 / luck) ? 1 : 0);
 
+/** the threat a card answers: a skill's main role, or `build` for every card that is not a skill */
+type Lane = SkillRole | "build";
+
+const laneOf = (c: CharacterDef, card: Card): Lane =>
+  card.type === "skill" ? (skillOf(c, card.id)?.roles[0] ?? "build") : "build";
+
 /** a pick deals one new skill and one rank of a held skill whenever both are open, so it always weighs wide against
- *  deep; the other cards are drawn by weight */
+ *  deep, and every card answers a different threat while the pool allows it, so taking one leaves the others
+ *  unanswered; the other cards are drawn by weight */
 export function dealCards(
   c: CharacterDef,
   v: CardView,
@@ -134,14 +141,18 @@ export function dealCards(
   };
   const fill = boons.map((boon): Card => ({ type: "boon", id: boon.id }));
   const pool = weightedCards(c, v).filter(open);
-  const seeded = [isNewSkill, isRankUp].flatMap((kind) =>
-    drawWeighted(
-      pool.filter((w) => kind(w.card)),
-      1,
-      rng,
-    ),
-  );
-  const rest = pool.filter((w) => !seeded.includes(w.card));
-  const drawn = [...seeded, ...drawWeighted(rest, count - seeded.length, rng)];
-  return [...rng.shuffle(drawn), ...fill].slice(0, count);
+  const hand: Card[] = [];
+  const lanes = new Set<Lane>();
+  const take = (fits: (card: Card) => boolean): void => {
+    const left = pool.filter((w) => !hand.includes(w.card) && fits(w.card));
+    const fresh = left.filter((w) => !lanes.has(laneOf(c, w.card)));
+    const [card] = drawWeighted(fresh.length ? fresh : left, 1, rng);
+    if (!card) return;
+    hand.push(card);
+    lanes.add(laneOf(c, card));
+  };
+  take(isNewSkill);
+  take(isRankUp);
+  while (hand.length < Math.min(count, pool.length)) take(() => true);
+  return [...rng.shuffle(hand), ...fill].slice(0, count);
 }

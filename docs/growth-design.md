@@ -9,8 +9,8 @@ Numbers here are starting values; balance changes them in the constants files, n
 
 ## Words
 
-- **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 4 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
-- **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4, rank 3 level 6 and rank 4 level 8 (`SKILL_RANK_LEVELS`).
+- **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 3 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
+- **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS`).
   The HUD build strip, the chest notice and the card pips show ranks.
 - **Resonance**: an element's rank, from the skills and Arts held in it.
 - **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.
@@ -22,7 +22,7 @@ Numbers here are starting values; balance changes them in the constants files, n
 
 ## Slots
 
-- Skill slots open with the hero level (`SKILL_SLOT_LEVELS`): 4 at the start, the 5th at level 15, the 6th at 30, the 7th at 45 and the 8th at 60.
+- Skill slots open with the hero level (`SKILL_SLOT_LEVELS`): 4 at the start, the 5th at level 10 and the 6th at 20.
 - A new skill is only offered while an open slot is free.
 
 ## Skills
@@ -53,9 +53,9 @@ A Fusion's name stays ??? on cards and in the Codex until the player has made it
 
 ## Hero growth
 
-- Attack damage and ability power grow by `HERO_LEVEL_POWER` (x1.025) per level, compounding.
+- Attack damage and ability power grow by `HERO_LEVEL_POWER` (x1.087) per level, compounding, so level 30 has about the x11 that level 99 had before the cap.
 - Levels no longer raise max HP or MP (owner rule, 26 November 2026). Max HP and MP grow only from shards, below.
-- A level up restores 8% of max HP and MP (`LEVEL_UP_RESTORE`), so a level heals a little.
+- A level up restores 25% of max HP and MP (`LEVEL_UP_RESTORE`), about what 8% a level gave over the old 99 levels.
 - The ground string's length is fixed per hero (`CharacterDef.comboHits`); it no longer grows with the level.
 - Armory stats stay flat and are the base the shards add to.
 
@@ -117,20 +117,22 @@ Rules:
 - 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt halves them.
 - The HUD shows the bar and the multiplier.
 
-## Stage arc: crystal defense, level 1 to 99 in 5 minutes
+## Stage arc: crystal defense, level 1 to 30 in 5 minutes
 
 Owner decision of 28 November 2026: a stage is a defense of the Warp crystal at its center, replacing the road of areas, packs, rooms and Rift Surges.
 Since 29 November 2026 it lasts 5 minutes (`DEFENSE_SECONDS`, 300), with the same foes as the first 10 minute stage coming twice as fast.
 Every clock anchor is a share of the stage, from 0 at the start to 1 when the clock runs out (`shareAt` and `secondsAt` in `src/utils/defenseClock.ts`), so the stage length is one number.
 Times below give the share and the clock time at 5 minutes.
 The level, skill points, skills and run stats reset when a stage starts.
+Since 3 December 2026 the hero level stops at 30 (`MAX_LEVEL`).
+Every table keyed by level was moved from the old 1 to 99 scale by the same line, level 30 for 99, so a foe at a given moment of the clock is as strong as before.
 The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defenseClock.ts`; the run is `src/game/adventure/`.
 
 ### Field and crystal
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 187 HP, plus 15% per stage tier above the first (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The crystal stands at the center with 187 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
@@ -146,20 +148,20 @@ The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `ALIVE_CAP_BY_SHARE` and
 | Share | Clock | Level band | Foes a hundredth | Foes a second | Most foes alive | Pack size |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0% | 0:00 | 1 | 3.3 | 1.1 | 17 | 2 |
-| 6% | 0:18 | 14 | 4.5 | 1.5 | 18 | 2.2 |
-| 7% | 0:21 | 16 | 1.8 | 0.6 | 18 | 2.2 |
-| 10% | 0:30 | 22 | 1.9 | 0.62 | 19 | 2.3 |
-| 25% | 1:15 | 42 | 2.1 | 0.71 | 21 | 2.8 |
-| 45% | 2:15 | 60 | 2.52 | 0.84 | 25 | 3.3 |
-| 70% | 3:30 | 78 | 3.1 | 1.03 | 30 | 3.9 |
-| 80% | 4:00 | 85 | 3.3 | 1.1 | 32 | 4.2 |
-| 85% | 4:15 | 89 | 3.5 | 1.17 | 33 | 4.4 |
-| 100% | 5:00 | 99 | 4.2 | 1.4 | 36 | 5 |
+| 6% | 0:18 | 4.7 | 4.5 | 1.5 | 18 | 2.2 |
+| 7% | 0:21 | 5.3 | 1.8 | 0.6 | 18 | 2.2 |
+| 10% | 0:30 | 7.2 | 1.9 | 0.62 | 19 | 2.3 |
+| 25% | 1:15 | 13.1 | 2.1 | 0.71 | 21 | 2.8 |
+| 45% | 2:15 | 18.5 | 2.52 | 0.84 | 25 | 3.3 |
+| 70% | 3:30 | 23.8 | 3.1 | 1.03 | 30 | 3.9 |
+| 80% | 4:00 | 25.9 | 3.3 | 1.1 | 32 | 4.2 |
+| 85% | 4:15 | 27 | 3.5 | 1.17 | 33 | 4.4 |
+| 100% | 5:00 | 30 | 4.2 | 1.4 | 36 | 5 |
 
 Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
-It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 15, take 20 hits.
-The level band is concave: it rises fast early and slows toward the top, since each level costs 8% more experience than the last ("Experience and cards").
+It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 5.1, take 20 hits.
+The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
 While a mini boss or the stage boss stands, packs come at 0.4 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
 
 Fronts (`FRONTS`):
@@ -207,8 +209,8 @@ Falls count per player in co-op.
 
 ### Experience and cards
 
-In a stage each level costs 8% more experience than the last: `XP_CURVE` is `15 x 1.08^(level - 1)`, rounded, so level 1 costs 15, level 50 costs 651 and level 98 costs 26,194.
-The wave arena keeps its linear curve, `15 + 10 x (level - 1)` (`ARENA_XP_CURVE`); `xpToNext(level, arena)` in `src/utils/progression.ts` picks the curve.
+In a stage each level costs 30% more experience than the last: `XP_CURVE` is `15 x 1.3^(level - 1)`, rounded, so level 1 costs 15, level 15 costs 589 and level 29 costs 23,139.
+The wave arena keeps a linear curve, `120 + 80 x (level - 1)` (`ARENA_XP_CURVE`), eight times the old one so its 30 waves reach about level 30; `xpToNext(level, arena)` in `src/utils/progression.ts` picks the curve.
 Each pack carries the experience from the level band at the end of the last pack to the band at the time the next pack is due (`bandXp` in `src/utils/stageArc.ts`).
 `xpBudget` shares it over the pack's foes in proportion to their strength (`foeStrength`: the hits a hero on the band needs to fell the foe), so elites and foes from newer ladder steps give more.
 A hero who kills everything follows the level band; foes left alive leave the hero behind it.
@@ -216,7 +218,7 @@ A big foe adds the band's experience over a share of the clock (`BIG_FOE_XP_SHAR
 The swarm adds 5% of the clock's experience on top ("The swarm").
 Summoned adds give a tenth of a level each times their share (`FOE_BAND.summonXpOfLevel`).
 Cards open 0.35 s after a level up that gives a point (`PICK_DELAY_SECONDS`), and after a big foe falls.
-The picks of `PICK_LEVELS` fall at even steps of the clock, about one every 11 s ("Pick budget").
+The picks of `PICK_LEVELS` fall at even steps of the clock, one every 25 s ("Pick budget").
 A level up that gives a pick shows the "Level N" banner when no other banner is showing, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
 
 ### Co-op
@@ -229,39 +231,35 @@ Each player's camera follows their own hero, so players can split up and defend 
 A foe's level band is the clock's level band when it comes through its rift.
 The hero's expected damage at a level is a table of anchors interpolated geometrically (`EXPECTED_HERO_DAMAGE` in `src/constants/stageArc.ts`):
 
-| Level | 1 | 15 | 30 | 50 | 80 | 99 |
+| Level | 1 | 5.1 | 9.6 | 15.5 | 24.4 | 30 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Expected damage | x1 | x1.7 | x4.8 | x14 | x1,200 | x16,000 |
-| Before 29 November 2026 | x1 | x3 | x40 | x300 | x24,000 | x150,000 |
+| Expected damage | x1 | x1.15 | x2 | x2.4 | x25 | x210 |
+| Before 3 December 2026 (levels 1, 15, 30, 50, 80, 99) | x1 | x1.7 | x4.8 | x14 | x1,200 | x16,000 |
+| Before 29 November 2026 (same levels) | x1 | x3 | x40 | x300 | x24,000 | x150,000 |
 
 The late anchors are high because a full stage's build compounds: skill ranks, Mastery, chests, evolutions, Resonance procs and Flow multiply each other.
 On 29 November 2026 each anchor was multiplied by the growth model's measured power of a planned build under the new pick rules divided by its power under the old ones: x0.57 at 15, x0.12 at 30, x0.046 at 50, x0.05 at 80 and x0.11 at 99.
 A well-planned build faces about the same difficulty as before, and a random build falls further behind.
+On 3 December 2026 the same method was used for the level cap, 12 picks, three ranks and fewer chests: the growth model's planned build at levels 5, 14, 24 and 30 against main's at 15, 44, 80 and 99 measured x0.68, x0.26, x0.021 and x0.013, and the anchors between were read off geometrically (x0.42 at 9.6, x0.17 at 15.5).
+Late builds compound far less, since a stage now holds at most 6 skills of 3 ranks and about 5 chests.
 
-- Minion HP is fixed per foe type for the whole run (owner rule, 28 November 2026): each stage has a ladder of foe types (`StageDef.ladder`) on 8 steps (`LADDER_RUNGS`: levels 1, 15, 26, 38, 48, 53, 62, 78).
+- Minion HP is fixed per foe type for the whole run (owner rule, 28 November 2026): each stage has a ladder of foe types (`StageDef.ladder`) on 8 steps (`LADDER_RUNGS`: levels 1, 5.1, 8.4, 12, 14.9, 16.4, 19 and 23.8).
   A foe's HP = its step's hits x 0.5 (`PACK_HITS`) x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
   Pack foes take half their step's hits because a stage brings all its foes in 5 minutes.
   Step 1 foes always have 10 HP (5 for flyers), so one level-1 hit kills them on every stage and in co-op.
   Steps sit where crowd damage grows about 3 to 5 times, so a type falls from its step's hits to a few hits by the next step, when a tougher type takes over.
   Spawns pick from the newest three steps open at the current level, weighted 4, 2 and 1 (`src/utils/ladder.ts`).
-  Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 45, x5.8 at 55, x0.97 at 80 and x0.36 at 99: crowd clearing jumps around level 50 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
+  Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 14, x5.8 at 17, x0.97 at 24.4 and x0.36 at 30: crowd clearing jumps around level 15 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
 - Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 128, boss 150) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
-- Damage = `1 + 0.015 x (level - 1)` (x2.47 at 99) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
-- Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 98`, through the existing aggression scaling.
+- Damage = `1 + 0.05 x (level - 1)` (x2.45 at 30) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
+- Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 29`, which is the level band itself, through the existing aggression scaling.
 
-Stage tiers (`TIER_SCALE`, `STAGE_TIER` in `src/constants/stageGraph.ts`):
-
-| Tier | Stages | HP | Damage |
-| --- | --- | --- | --- |
-| 1 | Sunlit Ruins | x1.0 | x1.0 |
-| 2 | Storm Marsh, Cinder Foundry, Frostglass Caverns | x1.3 | x1.1 |
-| 3 | Thunderhead Skyway, Drowned Archive, Moonlit Ruins | x1.7 | x1.25 |
-| 4 | Veil Spires, Blightroot Hollow | x2.2 | x1.4 |
-| 5 | Abyss Citadel | x3.0 | x1.6 |
+Every stage has the same foe HP and damage, the Sunlit Ruins' (owner decision, 3 December 2026): the stage tiers' x1.3 to x3 HP and x1.1 to x1.6 damage are gone, along with the crystal's 15% more HP per tier.
+A stage's tier (`STAGE_TIER` in `src/constants/stageGraph.ts`) now sets only its Hyper price.
 
 Each stage has one twist (`StageDef.twist`) that changes one rule for the whole run:
 
@@ -381,39 +379,39 @@ The concave band had put the crowd toughness peak (level 55) on top of it.
 - In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
 - A pick deals 3 cards, 4 with luck, without repeats (`dealCards` in `src/utils/cards.ts`).
 - Whenever both are open, one card is a new skill and one is the next rank of a held skill, so every pick weighs wide against deep. The other cards are drawn by weight (`CARD_WEIGHT`).
+- Every card of a pick answers a different threat while the pool allows it (owner decision, 3 December 2026): a skill card's lane is its main role (Crowd, Boss, Air or Survival), and every other card shares one lane, so taking one card leaves the threats of the others unanswered. When no card of a new lane is left, the draw takes any card.
+- The card shows its lane as a tag under the rank line; the skill's second role is no longer shown.
 - Picks have no prerequisites; once an ultimate skill is held no other ultimate skill is dealt.
 - Every run starts with 2 rerolls, 2 skips and 1 banish. Reroll deals new cards without the ones shown. Skip spends the point for nothing. Banish removes one card from the run and deals again.
 - When nothing is left to offer, Second Wind fills the cards.
 
 ## Pick budget
 
-One stage runs from level 1 to 99 (`docs/pick-pacing.md`).
-A stage gives 26 picks (`STAGE_PICKS` in `src/constants/growth.ts`), at the hero levels the band reaches at even steps of the clock (`PICK_LEVELS` in `src/utils/cardSupply.ts`, read by `picksAtLevel`): 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97.
-That is about one every 11 seconds of a 5 minute stage.
-Earlier on 29 November 2026, in the 10 minute stage, the levels were 2, 4, 7 and 10, then every 4 levels from 14 to 98, about one every 25 seconds.
-Until 29 November 2026 a pick came every level up to 30, then every second level, plus milestones at 50, 75 and 99: 66 picks, which the owner found spammy, with choices that did not matter.
+One stage runs from level 1 to 30 (`docs/pick-pacing.md`).
+A stage gives 12 picks (`STAGE_PICKS` in `src/constants/growth.ts`), at the hero levels the band reaches in the middle of even steps of the clock (`PICK_LEVELS` in `src/utils/cardSupply.ts`, read by `picksAtLevel`): 4, 8, 11, 14, 16, 19, 20, 22, 24, 26, 28 and 29.
+That is one every 25 seconds of a 5 minute stage, the first at 0:12.
+From 29 November to 3 December 2026 a stage gave 26 picks, about one every 11 s, which the owner found spammy.
+Until 29 November 2026 a pick came every level up to 30, then every second level, plus milestones at 50, 75 and 99: 66 picks.
 
 | Levels | Picks | Open slots | What the cards offer |
 | --- | --- | --- | --- |
-| 2 to 15 | 1 | 4, 5th at 15 | new skills, then their ranks |
-| 16 to 30 | 3 | 5, 6th at 30 | a new skill per slot opened, ranks |
-| 31 to 50 | 5 | 6, 7th at 45 | a new skill per slot opened, ranks |
-| 51 to 79 | 10 | 7, 8th at 60 | a new skill per slot opened, ranks |
-| 80 to 99 | 7 | 8 | ranks, charge ranks, attunements |
-| Total | 26 | | |
+| 2 to 9 | 2 | 4, 5th at 10 | new skills, then their ranks |
+| 10 to 19 | 4 | 5, 6th at 20 | a new skill per slot opened, ranks |
+| 20 to 30 | 6 | 6 | ranks, charge ranks, attunements |
+| Total | 12 | | |
 
 Charge ranks and attunements can be dealt at any level, by weight.
 
-The wave arena (solo waves and co-op) has its own schedule (`ARENA_PICKS`, `picksBetween(from, to, arena)`): a pick every level up to 30, then every second level.
+The wave arena (solo waves and co-op) has its own schedule (`picksBetween(from, to, arena)`): a pick every level.
 There a fall ends the run and the cards open only when a wave is cleared, so the picks never felt spammy, and the stage schedule left its early waves short of skills.
-A full 30-wave run reaches about level 84, which is 56 picks.
+A full 30-wave run reaches about level 30, which is 29 picks.
 
 Card kinds and their supply:
 
 | Card | Weight | Steps | When it is dealt |
 | --- | --- | --- | --- |
 | New skill | 100 | rank 1 | an open slot is free and the skill is available |
-| Skill rank | 14 | ranks 2 to 4 | the skill is held below rank 4; the card shows the lines of every level the rank passes |
+| Skill rank | 14 | ranks 2 and 3 | the skill is held below rank 3; the card shows the lines of every level the rank passes |
 | Deeper Charge | 10 | 6 | solo play; each rank makes the charged skill (held J) deal +15% and charge 6% faster |
 | Attunement | 8 | 3 per element | the hero ranks in that element; each level adds +3 Resonance |
 | Rift Art level | 45 | 2 to 5 | an Art is held |
@@ -421,10 +419,10 @@ Card kinds and their supply:
 Mastery is no longer a card: it comes only from chests, on a skill at its top rank, evolved or not (4 levels, each +5% attack and ability power and +2 Resonance in its element, `MASTERY`).
 Honing was removed from the game on 29 November 2026.
 
-Supply in a stage: 8 slots of 4 ranks give 32 skill cards for 26 picks, plus 6 charge ranks in solo play and up to 15 attunements.
+Supply in a stage: 6 slots of 3 ranks give 18 skill cards for 12 picks, plus 6 charge ranks in solo play and up to 15 attunements.
 Picks alone cannot take every skill to its top rank, so each pick chooses between a deeper skill and a wider build.
-Chests add random ranks on top, which is why a stage holds them to about 17 ("Chests").
-With a new save's 5 skills open, the skills give 20 cards, plus the charge ranks in solo play and the attunements.
+Chests add random ranks on top, which is why a stage holds them to about 5 ("Chests").
+With a new save's 5 skills open, the skills give 15 cards, plus the charge ranks in solo play and the attunements.
 Rift Arts are not counted, since they no longer carry between stages.
 When a pick has nothing left for a card, Second Wind fills it.
 
@@ -464,11 +462,11 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 ## Chests
 
 - In the wave arena, dropped by every elite, each mini boss and the wave 20 boss.
-- In a stage, the elite called at 16% (0:48) and the mini boss always drop one; any other elite drops one only every third elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
+- In a stage, the elite called at 16% (0:48) and the mini boss always drop one; any other elite drops one only every fifteenth elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
   With a chest from every elite, a stage gave about 45 chests and about 50 random ranks, which filled every held skill by about 7:15, so the picks did not matter.
-  With every third elite a stage gives about 17 chests, and a planned build fills up near level 95.
+  Every third elite gave about 17 chests; since 3 December 2026 every fifteenth elite gives about 5, so with 12 picks the cards still decide the build.
 - Touching the chest opens it.
-- From wave 8, a chest evolves one skill if any is ready (at rank 4 with its partner held at rank 2 or more, which are levels 8 and 4, `EVOLVE_PARTNER_LEVEL`).
+- From wave 8, a chest evolves one skill if any is ready (at rank 3 with its partner held at rank 2 or more, which are levels 8 and 4, `EVOLVE_PARTNER_LEVEL`).
 - Otherwise it gives 1 upgrade, 3 with chance `0.10 x luck`, 5 with chance `0.03 x luck` (`rollChest` in `src/utils/chests.ts`).
   Each upgrade is one of: a random held skill below its top rank raised by one rank, a Mastery level on a skill at its top rank, or a held Rift Art's next level.
   With nothing to raise it heals fully.

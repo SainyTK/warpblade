@@ -1,6 +1,5 @@
 import type { BigFoeCall } from "../../constants/defense";
 import { CRYSTAL, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
-import { STAGE_TIER } from "../../constants/stageGraph";
 import { STAGES } from "../../stages";
 import { runRates } from "../../store/meta";
 import type { StageDef, StageId } from "../../types/campaign";
@@ -85,9 +84,8 @@ export function resetAdventure(): void {
   defense = null;
 }
 
-function freshCrystal(stage: StageDef, x: number): Crystal {
-  const max = Math.round(CRYSTAL.hp * (1 + CRYSTAL.hpPerTier * (STAGE_TIER[stage.id] - 1)));
-  return { x, hp: max, max, flash: 0, lastHitAt: Number.NEGATIVE_INFINITY, struckBy: new WeakMap() };
+function freshCrystal(x: number): Crystal {
+  return { x, hp: CRYSTAL.hp, max: CRYSTAL.hp, flash: 0, lastHitAt: Number.NEGATIVE_INFINITY, struckBy: new WeakMap() };
 }
 
 export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): void {
@@ -103,7 +101,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     elapsed: 0,
     end: null,
     endIn: 0,
-    crystal: freshCrystal(stage, field.center),
+    crystal: freshCrystal(field.center),
     fronts: { index: -1, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0, surgeOwed: false },
     packIn: 0,
     xpPaidTo: 0,

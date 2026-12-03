@@ -8,10 +8,8 @@ import {
   HERO_DPS_AT_LEVEL_1,
   HYPER,
   PACK_HITS,
-  TIER_SCALE,
   TIME_TO_KILL,
 } from "../constants/stageArc";
-import { STAGE_TIER } from "../constants/stageGraph";
 import { STAGE_WAVES } from "../constants/waves";
 import type { ArmoryRates } from "../types/armory";
 import type { LadderFoe, StageDef } from "../types/campaign";
@@ -33,11 +31,10 @@ export function stageMods(
   hyper: boolean,
   armory: Pick<ArmoryRates, "foeHp" | "foeDamage"> = { foeHp: 1, foeDamage: 1 },
 ): StageMods {
-  const tier = TIER_SCALE[STAGE_TIER[stage.id]];
   const twist = stage.twist;
   return {
-    hp: tier.hp * (twist.foeHp ?? 1) * armory.foeHp,
-    damage: tier.damage * (twist.foeDamage ?? 1) * armory.foeDamage,
+    hp: (twist.foeHp ?? 1) * armory.foeHp,
+    damage: (twist.foeDamage ?? 1) * armory.foeDamage,
     pace: (twist.foePace ?? 1) * (hyper ? HYPER.foePace : 1),
     coins: FOE_BAND.goldShare * (twist.coins ?? 1) * (hyper ? HYPER.coins : 1),
     heartChance: twist.heartChance ?? 1,

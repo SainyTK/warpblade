@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Throw the sword. Become the sword.</b><br>
-  A pixel art action platformer: pick a hero, pick a stage, and grow from level 1 to 99 before its boss.
+  A pixel art action platformer: pick a hero, pick a stage, and grow from level 1 to 30 before its boss.
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Eight rifts have torn open across the land, each guarded by a lord that came thr
 
 A run is one stage: hold the Warp crystal at its center for 5 minutes.
 Choose a hero, then a stage: a new player has the Sunlit Ruins, and every stage you clear opens the next ones.
-Your level, skills and skill points start over with each stage, and you grow from level 1 to 99 over its 5 minutes.
+Your level, skills and skill points start over with each stage, and you grow from level 1 to 30 over its 5 minutes.
 Levels come fast early and slow toward the top, since each level costs more experience than the last.
 
 | Stage | Mini boss | Boss | Twist |
@@ -50,7 +50,7 @@ Levels come fast early and slow toward the top, since each level costs more expe
 | Abyss Citadel | Void Reaver | Abyss Sovereign | Black Sun: faster foes |
 
 The Sunlit Ruins open Storm Marsh and Cinder Foundry, the stages branch from there, and the Abyss Citadel opens once Veil Spires and Blightroot Hollow are both cleared.
-Later stages are tougher: foe HP and damage rise by tier, from x1 in the Sunlit Ruins to x3 HP and x1.6 damage in the Citadel.
+Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 minutes; only its twist changes the rules.
 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
@@ -169,24 +169,24 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **Stamina.** The green stamina bar pays for dodges and blocks.
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
-- **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in four ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
+- **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in three ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.
   In a solo stage, the cards open 0.35 s after a level that gives a pick and pause the game while they are open.
-  A build holds 4 skills at first and up to 8 as levels 15, 30, 45 and 60 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
-  A skill card raises a skill by one rank, and a skill has four ranks, so 8 skills would need 32 picks and a stage gives 26: picks alone cannot max them all.
+  A build holds 4 skills at first and up to 6 as levels 10 and 20 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
+  A skill card raises a skill by one rank, and a skill has three ranks, so 6 skills would need 18 picks and a stage gives 12: picks alone cannot max them all.
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
-  The header of each skill card shows what the skill is good for in a crystal defense: Crowd, Boss, Air or Survival.
+  Each skill card names the threat it answers in a crystal defense: Crowd, Boss, Air or Survival, and the cards of one pick answer different threats whenever the hero has the skills for it.
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
-  In a stage the elite called at 0:48 and the mini boss always drop one, and the other elites one in every three.
+  In a stage the elite called at 0:48 and the mini boss always drop one, and the other elites one in every fifteen.
   Touch a chest to open it.
   The game plays on: a small panel under the HUD bars lists what the chest gave for a few seconds, then fades.
   A chest raises held skills by a rank and Rift Arts by a level, sometimes three or five at once, and a stage boss's chest always raises at least three.
   Only chests give Mastery: four more steps of power and Resonance for a skill at its top rank.
-  Later in a stage a chest can evolve a skill at rank 4 whose partner skill is held at rank 2 or more.
+  Later in a stage a chest can evolve a skill at rank 3 whose partner skill is held at rank 2 or more.
   Kael's Fire Flask evolves with Crystal Familiar into Sunflask.
   Until the player has made an evolution once, a card names only the partner's element: "evolves with a Frost skill".
 - **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge adds five, and getting hurt halves it.
 - **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. Walk over them to collect them; any left behind fly to the hero after 4 seconds, or in a room to the nearest standing hero.
-  Attack and ability power grow 2.5% with every level, compounding; levels leave max HP and MP as they are.
+  Attack and ability power grow 8.7% with every level, compounding; levels leave max HP and MP as they are.
 - **Heart Shards and Mana Shards.** Max HP and MP grow only from shards: every boss drops a Heart Shard (+3 max HP) and a Mana Shard (+2 max MP), and elites and other foes sometimes drop one.
   Walk over a shard to take it; the HP and MP bars grow longer as shards come in.
 - **Drain and regeneration.** Two skills of every hero carry a price: one adds power but drains HP every second, the other regains HP at the cost of MP, or MP at the cost of power.

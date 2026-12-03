@@ -14,5 +14,5 @@ export const XP_ORB_MOTION = {
   pullAccel: 900,
   pullSpeed: 220,
 } as const;
-/** part of max HP and MP restored on a level up: a little, since a full run gains about 80 levels */
-export const LEVEL_UP_RESTORE = 0.08;
+/** part of max HP and MP restored on a level up: a little, since a full run gains about 30 levels */
+export const LEVEL_UP_RESTORE = 0.25;

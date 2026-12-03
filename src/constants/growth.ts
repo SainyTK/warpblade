@@ -1,16 +1,13 @@
 /** In-run growth: slots, experience, hero level power, cards, Flow and chests. Design: docs/growth-design.md and
  *  docs/skill-design.md */
-export const SKILL_SLOT_LEVELS: readonly number[] = [1, 1, 1, 1, 15, 30, 45, 60];
+export const SKILL_SLOT_LEVELS: readonly number[] = [1, 1, 1, 1, 10, 20];
 export const SKILL_SLOTS = SKILL_SLOT_LEVELS.length;
 export const SKILL_MAX_LEVEL = 8;
-/** the skill level each rank reaches: a skill card raises a skill by one rank, so a skill tops out in four picks */
-export const SKILL_RANK_LEVELS: readonly number[] = [1, 4, 6, 8];
+/** the skill level each rank reaches: a skill card raises a skill by one rank, so a skill tops out in three picks */
+export const SKILL_RANK_LEVELS: readonly number[] = [1, 4, 8];
 export const SKILL_RANKS = SKILL_RANK_LEVELS.length;
 /** picks a stage gives, at the levels the band reaches at even steps of the clock */
-export const STAGE_PICKS = 26;
-/** the wave arena levels by kills and opens its picks when a wave is cleared: a pick every level to `everyLevelTo`,
- *  then every `thenEvery` levels */
-export const ARENA_PICKS = { everyLevelTo: 30, thenEvery: 2 } as const;
+export const STAGE_PICKS = 12;
 /** Mastery comes only from chests, on a skill at its top rank */
 export const MASTERY = { levels: 4, resonance: 2, power: 0.05 } as const;
 export const CHARGE_RANK = { ranks: 6, damage: 0.15, chargeRate: 0.06 } as const;
@@ -20,12 +17,12 @@ export const EVOLVE_PARTNER_LEVEL = 4;
 /** foes one pull-off of a precise skill pays off on: the foe the hard move was aimed at (docs/skill-design.md) */
 export const PRECISE_TARGETS = 1;
 /** experience for the next level in a stage: base x growth^(level - 1), so every level costs more than the last */
-export const XP_CURVE = { base: 15, growth: 1.08 } as const;
+export const XP_CURVE = { base: 15, growth: 1.3 } as const;
 /** the wave arena pays fixed experience a foe, growing by wave: base + step x (level - 1) */
-export const ARENA_XP_CURVE = { base: 15, step: 10 } as const;
-export const MAX_LEVEL = 99;
+export const ARENA_XP_CURVE = { base: 120, step: 80 } as const;
+export const MAX_LEVEL = 30;
 /** attack damage and ability power multiply by this every level */
-export const HERO_LEVEL_POWER = 1.025;
+export const HERO_LEVEL_POWER = 1.087;
 export const CARD_WEIGHT = {
   newSkill: 100,
   skillLevel: 14,

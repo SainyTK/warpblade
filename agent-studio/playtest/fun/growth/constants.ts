@@ -36,7 +36,7 @@ export const FIGHT_SECONDS_LIMIT = 1200;
 
 export const EVOLVED_INVESTMENT = 3;
 
-export const KEY_LEVELS: readonly number[] = [15, 44, 80, 99];
+export const KEY_LEVELS: readonly number[] = [5, 14, 24, 30];
 
 export const BOSS_CALL = "boss";
 

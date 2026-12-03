@@ -72,7 +72,7 @@ export const FLINCH = {
   lift: 84,
   hitStagger: 0.3,
   attackLock: 1.2,
-  armoredFrom: 48,
+  armoredFrom: 14.9,
 } as const;
 
 export const STAGGER = {

@@ -27,12 +27,12 @@ export function pickCard(face: CardFace, index: number): HTMLButtonElement {
     if (face.pips) meta.append(levelPips(face.pips.total, face.pips.had, true));
     body.append(meta);
   }
+  if (face.lane) body.append(el("span", "pick-lane", face.lane));
   body.append(el("span", "pick-text", face.text));
   for (const note of face.notes) body.append(el("span", `pick-note pick-${note.tone}`, note.text));
   const key = el("span", "pick-key", String(index + 1));
   key.setAttribute("aria-hidden", "true");
   const path = el("span", "pick-path", face.path);
-  if (face.roles) path.append(...face.roles.map((role) => el("i", "pick-role", role)));
   b.append(path, frame, body, key);
   return b;
 }

@@ -1,28 +1,18 @@
-import type { StageTier } from "../types/campaign";
-
-export const TIER_SCALE: Readonly<Record<StageTier, { hp: number; damage: number }>> = {
-  1: { hp: 1, damage: 1 },
-  2: { hp: 1.3, damage: 1.1 },
-  3: { hp: 1.7, damage: 1.25 },
-  4: { hp: 2.2, damage: 1.4 },
-  5: { hp: 3, damage: 1.6 },
-};
-
 export const EXPECTED_HERO_DAMAGE: readonly (readonly [level: number, times: number])[] = [
   [1, 1],
-  [15, 1.7],
-  [30, 4.8],
-  [50, 14],
-  [80, 1200],
-  [99, 16000],
+  [5.1, 1.15],
+  [9.6, 2],
+  [15.5, 2.4],
+  [24.4, 25],
+  [30, 210],
 ];
 
 export const CROWD_TOUGHNESS: readonly (readonly [level: number, times: number])[] = [
   [1, 1],
-  [45, 1],
-  [55, 5.8],
-  [80, 0.97],
-  [99, 0.36],
+  [14, 1],
+  [17, 5.8],
+  [24.4, 0.97],
+  [30, 0.36],
 ];
 
 export const HERO_DPS_AT_LEVEL_1 = 30;
@@ -38,19 +28,19 @@ export const OFF_LADDER_HITS = 4;
 
 export const LADDER_RUNGS = [
   { level: 1, hits: 1 },
-  { level: 15, hits: 20 },
-  { level: 26, hits: 26 },
-  { level: 38, hits: 30 },
-  { level: 48, hits: 32 },
-  { level: 53, hits: 34 },
-  { level: 62, hits: 38 },
-  { level: 78, hits: 42 },
+  { level: 5.1, hits: 20 },
+  { level: 8.4, hits: 26 },
+  { level: 12, hits: 30 },
+  { level: 14.9, hits: 32 },
+  { level: 16.4, hits: 34 },
+  { level: 19, hits: 38 },
+  { level: 23.8, hits: 42 },
 ] as const;
 
 export const FLYER_TOUGHNESS = 0.5;
 
 export const FOE_BAND = {
-  damagePerLevel: 0.015,
+  damagePerLevel: 0.05,
   goldShare: 0.4,
   summonXpOfLevel: 0.1,
 } as const;

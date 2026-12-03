@@ -10,12 +10,12 @@ export const FIELD = { screens: 4, edgeClear: 70, crystalClear: 70, spawnInset: 
 /** the level band: fast early, slower toward the top, since each level costs more experience */
 export const LEVEL_BY_SHARE: Anchors = [
   [0, 1],
-  [0.1, 22],
-  [0.25, 42],
-  [0.45, 60],
-  [0.7, 78],
-  [0.85, 89],
-  [1, 99],
+  [0.1, 7.2],
+  [0.25, 13.1],
+  [0.45, 18.5],
+  [0.7, 23.8],
+  [0.85, 27],
+  [1, 30],
 ];
 
 /** foes that come through the rifts per hundredth of the stage, so a shorter stage brings the same foes faster; the
@@ -114,7 +114,7 @@ export const BIG_FOE_CALLS: readonly BigFoeCall[] = [
 export const BIG_FOE_XP_SHARE = { elite: 0.02, mini: 0.042, boss: 0.067 } as const;
 
 /** in a stage a called elite and the mini boss always leave a chest; any other elite only every `eliteEvery` elites */
-export const STAGE_CHEST = { eliteEvery: 3 } as const;
+export const STAGE_CHEST = { eliteEvery: 15 } as const;
 
 export const COOP_ALIVE_CAP_SCALE = 1.5;
 
@@ -122,7 +122,6 @@ export const HERO_HUNT_RANGE = { minion: 70, mini: 150, boss: 200 } as const;
 
 export const CRYSTAL = {
   hp: 187,
-  hpPerTier: 0.15,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.2625,
   siegeReach: 60,

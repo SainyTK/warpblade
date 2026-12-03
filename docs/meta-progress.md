@@ -54,7 +54,7 @@ Bought levels apply at the start of every run.
 
 The data is `ARMORY_ITEMS` in `src/constants/armory.ts`; tuning for the gear is `src/constants/armoryTuning.ts`.
 Every run starts with 2 rerolls, 2 skips and 1 banish before the Armory (`PICK_TOOLS`).
-Head Start was removed: with a level 1 to 99 stage it only skipped the first picks.
+Head Start was removed: with a level 1 to 99 stage it only skipped the first picks (stages now run to level 30).
 
 ### Power
 
