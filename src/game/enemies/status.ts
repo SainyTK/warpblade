@@ -1,4 +1,5 @@
 import { CHILL_PACE } from "../../constants/combat";
+import { STATUS_PARTICLES } from "../../constants/effectLook";
 import { PAL, SPARKS } from "../../constants/palette";
 import type { Enemy } from "../../types/enemy";
 import { PK } from "../../types/particle";
@@ -27,7 +28,7 @@ export function updateStatus(e: Enemy, dt: number): number {
   const [cx, cy] = enemyCenter(e);
   if (e.burn > 0) {
     e.burn -= dt;
-    if (fxRng.chance(0.3))
+    if (fxRng.chance(STATUS_PARTICLES.burn))
       particles.spawn(
         PK.FIRE,
         cx + fxRng.range(-5, 5),
@@ -47,7 +48,7 @@ export function updateStatus(e: Enemy, dt: number): number {
       dealDamage(e, progress.stats.ap * BURN_POWER, { dot: true, source: "abilities" });
     }
   }
-  if (e.shock > 0 && fxRng.chance(0.25))
+  if (e.shock > 0 && fxRng.chance(STATUS_PARTICLES.shock))
     particles.spawn(
       PK.SPARK,
       cx + fxRng.range(-6, 6),
@@ -59,7 +60,7 @@ export function updateStatus(e: Enemy, dt: number): number {
         sparks: SPARKS.volt,
       },
     );
-  if (e.chill > 0 && fxRng.chance(0.08))
+  if (e.chill > 0 && fxRng.chance(STATUS_PARTICLES.chill))
     particles.spawn(PK.FLAKE, cx + fxRng.range(-6, 6), cy + fxRng.range(-8, 4), 0, 10, fxRng.range(0.4, 0.7), {
       col: PAL.ice[4],
     });

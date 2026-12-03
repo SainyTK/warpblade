@@ -17,7 +17,6 @@ export interface TierFeel {
   bloom: number;
   shake: readonly [time: number, amp: number] | null;
   stop: number;
-  flash: number;
   afterimages: number;
   debris: number;
   cracks: number;

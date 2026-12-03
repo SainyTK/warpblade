@@ -1,4 +1,4 @@
-import { H, W } from "../../../constants/stage";
+import { H } from "../../../constants/stage";
 import { glowLine, hairline, line, polygon } from "../../../engine/frame";
 import type { ElementKit, FxShapeDraw } from "../../../types/skillFx";
 import { grain } from "../../../utils/grain";
@@ -12,7 +12,6 @@ const SEGMENTS = 7;
 const NEAR_FLOOR = 44;
 const ARC_REACH = 100;
 const ARCS_MOST = 4;
-const DIM = 0x0a0818;
 const WIDTH_BY_RANK = [0, 1, 2, 4] as const;
 
 function strike(
@@ -66,21 +65,6 @@ export const drawBolt: FxShapeDraw = (cast, at, kit, progress, fade) => {
   const fromX = at.toX !== undefined ? (at.toX - at.x) * flip : 0;
   const jag = (4 + rank * 2.5) * (1 + 0.3 * cast.gradeInTier);
   const seed = Math.floor(progress * 5) + rank * 17;
-  if (rank >= 3) {
-    const dim = 1 - smooth(0.05, 0.3, progress);
-    if (dim > 0) {
-      polygon(
-        [
-          [-W * 2, -H * 2],
-          [W * 2, -H * 2],
-          [W * 2, H * 2],
-          [-W * 2, H * 2],
-        ],
-        DIM,
-        0.45 * dim,
-      );
-    }
-  }
   strike(kit, fromX, top, 0, end, jag, seed, a, WIDTH_BY_RANK[rank]);
   if (rank >= 1) {
     const my = top * 0.45;

@@ -3,6 +3,7 @@ import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
 import { bossHeld } from "../bossFight";
 import { coop } from "../coopHooks";
+import { asFoe } from "../foeFx";
 import { game, hero } from "../state";
 import { fieldPace } from "../timeFields";
 import { updateAirborne } from "./airborne";
@@ -48,7 +49,7 @@ function updateEnemy(e: Enemy, dt: number): void {
   const heldAt = e.x;
   actOnFoe(e, () => {
     e.cd -= sdt * attackPace(e);
-    kindOf(e.type).update(e, sdt, ts);
+    asFoe(() => kindOf(e.type).update(e, sdt, ts));
   });
   if (e.pinned > 0) {
     e.x = heldAt;

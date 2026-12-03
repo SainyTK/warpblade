@@ -14,7 +14,9 @@ The light buffer holds additive light per art pixel.
 Light alone never turns a dark pixel white, so outlines under a burst stay readable, and stacking more glow on one spot adds little.
 Put the brightest part of an effect in the color buffer as pixels, and use light for the bloom around it.
 
-Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, effects behind, shadows, foes, heroes, effects in front, particles, pickups, weather, mist, flaring lights, numbers.
+Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, weather, mist, numbers, foe effects in front.
+Foe effects are every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
+They draw last, so no hero effect, particle or number ever covers them.
 
 ## The static scene
 
@@ -106,7 +108,7 @@ A quiet cast takes 0.5 off.
 | early | under 0.35 | the bare shape, thin and small, a little light, one quiet sound layer |
 | mid | 0.35 to 0.8 | element motifs along the shape, a ground ring or rays, an arrival core, a branch, one afterimage, embers, a light shake |
 | late | 0.8 and up | a crossing or flanking second shape (cross cut, side pillars, side bolts, flank streaks), ground cracks, debris, hit stop, two sound layers |
-| evolved | evolved and 1.8 and up | the shape at twice the size or more, a field or wall of it, satellites and arcs to nearby foes, a brief screen dim on bolts, a scorch on the floor, bloom, a short flash, three sound layers |
+| evolved | evolved and 1.8 and up | the shape at twice the size, a field or wall of it, satellites and arcs to nearby foes, a scorch on the floor, bloom, three sound layers |
 
 An evolved cast of 2.4 and up also fills the screen: a column to the sky, a cut across the stage or a ring to the stage edge.
 Mastery moves a cast up inside its tier (`gradeInTier`), and each shape grows by up to a third with it, so mastery 4 reads larger than level 8.
@@ -124,18 +126,35 @@ A hero-specific picture goes in `signature`; it may call `ELEMENT_KITS[element].
 
 - Screen shake goes through `shake()`, which the Options toggle and reduced motion already silence.
   A shake only plays with a heavy hit: a hit from one of the hero's five biggest sources at 60% or more of that source's biggest hit, or a blow taking 20% of the hero's max HP (`src/game/heavyShake.ts`).
-  With reduced motion (`src/services/reducedMotion.ts`) there is no flash and no afterimage, and hit stop is halved.
+  With reduced motion (`src/services/reducedMotion.ts`) there is no afterimage, and hit stop is halved.
 - Skill effects draw no damage numbers, so the Options toggle for numbers is untouched.
-- After its first 0.05 s an effect over a foe that is winding up (any state but drift, walk or recover) fades: to 0.6 over a minion, to 0.3 over a mini boss or boss, with a wider margin around bosses, so wind-ups and telegraphs stay readable.
-- Light is capped so silhouettes survive a bright stage: tier light strength 0.2 to 0.32, bloom only on evolved casts, core glows 0.12, and quiet casts add no light.
+- Every skill effect goes through the calm hero layer (below), so wind-ups and telegraphs stay readable.
+- Light is capped so silhouettes survive a bright stage: tier light strength 0.16 to 0.22, bloom only on evolved casts, core glows 0.12, and quiet casts add no light.
 - No light washes a body to white, whatever the tier or how much is stacked.
   The frame tones a pixel's summed light by its brightest channel, so stacked colour keeps its hue, and light may never lift a pixel's darkest channel past 180 (`BLEACH_FLOOR` in `src/engine/frame.ts`), so a glow tints a hero or a foe in its element colour and stops short of white.
   Shared shapes and kits draw no pure white: their hottest stroke is the element ramp's top colour, and hits landing close together share one impact light.
   A charged skill's heart is a ring around the hero (`drawStrikeHeart` from `src/drill`), never a disc over the body, and tier art that surrounds the hero draws behind the hero.
-- The budget (`FX_BUDGET`): each live effect costs 1, 2, 3 or 5 by tier; past 15 quiet casts are dropped and the rest shed particles, past 28 new casts are dropped.
-  At most 180 particles a step, 8 live lights, glow radius 80, shake amplitude 5, one shake per 0.12 s and one hit stop per 0.3 s, and glows only on strokes drawn at half alpha or more.
+- The budget (`FX_BUDGET`): each live effect costs 1, 2, 3 or 5 by tier; past 9 quiet casts are dropped and the rest shed particles, past 16 new casts are dropped.
+  At most 90 particles a step, 5 live lights, glow radius 56, shake amplitude 5, one shake per 0.12 s and one hit stop per 0.3 s, and glows only on strokes drawn at half alpha or more.
+- Skill effects never flash the sky or dim the screen.
 - Measured in Chromium on an M-series Mac with 20 foes on screen and four evolved casts spawned every frame (far past real play): 4.8 ms a frame without skill effects, 7.7 ms with them, the budget holding the screen at five evolved effects.
   One evolved slash costs about 1.5 ms to draw, an evolved burst 0.8 ms, a late one 0.2 to 0.5 ms.
+
+### The calm hero layer
+
+Everything the heroes add in front of the characters is one layer (`src/scene/calmLayer.ts`, numbers in `FX_CALM` in `src/constants/calm.ts`): hero effects, skills, particles and flaring lights.
+After it is drawn, it is faded back toward the picture under it, one art pixel at a time (`src/engine/layer.ts`), so the foes under it show through.
+
+- The whole layer draws at 0.85.
+- When the layer covers more than 5% of the screen, it fades further with the square root of how far past that it goes, down to 0.4 of its strength. It fades at once and recovers over a few frames, so a big cast never flickers.
+- Over a foe that is winding up or striking (any state but drift, walk or recover, and not stunned or frozen) it fades to 0.6 over a minion and 0.25 over a mini boss or boss, with a margin of 8, 16 or 22 art pixels around the foe.
+- Over a calm mini boss or boss it fades to 0.55, so a big foe's body and its next move read through any build.
+- Within 2 art pixels of a foe effect drawn in the last frame it fades to 0.15, so telegraphs and projectiles have a clear edge.
+
+The heroes, the thrown sword, pickups and damage numbers sit outside the layer and stay crisp.
+A flash from a lightning strike, the top level ultimate or a boss phase lifts the screen by at most 24 (`SKY_FLASH_LIGHT`), under a third of the scene's own lightning.
+At most 14 damage numbers show at once, at most 5 of them a skill's quiet numbers and at most 3 over one foe (`DAMAGE_NUMBERS`).
+Storm arcs and void echoes from Resonance are short and dim (`PROC_LOOK`), burning, shocked and chilled foes shed few particles (`STATUS_PARTICLES`), at most 4 hit sparks show from hits landing at once (`HIT_CROWD`), and kill bursts thin out from the third kill at once (`KILL_BURST`).
 
 ### Matching the icon
 
