@@ -134,7 +134,7 @@ The crystal stands at the center with 187 HP, plus 15% per stage tier above the 
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
-Every foe goes for the crystal unless a standing hero is within its hunt range (70 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
+Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
 
@@ -296,7 +296,7 @@ A mini boss is one of its stage's own foes, or a foe of its own, drawn with its 
 The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
 It has no contact damage.
 Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
-A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.5 times the damage.
+A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.75 times the damage from the hero's own blows and skills (damage over time gets no bonus).
 A charge into the field's edge or the crystal crashes and tangles it for 2.8 s; the crystal takes the blow.
 When it besieges the crystal it trots back for a run-up first, so its charge tramples the foes around the crystal.
 From phase 2 a missed charge turns and charges back once before the tangle.
