@@ -1,4 +1,5 @@
 import { bossCharging } from "../../../../game/bossFight";
+import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
 import { TUSK, TUSK_LOOK, TUSK_MOVE, TUSK_REST } from "./constants";
@@ -63,6 +64,7 @@ const HIND_PIVOT = [-12, -6] as const;
 const FRONT_PIVOT = [18, -2] as const;
 const TANGLE_PITCH = 0.2;
 const TANGLE_HEAD = 0.42;
+const TANGLE_DROP = 3;
 const REAR_PITCH = -0.3;
 
 function rest(): void {
@@ -95,7 +97,33 @@ function tangleLean(k: number): void {
   pose.pivotY = FRONT_PIVOT[1];
   pose.pitch = TANGLE_PITCH * k;
   pose.headTilt = TANGLE_HEAD * k;
-  pose.headY = 3 * k;
+  pose.headY = TANGLE_DROP * k;
+}
+
+function skidPose(e: Enemy): void {
+  const k = clamp(e.st / TUSK.skid);
+  pose.pivotX = FRONT_PIVOT[0];
+  pose.pivotY = FRONT_PIVOT[1];
+  pose.pitch = TANGLE_PITCH * 0.5 * k;
+  pose.headTilt = 0.2 + 0.1 * k;
+  pose.stride = -2;
+  pose.tail = "stream";
+}
+
+/** how far a stagger caught mid-skid has bent it into the tangle: 1 for every other tangle */
+function snareIn(e: Enemy): number {
+  if (e.n !== TUSK_REST.skid) return 1;
+  const memory = tuskMemory(e);
+  memory.snaredAt ??= game.t;
+  return clamp((game.t - memory.snaredAt) / TUSK_LOOK.skidSnare);
+}
+
+function bendIntoTangle(e: Enemy, k: number): void {
+  skidPose(e);
+  pose.pitch = lerp(pose.pitch, TANGLE_PITCH, k);
+  pose.headTilt = lerp(pose.headTilt, TANGLE_HEAD, k);
+  pose.headY = lerp(pose.headY, TANGLE_DROP, k);
+  pose.stride = lerp(pose.stride, 0, k);
 }
 
 function windGorePose(e: Enemy, time: number): void {
@@ -153,21 +181,17 @@ function recoverPose(e: Enemy, time: number): void {
     return;
   }
   if (tangled(e)) {
-    tangleLean(1);
-    pose.tangle = (e.stun > 0 ? 1 : clamp(e.st / TUSK_LOOK.snare)) * clamp(tangleLeft(e) / TUSK_LOOK.unsnare);
+    const k = snareIn(e);
+    if (k < 1) bendIntoTangle(e, k);
+    else tangleLean(1);
+    pose.tangle = (e.stun > 0 ? k : clamp(e.st / TUSK_LOOK.snare)) * clamp(tangleLeft(e) / TUSK_LOOK.unsnare);
     pose.tail = "limp";
     pose.maneShake = Math.sin(time * 9) * 0.3;
     pose.headX = Math.sin(time * 5) * 0.4;
     return;
   }
   if (e.n === TUSK_REST.skid) {
-    const k = clamp(e.st / TUSK.skid);
-    pose.pivotX = FRONT_PIVOT[0];
-    pose.pivotY = FRONT_PIVOT[1];
-    pose.pitch = TANGLE_PITCH * 0.5 * k;
-    pose.headTilt = 0.2 + 0.1 * k;
-    pose.stride = -2;
-    pose.tail = "stream";
+    skidPose(e);
     return;
   }
   const k = 1 - clamp(e.st / TUSK.wrench);

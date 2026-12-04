@@ -10,6 +10,8 @@ export interface TuskMemory {
   aimed: boolean;
   edge: boolean;
   tangledAt: number;
+  /** when a stagger caught it mid-skid, as first drawn; null until then */
+  snaredAt: number | null;
   struck: Set<number>;
   cleared: Set<number>;
   trampled: Set<Enemy>;
@@ -30,6 +32,7 @@ export function tuskMemory(e: Enemy): TuskMemory {
     aimed: false,
     edge: false,
     tangledAt: 0,
+    snaredAt: null,
     struck: new Set(),
     cleared: new Set(),
     trampled: new Set(),

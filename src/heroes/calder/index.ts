@@ -25,7 +25,7 @@ export const CALDER_MODULE: HeroModule = {
   castUltimate: castCylinderBreak,
   icons: CALDER_ICONS,
   touch: {
-    art: (action, ability, known) => calderArt(action, isAbility(ability) ? ability : "slug", known.filter(isAbility)),
+    art: (action, ability) => calderArt(action, isAbility(ability) ? ability : "slug"),
     tint: (ability) => ABILITY_COLOR[isAbility(ability) ? ability : "slug"],
   },
   meter: CALDER_METER,

@@ -25,7 +25,7 @@ export const SAYA_MODULE: HeroModule = {
   castUltimate: castSilentMoon,
   icons: SAYA_SKILL_ICONS,
   touch: {
-    art: (action, ability, known) => sayaArt(action, abilityOf(ability), known),
+    art: (action, ability) => sayaArt(action, abilityOf(ability)),
     tint: (ability) => hex(ABILITY_TAB[abilityOf(ability)].tint),
   },
   meter: FOCUS_METER,

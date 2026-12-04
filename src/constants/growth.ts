@@ -39,12 +39,12 @@ export const FLOW = {
   cap: 25,
   perStack: 0.04,
   perHit: 1,
-  perfectDodge: 5,
+  perfectDodge: 6,
   /** seconds after the last hero hit before the stacks drain */
   grace: 2.5,
   drainPerSecond: 4,
   /** share kept when the hero is hurt */
-  keptOnHurt: 0.5,
+  keptOnHurt: 0.375,
 } as const;
 /** chests: evolutions only from this wave, and the chance of 3 or 5 upgrades before luck */
 export const CHEST = { evolveFromWave: 8, three: 0.1, five: 0.03 } as const;

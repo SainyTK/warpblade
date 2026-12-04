@@ -1,10 +1,10 @@
-import type { Color } from "../../../types/color";
 import type { IconArt } from "../../../types/heroModule";
 import type { TouchButtonAction } from "../../../types/touch";
+import { cycleArt } from "../../../ui/touch/icons/cycleArt";
 import { ICON_WHITE } from "../../../ui/touch/icons/iconArt";
 import { DODGE, JUMP, NOVA } from "../../../ui/touch/icons/sharedArt";
 import { hex } from "../../../utils/color";
-import { ABILITY_COLOR, KAEL_ABILITIES } from "../constants/spells";
+import { ABILITY_COLOR } from "../constants/spells";
 import type { KaelAbility } from "../types/spell";
 
 const SWORD: IconArt = {
@@ -122,33 +122,8 @@ const SPELLS: Record<KaelAbility, IconArt> = {
   },
 };
 
-/** where each ability's dot sits on the switch button, in rotation order round a ring */
-const RING_DOTS: readonly (readonly [number, number])[] = [
-  [4, 0],
-  [8, 3],
-  [6, 8],
-  [2, 8],
-  [0, 3],
-];
-const RING_KEYS = ["A", "B", "C", "D", "E"] as const;
-
-/** the switch button: a dot per ability Kael holds round a ring, in its own colour, the selected one with a white core */
-function abilityRing(selected: KaelAbility, known: readonly KaelAbility[]): IconArt {
-  const rows = Array.from({ length: 9 }, () => Array<string>(9).fill("."));
-  KAEL_ABILITIES.forEach((a, i) => {
-    if (!known.includes(a)) return;
-    const [x, y] = RING_DOTS[i];
-    rows[y][x] = a === selected ? "W" : RING_KEYS[i];
-  });
-  const colors: Record<string, Color> = { W: ICON_WHITE };
-  KAEL_ABILITIES.forEach((a, i) => {
-    colors[RING_KEYS[i]] = ABILITY_COLOR[a];
-  });
-  return { rows: rows.map((r) => r.join("")), colors };
-}
-
-/** Kael's button art, per action, selected ability and the abilities he holds */
-export function kaelArt(action: TouchButtonAction, ability: KaelAbility, known: readonly KaelAbility[]): IconArt {
+/** Kael's button art, per action and selected ability */
+export function kaelArt(action: TouchButtonAction, ability: KaelAbility): IconArt {
   switch (action) {
     case "attack":
       return SWORD;
@@ -161,7 +136,7 @@ export function kaelArt(action: TouchButtonAction, ability: KaelAbility, known: 
     case "cast":
       return SPELLS[ability];
     case "cycle":
-      return abilityRing(ability, known);
+      return cycleArt(ABILITY_COLOR[ability]);
     case "ultimate":
       return NOVA;
   }

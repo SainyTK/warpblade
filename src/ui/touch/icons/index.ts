@@ -11,5 +11,5 @@ export { stickIcon } from "./stickIcons";
 export function touchIcon(action: TouchButtonAction, s: TouchSelection, drill: boolean): SpriteImage {
   if (action === "dash") return iconFrom("dodge", DODGE);
   if (drill && action === "ultimate") return iconFrom("warpStrike", WARP_STRIKE);
-  return iconFrom(`${action}:${selectionKey(s)}`, heroModule(s.hero).touch.art(action, s.ability, s.known));
+  return iconFrom(`${action}:${selectionKey(s)}`, heroModule(s.hero).touch.art(action, s.ability));
 }

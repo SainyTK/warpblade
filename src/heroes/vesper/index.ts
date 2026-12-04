@@ -21,7 +21,7 @@ export const VESPER_MODULE: HeroModule = {
   castUltimate: castDuskWaltz,
   icons: VESPER_SKILL_ICONS,
   touch: {
-    art: (action, ability, known) => vesperArt(action, ability as VesperAbility, known as VesperAbility[]),
+    art: (action, ability) => vesperArt(action, ability as VesperAbility),
     tint: (ability) => ABILITY_COLOR[(ability || "crescent") as VesperAbility],
   },
   meter: TEMPO_METER,

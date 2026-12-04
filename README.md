@@ -68,7 +68,7 @@ The clock sets how strong the foes are and how many come:
 
 Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.
 Warnings about sides and big foes always win over the level-up banner, and the stage name shows at the start of every stage.
-Every banner sits on a dark plate, so the damage numbers behind it never bury it.
+Every banner sits on a dark plate, so the damage numbers behind it never bury it, between the HUD and the crystal, so it never covers the skill icons, the charged skill gauge or the hero.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
@@ -109,8 +109,8 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
 
 ## Growth: Resonance and Fusions
 
-In a stage, 26 levels give a skill point, from level 9 to 97, at the levels the clock reaches at even steps: about one every 11 seconds.
-In the wave arena every level up to 30 gives a point, then every second level.
+In a stage, 12 levels give a skill point, from level 4 to 29, at the levels the clock reaches at even steps: one about every 25 seconds.
+In the wave arena every level up to the cap of 30 gives a point.
 A level up with a point gets a chime, and the "Level N" banner when no warning is showing; the others only a soft ring at your feet.
 Points open on three cards as soon as you level up: one is always a new skill and one the next rank of a skill you hold, so each pick weighs a wider build against a deeper one.
 
@@ -185,7 +185,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Later in a stage a chest can evolve a skill at rank 3 whose partner skill is held at rank 2 or more.
   Kael's Fire Flask evolves with Crystal Familiar into Sunflask.
   Until the player has made an evolution once, a card names only the partner's element: "evolves with a Frost skill".
-- **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge adds five, and getting hurt halves it.
+- **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge or a parry adds six, and getting hurt leaves three eighths of it.
 - **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. Walk over them to collect them; any left behind fly to the hero after 4 seconds, or in a room to the nearest standing hero.
   Attack and ability power grow 8.7% with every level, compounding; levels leave max HP and MP as they are.
 - **Heart Shards and Mana Shards.** Max HP and MP grow only from shards: every boss drops a Heart Shard (+3 max HP) and a Mana Shard (+2 max MP), and elites and other foes sometimes drop one.
@@ -270,6 +270,7 @@ The stick on the left appears wherever your left thumb lands.
 Push it to walk, push it all the way to run, push up to jump and down for the down variants.
 The buttons on the right sit in an arc around a large Attack button: tap it to attack, and hold it to warp.
 Around it sit Jump, Dodge, Guard, an ability button that casts on a tap and casts the wide form on a hold, Switch, and Ultimate.
+Switch shows two arrows chasing round a ring with the selected ability's colour at its centre.
 In a stage, holding Attack charges the charged skill, the ability button casts the next ready spell, and the Ultimate button becomes Warp.
 Each hero's buttons carry that hero's own names where they differ.
 Several fingers work at once, and a thumb can slide from one button to the next.
@@ -290,7 +291,7 @@ Move through the menu with the arrow keys or `W` `S`, pick with `J` or `Enter`, 
 The Controls screen lists every key from the game's key map, and on touch screens the stick and buttons as they look on screen.
 Options holds sound, volume, music volume, screen shake, damage numbers, vibration on devices that can vibrate, and fullscreen, saved in this browser.
 
-In a stage, 26 levels give a skill point: 9, 17, 23, 28, 33, 38, 43, 46, 50, 53, 56, 60, 62, 65, 68, 70, 73, 76, 78, 81, 84, 86, 89, 92, 94 and 97; in the wave arena, every level up to 30, then every second level.
+In a stage, 12 levels give a skill point: 4, 8, 11, 14, 16, 19, 20, 22, 24, 26, 28 and 29; in the wave arena, every level up to the cap of 30.
 The skill choices open when you level up.
 Leave, or `Esc`, puts the cards away with your points kept; they open again at the next level up that gives a point, or when a big foe falls.
 In co-op the cards open for every player with points.

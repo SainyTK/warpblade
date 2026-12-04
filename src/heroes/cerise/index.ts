@@ -21,7 +21,7 @@ export const CERISE_MODULE: HeroModule = {
   castUltimate: castRoseTempest,
   icons: CERISE_SKILL_ICONS,
   touch: {
-    art: (action, ability, known) => ceriseArt(action, (ability || "flurry") as CeriseAbility, known),
+    art: (action, ability) => ceriseArt(action, (ability || "flurry") as CeriseAbility),
     tint: (ability) => ABILITY_COLOR[(ability || "flurry") as CeriseAbility] ?? ABILITY_COLOR.flurry,
   },
   meter: POINTS_METER,

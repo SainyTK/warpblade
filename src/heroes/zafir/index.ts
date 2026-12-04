@@ -21,7 +21,7 @@ export const ZAFIR_MODULE: HeroModule = {
   castUltimate: castSandstorm,
   icons: ZAFIR_SKILL_ICONS,
   touch: {
-    art: (action, ability, known) => zafirArt(action, ability as ZafirAbility, known as ZafirAbility[]),
+    art: (action, ability) => zafirArt(action, ability as ZafirAbility),
     tint: (ability) => ABILITY_COLOR[(ability || "spout") as ZafirAbility],
   },
   meter: WHIRL_METER,

@@ -12,6 +12,7 @@ import { inRoom, roomView } from "../store/coop";
 import { xpToNext } from "../utils/progression";
 import { minutesSeconds } from "../utils/runReport";
 import { updateAbilityTabs } from "./abilityTabs";
+import { placeBanner } from "./bannerPlace";
 import { updateBossCard } from "./bossCard";
 import { updateBuildStrip } from "./buildStrip";
 import { updateChestNotice } from "./chest/chestNotice";
@@ -160,6 +161,9 @@ export function updateHud(): void {
   bossEnrage.textContent = enrageText(bar?.enrageIn ?? null);
   boss.classList.toggle("shielded", !!bar?.shielded);
   bossMarks.innerHTML = (bar?.marks ?? []).map((m) => `<i style="left:${m * 100}%"></i>`).join("");
+  const bannerShown = game.banner.time > 0 && !bossCardView();
+  const bannerFresh = !banner.classList.contains("show") || banner.textContent !== game.banner.text;
   banner.textContent = game.banner.text;
-  banner.classList.toggle("show", game.banner.time > 0 && !bossCardView());
+  if (bannerShown && bannerFresh) placeBanner(banner);
+  banner.classList.toggle("show", bannerShown);
 }

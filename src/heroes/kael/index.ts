@@ -20,7 +20,7 @@ export const KAEL_MODULE: HeroModule = {
   castUltimate: castKaelUltimate,
   icons: KAEL_SKILL_ICONS,
   touch: {
-    art: (action, ability, known) => kaelArt(action, ability as KaelAbility, known as KaelAbility[]),
+    art: (action, ability) => kaelArt(action, ability as KaelAbility),
     tint: (ability) => ABILITY_COLOR[(ability || "lance") as KaelAbility],
   },
   drill: KAEL_DRILL,

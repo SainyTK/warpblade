@@ -35,8 +35,8 @@ export interface HeroMeter {
 
 /** how the touch controller draws one hero's buttons */
 export interface HeroTouchLook {
-  /** the face of a button, given the selected ability on I and the abilities the hero knows */
-  art(action: TouchButtonAction, ability: string, known: readonly string[]): IconArt;
+  /** the face of a button, given the selected ability on I */
+  art(action: TouchButtonAction, ability: string): IconArt;
   /** the rim colour of the buttons that follow the selected ability (those whose text has no accent) */
   tint(ability: string): Color;
 }

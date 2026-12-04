@@ -4,7 +4,7 @@ import { feat } from "../feat";
 import { progress } from "../state";
 import { currentBuildStats } from "./stats";
 
-/** Flow: the hero's own hits build stacks that multiply every source; time without a hit drains them, a hurt halves them */
+/** Flow: the hero's own hits build stacks that multiply every source; time without a hit drains them, a hurt cuts them to three eighths */
 export const flowDamage = (): number => flowMultiplier(progress.build.flow);
 
 export function addFlow(stacks: number): void {
