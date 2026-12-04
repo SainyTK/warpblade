@@ -185,6 +185,7 @@ A Sky or Below band off screen, or too close to the edge, is drawn at the screen
 
 Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then "The rifts tear open", then threats (the stage name, sides, big foes, staggers, enrages, a fallen hero and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
 Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
+It sits at 38% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower (`placeBanner` in `src/ui/bannerPlace.ts`, measured each time a banner shows).
 A higher priority replaces the banner showing at once, and an equal threat or build banner replaces it once it has shown for 1 s.
 Any other threat or build banner waits in a queue of at most 3, in order of priority, and a waiting banner older than 4 s is dropped, so a stale side warning never shows after the side has turned.
 A note never waits: it shows only when nothing else, or another note, is showing.
@@ -302,7 +303,7 @@ It has no contact damage.
 Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
 A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.75 times the damage from the hero's own blows, abilities and ultimate (picked skills and damage over time get no bonus).
 A charge into the field's edge or the crystal crashes and tangles it for 2.8 s; the crystal takes the blow.
-A stagger break during the skid or the tangle keeps it tangled until the stun or the tangle ends, whichever is later.
+A stagger break during the skid or the tangle keeps it tangled until the stun or the tangle ends, whichever is later, and a stagger during the skid bends it from the skid into the tangle over 0.12 s.
 A jump clears the charge once the tusks have passed under the hero; the gore box reaches 14 px up, the height of its lowered tusks.
 When it besieges the crystal it trots back for a run-up first, so its charge tramples the foes around the crystal.
 From phase 2 a missed charge turns and charges back once before the tangle.

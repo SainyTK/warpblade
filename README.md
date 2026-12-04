@@ -68,7 +68,7 @@ The clock sets how strong the foes are and how many come:
 
 Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.
 Warnings about sides and big foes always win over the level-up banner, and the stage name shows at the start of every stage.
-Every banner sits on a dark plate, so the damage numbers behind it never bury it.
+Every banner sits on a dark plate, so the damage numbers behind it never bury it, and below the HUD, so it never covers the skill icons or the charged skill gauge.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
@@ -270,6 +270,7 @@ The stick on the left appears wherever your left thumb lands.
 Push it to walk, push it all the way to run, push up to jump and down for the down variants.
 The buttons on the right sit in an arc around a large Attack button: tap it to attack, and hold it to warp.
 Around it sit Jump, Dodge, Guard, an ability button that casts on a tap and casts the wide form on a hold, Switch, and Ultimate.
+Switch shows two arrows chasing round a ring with the selected ability's colour at its centre.
 In a stage, holding Attack charges the charged skill, the ability button casts the next ready spell, and the Ultimate button becomes Warp.
 Each hero's buttons carry that hero's own names where they differ.
 Several fingers work at once, and a thumb can slide from one button to the next.
