@@ -47,6 +47,8 @@ export const TUSK_LOOK = {
   emberChance: 0.06,
   glowRadius: 34,
   snare: 0.15,
+  /** seconds a stagger during the skid takes to bend it from the skid into the tangle */
+  skidSnare: 0.12,
   unsnare: 0.1,
   skidChips: 6,
   edgeChips: 8,

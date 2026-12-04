@@ -103,6 +103,7 @@ function endCharge(e: Enemy, crashed: boolean): void {
     return;
   }
   Object.assign(e, { state: "recover", st: 0, n: TUSK_REST.skid });
+  memory.snaredAt = null;
   chips(e, TUSK_LOOK.skidChips, 60);
 }
 
