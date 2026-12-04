@@ -1,0 +1,386 @@
+{
+  "version": "0.17.2",
+  "kind": "small",
+  "date": "2026-12-05",
+  "title": "Clean play pays",
+  "tagline": "Flow now rewards a perfect dodge or a parry more and keeps less when you get hit. Runs are shorter and sharper too: the hero level caps at 30, a stage deals 12 picks of three-rank skills, every stage fights at the Sunlit Ruins' strength, hero effects are calmer, and every run draws its own waves.",
+  "intro": "This patch carries a large set of changes from the last two days: a level cap of 30, 12 picks per stage, three-rank skills, one foe strength for every stage, calmer hero effects, fewer damage numbers and waves that change from run to run. Together they make a stage shorter to read and harder to predict, and they keep your own attacks and the foes' warnings in view. On top of that we changed Flow so it tracks how cleanly you play: reading an attack now pays more, and trading hits costs more. We also fixed three things you could see on screen. The warning banner no longer covers your skill icons on a small screen, the touch Switch button finally shows what it does, and the Bramble Tusk no longer snaps into its tangle when you stagger it mid-skid.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "stages",
+      "entries": [
+        {
+          "name": "Foe strength on every stage",
+          "tag": "adjusted",
+          "summary": "Every stage now has the Sunlit Ruins' foe HP and damage, and only its twist sets it apart.",
+          "context": "Later stages stacked extra foe HP and damage on top of their twist, so a stage's character got lost under raw numbers. With one strength for all, the twist is what makes a stage different.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Foe HP on later stages",
+              "before": "x1.3 to x3, by stage tier",
+              "after": "x1, the Sunlit Ruins' strength"
+            },
+            {
+              "kind": "stat",
+              "label": "Foe damage on later stages",
+              "before": "x1.1 to x1.6, by stage tier",
+              "after": "x1, the Sunlit Ruins' strength"
+            },
+            {
+              "kind": "stat",
+              "label": "Crystal HP on later stages",
+              "before": "+15% per stage tier",
+              "after": "The same on every stage"
+            },
+            {
+              "kind": "note",
+              "text": "Each stage's twist is unchanged, for example Hot Forge in the Cinder Foundry still gives foes x0.8 HP and x1.2 damage. A stage's tier now sets only its Hyper price."
+            }
+          ]
+        },
+        {
+          "name": "Waves",
+          "tag": "adjusted",
+          "summary": "Every stage opens with a wave from the West and then one from the East, and after that each run draws its own sides, wave lengths and surges.",
+          "context": "Once you had played a stage a few times you knew where every wave would come from. The fixed opening still makes you cross the crystal early, and from then on you have to read the warnings.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Opening",
+              "before": "Only the West for the first 45 s",
+              "after": "A wave from the West, then a wave from the East"
+            },
+            {
+              "kind": "stat",
+              "label": "Sides after the opening",
+              "before": "Swap to the other side in a set order",
+              "after": "Random sides from the open front, the same side again included"
+            },
+            {
+              "kind": "stat",
+              "label": "Wave length before 1:45",
+              "before": "15 s",
+              "after": "A random 9 to 21 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Surges from 3:00",
+              "before": "Every 10 s",
+              "after": "About every 10 s, at random times, from a random side"
+            },
+            {
+              "kind": "note",
+              "text": "Each run draws a fresh seed, so no two runs share a wave schedule. Every change of sides still gets a 'Next from' banner and a blinking edge mark 4 s ahead."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Flow",
+          "tag": "adjusted",
+          "summary": "A perfect dodge or a parry adds more Flow, and getting hurt now takes more of it away.",
+          "context": "Our tests showed a player who mashes doing almost as well as one who reads attacks, and Flow is the reward every hero shares. A perfect dodge or a parry should be worth more than a landed hit, and taking hits in a big fight should cost a clear part of the bonus. A careful player who is not getting hit keeps the same damage as before.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Flow stacks from a perfect dodge or a parry",
+              "before": "5 (x1.20 damage)",
+              "after": "6 (x1.24 damage)"
+            },
+            {
+              "kind": "stat",
+              "label": "Flow kept when you get hurt",
+              "before": "50 percent",
+              "after": "37.5 percent"
+            },
+            {
+              "kind": "stat",
+              "label": "Flow left after a hit at a full bar of 25",
+              "before": "12",
+              "after": "9"
+            },
+            {
+              "kind": "note",
+              "text": "Each stack is still +4% damage on every source, up to 25 stacks. Slow motion, MP, the stamina refund and the PERFECT and PARRY cues are unchanged."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "flow-perfect-dodge.mp4",
+            "poster": "flow-perfect-dodge.png",
+            "alt": "In the Sunlit Ruins the Bramble Tusk charges at Kael from the right with its tusks lowered. Kael dodges through it at the last moment and the PERFECT cue pops up, while the Flow bar in the top left fills and its multiplier steps from x1.0 to x1.2. The Tusk skids and digs into the ground, tangled, and Kael turns and slashes its back. BACK, CRIT and KEEN numbers rise, the Staggered banner shows, the hit counter climbs to 11 and the Flow multiplier keeps rising to x1.7.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Levels and skill picks",
+          "tag": "adjusted",
+          "summary": "The hero level now caps at 30, and a stage gives 12 picks for skills of three ranks, so each pick matters more.",
+          "context": "With 26 picks in five minutes, cards kept cutting into fights and most picks were small. Fewer, bigger picks give a run a clearer build story, and a stage still cannot max every skill, so you choose between a wider build and a deeper one.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Hero level cap",
+              "before": "99",
+              "after": "30"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill points in a stage",
+              "before": "26, from level 9 to 97, about one every 11 s",
+              "after": "12, at levels 4, 8, 11, 14, 16, 19, 20, 22, 24, 26, 28 and 29, one about every 25 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Ranks per skill",
+              "before": "4",
+              "after": "3"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill slots",
+              "before": "8: four at the start, then at levels 15, 30, 45 and 60",
+              "after": "6: four at the start, then at levels 10 and 20"
+            },
+            {
+              "kind": "stat",
+              "label": "Rank a skill needs for a chest to evolve it",
+              "before": "Rank 4",
+              "after": "Rank 3, with its partner at rank 2 or more"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill points in the wave arena",
+              "before": "Every level up to 30, then every second level",
+              "after": "Every level up to the cap of 30"
+            },
+            {
+              "kind": "note",
+              "text": "Foe power was retuned for the new cap, so a well-planned build faces about the same challenge as before."
+            }
+          ]
+        },
+        {
+          "name": "Threat lanes on skill cards",
+          "tag": "adjusted",
+          "summary": "Each card in a pick now answers a different threat, Crowd, Boss, Air or Survival, and shows it as a tag.",
+          "context": "A pick should be a real trade-off. When the three cards cover different threats, taking one leaves the others unanswered for now.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Cards in one pick",
+              "before": "Could answer the same threat",
+              "after": "Each answers a different threat while the pool allows it"
+            },
+            {
+              "kind": "stat",
+              "label": "Tag on a skill card",
+              "before": "Its two roles",
+              "after": "Its lane, under the rank line"
+            },
+            {
+              "kind": "note",
+              "text": "When no card of a new lane is left, the draw takes any card."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Calmer hero effects",
+          "tag": "adjusted",
+          "summary": "Your effects are smaller and softer, and foe wind-ups, telegraphs and projectiles now draw over them, so you can read the next threat in any build.",
+          "context": "Late in a run a big build's effects covered the foes' warnings, which made a fight harder to read the stronger you got. Your hero, the thrown sword, pickups and damage numbers stay crisp.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Particles in an evolved skill effect",
+              "before": "44",
+              "after": "22"
+            },
+            {
+              "kind": "stat",
+              "label": "Size of an evolved skill effect",
+              "before": "x2.6",
+              "after": "x2"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill effect particles per step",
+              "before": "180",
+              "after": "90"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill lights at once",
+              "before": "8",
+              "after": "5"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill effect budget (quiet casts dropped from, new casts dropped from)",
+              "before": "15, 28",
+              "after": "9, 16"
+            },
+            {
+              "kind": "stat",
+              "label": "Sky flash and screen dim from skill effects",
+              "before": "On evolved casts",
+              "after": "None"
+            },
+            {
+              "kind": "stat",
+              "label": "Kill bursts when many foes fall at once",
+              "before": "Thin from the fourth kill, down to 20 percent",
+              "after": "Thin from the third kill, down to 15 percent"
+            },
+            {
+              "kind": "note",
+              "text": "Hero effects draw as one layer at 85 percent and fade further when they cover a lot of the screen, over a foe that is winding up or striking, over a mini boss or boss, and right beside a foe's telegraph or projectile."
+            },
+            {
+              "kind": "note",
+              "text": "Resonance procs, status particles on burning, shocked and chilled foes, and hit sparks from many hits at once are quieter too."
+            }
+          ]
+        },
+        {
+          "name": "Damage numbers",
+          "tag": "adjusted",
+          "summary": "Fewer damage numbers show at once, and fast hits on one foe add into one number, so a boss fight stays readable.",
+          "context": "In crowds and boss fights, stacks of numbers covered the foes and each other.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Numbers on screen at once",
+              "before": "28",
+              "after": "14"
+            },
+            {
+              "kind": "stat",
+              "label": "Time in which hits on one foe add into one number",
+              "before": "0.3 s",
+              "after": "0.45 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Numbers over one foe",
+              "before": "No limit",
+              "after": "3"
+            },
+            {
+              "kind": "stat",
+              "label": "Quiet numbers from a skill's secondary hits",
+              "before": "No limit",
+              "after": "5"
+            }
+          ]
+        },
+        {
+          "name": "Bramble Tusk: stagger during the skid",
+          "tag": "fix",
+          "summary": "When you stagger the Tusk while it skids, it now bends into its tangle over a few frames.",
+          "context": "The Tusk used to jump from its skid to the full tangle pose in one frame, which looked like a broken animation on the mini boss most players fight first.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Skid to tangle pose after a stagger mid-skid",
+              "before": "One frame",
+              "after": "An even bend over 0.12 s"
+            },
+            {
+              "kind": "note",
+              "text": "The stagger's shake, the 'Staggered' banner and the stagger bar are unchanged, and a stagger still keeps it tangled. A skid into the tangle with no stagger looks as before."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: a stagger in the last 0.12 s of the skid still snaps the rest of the bend."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Banners on small screens",
+          "tag": "fix",
+          "summary": "A warning banner now sits between the HUD and the crystal, so it no longer covers your skill icons, the charged skill gauge or your hero.",
+          "context": "At 640 by 360 a long warning such as 'Next from the West, the East and the Sky' covered the skill icons and the charged skill gauge, the two things you check in a fight, right when the game wanted you to look up.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Top of the banner",
+              "before": "38 percent of the stage's height, whatever the HUD's size",
+              "after": "38 percent, or 4 art pixels below the HUD when the HUD reaches lower"
+            },
+            {
+              "kind": "stat",
+              "label": "Bottom of the banner",
+              "before": "Wherever the text ends",
+              "after": "Above the crystal and a standing hero's head"
+            },
+            {
+              "kind": "stat",
+              "label": "Banner text at 640 by 360 late in a run",
+              "before": "25.6 px",
+              "after": "16.6 px, on one line"
+            },
+            {
+              "kind": "note",
+              "text": "When the room is short the text shrinks a pixel at a time, down to 12 px. At 1280 by 720 nothing changes."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: at 568 by 320 the plate still covers the hero's head. A banner keeps its place until the next one shows, even if the HUD grows or the window changes size."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "banner-below-hud.png",
+            "alt": "At 2:04 on the clock in the Sunlit Ruins at 640 by 360, the warning 'Next from every side' sits on its dark plate just below the HUD. The HP, MP, stamina and Flow bars, both rows of skill icons on the left and the charged skill gauge on the right are all fully visible above it. Below the plate, Kael dashes through a burst of bramble spikes with a PERFECT cue while a line of foes closes in from the right.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Touch Switch button",
+          "tag": "fix",
+          "summary": "The Switch button on the touch controller now shows two arrows around a ring with your selected ability's colour at the centre, for every hero.",
+          "context": "Switch is the only way to change your ability on a phone, and its icon was a few single pixels that read as an empty dark circle.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Switch icon",
+              "before": "One dot per known ability on an empty ring",
+              "after": "Two white arrows chasing round a ring, with the selected ability's colour at the centre"
+            },
+            {
+              "kind": "note",
+              "text": "The button's size, place, label and the O key are unchanged. Each hero keeps their own ability colours."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "switch-button.png",
+            "alt": "The touch buttons on the right of a phone screen during a Kael run in the Sunlit Ruins, shown twice side by side. On the left, before the patch, the Switch button at the top right is an orange ring around an empty dark circle with a few stray dots. On the right, after the patch, the same button shows a white cycle glyph of two curved arrows around a solid orange square, the colour of the selected Fire ability. The attack, jump, dash, guard, cast and ultimate buttons around it are the same in both.",
+            "width": 1224,
+            "height": 672
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
