@@ -163,7 +163,7 @@ export function updateHud(): void {
   bossMarks.innerHTML = (bar?.marks ?? []).map((m) => `<i style="left:${m * 100}%"></i>`).join("");
   const bannerShown = game.banner.time > 0 && !bossCardView();
   const bannerFresh = !banner.classList.contains("show") || banner.textContent !== game.banner.text;
-  if (bannerShown && bannerFresh) placeBanner(banner);
   banner.textContent = game.banner.text;
+  if (bannerShown && bannerFresh) placeBanner(banner);
   banner.classList.toggle("show", bannerShown);
 }

@@ -772,7 +772,7 @@ body[data-hud="inside"] .build-reserve {
   text-align: center;
   text-wrap: balance;
   font-family: var(--display);
-  font-size: clamp(16px, 4vw, 30px);
+  font-size: var(--banner-font, clamp(16px, 4vw, 30px));
   text-shadow: 0 0 12px rgba(180, 168, 255, 0.6);
   pointer-events: none;
   opacity: 0;
