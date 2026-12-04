@@ -760,7 +760,7 @@ body[data-hud="inside"] .build-reserve {
 }
 .banner {
   position: absolute;
-  top: 38%;
+  top: max(38%, var(--below-hud, 0px));
   left: 50%;
   translate: -50% 0;
   box-sizing: border-box;

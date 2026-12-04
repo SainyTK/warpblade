@@ -13,3 +13,6 @@ export const BANNER_QUEUE = {
   maxAgeSeconds: 4,
   replaceAfterSeconds: 1,
 } as const;
+
+/** art pixels kept between the HUD's bottom edge and the banner plate when the HUD sits over the stage */
+export const BANNER_BELOW_HUD = 4;
