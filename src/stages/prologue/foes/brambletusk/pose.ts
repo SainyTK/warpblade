@@ -115,7 +115,7 @@ function snareIn(e: Enemy): number {
   if (e.n !== TUSK_REST.skid) return 1;
   const memory = tuskMemory(e);
   memory.snaredAt ??= game.t;
-  return ease.outCubic(clamp((game.t - memory.snaredAt) / TUSK_LOOK.skidSnare));
+  return clamp((game.t - memory.snaredAt) / TUSK_LOOK.skidSnare);
 }
 
 function bendIntoTangle(e: Enemy, k: number): void {
