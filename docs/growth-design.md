@@ -112,9 +112,9 @@ Rules:
 
 `FLOW` in `src/constants/growth.ts`.
 
-- Every hit of the hero's own (`attacks`, `abilities`, `ultimate`) that lands on a foe adds 1 stack. A perfect dodge adds 5.
+- Every hit of the hero's own (`attacks`, `abilities`, `ultimate`) that lands on a foe adds 1 stack. A perfect dodge or a parry adds 6.
 - Up to 25 stacks, +20% per Resonance level. Each stack is +4% damage on every source, skill sources included, so a full bar doubles damage.
-- 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt halves them.
+- 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt leaves three eighths of them, rounded down.
 - The HUD shows the bar and the multiplier.
 
 ## Stage arc: crystal defense, level 1 to 30 in 5 minutes
@@ -300,7 +300,7 @@ A mini boss is one of its stage's own foes, or a foe of its own, drawn with its 
 The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
 It has no contact damage.
 Its Gore Charge paws the ground for 0.8 s, then charges up to 220 px; a hero in the way takes the hit and a toss, and the charge stops.
-A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.75 times the damage from the hero's own blows and skills (damage over time gets no bonus).
+A charge that misses, because the hero dodged through or jumped it, runs on 36 px past the hero, skids and leaves it tangled for 2.4 s, taking 1.75 times the damage from the hero's own blows, abilities and ultimate (picked skills and damage over time get no bonus).
 A charge into the field's edge or the crystal crashes and tangles it for 2.8 s; the crystal takes the blow.
 A stagger break during the skid or the tangle keeps it tangled until the stun or the tangle ends, whichever is later.
 A jump clears the charge once the tusks have passed under the hero; the gore box reaches 14 px up, the height of its lowered tusks.

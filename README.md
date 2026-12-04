@@ -185,7 +185,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Later in a stage a chest can evolve a skill at rank 3 whose partner skill is held at rank 2 or more.
   Kael's Fire Flask evolves with Crystal Familiar into Sunflask.
   Until the player has made an evolution once, a card names only the partner's element: "evolves with a Frost skill".
-- **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge adds five, and getting hurt halves it.
+- **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge or a parry adds six, and getting hurt leaves three eighths of it.
 - **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. Walk over them to collect them; any left behind fly to the hero after 4 seconds, or in a room to the nearest standing hero.
   Attack and ability power grow 8.7% with every level, compounding; levels leave max HP and MP as they are.
 - **Heart Shards and Mana Shards.** Max HP and MP grow only from shards: every boss drops a Heart Shard (+3 max HP) and a Mana Shard (+2 max MP), and elites and other foes sometimes drop one.
