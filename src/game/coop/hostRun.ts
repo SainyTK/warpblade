@@ -33,7 +33,7 @@ import { stageOutcome } from "../runEnd";
 import { recordStageResult, runReport, stageResult } from "../runReport";
 import { seatMemories } from "../seatMemory";
 import { grantUnlocks } from "../startRun";
-import { character, game, hero, progress, rng, setCharacter } from "../state";
+import { character, game, hero, progress, setCharacter } from "../state";
 import { drawMark } from "./drawMark";
 import { drawTag, stackTags, type TagSpot, tagSpot } from "./drawTag";
 import { freshSaved, type Seat } from "./seat";
@@ -109,7 +109,7 @@ export class HostRun implements CoopHooks {
       this.enter(seat);
       resetRun("");
     }
-    beginAdventure(rng, choice.stage, choice.hyper);
+    beginAdventure(choice.stage, choice.hyper);
     for (const seat of this.seats) {
       this.enter(seat);
       startAdventureAt(1, START_OFFSETS[seat.slot] ?? 0);

@@ -60,10 +60,10 @@ The stage is cleared when its boss falls or when the clock runs out with the cry
 
 The clock sets how strong the foes are and how many come:
 
-- in the first 45 seconds they come only from the West;
-- then from the West or the East, one side at a time, with a warning banner and a blinking edge mark before the side changes;
-- from 1:45, from two sides at once, and flyers from the Sky;
-- from 3:00, from every side, with foes rising from Below near the crystal and one side surging at a time;
+- the first wave comes from the West and the second from the East, so you have to cross the field;
+- after that each wave comes from the West or the East at random, one side at a time, and lasts a random 9 to 21 seconds, with a warning banner and a blinking edge mark before the side changes;
+- from 1:45, from two random sides at once, and flyers from the Sky;
+- from 3:00, from every side, with foes rising from Below near the crystal and a random side surging at random times;
 - at 3:30 the rifts tear open, and a swarm of older, weaker foes pours in from the West and the East until 48 stand on the field.
 
 Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.

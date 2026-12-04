@@ -65,11 +65,14 @@ export interface Front {
 }
 
 export const FRONTS: readonly Front[] = [
-  { from: 0, sides: ["west"], openAtOnce: 1 },
-  { from: 0.15, sides: ["west", "east"], openAtOnce: 1, turnEvery: 0.05 },
+  { from: 0, sides: ["west", "east"], openAtOnce: 1, turnEvery: 0.05 },
   { from: 0.35, sides: ["west", "east", "sky"], openAtOnce: 2, turnEvery: 0.042 },
   { from: 0.6, sides: ["west", "east", "sky", "below"], openAtOnce: 4, surgeEvery: 0.033 },
 ];
+
+export const OPENING_WAVES: readonly (readonly DefenseSide[])[] = [["west"], ["east"]];
+
+export const WAVE_JITTER = { least: 0.6, most: 1.4 } as const;
 
 export const SURGING_SIDE_SHARE = 0.6;
 

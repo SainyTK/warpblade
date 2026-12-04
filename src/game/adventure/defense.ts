@@ -1,12 +1,13 @@
 import type { BigFoeCall } from "../../constants/defense";
 import { CRYSTAL, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
+import { stageSeed } from "../../services/stageSeed";
 import { STAGES } from "../../stages";
 import { runRates } from "../../store/meta";
 import type { StageDef, StageId } from "../../types/campaign";
 import type { CrystalWatch, DefenseSide } from "../../types/defense";
 import type { Enemy } from "../../types/enemy";
 import { lookShareAt, secondsLeft } from "../../utils/defenseClock";
-import type { Rng } from "../../utils/rng";
+import { Rng } from "../../utils/rng";
 import { type StageMods, stageMods } from "../../utils/stageArc";
 import { inAnyView } from "../../utils/views";
 import { heroSlot } from "../coopHooks";
@@ -23,6 +24,7 @@ export interface Crystal {
 
 export interface Fronts {
   index: number;
+  waves: number;
   open: DefenseSide[];
   next: DefenseSide[] | null;
   turnAt: number;
@@ -88,7 +90,8 @@ function freshCrystal(x: number): Crystal {
   return { x, hp: CRYSTAL.hp, max: CRYSTAL.hp, flash: 0, lastHitAt: Number.NEGATIVE_INFINITY, struckBy: new WeakMap() };
 }
 
-export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): void {
+export function beginAdventure(stageId: StageId, hyper: boolean): void {
+  const random = new Rng(stageSeed());
   const stage = STAGES[stageId];
   const field = buildField(stage.areas[0]);
   defense = {
@@ -102,7 +105,7 @@ export function beginAdventure(random: Rng, stageId: StageId, hyper: boolean): v
     end: null,
     endIn: 0,
     crystal: freshCrystal(field.center),
-    fronts: { index: -1, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0, surgeOwed: false },
+    fronts: { index: -1, waves: 0, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0, surgeOwed: false },
     packIn: 0,
     xpPaidTo: 0,
     sideFoes: { west: 0, east: 0, sky: 0, below: 0 },

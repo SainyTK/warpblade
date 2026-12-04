@@ -168,12 +168,17 @@ Fronts (`FRONTS`):
 
 | From | Sides | Rule |
 | --- | --- | --- |
-| 0% (0:00) | West | one side |
-| 15% (0:45) | West, East | one open at a time, swapping every 5% (15 s), announced 4 s ahead |
-| 35% (1:45) | West, East, Sky | two open at a time, swapping every 4.2% (12.5 s) |
-| 60% (3:00) | all four | all open; every 3.3% (10 s) one side surges, sends a pack at once and takes 60% of the packs after it; a surge waits while the field is full |
+| 0% (0:00) | West, East | one open at a time, a wave about every 5% (15 s), announced 4 s ahead |
+| 35% (1:45) | West, East, Sky | two open at a time, a wave about every 4.2% (12.5 s) |
+| 60% (3:00) | all four | all open; about every 3.3% (10 s) a random side surges, sends a pack at once and takes 60% of the packs after it; a surge waits while the field is full |
 
-Every change of sides, when a new front opens or a front swaps, is announced 4 s ahead with a "Next from ..." banner, and the side's edge mark blinks pink before it opens and glows red while it is open.
+Owner request, 4 December 2026: the waves must not be predictable.
+The first wave of every stage comes from the West and the second from the East (`OPENING_WAVES`), so the hero has to cross the crystal.
+Every wave after them takes random sides from its front, the same side again included, and every wave length and gap between surges is the front's share times a random 0.6 to 1.4 (`WAVE_JITTER`).
+A wave that draws the sides already open goes on with no banner.
+Each stage run draws a fresh seed for its defense (`stageSeed` in `src/services/stageSeed.ts`), so no two runs share a schedule; playtest bot sessions keep the fixed `SEED` so their runs repeat.
+
+Every change of sides, when a new front opens or a wave turns to other sides, is announced 4 s ahead with a "Next from ..." banner, and the side's edge mark blinks pink before it opens and glows red while it is open.
 The banners name the sides in short: "Foes from the West", "Next from the West and the East", "Next from the West, the East and the Sky", and "Foes from every side" when all four are open or coming.
 Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.

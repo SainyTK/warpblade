@@ -14,7 +14,7 @@ import { beginAdventure, isAdventure, startAdventureAt } from "./adventure";
 import { earnArt } from "./arts";
 import { gainXp, openPicks, refreshGrowing } from "./progress";
 import { resetRun } from "./run";
-import { character, game, progress, rng, setCharacter } from "./state";
+import { character, game, progress, setCharacter } from "./state";
 import { beginTraining } from "./training";
 
 let choice: StageChoice = { stage: "prologue", hyper: false };
@@ -50,7 +50,7 @@ export function startRun(banner: string, next: StageChoice = choice): void {
   track("run_start", { hero: character.id, coop: false, stage: next.stage, hyper: next.hyper ? 1 : 0 });
   const playtest = readPlaytestStart();
   if (playtest?.section || playtest?.stage || (!playtest?.wave && !isPlaytestSession())) {
-    beginAdventure(rng, playtestStage(playtest?.stage ?? null, next.stage), next.hyper);
+    beginAdventure(playtestStage(playtest?.stage ?? null, next.stage), next.hyper);
     grantUnlocks(foundArts(), foundTools());
     startAdventureAt(playtest?.section ?? 1);
   } else if (playtest?.wave) {

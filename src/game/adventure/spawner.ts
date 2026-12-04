@@ -5,11 +5,13 @@ import {
   FIELD,
   FRONTS,
   type Front,
+  OPENING_WAVES,
   SIDE_STYLE,
   SIDE_WARNING_SECONDS,
   SKY_RIFT_DISTANCE,
   SURGING_SIDE_SHARE,
   SWARM,
+  WAVE_JITTER,
 } from "../../constants/defense";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
@@ -63,12 +65,16 @@ const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 
 const fieldFull = (run: Defense): boolean => alive() >= roomCap(aliveCap(run.elapsed));
 
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
+  const opening = OPENING_WAVES[run.fronts.waves++];
+  if (opening?.every((side) => front.sides.includes(side))) return [...opening];
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
-  const fresh = front.sides.filter((side) => !run.fronts.open.includes(side));
-  const pool = run.random.shuffle([...fresh]);
-  const rest = run.random.shuffle(front.sides.filter((side) => !fresh.includes(side)));
-  return [...pool, ...rest].slice(0, front.openAtOnce);
+  return run.random.shuffle([...front.sides]).slice(0, front.openAtOnce);
 }
+
+const nextAt = (run: Defense, share: number | undefined): number =>
+  share
+    ? run.elapsed + secondsAt(share) * run.random.range(WAVE_JITTER.least, WAVE_JITTER.most)
+    : Number.POSITIVE_INFINITY;
 
 function openFront(run: Defense, index: number): void {
   const front = FRONTS[index];
@@ -76,24 +82,32 @@ function openFront(run: Defense, index: number): void {
   fronts.index = index;
   fronts.open = fronts.next ?? chooseSides(run, front);
   fronts.next = null;
-  fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
+  fronts.turnAt = nextAt(run, front.turnEvery);
   fronts.surging = null;
   fronts.surgeOwed = false;
-  fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
+  fronts.surgeAt = nextAt(run, front.surgeEvery);
   showBanner(`Foes from ${sidesText(fronts.open)}`, SIDE_BANNER, "threat");
   sfx.surge();
 }
 
+const sameSides = (a: readonly DefenseSide[], b: readonly DefenseSide[]): boolean =>
+  a.length === b.length && a.every((side) => b.includes(side));
+
 function turnFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (!fronts.next && run.elapsed >= fronts.turnAt - SIDE_WARNING_SECONDS) {
-    fronts.next = chooseSides(run, front);
-    showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
+    const next = chooseSides(run, front);
+    if (sameSides(next, fronts.open)) {
+      fronts.turnAt = nextAt(run, front.turnEvery);
+      return;
+    }
+    fronts.next = next;
+    showBanner(`Next from ${sidesText(next)}`, SIDE_BANNER, "threat");
   }
   if (fronts.next && run.elapsed >= fronts.turnAt) {
     fronts.open = fronts.next;
     fronts.next = null;
-    fronts.turnAt = front.turnEvery ? run.elapsed + secondsAt(front.turnEvery) : Number.POSITIVE_INFINITY;
+    fronts.turnAt = nextAt(run, front.turnEvery);
     sfx.surge();
   }
 }
@@ -104,7 +118,7 @@ function surgeFronts(run: Defense, front: Front): void {
   if (fieldFull(run)) return;
   fronts.surging = run.random.pick(front.sides);
   fronts.surgeOwed = true;
-  fronts.surgeAt = front.surgeEvery ? run.elapsed + secondsAt(front.surgeEvery) : Number.POSITIVE_INFINITY;
+  fronts.surgeAt = nextAt(run, front.surgeEvery);
   showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER, "threat");
   sfx.surge();
 }
