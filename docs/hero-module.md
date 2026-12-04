@@ -242,7 +242,7 @@ export const KAEL_MODULE: HeroModule = {
 | `skills` | `SkillBehavior`s by skill id, for skills that act on their own or answer events |
 | `castUltimate(level)` | the ultimate let loose at charge level 1 to 4 |
 | `icons` | 16 by 16 icon drawings by id: every skill id, `<skill id>_evo` for evolved forms, and the three `sourceIcons` |
-| `touch` | `art(action, ability, known)`, the face of each touch button, and `tint(ability)`, the rim colour of buttons that follow the selected ability |
+| `touch` | `art(action, ability)`, the face of each touch button, and `tint(ability)`, the rim colour of buttons that follow the selected ability |
 | `meter` | optional: the hero's own bar on the HUD |
 | `drill` | optional: the hero's `DrillProfile`, which puts the hero on the shared drill engine in solo runs (The drill engine, below) |
 

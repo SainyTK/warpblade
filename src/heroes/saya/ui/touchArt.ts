@@ -1,10 +1,10 @@
-import type { Color } from "../../../types/color";
 import type { IconArt } from "../../../types/heroModule";
 import type { TouchButtonAction } from "../../../types/touch";
+import { cycleArt } from "../../../ui/touch/icons/cycleArt";
 import { ICON_WHITE } from "../../../ui/touch/icons/iconArt";
 import { DODGE, JUMP } from "../../../ui/touch/icons/sharedArt";
 import { hex } from "../../../utils/color";
-import { ABILITY_ORDER, ABILITY_TAB } from "../constants/abilities";
+import { ABILITY_TAB } from "../constants/abilities";
 import type { SayaAbility } from "../types/ability";
 
 const STEEL = hex("#d4dbec");
@@ -138,31 +138,8 @@ const SILENT_MOON: IconArt = {
   colors: { M: MOON, W: ICON_WHITE, K: INK },
 };
 
-/** where each ability's dot sits on the switch button, in rotation order round a ring */
-const RING_DOTS: readonly (readonly [number, number])[] = [
-  [4, 0],
-  [8, 3],
-  [6, 8],
-  [2, 8],
-  [0, 3],
-];
-const RING_KEYS = ["A", "B", "C", "D", "E"] as const;
-
-/** the switch button: a dot per ability she has round a ring, in its own colour, the selected one with a white core */
-function abilityRing(selected: SayaAbility, known: readonly string[]): IconArt {
-  const rows = Array.from({ length: 9 }, () => Array<string>(9).fill("."));
-  const colors: Record<string, Color> = { W: ICON_WHITE };
-  ABILITY_ORDER.forEach((a, i) => {
-    colors[RING_KEYS[i]] = hex(ABILITY_TAB[a].tint);
-    if (!known.includes(a)) return;
-    const [x, y] = RING_DOTS[i];
-    rows[y][x] = a === selected ? "W" : RING_KEYS[i];
-  });
-  return { rows: rows.map((r) => r.join("")), colors };
-}
-
-/** Saya's button art, per action, selected ability and the abilities she has */
-export function sayaArt(action: TouchButtonAction, ability: SayaAbility, known: readonly string[]): IconArt {
+/** Saya's button art, per action and selected ability */
+export function sayaArt(action: TouchButtonAction, ability: SayaAbility): IconArt {
   switch (action) {
     case "attack":
       return KATANA;
@@ -175,7 +152,7 @@ export function sayaArt(action: TouchButtonAction, ability: SayaAbility, known: 
     case "cast":
       return ABILITY_ART[ability];
     case "cycle":
-      return abilityRing(ability, known);
+      return cycleArt(hex(ABILITY_TAB[ability].tint));
     case "ultimate":
       return SILENT_MOON;
   }

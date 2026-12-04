@@ -1,10 +1,9 @@
-import type { Color } from "../../../types/color";
 import type { IconArt } from "../../../types/heroModule";
 import type { TouchButtonAction } from "../../../types/touch";
+import { cycleArt } from "../../../ui/touch/icons/cycleArt";
 import { ICON_WHITE } from "../../../ui/touch/icons/iconArt";
 import { DODGE, JUMP } from "../../../ui/touch/icons/sharedArt";
 import { hex } from "../../../utils/color";
-import { BRYNN_ABILITIES } from "../constants/abilities";
 import { CRIMSON } from "../constants/colors";
 import type { BrynnAbility } from "../types/ability";
 
@@ -142,29 +141,8 @@ const FALL: IconArt = {
   colors: { W: ICON_WHITE, C: CRIMSON[4], D: CRIMSON[2] },
 };
 
-/** where each ability's dot sits on the switch button, in rotation order round a ring */
-const RING_DOTS: readonly (readonly [number, number])[] = [
-  [4, 0],
-  [8, 3],
-  [6, 8],
-  [2, 8],
-  [0, 3],
-];
-
-/** the switch button: a dot per ability round a ring, the selected one white */
-function abilityRing(selected: string, known: readonly string[]): IconArt {
-  const rows = Array.from({ length: 9 }, () => Array<string>(9).fill("."));
-  BRYNN_ABILITIES.forEach((a, i) => {
-    if (!known.includes(a)) return;
-    const [x, y] = RING_DOTS[i];
-    rows[y][x] = a === selected ? "W" : "C";
-  });
-  const colors: Record<string, Color> = { W: ICON_WHITE, C: CRIMSON[4] };
-  return { rows: rows.map((r) => r.join("")), colors };
-}
-
-/** Brynn's button art, per action, selected ability and the abilities she holds */
-export function brynnArt(action: TouchButtonAction, ability: string, known: readonly string[]): IconArt {
+/** Brynn's button art, per action and selected ability */
+export function brynnArt(action: TouchButtonAction, ability: string): IconArt {
   switch (action) {
     case "attack":
       return SWORD;
@@ -177,7 +155,7 @@ export function brynnArt(action: TouchButtonAction, ability: string, known: read
     case "cast":
       return ABILITY_ART[(ability || "rend") as BrynnAbility] ?? ABILITY_ART.rend;
     case "cycle":
-      return abilityRing(ability, known);
+      return cycleArt(CRIMSON[4]);
     case "ultimate":
       return FALL;
   }

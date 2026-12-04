@@ -20,7 +20,7 @@ export const ALDRIC_MODULE: HeroModule = {
   castUltimate: castSanctuary,
   icons: ALDRIC_ICONS,
   touch: {
-    art: (action, ability, known) => aldricArt(action, (ability || "rush") as AldricAbility, known),
+    art: (action, ability) => aldricArt(action, (ability || "rush") as AldricAbility),
     tint: (ability) => hex(ABILITY_TAB[(ability || "rush") as AldricAbility].tint),
   },
   meter: {
