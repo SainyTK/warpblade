@@ -76,6 +76,76 @@ Each tier has its own pose (`constants/drill/tiers.ts`) and its own look (`game/
 | 3 | Thorn Gale | a flying lunge close to the floor | a tunnel of turning petals and thorn lines across her line |
 | 4 | Rose Tempest | the salute, blade straight up | a rose of three turning petal rings round her and a column of light, striking both sides |
 
+## Second job: the Rose Warden
+
+Cerise's second job (`docs/hero-module.md`, Jobs), the second after Kael's Prism Knight.
+Her own job is the Duelist, which plays exactly as above.
+The Rose Warden is the duelist who stopped stepping back: she plants her feet, blocks well, and turns every blow she stops into thorns she drives home with the lunge.
+Same hero, same rapier, same hair and face, same buttons, stats, skills, spells and charged skills.
+
+### Opening it
+
+It opens when Cerise clears the Sunlit Ruins in a solo run, on the clock or by the boss (`{ kind: "hero", stat: "cerise.stage.prologue", need: 1 }`, unlock id `job-cerise-warden`).
+The locked chip's hint reads "Clear the Sunlit Ruins with Cerise."
+The data is `CERISE_JOBS` in `constants/jobs.ts`; the job id is `WARDEN_JOB` in `constants/warden.ts`, the base job's name "Duelist" is `CERISE_BASE_JOB`, the chip's accent is `#d8405f`, and the icon `cerise_warden` (`ui/icons/job.ts`) is a crimson rose on a thorned stem crossing the rapier's point.
+
+### Look
+
+`look/warden/`: Cerise's figure, head and rapier in new colours.
+
+- Coat: `#e8506e`, `#b52a4a`, `#7c1834`, `#4a0d22`, a deep crimson fencing coat in place of the white one.
+- Lining: `#6a3a5e`, `#3e1c38`, `#22101f`, black plum under the cape.
+- Trim: `#fff0b8`, `#e0b85a`, `#9a7430`, gold collar and cuffs in place of rose.
+- Gloves stay white, breeches plum, boots black, hair cherry, eyes green.
+- A briar vine one art pixel wide wound from the guard down the sword forearm, `#2f5a2c` with `#4f8a3e` light and three `#ff9cba` thorn tips, rimmed dark.
+- Light ramp `#3a0a1c` to `#ffffff` through `#b52a4a`, `#e8506e` and `#ff9cba`, glow `#e8506e`, sparks white, `#ffd8e6`, `#e8506e`, `#7c1834`.
+- On the stage her generated art is Cerise's own atlas repainted in code (`look/warden/atlas.ts`): white cloth on the coat, sleeves and cape turns crimson by its lightness, the rose bands turn gold, the cape's lining turns plum, and the briar is wound into the forearm. The drawn skin (`look/warden/index.ts`) carries the same colours, the vine on the arm part and a crimson crystal in the guard.
+- The cut-in portrait is Cerise's own.
+
+### Movement
+
+She is heavier in the long coat (`constants/drill/warden.ts`): run 110 (Duelist 118), dash 268 (292), dash recovery 0.21 s (0.23), rise 330 (338).
+Every other motion number is the Duelist's.
+
+### The thorned guard
+
+- Her block lets 30 percent of a blow through (Duelist 45) and costs 16 stamina (Duelist 20) (`WARDEN_BLOCK`).
+- A blocked blow plants one thorn in the attacker, a parry two.
+- The parry window and the enhanced parry (0.25 s) are the Duelist's.
+
+### Thorns
+
+A thorn is a skill stack on the foe, source `ce_thorn` (`THORNS`): at most 3 on a foe, all falling away 6 s after the newest, with no damage over time.
+They come from a block (1), a parry (2) and the warp's arrival thrust (1 on each foe it strikes).
+Each thorn is 2 by 4 art pixels, a green stem with a rose tip, rimmed dark, stuck in the foe's upper body 2 pixels apart and leaning toward Cerise; they blink at 6 Hz through their last second (`game/warden/thornLook.ts`).
+
+### Bloom Riposte
+
+J pressed during the parry pose (0.19 s, with the usual input buffer) starts the Briar Lunge at once as a Keen blow, through the drill profile's `parryStrike: "third"`.
+Its load is cut to two frames, so the strike lands on the lunge's hit frame with the gold Keen streak, the chime and a sure crit, and a burst of six crimson petals at the blade's tip marks the cancel (`game/warden/bloom.ts`).
+As the Duelist, J after a parry starts the first thrust as before.
+
+### Bursting thorns
+
+- The Briar Lunge, her third strike, reaches 52 (Duelist 46); everything else about it is the Duelist's lunge.
+- Each foe it strikes loses all its thorns and takes 0.6 times attack per thorn in one hit of her attacks, so three thorns burst for 1.8 times attack.
+- Thorn Gale and Rose Tempest (charged tiers 3 and 4) burst the thorns of every foe in the released tier's reach for the same damage; tiers 1 and 2 leave thorns in place.
+- Each thorn bursts with a white flash on its pixel for 0.08 s, four to six petals and splinters, and a crimson light of radius 14 for 0.25 s; a foe that bursts three thorns at once also gets a 20 px floor ring in her ramp and a shake of 0.12 s at 1.6.
+- The sound is the shatter, pitched up by 1.35, once per foe.
+- The numbers are `THORN_BURST` and `TIER_BURSTS_FROM` in `constants/warden.ts`; the code is `game/warden/thorns.ts` and `game/drill/warden/hooks.ts`.
+
+### Where she plays
+
+Every solo Adventure and crystal defense, on the drill engine (`game/drill/warden/`, placed in `CERISE_DRILL.jobs`).
+The wave arena and co-op rooms play the Duelist's native kit, since co-op seats play every hero's own job and the Warden's moves live on the drill engine only.
+`isWarden()` (`game/warden/job.ts`) is true only while the job is chosen and the drill engine runs.
+On the dev server `?job=warden` starts a run as the Warden.
+
+### Balance aim
+
+The Warden aims at the Duelist's clear rate, not a higher one.
+Three thorns burst for 1.8 times attack on a foe, about one more lunge, and earning them takes three blocks, or a parry and a block.
+
 ## Base kit by button
 
 | Key | Cerise |

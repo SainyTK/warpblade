@@ -1,8 +1,8 @@
-export type Rect = readonly [number, number, number, number];
+import type { AtlasPart, AtlasRect } from "../types/heroAtlas";
 
 export const ATLAS_SIZE = [265, 112] as const;
 
-export const PARTS = {
+export const ATLAS_PARTS = {
   head: [0, 0, 60, 56],
   torso: [60, 0, 48, 48],
   upperArm: [108, 0, 18, 30],
@@ -17,4 +17,4 @@ export const PARTS = {
   sword: [239, 0, 26, 96],
   rearHead: [0, 56, 60, 56],
   rearTorso: [60, 56, 48, 48],
-} as const satisfies Record<string, Rect>;
+} as const satisfies Record<AtlasPart, AtlasRect>;

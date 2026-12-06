@@ -51,7 +51,7 @@ He is slower than the Warp Knight, hits much harder and takes less.
 Nothing in the job turns him around, carries him far or attacks on its own.
 In solo runs and on the training ground he plays on the drill engine, as the Warp Knight does (next section); co-op rooms and the playtest wave arena keep the native kit described after it.
 
-It opens when Kael defeats Oakheart in a solo run (`{ kind: "hero", stat: "kael.stage.prologue", need: 1 }`, unlock id `job-kael-prism`).
+It opens when Kael clears the Sunlit Ruins in a solo run, on the clock or by the boss (`{ kind: "hero", stat: "kael.stage.prologue", need: 1 }`, unlock id `job-kael-prism`).
 The data is `KAEL_JOBS` in `constants/jobs.ts`; the job id is `PRISM_JOB` in `constants/prism.ts`.
 
 ### Look

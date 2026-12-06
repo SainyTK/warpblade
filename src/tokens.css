@@ -39,14 +39,14 @@
   --void: #b4a8ff;
   --void-dark: #241a52;
   --hud-bg: rgba(8, 6, 18, 0.75);
-  --display: "Silkscreen", ui-monospace, monospace;
-  --ui: "Pixelify Sans", ui-monospace, monospace;
+  --display: "Tiny5", ui-monospace, monospace;
+  --ui: "Tiny5", ui-monospace, monospace;
   --body: "IBM Plex Mono", ui-monospace, monospace;
   --menu-bg: rgba(21, 18, 42, 0.94);
   --u: clamp(2px, var(--art, 2px), 4px);
   color-scheme: dark;
 }
-/* Pixelify Sans draws its fi and fl ligatures as a capital A ("Aoor" for floor), so no text uses ligatures */
+/* pixel faces draw ligatures as stray glyphs, so no text uses them */
 * {
   box-sizing: border-box;
   font-variant-ligatures: none;

@@ -1,0 +1,391 @@
+{
+  "version": "0.18.0",
+  "kind": "big",
+  "date": "2026-12-07",
+  "title": "The Rose Warden",
+  "tagline": "Cerise can now grow a second job. Clear the Sunlit Ruins with her to open the Rose Warden, who blocks well, plants thorns in every foe whose blow she stops, and bursts them with her lunge.",
+  "intro": "Class advancement came to Warpblade with Kael's Prism Knight, and this patch gives Cerise her own second job. The Duelist parries or pays and stays light on her feet. The Rose Warden plants her feet instead: her block is firmer and cheaper, every blow she blocks or parries leaves thorns in the attacker, and a J pressed out of a parry fires her lunge at once to burst them. She uses the same buttons, stats and skills, and the Duelist plays exactly as before, so you can switch between them whenever you like. We also changed the game's pixel font so C and B stop reading as O and G, and a practice run's result screen now says plainly that it keeps no records. Your coins, Armory levels, unlocked heroes, options and chosen jobs carry over as they were.",
+  "highlights": [
+    {
+      "title": "The Rose Warden",
+      "text": "Cerise's job row now holds her own job, the Duelist, and the Rose Warden. Clear the Sunlit Ruins with Cerise in a solo run, on the clock or by the boss, and the Rose Warden opens. If your save has already cleared it with her, she is open the first time you load the game.",
+      "media": {
+        "kind": "image",
+        "file": "rose-warden-hero-screen.png",
+        "alt": "The Choose a Hero screen with Cerise selected. Her job row shows Duelist and Rose Warden chips with Rose Warden chosen, the title reads The rose warden, and her standing sprite wears the crimson coat with gold trim.",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "A crimson coat",
+      "text": "The duelist who stopped stepping back. Her white fencing coat becomes a deep crimson one with gold collar and cuffs, a black plum lining under the cape, and a briar vine wound down her forearm. Her hair, face and rapier stay her own.",
+      "media": {
+        "kind": "image",
+        "file": "duelist-and-rose-warden.png",
+        "alt": "Cerise twice in the same pose in the Sunlit Ruins beside the Warp crystal. On the left, the Duelist in her white coat. On the right, the Rose Warden in a crimson coat with gold trim and a green briar vine on the sword arm.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "The thorned guard",
+      "text": "Every blow the Rose Warden blocks plants a thorn in the foe that threw it, and a parry plants two. A foe holds up to three, and they stay for 6 seconds after the newest one.",
+      "media": {
+        "kind": "video",
+        "file": "rose-warden-thorned-guard.mp4",
+        "poster": "rose-warden-thorned-guard.png",
+        "alt": "Close-up of the Rose Warden holding her guard against a wall of shielded Ruin Sentinels. She blocks a halberd blow and one pink-tipped thorn sticks in the front sentinel. A few blows later she parries, and two more thorns join it, so the sentinel carries three.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Bloom Riposte",
+      "text": "Press J during the parry and the Rose Warden skips straight to her lunge, the Briar Lunge, as a Keen blow with the gold streak and a sure crit. The lunge bursts every thorn in the foes it strikes.",
+      "media": {
+        "kind": "video",
+        "file": "rose-warden-bloom-riposte.mp4",
+        "poster": "rose-warden-bloom-riposte.png",
+        "alt": "Close-up of the Rose Warden parrying a Ruin Sentinel that carries three thorns, then lunging straight out of the parry with the gold KEEN cue. Every thorn in the shield line bursts into petals and light, a crimson ring flashes on the floor, and crit numbers rise over the sentinels.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Thorn Gale and Rose Tempest",
+      "text": "Her two biggest charged skills burst the thorns of every foe in their reach, so a guard full of thorns pays off across a whole crowd.",
+      "media": {
+        "kind": "video",
+        "file": "rose-warden-rose-tempest-bursts.mp4",
+        "poster": "rose-warden-rose-tempest-bursts.png",
+        "alt": "The Rose Warden steps back from three thorned Ruin Sentinels and holds J as the charge climbs through Rose Thrust, Rising Rose, Thorn Gale and Rose Tempest. After the cut-in, a whirl of rose petals sweeps the field, every thorn bursts, and big crit numbers fill the screen.",
+        "width": 640,
+        "height": 360
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Cerise: the Rose Warden",
+          "tag": "new",
+          "summary": "Cerise's second job plays on the same buttons with the same stats and skills, but turns her guard into the way she deals damage.",
+          "context": "A new job should change how a hero moves, defends and builds toward a big blow, and a new look alone is not enough. The Duelist wins by parrying and moving light, so the Rose Warden goes the other way: she stands her ground, and every blow she stops becomes damage she cashes in later.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Cerise's jobs",
+              "before": "Duelist",
+              "after": "Duelist, Rose Warden"
+            },
+            {
+              "kind": "stat",
+              "label": "Rose Warden unlock",
+              "before": "None",
+              "after": "Clear the Sunlit Ruins with Cerise in a solo run"
+            },
+            {
+              "kind": "stat",
+              "label": "Coat, lining and trim",
+              "before": "White coat, rose trim, silver buttons",
+              "after": "Crimson coat, black plum lining, gold collar and cuffs"
+            },
+            {
+              "kind": "note",
+              "text": "A briar vine one art pixel wide winds down her forearm, green with three pink thorn tips. Her gloves stay white, her breeches plum, her boots black, her hair cherry and her eyes green."
+            },
+            {
+              "kind": "note",
+              "text": "Hero screen title: \"The rose warden\". Blurb: \"The duelist who stopped stepping back. Every blow she turns aside leaves a thorn in the one who threw it, and her lunge makes them bloom.\""
+            },
+            {
+              "kind": "note",
+              "text": "The Attack and Guard lines on the Controls screen and the touch hints say what thorns and Bloom Riposte do while the Rose Warden is chosen. The buttons keep their places and labels."
+            },
+            {
+              "kind": "note",
+              "text": "She plays in every solo Adventure and crystal defense. Co-op rooms play every hero's own job, so Cerise plays the Duelist there."
+            },
+            {
+              "kind": "note",
+              "text": "Known issues: the briar shows on both forearms, the coat buttons turn crimson where we meant gold, and the charged skill cut-in and the large portrait still show Cerise in her white coat."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "rose-warden-hero-screen.png",
+            "alt": "Cerise's hero page with the Rose Warden chip chosen, the title The rose warden, and the crimson coat with gold trim on her standing sprite.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Rose Warden: footwork and guard",
+          "tag": "new",
+          "summary": "The Rose Warden moves a little heavier than the Duelist, but her block lets less through and costs less stamina.",
+          "context": "The long coat slows her down, and in return she can hold a guard. Before is the Duelist, after is the Rose Warden; the Duelist's own numbers do not change.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Run speed",
+              "before": "118",
+              "after": "110"
+            },
+            {
+              "kind": "stat",
+              "label": "Dash speed",
+              "before": "292",
+              "after": "268"
+            },
+            {
+              "kind": "stat",
+              "label": "Dash recovery",
+              "before": "0.23 s",
+              "after": "0.21 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Jump rise",
+              "before": "338",
+              "after": "330"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage let through a block",
+              "before": "45 percent",
+              "after": "30 percent"
+            },
+            {
+              "kind": "stat",
+              "label": "Stamina per block",
+              "before": "20",
+              "after": "16"
+            },
+            {
+              "kind": "note",
+              "text": "The parry window and the enhanced parry (K during a ground slash, 0.25 s) are the Duelist's."
+            }
+          ]
+        },
+        {
+          "name": "Thorns",
+          "tag": "new",
+          "summary": "As the Rose Warden, blocks, parries and her warp's arrival thrust lodge thorns in foes, up to three each, ready for her lunge or a big charged skill to burst.",
+          "context": "We wanted her defence to set up her offence, and we wanted you to see that setup on the foe. Each thorn sticks in the foe's upper body, leans toward Cerise, and blinks before it falls away, so you know when to cash them in.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Thorns from a block",
+              "before": "None",
+              "after": "1 in the attacker"
+            },
+            {
+              "kind": "stat",
+              "label": "Thorns from a parry",
+              "before": "None",
+              "after": "2 in the attacker"
+            },
+            {
+              "kind": "stat",
+              "label": "Thorns from the warp's arrival thrust",
+              "before": "None",
+              "after": "1 in each foe it strikes, beside the Rose mark"
+            },
+            {
+              "kind": "note",
+              "text": "A foe holds at most 3 thorns. They all fall away 6 s after the newest and blink through their last second. Thorns deal no damage over time; their damage comes when they burst."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: thorns are small and hard to spot on the green slimes of the Sunlit Ruins and among the Bramble Tusk's own back thorns, and they vanish under a foe's white hit flash."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "rose-warden-thorned-guard.mp4",
+            "poster": "rose-warden-thorned-guard.png",
+            "alt": "The Rose Warden blocks a Ruin Sentinel's halberd blow and one thorn sticks in it, then parries the next and two more join it.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Bloom Riposte",
+          "tag": "new",
+          "summary": "As the Rose Warden, J pressed during the parry starts the Briar Lunge at once as a Keen blow.",
+          "context": "A good parry should open a door. Bloom Riposte skips the first two thrusts and lands the lunge, the move that bursts thorns, while the foe is still recovering from the parry.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "J during the parry pose",
+              "before": "First thrust",
+              "after": "Briar Lunge, Keen, with its wind-up cut to two frames"
+            },
+            {
+              "kind": "note",
+              "text": "The parry pose lasts 0.19 s, and the usual input buffer applies. Keen gives the gold streak, the chime and a sure crit, with no extra multiplier. Six crimson petals at the blade's tip mark the cancel."
+            },
+            {
+              "kind": "note",
+              "text": "As the Duelist and as every other hero, J after a parry still starts the first thrust."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the lunge starts about three frames after the press, because the parry's hit-stop and slow beat run first."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "rose-warden-bloom-riposte.mp4",
+            "poster": "rose-warden-bloom-riposte.png",
+            "alt": "The Rose Warden parries a thorned Ruin Sentinel and lunges straight out of the parry with the gold KEEN cue, bursting its thorns into petals and light with a crimson ring on the floor.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Briar Lunge and thorn bursts",
+          "tag": "new",
+          "summary": "As the Rose Warden, her third thrust reaches further and bursts every thorn in the foes it strikes, and Thorn Gale and Rose Tempest burst thorns across their whole reach.",
+          "context": "The Rose Warden aims at the Duelist's clear rate, not a higher one. Three thorns burst for about one more lunge's worth of damage, and earning them takes three blocks, or a parry and a block.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Third thrust reach",
+              "before": "46",
+              "after": "52 (the Briar Lunge)"
+            },
+            {
+              "kind": "stat",
+              "label": "Thorn burst",
+              "before": "None",
+              "after": "0.6 x attack per thorn, in one hit of her attacks (1.8 x attack with three)"
+            },
+            {
+              "kind": "stat",
+              "label": "Charged tiers that burst thorns",
+              "before": "None",
+              "after": "Thorn Gale (tier 3) and Rose Tempest (tier 4), on every foe in reach"
+            },
+            {
+              "kind": "note",
+              "text": "Rose Thrust and Rising Rose (tiers 1 and 2) leave thorns in place. Every tier keeps the Duelist's pose, look, name and damage."
+            },
+            {
+              "kind": "note",
+              "text": "Each thorn bursts with a white flash, four to six petals and splinters, and a crimson light. A foe that bursts three thorns at once also gets a crimson ring on the floor and a short screen shake. Each foe snaps once with a high, short shatter."
+            },
+            {
+              "kind": "note",
+              "text": "Burst damage counts under Cerise's attacks in the result screen's Damage by source."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: on a Bloom Riposte the burst flash is mostly hidden under the parry flash and the foe's hit flash, so the Keen crit is what stands out."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "rose-warden-rose-tempest-bursts.mp4",
+            "poster": "rose-warden-rose-tempest-bursts.png",
+            "alt": "The Rose Warden charges through four tiers to Rose Tempest over three thorned Ruin Sentinels, and every thorn bursts as the petals sweep the field.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Job hints",
+          "tag": "adjusted",
+          "summary": "Kael's locked Prism Knight chip now says what its goal counts: a clear of the Sunlit Ruins.",
+          "context": "Since 0.16.0 a stage clears on the clock or by the boss, and the Prism Knight's goal has always counted a stage clear, so \"Defeat Oakheart\" told you less than the truth. Both job hints now read the same way.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Prism Knight hint",
+              "before": "Defeat Oakheart with Kael.",
+              "after": "Clear the Sunlit Ruins with Kael."
+            },
+            {
+              "kind": "note",
+              "text": "The goal itself is unchanged, and a Prism Knight you have already opened stays open."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Pixel font",
+          "tag": "adjusted",
+          "summary": "Titles, labels, cards and the HUD now use Tiny5, which tells C from O and B from G at the sizes the game uses.",
+          "context": "At small sizes the old faces drew C like O and B like G, so Crystal Aegis read as \"Orystal Aegis\" and Boss as \"Goss\". Tiny5 keeps the pixel look and reads those letters correctly on the stage screen, the level-up cards, toasts and the result screen.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Display font",
+              "before": "Silkscreen",
+              "after": "Tiny5"
+            },
+            {
+              "kind": "stat",
+              "label": "UI font",
+              "before": "Pixelify Sans",
+              "after": "Tiny5"
+            },
+            {
+              "kind": "stat",
+              "label": "Bold labels",
+              "before": "Weight 600",
+              "after": "Weight 400, the one weight Tiny5 has"
+            },
+            {
+              "kind": "note",
+              "text": "Labels that were bold keep their emphasis through colour and size. Body text stays in IBM Plex Mono. The patch notes page uses the new font too."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "tiny5-stage-screen.png",
+            "alt": "The Choose a Stage screen in the Tiny5 pixel font, with Sunlit Ruins selected and readable Boss Oakheart, Mini boss Bramble Tusk, Best No run yet, the Kind Sun twist and the Normal and Hyper mode chips.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Result screen after a practice run",
+          "tag": "fix",
+          "summary": "A practice run started from a test link now ends with one line saying its records are not kept, in place of an empty Best run table.",
+          "context": "Practice runs never save stage records, so the Best run table showed Not yet and zeros under a finished clear, which looked like a broken screen.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Practice run result",
+              "before": "Best run table with Not yet and 0",
+              "after": "\"Practice run: records are not kept.\""
+            },
+            {
+              "kind": "note",
+              "text": "A run started from the menu still shows the Best run table and saves your record."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

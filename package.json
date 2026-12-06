@@ -1,6 +1,6 @@
 {
   "name": "warpblade",
-  "version": "0.17.2",
+  "version": "0.18.0",
   "description": "A pixel art action game about nine sword heroes, with every sprite and effect drawn in code.",
   "license": "MIT",
   "private": true,
@@ -21,8 +21,7 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/pixelify-sans": "^5.3.0",
-    "@fontsource/silkscreen": "^5.3.0",
+    "@fontsource/tiny5": "^5.3.2",
     "peerjs": "^1.5.5"
   }
 }

@@ -193,6 +193,7 @@ export interface DrillProfile {
   clips?: Partial<DrillClips>;
   art?: EffectHero;
   hooks?: DrillHooks;
+  parryStrike?: DrillStrikeId;
   jobs?: Readonly<Record<string, DrillProfile>>;
 }
 

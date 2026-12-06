@@ -1,5 +1,5 @@
+import type { AtlasRect } from "../../types/heroAtlas";
 import type { Vec } from "../../types/rig";
-import type { Rect } from "./atlas";
 
 type Triangle = readonly [Vec, Vec, Vec];
 
@@ -20,7 +20,7 @@ function expandedCorner(prev: Vec, point: Vec, next: Vec, winding: number): Vec 
 export function paintTriangle(
   ctx: CanvasRenderingContext2D,
   image: CanvasImageSource,
-  rect: Rect,
+  rect: AtlasRect,
   [s0, s1, s2]: Triangle,
   [p0, p1, p2]: Triangle,
 ): void {

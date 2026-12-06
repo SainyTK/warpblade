@@ -4,13 +4,15 @@ import { loadGeneratedHeroPortrait } from "../../../../generatedHeroArt";
 import type { DrillProfile } from "../../../../types/drill";
 import { heroClips } from "../../../motion";
 import { CERISE_STRIKES } from "../../constants/drill/strikes";
+import { WARDEN_JOB } from "../../constants/warden";
 import { drawCeriseCutIn } from "../../ui/cutIn";
 import { CERISE_DRILL_HOOKS, ceriseModifiers } from "./hooks";
 import { CERISE_POSES } from "./poses";
 import { CERISE_SPELLS } from "./spells";
 import { CERISE_TIERS } from "./tiers";
+import { wardenDrill } from "./warden";
 
-export const CERISE_DRILL: DrillProfile = {
+const DUELIST_DRILL: DrillProfile = {
   strikes: CERISE_STRIKES,
   attack: 10,
   spells: CERISE_SPELLS,
@@ -34,4 +36,9 @@ export const CERISE_DRILL: DrillProfile = {
   poses: CERISE_POSES,
   art: "cerise",
   clips: heroClips("cerise"),
+};
+
+export const CERISE_DRILL: DrillProfile = {
+  ...DUELIST_DRILL,
+  jobs: { [WARDEN_JOB]: wardenDrill(DUELIST_DRILL) },
 };

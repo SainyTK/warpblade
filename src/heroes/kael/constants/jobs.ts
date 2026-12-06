@@ -6,7 +6,7 @@ import { PRISM_CONTROLS } from "./prismControls";
 /** Kael's own job, as the hero screen's job row names it */
 export const KAEL_BASE_JOB = "Warp Knight";
 
-/** the jobs Kael can grow into: the Prism Knight, opened by defeating Oakheart with him (docs/heroes/kael.md) */
+/** the jobs Kael can grow into: the Prism Knight, opened by clearing the Sunlit Ruins with him (docs/heroes/kael.md) */
 export const KAEL_JOBS: readonly JobDef[] = [
   {
     id: PRISM_JOB,
@@ -20,7 +20,7 @@ export const KAEL_JOBS: readonly JobDef[] = [
     unlock: {
       id: "job-kael-prism",
       goal: { kind: "hero", stat: "kael.stage.prologue", need: 1 },
-      hint: "Defeat Oakheart with Kael.",
+      hint: "Clear the Sunlit Ruins with Kael.",
     },
     icon: "kael_prism",
   },

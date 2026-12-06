@@ -59,8 +59,8 @@ export const sfx = {
   chime(i = 0): void {
     if (!play("keen", { pitch: 1 + i * 0.11 })) tone(1400 + i * 160, 1300 + i * 160, 0.3, "triangle", 0.045);
   },
-  shatter(): void {
-    if (!play("shatter")) noise(0.25, 6000, 2000, 0.08, "highpass");
+  shatter(pitch = 1): void {
+    if (!play("shatter", { pitch })) noise(0.25, 6000 * pitch, 2000 * pitch, 0.08, "highpass");
   },
   thunder(): void {
     if (play("thunder")) return;

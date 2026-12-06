@@ -17,6 +17,13 @@ The folder has one file per kind (`stages.ts`, `heroes.ts`, `items.ts`, `skills.
 
 Hero jobs keep their own goal on `CharacterDef.jobs` (`docs/hero-module.md`) and are checked with the same machinery.
 
+| Job | Hero | Unlock id | Goal |
+| --- | --- | --- | --- |
+| Prism Knight | Kael | `job-kael-prism` | Clear the Sunlit Ruins with Kael (`kael.stage.prologue`, 1) |
+| Rose Warden | Cerise | `job-cerise-warden` | Clear the Sunlit Ruins with Cerise (`cerise.stage.prologue`, 1) |
+
+A stage counts as cleared on the clock or by the boss.
+
 ## Starting skills
 
 Locked skills are never dealt: `cardView()` passes `isSkillOpen` as the card pool's `isAvailable` filter.

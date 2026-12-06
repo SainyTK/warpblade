@@ -213,7 +213,6 @@ select {
   padding: 0 7px;
   font-family: var(--ui);
   font-size: 12px;
-  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -233,7 +232,6 @@ a.chip:hover {
 .field-label {
   font-family: var(--ui);
   font-size: 15px;
-  font-weight: 600;
   color: var(--text);
 }
 .field-optional {

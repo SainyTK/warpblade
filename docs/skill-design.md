@@ -164,7 +164,7 @@ The base kit is the drill with no skill: every spell of the set is known from th
 
 ## Slots and cards
 
-- Skill slots open with the hero level: 4 at the start, then one each at 15, 30, 45 and 60 (`SKILL_SLOT_LEVELS`).
+- Skill slots open with the hero level: 4 at the start, then one each at 10 and 20 (`SKILL_SLOT_LEVELS`).
 - A pick deals 3 cards, 4 with luck: one new skill and one rank of a held skill whenever both are open, the rest by weight.
 - A skill card raises a skill by one rank, so a skill tops out in four picks. The cards also offer Deeper Charge ranks, Attunements and Rift Art levels.
 - A skill card shows its roles in the coloured header band after its kind and risk ("FROST SPELL, TIMED  BOSS  CROWD"), and 4 pips for its ranks.

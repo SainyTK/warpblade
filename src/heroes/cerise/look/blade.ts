@@ -3,6 +3,7 @@ import type { SpriteCanvas } from "../../../engine/sprite";
 import { drawFitting, heldAxis } from "../../../rig";
 import type { BladeLook, Vec } from "../../../types/rig";
 import { WHITE } from "../../../utils/color";
+import type { Material } from "../types/look";
 
 /** the rapier from the hand to the point, in pixels: the longest reach in the roster on the thinnest blade */
 const REACH = 22;
@@ -22,12 +23,12 @@ function drawGuard(s: SpriteCanvas, at: (d: number, w: number) => Vec): void {
   });
 }
 
-/** the rose warp crystal where the guard's bars meet, with a white glint */
-function drawCrystal(s: SpriteCanvas, at: (d: number, w: number) => Vec): void {
+/** the warp crystal where the guard's bars meet, in the given materials, with a white glint */
+function drawCrystal(s: SpriteCanvas, at: (d: number, w: number) => Vec, [fill, light, dark]: Material): void {
   const [x, y] = at(1.8, 0);
   s.begin();
-  s.dot(x, y, 0.85, HC.scarf);
-  s.shadeEdges(HC.scarf, HC.scarfLight, HC.scarfDark);
+  s.dot(x, y, 0.85, HC[fill]);
+  s.shadeEdges(HC[fill], HC[light], HC[dark]);
   s.commit();
   s.begin();
   s.set(x - 0.25, y - 0.25, WHITE);
@@ -36,9 +37,9 @@ function drawCrystal(s: SpriteCanvas, at: (d: number, w: number) => Vec): void {
 
 /**
  * Cerise's rapier: a needle blade with a white edge and a dark back that tapers to a fine point, a short dark grip, and
- * a swept silver guard round the hand with the rose crystal at its heart.
+ * a swept guard round the hand with the crystal at its heart, in `crystal`'s materials.
  */
-export const CERISE_BLADE: BladeLook = {
+export const rapierLook = (crystal: Material): BladeLook => ({
   reach: REACH,
   draw(s, hand, angle) {
     const at = heldAxis(hand, angle);
@@ -64,6 +65,8 @@ export const CERISE_BLADE: BladeLook = {
     s.stroke(h0[0], h0[1], h1[0], h1[1], 0.55, HC.hilt);
     s.commit();
     drawGuard(s, at);
-    drawCrystal(s, at);
+    drawCrystal(s, at, crystal);
   },
-};
+});
+
+export const CERISE_BLADE = rapierLook(["scarf", "scarfLight", "scarfDark"]);

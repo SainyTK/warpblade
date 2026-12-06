@@ -6,7 +6,7 @@ import { STAGES } from "../../stages";
 import { runAchievements } from "../../store/achievements";
 import { inRoom } from "../../store/coop";
 import { bank } from "../../store/meta";
-import { stageBest } from "../../store/stageRecords";
+import { keepsStageRecords, stageBest } from "../../store/stageRecords";
 import { closestGoals, unlockedThisRun } from "../../store/unlocks";
 import type { Achievement } from "../../types/achievement";
 import type { MenuView } from "../../types/menu";
@@ -15,6 +15,7 @@ import { EMPTY_STAGE_BEST } from "../../utils/stageRecords";
 import { medalIcon } from "../achievements/medalIcon";
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
+import { practiceNote } from "../results/practiceNote";
 import { runFacts } from "../results/runFacts";
 import { sourceTable } from "../results/sourceTable";
 import { stageBestTable } from "../results/stageBest";
@@ -136,7 +137,9 @@ export function resultScreen(): MenuView {
   if (unlocked) scroll.append(unlocked);
   const goals = goalsSection();
   if (goals) scroll.append(goals);
-  if (run.stage) {
+  if (run.stage && !keepsStageRecords()) {
+    scroll.append(practiceNote());
+  } else if (run.stage) {
     const best = stageBest(run.stage.stage, run.stage.hyper) ?? EMPTY_STAGE_BEST;
     scroll.append(stageBestTable(`Best run, ${stageName(run.stage)}`, best, run.stage.beaten));
   }
