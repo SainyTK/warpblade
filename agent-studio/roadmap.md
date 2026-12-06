@@ -7,12 +7,12 @@ Order inside a list is priority order.
 ## Next big patches
 
 Patch 0.11.0 set the roster at nine sword heroes (the charter's Roster section), and big patches keep the charter's three-day cadence.
-The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
-0.17.0 was a new-boss headline, so the next big patch can be a new-system headline (class advancement round two first), a hero rework or an effect rework.
+The next big patch is due on 10 December, since 0.18.0 shipped on 7 December.
+0.18.0 was a new-system headline, so the next big patch can be a hero rework, an effect rework, new foes or the Forge Marshal (new-boss).
 
 - Bespoke mini bosses for the other stages, one per new-boss headline, built on the Bramble Tusk's pattern: a readable main attack that a dodge or jump turns into a punish window. Cinder Foundry's Forge Marshal goes next, since the benchmark samples the foundry. It can reuse the 0.17.1 tangle rule that a stagger break keeps the punish window (the `afterStun` hook). (Grand Chase, pillars 1 and 5)
 - A foe record in the Codex: every foe and boss seen, including the Bramble Tusk, with kills per foe from `TrackedStats.foes`. (Vampire Survivors collection, pillar 4)
-- New system: class advancement round two. A second job for two more heroes, Cerise and Aldric suggested, since their parry and shield give a job room to change defence. Each gets its own look, 3rd blow and finisher, mark and ultimate addition, opened by defeating Oakheart with that hero. First in line for the next new-system headline. (Grand Chase, pillars 2 and 4)
+- New system: class advancement, Aldric's second job. Cerise's Rose Warden shipped in 0.18.0; Aldric goes next, since his shield gives a job room to change defence. He gets his own look, motion, guard and a resource of his own on the drill engine, opened by clearing the Sunlit Ruins with him. First in line for the next new-system headline. (Grand Chase, pillars 2 and 4)
 - Job choice in co-op rooms: the lobby and host session carry the job id beside the hero id; job state is already per seat. (pillar 4, feedback 10)
 - Co-op round two: player names, rejoining a run, a guest joining between waves, hit-stop that freezes only the striking hero and its foes, and client-side prediction for the guest's own hero. Per-player cameras shipped in 0.15.0. (pillars 1 and 4, feedback 10)
 - Achievements round two: per-hero mastery achievements now that heroes have trials, and achievements that unlock Armory items or a stage. (Vampire Survivors, pillar 4)
@@ -20,10 +20,15 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 
 ## Fun score
 
+0.18.0 scored 57.7 on both the base and the patch; no dimension moved. The R4 judges saw Tiny5 fix the C and B misreads but held 3 for the HUD codes, card text and phone layout, and the R6 and R8 judges saw no Rose Warden in the evidence.
+The first 0.18.0 attempt on 6 December (The Warp Ward, a Flow-scaled crystal ward and flare) failed QA twice: it left every bossFights outcome as on the base, and M6.1 fell from 0.44 to -0.073 because the skilled bot fights far from the crystal. Do not plan another crystal-side system until the owner answers the bot question below.
 0.17.2 scored 56.2 on the base, which holds the owner's day work, and 56.4 on the patch; mastery rose from 54.3 to 56.5 with M6.1 from 0.418 to 0.44, and clarity and audiovisual held at 50 because the evidence stills matched the base.
 0.17.1 scored 49.5 on both the base and the patch; M6.1 rose from -0.41 to -0.088 with its score still at the floor of 1, so mastery held at 13, and M2.1 stayed at 0 of 4.
 0.17.0 scored 47.7 on the base and 49.5 on the patch; challenge rose from 19.1 to 26.6 (M2.2 Fair hits 0 to 100, M2.1 Boss clear rate 25 to 0), and mastery held at 13 with M6.1 at -0.41.
 
+- For the analyst and QA: the Rose Warden is visible to R6 and R8 only if the evidence job films Cerise with `?job=warden` blocking, parrying and bursting thorns. In 0.18.0 all three R6 patch judges found nothing on screen changed for mastery. (mastery and variety, pillars 1 and 2)
+- For the owner: whether the skilled bot should choose a job, so M6.1 and the Prism Knight and Rose Warden clear rate comparisons can be read (`agent-studio/playtest` belongs to the owner). (mastery, pillars 2 and 3)
+- For the studio: one 0.18.0 R5 judge found the Normal and Hyper mode chips on the stage screen smaller with Tiny5, and two noted the stage banner is now mixed case while the rest of the HUD is in capitals. (clarity and audiovisual, pillar 5)
 - For the analyst: the 0.17.2 base already held the day work (level cap 30, 12 picks, every stage at the Sunlit Ruins' strength, calmer effects), so every carried reading predates it. The bossFights job (M2.1 to M2.4, M6.1) on base and patch is the reading that matters for the Flow changes and for any later crystal, mini boss or boss tuning. (mastery and challenge, pillar 1)
 - Flow rule for later patches: `FLOW.perfectDodge` and `FLOW.keptOnHurt` both moved in 0.17.2, so neither moves again before 0.18.1. (mastery, pillar 1)
 - For the studio: in 0.17.2 all six R4 and R5 patch judges found the seven evidence stills identical to the base, so the banner, the Switch glyph and the Tusk's ease were never judged. A patch that changes the screen needs the evidence job to film it before R4 or R5 can move. (clarity and audiovisual, pillar 1)
@@ -45,13 +50,19 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 
 ## Small patch candidates
 
+- Thorns that read in ordinary fights (QA, 0.18.0). On the green slimes of the Sunlit Ruins the thorn's green stem blends into the body and only the pink tip shows; on the Bramble Tusk they read as small checkered marks among its own back thorns, and they vanish under the foe's white hit flash. A brighter rose tip, a light rim or a place higher on the silhouette would make the Rose Warden's resource readable. (clarity, pillars 1 and 2)
+- The Bloom Riposte burst (QA, 0.18.0). The thorn burst's flash and petals are mostly lost under the parry flash and the foe's hit flash, and at level 10 two thorns burst for about 25 against a lunge of about 170, so the payoff a player notices is the Keen crit. (pillar 1)
+- The Rose Warden's briar and buttons (QA, 0.18.0). The briar is painted into the shared forearm atlas, so it shows on both arms, and it is a flat two-tone zigzag next to the painted sleeve. The coat buttons turn crimson where the plan has gold. (pillar 5)
+- The Rose Warden's tier cut-in and large portrait still show Cerise's white-coat painting (QA, 0.18.0); see the owner item below. (pillar 5)
+- For the owner: a generated portrait for the Rose Warden, since she reuses Cerise's own on the hero screen and the cut-in. (pillar 5)
+- The Controls screen in the playtest wave arena with `?job=warden` shows the Warden's thorn and Bloom Riposte lines while the Duelist's native kit plays (QA, 0.18.0). Players cannot reach it, since every non-playtest solo run is the Adventure. (clarity)
+- The Duelist's touch Attack hint describes the native kit ("rapier combo of five blows ... a Point") while her drill string chains three thrusts (QA, 0.18.0, pre-existing). (clarity)
 - The banner at 568 by 320 (QA, 0.17.2). The plate still covers the hero's head even after its text drops to 12 px (plate 166 to 209 px, floor 180), so the README's "never covers the hero" does not hold at the smallest landscape phone size. (clarity, pillar 1)
 - Banner text size (QA, 0.17.2). The banner text is now 16.6 px against 25.6 px at 640 by 360 late in a run, even for one-line banners, and the three-side warning is 12 px against 16 px at 390 by 844. Look for room to keep the text larger where the plate fits. (clarity, pillar 1)
 - The banner's place while it shows (QA, 0.17.2). A banner is placed only when it shows or its text changes, so a HUD that grows while it is up, or a window resize, does not move it (`placeBanner` call in `src/ui/hud.ts`). (clarity)
 - The Switch glyph up close (QA, 0.17.2). Its arrowheads blur into a checker at close range; it reads as a cycle ring at phone scale, but not crisply. (pillar 5)
 - A stagger in the last 0.12 s of the Tusk's skid still snaps the rest of the bend into the tangle (QA, 0.17.2, `snaredAt` blend in `brambletusk/pose.ts`). (pillar 5)
 - The nine-hero bot comparison between base and patch did not finish in time, for the second QA round in a row (QA, 0.17.2). Find a shorter run or a slot outside the Fun benchmark so QA gets a difficulty reading every night.
-- `docs/skill-design.md` line 167 still says skill slots open at 15, 30, 45 and 60; under the level cap they open at 10 and 20 (`SKILL_SLOT_LEVELS`).
 - For QA: check boss fights at 640 by 360 for any damage numbers that still stack, now that the day work (11b60045) caps them at 14 on screen and 3 over one foe. (clarity, pillar 1)
 - Crystal pressure in the mini boss to boss stretch (QA, 0.16.2). In all nine skilled bot runs in the Sunlit Ruins the crystal still shatters 35 to 114 s after the mini boss arrives, before the boss call. QA's figure of a focused Kael felling the mini boss in about 22 s at level 37 no longer applies under the level cap of 30; measure it again first. Crystal HP, siege chip, blow share, big fight pace and mini boss kill time are held for three patches or the owner, and the minion hunt range moved from 70 to 84 px in 0.17.1, so it also waits three patches. (challenge, pillar 1)
 - The Bramble Volley in skilled play (QA, 0.17.0). The Volley's timer runs only while the Tusk walks, so a hero who keeps it charging sees it about once in 49 s, against the planned every 6.5 s. Read it again after the 0.17.1 tangle changes. 0.17.2 left it as is because more Volleys mean fewer tangles; decide after a bossFights reading on the day work base. (challenge, pillar 1)
@@ -63,7 +74,7 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 - For the studio: the late fight repro URL (QA, 0.16.2). `?stage=citadel&section=7&level=85` is past the five-minute clock, so the run ends at once and no fight happens; use `section=4`, which reaches the boss, in plans and repro steps.
 - Packs after the swarm (QA, 0.16.0). The false surge banner is fixed in 0.16.1: a surge waits while the field is at its foe cap. Whether the fronts should send packs past the swarm waits for the next bossFights and stageRun readings. (clarity and challenge, pillar 1)
 - A portrait layout for 390 by 844 that fills the width, with the HUD in one strip and the element chips in a bottom tray (judges, 0.16.0, R5). (clarity, pillar 1)
-- One compact element selector in place of the 13 chips, with FL, ST and N DOWN spelled out (judges, 0.16.0, R4). (clarity)
+- One compact element selector in place of the 13 chips, with FL, ST and N DOWN spelled out (judges, 0.16.0, R4). Label FL and ST together with the HUD thinning item and the 390 by 844 portrait layout, since the compact HUD's label column is tight at phone widths (0.18.0 plan). (clarity)
 - Sky chevrons on a phone held sideways (QA, 0.16.0). At 844 by 390 the HUD reaches far down, so the Sky marks sit mid-screen at the height of the hero's charge bar and can overlap the skill name label over the hero, such as 'CRYSTAL CRESCENT'. (clarity, pillar 1)
 - The v1 save carry-over runs only when no v2 save exists (QA, 0.15.0). If main with the day work was deployed before 0.15.0, a player who earned anything on that build has a v2 save and never gets the 0.14.2 bank and purchases back. Check whether that build was live, and if so carry v1 over once into an existing v2 save. (save rule)
 - The README late build still (QA, 0.15.0). `docs/media/shot-late-build.png` has no crystal in frame and its foes are washed pale by the per-hit flash, which 0.16.2 fixed in the game. Replace it with a capture that shows the crystal. (pillar 5)
@@ -90,7 +101,7 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 - Measure the four evolutions' damage per cast with the 0.2.0 scenario scripts and even them out; Glacier Bloom is the weakest on paper.
 - Play Cerise, Vesper, Yun and Brynn in a co-op room: their state is kept per seat, and QA's co-op pairs covered only Saya, Zafir, Aldric and Calder. (pillar 1, feedback 10)
 - Tune `COOP_SCALING` once real rooms report results. (feedback 10)
-- Measure the Prism Knight against the Warp Knight once the owner lets the bot choose a job (a skilled run each from wave 5, level 6). The job aims at equal clear rates, not higher ones. (pillars 2 and 3)
+- Measure the Prism Knight against the Warp Knight, and the Rose Warden against the Duelist, once the owner lets the bot choose a job (a skilled run each from wave 5, level 6). Each job aims at equal clear rates, not higher ones. In the developer's one scripted 30 s Bramble Tusk fight in 0.18.0 (level 1, a tap of K before every chain of three J presses) the Warden dealt 4232 against the Duelist's 2739; the script favours thorn planting, so read a wider sample before any change. (pillars 2 and 3)
 - Load each hero's kit on demand (QA, 0.13.1). Vite warns on large chunks: the touch chunk is now 1.85 MB and the game chunk 1.44 MB. The real fix is loading each hero's kit when it is chosen, as the comment in `vite.config.ts` says, which touches all nine hero modules. A build that only splits the code into chunks that all load at start does not count.
 - Verify what 0.13.0 could not (QA, 0.13.0): a full co-op room with a real guest over PeerJS, and the run result's "New job" entry after a real Oakheart kill.
 
@@ -99,6 +110,7 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 - The Abyss Maw is the last era leader with a single phase in the wave arena. A later new-boss patch can give it a kneel and a second phase the way the Gloam Shepherd and the Bog Hulk have them. (Grand Chase, pillar 1)
 - Each sword hero: its own walk and run from a gait model, and Kael his own rest stance in the menus. (pillar 5)
 - A third job per hero, opened by the hero's Trial (defeat the Bog Hulk), once most heroes have a second job. (Grand Chase, pillar 4)
+- The Rose Warden's own moves in the wave arena's native kit (thorned block and parry, Bloom Riposte, Briar Lunge burst), since 0.18.0 built her on the drill engine only. (Grand Chase, pillar 2)
 
 ## Heroes and shared code
 
@@ -119,6 +131,7 @@ The next big patch is due on 6 December, since 0.17.0 shipped on 3 December.
 
 Patches 0.4.0 to 0.10.0 each added a hero that carried no sword; patch 0.11.0 removed those heroes and the shared hooks only they used.
 
+- 0.18.0 The Rose Warden: class advancement round two with Cerise's second job, opened by clearing the Sunlit Ruins with her, with a crimson look, heavier motion, a firmer and cheaper block, thorns from blocks, parries and the warp, Bloom Riposte out of a parry through the opt-in `parryStrike`, and thorn bursts on the Briar Lunge and charged tiers 3 and 4; the Tiny5 pixel font so C and B read true (judges, 0.16.0 to 0.17.2); the practice-run result line (judges, 0.16.0 to 0.17.2); the Prism Knight hint "Clear the Sunlit Ruins with Kael."; and the `docs/skill-design.md` slot levels (QA, 0.17.2).
 - 0.17.2 Clean play pays: the owner's day work (level cap 30, every stage at the Sunlit Ruins' foe strength, 12 picks of three-rank skills dealt in threat lanes, calmer hero effects with foe effects drawn above them, thinned damage numbers, and stages that open with a West wave then an East wave and draw later waves at random from a fresh seed each run), plus perfect dodge and parry Flow 5 to 6, Flow kept when hurt 50 to 37.5 percent, the banner below the HUD and above the crystal (QA, 0.17.1), the Switch button glyph (QA, 0.15.0), the Tusk's skid to tangle ease (QA, 0.17.1), the tangle doc fix (QA, 0.17.1), and damage numbers merged and capped by the day work (judges, 0.17.0).
 - 0.17.1 The tangle window: a stagger break keeps the Bramble Tusk tangled (QA, 0.17.0); the tangle bonus 1.5 to 1.75 times for the hero's blows, abilities and ultimate only (QA, 0.17.0); a tapped jump clears the Gore Charge, with the gore box from 26 to 14 px high (QA, 0.17.0); the minion hunt range 70 to 84 px (QA, 0.16.2); in-run banners on a dark plate (judges, 0.17.0).
 - 0.17.0 The Bramble Tusk: the Sunlit Ruins' mini boss as its own boss with Gore Charge, the tangle punish window, trample, Tusk Hook and Bramble Volley, the shared thorns mini move, and the Tusk Breaker achievement; frozen big foes keep their colours (QA, 0.16.2).
