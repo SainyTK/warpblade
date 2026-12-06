@@ -176,8 +176,10 @@ Anything drawn outside a canvas is cut off, so pose a long sword's rest so it fi
 ### Generated art
 
 On the stage the skin's drawing is replaced by generated art when the hero has it, in `src/generatedHeroArt/assets/<id>/`.
-`atlas.png` holds the rig parts in one shared 265 by 112 layout (`sprite/atlas.ts`), `offhand.png` an optional shield, dagger or scabbard, and `portrait.webp` the cut-in bust.
+`atlas.png` holds the rig parts in one shared 265 by 112 layout, `offhand.png` an optional shield, dagger or scabbard, and `portrait.webp` the cut-in bust.
 `profile.json` gives the weapon grip and tip, the head scale, and the rest centre of each cloth trail row; `weaponReach` overrides the blade's reach for the sprite.
+The atlas layout is `ATLAS_PARTS` in `src/constants/heroAtlas.ts`.
+A job's art lives in `assets/<hero id>-<job id>/`; a job with no folder there and a `repaint` on its `JobDef` is drawn from a copy of the hero's own atlas that `repaint` recolours in code (Cerise's Rose Warden, `look/warden/atlas.ts`).
 Every hero is drawn by the same renderer (`sprite/index.ts`): bones that shear along the arm and leg, filled joints, and a scarf and ponytail meshed along their ropes.
 A missing trail in the profile is not drawn.
 
@@ -377,7 +379,7 @@ Kael (`src/heroes/kael/game/drill/`) is the reference and the only profile with 
 
 The engine runs for a hero whose module has a `drill` profile, in every solo run (solo runs are always the Adventure) and on the training ground.
 `drillProfile()` in `src/drill/selection.ts` is the one gate.
-While the hero plays a job, the gate picks the job's own profile from the hero's `drill.jobs` by the job's id, so Kael's Prism Knight plays on the engine too.
+While the hero plays a job, the gate picks the job's own profile from the hero's `drill.jobs` by the job's id, so Kael's Prism Knight and Cerise's Rose Warden play on the engine too.
 A job with no entry in `drill.jobs` keeps the hero's native kit.
 Every co-op room and the playtest wave arena (`localStorage["warpblade-playtest"]` without `?section=`) keep the native kit, since the engine keeps one session for the hero in play and is not per seat yet.
 A hero without a profile keeps the native kit everywhere.
@@ -422,6 +424,7 @@ export interface DrillProfile {
   clips?: Partial<DrillClips>;
   art?: EffectHero;
   hooks?: DrillHooks;
+  parryStrike?: DrillStrikeId;
   jobs?: Readonly<Record<string, DrillProfile>>;
 }
 ```
@@ -444,6 +447,7 @@ export interface DrillProfile {
 | `clips` | motion clips, one pose per animation frame, that replace what the engine would bake from `poses`, `strikes` and `tiers` (next section) |
 | `art` | the hero's effect atlas in `src/effectArt/`; with it the engine stamps each spell's `art` sprite under its bolt and impact, the hero's `infusion` sprite along the infused weapon, and each tier's `art` sprite under its strike (scaled in, held, faded, with an additive flash). The hero's own draw hooks and the shared particles draw on top. Kael has none |
 | `hooks` | `spellHit(foe, spell)`, `dashed(foes)`, `swordHit(foe, infusion)`, `slashed(strike, landed)`, `released(cast)`, `tick(dt)`, `drawBack()`, `draw()`, `reset()` for anything the shared engine does not do |
+| `parryStrike` | optional: the ground strike J starts during the parry pose, Keen and with its load cut to two frames (`PARRY_STRIKE_LOAD`); without it J after a parry starts `first` as any other time. Cerise's Rose Warden sets `third` |
 | `jobs` | the profile of each of the hero's jobs by job id, read by the gate while that job is chosen; leave it out on the job profiles themselves |
 
 Poses for strikes use `pose()` from `src/constants/hero.ts` and the stance and hand helpers in `src/constants/drillPose.ts` (`DRILL_STANCE`, `frontHand`, `rearHand`), so strike data can live in the hero's `constants/` folder.
@@ -536,12 +540,12 @@ Cerise keeps her rapier, Rose Mark, Rose Tempest and her portrait, in five small
 
 A hero can grow into further jobs (class advancement).
 A job is the same hero on the same buttons, with the same stats, skills, abilities and ultimate, and with their own look, Controls lines, drill profile and the moves the hero's kit plays while it is chosen.
-Kael's Prism Knight is the worked example (`docs/heroes/kael.md`).
+Kael's Prism Knight is the worked example (`docs/heroes/kael.md`); Cerise's Rose Warden (`docs/heroes/cerise.md`) is a job that lives on the drill engine only.
 
 The data goes on the hero's `CharacterDef`:
 
 - `baseJob`: the name of the hero's own job on the job row, such as "Warp Knight".
-- `jobs`: a list of `JobDef` (`src/types/job.ts`): `id`, `name`, `title` and `blurb` for the hero screen, `accent` for its chip, a whole `skin` in place of the hero's, `controls` over the hero's own lines, `unlock` (`id`, a `Goal`, and the hint the locked chip shows) and `icon`, an icon id from the hero's `HeroModule.icons` for the banner and the run result.
+- `jobs`: a list of `JobDef` (`src/types/job.ts`): `id`, `name`, `title` and `blurb` for the hero screen, `accent` for its chip, a whole `skin` in place of the hero's, optionally `repaint` to draw the job's generated art from the hero's own atlas, `controls` over the hero's own lines, `unlock` (`id`, a `Goal`, and the hint the locked chip shows) and `icon`, an icon id from the hero's `HeroModule.icons` for the banner and the run result.
 
 A hero without `jobs` has one job and shows no job row.
 Job unlock ids start with `job-<hero id>-` and are found like the charm unlocks (`docs/unlocks.md`), so only solo runs open them and a playtest session has every job open.

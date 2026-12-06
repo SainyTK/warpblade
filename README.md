@@ -218,13 +218,17 @@ From there, play the stage again, choose another stage, go back to the main menu
   Kael and Cerise are open from the start, and the other seven are bought with coins.
   The hero behind the menu changes as you look through the cards, and the choice is saved in this browser.
   A hero with a second job has a JOB row under the stat bars: a locked job shows a padlock and what opens it, and the chosen job sets the portrait, the title and the hero behind the menu.
-- **Class advancement.** A hero can grow a second job with its own look, its own end to the string and a new edge on their ultimate.
-  Kael is the first: defeat Oakheart with him in a solo run and the Prism Knight opens on the hero screen.
-  The Prism Knight wears a pale violet coat with a crystal pauldron and fights in prism light.
+- **Class advancement.** A hero can grow a second job with its own look and its own way to fight on the same buttons.
+  Kael and Cerise have one each, opened by clearing the Sunlit Ruins with that hero in a solo run; the job then opens on the hero screen.
+  Kael's Prism Knight wears a pale violet coat with a crystal pauldron and fights in prism light.
   He plays on the same new controls as the Warp Knight, but he is a heavier knight: he runs, dashes and swings slower, hits about 1.75 times as hard with every slash, pushes and staggers foes, and takes about a third less damage with a guard that lets less through.
   His second slash is Prism Thrust, a long lunge that lodges a prism shard in the foe, and his third is Shatterfall, an overhead cut into the floor that shatters every shard nearby for extra damage.
   His warp strike, his parries and his first two charged tiers lodge shards too, and his last two tiers shatter them.
-  The Warp Knight, Kael's own job, plays as before, and co-op rooms play every hero's own job.
+  Cerise's Rose Warden wears a crimson coat with gold trim and a briar wound round her sword arm.
+  She is heavier than the Duelist and holds her ground: her block lets 30 percent through for 16 stamina, against the Duelist's 45 percent for 20.
+  Every blow she blocks plants a thorn in the attacker, a parry plants two and her warp's arrival thrust one, up to three on a foe for 6 seconds.
+  J pressed during the parry fires her lunge at once as a Keen Bloom Riposte, and the lunge, the Briar Lunge, bursts every thorn in the foes it strikes, as do her two biggest charged skills.
+  The Warp Knight and the Duelist play as before, and co-op rooms and the wave arena play every hero's own job.
 - **Stage hazards and pits.** Lava vents, falling icicles, wind gusts, poison pools, ink tides, mud vents, grave hands and rift tears, each warned before it strikes.
   Falling into a pit costs some HP and sets you back on firm ground, and foes knocked into one are gone.
   You can pass regular enemies, but defeating them earns experience and helps your grade.
@@ -314,7 +318,7 @@ npm run dev
 Other commands: `npm run build`, `npm run preview`, `npm run typecheck`, `npm run lint`, `npm run format`.
 
 The stack is TypeScript, Vite and Biome.
-The only runtime dependencies are three web fonts and [PeerJS](https://peerjs.com), which loads only when a player hosts or joins a room.
+The only runtime dependencies are two web fonts (Tiny5 for display and UI text, IBM Plex Mono for body text) and [PeerJS](https://peerjs.com), which loads only when a player hosts or joins a room.
 
 To pose every frame of every hero's moves, run the local [studio](studio/README.md).
 
