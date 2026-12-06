@@ -1,5 +1,6 @@
 import type { Goal } from "./achievement";
 import type { HeroControls, HeroSkin } from "./character";
+import type { AtlasRepaint } from "./heroAtlas";
 
 /** what opens a job: an unlock id kept in the save, the goal that finds it, and the line the hero screen shows while it is locked */
 export interface JobUnlock {
@@ -25,6 +26,8 @@ export interface JobDef {
   accent: string;
   /** the whole look on the rig in place of the hero's own */
   skin: HeroSkin;
+  /** the job's generated art drawn from the hero's own atlas, when the job has no atlas of its own */
+  repaint?: AtlasRepaint;
   /** lines over the hero's own on the Controls screen and the touch controller */
   controls: HeroControls;
   unlock: JobUnlock;

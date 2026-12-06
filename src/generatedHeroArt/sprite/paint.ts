@@ -1,8 +1,8 @@
+import type { AtlasRect } from "../../types/heroAtlas";
 import type { Vec } from "../../types/rig";
-import type { Rect } from "./atlas";
 
 export function createPartPainter(ctx: CanvasRenderingContext2D, image: CanvasImageSource) {
-  return (rect: Rect, joint: Vec, size: Vec, angle = 0, anchor: Vec = [0.5, 0.5]): void => {
+  return (rect: AtlasRect, joint: Vec, size: Vec, angle = 0, anchor: Vec = [0.5, 0.5]): void => {
     const [w, h] = size;
     ctx.save();
     ctx.translate(...joint);
@@ -22,7 +22,7 @@ export const headAngle = (spine: number): number => spine - HEAD_STEADYING * Mat
 
 export function drawRotatedPart(
   paint: PartPainter,
-  rect: Rect,
+  rect: AtlasRect,
   joint: Vec,
   size: Vec,
   angle: number,

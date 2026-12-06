@@ -1,3 +1,4 @@
+import { ATLAS_PARTS } from "../../constants/heroAtlas";
 import { armReach } from "../../rig";
 import type { Vec } from "../../types/rig";
 import { clamp } from "../../utils/math";
@@ -12,13 +13,11 @@ import {
   nearShoulder,
 } from "../../utils/poseFrame";
 import type { GeneratedHeroArt, SpriteProfile } from "../types";
-import { PARTS } from "./atlas";
 import { drawSpriteArm, drawSpriteLeg } from "./limbs";
 import { createPartPainter, headAngle, segmentAngle } from "./paint";
 import { drawSpriteTrails } from "./trails";
 import { createWeaponArt } from "./weapon";
 
-export { ATLAS_SIZE } from "./atlas";
 export { outlineHeroSprite } from "./outline";
 
 const HEAD_SIZE: Vec = [15.5, 14.6];
@@ -35,7 +34,7 @@ function coatLean(points: readonly Vec[], sign: number): number {
 }
 
 export function createHeroSprite(
-  image: HTMLImageElement,
+  image: CanvasImageSource,
   profile: SpriteProfile,
   offhand?: HTMLImageElement,
 ): GeneratedHeroArt {
@@ -113,7 +112,7 @@ export function createHeroSprite(
     backgroundLeg();
     ctx.filter = "none";
     const coatAngle = spine + coatLean(look.scarf, sign) * 0.24 + look.flare * 0.065;
-    paint(PARTS.coat, atHip(pose, -1.2, -1.4), [7.7, 13.1], coatAngle, [0.8, 0.08]);
+    paint(ATLAS_PARTS.coat, atHip(pose, -1.2, -1.4), [7.7, 13.1], coatAngle, [0.8, 0.08]);
     foregroundLeg();
     if (skin.offhand?.hip && display !== "heldSheathed") {
       weapon.drawOffhand(holster, holsterAngle, HOLSTER_HEIGHT);
@@ -121,10 +120,10 @@ export function createHeroSprite(
         weapon.drawGrip(holster, holsterAngle);
       }
     }
-    paint(back ? PARTS.rearTorso : PARTS.torso, neck, [11.25, 12.6], spine, [0.53, 0.1]);
-    paint(back ? PARTS.rearHead : PARTS.head, head, headSize, tilt);
+    paint(back ? ATLAS_PARTS.rearTorso : ATLAS_PARTS.torso, neck, [11.25, 12.6], spine, [0.53, 0.1]);
+    paint(back ? ATLAS_PARTS.rearHead : ATLAS_PARTS.head, head, headSize, tilt);
     const knot = belt ? atHip(pose, -2.5, -1.5) : atNeck(pose, -0.15, 0.6);
-    paint(PARTS.scarfKnot, knot, [6, 3.3], spine, [0.5, 0.48]);
+    paint(ATLAS_PARTS.scarfKnot, knot, [6, 3.3], spine, [0.5, 0.48]);
     foregroundArm();
     ctx.restore();
     return [hand[0] * sign, hand[1]];

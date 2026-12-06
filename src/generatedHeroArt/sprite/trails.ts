@@ -1,20 +1,21 @@
+import { ATLAS_PARTS } from "../../constants/heroAtlas";
+import type { AtlasRect } from "../../types/heroAtlas";
 import type { Vec } from "../../types/rig";
-import { PARTS, type Rect } from "./atlas";
 import { paintTriangle } from "./meshPaint";
 import { sampleTrail, shapeTrail } from "./trailCurve";
 
 type Span = [Vec, Vec, Vec];
 
 interface TrailShape {
-  rect: Rect;
+  rect: AtlasRect;
   tie: number;
   width: number;
   lengthScale: number;
   restLength: number;
 }
 
-const SCARF: TrailShape = { rect: PARTS.scarfTail, tie: 3, width: 5.5, lengthScale: 1, restLength: 12 };
-const PONYTAIL: TrailShape = { rect: PARTS.ponytail, tie: 4, width: 6.3, lengthScale: 1.24, restLength: 8 };
+const SCARF: TrailShape = { rect: ATLAS_PARTS.scarfTail, tie: 3, width: 5.5, lengthScale: 1, restLength: 12 };
+const PONYTAIL: TrailShape = { rect: ATLAS_PARTS.ponytail, tie: 4, width: 6.3, lengthScale: 1.24, restLength: 8 };
 
 export interface Trail {
   points: readonly Vec[];

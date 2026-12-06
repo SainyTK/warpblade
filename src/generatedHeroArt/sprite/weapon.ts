@@ -1,6 +1,6 @@
+import { ATLAS_PARTS } from "../../constants/heroAtlas";
 import type { Vec } from "../../types/rig";
 import type { SpriteProfile } from "../types";
-import { PARTS } from "./atlas";
 import { createPartPainter, drawRotatedPart, type PartPainter } from "./paint";
 
 const GRIP_LENGTH = 7;
@@ -19,12 +19,12 @@ export function createWeaponArt(
   reach: number,
   offhand: HTMLImageElement | undefined,
 ): WeaponArt {
-  const [x, y, w, h] = PARTS.sword;
+  const [x, y, w, h] = ATLAS_PARTS.sword;
   const height = ((profile.weaponReach ?? reach) * h) / (profile.weaponTipY - profile.weaponGrip[1]);
   const width = (height * w) / h;
   return {
     draw(anchor, angle) {
-      drawRotatedPart(paint, PARTS.sword, anchor, [width, height], angle, profile.weaponGrip);
+      drawRotatedPart(paint, ATLAS_PARTS.sword, anchor, [width, height], angle, profile.weaponGrip);
     },
     drawGrip(anchor, angle) {
       const end = Math.min(h, profile.weaponGrip[1] + GRIP_LENGTH);
