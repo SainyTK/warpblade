@@ -65,7 +65,6 @@
 .run-facts dd {
   margin: 0;
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 22px;
   line-height: 1.1;
   color: var(--text);
@@ -104,7 +103,6 @@
 .sources td {
   padding: 0 0 0 12px;
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 16px;
   color: var(--text);
   text-align: right;
@@ -151,7 +149,6 @@ th.source {
 .source-name {
   overflow: hidden;
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 15px;
   line-height: 1.15;
   color: var(--text);
@@ -239,10 +236,18 @@ th.source {
 .campaign-best td {
   padding: 4px 0 4px 12px;
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 15px;
   color: var(--text);
   text-align: right;
+}
+.practice-note {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  font-family: var(--ui);
+  font-size: 14px;
+  color: var(--mist);
 }
 .campaign-best .campaign-new {
   width: 96px;

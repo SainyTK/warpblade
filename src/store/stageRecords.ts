@@ -14,8 +14,11 @@ export const stageBest = (stage: StageId, hyper = false): StageBest | null => re
 
 export const stagesCleared = (): number => STAGE_ORDER.filter((stage) => (stageBest(stage)?.clears ?? 0) > 0).length;
 
+/** a practice session keeps no stage records */
+export const keepsStageRecords = (): boolean => !isPlaytestSession();
+
 export function recordStageRun(run: StageRun): StageRecordKey[] {
-  if (isPlaytestSession()) return [];
+  if (!keepsStageRecords()) return [];
   const result = withStageRun(records, run);
   records = result.records;
   saveStageRecords(records);
