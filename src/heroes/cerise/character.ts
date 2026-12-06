@@ -2,6 +2,7 @@ import type { CharacterDef } from "../../types/character";
 import { CERISE_ACHIEVEMENTS } from "./constants/achievements";
 import { CERISE_CLIPS } from "./constants/clips";
 import { CERISE_CONTROLS } from "./constants/controls";
+import { CERISE_BASE_JOB, CERISE_JOBS } from "./constants/jobs";
 import { CERISE_SKILL_DEFS } from "./constants/skills/index";
 import { CERISE_SKIN } from "./look";
 
@@ -23,4 +24,6 @@ export const CERISE: CharacterDef = {
   controls: CERISE_CONTROLS,
   achievements: CERISE_ACHIEVEMENTS,
   sourceIcons: { attacks: "cerise_attacks", abilities: "cerise_abilities", ultimate: "cerise_ultimate" },
+  baseJob: CERISE_BASE_JOB,
+  jobs: CERISE_JOBS,
 };
