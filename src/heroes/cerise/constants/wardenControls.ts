@@ -8,7 +8,7 @@ export const WARDEN_ATTACK_TEXT =
   "Thrust with the rapier. Press again to chain up to three; the last, the Briar Lunge, bursts every thorn in the foes it strikes.";
 
 export const WARDEN_GUARD_TEXT =
-  "Hold to block from the front: a blocked blow plants a thorn in the attacker. Tap just before impact to parry and plant two. Press J during the parry for a Bloom Riposte.";
+  "Hold to block from the front: a blocked blow plants a thorn in the attacker. Tap just before impact to parry and plant two. Press J during the parry for a Bloom Riposte, or K during a ground slash for an enhanced parry.";
 
 /** how the Controls screen and the touch controller describe the Rose Warden, over Cerise's own lines */
 export const WARDEN_CONTROLS: HeroControls = {

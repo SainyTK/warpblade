@@ -120,6 +120,7 @@
 .hero-name {
   grid-area: name;
   font-family: var(--display);
+  font-weight: 400;
   font-size: 22px;
   line-height: 1.2;
   letter-spacing: 0.08em;
