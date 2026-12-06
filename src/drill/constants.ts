@@ -1,9 +1,11 @@
 import { KEEN } from "../constants/combo";
+import { frame } from "../constants/hero";
 import type { DrillMotion, DrillProfile } from "../types/drill";
 
 export const TARGET_RADIUS = 6;
 export const SPELL_HEIGHT = 15;
 export const DEFENSE = { parryWindow: 0.12, parryPoseTime: 0.19, cueLife: 0.31, stun: 0.22 };
+export const PARRY_STRIKE_LOAD = frame(2);
 
 export const MOTION: DrillMotion = {
   run: 110,

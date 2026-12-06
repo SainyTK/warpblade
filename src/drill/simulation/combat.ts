@@ -4,7 +4,7 @@ import { game } from "../../game/state";
 import { sfx } from "../../services/audio";
 import type { DrillProfile, DrillStrikeId, Session, Swing } from "../../types/drill";
 import { smooth } from "../../utils/math";
-import { KEEN_WINDOW, TARGET_RADIUS } from "../constants";
+import { KEEN_WINDOW, PARRY_STRIKE_LOAD, TARGET_RADIUS } from "../constants";
 import { executeFollowUp } from "./followUp";
 import { swingTouches } from "./swingArea";
 import { hitWithSword, spendSwordBonuses } from "./swordInfusion";
@@ -116,6 +116,18 @@ export function fight(session: Session, dt: number): void {
   }
   if (h.attackBuffer > 0 && h.dashTime <= session.motion.dashTime - DASH_ATTACK_DELAY) {
     h.attackBuffer = 0;
-    beginSwing(session, "first");
+    if (h.parryAge !== null && profile.parryStrike) {
+      riposte(session, profile.parryStrike);
+    } else {
+      beginSwing(session, "first");
+    }
+  }
+}
+
+function riposte(session: Session, strike: DrillStrikeId): void {
+  beginSwing(session, strike, true);
+  const swing = session.fighter.swing;
+  if (swing) {
+    swing.age = Math.max(0, session.profile.strikes[swing.kind].hit - PARRY_STRIKE_LOAD);
   }
 }
