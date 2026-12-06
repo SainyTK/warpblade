@@ -103,7 +103,7 @@ body[data-screen="result"] .ach-toast {
 .ach-toast-text b {
   overflow: hidden;
   font-family: var(--ui);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 15px;
   line-height: 1.2;
   white-space: nowrap;
@@ -181,7 +181,6 @@ body[data-screen="result"] .ach-toast {
   align-items: center;
   gap: 8px;
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 14px;
   color: var(--text);
 }

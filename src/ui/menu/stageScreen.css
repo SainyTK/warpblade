@@ -121,7 +121,7 @@
   color: var(--muted);
 }
 .stage-twist b {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--accent);
 }
 .stage-lock {

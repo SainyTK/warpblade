@@ -292,7 +292,6 @@
 }
 .pick-name {
   font-family: var(--ui);
-  font-weight: 600;
   font-size: 19px;
   line-height: 1.15;
   color: var(--text);
