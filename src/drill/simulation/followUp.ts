@@ -35,25 +35,30 @@ export function readWarp(session: Session, input: DrillInput): void {
   startWarpStrike(session);
 }
 
-export function executeFollowUp(session: Session, kind: FollowUp, dir: Direction): void {
+export function executeFollowUp(session: Session, kind: FollowUp, dir: Direction): boolean {
   const h = session.fighter;
+  if (kind === "dash" && !(h.dashReadyIn === 0 && canDash(h))) {
+    if (h.swing) {
+      h.swing.followUp = null;
+    }
+    return false;
+  }
   h.swing = null;
   h.attackBuffer = 0;
   h.dashBuffer = 0;
   if (kind === "warp") {
     startWarpStrike(session);
-    return;
+    return true;
   }
   if (kind === "dash") {
-    if (h.dashReadyIn === 0 && canDash(h)) {
-      dash(h, dir || h.face, session.motion);
-    }
-    return;
+    dash(h, dir || h.face, session.motion);
+    return true;
   }
   if (!h.grounded) {
-    return;
+    return true;
   }
   h.vx = 0;
   h.enhancedGuard = session.profile.enhancedParry;
   h.guardAge = 0;
+  return true;
 }

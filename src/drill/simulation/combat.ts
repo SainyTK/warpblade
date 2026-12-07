@@ -97,8 +97,7 @@ export function fight(session: Session, dir: Direction, dt: number): void {
     if (before < strike.hit && swing.age >= strike.hit) {
       impact(session, swing);
     }
-    if (swing.followUp && canInterrupt(profile, swing)) {
-      executeFollowUp(session, swing.followUp, dir);
+    if (swing.followUp && canInterrupt(profile, swing) && executeFollowUp(session, swing.followUp, dir)) {
       return;
     }
     if (h.attackBuffer > 0 && strike.next && !swing.chain && swing.age >= strike.hit * 0.65) {
