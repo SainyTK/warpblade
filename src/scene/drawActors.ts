@@ -28,7 +28,7 @@ import { foeSprite } from "./foeSprites";
 
 const heroSprite = detailCanvas(HERO_CANVAS.w, HERO_CANVAS.h, HERO_CANVAS.ox, HERO_CANVAS.oy);
 /** how solid the hero shows on the off beats of the blink while a blow cannot land */
-const BLINK_ALPHA = 0.5;
+const BLINK_TINT = 0.4;
 /** the minion HP bar: its width in art pixels, and how far the lit top row of the fill leans toward white */
 const BAR_WIDTH = 14;
 const BAR_SHINE = 0.4;
@@ -215,10 +215,9 @@ export function drawHeroLayer(): void {
   const shown = shownKit().heroAlpha?.() ?? 1;
   if (shown > 0)
     blit(heroSprite, h.x, h.y, h.face < 0, {
-      alpha: (blink ? BLINK_ALPHA : 1) * shown,
-      tint: WHITE,
-      tintAmount: struck ? HERO_FLASH : 0,
-      soft: blink,
+      alpha: shown,
+      tint: struck || !blink ? WHITE : PAL.crystal[4],
+      tintAmount: struck ? HERO_FLASH : blink ? BLINK_TINT : 0,
     });
   // the blade gives off a faint light in the hero's colour, brighter mid-swing
   place(h.x, h.y, h.face < 0);
