@@ -9,7 +9,7 @@ const DRILL_ACTION_TEXT = {
   up: "Jump. Hold to jump higher. Press while sliding on a wall to kick away.",
   down: "Drop through a ledge.",
   attack: "Slash. Press again during the swing to chain up to three ground slashes.",
-  dash: "Dash on the ground or once in the air. Jump out of a ground dash to carry speed.",
+  dash: "Dash on the ground or once in the air. Press during a slash to dash once the blow lands. Jump out of a ground dash to carry speed.",
   guard:
     "Hold to block from the front. Tap just before impact to parry. Press during a ground slash for an enhanced parry.",
   cast: "Cast the selected spell at once; if it is recharging or MP is short, the next ready one goes. Press during a slash to infuse the weapon with it.",

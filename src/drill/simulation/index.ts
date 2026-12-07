@@ -114,6 +114,6 @@ export function stepSession(session: Session, input: DrillInput, dt: number): vo
   const free = !actionLocked && h.guardAge === null && h.stun === 0 && !h.spellRelease;
   move(session, input, free && canCancel, dt);
   if (free) {
-    fight(session, dt);
+    fight(session, input.dir, dt);
   }
 }

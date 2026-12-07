@@ -12,7 +12,7 @@ export type { DrillClips, DrillStrikeId, PoseClip } from "./motionClip";
 
 export type Side = -1 | 1;
 export type Direction = Side | 0;
-export type FollowUp = "warp" | "enhancedParry";
+export type FollowUp = "warp" | "enhancedParry" | "dash";
 
 export interface DrillStrikePoses {
   ready: Pose;

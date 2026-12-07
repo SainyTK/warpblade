@@ -153,7 +153,7 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **One moveset for every hero.** Every hero plays on the same buttons and fills them with their own moves.
   `J` chains up to three ground slashes and a jump slash, and held, it charges four tiers of the hero's charged skill (Kael's Crystal Crescent, Rift Spires, Astral Rift and Crystal Nova).
   A bar over the hero fills through the four tier marks and names the tier reached; each tier costs more MP and recharges longer.
-  `L` dashes on the ground or once in the air; jump out of a ground dash to carry its speed.
+  `L` dashes on the ground or once in the air, and during a slash it dashes as soon as the blow lands; jump out of a ground dash to carry its speed.
   `U` throws the sword and warp strikes the nearest foe ahead whenever it is ready.
   `K` guards from the front, a tap just before a blow lands parries it and reflects the blow, and `K` during a slash opens an enhanced parry.
   `I` casts the selected spell at once; every spell and Rift Art has its own cooldown and MP cost, and when the selected one is recharging or MP is short, `I` casts the next ready one, so pressing it fast fires several spells in a row.
@@ -257,7 +257,7 @@ Every hero plays on the same keys in a stage.
 | `S` or `Down` | Drop through a ledge |
 | `J` | Slash: up to three ground slashes, one in the air. Press again just after a blow lands for a Keen hit |
 | `J` held | Charge the hero's charged skill through four tiers, release to strike. Each tier costs more MP and has its own cooldown |
-| `L` or `Shift` | Dash on the ground or once in the air |
+| `L` or `Shift` | Dash on the ground or once in the air. During a slash, dash once the blow lands |
 | `U` | Throw the sword and warp strike the nearest foe ahead |
 | `K` | Guard: hold to block from the front, tap just before a blow lands to parry. During a slash, an enhanced parry |
 | `I` | Cast the selected spell or Rift Art, or the next ready one when it is recharging or MP is short. During a slash, set it into the sword |

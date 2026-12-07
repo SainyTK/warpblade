@@ -2,7 +2,7 @@ import { cue } from "../../game/cue";
 import { emitSkillEvent } from "../../game/skills/events";
 import { game } from "../../game/state";
 import { sfx } from "../../services/audio";
-import type { DrillProfile, DrillStrikeId, Session, Swing } from "../../types/drill";
+import type { Direction, DrillProfile, DrillStrikeId, Session, Swing } from "../../types/drill";
 import { smooth } from "../../utils/math";
 import { KEEN_WINDOW, PARRY_STRIKE_LOAD, TARGET_RADIUS } from "../constants";
 import { executeFollowUp } from "./followUp";
@@ -84,7 +84,7 @@ function beginSwing(session: Session, groundStrike: DrillStrikeId, keen = false)
   }
 }
 
-export function fight(session: Session, dt: number): void {
+export function fight(session: Session, dir: Direction, dt: number): void {
   const { fighter: h, profile } = session;
   if (!h.grounded && h.airSlashes > session.modifiers.airSlashes) {
     h.attackBuffer = 0;
@@ -98,7 +98,7 @@ export function fight(session: Session, dt: number): void {
       impact(session, swing);
     }
     if (swing.followUp && canInterrupt(profile, swing)) {
-      executeFollowUp(session, swing.followUp);
+      executeFollowUp(session, swing.followUp, dir);
       return;
     }
     if (h.attackBuffer > 0 && strike.next && !swing.chain && swing.age >= strike.hit * 0.65) {

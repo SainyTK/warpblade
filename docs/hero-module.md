@@ -395,7 +395,7 @@ The numbers live in `src/drill/constants.ts` and are the same for every hero.
 - Slash chain: three ground slashes and one air slash per jump, chained by pressing J during the swing.
 - Keen blow: J pressed within `KEEN_WINDOW` (0.1 seconds) after a ground slash landed a hit makes the next slash Keen; it shows the KEEN cue and its hits are sure crits, so the `blow` event carries `keen: true`.
 - Perfect dodge: the first real hit a dash avoids gives the shared perfect dodge reward (`rewardPerfectDodge`: Flow, slow motion, MP and stamina, the PERFECT cue and the `perfectDodge` event), once per dash (`src/drill/perfectDodge.ts`).
-- Follow-ups: L (dash) during a slash queues the warp strike; K during a ground slash queues the enhanced parry.
+- Follow-ups: U during a slash queues the warp strike, L queues a dash and K during a ground slash queues the enhanced parry; each fires at the slash's cancel point, just after its hit. A warp press replaces any queued follow-up; a dash and an enhanced parry take the slot first come, first served.
 - Guard: K held blocks from the front, a press just before impact parries (`DEFENSE.parryWindow`).
 - Spells: I prepares the selected spell for 3 seconds (`SPELL_PREPARATION`), the next I once it is ready casts it, and I during a slash pours it into the weapon for 3 landed hits (`INFUSION_HITS`); O cycles the known spells while nothing is prepared.
 - Charged tiers: J held past `CHARGE_START` shows the charge; release uses the highest of the four tiers reached and plays the face cut-in.
