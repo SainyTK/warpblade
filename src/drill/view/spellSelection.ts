@@ -1,113 +1,47 @@
 import { W } from "../../constants/stage";
-import { glow, hairline, place } from "../../engine/frame";
-import type { Fighter } from "../../types/drill";
+import { glow, place, polygon } from "../../engine/frame";
+import type { DrillSpellLook, Fighter } from "../../types/drill";
 import type { Vec } from "../../types/rig";
-import { clamp } from "../../utils/math";
+import { scale } from "../../utils/color";
+import { clamp, ease } from "../../utils/math";
 import { SPELL_SELECTION_CUE } from "../constants";
 
-const GLYPHS: readonly (readonly (readonly [Vec, Vec])[])[] = [
-  [
-    [
-      [-2, 3],
-      [0, -3],
-    ],
-    [
-      [0, -3],
-      [2, 3],
-    ],
-    [
-      [-1, 0],
-      [1, 0],
-    ],
+const EMBLEMS: Readonly<Record<DrillSpellLook, readonly Vec[]>> = {
+  flame: [
+    [0, -6],
+    [2.5, -2.5],
+    [3.5, 1],
+    [2.5, 3.5],
+    [0, 4.5],
+    [-2.5, 3.5],
+    [-3.5, 1],
+    [-2, -1.5],
+    [-1, 0],
+    [-0.5, -3],
   ],
-  [
-    [
-      [-2, -3],
-      [2, -3],
-    ],
-    [
-      [2, -3],
-      [-2, 3],
-    ],
-    [
-      [-2, 3],
-      [2, 3],
-    ],
-    [
-      [-1, 0],
-      [1, 0],
-    ],
+  shard: [
+    [0, -6],
+    [3.5, -0.5],
+    [0, 5],
+    [-3.5, -0.5],
   ],
-  [
-    [
-      [0, -3],
-      [0, 3],
-    ],
-    [
-      [0, -3],
-      [-2, -0.5],
-    ],
-    [
-      [0, -3],
-      [2, -0.5],
-    ],
+  spark: [
+    [1.5, -6],
+    [-3, 0.5],
+    [-0.5, 0.5],
+    [-2, 6],
+    [3.5, -1.5],
+    [1, -1.5],
+    [3, -6],
   ],
-  [
-    [
-      [-2, 3],
-      [-2, -3],
-    ],
-    [
-      [-2, -3],
-      [2, -1],
-    ],
-    [
-      [-2, 0],
-      [2, -1],
-    ],
-    [
-      [-2, 0],
-      [2, 3],
-    ],
-  ],
-  [
-    [
-      [0, -3],
-      [2, 0],
-    ],
-    [
-      [2, 0],
-      [0, 3],
-    ],
-    [
-      [0, 3],
-      [-2, 0],
-    ],
-    [
-      [-2, 0],
-      [0, -3],
-    ],
-  ],
-  [
-    [
-      [-2, -3],
-      [-2, 3],
-    ],
-    [
-      [2, -3],
-      [2, 3],
-    ],
-    [
-      [-2, -1],
-      [2, 1],
-    ],
-  ],
-];
-const SIGILS = {
-  flame: [0, 3, 2, 5, 0],
-  shard: [4, 5, 0, 4, 2],
-  spark: [1, 2, 3, 1, 5],
 };
+const OUTLINE = 1.45;
+const CORE = 0.45;
+const OUTLINE_SHADE = 0.22;
+const POP_TIME = 0.14;
+
+const scaled = (shape: readonly Vec[], k: number, x: number, y: number): Vec[] =>
+  shape.map(([sx, sy]) => [x + sx * k, y + sy * k]);
 
 export function drawSpellSelection({ x, y, spellBook }: Fighter, cameraX: number): void {
   const { selectionCue, selected } = spellBook;
@@ -116,17 +50,14 @@ export function drawSpellSelection({ x, y, spellBook }: Fighter, cameraX: number
   }
   const { color, core, look } = selected;
   const alpha = clamp(selectionCue / (SPELL_SELECTION_CUE * 0.35));
-  const turn = SPELL_SELECTION_CUE - selectionCue;
-  const center = clamp(x, cameraX + 23, cameraX + W - 23);
-  const top = Math.max(7, y - 49);
+  const age = SPELL_SELECTION_CUE - selectionCue;
+  const pop = 0.6 + 0.4 * ease.outBack(clamp(age / POP_TIME));
+  const cx = clamp(x, cameraX + 8, cameraX + W - 8);
+  const cy = Math.max(9, y - 49) - 2 * ease.outQuad(clamp(age / POP_TIME));
+  const shape = EMBLEMS[look];
   place();
-  for (const [i, glyph] of SIGILS[look].entries()) {
-    const gx = center + (i - 2) * 7;
-    const gy = top + Math.sin(turn * 9 - i) * 1.5;
-    const flash = alpha * (0.57 + 0.43 * (0.5 + 0.5 * Math.sin(turn * 12 + i * 1.32)));
-    glow(gx, gy, 5, color, flash * 0.32);
-    for (const [[x0, y0], [x1, y1]] of GLYPHS[glyph]) {
-      hairline(gx + x0, gy + y0, gx + x1, gy + y1, i % 2 ? core : color, flash);
-    }
-  }
+  glow(cx, cy, 9, color, alpha * 0.4);
+  polygon(scaled(shape, pop * OUTLINE, cx, cy), scale(color, OUTLINE_SHADE), alpha);
+  polygon(scaled(shape, pop, cx, cy), color, alpha);
+  polygon(scaled(shape, pop * CORE, cx, cy + 0.5), core, alpha);
 }
