@@ -13,7 +13,7 @@ export function queueFollowUp(h: Fighter, input: DrillInput): void {
     swing.followUp = "enhancedParry";
     return;
   }
-  if (input.dash) {
+  if (input.dash && h.dashReadyIn === 0 && canDash(h)) {
     swing.followUp = "dash";
   }
 }
