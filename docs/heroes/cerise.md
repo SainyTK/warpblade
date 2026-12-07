@@ -117,7 +117,7 @@ Every other motion number is the Duelist's.
 
 A thorn is a skill stack on the foe, source `ce_thorn` (`THORNS`): at most 3 on a foe, all falling away 6 s after the newest, with no damage over time.
 They come from a block (1), a parry (2) and the warp's arrival thrust (1 on each foe it strikes).
-Each thorn is 2 by 4 art pixels, a green stem with a rose tip, rimmed dark, stuck in the foe's upper body 2 pixels apart and leaning toward Cerise; they blink at 6 Hz through their last second (`game/warden/thornLook.ts`).
+Each thorn is 2 by 4 art pixels, a green stem with a rose tip two rows deep and a pale glint, rimmed dark, stuck along the top of the foe's body 2 pixels apart and leaning toward Cerise; they draw over the hit effects so a flash never hides them, and they blink at 6 Hz through their last second (`game/warden/thornLook.ts`).
 
 ### Bloom Riposte
 

@@ -172,6 +172,7 @@ export interface DrillHooks {
   tick?(dt: number): void;
   draw?(): void;
   drawBack?(): void;
+  drawOverEffects?(): void;
   reset?(): void;
 }
 

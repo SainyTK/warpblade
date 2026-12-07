@@ -25,8 +25,13 @@ export const WARDEN_RAMP = ramp(["#3a0a1c", "#7c1834", "#b52a4a", "#e8506e", "#f
 export const WARDEN_GLOW = hex("#e8506e");
 export const WARDEN_SPARKS = [WHITE, hex("#ffd8e6"), hex("#e8506e"), hex("#7c1834")];
 
-/** the briar: its stem, the stem's lit side, and the tips of its thorns */
-export const BRIAR = { stem: hex("#2f5a2c"), light: hex("#4f8a3e"), tip: hex("#ff9cba") } as const;
+/** the briar: its stem, the stem's lit side, the tips of its thorns and the glint on each tip */
+export const BRIAR = {
+  stem: hex("#2f5a2c"),
+  light: hex("#4f8a3e"),
+  tip: WARDEN_RAMP[4],
+  glint: WARDEN_RAMP[5],
+} as const;
 
 /** the petals and splinters of a thorn bursting */
 export const BLOOM_FLECKS = [hex("#e8506e"), hex("#ff9cba"), BRIAR.light];

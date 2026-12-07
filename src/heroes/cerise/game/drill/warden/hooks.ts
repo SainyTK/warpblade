@@ -77,8 +77,8 @@ export const WARDEN_DRILL_HOOKS: DrillHooks = {
     watchRiposte();
     CERISE_DRILL_HOOKS.tick?.(dt);
   },
-  draw: () => {
-    CERISE_DRILL_HOOKS.draw?.();
+  drawOverEffects: () => {
+    CERISE_DRILL_HOOKS.drawOverEffects?.();
     drawThorns();
   },
   reset: () => {

@@ -48,6 +48,12 @@ export function createDrillView(profile: DrillProfile) {
         drawWarpTrace(current.warpTrace);
       }
     },
+    drawOverEffects(): void {
+      if (current) {
+        current.profile.hooks?.drawOverEffects?.();
+        place();
+      }
+    },
     drawOver(cameraX: number): void {
       if (current) {
         drawChargeBar(current, cameraX);

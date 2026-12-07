@@ -4,6 +4,7 @@ export {
   defendWithDrill,
   dodgeWithDrill,
   drawDrillOver,
+  drawDrillOverEffects,
   drillFighter,
   drillParries,
   drillSession,
