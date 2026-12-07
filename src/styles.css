@@ -776,6 +776,8 @@ body[data-hud="inside"] .build-reserve {
   text-wrap: balance;
   font-family: var(--display);
   font-size: var(--banner-font, clamp(16px, 4vw, 30px));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-shadow: 0 0 12px rgba(180, 168, 255, 0.6);
   pointer-events: none;
   opacity: 0;
