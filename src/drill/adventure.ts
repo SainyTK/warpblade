@@ -104,6 +104,12 @@ export const drillFighter = (): Fighter | undefined => session?.fighter;
 export const drillSession = (): Session | undefined => session;
 export const drillView = (): DrillView | undefined => view;
 
+export function drawDrillOverEffects(): void {
+  if (usesDrill()) {
+    view?.drawOverEffects();
+  }
+}
+
 export function drawDrillOver(cameraX: number): void {
   if (usesDrill()) {
     view?.drawOver(cameraX);

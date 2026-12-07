@@ -21,8 +21,11 @@ export const THORNS = {
   warp: 1,
 } as const;
 
-/** how thorns sit in a foe: each `w` by `h` art pixels, `gap` apart, `rise` above the foe's centre, leaning `lean` */
-export const THORN_LOOK = { w: 2, h: 4, gap: 2, rise: 5, lean: 1 } as const;
+/**
+ * how thorns sit in a foe: each `w` by `h` art pixels with a rose tip `tip` rows deep, `gap` apart, based `sink` below
+ * the top of the foe's body so they stand on its outline, leaning `lean`
+ */
+export const THORN_LOOK = { w: 2, h: 4, tip: 2, gap: 2, sink: 2, lean: 1 } as const;
 
 /**
  * A burst: each thorn deals `power` times attack; a white flash on its pixel for `flash` seconds, `flecks` petals and
@@ -30,7 +33,7 @@ export const THORN_LOOK = { w: 2, h: 4, gap: 2, rise: 5, lean: 1 } as const;
  * floor ring of `ring` px and shakes the screen
  */
 export const THORN_BURST = {
-  power: 0.6,
+  power: 0.75,
   flash: 0.08,
   flecks: [4, 6],
   light: { radius: 14, life: 0.25 },

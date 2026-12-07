@@ -46,6 +46,8 @@ Every hit that is not damage over time resonates (`src/game/resonance/`):
 - Venom lays poison stacks; each makes the foe take 1.5% more from every source; at rank 20 poison spreads on death.
 - Void may echo the hit a moment later; from rank 24 it echoes twice.
 
+Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and the card's Resonance line read, with the labels in `RESONANCE_FIGURE`.
+
 Arcs and echoes are hits that resonate again, up to `PROC_DEPTH`, which is where the multiplying growth comes from.
 Each element also bends one build stat the skills read through `withBuild`: Blaze area, Frost duration, Storm cooldowns and projectile speed, Void amounts, Venom crit.
 Two elements at rank 12 (`FUSION_RANK`) make one of ten Fusions (`FUSIONS`), each a rule that links the two procs.

@@ -1,11 +1,11 @@
 import { LAND_SOUND_SPEED } from "../../constants/audio";
 import { clampHeroX, landingAt, moveHeroX, oneWayAt, wallSide } from "../../game/hero/terrain";
-import { withBuild } from "../../game/skills/query";
 import { progress } from "../../game/state";
 import { sfx } from "../../services/audio";
-import type { Direction, DrillInput, DrillMotion, Fighter, Session, Side } from "../../types/drill";
+import type { Direction, DrillInput, DrillMotion, Fighter, Session } from "../../types/drill";
 import { approach } from "../../utils/math";
 import { strikeTravel } from "./combat";
+import { canDash, dash } from "./dash";
 
 const DROP_SPEED = 36;
 
@@ -38,23 +38,6 @@ function jump(h: Fighter, wall: Direction, motion: DrillMotion): void {
     h.wallLock = motion.wallLock;
   } else if (boosted) {
     h.vx = h.face * motion.dashJump;
-  }
-}
-
-function dash(h: Fighter, face: Side, motion: DrillMotion): void {
-  h.swing = null;
-  h.warp = null;
-  h.parryAge = null;
-  h.face = face;
-  h.dashBuffer = 0;
-  h.dashTime = motion.dashTime;
-  h.dashReadyIn = motion.dashTime + withBuild("cooldown", motion.dashRecovery);
-  h.airDashActive = !h.grounded;
-  h.jumpBoost = false;
-  if (h.airDashActive) {
-    h.vy = 0;
-    h.airDashes--;
-    h.grace = 0;
   }
 }
 
@@ -111,6 +94,9 @@ function land(session: Session, y: number): void {
   h.wallLock = 0;
   h.jumpBoost = false;
   if (h.swing?.kind === "air" && h.swing.followUp !== "warp") {
+    if (h.swing.followUp === "dash") {
+      h.dashBuffer = session.motion.buffer;
+    }
     h.swing = null;
   }
 }
@@ -168,7 +154,7 @@ export function move(session: Session, input: DrillInput, canCancel: boolean, dt
         h.droppedPlatform = platform;
       }
     }
-    if (h.dashBuffer > 0 && h.dashTime === 0 && h.wallLock === 0 && (h.grounded || h.airDashes > 0)) {
+    if (h.dashBuffer > 0 && canDash(h)) {
       dash(h, input.dir || h.face, session.motion);
     }
     const wall = slideSide(h, input.dir);

@@ -150,8 +150,12 @@
 .stage-modes[data-closed] {
   visibility: hidden;
 }
+.hero-job.stage-mode {
+  padding: 3px 10px;
+  font-size: 13px;
+}
 .stage-mode .coins {
-  font-size: 11px;
+  font-size: 12px;
 }
 .stage-mode .coins.short {
   opacity: 0.6;

@@ -1,5 +1,5 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
-import { drawDrillOver } from "../drill";
+import { drawDrillOver, drawDrillOverEffects } from "../drill";
 import { beginFrame, composite, setCameraX, setShake, setViewX } from "../engine/frame";
 import { drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
@@ -83,6 +83,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawMist();
   setCameraX(cameraX);
   if (!arena) drawBossArenaFront();
+  drawDrillOverEffects();
   drawNumbers();
   if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
   if (!arena) eachHero(drawReviveCountdown);
