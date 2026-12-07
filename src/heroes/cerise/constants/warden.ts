@@ -33,7 +33,7 @@ export const THORN_LOOK = { w: 2, h: 4, tip: 2, gap: 2, sink: 2, lean: 1 } as co
  * floor ring of `ring` px and shakes the screen
  */
 export const THORN_BURST = {
-  power: 0.6,
+  power: 0.75,
   flash: 0.08,
   flecks: [4, 6],
   light: { radius: 14, life: 0.25 },

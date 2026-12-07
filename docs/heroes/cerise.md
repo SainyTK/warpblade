@@ -128,7 +128,7 @@ As the Duelist, J after a parry starts the first thrust as before.
 ### Bursting thorns
 
 - The Briar Lunge, her third strike, reaches 52 (Duelist 46); everything else about it is the Duelist's lunge.
-- Each foe it strikes loses all its thorns and takes 0.6 times attack per thorn in one hit of her attacks, so three thorns burst for 1.8 times attack.
+- Each foe it strikes loses all its thorns and takes 0.75 times attack per thorn in one hit of her attacks, so three thorns burst for 2.25 times attack.
 - Thorn Gale and Rose Tempest (charged tiers 3 and 4) burst the thorns of every foe in the released tier's reach for the same damage; tiers 1 and 2 leave thorns in place.
 - Each thorn bursts with a white flash on its pixel for 0.08 s, four to six petals and splinters, and a crimson light of radius 14 for 0.25 s; a foe that bursts three thorns at once also gets a 20 px floor ring in her ramp and a shake of 0.12 s at 1.6.
 - The sound is the shatter, pitched up by 1.35, once per foe.
@@ -144,7 +144,7 @@ On the dev server `?job=warden` starts a run as the Warden.
 ### Balance aim
 
 The Warden aims at the Duelist's clear rate, not a higher one.
-Three thorns burst for 1.8 times attack on a foe, about one more lunge, and earning them takes three blocks, or a parry and a block.
+Three thorns burst for 2.25 times attack on a foe, a little more than one more lunge, and earning them takes three blocks, or a parry and a block.
 
 ## Base kit by button
 
