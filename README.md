@@ -127,7 +127,7 @@ Arcs and echoes are hits too, so they burn, poison and arc again.
 A build that leans into two or three elements multiplies its damage, and by the Citadel a good build fills the screen.
 Two elements at rank 12 fuse into one of ten Fusions, such as Plasma (Blaze and Storm: arcs set foes burning) or Thunder Echo (Storm and Void: every echo arcs).
 At rank 20 an element gains a finishing power, such as Wildfire, where burning foes explode when they fall.
-A card says what it adds to your Resonance and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
+A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: arc chance 24% to 30%, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
 
 <table>
   <tr>

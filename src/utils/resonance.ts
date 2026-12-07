@@ -1,10 +1,23 @@
 import { ELEMENT_ORDER } from "../constants/elements";
 import { ATTUNEMENT, FLOW, MASTERY } from "../constants/growth";
-import { ELEMENT_STATS, FUSION_RANK, FUSIONS, type FusionId, RESONANCE_WEIGHT } from "../constants/resonance";
+import {
+  BLAZE,
+  ELEMENT_STATS,
+  FROST,
+  FUSION_RANK,
+  FUSIONS,
+  type FusionId,
+  RESONANCE_FIGURE,
+  RESONANCE_WEIGHT,
+  STORM,
+  VENOM,
+  VOID,
+} from "../constants/resonance";
 import type { ArtDef } from "../types/art";
 import type { Build, BuildStats } from "../types/build";
 import type { ArtId, ElementId } from "../types/campaign";
 import type { CharacterDef } from "../types/character";
+import { clamp } from "./math";
 
 export type Ranks = Record<ElementId, number>;
 
@@ -51,4 +64,32 @@ export function resonanceStats(ranks: Ranks): BuildStats {
     move: 1,
     flowCap: FLOW.cap,
   };
+}
+
+export function resonanceFigure(element: ElementId, rank: number): number {
+  switch (element) {
+    case "blaze":
+      return BLAZE.tickShare + BLAZE.tickSharePerRank * rank;
+    case "frost":
+      return Math.max(FROST.fewestHitsToFreeze, Math.round(FROST.baseHitsToFreeze - FROST.hitsPerRank * rank));
+    case "storm":
+      return clamp(STORM.chance + STORM.chancePerRank * rank);
+    case "venom":
+      return Math.round(VENOM.baseStacks + VENOM.stacksPerRank * rank);
+    case "void":
+      return Math.min(VOID.mostChance, VOID.chance + VOID.chancePerRank * rank);
+  }
+}
+
+function figureText(element: ElementId, rank: number): string {
+  const value = resonanceFigure(element, rank);
+  return RESONANCE_FIGURE[element].percent ? `${Math.round(value * 100)}%` : `${value}`;
+}
+
+export function resonanceStep(element: ElementId, before: number, after: number): string {
+  const { label, suffix } = RESONANCE_FIGURE[element];
+  const from = figureText(element, before);
+  const to = figureText(element, after);
+  const figures = before > 0 && from !== to ? `${from} to ${to}` : to;
+  return `${label} ${figures}${suffix}`;
 }

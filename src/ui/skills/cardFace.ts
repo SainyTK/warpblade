@@ -18,7 +18,7 @@ import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
 import { pactAt, rateFigure } from "../../utils/pacts";
-import { type Ranks, resonanceRanks } from "../../utils/resonance";
+import { type Ranks, resonanceRanks, resonanceStep } from "../../utils/resonance";
 import { rankLines, skillOf, skillRank } from "../../utils/skills";
 import { artOr, skillIcon } from "./icons/iconImage";
 
@@ -55,7 +55,12 @@ const artLine = (level: number): string => `Level ${level - 1} to ${level}`;
 function resonanceNotes(element: ElementId, gain: number, ranks: Ranks): CardNote[] {
   const before = ranks[element];
   const after = before + gain;
-  const notes: CardNote[] = [{ text: `${ELEMENTS[element].name} ${before} to ${after}`, tone: "resonance" }];
+  const notes: CardNote[] = [
+    {
+      text: `${ELEMENTS[element].name} ${before} to ${after}: ${resonanceStep(element, before, after)}`,
+      tone: "resonance",
+    },
+  ];
   for (const fusion of FUSIONS) {
     if (!fusion.pair.includes(element)) continue;
     const other = fusion.pair[0] === element ? fusion.pair[1] : fusion.pair[0];

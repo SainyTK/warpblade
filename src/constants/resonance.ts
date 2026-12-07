@@ -71,6 +71,20 @@ export const ELEMENT_STATS = {
   venomCrit: 0.005,
 } as const;
 
+export interface ResonanceFigureLabel {
+  label: string;
+  percent: boolean;
+  suffix: string;
+}
+
+export const RESONANCE_FIGURE: Readonly<Record<ElementId, ResonanceFigureLabel>> = {
+  blaze: { label: "burn ticks", percent: true, suffix: " of the hit" },
+  frost: { label: "freezes in", percent: false, suffix: " hits" },
+  storm: { label: "arc chance", percent: true, suffix: "" },
+  venom: { label: "poison cap", percent: false, suffix: " stacks" },
+  void: { label: "echo chance", percent: true, suffix: "" },
+};
+
 export const FUSION_RANK = 12;
 
 export type FusionId =

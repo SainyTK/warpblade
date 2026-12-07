@@ -5,7 +5,7 @@ import type { SourceId } from "../../types/build";
 import type { ElementId } from "../../types/campaign";
 import type { Enemy } from "../../types/enemy";
 import { hex } from "../../utils/color";
-import { clamp } from "../../utils/math";
+import { resonanceFigure } from "../../utils/resonance";
 import { dealDamage } from "../damage";
 import { createImpact } from "../effects/impact";
 import { enemyCenter } from "../enemies/enemy";
@@ -54,7 +54,7 @@ export function resonanceTaken(e: Enemy): number {
 function blazeStacks(e: Enemy, damage: number, times = 1): void {
   const r = rank("blaze");
   if (r <= 0) return;
-  const tick = damage * (BLAZE.tickShare + BLAZE.tickSharePerRank * r);
+  const tick = damage * resonanceFigure("blaze", r);
   const venom = fused("causticFire") ? 1 + stacksOf(e, "venom") * 0.08 : 1;
   addStacks(e, "blaze", {
     stacks: times,
@@ -69,7 +69,7 @@ function frostHit(e: Enemy): void {
   const r = rank("frost");
   if (r <= 0) return;
   e.chill = Math.max(e.chill, FROST.chill);
-  const need = Math.max(FROST.fewestHitsToFreeze, Math.round(FROST.baseHitsToFreeze - FROST.hitsPerRank * r));
+  const need = resonanceFigure("frost", r);
   const hits = (frostHits.get(e) ?? 0) + 1;
   if (hits < need) {
     frostHits.set(e, hits);
@@ -86,7 +86,7 @@ function venomHit(e: Enemy, damage: number, times = 1): void {
   if (r <= 0) return;
   addStacks(e, "venom", {
     stacks: times,
-    max: Math.round(VENOM.baseStacks + VENOM.stacksPerRank * r),
+    max: resonanceFigure("venom", r),
     damage: Math.max(1, damage * VENOM.tickShare),
     every: VENOM.every,
     duration: VENOM.duration,
@@ -117,7 +117,7 @@ function arcColor(target: Enemy): number {
 function stormArcs(e: Enemy, damage: number, depth: number, forced: boolean): void {
   const r = rank("storm");
   if (r <= 0) return;
-  if (!forced && !rng.chance(clamp(STORM.chance + STORM.chancePerRank * r))) return;
+  if (!forced && !rng.chance(resonanceFigure("storm", r))) return;
   const extra = fused("plasma") && burning(e) ? 1 : 0;
   const targets = nearbyFoes(e, STORM.reach, 1 + Math.floor(r / STORM.ranksPerTarget) + extra);
   const [cx, cy] = enemyCenter(e);
@@ -142,7 +142,7 @@ function voidEcho(e: Enemy, damage: number, depth: number): void {
   const r = rank("void");
   if (r <= 0) return;
   const entropy = fused("entropy") ? stacksOf(e, "venom") * 0.01 : 0;
-  const chance = Math.min(VOID.mostChance, VOID.chance + VOID.chancePerRank * r + entropy);
+  const chance = Math.min(VOID.mostChance, resonanceFigure("void", r) + entropy);
   if (!rng.chance(chance)) return;
   const stasis = fused("stasis") ? 1.2 : 1;
   const times = r >= VOID.riftRank ? 2 : 1;
