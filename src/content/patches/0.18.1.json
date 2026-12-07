@@ -1,0 +1,271 @@
+{
+  "version": "0.18.1",
+  "kind": "small",
+  "date": "2026-12-08",
+  "title": "Every press lands",
+  "tagline": "A dash pressed during a slash now comes out as soon as the blow lands, for every hero. The fight screen, the level-up cards and the Rose Warden's thorns are also easier to read.",
+  "intro": "This patch fixes one control problem and cleans up several things on screen. Until now, a dash pressed during a slash was thrown away for every hero, so slash then dodge out failed at the moment you needed it most. Now the dash waits for the blow to land and then comes out. We also removed the pink shapes that floated over fights like garbled letters, put real numbers on the Resonance line of level-up cards, and kept your hero solid while they blink after a hit. Last, the Rose Warden's thorns stand out on any foe, and they burst a little harder.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Rose Warden: thorn bursts",
+          "tag": "buff",
+          "summary": "Each thorn the Rose Warden bursts now deals 0.75 times her attack, up from 0.6.",
+          "context": "At level 10 two thorns burst for about 25 next to a Briar Lunge of about 170, so planting thorns paid off mostly through the Keen crit. This is the largest step a small patch takes, and we will watch how it feels before going further.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Burst per thorn",
+              "before": "0.6 x attack",
+              "after": "0.75 x attack"
+            },
+            {
+              "kind": "stat",
+              "label": "Three thorns bursting",
+              "before": "1.8 x attack",
+              "after": "2.25 x attack"
+            },
+            {
+              "kind": "stat",
+              "label": "Two thorns bursting at level 10",
+              "before": "About 25",
+              "after": "About 32"
+            },
+            {
+              "kind": "note",
+              "text": "This applies to every burst: Bloom Riposte, the Briar Lunge, Thorn Gale and Rose Tempest. The burst's flash, petals, light and sound are unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Resonance line on level-up cards",
+          "tag": "adjusted",
+          "summary": "A card's Resonance line now says what the step buys, such as 'Storm 4 to 6: arc chance 24% to 30%'.",
+          "context": "A line like 'Storm 4 to 6' told you a count went up, but never what that count did. With the figure on the card, choosing between elements is a real decision. The card reads the same figure the game uses, so the two always agree.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Resonance line",
+              "before": "Storm 4 to 6",
+              "after": "Storm 4 to 6: arc chance 24% to 30%"
+            },
+            {
+              "kind": "note",
+              "text": "Each element shows one figure: Blaze 'burn ticks X% of the hit', Frost 'freezes in N hits', Storm 'arc chance X%', Venom 'poison cap N stacks' and Void 'echo chance X%'. Percentages round to whole numbers."
+            },
+            {
+              "kind": "note",
+              "text": "When the element starts at 0, the line shows only the figure you will have. The Fusion note under it is unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: a step that leaves the figure the same, such as 'Frost 2 to 3: freezes in 8 hits', still reads like a gain. At 1280 by 720 the Blaze line can wrap with one word on its second line."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "resonance-card-numbers.png",
+            "alt": "The Upgrade Skills dialog with three cards. The focused Gale Call card reads 'Storm 4 to 6: arc chance 24% to 30%', and the other cards read 'Venom 4 to 5: poison cap 14 to 15 stacks' and 'Void 2 to 3: echo chance 11% to 14%'.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Your hero during the blink",
+          "tag": "adjusted",
+          "summary": "While a blow cannot land on you, your hero now stays fully solid and flickers with a pale crystal-light tint.",
+          "context": "On the off beats of the blink the hero turned half see-through, so in a siege they faded into the crystal right when you most needed to find them.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Hero on the off beats of the blink",
+              "before": "Half see-through and soft",
+              "after": "Fully solid with a 40% tint toward the crystal's light"
+            },
+            {
+              "kind": "note",
+              "text": "The blink's rhythm, the hero's outline and the white flash when you are hurt are unchanged, and the hurt flash still shows over the tint."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "solid-hero-blink-siege.png",
+            "alt": "Cerise, low on HP, stands in front of the blue Warp crystal during a siege, with a line of shielded soldiers, antlered shamans and slimes beside her. In the moment after a hit she is drawn fully solid with a pale crystal-light tint, and the crystal does not show through her.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Rose Warden: thorns in a foe",
+          "tag": "adjusted",
+          "summary": "The Rose Warden's thorns now stand on top of a foe with a bright rose tip, and a hit flash no longer hides them.",
+          "context": "The thorns she plants are her resource, and on green slimes the stem blended into the body while the white hit flash covered them completely. If you cannot see your thorns, you cannot plan your burst.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Where thorns sit",
+              "before": "5 art pixels above the foe's centre",
+              "after": "On the top edge of the foe's body, 2 art pixels in"
+            },
+            {
+              "kind": "stat",
+              "label": "Rose tip",
+              "before": "One row of pale pink",
+              "after": "Two rows of the Warden's bright rose, with a pale glint"
+            },
+            {
+              "kind": "stat",
+              "label": "Drawn",
+              "before": "Under the foe's hit flash",
+              "after": "Over the hit effects, under the damage numbers"
+            },
+            {
+              "kind": "note",
+              "text": "Thorn size, the cap of 3 per foe, how long they last and their blink before they fall are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: when Cerise stands in front of the foe, the thorns draw over her coat as small pink squares, and a damage number can cover them for a moment."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "rose-warden-thorns-on-slime.png",
+            "alt": "Close-up of Cerise as the Rose Warden in her red coat, rapier pointed at a green slime. Three thorns stand in a row on top of the slime, each with a bright rose tip that stands out against the green body.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "In-run banners",
+          "tag": "adjusted",
+          "summary": "Banners in a run, such as the stage name, are now set in capitals like the rest of the HUD.",
+          "context": "Since the switch to the Tiny5 face, the banner was the one mixed-case line on a HUD that is otherwise in capitals.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Stage name banner",
+              "before": "Sunlit Ruins",
+              "after": "SUNLIT RUINS"
+            },
+            {
+              "kind": "stat",
+              "label": "Letter spacing",
+              "before": "None",
+              "after": "0.08 em"
+            },
+            {
+              "kind": "note",
+              "text": "Side warnings, swarm and evolution banners change the same way. The plate and where it sits are unchanged."
+            }
+          ]
+        },
+        {
+          "name": "Normal and Hyper buttons on the stage screen",
+          "tag": "adjusted",
+          "summary": "The buttons that choose a stage's mode are larger and easier to read.",
+          "context": "The new Tiny5 face made these buttons hard to read at their old size.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Button text",
+              "before": "11 px",
+              "after": "13 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Padding",
+              "before": "2 by 8 px",
+              "after": "3 by 10 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Coin price",
+              "before": "11 px",
+              "after": "12 px"
+            },
+            {
+              "kind": "note",
+              "text": "The job buttons on the hero screen keep their size."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Dash during a slash",
+          "tag": "fix",
+          "summary": "A dash (L, Shift or the touch Dash button) pressed during a slash now comes out as soon as the blow lands, for every hero.",
+          "context": "The press was thrown away, while a warp or an enhanced parry pressed at the same moment was kept. Slash then dodge out is a core part of a fight, and losing it made the controls feel unreliable exactly when a foe was about to hit back.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "L pressed about 100 ms into a slash, with the dash ready",
+              "before": "Lost",
+              "after": "Dashes as soon as the blow lands, at about 112 ms for Kael's first slash"
+            },
+            {
+              "kind": "note",
+              "text": "The slash always lands its hit first. The dash goes the way you hold, or the way you face when you hold nothing, and it works from an air slash too."
+            },
+            {
+              "kind": "note",
+              "text": "Dash speed, dash time, recovery, cooldown and perfect dodge timing are unchanged. A dash pressed while it is still recharging is ignored as before, so it never costs you your next slash or an enhanced parry."
+            },
+            {
+              "kind": "note",
+              "text": "The Controls screen and the README now describe the dash during a slash."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: if you press L while the dash is still recharging, it is not kept even if the dash becomes ready before the blow lands. Press it again once the dash is ready."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "kael-dash-out-of-slash.mp4",
+            "poster": "kael-dash-out-of-slash.png",
+            "alt": "Kael fights a pack of green slimes in the Sunlit Ruins. Four times he slashes the nearest slime and presses dodge a moment later, and right after each hit lands he dashes back out of reach in a blue streak.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Floating pink letters over the hero",
+          "tag": "fix",
+          "summary": "The row of pink shapes that floated over your hero and read like garbled text is gone, and choosing a spell now shows one clear emblem.",
+          "context": "When you selected a spell, the game drew five small rune glyphs in a row above the hero, and they read as stray letters over the fight. The cue now shows the spell's look in one shape.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Spell selection cue",
+              "before": "Five rune glyphs in a row that read as letters",
+              "after": "One outlined emblem in the spell's colour: a flame, a shard or a spark"
+            },
+            {
+              "kind": "note",
+              "text": "This affects every hero. Spells with the same look share an emblem, and the HUD tab still names the selected spell."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
