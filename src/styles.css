@@ -1008,8 +1008,14 @@ body[data-hud="compact"] #score {
     gap: 6px 12px;
   }
   body[data-hud="outside"] .bars {
+    position: static;
     grid-area: 1 / 1 / 6 / 2;
     width: auto;
+  }
+  body[data-hud="outside"] .chest-notice {
+    top: 0;
+    z-index: 1;
+    width: min(300px, 100%);
   }
   body[data-hud="outside"] .right {
     display: contents;
