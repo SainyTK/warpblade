@@ -94,7 +94,7 @@ export function stepSession(session: Session, input: DrillInput, dt: number): vo
     h.dashBuffer = 0;
     h.attackBuffer = 0;
   } else {
-    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, dt);
+    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing ? 0 : dt);
     queueFollowUp(h, input);
     if (!warpLocksActions(h)) {
       readSpellBook(session, input);
