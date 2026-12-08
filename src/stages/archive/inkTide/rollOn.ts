@@ -9,19 +9,21 @@ import { game, hero } from "../../../game/state";
 import { surfaceBelow } from "../../../game/world";
 import type { Effect } from "../../../types/effect";
 import type { Enemy } from "../../../types/enemy";
+import { levelRow } from "../../../utils/levelRow";
 import { clamp } from "../../../utils/math";
 import { drawTide } from "./drawTide";
 import { TIDE } from "./tide";
 
 export function markWithInk(foe: Enemy, level: number): void {
-  markFoe(foe, TIDE.id, TIDE.mark.seconds + level, TIDE.mark.bonus + TIDE.mark.perLevel * level);
+  const { mark, bonus } = levelRow(TIDE.levels, level);
+  markFoe(foe, TIDE.id, mark, bonus);
 }
 
 export function createRollOn(x: number, y: number, level: number): Effect {
   const dir = Math.sign(x - hero.x) || hero.face || 1;
-  const reach = TIDE.roll.reach + level * TIDE.roll.perLevel;
+  const { roll: reach, damage: share } = levelRow(TIDE.levels, level);
   const attack = drillProfile()?.attack ?? 0;
-  const damage = attack * TIDE.roll.share * TIDE.damage[level - 1];
+  const damage = attack * TIDE.roll.share * share;
   const floor = Math.min(GROUND, surfaceBelow(x, y));
   const spared = new Set<Enemy>(game.enemies.filter((e) => Math.abs(e.x - x) < TIDE.roll.spare));
   const o = { x, travelled: 0, t: 0 };

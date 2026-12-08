@@ -1,57 +1,37 @@
 import { ignite } from "../../game/enemies/burn";
-import type { ArtDef } from "../../types/art";
+import type { ArtDef, ArtLevel } from "../../types/art";
+import { levelRow } from "../../utils/levelRow";
 import { drawGloamImpact } from "./artLook";
 
-const BURN = { base: 1.5, perLevel: 0.5 } as const;
+const BURN = [2.0, 2.5, 3.0, 3.5, 4.0] as const;
+
+const level = (at: number, damageTimesAttack: number, radius: number, range: number): ArtLevel => ({
+  damageTimesAttack,
+  radius,
+  range,
+  speed: null,
+  delay: 0.12,
+  freeze: 0,
+  effects: [{ label: "burn", value: BURN[at], unit: "seconds" }],
+});
 
 export const gloamlantern: ArtDef = {
   id: "gloamlantern",
   name: "Gloam Lantern",
+  text: "A ghost lantern drops and burns the foe ahead.",
   element: "blaze",
   color: 0x9f8cff,
   core: 0xf2eaff,
   look: "flame",
   levels: [
-    {
-      cardText: "A ghost lantern drops and burns the foe ahead.",
-      damageTimesAttack: 4.0,
-      radius: 22,
-      range: 130,
-      speed: null,
-      delay: 0.12,
-      freeze: 0,
-    },
-    {
-      cardText: "More damage, a wider blaze.",
-      damageTimesAttack: 5.0,
-      radius: 25,
-      range: 140,
-      speed: null,
-      delay: 0.12,
-      freeze: 0,
-    },
-    { cardText: "Burns longer.", damageTimesAttack: 6.4, radius: 28, range: 150, speed: null, delay: 0.12, freeze: 0 },
-    {
-      cardText: "A wider blaze, longer burn.",
-      damageTimesAttack: 8.0,
-      radius: 32,
-      range: 160,
-      speed: null,
-      delay: 0.12,
-      freeze: 0,
-    },
-    {
-      cardText: "Full flame: the longest burn.",
-      damageTimesAttack: 11.0,
-      radius: 38,
-      range: 175,
-      speed: null,
-      delay: 0.12,
-      freeze: 0,
-    },
+    level(0, 4.0, 22, 130),
+    level(1, 5.0, 25, 140),
+    level(2, 6.4, 28, 150),
+    level(3, 8.0, 32, 160),
+    level(4, 11.0, 38, 175),
   ],
-  status(foe, level) {
-    ignite(foe, BURN.base + BURN.perLevel * level);
+  status(foe, at) {
+    ignite(foe, levelRow(BURN, at));
   },
   drawImpact: drawGloamImpact,
 };

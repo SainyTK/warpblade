@@ -127,7 +127,7 @@ Arcs and echoes are hits too, so they burn, poison and arc again.
 A build that leans into two or three elements multiplies its damage, and by the Citadel a good build fills the screen.
 Two elements at rank 12 fuse into one of ten Fusions, such as Plasma (Blaze and Storm: arcs set foes burning) or Thunder Echo (Storm and Void: every echo arcs).
 At rank 20 an element gains a finishing power, such as Wildfire, where burning foes explode when they fall.
-A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: arc chance 24% to 30%, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
+A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: arc chance 24% to 30%, or Frost 2 to 3: still freezes in 8 hits when the step leaves the figure where it was, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
 
 <table>
   <tr>
@@ -175,6 +175,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   A build holds 4 skills at first and up to 6 as levels 10 and 20 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
   A skill card raises a skill by one rank, and a skill has three ranks, so 6 skills would need 18 picks and a stage gives 12: picks alone cannot max them all.
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
+  A Rift Art card from level 2 lists in figures only what that level changes: damage as a multiple of attack, radius and reach in pixels, and each status it applies.
   Each skill card names the threat it answers in a crystal defense: Crowd, Boss, Air or Survival, and the cards of one pick answer different threats whenever the hero has the skills for it.
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
   In a stage the elite called at 0:48 and the mini boss always drop one, and the other elites one in every fifteen.

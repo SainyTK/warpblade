@@ -2,29 +2,27 @@ import { game } from "../../game/state";
 import type { ArtDef, ArtLevel } from "../../types/art";
 import { createRollOn, drawTideBolt, drawTideImpact, markWithInk, TIDE } from "./inkTide";
 
-const CARDS = [
-  "Rolling ink hits and marks foes.",
-  "More damage; it rolls farther.",
-  "More damage; a longer mark.",
-  "A wider splash; a deeper mark.",
-  "Full power: a towering tide.",
-] as const;
 const RADIUS = [22, 25, 28, 32, 38] as const;
 const RANGE = [130, 140, 150, 160, 175] as const;
 
 const level = (i: number): ArtLevel => ({
-  cardText: CARDS[i],
-  damageTimesAttack: TIDE.damage[i],
+  damageTimesAttack: TIDE.levels[i].damage,
   radius: RADIUS[i],
   range: RANGE[i],
   speed: 150,
   delay: 0,
   freeze: 0,
+  effects: [
+    { label: "roll", value: TIDE.levels[i].roll, unit: "px" },
+    { label: "mark", value: TIDE.levels[i].mark, unit: "seconds" },
+    { label: "mark damage", value: TIDE.levels[i].bonus, unit: "percent" },
+  ],
 });
 
 export const inkwave: ArtDef = {
   id: "inkwave",
   name: "Ink Tide",
+  text: "Rolling ink hits and marks foes.",
   element: "void",
   color: 0x6a5cff,
   core: 0xd8d2ff,
