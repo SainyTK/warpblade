@@ -5,7 +5,7 @@ import { sfx } from "../../services/audio";
 import type { Direction, DrillInput, DrillMotion, Fighter, Session } from "../../types/drill";
 import { approach } from "../../utils/math";
 import { strikeTravel } from "./combat";
-import { canDash, dash } from "./dash";
+import { dash, dashReady } from "./dash";
 
 const DROP_SPEED = 36;
 
@@ -154,7 +154,7 @@ export function move(session: Session, input: DrillInput, canCancel: boolean, dt
         h.droppedPlatform = platform;
       }
     }
-    if (h.dashBuffer > 0 && canDash(h)) {
+    if (h.dashBuffer > 0 && dashReady(h)) {
       dash(h, input.dir || h.face, session.motion);
     }
     const wall = slideSide(h, input.dir);

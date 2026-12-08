@@ -1,8 +1,8 @@
 import { withBuild } from "../../game/skills/query";
 import type { DrillMotion, Fighter, Side } from "../../types/drill";
 
-export function canDash(h: Fighter): boolean {
-  return h.dashTime === 0 && h.wallLock === 0 && (h.grounded || h.airDashes > 0);
+export function dashReady(h: Fighter): boolean {
+  return h.dashReadyIn === 0 && h.dashTime === 0 && h.wallLock === 0 && (h.grounded || h.airDashes > 0);
 }
 
 export function dash(h: Fighter, face: Side, motion: DrillMotion): void {
