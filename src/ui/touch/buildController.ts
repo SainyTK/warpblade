@@ -1,4 +1,5 @@
-import { CLUSTER_ANCHOR, STICK, TOUCH_BUTTONS } from "../../constants/touch";
+import { STICK, TOUCH_BUTTONS } from "../../constants/touch";
+import { buttonCenter } from "../../utils/touchReach";
 import type { TouchController } from "./controller";
 import { drawStickBase, drawStickKnob } from "./drawStick";
 import { PixelCanvas } from "./pixelCanvas";
@@ -8,12 +9,6 @@ function div(className: string, parent: HTMLElement): HTMLElement {
   el.className = className;
   parent.append(el);
   return el;
-}
-
-/** where a button's center sits, art pixels in from the bottom right corner, from its angle and reach */
-function buttonCenter(angle: number, reach: number): [number, number] {
-  const a = (angle * Math.PI) / 180;
-  return [CLUSTER_ANCHOR.right - Math.cos(a) * reach, CLUSTER_ANCHOR.bottom + Math.sin(a) * reach];
 }
 
 /** build the stick and the action buttons inside the mount point; the buttons only show, the two zones take touches */

@@ -245,6 +245,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   The host's browser runs the game and streams it to the others over WebRTC; [docs/multiplayer.md](docs/multiplayer.md) has the design and its limits.
 - **Plays anywhere.** The game fills the whole screen at a whole-number pixel scale, with the scene continued to every edge. Keyboard on desktop, a pixel touch controller on phones and tablets, no install.
   When the window leaves room above the stage, the HUD moves out of the fight: in full on a phone held upright, or compact on either side of the pause button in a small desktop window.
+  On a phone held upright the HUD spans the screen above the stage, with the bars on the left, the counts on the right and the skill tabs in rows under them, and the stage moves down when the HUD needs more room, never into the touch controller.
   The spell tabs wrap into rows right of the pause button, so every Rift Art fits.
 
 ## Controls

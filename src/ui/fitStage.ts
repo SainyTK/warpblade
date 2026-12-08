@@ -3,9 +3,10 @@ import { H, W } from "../constants/stage";
 import { paintBackdrop } from "../scene/backdrop";
 import { setHudReach } from "../scene/hudReach";
 import { onSceneChange } from "../scene/scenery";
-import type { HudPlace, Insets } from "../types/layout";
-import { hudPlace } from "../utils/hudPlace";
+import type { HudPlace, Insets, StageLayout } from "../types/layout";
+import { hudPlace, outsideHudRoom } from "../utils/hudPlace";
 import { stageLayout } from "../utils/stageLayout";
+import { touchHeight } from "../utils/touchReach";
 import { sizeDangerGlow } from "./dangerGlow";
 import { byId } from "./dom";
 
@@ -59,6 +60,31 @@ function rowsInHalves(box: HTMLElement): boolean {
   });
 }
 
+function placeStage(layout: StageLayout, dpr: number): void {
+  const { scale, cols, rows } = layout;
+  Object.assign(stage.style, {
+    left: px(layout.stageX, dpr),
+    top: px(layout.stageY, dpr),
+    width: px(scale * W, dpr),
+    height: px(scale * H, dpr),
+  });
+  Object.assign(backdrop.style, {
+    left: px(layout.backdropX, dpr),
+    top: px(layout.backdropY, dpr),
+    width: px(scale * cols, dpr),
+    height: px(scale * rows, dpr),
+  });
+  document.documentElement.style.setProperty("--art", px(scale, dpr));
+  sizeDangerGlow(
+    cols,
+    rows,
+    (layout.backdropX - layout.stageX) / dpr,
+    (layout.backdropY - layout.stageY) / dpr,
+    scale / dpr,
+  );
+  document.documentElement.style.setProperty("--stage-top", px(layout.stageY, dpr));
+}
+
 /**
  * Fill the screen: the stage at the largest whole-number scale that fits, so every art pixel is the same square,
  * and the night scene continued around it on the same pixel grid out to every edge.
@@ -69,32 +95,22 @@ export function fitStage(): void {
   const fit = () => {
     const dpr = window.devicePixelRatio || 1;
     const safe = safeInsets();
-    const layout = stageLayout({ w: W, h: H }, { w: window.innerWidth, h: window.innerHeight }, safe, dpr);
-    const { scale, cols, rows } = layout;
-    Object.assign(stage.style, {
-      left: px(layout.stageX, dpr),
-      top: px(layout.stageY, dpr),
-      width: px(scale * W, dpr),
-      height: px(scale * H, dpr),
-    });
-    Object.assign(backdrop.style, {
-      left: px(layout.backdropX, dpr),
-      top: px(layout.backdropY, dpr),
-      width: px(scale * cols, dpr),
-      height: px(scale * rows, dpr),
-    });
-    document.documentElement.style.setProperty("--art", px(scale, dpr));
-    sizeDangerGlow(
-      cols,
-      rows,
-      (layout.backdropX - layout.stageX) / dpr,
-      (layout.backdropY - layout.stageY) / dpr,
-      scale / dpr,
-    );
-    document.documentElement.style.setProperty("--stage-top", px(layout.stageY, dpr));
+    const view = { w: window.innerWidth, h: window.innerHeight };
+    let layout = stageLayout({ w: W, h: H }, view, safe, dpr);
+    placeStage(layout, dpr);
     const heights = { outside: heightAt("outside"), compact: heightAt("compact") };
+    const room = outsideHudRoom(safe.top, heights);
+    if (view.h > view.w && room > layout.stageY / dpr) {
+      const bottom = safe.bottom + touchHeight(view.w, view.h);
+      const lowered = stageLayout({ w: W, h: H }, view, safe, dpr, { top: room, bottom });
+      if (lowered.stageY / dpr >= room) {
+        layout = lowered;
+        placeStage(layout, dpr);
+      }
+    }
     document.body.dataset.hud = hudPlace(layout.stageY / dpr, safe.top, heights);
     setHudReach(reachInStage());
+    const { cols, rows } = layout;
     const key = [cols, rows, layout.artLeft, layout.artTop].join();
     if (!ctx || key === painted) return;
     painted = key;
