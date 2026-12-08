@@ -94,15 +94,13 @@ export function stepSession(session: Session, input: DrillInput, dt: number): vo
     h.dashBuffer = 0;
     h.attackBuffer = 0;
   } else {
-    const dashPress = input.dash && !h.swing;
+    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing ? 0 : dt);
     queueFollowUp(h, input);
     if (!warpLocksActions(h)) {
       readSpellBook(session, input);
     }
     readWarp(session, input);
     h.jumpBuffer = buffer(session.motion.buffer, input.jump, h.jumpBuffer, dt);
-    h.dashBuffer =
-      h.dashReadyIn === 0 && !h.swing?.followUp ? buffer(session.motion.buffer, dashPress, h.dashBuffer, dt) : 0;
     h.attackBuffer = buffer(session.motion.buffer, input.attack, h.attackBuffer, dt);
   }
   tickSpellRelease(h, dt);

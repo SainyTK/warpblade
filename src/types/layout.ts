@@ -32,3 +32,9 @@ export interface HudHeights {
   outside: number;
   compact: number;
 }
+
+/** CSS pixels the stage keeps clear: the least room above it and the room below it it never reaches into */
+export interface StageRoom {
+  top: number;
+  bottom: number;
+}

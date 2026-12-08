@@ -4,6 +4,7 @@ import type { ArtDef } from "../../types/art";
 import type { ArtId } from "../../types/campaign";
 import type { DrillSpell } from "../../types/drill";
 import type { Enemy } from "../../types/enemy";
+import { levelRow } from "../../utils/levelRow";
 import { staggerFoe } from "../enemies/stagger";
 import { ART_CASTING } from "./casting";
 
@@ -24,7 +25,7 @@ export function artSpell(art: ArtDef, level: number, attack: number, hero: strin
   const key = `${hero}:${art.id}:${level}`;
   const known = cache.get(key);
   if (known) return known;
-  const row = art.levels[Math.max(0, Math.min(art.levels.length, level) - 1)];
+  const row = levelRow(art.levels, level);
   const spell: DrillSpell = {
     id: art.id,
     name: art.name,

@@ -1,0 +1,181 @@
+{
+  "version": "0.18.2",
+  "kind": "small",
+  "date": "2026-12-09",
+  "title": "Read it right",
+  "tagline": "Rift Art cards now show their numbers, and on a phone held upright the HUD sits above the stage and stays off the fight. A dash pressed during a slash while it recharges is no longer lost.",
+  "intro": "This patch is about telling you the truth on screen. Rift Art cards said things like 'More damage and a stronger gust' right next to lines with real numbers, so now they show the numbers too. On a phone held upright, the bars and skill tabs sat on top of your hero while the space above the stage stayed empty, and that is fixed. A Resonance step that changes nothing now says so, and card notes no longer leave one word alone on a line. Last, a dash you press during a slash while it is still recharging now waits for the dash to be ready, so dash in, slash, dodge out takes one press.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Rift Art level-up cards",
+          "tag": "adjusted",
+          "summary": "From level 2, a Rift Art card lists in numbers what that level changes: damage, radius, reach and each status the art applies.",
+          "context": "Skill cards and the Resonance line already showed numbers, and the Rift Art card was the one card left with a vague sentence. You can now weigh a Rift Art level against the other cards in the same pick. The card reads the same table the game uses, so the two always agree.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Gale Call, level 1 to 2",
+              "before": "More damage and a stronger gust.",
+              "after": "Damage 4x to 5x attack, radius 22 to 25 px, reach 130 to 140 px."
+            },
+            {
+              "kind": "stat",
+              "label": "Forge Flare, level 1 to 2",
+              "before": "A hotter pillar that hits harder.",
+              "after": "Damage 4.2x to 5.3x attack, radius 20 to 23 px, reach 130 to 140 px, burn 1.9 to 2.2 s, patch 1.6 to 1.9 s."
+            },
+            {
+              "kind": "stat",
+              "label": "Mire Spit, level 2 to 3",
+              "before": "Poison stacks higher.",
+              "after": "Damage 5x to 6.4x attack, radius 25 to 28 px, reach 140 to 150 px, poison cap 5 to 6 stacks, slow 1.2 to 1.4 s."
+            },
+            {
+              "kind": "note",
+              "text": "All eight Rift Arts work this way. A card lists only the numbers that change at that level, damage first, and level 1 keeps its sentence that says what the art does."
+            },
+            {
+              "kind": "note",
+              "text": "No Rift Art number changed in the game. Chest rewards show the same numbers, and the Codex keeps each art's sentence."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the Gale Call card does not yet list how much harder its gust pushes and lifts foes at each level."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "gale-call-card-figures.png",
+            "alt": "The Upgrade Skills dialog over a fight, with Kael's portrait and three cards: Lightning, Crystal Familiar and the focused Gale Call card, tagged Storm Rift Art. Gale Call reads 'Level 1 to 2' and 'Damage 4x to 5x attack, radius 22 to 25 px, reach 130 to 140 px.', with 'Storm 2 to 4: arc chance 18% to 24%' below.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "HUD on a phone held upright",
+          "tag": "fix",
+          "summary": "On a phone held upright, the whole HUD now sits above the stage and nothing of it covers your hero or the foes.",
+          "context": "Since the skill tabs grew to 13, the HUD no longer fit above the stage on upright phones, so it fell back to drawing over the fight. The bars, build icons and tabs covered the hero, the foes and the HITS counter, while the space above and below the stage stayed empty.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "HUD at 390 by 844",
+              "before": "Bars, build icons and skill tabs drawn over the play field",
+              "after": "Whole HUD above the stage, with the play field clear"
+            },
+            {
+              "kind": "stat",
+              "label": "Skill tabs",
+              "before": "One column down the right side",
+              "after": "Rows across the screen, under the bars"
+            },
+            {
+              "kind": "note",
+              "text": "The bars sit on the left and the counts on the right. When the HUD needs more room, the stage moves down, never into the touch controls."
+            },
+            {
+              "kind": "note",
+              "text": "Checked at 390 by 844, 360 by 800, 414 by 896 and 430 by 932. Phones held sideways and desktop windows look exactly as before, and the smallest upright size, 320 by 568, keeps the HUD inside the stage as before."
+            },
+            {
+              "kind": "note",
+              "text": "A chest notice now opens over the top of the HUD, so it never covers the skill tabs or the fight. While it shows, it covers the HP and MP bars."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "upright-phone-hud.png",
+            "alt": "Two phone screens held upright, side by side, showing the same moment of Cerise fighting a crowd of foes in the Sunlit Ruins during the siege. On the left, in 0.18.1, the HP, MP and other bars, two rows of build icons and a column of skill tabs are drawn over the play field and cover Cerise and the foes around her. On the right, in 0.18.2, the whole HUD sits above the stage, with the tabs in rows across the screen, and the play field is clear, so Cerise, the foes and the 22 HITS counter are all visible. The touch controls stay below the stage in both.",
+            "width": 788,
+            "height": 844
+          }
+        },
+        {
+          "name": "Dash pressed while it recharges",
+          "tag": "fix",
+          "summary": "A dash (L, Shift or the touch Dash button) pressed during a slash while the dash is still recharging now comes out as soon as the dash is ready, for every hero.",
+          "context": "In 0.18.1 a dash pressed during a slash came out at the slash's cancel point, but only if the dash was already ready. Right after a dash in, it usually is not, so dash in, slash and dodge out often needed a second press.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Kael: L pressed 0 to 120 ms into a slash, dash recharging",
+              "before": "Lost",
+              "after": "Dashes at 256 ms, as soon as the dash is ready"
+            },
+            {
+              "kind": "stat",
+              "label": "Cerise: L pressed 0 to 100 ms into a slash, dash recharging",
+              "before": "Lost",
+              "after": "Dashes at 224 ms"
+            },
+            {
+              "kind": "stat",
+              "label": "Zafir: L pressed 0 to 60 ms into a slash, dash recharging",
+              "before": "Lost",
+              "after": "Dashes at 208 ms"
+            },
+            {
+              "kind": "stat",
+              "label": "L pressed outside a slash, dash recharging",
+              "before": "Lost",
+              "after": "Kept for 0.11 s, and dashes if the dash is ready in that time"
+            },
+            {
+              "kind": "note",
+              "text": "During a slash, the press is kept until the dash is ready or the slash ends. A K pressed first still gives you the enhanced parry, and a warp still replaces any queued follow-up."
+            },
+            {
+              "kind": "note",
+              "text": "Dash speed, dash time, cooldown and perfect dodge timing are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: if you press L during a slash and then press J twice, the dash can come out of the second slash at about 320 ms and drop the third."
+            }
+          ]
+        },
+        {
+          "name": "Resonance step that changes nothing",
+          "tag": "fix",
+          "summary": "When a card raises an element's rank but its number stays the same, the Resonance line now says 'still', so it no longer looks like a gain.",
+          "context": "A line like 'Frost 2 to 3: freezes in 8 hits' read as if freezing got faster, when it did not change at all. We also fixed card notes that wrapped with one word alone on the last line.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Crystal Aegis card, Frost 2 to 3",
+              "before": "Frost 2 to 3: freezes in 8 hits",
+              "after": "Frost 2 to 3: still freezes in 8 hits"
+            },
+            {
+              "kind": "stat",
+              "label": "Blaze line at 1280 by 720",
+              "before": "'hit' alone on the last line",
+              "after": "'the hit' together on the last line"
+            },
+            {
+              "kind": "note",
+              "text": "The last two words of every card note now stay together, so an evolution partner's name such as Keen Edge never wraps alone. A step that changes the number keeps its 'from to to' form."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "resonance-still-line.png",
+            "alt": "Close-up of the focused Crystal Aegis card, a new Frost survival skill for Kael. Under the description of how blocked blows set crystals in his guard, the Resonance line reads 'Frost 2 to 3: still freezes in 8 hits'.",
+            "width": 524,
+            "height": 792
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

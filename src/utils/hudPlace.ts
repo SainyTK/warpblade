@@ -7,10 +7,16 @@ import type { HudHeights, HudPlace } from "../types/layout";
  * the pause button, so it needs only the room from the button's top down to the stage.
  * The pause button sits at the safe area's top or 8 px down, whichever is lower.
  */
+export const outsideHudRoom = (safeTop: number, heights: HudHeights): number =>
+  Math.max(HUD_PLACE.pauseTop, safeTop) +
+  HUD_PLACE.pause +
+  HUD_PLACE.belowPause +
+  heights.outside +
+  HUD_PLACE.aboveStage;
+
 export function hudPlace(stageTop: number, safeTop: number, heights: HudHeights): HudPlace {
   const pauseTop = Math.max(HUD_PLACE.pauseTop, safeTop);
-  const outside = pauseTop + HUD_PLACE.pause + HUD_PLACE.belowPause + heights.outside + HUD_PLACE.aboveStage;
-  if (outside <= stageTop) return "outside";
+  if (outsideHudRoom(safeTop, heights) <= stageTop) return "outside";
   const compact = pauseTop + heights.compact + HUD_PLACE.aboveStage;
   return compact <= stageTop ? "compact" : "inside";
 }

@@ -1,6 +1,6 @@
 import { deny } from "../../game/hero/deny";
 import type { Direction, DrillInput, Fighter, FollowUp, Session } from "../../types/drill";
-import { canDash, dash } from "./dash";
+import { dash, dashReady } from "./dash";
 import { startWarpStrike, warpLocksActions } from "./warpStrike";
 
 export function queueFollowUp(h: Fighter, input: DrillInput): void {
@@ -13,7 +13,7 @@ export function queueFollowUp(h: Fighter, input: DrillInput): void {
     swing.followUp = "enhancedParry";
     return;
   }
-  if (input.dash && h.dashReadyIn === 0 && canDash(h)) {
+  if (h.dashBuffer > 0 && dashReady(h)) {
     swing.followUp = "dash";
   }
 }
@@ -37,7 +37,7 @@ export function readWarp(session: Session, input: DrillInput): void {
 
 export function executeFollowUp(session: Session, kind: FollowUp, dir: Direction): boolean {
   const h = session.fighter;
-  if (kind === "dash" && !(h.dashReadyIn === 0 && canDash(h))) {
+  if (kind === "dash" && !dashReady(h)) {
     if (h.swing) {
       h.swing.followUp = null;
     }

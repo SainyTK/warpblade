@@ -83,7 +83,7 @@ const artEntry = (id: ArtId): CodexEntry => ({
   state: "found",
   icon: iconUrl(`art_${id}`),
   name: ARTS[id].name,
-  text: `${ELEMENTS[ARTS[id].element].name}. ${ARTS[id].levels[0].cardText}`,
+  text: `${ELEMENTS[ARTS[id].element].name}. ${ARTS[id].text}`,
 });
 
 /** each skill of a hero with its evolution under it */

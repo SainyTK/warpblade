@@ -3,6 +3,7 @@ import { MASTERY, SKILL_RANKS } from "../../constants/growth";
 import { character, progress } from "../../game/state";
 import { ARTS } from "../../stages/arts";
 import type { ChestReward } from "../../types/build";
+import { artLevelText } from "../../utils/artText";
 import { previousRankLevel, rankLines, skillOf, skillRank } from "../../utils/skills";
 import { el } from "../dom";
 import { iconUrl, skillIcon } from "../skills/icons/iconImage";
@@ -43,7 +44,7 @@ function rewardFace(r: ChestReward): { kind: string; icon: string; name: string;
       kind: "art",
       icon: `art_${r.id}`,
       name: art.name,
-      line: `Level ${r.level} of ${art.levels.length}. ${art.levels[r.level - 1].cardText}`,
+      line: `Level ${r.level} of ${art.levels.length}. ${artLevelText(art, r.level)}`,
     };
   }
   const wind = BOONS[0];

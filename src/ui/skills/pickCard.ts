@@ -1,3 +1,4 @@
+import { bindLastWords } from "../../utils/bindLastWords";
 import { el } from "../dom";
 import type { CardFace } from "./cardFace";
 import { iconUrl } from "./icons/iconImage";
@@ -29,7 +30,7 @@ export function pickCard(face: CardFace, index: number): HTMLButtonElement {
   }
   if (face.lane) body.append(el("span", "pick-lane", face.lane));
   body.append(el("span", "pick-text", face.text));
-  for (const note of face.notes) body.append(el("span", `pick-note pick-${note.tone}`, note.text));
+  for (const note of face.notes) body.append(el("span", `pick-note pick-${note.tone}`, bindLastWords(note.text)));
   const key = el("span", "pick-key", String(index + 1));
   key.setAttribute("aria-hidden", "true");
   const path = el("span", "pick-path", face.path);

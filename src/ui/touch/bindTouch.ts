@@ -1,9 +1,10 @@
 import { drillSession, payableTier, usesDrill } from "../../drill";
 import "./touch.css";
-import { HAPTIC_MS, TOUCH_SCALE } from "../../constants/touch";
+import { HAPTIC_MS } from "../../constants/touch";
 import { hero } from "../../game/state";
 import { haptics } from "../../services/haptics";
 import type { TouchButtonAction } from "../../types/touch";
+import { touchUnit } from "../../utils/touchReach";
 import { byId } from "../dom";
 import { bindButtons } from "./bindButtons";
 import { bindStick } from "./bindStick";
@@ -30,12 +31,7 @@ interface Bound {
 }
 let bound: Bound | null = null;
 
-/** whole CSS pixels per controller art pixel, from the screen's short side */
-const unitFor = (): number =>
-  Math.min(
-    TOUCH_SCALE.max,
-    Math.max(TOUCH_SCALE.min, Math.floor(Math.min(innerWidth, innerHeight) / TOUCH_SCALE.shortSidePerPixel)),
-  );
+const unitFor = (): number => touchUnit(innerWidth, innerHeight);
 
 /** build the on-screen controller in #touch and start reading touches */
 export function bindTouch(): void {

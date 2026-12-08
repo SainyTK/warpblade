@@ -997,6 +997,40 @@ body[data-hud="compact"] .el.warp {
 body[data-hud="compact"] #score {
   display: block;
 }
+@media (orientation: portrait) {
+  body[data-hud="outside"] .hud {
+    position: fixed;
+    inset: auto max(12px, env(safe-area-inset-right, 0px)) calc(100% - var(--stage-top) + 16px)
+      max(12px, env(safe-area-inset-left, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    gap: 6px 12px;
+  }
+  body[data-hud="outside"] .bars {
+    position: static;
+    grid-area: 1 / 1 / 6 / 2;
+    width: auto;
+  }
+  body[data-hud="outside"] .chest-notice {
+    top: 0;
+    z-index: 1;
+    width: min(300px, 100%);
+  }
+  body[data-hud="outside"] .right {
+    display: contents;
+  }
+  body[data-hud="outside"] .right > .score,
+  body[data-hud="outside"] .ult {
+    grid-column: 2;
+    justify-self: end;
+  }
+  body[data-hud="outside"] .elements,
+  body[data-hud="outside"] .tab-reserve {
+    grid-area: 6 / 1 / 7 / -1;
+    justify-content: flex-start;
+  }
+}
 
 /* Menu: a pixel panel over the frozen game, or the title over the living scene before a run. */
 .menu {

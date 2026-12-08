@@ -17,6 +17,7 @@ import type { Build, Card } from "../../types/build";
 import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
+import { artLevelText } from "../../utils/artText";
 import { pactAt, rateFigure } from "../../utils/pacts";
 import { type Ranks, resonanceRanks, resonanceStep } from "../../utils/resonance";
 import { rankLines, skillOf, skillRank } from "../../utils/skills";
@@ -150,7 +151,7 @@ function artFace(c: CharacterDef, id: ArtId, level: number, build: Build): CardF
     name: art.name,
     line: artLine(level),
     pips: { total: ART_MAX_LEVEL, had: level - 1 },
-    text: art.levels[level - 1].cardText,
+    text: artLevelText(art, level),
     notes: resonanceNotes(art.element, 2, resonanceRanks(build, c, ARTS)),
     isNew: false,
   };

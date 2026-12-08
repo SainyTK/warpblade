@@ -55,7 +55,7 @@ for (const art of Object.values(ARTS)) {
     set: "arts",
     element: art.element,
     name: art.name,
-    text: art.levels[0].cardText,
+    text: art.text,
   });
 }
 for (const id of ELEMENT_ORDER) {
