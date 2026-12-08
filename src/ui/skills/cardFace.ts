@@ -18,7 +18,6 @@ import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
 import { artLevelText } from "../../utils/artText";
-import { bindLastWords } from "../../utils/bindLastWords";
 import { pactAt, rateFigure } from "../../utils/pacts";
 import { type Ranks, resonanceRanks, resonanceStep } from "../../utils/resonance";
 import { rankLines, skillOf, skillRank } from "../../utils/skills";
@@ -59,7 +58,7 @@ function resonanceNotes(element: ElementId, gain: number, ranks: Ranks): CardNot
   const after = before + gain;
   const notes: CardNote[] = [
     {
-      text: bindLastWords(`${ELEMENTS[element].name} ${before} to ${after}: ${resonanceStep(element, before, after)}`),
+      text: `${ELEMENTS[element].name} ${before} to ${after}: ${resonanceStep(element, before, after)}`,
       tone: "resonance",
     },
   ];
