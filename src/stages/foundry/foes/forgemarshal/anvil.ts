@@ -47,7 +47,7 @@ export function startAnvil(e: Enemy, chain: number): void {
         dir,
         mark: memory.wind,
         damage: MARSHAL_HITS.crack * e.power,
-        from: MARSHAL_CRACK.from,
+        from: dir === e.face ? MARSHAL_CRACK.front : MARSHAL_CRACK.back,
         segments,
         followsStrike: true,
         glaring: true,
