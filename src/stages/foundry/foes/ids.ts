@@ -4,6 +4,7 @@ export type FoundryFoe =
   | "slagling"
   | "emberbat"
   | "forgeguard"
+  | "forgemarshal"
   | "bellowhound"
   | "crucibledrone"
   | "anvilhulk"

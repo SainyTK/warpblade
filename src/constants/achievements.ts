@@ -121,6 +121,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     reward: 40,
   },
   {
+    id: "forgemarshal",
+    name: "Gate Breaker",
+    text: "Slay the Forge Marshal 3 times.",
+    group: "Foes",
+    goal: { kind: "foeKills", foe: "forgemarshal", need: 3 },
+    reward: 40,
+  },
+  {
     id: "warden",
     name: "Warden's End",
     text: "Slay the Rift Warden.",

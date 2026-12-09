@@ -22,10 +22,10 @@ export const foundry: StageDef = {
   mini: {
     name: "Forge Marshal",
     epithet: "Warden of the Anvil Gate",
-    base: "forgeguard",
+    base: "forgemarshal",
     light: 0xff8a2a,
     power: 1,
-    moves: ["pillars", "spikes"],
+    moves: ["pillars"],
     adds: ["slagling", "emberbat"],
   },
   twist: { name: "Hot Forge", text: "Foes hit harder and break sooner.", foeHp: 0.8, foeDamage: 1.2 },

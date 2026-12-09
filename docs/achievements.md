@@ -100,6 +100,7 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 | Foes | Shepherd's End | Slay the Gloam Shepherd | 60 | Night Watch |
 | Foes | Bog Breaker | Slay the Bog Hulk 5 times | 50 | Night Watch |
 | Foes | Tusk Breaker | Slay the Bramble Tusk 3 times | 40 | |
+| Foes | Gate Breaker | Slay the Forge Marshal 3 times | 40 | |
 | Foes | Warden's End | Slay the Rift Warden | 100 | Deep Rift |
 | Foes | Lights Out | Defeat The Unblinking | 500 | Warpblade |
 | Skill | Flowing Steel | Land the fifth move of a combo | 40 | |
