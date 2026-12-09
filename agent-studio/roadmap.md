@@ -7,10 +7,10 @@ Order inside a list is priority order.
 ## Next big patches
 
 Patch 0.11.0 set the roster at nine sword heroes (the charter's Roster section), and big patches keep the charter's three-day cadence.
-The next big patch is due on 10 December, since 0.18.0 shipped on 7 December.
-0.18.0 was a new-system headline, so the next big patch can be a hero rework, an effect rework, new foes or the Forge Marshal (new-boss).
+The next big patch is due on 13 December, since 0.19.0 shipped on 10 December.
+0.19.0 was a new-boss headline, so the next big patch can be a new system (Aldric's second job is first in line), a hero rework, an effect rework or new foes.
 
-- Bespoke mini bosses for the other stages, one per new-boss headline, built on the Bramble Tusk's pattern: a readable main attack that a dodge or jump turns into a punish window. Cinder Foundry's Forge Marshal goes next, since the benchmark samples the foundry. It can reuse the 0.17.1 tangle rule that a stagger break keeps the punish window (the `afterStun` hook). (Grand Chase, pillars 1 and 5)
+- Bespoke mini bosses for the remaining stages, one per new-boss headline, built on the Bramble Tusk's and the Forge Marshal's pattern: a readable main attack that a dodge or jump turns into a punish window. Veil Spires' Rift Marshal goes next, since the benchmark samples the veil and the skilled bots removed 0 percent of its HP in most 0.18.x fights. It can reuse the rule that a stagger break keeps the punish window (the `afterStun` hook). (Grand Chase, pillars 1 and 5)
 - A foe record in the Codex: every foe and boss seen, including the Bramble Tusk, with kills per foe from `TrackedStats.foes`. (Vampire Survivors collection, pillar 4)
 - New system: class advancement, Aldric's second job. Cerise's Rose Warden shipped in 0.18.0; Aldric goes next, since his shield gives a job room to change defence. He gets his own look, motion, guard and a resource of his own on the drill engine, opened by clearing the Sunlit Ruins with him. First in line for the next new-system headline. (Grand Chase, pillars 2 and 4)
 - Job choice in co-op rooms: the lobby and host session carry the job id beside the hero id; job state is already per seat. (pillar 4, feedback 10)
@@ -20,6 +20,7 @@ The next big patch is due on 10 December, since 0.18.0 shipped on 7 December.
 
 ## Fun score
 
+0.19.0 scored 58.1 on both the base and the patch; no dimension moved. M2.1 held at 33.3 (6 of 18 fights) and M6.1 at 0.148 on both builds. In the foundry mini boss fight the forgeguard:wind short tell is gone, fair hits rose from 53.4 to 61.2 percent and HP lost to the Marshal fell from 106 to 66 for Kael and 80 to 40 for Brynn, but both still lose it to a shattered crystal. Every R2, R5 and R8 judge found the evidence pack identical to the base, with no frame of the Forge Marshal.
 0.18.2 scored 57.5 on both the base and the patch; no dimension moved. The R4 judges credited the Rift Art figures and the "still" line but held 3 for the HUD labels and the result screen, and the R5 judges saw the upright tabs in rows but held 3 because the stage is still a thin band on a 390 by 844 phone. M2.4 rose from 3.141 to 17.069 with its score at the floor of 1 on both builds.
 0.18.1 scored 56.6 on the base and 56.9 on the patch; control rose from 80 to 83.3 with M1.1 from 1 to 0, and clarity, audiovisual and mastery held at 3 with the judges. The R4 judges saw the Resonance numbers and the lost "ARTHA" letters, and no R5 judge mentioned the banner, the mode chips or the solid hero.
 0.18.0 scored 57.7 on both the base and the patch; no dimension moved. The R4 judges saw Tiny5 fix the C and B misreads but held 3 for the HUD codes, card text and phone layout, and the R6 and R8 judges saw no Rose Warden in the evidence.
@@ -28,6 +29,8 @@ The first 0.18.0 attempt on 6 December (The Warp Ward, a Flow-scaled crystal war
 0.17.1 scored 49.5 on both the base and the patch; M6.1 rose from -0.41 to -0.088 with its score still at the floor of 1, so mastery held at 13, and M2.1 stayed at 0 of 4.
 0.17.0 scored 47.7 on the base and 49.5 on the patch; challenge rose from 19.1 to 26.6 (M2.2 Fair hits 0 to 100, M2.1 Boss clear rate 25 to 0), and mastery held at 13 with M6.1 at -0.41.
 
+- For the analyst: the reading that matters for the Forge Marshal is bossFights on base and patch with Kael, Brynn and Cerise over prologue, foundry and veil, since the default Kael-only sample cannot compare clear rates across heroes. Read the foundry-mini fights for M2.1, M2.2 and M6.1. (challenge and mastery, pillar 1)
+- For the analyst and QA: R2, R5 and R8 can only see the Forge Marshal if the evidence job's kael-foundry-fight.png lands in the 1:30 mini boss fight. Check the still before trusting the rubric. In 0.19.0 every judge found the pack identical to the base. (challenge, audiovisual and variety, pillar 1)
 - For the owner: the benchmark profile says "no Rift Arts", yet Rift Art cards are dealt in its runs, and all three 0.18.1 R4 judges read the Rift Art tag on Gale Call as wrong. Ask whether the profile text should change (`agent-studio/playtest` belongs to the owner). (clarity)
 - For the studio: the big foe kill times split by hero. In the 0.18.1 bossFights sample skilled Cerise fells the Tusk in 19 to 22 s and Oakheart in 29 to 30 s, while skilled Kael needs 46 s for the Tusk and loses the crystal before Oakheart. Read hero damage against the designed 128 and 150 s before any `TIME_TO_KILL` change, and wait for the owner's bot answer on crystal defense. (challenge, pillar 1)
 - For the analyst: M2.1, M2.2 and M2.4 in the ledger are carried from 0.17.x, while the 0.18.1 bossFights sample read a 75 percent clear rate, 47 to 74 percent fair hits and a 0.28 fight length ratio. A fresh bossFights reading would bring the challenge dimension up to date. (challenge)
@@ -56,6 +59,13 @@ The first 0.18.0 attempt on 6 December (The Warp Ward, a Flow-scaled crystal war
 
 ## Small patch candidates
 
+- The Forge Marshal's stuck window length and its 1.75 times bonus (plan and QA, 0.19.0). One stuck window plus a stagger can decide the fight: scripted kills took 13.3 s (Kael), 15.4 s (Cerise) and 24.9 s (Brynn) against a 102 s design (QA's `scratch/qa/window.ts`). Read the foundry-mini bossFights fights before any change. (challenge and mastery, pillar 1)
+- A dodge away from the Anvil Fall lands on the front jets (QA, 0.19.0). From melee range a backward dodge ends 63 to 75 px in front of the Marshal, on the front warning line, and costs 35 HP in 4 of 6 runs (QA's `scratch/qa1/timing.ts` with `QA_AWAY=1`). The line glows for the whole wind-up and a jump clears it, but it punishes a natural reaction hard. (challenge, pillar 1)
+- A dodge toward the Marshal from his 120 px trigger range lands on a front jet at 64 to 66 px and costs 35 HP (developer and QA, 0.19.0). Starting the front jets later would cover this and the item above. Remember the 0.17.0 Tusk jump issue: check every jump and dodge timing against the slam and the jets after any change. (challenge, pillar 1)
+- Calder in the Cinder Foundry (QA, 0.19.0). His skilled bot run loses the crystal at 174.7 s on 0.19.0 while the Forge Marshal stands, against holding to the 180 s cap on base; one sample per build, and every other hero falls at about 72 s on both. Read it again in the next bossFights or bot run. (challenge, pillar 2)
+- The Forge Marshal's maul head heat (QA, 0.19.0). The heat to white in the last 0.2 s of the Anvil Fall is only a 1 px edge on the maul head; the visor and the floor glow carry the tell (QA's shots/d-anvil0-97.png). (clarity, pillar 5)
+- The Forge Marshal's crack lines on a phone held upright (QA, 0.19.0). At 390 by 844 the warning lines are very thin and hard to see (QA's shots/up-anvil0-82.png). (clarity, pillar 1)
+- The achievement count in `docs/achievements.md` (0.19.0). Its total line still reads 22 shared achievements, 43 in all and 3,050 coins; with Gate Breaker it is 23 shared, 44 in all and 3,090 coins.
 - A kept L press carries across a slash chain (QA, 0.18.2). L, J, J dashes out of the second slash at about 320 ms and drops the third slash; repro in QA's `qa1/dash/rules.ts` case 'slash, L@40, J@80, J@200'. A J pressed after the L should probably win the slot back, or the kept press should end with the slash it was made in. (control, pillar 1)
 - M2.4 in boss fights the crystal already loses (QA, 0.18.2). It read 17.07 on the patch against 3.14 on base with every win or loss unchanged: the Veil Warden fight ends sooner (Cerise 39.8 s against 78.5 s with 0.9% of boss HP removed against 21%, Kael 7.8 s against 20.6 s), and Cerise removes 2.4% of the Foundry boss's HP against 3.3%. The likely cause is the skilled bot's kept L presses dashing later. Read it again in the next bossFights job to tell noise from a real loss in crystal defense. (challenge)
 - Aldric's 3-minute skilled bot run (QA, 0.18.2): level 16 and 76 kills on the patch against 19 and 88 on base, while the other heroes match. Check whether the kept dash press changes his bot's play. (challenge, pillar 2)
@@ -121,6 +131,8 @@ The first 0.18.0 attempt on 6 December (The Warp Ward, a Flow-scaled crystal war
 
 ## Later
 
+- A forge-themed signature for the Forge Marshal in place of the shared pillars, such as a slag rain from the ceiling chains, once the fight has a reading. (Grand Chase, pillars 1 and 5)
+- A foe record entry for the Forge Marshal when the Codex foe record ships. (Vampire Survivors collection, pillar 4)
 - The Abyss Maw is the last era leader with a single phase in the wave arena. A later new-boss patch can give it a kneel and a second phase the way the Gloam Shepherd and the Bog Hulk have them. (Grand Chase, pillar 1)
 - Each sword hero: its own walk and run from a gait model, and Kael his own rest stance in the menus. (pillar 5)
 - A third job per hero, opened by the hero's Trial (defeat the Bog Hulk), once most heroes have a second job. (Grand Chase, pillar 4)
@@ -145,6 +157,7 @@ The first 0.18.0 attempt on 6 December (The Warp Ward, a Flow-scaled crystal war
 
 Patches 0.4.0 to 0.10.0 each added a hero that carried no sword; patch 0.11.0 removed those heroes and the shared hooks only they used.
 
+- 0.19.0 The Forge Marshal: the Cinder Foundry's mini boss as his own boss with the Anvil Fall and its glowing crack warnings and fire jets on both sides, the stuck punish window at 1.75 times damage kept through a stagger, the phase 2 second slam, the Shield Bash, no contact damage, and the Gate Breaker achievement.
 - 0.18.2 Read it right: Rift Art level-up cards from level 2 list in figures what the level changes, from one per-level table per art (judges, 0.18.0 and 0.18.1, R4); the HUD above the stage on a phone held upright with the skill tabs in rows (judges, 0.16.0 to 0.18.1, R5); a Resonance step that changes nothing says "still" (QA, 0.18.1); the last two words of every card note kept together, which fixes the Blaze line wrap (QA, 0.18.1); and an L press during a slash kept until the dash is ready, with the `docs/hero-module.md` Follow-ups line (QA, 0.18.1).
 - 0.18.1 Every press lands: a dash pressed during a slash fires at the slash's cancel point for every hero (M1.1, judges, 0.18.0); the spell selection emblem in place of the floating "ARTHA" glyphs (judges, 0.16.0 to 0.18.0); numbers on the Resonance line of level-up cards (judges, 0.18.0); the in-run banner in capitals and larger Normal and Hyper chips (judges, 0.18.0); a solid hero with a crystal-light tint during the blink (judges, 0.18.0); Rose Warden thorns on the top of the foe with a two-row rose tip, drawn over the hit flash (QA, 0.18.0); and the thorn burst from 0.6 to 0.75 times attack per thorn (QA, 0.18.0).
 - 0.18.0 The Rose Warden: class advancement round two with Cerise's second job, opened by clearing the Sunlit Ruins with her, with a crimson look, heavier motion, a firmer and cheaper block, thorns from blocks, parries and the warp, Bloom Riposte out of a parry through the opt-in `parryStrike`, and thorn bursts on the Briar Lunge and charged tiers 3 and 4; the Tiny5 pixel font so C and B read true (judges, 0.16.0 to 0.17.2); the practice-run result line (judges, 0.16.0 to 0.17.2); the Prism Knight hint "Clear the Sunlit Ruins with Kael."; and the `docs/skill-design.md` slot levels (QA, 0.17.2).

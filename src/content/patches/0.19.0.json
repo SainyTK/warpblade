@@ -1,0 +1,345 @@
+{
+  "version": "0.19.0",
+  "kind": "big",
+  "date": "2026-12-10",
+  "title": "The Forge Marshal",
+  "tagline": "The Cinder Foundry's mini boss is now a boss of its own: an armoured foreman with a tower shield and a molten maul. Dodge or jump his Anvil Fall and the maul sticks in the floor, leaving him open to heavier blows.",
+  "intro": "Until tonight the Cinder Foundry's mini boss was a Forgeguard in a ring: it blocked your blows from the front, hurt you for touching it, and gave you almost nothing to read. In our own test fights a careful Kael could not take any of its HP before the crystal fell. The Forge Marshal is a new foe with his own art and his own moves, built on what the Bramble Tusk taught us. Every hit he lands comes after a wind-up you can see, and his main attack hands you a window when you get out of its way. Watch the maul rise and the floor cracks glow, then dodge or jump, and make him pay while he wrenches the maul out of the floor.",
+  "highlights": [
+    {
+      "title": "Warden of the Anvil Gate",
+      "text": "At 1:30 a rift opens in the Cinder Foundry and the Forge Marshal steps out: an armoured foreman with a tall tower shield, a long maul on his shoulder and a brass crest, much bigger than the Forgeguards around him. He no longer hurts you when you walk into him.",
+      "media": {
+        "kind": "image",
+        "file": "forge-marshal-arrives.png",
+        "alt": "Kael stands in the Cinder Foundry facing the Forge Marshal, who has just stepped out of a rift: an armoured foreman with a tall brass-trimmed tower shield, a long maul on his shoulder and a brass crest. The title card overhead reads Forge Marshal, Warden of the Anvil Gate, with his health bar along the bottom.",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "Anvil Fall",
+      "text": "He plants his feet and heats the maul overhead for 0.9 s while crack lines glow on the floor on both sides of him. Then the maul comes down, and fire jets burst up along those lines. Stand in front and you take the blow. Dodge through him or jump the slam and you come out clear.",
+      "media": {
+        "kind": "video",
+        "file": "forge-marshal-anvil-fall-dodge.mp4",
+        "poster": "forge-marshal-anvil-fall-dodge.png",
+        "alt": "Kael walks up to the Forge Marshal as he raises his maul overhead and it heats up, with faint crack lines glowing on the floor. Just before the slam Kael dodges through him. The maul buries itself in the floor behind Kael, and fire jets burst up along the cracks on both sides while Kael stands clear.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Stuck in the floor",
+      "text": "An Anvil Fall that hits no one buries the maul in a molten pool for 2.4 s. He stands bent over the handle with his guard down, and your own blows, abilities and ultimate do 1.75 times the damage. Below 70 percent HP he slams a second time before he sticks, so be ready to move twice.",
+      "media": {
+        "kind": "video",
+        "file": "forge-marshal-stuck-window.mp4",
+        "poster": "forge-marshal-stuck-window.png",
+        "alt": "The Forge Marshal is bent over his maul, stuck head-down in a glowing pool on the floor. Kael slashes his back and big damage numbers pop up, including a 121 critical and a 183. Kael steps back, and the Marshal wrenches the maul free with a spray of sparks.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Gate Breaker",
+      "text": "A new achievement in the Foes group, next to Tusk Breaker: slay the Forge Marshal 3 times for 40 coins.",
+      "media": {
+        "kind": "image",
+        "file": "gate-breaker-achievement.png",
+        "alt": "The Achievements screen scrolled to the Foes rows, with Gate Breaker highlighted at the bottom: Slay the Forge Marshal 3 times, progress 0 of 3, reward 40 coins. Tusk Breaker sits just above it.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Forge Marshal",
+          "tag": "new",
+          "summary": "The Cinder Foundry's mini boss is now his own foe, bigger and faster, and he never hurts you just for touching him.",
+          "context": "The old Forge Marshal was a Forgeguard at mini boss strength. It blocked frontal blows, hurt you on contact with no warning, and its only opening was a short pause after a small smash. We wanted a fight where reading the boss and moving well pays off, the way it does against the Bramble Tusk.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Built from",
+              "before": "A Forgeguard at mini boss strength",
+              "after": "His own foe, an armoured foreman with a tower shield and a molten maul"
+            },
+            {
+              "kind": "stat",
+              "label": "Hit box",
+              "before": "16 by 28 px",
+              "after": "28 by 40 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Walk speed",
+              "before": "17 px/s",
+              "after": "26 px/s"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage when you touch him while he walks",
+              "before": "7",
+              "after": "None"
+            },
+            {
+              "kind": "stat",
+              "label": "Moves",
+              "before": "Hammer smash with one forge crack, plus the shared pillars and spikes",
+              "after": "Anvil Fall, Shield Bash and the shared pillars"
+            },
+            {
+              "kind": "stat",
+              "label": "MP orbs when he falls",
+              "before": "2",
+              "after": "4"
+            },
+            {
+              "kind": "stat",
+              "label": "Chance to drop a heart",
+              "before": "20 percent",
+              "after": "30 percent"
+            },
+            {
+              "kind": "note",
+              "text": "He raises the tower shield against frontal sword blows only while he walks. Blows from behind always land, so a warp or a roll behind him pays."
+            },
+            {
+              "kind": "note",
+              "text": "He cannot be stunned or knocked down while he winds up an attack."
+            },
+            {
+              "kind": "note",
+              "text": "His HP, the 1:30 arrival, the three phases, the stagger bar, the enrage timer, his coins and the slaglings and ember bats that come with him are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Below 70 percent HP a crack in his chest grill glows, and below 35 percent his visor burns brighter and the stuck maul drips twice as often."
+            },
+            {
+              "kind": "note",
+              "text": "Damage numbers in these notes are base values, before the stage's foe strength and the Hot Forge twist."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "forge-marshal-arrives.png",
+            "alt": "Kael stands in the Cinder Foundry facing the Forge Marshal, who has just stepped out of a rift: an armoured foreman with a tall brass-trimmed tower shield, a long maul on his shoulder and a brass crest. The title card overhead reads Forge Marshal, Warden of the Anvil Gate, with his health bar along the bottom.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Forge Marshal: Anvil Fall",
+          "tag": "new",
+          "summary": "A big overhead slam with a clear wind-up, glowing floor lines that show where the fire jets will rise, and jets on both sides of him.",
+          "context": "The slam is the heart of the fight, so it needs a tell you can learn and a real cost when you ignore it. The old smash and its crack came after a short tell that hurt a lot of heroes. Now the floor shows the danger for the whole wind-up, and both a dodge through him and a jump in place come out clear of the jets.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Wind-up",
+              "before": "0.95 s",
+              "after": "0.9 s (0.75 s from phase 2), with the maul raised overhead and a white flash on the maul and visor in the last 0.2 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Starts when a hero is within",
+              "before": "44 px",
+              "after": "120 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage",
+              "before": "18",
+              "after": "22, and the hero is knocked away"
+            },
+            {
+              "kind": "stat",
+              "label": "Reach",
+              "before": "4 to 28 px in front, 30 px high",
+              "after": "4 to 34 px in front, 20 px high"
+            },
+            {
+              "kind": "stat",
+              "label": "Fire jets",
+              "before": "5 in front only, from 14 px out",
+              "after": "7 on each side (9 from phase 2), from 44 px in front and 64 px behind"
+            },
+            {
+              "kind": "stat",
+              "label": "Floor warning",
+              "before": "Plain crack lines in front",
+              "after": "Glowing crack lines on both sides for the whole wind-up"
+            },
+            {
+              "kind": "stat",
+              "label": "When the jets rise",
+              "before": "At the end of the wind-up",
+              "after": "The moment the maul lands"
+            },
+            {
+              "kind": "stat",
+              "label": "After it hits a hero",
+              "before": "Recovers for 1.05 s",
+              "after": "Lifts the maul for 0.6 s and walks on, with no window"
+            },
+            {
+              "kind": "note",
+              "text": "Each jet is 13 px high and does 14 damage, as the Forgeguard's do. A normal jump or a dodge clears them."
+            },
+            {
+              "kind": "note",
+              "text": "When he goes for the crystal he uses the Anvil Fall on it. The crystal takes the blow and he sticks for 2.8 s."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: a dodge that ends 63 to 75 px in front of him, such as a dodge away from the slam from close range or a dodge toward him from far out, lands on a front jet. The line glows there for the whole wind-up, and a jump at the flash clears it."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "forge-marshal-crack-jump.mp4",
+            "poster": "forge-marshal-crack-jump.png",
+            "alt": "Kael waits out of the Forge Marshal's reach as the maul heats overhead. The maul slams into the floor and a line of fire jets runs out across the ground toward Kael. He jumps over the jets toward the Marshal, lands beside the stuck maul and slashes him.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Forge Marshal: Stuck",
+          "tag": "new",
+          "summary": "Make the Anvil Fall miss and the maul sticks in the floor, leaving him open to 1.75 times the damage.",
+          "context": "Getting out of the slam should feel like a win, and it should be the fastest way to bring him down. A hero who stands in front and mashes takes the hit and never gets this window.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "After a missed slam",
+              "before": "Recovers for 1.05 s",
+              "after": "Stuck for 2.4 s (2 s from phase 3)"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage he takes while stuck",
+              "before": "1 times",
+              "after": "1.75 times"
+            },
+            {
+              "kind": "note",
+              "text": "His guard is down the whole time, so frontal blows land too."
+            },
+            {
+              "kind": "note",
+              "text": "The bonus applies to your own blows, abilities and ultimate. Picked skills and damage over time get no bonus."
+            },
+            {
+              "kind": "note",
+              "text": "A stagger break while he is stuck keeps him stuck until the stun or the window ends, whichever comes later."
+            },
+            {
+              "kind": "note",
+              "text": "Below 70 percent HP a missed slam is followed by a quick relift (0.35 s) and a second slam with a 0.5 s wind-up. He sticks after the second one misses. A hit on either slam ends the chain with no window."
+            },
+            {
+              "kind": "note",
+              "text": "He wrenches the maul free in 0.25 s with a spray of shards and sparks, then waits 1 to 1.6 s before his next Anvil Fall."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "forge-marshal-stuck-window.mp4",
+            "poster": "forge-marshal-stuck-window.png",
+            "alt": "The Forge Marshal is bent over his maul, stuck head-down in a glowing pool on the floor. Kael slashes his back and big damage numbers pop up, including a 121 critical and a 183. Kael steps back, and the Marshal wrenches the maul free with a spray of sparks.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Forge Marshal: Shield Bash",
+          "tag": "new",
+          "summary": "Stay close in front of him between slams and he rams you with his tower shield after a short tell.",
+          "context": "Standing right at his shield should not be the safe spot. The Bash has its own clear tell, and it never comes twice without an Anvil Fall in between.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Close attack",
+              "before": "None",
+              "after": "Shield Bash: a 0.45 s wind-up, then 14 damage and a knockback in a 30 px box in front"
+            },
+            {
+              "kind": "note",
+              "text": "The shield draws back and its brass rim flashes in the last 0.15 s. After the bash he holds the shield forward for 0.5 s. The Bash has a 1.6 s cooldown and only targets heroes."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "forge-marshal-shield-bash.mp4",
+            "poster": "forge-marshal-shield-bash.png",
+            "alt": "The Forge Marshal wrenches his maul out of the floor as Kael runs in close. He draws his tower shield back and its brass rim flashes, then he rams it forward, hitting Kael and knocking him back. Kael's next slashes bounce off the raised shield, showing Block.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Forge Marshal: signature move",
+          "tag": "adjusted",
+          "summary": "He keeps the shared pillars of light and drops the spikes, and he only casts while he walks.",
+          "context": "His own Anvil Fall and fire jets now own the floor, so the shared spikes went. Casting only while he walks means the pillars never land on top of a slam or a stuck window.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Signature moves",
+              "before": "Pillars and spikes",
+              "after": "Pillars"
+            },
+            {
+              "kind": "note",
+              "text": "The pillars keep the shared mini boss timing, every 6.5 s (4.5 s from phase 2). He waits 1 s after they land before his next attack."
+            },
+            {
+              "kind": "note",
+              "text": "The Forgeguards in the Cinder Foundry and every other stage's mini boss are unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Gate Breaker",
+          "tag": "new",
+          "summary": "A new achievement for felling the Forge Marshal three times.",
+          "context": "The new fight deserves a goal of its own, next to Tusk Breaker in the Foes group. Kill counts per foe were already saved, so any save works with it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Gate Breaker",
+              "before": "None",
+              "after": "Slay the Forge Marshal 3 times: 40 coins"
+            },
+            {
+              "kind": "stat",
+              "label": "Achievements",
+              "before": "43, paying 3,050 coins",
+              "after": "44, paying 3,090 coins"
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "gate-breaker-achievement.png",
+            "alt": "The Achievements screen scrolled to the Foes rows, with Gate Breaker highlighted at the bottom: Slay the Forge Marshal 3 times, progress 0 of 3, reward 40 coins. Tusk Breaker sits just above it.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
