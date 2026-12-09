@@ -50,6 +50,7 @@ export function startAnvil(e: Enemy, chain: number): void {
         from: MARSHAL_CRACK.from,
         segments,
         followsStrike: true,
+        glaring: true,
       }),
     );
   sfx.swingHeavy(0.4);

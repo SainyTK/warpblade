@@ -22,6 +22,7 @@ export interface CrackLine {
   from?: number;
   segments?: number;
   followsStrike?: boolean;
+  glaring?: boolean;
 }
 
 const segmentX = (c: CrackLine, i: number): number => c.x + c.dir * ((c.from ?? CRACK.from) + i * CRACK.step);
@@ -42,6 +43,19 @@ function warning(c: CrackLine, k: number, t: number): void {
     const jag = (grain(i, c.x) - 0.5) * 1.6;
     line(x - reach, GROUND, x + reach, GROUND + jag * 0.5, k > 0.75 ? FORGE.molten[3] : FORGE.molten[1], 0.4 + k * 0.6);
     if (k > 0.5 && Math.sin(t * 30 + i) > 0) fleck(x + jag, GROUND - 1, FORGE.molten[4], k);
+  }
+}
+
+function glare(c: CrackLine, k: number, t: number): void {
+  for (let i = 0; i < segmentCount(c); i++) {
+    const x = segmentX(c, i);
+    const jag = (grain(i, c.x) - 0.5) * 1.6;
+    const reach = 3 + k * 1.5;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 14 - i * 0.8);
+    hairline(x - reach, GROUND - 1, x + reach, GROUND - 1 + jag * 0.5, k > 0.75 ? FORGE.molten[4] : FORGE.molten[3]);
+    hairline(x - reach + 1, GROUND, x + reach - 1, GROUND, FORGE.molten[2]);
+    fleck(x + jag, GROUND - 2, FORGE.molten[5], 0.4 + 0.6 * pulse * k);
+    glow(x, GROUND - 1, 7, FORGE.molten[3], 0.18 + 0.32 * k * pulse);
   }
 }
 
@@ -108,7 +122,8 @@ export function createForgeCrack(owner: Enemy, c: CrackLine): Effect {
     draw() {
       place();
       if (erupted === null) {
-        warning(c, clamp(t / c.mark), t);
+        if (c.glaring) glare(c, clamp(t / c.mark), t);
+        else warning(c, clamp(t / c.mark), t);
         return;
       }
       for (let i = 0; i < segments; i++) {
