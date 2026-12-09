@@ -322,8 +322,9 @@ The Cinder Foundry's Forge Marshal is a foe of its own (`src/stages/foundry/foes
 It has no contact damage.
 While it walks it raises the tower shield against frontal blows; blows from behind always land.
 Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while crack lines glow on the floor on both sides, then slams in front of it: a hero in reach takes 22 damage and it lifts the maul and walks on after 0.6 s.
-The slam sends fire jets 13 px high along the crack lines, outward from 22 px on both sides (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
+The slam sends fire jets 13 px high along the crack lines, outward from 44 px on both sides, just past the slam's reach, so a hero who jumps the slam in place lands clear of them (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
 The jets rise when the maul lands, so a slowed Marshal never fires them early.
+The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
 A slam that misses every hero, because the hero dodged through, jumped it or stood out of reach, sticks the maul in the floor for 2.4 s (2 s from phase 3): it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
 A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
 A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.

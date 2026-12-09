@@ -11,7 +11,7 @@ export const MARSHAL = {
   strikeLive: 0.08,
   strikeNear: 4,
   strikeFar: 34,
-  strikeHeight: 36,
+  strikeHeight: 20,
   lift: 0.6,
   relift: 0.35,
   stuck: 2.4,
@@ -34,7 +34,7 @@ export const MARSHAL = {
   afterVolley: 1,
 } as const;
 
-export const MARSHAL_CRACK = { from: 22, segments: 7, rageSegments: 9 } as const;
+export const MARSHAL_CRACK = { from: 44, segments: 7, rageSegments: 9 } as const;
 
 export const MARSHAL_HITS = { anvil: 22, crack: 14, bash: 14 } as const;
 
