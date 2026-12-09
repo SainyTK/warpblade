@@ -48,24 +48,24 @@ export function drawMaul(s: SpriteCanvas, p: MarshalPose): void {
   s.commit(false);
   const corner = (a: number, b: number): Pt => [hx + d[0] * a + n[0] * b, hy + d[1] * a + n[1] * b];
   s.begin();
-  s.poly([corner(-3.5, -5.5), corner(3.5, -5.5), corner(3.5, 5.5), corner(-3.5, 5.5)], I[3]);
+  s.poly([corner(-4, -6.5), corner(4, -6.5), corner(4, 6.5), corner(-4, 6.5)], I[3]);
   s.shadeEdges(I[3], I[4], I[1], 2);
   s.commit();
   const [hot, warm] = faceColors(p);
   s.begin();
-  const [a0x, a0y] = corner(-3.2, 5.6);
-  const [a1x, a1y] = corner(3.2, 5.6);
+  const [a0x, a0y] = corner(-3.7, 6.6);
+  const [a1x, a1y] = corner(3.7, 6.6);
   s.hairline(a0x, a0y, a1x, a1y, hot);
-  const [b0x, b0y] = corner(-3.2, 5);
-  const [b1x, b1y] = corner(3.2, 5);
+  const [b0x, b0y] = corner(-3.7, 6);
+  const [b1x, b1y] = corner(3.7, 6);
   s.hairline(b0x, b0y, b1x, b1y, warm);
-  const [c0x, c0y] = corner(0, -5.2);
-  const [c1x, c1y] = corner(0, 5.2);
+  const [c0x, c0y] = corner(0, -6.2);
+  const [c1x, c1y] = corner(0, 6.2);
   s.hairline(c0x, c0y, c1x, c1y, B[1]);
-  const [gx, gy] = corner(-3, -5);
+  const [gx, gy] = corner(-3.5, -6);
   s.set(gx, gy, FORGE.ironGlint);
   if (p.flash) {
-    const [fx, fy] = corner(0, 5.6);
+    const [fx, fy] = corner(0, 6.6);
     s.set(fx, fy, WHITE);
   }
   s.commit(false);

@@ -18,27 +18,34 @@ const TORSO: readonly Pt[] = [
   [-10, -24],
 ];
 
+const FAULDS: readonly Pt[] = [
+  [-8.5, -19],
+  [9, -19],
+  [9.6, -14.5],
+  [-8, -14],
+];
+
 const APRON: readonly Pt[] = [
-  [-6, -19],
-  [8, -19],
-  [9.5, -7],
-  [6.5, -4.5],
-  [-4, -5.5],
+  [1, -18.5],
+  [8.6, -18.5],
+  [9.4, -8],
+  [7, -6.5],
+  [2, -7.2],
 ];
 
 const PAULDRON_TOP: readonly Pt[] = [
-  [1.5, -33],
-  [8.5, -33.6],
-  [12, -30.5],
-  [11.6, -27.6],
-  [2.5, -28],
+  [-1, -33.4],
+  [6, -34],
+  [9.6, -31],
+  [9.2, -28.4],
+  [0, -28.8],
 ];
 
 const PAULDRON_STEP: readonly Pt[] = [
-  [3.5, -28.4],
-  [11.2, -28],
-  [12.8, -25.2],
-  [4.8, -25],
+  [0.6, -29],
+  [9, -28.6],
+  [10.4, -25.8],
+  [1.8, -25.6],
 ];
 
 const GRILL_ROWS = [-25, -22.5, -20] as const;
@@ -80,10 +87,19 @@ export function drawLegs(s: SpriteCanvas, p: MarshalPose): void {
 
 export function drawApron(s: SpriteCanvas, f: BodyFrame): void {
   s.begin();
+  s.poly(mapPts(f, FAULDS), S[1]);
+  s.shadeEdges(S[1], S[3], S[0]);
+  for (const x of [-5, -1, 3, 7]) {
+    const [ax, ay] = f(x, -18.5);
+    const [bx, by] = f(x + 0.3, -14.4);
+    s.hairline(ax, ay, bx, by, S[0]);
+  }
+  s.commit();
+  s.begin();
   s.poly(mapPts(f, APRON), L[2]);
   s.shadeEdges(L[2], L[3], L[1], 2);
-  const [ax, ay] = f(1, -15);
-  const [bx, by] = f(2, -7);
+  const [ax, ay] = f(5, -17);
+  const [bx, by] = f(5.4, -8);
   s.hairline(ax, ay, bx, by, L[1]);
   s.commit();
 }
@@ -91,24 +107,24 @@ export function drawApron(s: SpriteCanvas, f: BodyFrame): void {
 function grill(s: SpriteCanvas, f: BodyFrame, p: MarshalPose): void {
   const hot = p.flash ? 5 : Math.min(4, 2 + Math.round(p.heat * 2));
   s.begin();
-  const [gx, gy] = f(-3, -26.5);
-  s.block(gx, gy, B[1], 9, 8);
+  const [gx, gy] = f(-2.5, -26);
+  s.block(gx, gy, B[1], 8, 7.4);
   s.commit();
   s.begin();
   for (const row of GRILL_ROWS) {
-    const [x, y] = f(-2, row);
-    s.block(x, y, FORGE.iron[0], 7, 1.4);
-    s.block(x + 0.5, y + 0.4, M[hot], 6, 0.8);
+    const [x, y] = f(-1.5, row);
+    s.block(x, y, FORGE.iron[0], 6, 1.4);
+    s.block(x + 0.5, y + 0.4, M[hot], 5, 0.8);
   }
   const [hx, hy] = f(1, GRILL_ROWS[0]);
   s.set(hx, hy + 0.4, p.flash ? WHITE : M[Math.min(5, hot + 1)]);
   s.commit(false);
   if (!p.chestCrack) return;
   const crack = mapPts(f, [
-    [5, -26],
-    [6.5, -28],
-    [5.8, -29.5],
-    [7.5, -30.5],
+    [-2.5, -23.5],
+    [-4.6, -25.6],
+    [-4, -27.6],
+    [-6.8, -29.6],
   ]);
   s.begin();
   for (let i = 1; i < crack.length; i++) s.hairline(crack[i - 1][0], crack[i - 1][1], crack[i][0], crack[i][1], M[4]);

@@ -33,10 +33,10 @@ interface Grip {
 }
 
 const SHOULDERED: Grip = { butt: [-1, -17], head: [-15, -37] };
-const OVERHEAD: Grip = { butt: [2, -31], head: [-3, -55] };
+const OVERHEAD: Grip = { butt: [2, -31], head: [-3, -54] };
 const FALLING: Grip = { butt: [5, -27], head: [20, -45] };
-const LANDED: Grip = { butt: [7, -20], head: [MARSHAL_LOOK.maulReach - 1, -3] };
-const BURIED: Grip = { butt: [8, -17], head: [MARSHAL_LOOK.maulReach, MARSHAL_LOOK.sink - 3] };
+const LANDED: Grip = { butt: [3, -15], head: [MARSHAL_LOOK.maulReach - 1, -6] };
+const BURIED: Grip = { butt: [4, -13], head: [MARSHAL_LOOK.maulReach, MARSHAL_LOOK.sink - 6] };
 
 const SHIELD_REST: Pt = [11, -16];
 const SHIELD_LOW: Pt = [12, -13];

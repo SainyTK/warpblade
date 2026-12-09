@@ -27,12 +27,12 @@ export function drawForgeMarshal(e: Enemy, t: number): SpriteCanvas {
   drawLegs(s, p);
   drawApron(s, f);
   drawTorso(s, f, p);
+  drawPauldron(s, f, true);
   drawHelm(s, f, p);
   if (p.twoHands) drawShield(s, p);
   if (!shouldered) drawMaul(s, p);
   drawPool(s, p, time);
   drawArm(s, f, nearHand, true);
-  drawPauldron(s, f, true);
   if (!p.twoHands) drawShield(s, p);
   s.clipBelow(1);
   s.outline(FORGE.outline);
