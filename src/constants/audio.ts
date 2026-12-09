@@ -84,6 +84,7 @@ export const FOE_MATERIAL: Partial<Record<EnemyType, HitMaterial>> = {
   oakheart: "armour",
   riftknight: "armour",
   forgeguard: "armour",
+  forgemarshal: "armour",
   cindersmith: "armour",
   shardling: "armour",
   skyguard: "armour",

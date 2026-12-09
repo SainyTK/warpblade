@@ -7,6 +7,7 @@ import { coalmiteKind } from "./coalmite/kind";
 import { crucibledroneKind } from "./crucibledrone/kind";
 import { emberbatKind } from "./emberbat/kind";
 import { forgeguardKind } from "./forgeguard/kind";
+import { forgemarshalKind } from "./forgemarshal/kind";
 import type { FoundryFoe } from "./ids";
 import { slaglingKind } from "./slagling/kind";
 import { slagtitanKind } from "./slagtitan/kind";
@@ -18,6 +19,7 @@ export const FOUNDRY_KINDS = {
   slagling: slaglingKind,
   emberbat: emberbatKind,
   forgeguard: forgeguardKind,
+  forgemarshal: forgemarshalKind,
   bellowhound: bellowhoundKind,
   crucibledrone: crucibledroneKind,
   anvilhulk: anvilhulkKind,

@@ -318,11 +318,24 @@ The charge tramples minions in its path for 30% of their HP and throws them asid
 Close in front of a hero it hooks with its tusks, never twice without a charge between, and its signature move is the Bramble Volley of 5 thorns (7 from phase 2).
 The Volley comes only while it walks: it waits through every other move, and its telegraph starts again once it walks.
 
+The Cinder Foundry's Forge Marshal is a foe of its own (`src/stages/foundry/foes/forgemarshal/`), an armoured foreman with a tower shield and a molten maul.
+It has no contact damage.
+While it walks it raises the tower shield against frontal blows; blows from behind always land.
+Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while crack lines glow on the floor on both sides, then slams in front of it: a hero in reach takes the blow and a knockback, and it lifts the maul and walks on after 0.6 s.
+The slam sends fire jets 13 px high along the crack lines, outward from 44 px in front, just past the slam's reach, so a hero who jumps the slam in place lands clear of them, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
+The jets rise when the maul lands, so a slowed Marshal never fires them early.
+The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
+A slam that misses every hero, because the hero dodged through, jumped it or stood out of reach, sticks the maul in the floor for 2.4 s (2 s from phase 3): it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
+A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.
+From phase 2 a missed slam is followed by a second slam with a 0.5 s wind-up before it sticks; a hit on either slam ends the chain with no window.
+Close in front of a hero between slams it bashes with the shield after a 0.45 s draw-back, never twice without an Anvil Fall between, and its signature move is the shared pillars of light, cast only while it walks.
+
 | Stage | Mini boss | Built from | Moves |
 | --- | --- | --- | --- |
 | Sunlit Ruins | Bramble Tusk | its own foe | thorns |
 | Storm Marsh | The Mire King | Mire Toad | spikes, call |
-| Cinder Foundry | Forge Marshal | Forgeguard | pillars, spikes |
+| Cinder Foundry | Forge Marshal | its own foe | pillars |
 | Frostglass Caverns | Rime Oracle | Cryomancer | pillars, call |
 | Thunderhead Skyway | Storm Captain | Sky Guard | pillars, call |
 | Drowned Archive | Grand Tomeguard | Tomeguard | spikes, pillars |
