@@ -127,7 +127,7 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 The trials are built from the roster: `src/constants/achievements.ts` adds one for every hero in `CHARACTERS`, with the id `trial-<id>` and the same reward.
 Since waves stream their quota of foes (`docs/growth-design.md`), a full clear slays about 620 foes where it slew about 190, so the two larger kill goals went up from 1,000 and 5,000 to 3,000 and 15,000 to stay about as far off in runs.
 They keep their ids, `kills-1000` and `kills-5000`, so saves that earned them keep them.
-The 22 shared achievements pay 1,960 coins, each hero's trial 40 and the heroes' own 12 achievements 730, so the page lists 43 achievements that together pay 3,050 coins.
+The 23 shared achievements pay 2,000 coins, each hero's trial 40 and the heroes' own 12 achievements 730, so the page lists 44 achievements that together pay 3,090 coins.
 
 ## A hero's own achievements
 
