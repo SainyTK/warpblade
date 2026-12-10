@@ -49,10 +49,11 @@ function clipFor(e: Enemy, sheet: FoeArtSheet): { clip: FoeArtClip; age: number 
   const hurt = e.stagger > 0 || e.stun > 0 || e.air;
   const kind = kindOf(e.type);
   const age = kind.artAge?.(e) ?? e.st;
+  const state = kind.artState?.(e) ?? e.state;
   const names = withVariant(kind.artVariant?.(e) ?? null, [
     hurt ? HURT_CLIP : null,
-    e.phase > 1 ? `${e.state}${PHASE_SUFFIX}` : null,
-    e.state,
+    e.phase > 1 ? `${state}${PHASE_SUFFIX}` : null,
+    state,
     e.phase > 1 ? `${DEFAULT_CLIP}${PHASE_SUFFIX}` : null,
     DEFAULT_CLIP,
   ]);

@@ -50,5 +50,6 @@ export interface EnemyKind {
   /** chance of a heal orb, when not the usual 6% */
   heartChance?: number;
   artVariant?(e: Enemy): string | null;
+  artState?(e: Enemy): EnemyState;
   artAge?(e: Enemy): number;
 }

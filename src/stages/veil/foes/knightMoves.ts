@@ -27,11 +27,14 @@ export const KNIGHT = {
   recover: 0.85,
   behind: 22,
   afterVolley: 1,
+  channelShards: 10,
+  channelRaise: 0.3,
 } as const;
 
 const BLINK = 1;
 const CUT = 0;
 
+export const channelling = (e: Enemy): boolean => e.state === "summon";
 export const flickering = (e: Enemy): boolean => e.state === "wind" && e.n === BLINK;
 export const raising = (e: Enemy): boolean => (e.state === "wind" && e.n === CUT) || e.state === "charge";
 export const flickerTime = (): number => KNIGHT.flicker * waveScale(game.wave).windup;
@@ -79,12 +82,15 @@ function cut(e: Enemy): void {
 }
 
 function stalk(e: Enemy, dt: number): void {
+  if (bossCharging(e) > 0) {
+    Object.assign(e, { state: "summon", st: 0 });
+    return;
+  }
   const dx = hero.x - e.x;
-  const rearing = bossCharging(e) > 0;
   turnToHero(e, dt);
-  const go = !rearing && foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
+  const go = foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
   e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
-  if (rearing || game.t < miniVolleySettled(e) + KNIGHT.afterVolley) return;
+  if (game.t < miniVolleySettled(e) + KNIGHT.afterVolley) return;
   const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
   if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
     Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });
@@ -92,8 +98,16 @@ function stalk(e: Enemy, dt: number): void {
     Object.assign(e, { state: "wind", st: 0, n: BLINK, vx: 0 });
 }
 
+function channel(e: Enemy, dt: number): void {
+  turnToHero(e, dt);
+  e.vx = approach(e.vx, 0, 120 * dt);
+  if (fxRng.chance(dt * KNIGHT.channelShards)) shards(e.x, 1);
+  if (bossCharging(e) === 0 && game.t >= miniVolleySettled(e)) Object.assign(e, { state: "walk", st: 0 });
+}
+
 export function updateRiftknight(e: Enemy, dt: number): void {
   if (e.state === "walk") stalk(e, dt);
+  else if (channelling(e)) channel(e, dt);
   else if (flickering(e)) {
     e.vx = 0;
     if (fxRng.chance(dt * 16)) shards(e.x, 1);
