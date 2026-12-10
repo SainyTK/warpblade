@@ -34,7 +34,7 @@ export const MARSHAL = {
   afterVolley: 1,
 } as const;
 
-export const MARSHAL_CRACK = { front: 44, back: 64, segments: 7, rageSegments: 9 } as const;
+export const MARSHAL_CRACK = { front: 100, back: 64, segments: 7, rageSegments: 9 } as const;
 
 export const MARSHAL_HITS = { anvil: 22, crack: 14, bash: 14 } as const;
 
