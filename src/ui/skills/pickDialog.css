@@ -444,8 +444,8 @@
   }
 }
 
-/* Short screens such as phones held sideways: a row of compact cards, the icon at the left, so all three fit without scrolling. */
-@media (max-height: 520px) and (min-width: 641px) {
+/* Short landscape screens such as phones held sideways: a row of compact cards, the icon at the left. */
+@media (max-height: 520px) and (orientation: landscape) {
   .level-up {
     width: min(900px, 100vw - 24px);
     max-height: 100dvh;
@@ -523,6 +523,143 @@
   }
   .level-up-hint {
     font-size: 11px;
+  }
+}
+
+/* Narrow short screens such as small phones held sideways: the title and the build share the top bar, Reroll, Skip and Banish share the bottom bar with the hint, and each card sets its icon beside its name with the text full width below. */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 640px) {
+  .level-up {
+    width: 100vw;
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+  }
+  .level-up[open] {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "head build build"
+      "cards cards cards"
+      "tools tools hint";
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .level-up-head {
+    grid-area: head;
+    gap: 8px;
+  }
+  .level-up-mentor {
+    width: 36px;
+    height: 36px;
+  }
+  .level-up-head h2 {
+    font-size: 18px;
+  }
+  .level-up-sub {
+    max-width: 180px;
+    margin-top: 1px;
+    font-size: 11px;
+  }
+  .level-up-build {
+    grid-area: build;
+    justify-content: end;
+    gap: 4px 8px;
+  }
+  .level-up-build .build-row {
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 2px;
+  }
+  .level-up-build .build-slot {
+    width: 20px;
+    height: 20px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  .level-up-build .build-slot img {
+    width: 16px;
+    height: 16px;
+  }
+  .level-up-build .build-slot b {
+    right: -3px;
+    bottom: -3px;
+    min-width: 8px;
+    padding: 0 1px;
+    font-size: 7px;
+    line-height: 8px;
+  }
+  .level-up-build .build-mastery {
+    right: -3px;
+    bottom: -3px;
+    padding: 1px;
+  }
+  .level-up-cards {
+    grid-area: cards;
+    gap: 8px;
+  }
+  .pick-tools {
+    grid-area: tools;
+    justify-self: start;
+    flex-wrap: nowrap;
+    justify-content: start;
+    gap: 6px;
+  }
+  .pick-tool {
+    min-height: 28px;
+    padding: 2px 8px 2px 6px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .level-up-hint {
+    grid-area: hint;
+    justify-self: end;
+    text-align: right;
+  }
+  .pick {
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: center;
+    gap: 3px 8px;
+    padding: 0 8px 8px;
+    background: linear-gradient(180deg, var(--accent-dark) 0, var(--panel) 64px);
+  }
+  .pick-icon {
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+  }
+  .pick-icon img {
+    width: 32px;
+    height: 32px;
+  }
+  .pick-new {
+    right: -4px;
+    bottom: -4px;
+  }
+  .pick-body {
+    display: contents;
+  }
+  .pick-name,
+  .pick-meta {
+    grid-column: 2;
+  }
+  .pick-lane {
+    justify-self: start;
+  }
+  .pick-lane,
+  .pick-text,
+  .pick-note {
+    grid-column: 1 / -1;
+  }
+  .pick-path {
+    margin: 0 -8px 2px;
+    padding: 2px 24px 3px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pick-key {
+    top: 1px;
+    right: 3px;
+    bottom: auto;
+    left: auto;
+    line-height: 14px;
   }
 }
 
