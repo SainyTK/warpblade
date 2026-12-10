@@ -5,6 +5,7 @@ import { eachStanding } from "../../../game/coopHooks";
 import { foeSees } from "../../../game/enemies/awareness";
 import { facesHero, turnToHero } from "../../../game/enemies/facing";
 import { hurtHero } from "../../../game/hurtHero";
+import { miniVolleySettled } from "../../../game/miniBoss";
 import { fxRng, game, hero, particles, rng } from "../../../game/state";
 import { boxHit, dust, heroBox } from "../../../game/world";
 import { sfx } from "../../../services/audio";
@@ -13,7 +14,6 @@ import { PK } from "../../../types/particle";
 import { approach } from "../../../utils/math";
 import { waveScale } from "../../../utils/progression";
 import { KNIGHT_HITS, SHARD_SPARKS } from "./knightColors";
-import { knightMemory } from "./knightMemory";
 
 export const KNIGHT = {
   walk: 20,
@@ -80,14 +80,11 @@ function cut(e: Enemy): void {
 
 function stalk(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;
-  const memory = knightMemory(e);
   const rearing = bossCharging(e) > 0;
-  if (memory.rearing && !rearing) memory.calmUntil = game.t + KNIGHT.afterVolley;
-  memory.rearing = rearing;
   turnToHero(e, dt);
   const go = !rearing && foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
   e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
-  if (rearing || game.t < memory.calmUntil) return;
+  if (rearing || game.t < miniVolleySettled(e) + KNIGHT.afterVolley) return;
   const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
   if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
     Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });

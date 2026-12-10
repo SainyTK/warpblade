@@ -12,6 +12,8 @@ import { DAY_SPARKS, DAY_COLORS as DC } from "./colors";
 
 const THORN = { flight: 0.5, stuck: 0.6, fade: 0.2, half: 5, length: 5, arc: 22, lift: 0.12 } as const;
 
+export const thornLands = (delay: number): number => delay + THORN.flight;
+
 interface Flight {
   x: number;
   y: number;
