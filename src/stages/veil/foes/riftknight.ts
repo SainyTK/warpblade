@@ -17,6 +17,7 @@ export const riftknight: EnemyKind = {
   glow: { radius: 20, color: KNIGHT_COLORS.crystal, eyeY: -12 },
   guardFrom: 1,
   guarding: (e) => e.state === "walk",
+  holdsSignature: (e) => e.state !== "walk",
   orbs: 2,
   heartChance: 0.2,
 };

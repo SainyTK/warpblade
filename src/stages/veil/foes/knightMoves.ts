@@ -1,5 +1,6 @@
 import { GROUND } from "../../../constants/stage";
 import { clampStageX, stageLeft, stageRight, stageWalls } from "../../../game/adventure";
+import { bossCharging } from "../../../game/bossFight";
 import { eachStanding } from "../../../game/coopHooks";
 import { foeSees } from "../../../game/enemies/awareness";
 import { facesHero, turnToHero } from "../../../game/enemies/facing";
@@ -12,6 +13,7 @@ import { PK } from "../../../types/particle";
 import { approach } from "../../../utils/math";
 import { waveScale } from "../../../utils/progression";
 import { KNIGHT_HITS, SHARD_SPARKS } from "./knightColors";
+import { knightMemory } from "./knightMemory";
 
 export const KNIGHT = {
   walk: 20,
@@ -24,6 +26,7 @@ export const KNIGHT = {
   reach: 30,
   recover: 0.85,
   behind: 22,
+  afterVolley: 1,
 } as const;
 
 const BLINK = 1;
@@ -75,18 +78,26 @@ function cut(e: Enemy): void {
   });
 }
 
-export function updateRiftknight(e: Enemy, dt: number): void {
+function stalk(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;
-  if (e.state === "walk") {
-    turnToHero(e, dt);
-    const go = foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
-    e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
-    const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
-    if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
-      Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });
-    else if (ready && Math.abs(dx) < KNIGHT.sense && hero.y > GROUND - 50 && e.st > 0.7 + (e.seed % 0.6))
-      Object.assign(e, { state: "wind", st: 0, n: BLINK, vx: 0 });
-  } else if (flickering(e)) {
+  const memory = knightMemory(e);
+  const rearing = bossCharging(e) > 0;
+  if (memory.rearing && !rearing) memory.calmUntil = game.t + KNIGHT.afterVolley;
+  memory.rearing = rearing;
+  turnToHero(e, dt);
+  const go = !rearing && foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
+  e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
+  if (rearing || game.t < memory.calmUntil) return;
+  const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
+  if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
+    Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });
+  else if (ready && Math.abs(dx) < KNIGHT.sense && hero.y > GROUND - 50 && e.st > 0.7 + (e.seed % 0.6))
+    Object.assign(e, { state: "wind", st: 0, n: BLINK, vx: 0 });
+}
+
+export function updateRiftknight(e: Enemy, dt: number): void {
+  if (e.state === "walk") stalk(e, dt);
+  else if (flickering(e)) {
     e.vx = 0;
     if (fxRng.chance(dt * 16)) shards(e.x, 1);
     if (e.st >= flickerTime()) blink(e);

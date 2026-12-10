@@ -344,6 +344,10 @@ Close in front of a hero between slams it bashes with the shield after a 0.45 s 
 | Blightroot Hollow | Rot Queen | Rot Crawler | spikes, call |
 | Abyss Citadel | Void Reaver | Void Stalker | pillars, spikes |
 
+The Rift Marshal casts its spikes and pillars only while it walks, like the Bramble Tusk and the Forge Marshal: a telegraph never starts while it winds up a cut, flickers for a blink, arrives or swings, and it stands still while the ring charges.
+After a signature lands it waits 1 s before its next cut or blink.
+A Rift Knight in the field keeps its usual rhythm.
+
 ### Tuning record (road loop)
 
 These runs measured the road loop that the crystal defense replaced on 28 November 2026.
