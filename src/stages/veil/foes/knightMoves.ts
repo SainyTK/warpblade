@@ -81,8 +81,10 @@ function cut(e: Enemy): void {
   });
 }
 
+export const signatureLive = (e: Enemy): boolean => bossCharging(e) > 0 || game.t < miniVolleySettled(e);
+
 function stalk(e: Enemy, dt: number): void {
-  if (bossCharging(e) > 0) {
+  if (signatureLive(e)) {
     Object.assign(e, { state: "summon", st: 0 });
     return;
   }
@@ -102,7 +104,7 @@ function channel(e: Enemy, dt: number): void {
   turnToHero(e, dt);
   e.vx = approach(e.vx, 0, 120 * dt);
   if (fxRng.chance(dt * KNIGHT.channelShards)) shards(e.x, 1);
-  if (bossCharging(e) === 0 && game.t >= miniVolleySettled(e)) Object.assign(e, { state: "walk", st: 0 });
+  if (!signatureLive(e)) Object.assign(e, { state: "walk", st: 0 });
 }
 
 export function updateRiftknight(e: Enemy, dt: number): void {

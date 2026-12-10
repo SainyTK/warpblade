@@ -92,7 +92,7 @@ export function isBehind(e: Enemy, fromX: number): boolean {
   return side !== 0 && side !== e.face;
 }
 
-/** guarding kinds (husks from wave 3, mini bosses) hold up a guard while they walk, facing the blow; a staggered foe
+/** guarding kinds (husks from wave 3, mini bosses) hold up a guard while they walk or hold a stance (kind.stance), facing the blow; a staggered foe
  *  cannot raise it, nor one that cannot see the hero (game/enemies/awareness.ts) */
 function guards(e: Enemy, o: HitOptions): boolean {
   if (!o.melee || o.curls || o.fromX === undefined) return false;
@@ -100,7 +100,7 @@ function guards(e: Enemy, o: HitOptions): boolean {
   if (kind.guarding && !kind.guarding(e)) return false;
   if (kind.guardFrom === undefined || game.wave < kind.guardFrom) return false;
   return (
-    e.state === kind.rest &&
+    (e.state === kind.rest || !!kind.stance?.(e)) &&
     !e.air &&
     e.stun <= 0 &&
     e.stagger <= 0 &&

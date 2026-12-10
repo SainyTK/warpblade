@@ -346,6 +346,7 @@ Close in front of a hero between slams it bashes with the shield after a 0.45 s 
 
 The Rift Marshal casts its spikes and pillars only while it walks, like the Bramble Tusk and the Forge Marshal: a telegraph never starts while it winds up a cut, flickers for a blink, arrives or swings.
 From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.
+It keeps its frontal guard through the cast, blows do not stagger it out of the pose (a stagger it is in when the ring starts ends at once), and if a heavy blow knocks it down while spikes or pillars are still out, it raises the blade again as soon as it is up.
 Once the last spike or pillar of a signature can no longer hurt, it waits 1 s before its next cut or blink.
 A Rift Knight in the field keeps its usual rhythm.
 
