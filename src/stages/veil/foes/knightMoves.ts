@@ -27,6 +27,7 @@ export const KNIGHT = {
   recover: 0.85,
   behind: 22,
   afterVolley: 1,
+  freeAfterCalm: 1.5,
   channelShards: 10,
   channelRaise: 0.3,
 } as const;
@@ -82,6 +83,9 @@ function cut(e: Enemy): void {
 }
 
 export const signatureLive = (e: Enemy): boolean => bossCharging(e) > 0 || game.t < miniVolleySettled(e);
+
+export const signatureResting = (e: Enemy): boolean =>
+  game.t < miniVolleySettled(e) + KNIGHT.afterVolley + KNIGHT.freeAfterCalm;
 
 function stalk(e: Enemy, dt: number): void {
   if (signatureLive(e)) {

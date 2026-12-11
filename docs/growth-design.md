@@ -349,6 +349,8 @@ The Rift Marshal casts its spikes and pillars only while it walks, like the Bram
 From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.
 It keeps its frontal guard through the cast, blows do not stagger it out of the pose (a stagger it is in when the ring starts ends at once), and if a heavy blow knocks it down while spikes or pillars are still out, it raises the blade again as soon as it is up.
 Once the last spike or pillar of a signature can no longer hurt, it waits 1 s before its next cut or blink.
+Its next ring may not start until 1.5 s after that calm ends, so once it is frenzied (phase 3 or enraged) it gets a free window for cuts and blinks between rings; its first two phases keep their rhythm, since their countdown runs past the window anyway.
+A foe kind holds its signature with `holdsSignature` (neither the telegraph starts nor the cast lands while it is true) and delays the next one with `delaysSignature` (the countdown runs, but the telegraph waits while it is true).
 A Rift Knight in the field keeps its usual rhythm.
 
 ### Tuning record (road loop)
