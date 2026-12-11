@@ -325,7 +325,8 @@ Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while cra
 The slam sends fire jets 13 px high along the crack lines, outward from 100 px in front, past where a dodge back out of the slam's reach ends, so a hero who jumps the slam in place or dodges away lands clear of them while a hero hanging back further out takes a jet, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
 The jets rise when the maul lands, so a slowed Marshal never fires them early.
 The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
-A slam that misses every hero, because the hero dodged through, jumped it or stood out of reach, sticks the maul in the floor for 2.4 s (2 s from phase 3): it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam that misses every hero sticks the maul in the floor for 2.4 s (2 s from phase 3) when a hero dodged, jumped or stood inside its reach (4 to 42 px in front, 20 px high) during the wind-up or the strike: it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam that misses while every hero stood still out of its reach sticks nothing: it lifts the maul after 0.6 s and walks on, with no second slam.
 A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
 A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.
 From phase 2 a missed slam is followed by a second slam with a 0.5 s wind-up before it sticks; a hit on either slam ends the chain with no window.
