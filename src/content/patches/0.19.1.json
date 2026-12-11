@@ -1,0 +1,265 @@
+{
+  "version": "0.19.1",
+  "kind": "small",
+  "date": "2026-12-11",
+  "title": "Clear of the Fire",
+  "tagline": "A dodge away from the Forge Marshal's Anvil Fall now lands clear of the fire, and the Rift Marshal no longer drops spikes or pillars on top of his own cuts. A dash press no longer eats your third slash, and the level-up cards fit on small phones held sideways.",
+  "intro": "This patch is about fair hits in the two mini boss fights. In 0.19.0, getting out of the Forge Marshal's slam was the fight's whole lesson, yet the most natural way out landed you on a fire jet. The Rift Marshal could raise a cut while his own spikes or pillars came down, two threats at once from one foe. Both now give you a clear tell and a clear way out. We also fixed a dash press that cut your combo short, made the Forge Marshal's floor warning easier to see on a phone, and fitted the level-up cards on short landscape screens.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Forge Marshal: Anvil Fall front fire jets",
+          "tag": "fix",
+          "summary": "Dodge back out of the Anvil Fall from close range, or dodge in toward him from far out, and you now land clear of the front fire jets and the maul sticks.",
+          "context": "We shipped this as a known issue in 0.19.0: those dodges ended 63 to 75 px in front of him, right on the first front jet, and cost 35 HP. We measured dodges landing as far as 85 px out, so the jets now start at 100 px, past every landing we saw. A hero who hangs back at range is still punished.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "First front fire jet",
+              "before": "44 px in front of him",
+              "after": "100 px in front of him"
+            },
+            {
+              "kind": "stat",
+              "label": "Front jet line",
+              "before": "About 40 to 102 px in front (40 to 120 px from phase 2)",
+              "after": "About 96 to 158 px in front (96 to 176 px from phase 2)"
+            },
+            {
+              "kind": "stat",
+              "label": "Backward dodge from melee range",
+              "before": "Landed 63 to 75 px out, on a jet, and lost 35 HP in 4 of 6 tries",
+              "after": "Lands 59 to 85 px out, clear of the jets, and the maul sticks"
+            },
+            {
+              "kind": "stat",
+              "label": "Dodge toward him from about 120 px",
+              "before": "Landed at 64 to 66 px, on a jet, and lost 35 HP",
+              "after": "Clear of the jets, and the maul sticks (6 of 6 tries)"
+            },
+            {
+              "kind": "note",
+              "text": "A hero standing about 90 to 104 px in front of him still takes a jet for 35 HP. A dodge through him and a jump in place stay clear, as in 0.19.0."
+            },
+            {
+              "kind": "note",
+              "text": "The back jets (64 px behind him), the number of jets, their damage, the wind-up and the maul's reach are unchanged. The glowing front warning lines move with the jets."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: standing still about 40 to 91 px in front of him is now safe from both the maul and the jets, and the maul sticks. We are watching whether that makes the fight too easy."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "forge-marshal-dodge-back.mp4",
+            "poster": "forge-marshal-dodge-back.png",
+            "alt": "In the Cinder Foundry, Kael stands right beside the Forge Marshal as he raises his maul and glowing crack lines light up on the floor on both sides of him. Kael dodges backward and lands a short way out, between the Marshal and the nearest glowing line. The maul slams into the empty floor and a row of fire jets bursts up past Kael, further out toward the Warp crystal, with more jets behind the Marshal. Kael takes no damage. The maul stays stuck in the floor, and Kael runs back in and slashes him for a critical hit.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Rift Marshal: spikes and pillars",
+          "tag": "adjusted",
+          "summary": "In Veil Spires, the Rift Marshal now stands still with his glowing blade raised while his spikes or pillars are out, and waits a second after they stop before his next cut or blink.",
+          "context": "His spikes and pillars ran on their own timer, so they could erupt while he raised a cut or blinked behind you. In the 0.19.0 sample Kael lost 33 HP a quarter second into his wind-up, a moment when his sword deals no damage. The Bramble Tusk and the Forge Marshal already cast only while they walk, and now he does too, with a pose that shows the cast on his body as well as on the floor.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Spikes or pillars start",
+              "before": "At any time, even while he winds up, blinks or cuts",
+              "after": "Only while he walks"
+            },
+            {
+              "kind": "stat",
+              "label": "His pose while spikes or pillars are out",
+              "before": "Walks, or flinches when hit",
+              "after": "Stands still with his glowing blade raised over his head until the last one stops hurting"
+            },
+            {
+              "kind": "stat",
+              "label": "Wait after the last spike or pillar stops hurting",
+              "before": "None",
+              "after": "1 s before his next cut or blink"
+            },
+            {
+              "kind": "stat",
+              "label": "First cut or blink after a signature, phase 1",
+              "before": "As soon as he was ready, often while spikes or pillars were still out",
+              "after": "1.99 s after 5 spikes, 2.19 s after 3 pillars"
+            },
+            {
+              "kind": "stat",
+              "label": "First cut or blink after a signature, phase 2",
+              "before": "As soon as he was ready, often while spikes or pillars were still out",
+              "after": "2.17 s after 7 spikes, 2.41 s after 5 pillars"
+            },
+            {
+              "kind": "stat",
+              "label": "Blows while he casts",
+              "before": "Any blow could stagger him",
+              "after": "Blows do not stagger him out of the cast"
+            },
+            {
+              "kind": "note",
+              "text": "He keeps his frontal guard through the cast, the same as when he walks. Blows from behind still land in full."
+            },
+            {
+              "kind": "note",
+              "text": "A heavy blow that knocks him down still floors him and pauses the ring, as before. He raises the blade again as soon as he is up."
+            },
+            {
+              "kind": "note",
+              "text": "Once he enrages in phase 2, his spikes and pillars come so often that he starts about 4 cuts or blinks every 30 s, down from 8."
+            },
+            {
+              "kind": "note",
+              "text": "His damage, HP, adds and the spikes and pillars themselves are unchanged. A Rift Knight in the field keeps its usual rhythm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Forge Marshal: glowing crack warning",
+          "tag": "adjusted",
+          "summary": "The glowing floor cracks that show where the Anvil Fall's fire jets will rise are now thicker and brighter, so you can see them on a phone held upright.",
+          "context": "The crack lines are the Anvil Fall's main tell. On a phone held upright they were a 1 px hairline.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Warning band height",
+              "before": "1 px",
+              "after": "2 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Line length each side of a crack, as it heats",
+              "before": "3 to 4.5 px",
+              "after": "4 to 6 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Glow radius",
+              "before": "7 px",
+              "after": "10 px"
+            },
+            {
+              "kind": "stat",
+              "label": "Glow strength, as it heats",
+              "before": "18 to 50 percent",
+              "after": "22 to 60 percent"
+            },
+            {
+              "kind": "note",
+              "text": "The colours, the pulse and the timing are unchanged. On larger screens the lines still sit on the floor line with no glow spilling over your hero's feet."
+            },
+            {
+              "kind": "note",
+              "text": "The Forgeguards in the field keep their own crack warning as it was."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "forge-marshal-crack-warning-phone.png",
+            "alt": "The Cinder Foundry on a phone held upright, with the full HUD stacked above a small stage view. Kael stands just in front of the Forge Marshal, who holds his maul high over his head. On both sides of the Marshal a line of thick orange crack marks glows on the floor, showing where the fire jets will rise. His health bar runs along the bottom.",
+            "width": 366,
+            "height": 463
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Dash press across a slash string",
+          "tag": "fix",
+          "summary": "Press dash during a slash and then attack twice, and you now get all three slashes, for every hero.",
+          "context": "Since 0.18.2 a dash pressed during a slash waits for the dash to recharge. That kept press could carry into the next slash and cut it short with a dash you had stopped asking for. The later attack presses should win.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "L, then J, J during a slash, dash recharging",
+              "before": "Dashed out of the second slash at about 320 ms and dropped the third",
+              "after": "All three slashes play"
+            },
+            {
+              "kind": "note",
+              "text": "A kept dash press now lasts until the dash is ready, the slash ends or the slash chains into the next one. If the dash is ready before the slash's cancel point, it still fires there, as in 0.18.2."
+            },
+            {
+              "kind": "note",
+              "text": "Brynn's, Saya's and Zafir's dash is usually ready before their first slash's cancel point, so for them L, J, J still dashes out of the first slash, as before."
+            },
+            {
+              "kind": "note",
+              "text": "An L press outside a slash keeps its 0.11 s buffer. Dash speed, time and cooldown are unchanged."
+            }
+          ]
+        },
+        {
+          "name": "Level-up cards on short landscape screens",
+          "tag": "fix",
+          "summary": "On small phones held sideways, all level-up cards now fit on screen in one row with no scrolling.",
+          "context": "A card you have to scroll to is a card you may never read in the middle of a run. The compact row of cards only applied to screens wider than 640 px, so smaller phones got the upright stack and the dialog scrolled.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Level-up cards at 640 by 360 and 568 by 320",
+              "before": "Stacked, and the dialog scrolls",
+              "after": "Three cards in one row, no scrolling"
+            },
+            {
+              "kind": "note",
+              "text": "The build sits top right, and Reroll, Skip, Banish, Leave and the hint sit along the bottom. Card text stays at 11 px and notes at 10 px."
+            },
+            {
+              "kind": "note",
+              "text": "Phones held upright, larger landscape screens and desktop windows look as before."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: at 844 by 390 the dialog still scrolls by 27 px and the hint is cut off, and a pick with four cards still scrolls at 568 by 320."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "level-up-cards-short-phone.png",
+            "alt": "The Upgrade Skills screen on a small phone held sideways. The title and Kael's portrait sit top left with the build icons top right. Below them, three skill cards fit side by side in one row: Forge Flare level 1 to 2, Mirror Knight and Crystal Aegis, each with its full description. The bottom bar shows Reroll 3, Skip 2, Banish 2 and Leave, with the hint Tap a card to take it on the right. Nothing is cut off and there is no scroll bar.",
+            "width": 568,
+            "height": 320
+          }
+        },
+        {
+          "name": "Achievement totals in the docs",
+          "tag": "fix",
+          "summary": "The achievements page in the docs now counts Gate Breaker in its totals.",
+          "context": "0.19.0 added Gate Breaker for 40 coins, but the docs still gave the old totals. Nothing changed in the game.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Shared achievements",
+              "before": "22, paying 1,960 coins",
+              "after": "23, paying 2,000 coins"
+            },
+            {
+              "kind": "stat",
+              "label": "All achievements",
+              "before": "43, paying 3,050 coins",
+              "after": "44, paying 3,090 coins"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
