@@ -16,7 +16,7 @@ A full clear earns 380 (Sunlit Ruins) to 670 (Moonlit Ruins) gold, and a run tha
 
 ## Run end
 
-When the hero falls or the stage is cleared, the run's gold is banked and the stage result screen opens: grade, time, level, foes, damage and gold, what the run unlocked, the next goals with this run's progress, the best run for the stage, the damage of every source and the bank.
+When the hero falls or the stage is cleared, the run's gold is banked and the stage result screen opens: grade, time ("Cleared in" for a cleared stage, "Held for" when the crystal shattered), level, foes, damage and gold, what the run unlocked, the next goals with this run's progress, the best run for the stage, the damage of every source and the bank.
 A fallen run keeps its gold, kill counts and goal progress, and gives no stage-clear reward.
 Play again replays the stage, Choose stage opens the stage screen, Main menu goes home and Armory opens the Armory.
 

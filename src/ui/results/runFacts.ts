@@ -4,13 +4,13 @@ import { minutesSeconds, shortNumber } from "../../utils/runReport";
 type Fact = readonly [label: string, value: string];
 
 function runStats(report: RunReport, coins: number, stage?: StageResult): readonly Fact[] {
-  const time: Fact = ["Time", minutesSeconds(report.seconds)];
+  const clock = minutesSeconds(report.seconds);
   const level: Fact = ["Level", String(report.level)];
   const foes: Fact = ["Foes defeated", String(report.kills)];
-  if (!stage) return [time, ["Waves cleared", String(report.cleared)], level, foes];
+  if (!stage) return [["Time", clock], ["Waves cleared", String(report.cleared)], level, foes];
   return [
     ["Grade", stage.grade],
-    time,
+    [stage.cleared ? "Cleared in" : "Held for", clock],
     level,
     foes,
     ["Damage dealt", shortNumber(stage.damage)],
