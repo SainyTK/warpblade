@@ -1,0 +1,214 @@
+{
+  "version": "0.19.2",
+  "kind": "small",
+  "date": "2026-12-12",
+  "title": "Earn the Opening",
+  "tagline": "The Forge Marshal's maul now sticks only when you dodged, jumped or stood up close to his slam, and the enraged Rift Marshal attacks between his rings again. Your hero's fall banner shows at once, the level-up cards fit at 844 by 390, and the result screen says what its time means.",
+  "intro": "This patch is about earning the opening in the two mini boss fights. Since 0.19.1 you could stand still a short way in front of the Forge Marshal, stay safe from both the maul and the fire jets, and still get his stuck window for free. That window is now a reward for reading the heating maul and answering it. The Rift Marshal had the opposite problem: once he enraged in phase 2 he spent most of his time casting and hardly attacked. We also fixed three screens that did not tell you the whole story: a late fall banner, a level-up dialog that scrolled, and a result time with no label.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Forge Marshal: Anvil Fall stuck window",
+          "tag": "adjusted",
+          "summary": "The maul now sticks only if a hero dodged, jumped or stood within the slam's reach while it came down; stand still out of reach and he lifts the maul and walks on.",
+          "context": "We shipped this as a known issue in 0.19.1: standing still about 40 to 91 px in front of him was safe from the maul and the jets, and every slam then handed over his 1.75 times punish window. The fight's lesson is to read the heating maul and get out of the way, so the window should go to the player who did. Every escape that 0.19.1 made safe still opens it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "A slam that misses while every hero stands still out of its reach",
+              "before": "The maul sticks for 2.4 s (2 s from phase 3) and he takes 1.75 times damage",
+              "after": "He lifts the maul after 0.6 s and walks on, with no stuck window"
+            },
+            {
+              "kind": "stat",
+              "label": "From phase 2, after that same miss",
+              "before": "A second slam with a 0.5 s wind-up, then the maul sticks",
+              "after": "No second slam"
+            },
+            {
+              "kind": "note",
+              "text": "The maul still sticks after a dodge back out of the slam, a dodge in toward him, a dodge through him or a jump in place. Standing within the slam's reach (4 to 42 px in front of him) at any point in the wind-up also counts, as long as the slam then misses you."
+            },
+            {
+              "kind": "note",
+              "text": "From phase 2 the second slam checks again on its own: after it, standing still out of reach lifts the maul with no window."
+            },
+            {
+              "kind": "note",
+              "text": "A slam on the Warp crystal still sticks the maul for 2.8 s. The wind-up, the slam's reach, the fire jets, all damage, the stuck time and the 1.75 times bonus are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "In a siege his first slams often land on empty floor near the crystal. Those no longer stick him, so a Forge Marshal left alone reaches the crystal sooner than before."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: in co-op, a dodge or jump by any standing hero counts, even one far from him, so it can open the window for a teammate who stood still."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "forge-marshal-maul-sticks.mp4",
+            "poster": "forge-marshal-maul-sticks.png",
+            "alt": "In the Cinder Foundry, Kael stands still a short way in front of the Forge Marshal while the maul heats and comes down. The slam misses, the Marshal lifts the maul and walks on. Kael steps in during the next wind-up and dodges back as the maul falls. This time the maul sticks in the floor with fire jets on both sides, and Kael runs in and lands a string of critical hits.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Rift Marshal: a free window after each signature",
+          "tag": "adjusted",
+          "summary": "Once the Rift Marshal enrages in phase 2, he now gets a cut or blink in between every ring of spikes or pillars.",
+          "context": "In 0.19.1, after his 90 s enrage his next ring came due about when his 1 s calm ended, so he went from cast to calm to cast and attacked far less than before. His most dangerous stretch was his calmest, which is backwards for a mini boss. His next ring now waits a little longer, which gives him room to press you between rings.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Earliest start of his next ring",
+              "before": "As soon as its countdown ends, even right after his 1 s calm",
+              "after": "1.5 s after his 1 s calm ends"
+            },
+            {
+              "kind": "stat",
+              "label": "Cuts or blinks in the last 30 s of a phase 2 fight after the enrage",
+              "before": "4",
+              "after": "7"
+            },
+            {
+              "kind": "stat",
+              "label": "Rings in phase 2 after the enrage",
+              "before": "3.1 to 4.5 s apart, with a cut or blink after every other ring",
+              "after": "4.5 to 4.7 s apart, with a cut or blink after every ring"
+            },
+            {
+              "kind": "note",
+              "text": "Phase 1, phase 2 before the enrage and phase 3 keep their rhythm. In phase 3 his rings were already about 4.5 s apart with a cut or blink between each."
+            },
+            {
+              "kind": "note",
+              "text": "His damage, HP, cast pose, calm and the spikes and pillars themselves are unchanged. No other foe is affected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Result screen time",
+          "tag": "adjusted",
+          "summary": "A stage result now labels its time 'Cleared in' when you cleared the stage and 'Held for' when the crystal shattered.",
+          "context": "The result screen showed 'Time' with no hint of what it measured, and it was easy to read against the stage's countdown. One label now says whether the number is how fast you cleared or how long you held.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Time label on a stage result",
+              "before": "Time",
+              "after": "Cleared in, or Held for"
+            },
+            {
+              "kind": "note",
+              "text": "The wave arena's result keeps 'Time'. The label fits on one line on phones held upright or sideways and on desktop."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "result-held-for.png",
+            "alt": "The Crystal Lost result for the Cinder Foundry: Grade C, Held for 4:49 and Level 24 in the top row, then Foes defeated 196, Damage dealt 175k and Gold 168.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Fall banner",
+          "tag": "fix",
+          "summary": "'Kael has fallen' (or 'P2 has fallen' in co-op) now shows the moment your hero falls, even if another banner is up.",
+          "context": "A fall is the most important thing that happens to you in a run. The fall banner ranked the same as a side warning, so it waited behind a fresh banner or the whole swarm alarm, and often showed after your hero stood up again, or never.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Fall during the stage name banner",
+              "before": "Never shown",
+              "after": "At once"
+            },
+            {
+              "kind": "stat",
+              "label": "Fall just after a side banner",
+              "before": "1.77 s late",
+              "after": "At once"
+            },
+            {
+              "kind": "stat",
+              "label": "Fall during 'The rifts tear open'",
+              "before": "2.72 s late",
+              "after": "0.71 s late, and never more than 1 s"
+            },
+            {
+              "kind": "note",
+              "text": "The fall banner now ranks with 'The rifts tear open', and either one takes over once the other has shown for 1 s. Other banners keep their order."
+            },
+            {
+              "kind": "note",
+              "text": "Its text, its 2 s on screen and the revive countdown over your hero are unchanged."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "fall-banner-swarm.png",
+            "alt": "In the Cinder Foundry during the swarm, the banner reads KAEL HAS FALLEN. Kael lies beside the crystal with a revive countdown of 2 over him, and the Forge Marshal's foes close in.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Level-up cards at 844 by 390",
+          "tag": "fix",
+          "summary": "On larger phones held sideways, the level-up dialog now fits on screen with every card and the full hint, with no scrolling.",
+          "context": "A card you have to scroll to is a card you may never read in the middle of a run. 0.19.1 fitted the smaller landscape sizes and shipped these as known issues.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Level-up dialog at 844 by 390",
+              "before": "Scrolls 27 px, and the hint sits below the screen",
+              "after": "Fits, with the hint fully visible"
+            },
+            {
+              "kind": "stat",
+              "label": "Four cards at 568 by 320",
+              "before": "The dialog scrolls",
+              "after": "Four cards in one row, no scrolling"
+            },
+            {
+              "kind": "note",
+              "text": "Every landscape screen 520 px tall or less now puts the title and build in the top bar, and Reroll, Skip, Banish, Leave and the hint in the bottom bar. Card text stays at 11 px and notes at 10 px."
+            },
+            {
+              "kind": "note",
+              "text": "A pick deals three cards today, so the four-card layout is ready for when a fourth card can be dealt. In it the NEW badge is hidden, and the card's 'New skill' line still says so."
+            },
+            {
+              "kind": "note",
+              "text": "Phones held upright and desktop windows look as before."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "level-up-cards-844x390.png",
+            "alt": "The Upgrade Skills dialog on a phone held sideways: three skill cards in one row, the build icons at top right, and the Reroll, Skip, Banish and Leave buttons with the full key hint along the bottom, with no scroll bar.",
+            "width": 844,
+            "height": 390
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

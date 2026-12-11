@@ -2,6 +2,7 @@ import { GROUND } from "../../../../constants/stage";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { foeSees } from "../../../../game/enemies/awareness";
 import { besiegingFoe } from "../../../../game/foeTarget";
+import { heroEvading } from "../../../../game/hero/evading";
 import { hurtHero } from "../../../../game/hurtHero";
 import { fxRng, game, hero, particles, rng } from "../../../../game/state";
 import { boxHit, dust, heroBox, shake } from "../../../../game/world";
@@ -37,6 +38,7 @@ export function startAnvil(e: Enemy, chain: number): void {
   memory.wind = anvilWindTime(e, chain);
   memory.bashed = false;
   memory.landed = "none";
+  memory.answered = false;
   memory.struck.clear();
   Object.assign(e, { state: "wind", st: 0, n: MARSHAL_MOVE.anvil });
   const segments = crackSegments(e, chain);
@@ -75,6 +77,7 @@ function impact(e: Enemy): void {
 export function windAnvil(e: Enemy, dt: number): void {
   e.vx = approach(e.vx, 0, 400 * dt);
   const memory = marshalMemory(e);
+  watchAnswer(e);
   if (memory.chain === 0)
     for (const share of MARSHAL_LOOK.sootAt) {
       const beat = memory.wind * share;
@@ -85,10 +88,22 @@ export function windAnvil(e: Enemy, dt: number): void {
   impact(e);
 }
 
-function strikeBox(e: Enemy): Box {
+function reachBox(e: Enemy, far: number): Box {
   const near = e.x + e.face * MARSHAL.strikeNear;
-  const far = e.x + e.face * MARSHAL.strikeFar;
-  return [Math.min(near, far), GROUND - MARSHAL.strikeHeight, Math.max(near, far), GROUND];
+  const end = e.x + e.face * far;
+  return [Math.min(near, end), GROUND - MARSHAL.strikeHeight, Math.max(near, end), GROUND];
+}
+
+const strikeBox = (e: Enemy): Box => reachBox(e, MARSHAL.strikeFar);
+
+const threatBox = (e: Enemy): Box => reachBox(e, MARSHAL.strikeFar + MARSHAL.threatWiden);
+
+function watchAnswer(e: Enemy): void {
+  const memory = marshalMemory(e);
+  if (memory.answered) return;
+  eachStanding(() => {
+    if (heroEvading() || boxHit(threatBox(e), heroBox())) memory.answered = true;
+  });
 }
 
 function strikeTargets(e: Enemy): void {
@@ -123,6 +138,10 @@ function settleStrike(e: Enemy): void {
     stick(e, stuckTime(e, true));
     return;
   }
+  if (!memory.answered) {
+    Object.assign(e, { state: "recover", st: 0, n: MARSHAL_REST.lift });
+    return;
+  }
   if (e.phase > 1 && memory.chain === 0) {
     Object.assign(e, { state: "recover", st: 0, n: MARSHAL_REST.relift });
     sfx.swing(0.4);
@@ -132,6 +151,7 @@ function settleStrike(e: Enemy): void {
 }
 
 export function strikeAnvil(e: Enemy): void {
+  if (e.st < MARSHAL.strike) watchAnswer(e);
   if (e.st <= MARSHAL.strikeLive) strikeTargets(e);
   if (e.st >= MARSHAL.strike) settleStrike(e);
 }

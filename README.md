@@ -141,7 +141,7 @@ A card says what it adds to your Resonance and what that step buys, such as Stor
   </tr>
 </table>
 
-When a stage ends, cleared or fallen, the result screen shows your grade, time, level, foes defeated, damage and gold, what the run unlocked, your best run on that stage, and the damage of every source.
+When a stage ends, cleared or fallen, the result screen shows your grade, the time ("Cleared in" or "Held for"), level, foes defeated, damage and gold, what the run unlocked, your best run on that stage, and the damage of every source.
 A fallen run keeps its gold.
 From there, play the stage again, choose another stage, go back to the main menu or visit the Armory.
 

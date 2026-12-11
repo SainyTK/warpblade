@@ -10,6 +10,7 @@ export interface MarshalMemory {
   stuckAt: number;
   stuckFor: number;
   landed: AnvilLanding;
+  answered: boolean;
   rearing: boolean;
   calmUntil: number;
   struck: Set<number>;
@@ -28,6 +29,7 @@ export function marshalMemory(e: Enemy): MarshalMemory {
     stuckAt: 0,
     stuckFor: 0,
     landed: "none",
+    answered: false,
     rearing: false,
     calmUntil: 0,
     struck: new Set(),

@@ -189,11 +189,12 @@ The banners name the sides in short: "Foes from the West", "Next from the West a
 Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
-Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then "The rifts tear open", then threats (the stage name, sides, big foes, staggers, enrages, a fallen hero and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, staggers, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
 Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
 It sits at 38% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/bannerPlace.ts`, measured each time a banner shows).
 When the room between is short, as late in a run at 640 by 360, the text shrinks a pixel at a time, down to 12 px, until the plate fits.
-A higher priority replaces the banner showing at once, and an equal threat or build banner replaces it once it has shown for 1 s.
+A higher priority replaces the banner showing at once, and an equal alarm, threat or build banner replaces it once it has shown for 1 s.
+An alarm that arrives earlier waits and takes over as soon as the banner showing reaches 1 s, so a fall during the swarm's alarm shows at most 1 s after it.
 Any other threat or build banner waits in a queue of at most 3, in order of priority, and a waiting banner older than 4 s is dropped, so a stale side warning never shows after the side has turned.
 A note never waits: it shows only when nothing else, or another note, is showing.
 So at the start of a stage the stage name shows for 2.2 s and "Foes from the West" follows it.
@@ -325,7 +326,8 @@ Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while cra
 The slam sends fire jets 13 px high along the crack lines, outward from 100 px in front, past where a dodge back out of the slam's reach ends, so a hero who jumps the slam in place or dodges away lands clear of them while a hero hanging back further out takes a jet, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
 The jets rise when the maul lands, so a slowed Marshal never fires them early.
 The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
-A slam that misses every hero, because the hero dodged through, jumped it or stood out of reach, sticks the maul in the floor for 2.4 s (2 s from phase 3): it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam that misses every hero sticks the maul in the floor for 2.4 s (2 s from phase 3) when a hero dodged, jumped or stood inside its reach (4 to 42 px in front, 20 px high) during the wind-up or the strike: it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam that misses while every hero stood still out of its reach sticks nothing: it lifts the maul after 0.6 s and walks on, with no second slam.
 A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
 A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.
 From phase 2 a missed slam is followed by a second slam with a 0.5 s wind-up before it sticks; a hit on either slam ends the chain with no window.
@@ -348,6 +350,8 @@ The Rift Marshal casts its spikes and pillars only while it walks, like the Bram
 From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.
 It keeps its frontal guard through the cast, blows do not stagger it out of the pose (a stagger it is in when the ring starts ends at once), and if a heavy blow knocks it down while spikes or pillars are still out, it raises the blade again as soon as it is up.
 Once the last spike or pillar of a signature can no longer hurt, it waits 1 s before its next cut or blink.
+Its next ring may not start until 1.5 s after that calm ends, so once it is frenzied (phase 3 or enraged) it gets a free window for cuts and blinks between rings; its first two phases keep their rhythm, since their countdown runs past the window anyway.
+A foe kind holds its signature with `holdsSignature` (neither the telegraph starts nor the cast lands while it is true) and delays the next one with `delaysSignature` (the countdown runs, but the telegraph waits while it is true).
 A Rift Knight in the field keeps its usual rhythm.
 
 ### Tuning record (road loop)

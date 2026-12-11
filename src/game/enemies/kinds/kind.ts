@@ -47,6 +47,8 @@ export interface EnemyKind {
   stance?(e: Enemy): boolean;
   /** true while a boss fight's signature move must wait: neither its telegraph starts nor its cast lands */
   holdsSignature?(e: Enemy): boolean;
+  /** true while a boss fight's next signature must wait to start once its countdown is due; the countdown still runs */
+  delaysSignature?(e: Enemy): boolean;
   /** MP orbs it drops, when not the rank's usual count */
   orbs?: number;
   /** chance of a heal orb, when not the usual 6% */

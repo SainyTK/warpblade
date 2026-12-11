@@ -1,5 +1,5 @@
 import type { BannerPriority, BannerShowing, QueuedBanner } from "../types/banner";
-import { ageBanners, bannerArrival, enqueueBanner } from "../utils/bannerQueue";
+import { ageBanners, bannerArrival, cutsIn, enqueueBanner } from "../utils/bannerQueue";
 import { game } from "./state";
 
 let showing: BannerShowing = { priority: "note", shown: 0 };
@@ -25,8 +25,8 @@ export function updateBanners(dt: number): void {
   game.banner.time = Math.max(0, game.banner.time - dt);
   showing.shown += dt;
   waiting = ageBanners(waiting, dt);
-  if (game.banner.time > 0) return;
   const [next, ...rest] = waiting;
+  if (game.banner.time > 0 && !cutsIn(showing, next)) return;
   if (!next) return;
   waiting = rest;
   show(next.text, next.seconds, next.priority);

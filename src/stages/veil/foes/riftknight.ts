@@ -2,7 +2,7 @@ import { GROUND } from "../../../constants/stage";
 import type { EnemyKind } from "../../../game/enemies/kinds/kind";
 import { drawRiftknight } from "./drawRiftknight";
 import { KNIGHT_COLORS } from "./knightColors";
-import { channelling, flickering, signatureLive, updateRiftknight } from "./knightMoves";
+import { channelling, flickering, signatureLive, signatureResting, updateRiftknight } from "./knightMoves";
 
 export const riftknight: EnemyKind = {
   flies: false,
@@ -20,6 +20,7 @@ export const riftknight: EnemyKind = {
   guarding: (e) => e.state === "walk" || channelling(e),
   stance: signatureLive,
   holdsSignature: (e) => e.state !== "walk" && !channelling(e),
+  delaysSignature: signatureResting,
   orbs: 2,
   heartChance: 0.2,
 };

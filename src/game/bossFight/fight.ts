@@ -155,6 +155,7 @@ function sign(f: BossFight, boss: Enemy, dt: number): void {
   }
   f.signatureIn -= dt;
   if (f.signatureIn > 0) return;
+  if (kindOf(boss.type).delaysSignature?.(boss)) return;
   f.charging = signature.telegraph;
   telegraph(f, boss, signature.telegraph);
 }

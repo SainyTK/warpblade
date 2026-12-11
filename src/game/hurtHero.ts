@@ -52,5 +52,5 @@ export function hurtHero(dmg: number, fromX: number): void {
   sfx.hurt();
   if (hero.hp <= 0) sfx.defeat();
   // in a room two players can play the same hero, so the banner names the player
-  if (hero.hp <= 0) showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2, "threat");
+  if (hero.hp <= 0) showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2, "alarm");
 }

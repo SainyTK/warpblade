@@ -11,6 +11,11 @@ export function bannerArrival(showing: BannerShowing | null, priority: BannerPri
   return "wait";
 }
 
+export function cutsIn(showing: BannerShowing, waiting: QueuedBanner | undefined): boolean {
+  if (!waiting || BANNER_RANK[waiting.priority] < BANNER_RANK[BANNER_QUEUE.cutsInFrom]) return false;
+  return bannerArrival(showing, waiting.priority) === "show";
+}
+
 export function enqueueBanner(waiting: readonly QueuedBanner[], banner: QueuedBanner): QueuedBanner[] {
   if (waiting.some((queued) => queued.text === banner.text)) return [...waiting];
   return [...waiting, banner]
