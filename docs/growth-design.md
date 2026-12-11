@@ -189,11 +189,12 @@ The banners name the sides in short: "Foes from the West", "Next from the West a
 Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
-Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then "The rifts tear open", then threats (the stage name, sides, big foes, staggers, enrages, a fallen hero and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, staggers, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
 Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
 It sits at 38% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/bannerPlace.ts`, measured each time a banner shows).
 When the room between is short, as late in a run at 640 by 360, the text shrinks a pixel at a time, down to 12 px, until the plate fits.
-A higher priority replaces the banner showing at once, and an equal threat or build banner replaces it once it has shown for 1 s.
+A higher priority replaces the banner showing at once, and an equal alarm, threat or build banner replaces it once it has shown for 1 s.
+An alarm that arrives earlier waits and takes over as soon as the banner showing reaches 1 s, so a fall during the swarm's alarm shows at most 1 s after it.
 Any other threat or build banner waits in a queue of at most 3, in order of priority, and a waiting banner older than 4 s is dropped, so a stale side warning never shows after the side has turned.
 A note never waits: it shows only when nothing else, or another note, is showing.
 So at the start of a stage the stage name shows for 2.2 s and "Foes from the West" follows it.

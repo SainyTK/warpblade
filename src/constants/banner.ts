@@ -12,6 +12,7 @@ export const BANNER_QUEUE = {
   size: 3,
   maxAgeSeconds: 4,
   replaceAfterSeconds: 1,
+  cutsInFrom: "alarm",
 } as const;
 
 /** art pixels kept between the HUD's bottom edge and the banner plate when the HUD sits over the stage */
