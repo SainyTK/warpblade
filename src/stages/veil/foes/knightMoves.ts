@@ -1,9 +1,11 @@
 import { GROUND } from "../../../constants/stage";
 import { clampStageX, stageLeft, stageRight, stageWalls } from "../../../game/adventure";
+import { bossCharging } from "../../../game/bossFight";
 import { eachStanding } from "../../../game/coopHooks";
 import { foeSees } from "../../../game/enemies/awareness";
 import { facesHero, turnToHero } from "../../../game/enemies/facing";
 import { hurtHero } from "../../../game/hurtHero";
+import { miniVolleySettled } from "../../../game/miniBoss";
 import { fxRng, game, hero, particles, rng } from "../../../game/state";
 import { boxHit, dust, heroBox } from "../../../game/world";
 import { sfx } from "../../../services/audio";
@@ -24,11 +26,15 @@ export const KNIGHT = {
   reach: 30,
   recover: 0.85,
   behind: 22,
+  afterVolley: 1,
+  channelShards: 10,
+  channelRaise: 0.3,
 } as const;
 
 const BLINK = 1;
 const CUT = 0;
 
+export const channelling = (e: Enemy): boolean => e.state === "summon";
 export const flickering = (e: Enemy): boolean => e.state === "wind" && e.n === BLINK;
 export const raising = (e: Enemy): boolean => (e.state === "wind" && e.n === CUT) || e.state === "charge";
 export const flickerTime = (): number => KNIGHT.flicker * waveScale(game.wave).windup;
@@ -75,18 +81,36 @@ function cut(e: Enemy): void {
   });
 }
 
-export function updateRiftknight(e: Enemy, dt: number): void {
+export const signatureLive = (e: Enemy): boolean => bossCharging(e) > 0 || game.t < miniVolleySettled(e);
+
+function stalk(e: Enemy, dt: number): void {
+  if (signatureLive(e)) {
+    Object.assign(e, { state: "summon", st: 0 });
+    return;
+  }
   const dx = hero.x - e.x;
-  if (e.state === "walk") {
-    turnToHero(e, dt);
-    const go = foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
-    e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
-    const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
-    if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
-      Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });
-    else if (ready && Math.abs(dx) < KNIGHT.sense && hero.y > GROUND - 50 && e.st > 0.7 + (e.seed % 0.6))
-      Object.assign(e, { state: "wind", st: 0, n: BLINK, vx: 0 });
-  } else if (flickering(e)) {
+  turnToHero(e, dt);
+  const go = foeSees(e) && Math.abs(dx) > KNIGHT.near * 0.8;
+  e.vx = approach(e.vx, go ? Math.sign(dx) * KNIGHT.walk : 0, 120 * dt);
+  if (game.t < miniVolleySettled(e) + KNIGHT.afterVolley) return;
+  const ready = e.cd <= 0 && hero.state !== "dead" && foeSees(e) && facesHero(e);
+  if (ready && Math.abs(dx) <= KNIGHT.near && Math.abs(hero.y - e.y) < 26)
+    Object.assign(e, { state: "wind", st: 0, n: CUT, vx: 0 });
+  else if (ready && Math.abs(dx) < KNIGHT.sense && hero.y > GROUND - 50 && e.st > 0.7 + (e.seed % 0.6))
+    Object.assign(e, { state: "wind", st: 0, n: BLINK, vx: 0 });
+}
+
+function channel(e: Enemy, dt: number): void {
+  turnToHero(e, dt);
+  e.vx = approach(e.vx, 0, 120 * dt);
+  if (fxRng.chance(dt * KNIGHT.channelShards)) shards(e.x, 1);
+  if (!signatureLive(e)) Object.assign(e, { state: "walk", st: 0 });
+}
+
+export function updateRiftknight(e: Enemy, dt: number): void {
+  if (e.state === "walk") stalk(e, dt);
+  else if (channelling(e)) channel(e, dt);
+  else if (flickering(e)) {
     e.vx = 0;
     if (fxRng.chance(dt * 16)) shards(e.x, 1);
     if (e.st >= flickerTime()) blink(e);

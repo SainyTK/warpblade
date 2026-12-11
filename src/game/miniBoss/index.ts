@@ -3,6 +3,8 @@ import type { BossProfile } from "../../types/bossFight";
 import type { MiniBossDef } from "../../types/campaign";
 import { castMiniMove } from "./moves";
 
+export { miniVolleySettled } from "./moves";
+
 export function miniProfile(def: MiniBossDef): BossProfile {
   return {
     epithet: def.epithet,

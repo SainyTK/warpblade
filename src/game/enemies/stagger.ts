@@ -22,7 +22,7 @@ function brace(e: Enemy): void {
  * air or knocked down is already out of the fight, so only the timer is kept. Mini bosses and bosses never stagger.
  */
 export function staggerFoe(e: Enemy, seconds: number): void {
-  if (seconds <= 0 || e.armored || e.brace > 0) return;
+  if (seconds <= 0 || e.armored || e.brace > 0 || kindOf(e.type).stance?.(e)) return;
   if (e.stagger <= 0 && e.staggerIdle > STAGGER.forget) e.staggerHits = 0;
   e.staggerHits++;
   e.staggerIdle = 0;
@@ -42,6 +42,7 @@ export function staggerFoe(e: Enemy, seconds: number): void {
 /** count a stagger down; true while it holds the foe: it slides to a stop, and a walker caught off the floor drops to it */
 export function updateStagger(e: Enemy, dt: number): boolean {
   e.brace = Math.max(0, e.brace - dt);
+  if (e.stagger > 0 && kindOf(e.type).stance?.(e)) e.stagger = 0;
   if (e.stagger <= 0) {
     e.staggerIdle += dt;
     return false;

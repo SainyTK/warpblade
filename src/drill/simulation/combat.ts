@@ -107,6 +107,7 @@ export function fight(session: Session, dir: Direction, dt: number): void {
       h.attackBuffer = 0;
     }
     if (strike.next && swing.chain && swing.age >= strike.duration * 0.71) {
+      h.dashBuffer = 0;
       beginSwing(session, strike.next, swing.keenNext);
     } else if (swing.age >= strike.duration) {
       h.swing = null;

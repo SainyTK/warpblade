@@ -17,6 +17,8 @@ const SPIKE = { warn: 0.42, up: 0.06, hold: 0.16, down: 0.14 } as const;
 const GAP = 20;
 const DELAY = 0.09;
 const HEIGHT = 17;
+/** seconds from the slam until the last of a row of `count` spikes can no longer hurt */
+export const voidSpikesSettle = (count: number): number => (count - 1) * DELAY + SPIKE.warn + SPIKE.up + SPIKE.hold;
 /** half a spike's width at the floor, in art pixels */
 const SPIKE_HALF = 4.5;
 

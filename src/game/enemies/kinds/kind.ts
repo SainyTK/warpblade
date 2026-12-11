@@ -43,6 +43,8 @@ export interface EnemyKind {
   steady?(e: Enemy): boolean;
   /** settles it as a stun wears off: true when it carried on with its own move; left out or false, it goes back to its rest state */
   afterStun?(e: Enemy): boolean;
+  /** true while it holds a set stance: blows do not stagger it, a stagger it was in ends, and it guards as it does in its rest state */
+  stance?(e: Enemy): boolean;
   /** true while a boss fight's signature move must wait: neither its telegraph starts nor its cast lands */
   holdsSignature?(e: Enemy): boolean;
   /** MP orbs it drops, when not the rank's usual count */
@@ -50,5 +52,6 @@ export interface EnemyKind {
   /** chance of a heal orb, when not the usual 6% */
   heartChance?: number;
   artVariant?(e: Enemy): string | null;
+  artState?(e: Enemy): EnemyState;
   artAge?(e: Enemy): number;
 }

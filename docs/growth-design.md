@@ -322,7 +322,7 @@ The Cinder Foundry's Forge Marshal is a foe of its own (`src/stages/foundry/foes
 It has no contact damage.
 While it walks it raises the tower shield against frontal blows; blows from behind always land.
 Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while crack lines glow on the floor on both sides, then slams in front of it: a hero in reach takes the blow and a knockback, and it lifts the maul and walks on after 0.6 s.
-The slam sends fire jets 13 px high along the crack lines, outward from 44 px in front, just past the slam's reach, so a hero who jumps the slam in place lands clear of them, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
+The slam sends fire jets 13 px high along the crack lines, outward from 100 px in front, past where a dodge back out of the slam's reach ends, so a hero who jumps the slam in place or dodges away lands clear of them while a hero hanging back further out takes a jet, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
 The jets rise when the maul lands, so a slowed Marshal never fires them early.
 The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
 A slam that misses every hero, because the hero dodged through, jumped it or stood out of reach, sticks the maul in the floor for 2.4 s (2 s from phase 3): it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
@@ -343,6 +343,12 @@ Close in front of a hero between slams it bashes with the shield after a 0.45 s 
 | Veil Spires | Rift Marshal | Rift Knight | spikes, pillars |
 | Blightroot Hollow | Rot Queen | Rot Crawler | spikes, call |
 | Abyss Citadel | Void Reaver | Void Stalker | pillars, spikes |
+
+The Rift Marshal casts its spikes and pillars only while it walks, like the Bramble Tusk and the Forge Marshal: a telegraph never starts while it winds up a cut, flickers for a blink, arrives or swings.
+From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.
+It keeps its frontal guard through the cast, blows do not stagger it out of the pose (a stagger it is in when the ring starts ends at once), and if a heavy blow knocks it down while spikes or pillars are still out, it raises the blade again as soon as it is up.
+Once the last spike or pillar of a signature can no longer hurt, it waits 1 s before its next cut or blink.
+A Rift Knight in the field keeps its usual rhythm.
 
 ### Tuning record (road loop)
 

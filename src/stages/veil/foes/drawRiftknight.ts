@@ -3,7 +3,7 @@ import type { Enemy } from "../../../types/enemy";
 import { cg } from "../../../utils/color";
 import { clamp, ease, lerp } from "../../../utils/math";
 import { KNIGHT_COLORS as C } from "./knightColors";
-import { arriveTime, flickering, flickerTime, KNIGHT, raiseTime } from "./knightMoves";
+import { arriveTime, channelling, flickering, flickerTime, KNIGHT, raiseTime } from "./knightMoves";
 
 const canvas = detailCanvas(76, 56, 38, 48);
 const BLADE = 17;
@@ -39,6 +39,11 @@ const UP = -Math.PI / 2;
 const BACK = -Math.PI * 0.86;
 const DOWN = 0.4;
 
+function riseTime(e: Enemy): number {
+  if (channelling(e)) return KNIGHT.channelRaise;
+  return e.state === "charge" ? arriveTime() : raiseTime();
+}
+
 function poseOf(e: Enemy, time: number): KnightPose {
   pose.smear = 0;
   pose.lean = 0;
@@ -52,8 +57,8 @@ function poseOf(e: Enemy, time: number): KnightPose {
     Object.assign(pose, { hx: 7, hy: -13 + Math.abs(step) * 0.4, angle: UP + 0.12, stride: step * 2 });
     return pose;
   }
-  if (e.state === "wind" || e.state === "charge") {
-    const k = ease.outCubic(clamp(e.st / (e.state === "charge" ? arriveTime() : raiseTime())));
+  if (e.state === "wind" || e.state === "charge" || channelling(e)) {
+    const k = ease.outCubic(clamp(e.st / riseTime(e)));
     Object.assign(pose, {
       hx: lerp(7, -1, k),
       hy: lerp(-13, -23, k),
@@ -202,7 +207,7 @@ export function drawRiftknight(e: Enemy, t: number): SpriteCanvas {
   const s = canvas;
   const time = t + e.seed;
   const p = poseOf(e, time);
-  const hot = e.state === "wind" || e.state === "charge" || e.state === "swipe";
+  const hot = e.state === "wind" || e.state === "charge" || e.state === "swipe" || channelling(e);
   s.clear();
   legs(s, p);
   body(s, p, hot, time);

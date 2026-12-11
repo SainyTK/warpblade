@@ -15,6 +15,8 @@ const OPEN_AT = 0.45;
 const TEAR = { width: 5.5, point: 0.7, waver: 0.1, edge: 0.84, rim: 0.66, shell: 0.5, stars: 0.975, fork: 5 };
 const LIFE = 1.0;
 
+export const riftOpens = (delay: number): number => delay + OPEN_AT;
+
 /** a rift that gathers streaks, opens, lets a shadow through at OPEN_AT and seals; waits `delay` before starting */
 export function createRift(x: number, y: number, height: number, delay: number, onOpen: () => void): Effect {
   const S = PAL.shadow;
