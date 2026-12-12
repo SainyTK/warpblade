@@ -303,6 +303,15 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 - A stagger bar under the HP bar fills with damage taken: 8% of max HP the first time, x1.4 more each break; it drains after 2 s without a hit. When full, the boss is stunned for 2.6 s.
 - Crowd control shortens on repeat: each new stun, freeze, hold or pin lasts x0.6 per earlier one, and one is forgotten every 8 s (`CONTROL_RESIST`). Stagger breaks count.
 - Enrage timer: a mini boss enrages after 90 s and a boss after 240 s: x2.4 haste and x1.5 damage. The HUD shows the time left in the last 30 s.
+- Reeling (`REELING` in `src/constants/combat.ts`, `src/game/enemies/reel.ts`): a parry or a perfect dodge against a mini boss's or boss's blow makes that foe reel for 2 s of game time.
+  It takes 1.5 times the damage from the hero's own blows, abilities and ultimate (damage over time, skill procs and Resonance get no bonus), its damage counts twice toward the stagger bar, and its next attack waits at least 0.6 s.
+  Its current move is not cut and it gets no knockback or stun.
+  A reel is never extended, and the same foe cannot reel again for 3 s after one ends, so it is open at most 2 s in every 5 s.
+  The bonus never stacks on a foe's own punish window: when its own `takes` already returns more than the damage before it (the Bramble Tusk's tangle, the Forge Marshal's stuck maul), that result is kept as it is; a guarded or armoured phase that takes 0.4 takes 0.6 while reeling.
+  The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a blow with no acting foe falls back to the nearest foe when that is a mini boss or boss.
+  Hazards, minions, elites and the crystal never make anything reel, and The Unblinking never reels.
+  In a co-op room any seat's parry or perfect dodge starts it and every seat's hits get the bonus.
+  A reeling foe shows REELING over it and a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
 
 A mini boss is one of its stage's own foes, or a foe of its own, drawn with its art inside a ring in its own light, with a name, an epithet card, the boss bar and telegraphed moves it casts every 6.5 s (4.5 s from phase 2): a floor ring and light flare for 0.75 s, then pillars of light onto the hero, a row of floor spikes both ways, a call of two or three adds, or a fan of thorns to both sides (`src/game/miniBoss/`).
 
@@ -326,7 +335,7 @@ Its Anvil Fall heats the maul overhead for 0.9 s (0.75 s from phase 2) while cra
 The slam sends fire jets 13 px high along the crack lines, outward from 100 px in front, past where a dodge back out of the slam's reach ends, so a hero who jumps the slam in place or dodges away lands clear of them while a hero hanging back further out takes a jet, and from 64 px behind, past where a dodge through the slam ends (7 jets a side, 9 from phase 2); a normal jump or a dodge clears them.
 The jets rise when the maul lands, so a slowed Marshal never fires them early.
 The slam's box reaches 20 px up, where the maul head comes down, so a jump at the flash clears it.
-A slam that misses every hero sticks the maul in the floor for 2.4 s (2 s from phase 3) when a hero dodged, jumped or stood inside its reach (4 to 42 px in front, 20 px high) during the wind-up or the strike: it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
+A slam that misses every hero sticks the maul in the floor for 2.4 s (2 s from phase 3) when a hero stood inside its reach (4 to 42 px in front, 20 px high), or dodged or jumped within 64 px of that reach, during the wind-up or the strike; a hero dodging or jumping further away earns nothing: it stands bent over the handle with its guard down, taking 1.75 times the damage from the hero's own blows, abilities and ultimate.
 A slam that misses while every hero stood still out of its reach sticks nothing: it lifts the maul after 0.6 s and walks on, with no second slam.
 A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
 A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.
@@ -350,7 +359,8 @@ The Rift Marshal casts its spikes and pillars only while it walks, like the Bram
 From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.
 It keeps its frontal guard through the cast, blows do not stagger it out of the pose (a stagger it is in when the ring starts ends at once), and if a heavy blow knocks it down while spikes or pillars are still out, it raises the blade again as soon as it is up.
 Once the last spike or pillar of a signature can no longer hurt, it waits 1 s before its next cut or blink.
-Its next ring may not start until 1.5 s after that calm ends, so once it is frenzied (phase 3 or enraged) it gets a free window for cuts and blinks between rings; its first two phases keep their rhythm, since their countdown runs past the window anyway.
+Its next ring may not start until 1.5 s after that calm ends, which changes its enraged phase 2: there the countdown would start the next ring before a cut or blink fits, and the wait gives it a free window for cuts and blinks between rings.
+Phase 3 already spaces its rings 4.55 s apart with one cut or blink between them, and phase 1 and phase 2 before the enrage keep their rhythm, since their countdown runs past the window anyway.
 A foe kind holds its signature with `holdsSignature` (neither the telegraph starts nor the cast lands while it is true) and delays the next one with `delaysSignature` (the countdown runs, but the telegraph waits while it is true).
 A Rift Knight in the field keeps its usual rhythm.
 

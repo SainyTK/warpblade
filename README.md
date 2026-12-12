@@ -73,7 +73,7 @@ Every banner sits on a dark plate, so the damage numbers behind it never bury it
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
 While the mini boss or the boss stands, foes come at 0.4 of the pace.
-Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, and an enrage timer.
+Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, an enrage timer, and Reeling: a parry or perfect dodge against their blow opens them to heavier blows for 2 seconds.
 The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge; a stagger in the tangle keeps it tangled.
 The Cinder Foundry's mini boss, the Forge Marshal, slams his maul and sends fire cracks running along the floor, and when a hero dodges or jumps the slam the maul sticks in the floor and leaves him open to heavier blows.
 
@@ -168,6 +168,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   A fallen hero drops to one knee on the planted sword before the result screen opens.
 - **Fights that need skill.** Many foes guard from the front, flyers dive and shoot, and every attack has a wind-up you can read.
   Parry a blow to take nothing and turn it back, or dash through it at the last moment for a perfect dodge and slow motion.
+  Parry or perfect-dodge a mini boss's or boss's blow and it reels for 2 seconds in a gold outline: your own blows, abilities and ultimate hit it 1.5 times as hard, its stagger bar fills twice as fast and its next attack waits.
 - **Stamina.** The green stamina bar pays for dodges and blocks.
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
@@ -201,7 +202,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Runs unlock Armory items through goals; each then costs gold that rises a little with every purchase, refunds in full and can be switched off.
   It sells stats in levels, more rerolls, skips and banishes, Lodestone and Aftershock, and Curse, Greed and Growth, which trade harder foes or more gold and experience.
 - **Unlocks.** A new save has Kael, Cerise, five skills each and the Sunlit Ruins; goals such as kills, bosses, levels, gold, Fusions and evolutions open the other heroes, skills, stages and Armory items, and the result screen shows the next goals.
-- **Achievements and hero unlocks.** Achievements track goals across runs: bosses reached and beaten, foes slain, long combos, perfect dodges, evolutions, coins banked and The Unblinking.
+- **Achievements and hero unlocks.** Achievements track goals across runs: bosses reached and beaten, foes slain, long combos, perfect dodges, big foes made to reel, evolutions, coins banked and The Unblinking.
   Most pay coins, a few stay hidden as ??? until an earlier one is earned, and a small banner slides down when one is earned without stopping play.
   The Achievements page on the start menu shows what each one asks, with a progress bar for those that count up, and the result screen names those a run earned.
   Kael and Cerise are free; every other hero is unlocked with coins on the hero screen, each one costing more than the last (see [docs/achievements.md](docs/achievements.md)).

@@ -278,7 +278,7 @@ declare module "../../../types/skillBehavior" {
 }
 ```
 
-A kit whose evade meets a blow at the right moment calls `rewardPerfectDodge()` (`src/game/hero/perfectDodge.ts`): it gives the feat, the Flow stacks, the slow motion, MP and stamina, the PERFECT cue and the `perfectDodge` event.
+A kit whose evade meets a blow at the right moment calls `rewardPerfectDodge(blower)` (`src/game/hero/perfectDodge.ts`) with the mini boss or boss that dealt the blow, or null: it gives the feat, the Flow stacks, the slow motion, MP and stamina, the PERFECT cue and the `perfectDodge` event, and makes that big foe reel (`docs/growth-design.md`, Bosses and mini bosses).
 A kit that has its own dash, warp-like travel, jump or ability emits the matching event itself.
 
 ### Dealing damage

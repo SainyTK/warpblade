@@ -394,7 +394,7 @@ The numbers live in `src/drill/constants.ts` and are the same for every hero.
 - Movement (`MOTION`, which a profile's `motion` tunes): direct run, buffered variable-height jump with coyote time, wall slide and wall kick, ground dash and one air dash, dash-jump that carries the dash speed.
 - Slash chain: three ground slashes and one air slash per jump, chained by pressing J during the swing.
 - Keen blow: J pressed within `KEEN_WINDOW` (0.1 seconds) after a ground slash landed a hit makes the next slash Keen; it shows the KEEN cue and its hits are sure crits, so the `blow` event carries `keen: true`.
-- Perfect dodge: the first real hit a dash avoids gives the shared perfect dodge reward (`rewardPerfectDodge`: Flow, slow motion, MP and stamina, the PERFECT cue and the `perfectDodge` event), once per dash (`src/drill/perfectDodge.ts`).
+- Perfect dodge: the first real hit a dash avoids gives the shared perfect dodge reward (`rewardPerfectDodge`: Flow, slow motion, MP and stamina, the PERFECT cue, the `perfectDodge` event, and a reel for the mini boss or boss whose blow it was), once per dash (`src/drill/perfectDodge.ts`).
 - Follow-ups: U during a slash queues the warp strike, L queues a dash and K during a ground slash queues the enhanced parry; each fires at the slash's cancel point, just after its hit.
   A dash takes the slot once it is ready: an L press during a slash is kept until the dash is ready, the slash ends or the slash chains into the next one, and outside a slash an L press while the dash recharges is kept for the motion buffer (0.11 seconds); a press whose buffer runs out first is dropped.
   A warp press replaces any queued follow-up; a dash and an enhanced parry take the slot first come, first served.

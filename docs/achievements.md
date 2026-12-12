@@ -44,6 +44,7 @@ The game reports what happens through `feat()` in `src/game/feat.ts`, called whe
 | A run ended, cleared or fallen | `endRun` in `src/game/runEnd.ts` |
 | A blow landed, with the moves in the combo so far | `meleeHit` in `src/game/meleeHit.ts` |
 | A perfect dodge or a parry | `rewardPerfectDodge` in `src/game/hero/perfectDodge.ts` and the shared guard's parry in `src/game/hero/heroGuard.ts` |
+| A mini boss or boss made to reel | `reelFoe` in `src/game/enemies/reel.ts` |
 | An ultimate skill taken, a skill's new level, a skill evolved | `raiseSkill` and `evolveSkill` in `src/game/build/raise.ts` |
 | Coins banked | `bankCoins` in `src/game/coins.ts`, and the co-op host and guest at run end |
 | A hero's own stat counted | the hero's kit, through the `heroCount` and `heroBest` feats |
@@ -105,6 +106,7 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 | Foes | Lights Out | Defeat The Unblinking | 500 | Warpblade |
 | Skill | Flowing Steel | Land the fifth move of a combo | 40 | |
 | Skill | Untouchable | Make 25 perfect dodges or parries | 40 | |
+| Skill | Off Balance | Make a mini boss or boss reel 10 times | 40 | |
 | Skill | Final Art | Take an ultimate skill | 30 | |
 | Skill | Evolved | Evolve a skill | 50 | |
 | Skill | Unbroken Line | As Cerise, land 6 ripostes in one chain | 50 | |
@@ -127,7 +129,7 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 The trials are built from the roster: `src/constants/achievements.ts` adds one for every hero in `CHARACTERS`, with the id `trial-<id>` and the same reward.
 Since waves stream their quota of foes (`docs/growth-design.md`), a full clear slays about 620 foes where it slew about 190, so the two larger kill goals went up from 1,000 and 5,000 to 3,000 and 15,000 to stay about as far off in runs.
 They keep their ids, `kills-1000` and `kills-5000`, so saves that earned them keep them.
-The 23 shared achievements pay 2,000 coins, each hero's trial 40 and the heroes' own 12 achievements 730, so the page lists 44 achievements that together pay 3,090 coins.
+The 24 shared achievements pay 2,040 coins, each hero's trial 40 and the heroes' own 12 achievements 730, so the page lists 45 achievements that together pay 3,130 coins.
 
 ## A hero's own achievements
 
