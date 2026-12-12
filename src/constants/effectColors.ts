@@ -22,6 +22,7 @@ export const NUMBER_INK: Record<DamageTag | CueWord, number> = {
   broken: hex("#ff6a5a"),
   noMp: hex("#7fb8ff"),
   notReady: hex("#b8b2d8"),
+  reel: hex("#fff3a6"),
 };
 /** numbers of a skill's own hits in duller inks of the same hues */
 export const NUMBER_INK_QUIET: Partial<Record<DamageTag | CueWord, number>> = {

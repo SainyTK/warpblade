@@ -17,7 +17,8 @@ export type CountStat =
   | "coinsBanked"
   | "chests"
   | "flowFulls"
-  | "falls";
+  | "falls"
+  | "reels";
 /** the best a player has ever done; the `run` ones are the most in one run */
 export type BestStat = "wave" | "level" | "combo" | "skillLevel" | "chestUpgrades" | "runPerfects" | "runSkillKills";
 
@@ -102,6 +103,7 @@ export type Feat =
   | { kind: "stageCleared"; stage: StageId; hyper: boolean; hero: string }
   | { kind: "comboHit"; moves: number }
   | { kind: "perfect" }
+  | { kind: "reel" }
   | { kind: "ultimateLearned" }
   | { kind: "banked"; coins: number }
   | { kind: "skillLevel"; skill: string; level: number }

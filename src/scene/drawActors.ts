@@ -24,6 +24,7 @@ import { hex, mix, WHITE } from "../utils/color";
 import { clamp, TAU } from "../utils/math";
 import { bladeAngle } from "../utils/poseFrame";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
+import { foeAway, foeBlow, foeDrawX, foeWinding, HIT_FLASH } from "./foePlace";
 import { foeSprite } from "./foeSprites";
 
 const heroSprite = detailCanvas(HERO_CANVAS.w, HERO_CANVAS.h, HERO_CANVAS.ox, HERO_CANVAS.oy);
@@ -40,11 +41,6 @@ const STAR_ARMS = [
   [0, 0.75],
   [0, -0.75],
 ] as const;
-/**
- * a struck foe flashes toward white: nearly white on the blow, easing back over the flash, and never a flat white
- * shape, so its outline and markings stay readable through a hit-stop
- */
-const HIT_FLASH = { rest: 0.3, life: 0.1 } as const;
 /** how far a struck hero flashes toward white, short of a flat white shape */
 const HERO_FLASH = 0.75;
 /** ring colors for ultimate levels 3 and 4; levels 1 and 2 take the hero's own light */
@@ -106,14 +102,10 @@ export function drawEnemies(): void {
   for (const e of game.enemies) {
     const kind = kindOf(e.type);
     const s = foeSprite(e);
-    const winding =
-      e.state === "wind" || e.state === "volley" || e.state === "charge" || (e.state === "leap" && e.vy === 0);
-    const tremble = winding ? (Math.floor(game.t * 30) % 2 ? 1 : -1) : 0;
-    // a struck foe is knocked away from the hero and eases back while its hit flash lasts
-    const away = Math.sign(e.x - hero.x) || 1;
+    const winding = foeWinding(e);
+    const away = foeAway(e);
     const struckFeel = HIT_WEIGHTS[e.struck];
-    const blow = clamp(e.flash / HIT_FLASH.life);
-    const recoil = away * STAGGER.kick * struckFeel.recoil * blow;
+    const blow = foeBlow(e);
     const squash = struckFeel.squash * SQUASH_BY_RANK[e.rank] * blow * blow * (REDUCED_MOTION ? REDUCED_SQUASH : 1);
     // a staggered foe tips back from the blow and rights itself as the stagger runs out
     const down = e.stun > 0 && !e.air && e.rank === "minion" && !kind.flies;
@@ -122,7 +114,7 @@ export function drawEnemies(): void {
       : e.air || e.stun > 0
         ? 0
         : away * STAGGER.lean * clamp(e.stagger / STAGGER.leanEase);
-    const at = e.x + tremble + recoil;
+    const at = foeDrawX(e);
     const time = timeTint(e);
     const frozen = FROZEN_TINT_BY_RANK[e.rank];
     const tint =

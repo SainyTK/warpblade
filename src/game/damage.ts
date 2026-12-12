@@ -28,6 +28,7 @@ import { launchEnemy } from "./enemies/airborne";
 import { foeSees } from "./enemies/awareness";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
+import { reelSparks, reelTaken } from "./enemies/reel";
 import { markBonus } from "./enemies/skillStatus";
 import { flinch, staggerFoe } from "./enemies/stagger";
 import { noteHit } from "./heavyShake";
@@ -193,7 +194,8 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     tag = "shatter";
   }
   dmg *= buildDamage() * resonanceTaken(e);
-  dmg = kindOf(e.type).takes?.(e, dmg, !o.dot && isHeroSource(source)) ?? dmg;
+  const loud = !o.dot && isHeroSource(source);
+  dmg = reelTaken(e, dmg, kindOf(e.type).takes?.(e, dmg, loud) ?? dmg, loud);
   const value = Math.max(1, Math.round(dmg));
   recordStageDamage(e, value);
   bossTook(e, value);
@@ -211,7 +213,10 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
   // a skill's own hit is quiet and never drawn big, so a crowd of them does not drown out the hero's own
   const quiet = !fromHero;
   popNumber(e, value, tag, !quiet && (crit || shattering || (back && e.air)), quiet, !!o.heavy || !!o.finisher);
-  if (!o.dot) landHit(e, { look: o.look, crit, heavy: !!o.heavy || !!o.finisher, fromX: o.fromX });
+  if (!o.dot) {
+    landHit(e, { look: o.look, crit, heavy: !!o.heavy || !!o.finisher, fromX: o.fromX });
+    reelSparks(e, o.fromX);
+  }
   if (shattering) shatter(e, shatterShards, source);
   e.vx += (o.kx ?? 0) * (1 - def.weight);
   if (o.spike && e.air) e.vy = ENEMY_AIR.spike;

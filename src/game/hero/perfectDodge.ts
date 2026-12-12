@@ -1,9 +1,11 @@
 import { PERFECT, STAMINA } from "../../constants/combat";
 import { FLOW } from "../../constants/growth";
 import { sfx } from "../../services/audio";
+import type { Enemy } from "../../types/enemy";
 import { addFlow } from "../build/flow";
 import { cue } from "../cue";
 import { createFloorRing } from "../effects/floorRing";
+import { reelFoe } from "../enemies/reel";
 import { feat } from "../feat";
 import { emitSkillEvent } from "../skills/events";
 import { skillValues, withBuild } from "../skills/query";
@@ -16,7 +18,7 @@ import { refundStamina } from "./stamina";
  * kit's own backstep): the feat, Flow stacks, slow motion, a little MP and stamina, the PERFECT cue, and the
  * skills' `perfectDodge` event. The kit keeps its own look and its own extras.
  */
-export function rewardPerfectDodge(): void {
+export function rewardPerfectDodge(blower: Enemy | null): void {
   const h = hero;
   feat({ kind: "perfect" });
   addFlow(FLOW.perfectDodge);
@@ -25,14 +27,15 @@ export function rewardPerfectDodge(): void {
   refundStamina(STAMINA.perfectRefund);
   cue(h.x, h.y - 36, "perfect");
   emitSkillEvent({ type: "perfectDodge", at: h.x });
+  reelFoe(blower);
 }
 
 /** an attack met Kael in the first moments of a dash: the shared reward, and with Mirror Knight's Riposte a primed counter */
-export function perfectDodge(): void {
+export function perfectDodge(blower: Enemy | null): void {
   const h = hero;
   if (h.state !== "dash" || h.st > PERFECT.window || h.perfectUsed) return;
   h.perfectUsed = true;
-  rewardPerfectDodge();
+  rewardPerfectDodge(blower);
   const mirror = skillValues("k_mirror");
   if (mirror.riposte) {
     h.riposte = withBuild("duration", mirror.ripTime);

@@ -18,6 +18,7 @@ const COUNT_STATS: readonly CountStat[] = [
   "chests",
   "flowFulls",
   "falls",
+  "reels",
 ];
 const BEST_STATS: readonly BestStat[] = [
   "wave",
@@ -135,6 +136,9 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       c.perfects++;
       run.perfects++;
       best.runPerfects = raise(best.runPerfects, run.perfects);
+      break;
+    case "reel":
+      c.reels++;
       break;
     case "ultimateLearned":
       c.ultimates++;

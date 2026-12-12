@@ -1,6 +1,7 @@
 import { BOSS_PHASES, ENRAGE_AFTER } from "../../constants/bossFight";
 import type { BossBar, BossCard } from "../../types/bossFight";
 import type { Enemy } from "../../types/enemy";
+import { isReeling } from "../enemies/reel";
 import { bossUntouchable, currentBossFight } from "./fight";
 
 export function bossBarView(e: Enemy): BossBar | null {
@@ -13,6 +14,7 @@ export function bossBarView(e: Enemy): BossBar | null {
     shielded: bossUntouchable(e),
     poise: f.poise.fill,
     broken: f.poise.broken > 0,
+    reeling: isReeling(e),
     enrageIn: f.enraged ? 0 : limit === null ? null : Math.max(0, limit - f.clock),
   };
 }

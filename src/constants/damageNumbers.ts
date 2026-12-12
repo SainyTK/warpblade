@@ -46,6 +46,7 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   broken: "GUARD BROKEN",
   noMp: "NO MP",
   notReady: "NOT READY",
+  reel: "REELING",
 };
 /** how far above a number its word sits */
 export const WORD_LIFT = 7;

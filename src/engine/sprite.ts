@@ -423,6 +423,7 @@ export function blitRing(
   flip: boolean,
   width: number,
   col: (ix: number, iy: number) => Color,
+  a = 1,
 ): void {
   const k = Math.max(1, Math.round(RES / s.res));
   const step = RES / k;
@@ -440,6 +441,6 @@ export function blitRing(
       if (filled(i, j) || !near(i, j)) continue;
       const ix = flip ? bx + (s.ox - i) * k : bx + (i - s.ox) * k;
       const iy = by + (j - s.oy) * k;
-      for (let v = 0; v < k; v++) for (let u = 0; u < k; u++) putImage(ix + u, iy + v, col(ix + u, iy + v));
+      for (let v = 0; v < k; v++) for (let u = 0; u < k; u++) putImage(ix + u, iy + v, col(ix + u, iy + v), a);
     }
 }
