@@ -1,3 +1,4 @@
+import { HERO_MOVE } from "../../../../constants/combat";
 import { GROUND } from "../../../../constants/stage";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { foeSees } from "../../../../game/enemies/awareness";
@@ -98,11 +99,24 @@ const strikeBox = (e: Enemy): Box => reachBox(e, MARSHAL.strikeFar);
 
 const threatBox = (e: Enemy): Box => reachBox(e, MARSHAL.strikeFar + MARSHAL.threatWiden);
 
+function answerBox(e: Enemy): Box {
+  const [left, top, right, bottom] = threatBox(e);
+  return [
+    left - MARSHAL.answerReach,
+    top - HERO_MOVE.jumpRise - HERO_MOVE.doubleJumpRise,
+    right + MARSHAL.answerReach,
+    bottom,
+  ];
+}
+
+const answers = (e: Enemy): boolean =>
+  boxHit(threatBox(e), heroBox()) || (heroEvading() && boxHit(answerBox(e), heroBox()));
+
 function watchAnswer(e: Enemy): void {
   const memory = marshalMemory(e);
   if (memory.answered) return;
   eachStanding(() => {
-    if (heroEvading() || boxHit(threatBox(e), heroBox())) memory.answered = true;
+    if (answers(e)) memory.answered = true;
   });
 }
 
