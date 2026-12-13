@@ -1,3 +1,4 @@
+import { asNoFoe } from "../foeFx";
 import { defense } from "./defense";
 
 const hazard = () => defense?.stage.hazard;
@@ -7,7 +8,7 @@ export function resetStageHazard(): void {
 }
 
 export function updateStageHazard(dt: number): void {
-  hazard()?.update(dt);
+  asNoFoe(() => hazard()?.update(dt));
 }
 
 export function drawStageHazardBack(cameraX: number, t: number): void {

@@ -1,7 +1,7 @@
 import { HERO_GUARD } from "../constants/combat";
 import type { Enemy } from "../types/enemy";
 import { enemyCenter } from "./enemies/enemy";
-import { actingFoe } from "./foeFx";
+import { actingFoe, noFoeActing } from "./foeFx";
 import { game } from "./state";
 
 export function attackerAt(fromX: number): Enemy | null {
@@ -19,6 +19,7 @@ export function attackerAt(fromX: number): Enemy | null {
 }
 
 export function bigFoeBlowing(fromX: number): Enemy | null {
+  if (noFoeActing()) return null;
   const foe = actingFoe() ?? attackerAt(fromX);
   return foe && foe.rank !== "minion" ? foe : null;
 }

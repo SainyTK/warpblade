@@ -168,7 +168,7 @@ Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
 It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 5.1, take 20 hits.
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at 0.4 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
+While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
 
 Fronts (`FRONTS`):
 
@@ -308,7 +308,8 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
   Its current move is not cut and it gets no knockback or stun.
   A reel is never extended, and the same foe cannot reel again for 3 s after one ends, so it is open at most 2 s in every 5 s.
   The bonus never stacks on a foe's own punish window: when its own `takes` already returns more than the damage before it (the Bramble Tusk's tangle, the Forge Marshal's stuck maul), that result is kept as it is; a guarded or armoured phase that takes 0.4 takes 0.6 while reeling.
-  The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a blow with no acting foe falls back to the nearest foe when that is a mini boss or boss.
+  The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a boss fight's combo and signature casts belong to the boss that cast them, wherever they land.
+  Stage hazards and effects no foe owns run with no acting foe and report no blower (`asNoFoe`); only foe code that runs outside a foe's step falls back to the nearest foe within 44 px when that is a mini boss or boss.
   Hazards, minions, elites and the crystal never make anything reel, and The Unblinking never reels.
   In a co-op room any seat's parry or perfect dodge starts it and every seat's hits get the bonus.
   A reeling foe shows REELING over it and a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
