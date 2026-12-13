@@ -47,7 +47,15 @@ function drawMotes(e: Enemy, age: number): void {
     if (moteAge >= L.mote.life) break;
     const x = left + grain(e.seed * 17 + k, 3) * (right - left);
     const y = top + grain(k, e.seed * 29 + 5) * half - moteAge * L.mote.rise;
-    px(x, y, rampAt(SPARKS.hot, moteAge / L.mote.life));
+    drawMote(x, y, rampAt(SPARKS.hot, moteAge / L.mote.life));
+  }
+}
+
+function drawMote(x: number, y: number, c: Color): void {
+  for (let dy = 0; dy < L.mote.size; dy++) {
+    for (let dx = 0; dx < L.mote.size; dx++) {
+      px(x + dx, y + dy, c);
+    }
   }
 }
 
