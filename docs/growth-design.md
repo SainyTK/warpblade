@@ -168,7 +168,7 @@ Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
 It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 5.1, take 20 hits.
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at 0.4 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
+While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
 
 Fronts (`FRONTS`):
 
@@ -308,7 +308,8 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
   Its current move is not cut and it gets no knockback or stun.
   A reel is never extended, and the same foe cannot reel again for 3 s after one ends, so it is open at most 2 s in every 5 s.
   The bonus never stacks on a foe's own punish window: when its own `takes` already returns more than the damage before it (the Bramble Tusk's tangle, the Forge Marshal's stuck maul), that result is kept as it is; a guarded or armoured phase that takes 0.4 takes 0.6 while reeling.
-  The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a blow with no acting foe falls back to the nearest foe when that is a mini boss or boss.
+  The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a boss fight's combo and signature casts belong to the boss that cast them, wherever they land.
+  Stage hazards and effects no foe owns run with no acting foe and report no blower (`asNoFoe`); only foe code that runs outside a foe's step falls back to the nearest foe within 44 px when that is a mini boss or boss.
   Hazards, minions, elites and the crystal never make anything reel, and The Unblinking never reels.
   In a co-op room any seat's parry or perfect dodge starts it and every seat's hits get the bonus.
   A reeling foe shows REELING over it and a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
@@ -422,6 +423,24 @@ Measured on 29 November 2026 with the playtest harness, one run each, with a sce
 
 Before the mini boss moved to 30% (1:30), every bot lost the crystal during the mini boss fight.
 The concave band had put the crowd toughness peak (level 55) on top of it.
+
+### Tuning record (big fight pace, 14 December 2026)
+
+`BIG_FIGHT_PACE` moved from 0.4 to 0.3 in 0.20.1 so a hero who duels the mini boss or boss loses fewer seconds of it to the field.
+In 0.20.0 the crystal fell 34.6 to 35.3 s into the Forge Marshal fight and 38.9 to 40.4 s into the Rift Marshal fight for Kael and Brynn on both bots, against designed kill times of 102.4 and 128 s.
+Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires, skilled and mash bots), on 0.20.0 and on the 0.20.1 branch:
+
+| Fight | 0.20.0 | 0.20.1 |
+| --- | --- | --- |
+| Forge Marshal, Kael and Brynn | shattered at 34.6 to 35.3 s | shattered at 36.2 to 37.3 s |
+| Forge Marshal, Cerise | cleared in 18.8 and 24.6 s | cleared in 19 and 25 s |
+| Rift Marshal, Kael | shattered at 38.9 and 40.4 s | shattered at 45.1 and 45.4 s |
+| Rift Marshal, Brynn | shattered at 39.7 and 40 s | skilled cleared in 49.9 s with 8% of the crystal left; mash shattered at 46.8 s with 16% of his HP removed |
+| Rift Marshal, Cerise | cleared with 73% and 75% of the crystal left | cleared with 97% and 100% left |
+| Stage bosses | every run shattered | every run shattered |
+
+Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
+The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
 
 ## Experience and picks
 

@@ -1,0 +1,134 @@
+{
+  "version": "0.20.1",
+  "kind": "small",
+  "date": "2026-12-14",
+  "title": "Room to Duel",
+  "tagline": "Fewer field foes come while a mini boss or boss stands, and parrying or perfect-dodging a boss's pillars, spikes or ring now makes him reel wherever they land. The Reeling motes are bigger, and the level-up subtitle no longer leaves one word on its own on small phones.",
+  "intro": "0.20.0 gave you Reeling, a reward for answering a big foe's blow. Two things got in its way. The biggest blows, the bosses' signatures, only counted when the boss happened to stand right next to where they landed. And the crystal often fell about 35 to 40 seconds into a mini boss fight, long before a duel could play out. This patch fixes the first and eases the second, so the fight against the big foe stays the main event.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "stages",
+      "entries": [
+        {
+          "name": "Field packs during mini boss and boss fights",
+          "tag": "adjusted",
+          "summary": "While a mini boss or the stage boss stands, field packs come less often, so you have more time to duel it before the crystal falls.",
+          "context": "The Forge Marshal and the Rift Marshal are built as long duels, and Reeling, the stuck maul and the tangle all reward staying in them. In 0.20.0 the crystal fell about 35 s into the Forge Marshal fight and about 40 s into the Rift Marshal fight for Kael and Brynn, whatever the hero did. Fewer packs during big foe fights keeps the duel in front without touching the swarm or the crystal itself.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Pace of field packs while a mini boss or boss stands",
+              "before": "0.4 of the usual pace",
+              "after": "0.3 of the usual pace"
+            },
+            {
+              "kind": "note",
+              "text": "Experience still comes with the clock, so each slower pack carries more of it. In our test runs heroes still reached level 12 at the mini boss call and level 22 at the boss call, as before. Fewer foes during these fights means a little less gold from them."
+            },
+            {
+              "kind": "note",
+              "text": "In our test runs Kael and Brynn now hold the Rift Marshal fight for about 45 s, up from about 40 s, and Brynn cleared it once where before the crystal always fell. Cerise now clears it with 97 to 100 percent of the crystal left, up from 73 to 75 percent."
+            },
+            {
+              "kind": "note",
+              "text": "The Forge Marshal fight gains only about 2 s for Kael and Brynn in the same runs, since most of the crystal damage there comes from foes already on the field when he arrives. We are watching it."
+            },
+            {
+              "kind": "note",
+              "text": "An elite still does not slow the packs. The rift swarm at 3:30, the limits on foes alive at once, the crystal's HP, and every mini boss's and boss's HP are unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Reeling motes",
+          "tag": "adjusted",
+          "summary": "The gold motes that rise off a reeling foe are now twice as large, so you can see the window is still open on a phone.",
+          "context": "The REELING word fades early, and the motes are the one part of the look that keeps moving for the whole 2 seconds. They shipped at 1 art pixel and were close to invisible at phone size.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Size of each gold mote",
+              "before": "1 by 1 art pixel",
+              "after": "2 by 2 art pixels"
+            },
+            {
+              "kind": "note",
+              "text": "They keep their colours, rise at the same speed, and appear just as often. The outline, ring, flash, REELING word and gold stagger bar look as before."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Reeling from boss signatures and combo attacks",
+          "tag": "fix",
+          "summary": "Parry or perfect-dodge a boss's signature or combo attack, such as the Forge Marshal's pillars of light or the Rift Marshal's spikes and ring, and he reels wherever it lands.",
+          "context": "0.20.0 shipped this as a known issue. These attacks did not count as the boss's own blow, so they only made him reel when he stood within 44 px of where they struck, and the pillars usually land much further away. A stage hazard landing next to a big foe could also make that foe reel, which was never meant to happen.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Parrying or perfect-dodging a boss's signature or combo attack",
+              "before": "He reels only if he stands within 44 px of where it struck",
+              "after": "He reels wherever it lands"
+            },
+            {
+              "kind": "stat",
+              "label": "Parrying a stage hazard, such as a Cinder Foundry lava vent, beside a mini boss or boss",
+              "before": "Could make that foe reel",
+              "after": "Never makes anything reel"
+            },
+            {
+              "kind": "note",
+              "text": "Reeling itself is unchanged: 2 s, 1.5 times damage from your own hits, the stagger bar filling twice as fast, his next attack 0.6 s later, and 3 s before he can reel again. Minions still stagger from a parry, and The Unblinking never reels."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the Forge Marshal's pillars land right beside you, and one that lands just behind you gets past your guard, so face the side it falls on. A field foe's hit during the pillar warning also breaks the parry, so clear the foes near you first."
+            }
+          ]
+        },
+        {
+          "name": "Level-up subtitle on small phones",
+          "tag": "fix",
+          "summary": "On small phones held sideways, 'Choose one. N more picks after this.' now fits on one line, with clear space above the cards.",
+          "context": "The level-up dialog is the screen you see most often in a run. At 568 by 320 and 640 by 360 the line wrapped and left 'this.' alone on a second line, almost touching the cards, which looked broken.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Subtitle at 568 by 320 and 640 by 360",
+              "before": "Two lines with 'this.' alone, 6 px above the cards",
+              "after": "One line, 9 to 10 px above the cards"
+            },
+            {
+              "kind": "stat",
+              "label": "Widest the subtitle can be on small landscape screens",
+              "before": "180 px",
+              "after": "240 px"
+            },
+            {
+              "kind": "note",
+              "text": "If a longer line ever needs two rows, it now splits into two even halves. Larger phones and desktop windows look as before."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "level-up-subtitle-640x360.png",
+            "alt": "Kael's Upgrade Skills dialog on a 640 by 360 landscape phone. The line 'Choose one. 3 more picks after this.' fits on one row under the title, with clear space above the three skill cards: Forge Flare, Mirror Knight and Crystal Aegis.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

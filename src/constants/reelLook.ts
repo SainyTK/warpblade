@@ -14,7 +14,7 @@ export const REEL_LOOK = {
   closing: 0.4,
   closingBlink: 10,
   fade: 0.15,
-  mote: { every: 0.12, life: 0.5, rise: 20 },
+  mote: { every: 0.12, life: 0.5, rise: 20, size: 2 },
   outline: [SPARKS.hot[1], SPARKS.hot[0]],
   ringRamp: [SPARKS.hot[0], SPARKS.hot[1], SPARKS.hot[2]],
 } as const;

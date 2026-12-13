@@ -16,6 +16,7 @@ import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { reelPoise } from "../enemies/reel";
+import { asFoe } from "../foeFx";
 import { game, rng } from "../state";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
 import { burst, callAdds, deflect, finaleFlash, roar, shiftBlast, telegraph } from "./moments";
@@ -132,7 +133,7 @@ function press(f: BossFight, boss: Enemy, dt: number): void {
   if (!combo) return;
   const entered = boss.state !== f.last && combo.states.includes(boss.state);
   const chance = f.phase > 1 ? combo.chance : combo.chance * BOSS_HASTE.calmCombo;
-  if (entered && boss.stun <= 0 && rng.chance(chance)) combo.cast(boss);
+  if (entered && boss.stun <= 0 && rng.chance(chance)) asFoe(() => combo.cast(boss), boss);
   f.last = boss.state;
 }
 
@@ -149,7 +150,7 @@ function sign(f: BossFight, boss: Enemy, dt: number): void {
   if (f.charging > 0) {
     f.charging -= dt;
     if (f.charging > 0) return;
-    signature.cast(boss, f.signatures++);
+    asFoe(() => signature.cast(boss, f.signatures++), boss);
     const every = signature.every[f.phase > 1 ? 1 : 0];
     f.signatureIn = f.phase >= 3 || f.enraged ? every / BOSS_FRENZY.haste : every;
     return;
