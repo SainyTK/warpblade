@@ -77,7 +77,7 @@ export const WAVE_JITTER = { least: 0.6, most: 1.4 } as const;
 export const SURGING_SIDE_SHARE = 0.6;
 
 /** while a mini boss or the boss stands, packs come at this share of the clock's rate */
-export const BIG_FIGHT_PACE = 0.4;
+export const BIG_FIGHT_PACE = 0.3;
 
 export const SIDE_WARNING_SECONDS = 4;
 
