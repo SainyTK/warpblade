@@ -605,8 +605,9 @@
     font-size: 18px;
   }
   .level-up-sub {
-    max-width: 180px;
+    max-width: 240px;
     font-size: 11px;
+    text-wrap: balance;
   }
   .level-up-build .build-row {
     gap: 2px;
