@@ -79,6 +79,8 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     halt: 0,
     pinned: 0,
     blind: 0,
+    reel: 0,
+    reelLock: 0,
     ax: 0,
     ay: 0,
     n: 0,

@@ -541,6 +541,14 @@ body[data-hud="outside"] .crystal-watch {
   box-shadow: none;
   transition: none;
 }
+.boss .poise.reeling {
+  border-color: var(--reel);
+  box-shadow: 0 0 6px var(--reel);
+}
+.boss .poise.reeling .fill {
+  background: var(--reel);
+  box-shadow: inset 0 1px 0 var(--reel-glint);
+}
 .boss .poise.broken .fill {
   background: var(--text);
   animation: boss-shield 200ms steps(2) infinite;

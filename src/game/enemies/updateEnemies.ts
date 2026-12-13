@@ -9,6 +9,7 @@ import { fieldPace } from "../timeFields";
 import { updateAirborne } from "./airborne";
 import { enemyCenter } from "./enemy";
 import { kindOf } from "./kinds";
+import { tickReel } from "./reel";
 import { separateFoes } from "./separate";
 import { updateStagger } from "./stagger";
 import { updateStatus } from "./status";
@@ -37,6 +38,7 @@ function updateStunned(e: Enemy, dt: number): boolean {
 function updateEnemy(e: Enemy, dt: number): void {
   const room = coop();
   room?.nearest(e.x, e.y);
+  tickReel(e, dt);
   const status = updateStatus(e, dt);
   if (e.hp <= 0 || bossHeld(e)) return;
   room?.nearest(e.x, e.y);
@@ -49,7 +51,7 @@ function updateEnemy(e: Enemy, dt: number): void {
   const heldAt = e.x;
   actOnFoe(e, () => {
     e.cd -= sdt * attackPace(e);
-    asFoe(() => kindOf(e.type).update(e, sdt, ts));
+    asFoe(() => kindOf(e.type).update(e, sdt, ts), e);
   });
   if (e.pinned > 0) {
     e.x = heldAt;

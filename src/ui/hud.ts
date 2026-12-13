@@ -128,6 +128,7 @@ export function updateHud(): void {
     bar?.shielded,
     bar ? Math.round(bar.poise * 40) : -1,
     bar?.broken,
+    bar?.reeling,
     bar?.enrageIn === null || bar?.enrageIn === undefined ? -1 : Math.ceil(bar.enrageIn),
     game.banner.text,
     game.banner.time > 0,
@@ -157,6 +158,7 @@ export function updateHud(): void {
   boss.classList.toggle("frenzied", (bar?.phase ?? 1) > 2 || bar?.enrageIn === 0);
   bossPoise.hidden = !bar;
   bossPoise.classList.toggle("broken", !!bar?.broken);
+  bossPoise.classList.toggle("reeling", !!bar?.reeling);
   bossPoiseFill.style.width = `${(bar?.poise ?? 0) * 100}%`;
   bossEnrage.textContent = enrageText(bar?.enrageIn ?? null);
   boss.classList.toggle("shielded", !!bar?.shielded);

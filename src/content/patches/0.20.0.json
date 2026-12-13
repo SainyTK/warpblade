@@ -1,0 +1,243 @@
+{
+  "version": "0.20.0",
+  "kind": "big",
+  "date": "2026-12-13",
+  "title": "Turn the Blow",
+  "tagline": "Parry a mini boss's or boss's blow, or perfect-dodge through it, and it reels for 2 seconds. A reeling foe takes 1.5 times the damage from your own hits and its stagger bar fills twice as fast.",
+  "intro": "Until tonight, a parried minion staggered, but a parried mini boss or boss only flashed for a tenth of a second, and a perfect dodge did nothing to the foe at all. A careful player beat a big foe no faster than one who stood and swung. Reeling changes that for every mini boss and boss in the game, for all nine heroes, on the buttons you already use. Read the blow, answer it with a parry or a perfect dodge, and you get a short window to hit hard. A new achievement, Off Balance, gives you a reason to practise it.",
+  "highlights": [
+    {
+      "title": "Reeling",
+      "text": "Perfect-dodge or parry a big foe's blow and REELING pops over it while a gold outline pulses around its body. For 2 seconds your own blows, abilities and ultimate hit it 1.5 times as hard, and its next attack waits. The outline blinks faster when the window is about to close.",
+      "media": {
+        "kind": "video",
+        "file": "reeling-forge-marshal.mp4",
+        "poster": "reeling-forge-marshal.png",
+        "alt": "In the Cinder Foundry, Kael steps up to the Forge Marshal as the boss title fades. The Marshal winds up a Shield Bash and Kael dashes through it at the last moment. PERFECT and REELING pop above the Marshal and a gold ring pulses around him. Kael lands a string of slashes with big crits of 608 and 630, the Marshal staggers, and the gold outline fades.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Parry to open them up",
+      "text": "A parry with K, or the Guard button on touch, works the same way. Every hero's parry counts, from Cerise's rapier to Brynn's greatsword.",
+      "media": {
+        "kind": "image",
+        "file": "reeling-rift-marshal-parry.png",
+        "alt": "In Veil Spires, Cerise has just parried a cut from the Rift Marshal. PARRY shows above her, and REELING shows above the Rift Marshal, who stands outlined in gold inside a gold ring.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "A gold stagger bar",
+      "text": "While a boss reels, its stagger bar on the boss bar turns gold and fills twice as fast from your hits, so a stagger break and its stun come much sooner.",
+      "media": {
+        "kind": "image",
+        "file": "reeling-oakheart-boss-bar.png",
+        "alt": "In the Sunlit Ruins, Brynn has parried Oakheart's branch sweep. REELING shows above the old oak, which glows with a gold outline and ring, and PARRY shows above Brynn. At the bottom of the screen, Oakheart's boss bar has its stagger bar in gold.",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "Made for phones too",
+      "text": "The Guard and Dodge buttons start a reel on touch, and the outline keeps a dark edge so it reads against lava, fire and rift light.",
+      "media": {
+        "kind": "image",
+        "file": "reeling-phone.png",
+        "alt": "A phone-sized landscape screen of the Cinder Foundry with the touch controller showing: the stick on the left and the action buttons on the right. Kael slashes at the Forge Marshal after a perfect dodge. The Marshal reels inside a bright gold and orange ring that stands out against the lava, with PERFECT and REELING above him.",
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "title": "Off Balance",
+      "text": "A new achievement in the Skill group: make a mini boss or boss reel 10 times for 40 coins.",
+      "media": {
+        "kind": "image",
+        "file": "off-balance-achievement.png",
+        "alt": "The Achievements page open at the Skill group. Off Balance, 'Make a mini boss or boss reel 10 times.', worth 40 gold, has a gold progress bar at 4 of 10. Untouchable sits above it at 11 of 25.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Reeling",
+          "tag": "new",
+          "summary": "Parry or perfect-dodge a mini boss's or boss's blow and it reels for 2 seconds, open to heavier hits and a faster stagger.",
+          "context": "Big fights should reward the player who reads a blow and answers it. Minions already stagger from a parry, and the Bramble Tusk and the Forge Marshal have their own punish windows; now every mini boss and boss answers good play.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Parrying a mini boss's or boss's blow",
+              "before": "It flashes for 0.1 s",
+              "after": "It reels for 2 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Perfect-dodging a mini boss's or boss's blow",
+              "before": "Nothing happens to it",
+              "after": "It reels for 2 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage it takes from your blows, abilities and ultimate while it reels",
+              "before": "1 times",
+              "after": "1.5 times"
+            },
+            {
+              "kind": "stat",
+              "label": "Stagger bar fill from your hits while it reels",
+              "before": "1 times",
+              "after": "2 times"
+            },
+            {
+              "kind": "stat",
+              "label": "Its next attack",
+              "before": "On its own timing",
+              "after": "Waits at least 0.6 s"
+            },
+            {
+              "kind": "note",
+              "text": "A reel is never extended by a second parry or perfect dodge, and the same foe cannot reel again for 3 s after one ends, so it is open for at most 2 s in every 5 s."
+            },
+            {
+              "kind": "note",
+              "text": "Reeling never stacks on a foe's own punish window. The Bramble Tusk's tangle and the Forge Marshal's stuck maul keep their 1.75 times bonus as before. A guarded or armoured phase that takes 0.4 times takes 0.6 times while it reels."
+            },
+            {
+              "kind": "note",
+              "text": "Damage over time, skill procs and Resonance get no bonus."
+            },
+            {
+              "kind": "note",
+              "text": "The foe's current move is not cut, and it gets no knockback or stun. Its phases, signatures and enrage run as before."
+            },
+            {
+              "kind": "note",
+              "text": "A reeling foe shows REELING above it and a pulsing gold outline that blinks in its last 0.4 s, with a ring of sparks when the reel starts and extra gold sparks on each of your hits. While a boss reels, its stagger bar turns gold."
+            },
+            {
+              "kind": "note",
+              "text": "No new button: K or the Guard button to parry, L or Shift or the Dodge button to dash through a blow. It works for all nine heroes in solo stages and co-op rooms."
+            },
+            {
+              "kind": "note",
+              "text": "In a co-op room any player's parry or perfect dodge starts the reel, and every player's hits get the bonus."
+            },
+            {
+              "kind": "note",
+              "text": "Minions still stagger from a parry as before and never reel. The Unblinking never reels."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: a signature move that lands away from the foe, such as its pillars of light, does not make it reel yet."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "reeling-forge-marshal.mp4",
+            "poster": "reeling-forge-marshal.png",
+            "alt": "In the Cinder Foundry, Kael steps up to the Forge Marshal as the boss title fades. The Marshal winds up a Shield Bash and Kael dashes through it at the last moment. PERFECT and REELING pop above the Marshal and a gold ring pulses around him. Kael lands a string of slashes with big crits of 608 and 630, the Marshal staggers, and the gold outline fades.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Off Balance",
+          "tag": "new",
+          "summary": "A new achievement for making big foes reel ten times.",
+          "context": "Reeling is a skill to learn, so it gets a goal of its own, next to Untouchable in the Skill group. Older saves start the count at 0 and keep their coins, purchases and options.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Off Balance",
+              "before": "None",
+              "after": "Make a mini boss or boss reel 10 times: 40 coins"
+            },
+            {
+              "kind": "stat",
+              "label": "Achievements",
+              "before": "44, paying 3,090 coins",
+              "after": "45, paying 3,130 coins"
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "off-balance-achievement.png",
+            "alt": "The Achievements page open at the Skill group. Off Balance, 'Make a mini boss or boss reel 10 times.', worth 40 gold, has a gold progress bar at 4 of 10. Untouchable sits above it at 11 of 25.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Cue words",
+          "tag": "adjusted",
+          "summary": "PERFECT, PARRY, REELING and the other cue words now rise above fresh damage numbers instead of landing on top of them.",
+          "context": "A parry that starts a reel shows two words at once, and in a busy fight they ran into the damage numbers. Cue words now find a free spot the way damage numbers already do.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Where a cue word appears",
+              "before": "At its own spot, even over fresh numbers",
+              "after": "At its own spot, or stacked just above any fresh number there"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Forge Marshal: answering the Anvil Fall",
+          "tag": "fix",
+          "summary": "A dodge or jump earns the stuck maul only when it happens near the slam.",
+          "context": "Since 0.19.2 the maul sticks only when a hero answered the slam, but a dodge or jump anywhere on the field counted. A teammate far away, or a solo hero dodging a minion across the stage, could earn the window for a hero who stood still.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "A dodge or jump that answers the slam",
+              "before": "Anywhere on the field",
+              "after": "Within 64 px of the slam's reach on either side"
+            },
+            {
+              "kind": "note",
+              "text": "A hero standing inside the slam's reach (4 to 42 px in front) still counts as before. The stuck time and its 1.75 times bonus are unchanged."
+            }
+          ]
+        },
+        {
+          "name": "Rift Marshal notes in the design docs",
+          "tag": "fix",
+          "summary": "The growth design notes now say correctly when the Rift Marshal's free window between rings matters.",
+          "context": "The notes said the 1.5 s free window from 0.19.2 shows once he is frenzied in phase 3 or enraged. Our tests found that phase 3 already spaced his rings 4.55 s apart, so the window only changes his enraged phase 2.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "When the free window changes his rhythm",
+              "before": "Phase 3 or enraged",
+              "after": "Enraged phase 2"
+            },
+            {
+              "kind": "note",
+              "text": "The fight itself is unchanged."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

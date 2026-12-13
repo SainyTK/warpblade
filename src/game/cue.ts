@@ -1,11 +1,12 @@
 import type { CueWord } from "../types/game";
+import { freeY } from "./numbers";
 import { game } from "./state";
 
 /** a word that pops at a point without a number: an evade, a perfect dodge */
 export function cue(x: number, y: number, word: CueWord): void {
   game.numbers.push({
     x,
-    y,
+    y: freeY({ x, value: 0, tag: word, big: false, quiet: false, punch: 0 }, y),
     vy: -40,
     value: 0,
     tag: word,

@@ -19,6 +19,7 @@ import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbie
 import { drawCoins } from "./drawCoins";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
 import { drawNumbers } from "./drawNumbers";
+import { drawReels } from "./drawReels";
 import { drawShadows } from "./drawShadows";
 import { drawShards } from "./drawShards";
 import { drawXpOrbs } from "./drawXpOrbs";
@@ -72,6 +73,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   particles.draw("front");
   lights.draw();
   endHeroLayer();
+  drawReels();
   eachHero(() => hero.sword?.draw());
   drawPickups();
   drawCoins();

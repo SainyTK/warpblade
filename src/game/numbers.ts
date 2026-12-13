@@ -77,7 +77,7 @@ function numberRect(n: NumberShape, y: number): [number, number, number, number]
 }
 
 /** the lowest height from `y` up where a new number overlaps none of the fresh ones, so a crowd of hits stacks */
-function freeY(n: NumberShape, y: number): number {
+export function freeY(n: NumberShape, y: number): number {
   const fresh = game.numbers.filter((o) => o.age < N.stackFresh).map((o) => numberRect(o, o.y));
   for (let i = 0; i < N.stackTries; i++, y -= N.stackStep) {
     const [l, t, r, b] = numberRect(n, y);

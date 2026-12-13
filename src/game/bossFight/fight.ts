@@ -15,6 +15,7 @@ import type { Enemy, EnemyState } from "../../types/enemy";
 import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
+import { reelPoise } from "../enemies/reel";
 import { game, rng } from "../state";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
 import { burst, callAdds, deflect, finaleFlash, roar, shiftBlast, telegraph } from "./moments";
@@ -253,7 +254,7 @@ export function bossDeflects(e: Enemy): boolean {
 
 export function bossTook(e: Enemy, amount: number): void {
   if (fight?.boss !== e || fight.moment !== "fight") return;
-  fight.poise.taken += amount;
+  fight.poise.taken += amount * reelPoise(e);
 }
 
 export const bossFightSettled = (): boolean => !fight || fight.moment === "over";

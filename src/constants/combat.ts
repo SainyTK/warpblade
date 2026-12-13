@@ -196,6 +196,14 @@ export const HERO_GUARD = {
   walk: 0,
 } as const;
 
+export const REELING = {
+  duration: 2,
+  taken: 1.5,
+  poise: 2,
+  reel: 0.6,
+  lockout: 3,
+} as const;
+
 /** the shared guard clip's segments, in seconds: the raise, the held loop, a block's jolt and a parry's snap */
 export const GUARD_TIMES = {
   loopFrom: 0.05,

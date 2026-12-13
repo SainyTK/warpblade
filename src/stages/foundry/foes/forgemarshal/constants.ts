@@ -13,6 +13,7 @@ export const MARSHAL = {
   strikeFar: 34,
   strikeHeight: 20,
   threatWiden: 8,
+  answerReach: 64,
   lift: 0.6,
   relift: 0.35,
   stuck: 2.4,

@@ -13,6 +13,7 @@ import { emitSkillEvent } from "../game/skills/events";
 import { hero, ponytail, progress, scarf } from "../game/state";
 import { dust } from "../game/world";
 import type { Fighter, Recharge, Session } from "../types/drill";
+import type { Enemy } from "../types/enemy";
 import type { HeroState } from "../types/hero";
 import { sampleKeys } from "../utils/sampleKeys";
 import { DEFENSE } from "./constants";
@@ -139,8 +140,8 @@ export function defendWithDrill(): void {
   defend(session, h.face === 1 ? -1 : 1);
 }
 
-export function dodgeWithDrill(): boolean {
-  return session ? perfectDrillDodge(session.fighter) : false;
+export function dodgeWithDrill(blower: Enemy | null): boolean {
+  return session ? perfectDrillDodge(session.fighter, blower) : false;
 }
 
 export function hurtDrill(fromX: number): void {

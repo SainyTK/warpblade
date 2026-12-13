@@ -4,11 +4,12 @@ import { SPARKS } from "../../constants/palette";
 import { defendWithDrill, drillParries, drillSession, usesDrill } from "../../drill";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
+import { attackerAt } from "../blower";
 import { addFlow } from "../build/flow";
 import { cue } from "../cue";
 import { createFloorRing } from "../effects/floorRing";
 import { createImpact } from "../effects/impact";
-import { enemyCenter } from "../enemies/enemy";
+import { reelFoe } from "../enemies/reel";
 import { staggerFoe } from "../enemies/stagger";
 import { feat } from "../feat";
 import { isHeld } from "../input";
@@ -102,21 +103,6 @@ function noteBlocked(foe: Enemy | null): void {
   if (foe) guard.blocked = [...guard.blocked.filter((b) => b.foe !== foe), { foe, left: HERO_GUARD.blockGap }];
 }
 
-/** the living foe nearest where the blow came from, close enough to have thrown it */
-function attackerAt(fromX: number): Enemy | null {
-  let best: Enemy | null = null;
-  let bestGap: number = HERO_GUARD.attackerReach;
-  for (const e of game.enemies) {
-    if (e.hp <= 0) continue;
-    const gap = Math.abs(enemyCenter(e)[0] - fromX);
-    if (gap < bestGap) {
-      best = e;
-      bestGap = gap;
-    }
-  }
-  return best;
-}
-
 /**
  * Out of stamina the blow breaks through: the bar flashes and the blow lands as if the hero stood open. The guard
  * stays down until K is pressed again.
@@ -154,7 +140,7 @@ function block(dmg: number, fromX: number, foe: Enemy | null): boolean {
 }
 
 /** a blow met in the parry window: nothing taken, the attacker reels, a beat of slow motion, then the hero's own reward */
-function parry(fromX: number, foe: Enemy | null): void {
+function parry(fromX: number, foe: Enemy | null, blower: Enemy | null): void {
   const h = hero;
   noteBlocked(foe);
   if (foe) {
@@ -177,13 +163,14 @@ function parry(fromX: number, foe: Enemy | null): void {
   sfx.parry();
   emitSkillEvent({ type: "parry", fromX });
   kit().guard.parried(fromX, foe);
+  reelFoe(blower);
 }
 
 /**
  * A blow on the guard: from the front it is parried in the opening moment and blocked after; from behind it lands. A
  * blow the hero could not have been hurt by, and a second blow of the touch just blocked, stop for nothing.
  */
-export function guardTakes(dmg: number, fromX: number): boolean {
+export function guardTakes(dmg: number, fromX: number, blower: Enemy | null): boolean {
   const h = hero;
   if (guard.shield > 0) return true;
   const drill = usesDrill() ? drillSession() : undefined;
@@ -199,7 +186,7 @@ export function guardTakes(dmg: number, fromX: number): boolean {
       }
       defendWithDrill();
     }
-    parry(fromX, foe);
+    parry(fromX, foe, blower);
     return true;
   }
   const blocked = block(dmg, fromX, foe);

@@ -163,6 +163,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     reward: 40,
   },
   {
+    id: "reel-10",
+    name: "Off Balance",
+    text: "Make a mini boss or boss reel 10 times.",
+    group: "Skill",
+    goal: { kind: "count", stat: "reels", need: 10 },
+    reward: 40,
+  },
+  {
     id: "ultimate",
     name: "Final Art",
     text: "Take an ultimate skill.",
