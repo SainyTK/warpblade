@@ -424,6 +424,24 @@ Measured on 29 November 2026 with the playtest harness, one run each, with a sce
 Before the mini boss moved to 30% (1:30), every bot lost the crystal during the mini boss fight.
 The concave band had put the crowd toughness peak (level 55) on top of it.
 
+### Tuning record (big fight pace, 14 December 2026)
+
+`BIG_FIGHT_PACE` moved from 0.4 to 0.3 in 0.20.1 so a hero who duels the mini boss or boss loses fewer seconds of it to the field.
+In 0.20.0 the crystal fell 34.6 to 35.3 s into the Forge Marshal fight and 38.9 to 40.4 s into the Rift Marshal fight for Kael and Brynn on both bots, against designed kill times of 102.4 and 128 s.
+Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires, skilled and mash bots), on 0.20.0 and on the 0.20.1 branch:
+
+| Fight | 0.20.0 | 0.20.1 |
+| --- | --- | --- |
+| Forge Marshal, Kael and Brynn | shattered at 34.6 to 35.3 s | shattered at 36.2 to 37.3 s |
+| Forge Marshal, Cerise | cleared in 18.8 and 24.6 s | cleared in 19 and 25 s |
+| Rift Marshal, Kael | shattered at 38.9 and 40.4 s | shattered at 45.1 and 45.4 s |
+| Rift Marshal, Brynn | shattered at 39.7 and 40 s | skilled cleared in 49.9 s with 8% of the crystal left; mash shattered at 46.8 s with 16% of his HP removed |
+| Rift Marshal, Cerise | cleared with 73% and 75% of the crystal left | cleared with 97% and 100% left |
+| Stage bosses | every run shattered | every run shattered |
+
+Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
+The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
+
 ## Experience and picks
 
 - In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
