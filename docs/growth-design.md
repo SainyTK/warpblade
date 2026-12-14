@@ -147,8 +147,8 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-While a mini boss or boss stands, only the three strongest besiegers chip at once (`bigFightSiegeFoes`), so the crowd piling on the crystal during a big foe fight cannot melt it while the hero duels; blows still land in full.
-Patch 0.20.2 added this rule beside the crystal HP raise, since a Forge Marshal fight's crystal lost about 60% of its HP to chip from up to ten besiegers in its last ten seconds.
+While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`); the rest of the crowd waits behind them, so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
+Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
 
 ### The clock
 
