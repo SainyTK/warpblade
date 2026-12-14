@@ -49,7 +49,8 @@ Every hit that is not damage over time resonates (`src/game/resonance/`):
 Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and the card's Resonance line read, with the labels in `RESONANCE_FIGURE`.
 A step that leaves the figure where it was reads `still` before it, as in Frost 2 to 3: still freezes in 8 hits.
 
-A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, radius, reach, freeze and the art's own statuses from the `effects` of its level rows.
+A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
+A figure in pixels (size, reach, the Ink Tide's roll) reads as its growth over the previous level rounded to a whole percent ("size +15%"), and a growth that rounds to 0% is left out.
 Each art keeps its status numbers in one per-level table in its own folder, which both its `status()` and its level rows read.
 
 Arcs and echoes are hits that resonate again, up to `PROC_DEPTH`, which is where the multiplying growth comes from.
@@ -138,13 +139,16 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 187 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The crystal stands at the center with 233 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
+Patch 0.20.2 raised it from 187 to 233 to give room to duel the big foes: skilled heroes lost it before the boss arrived or about 12 s into the Forge Marshal fight.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
+While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`); the rest of the crowd waits behind them, so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
+Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
 
 ### The clock
 

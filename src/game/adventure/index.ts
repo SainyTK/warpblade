@@ -11,6 +11,7 @@ export {
 export { actOnFoe, strikeCrystal } from "./crystal";
 export {
   beginAdventure,
+  bigFoeStands,
   type CrystalView,
   crystalShattered,
   crystalView,

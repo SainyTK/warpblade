@@ -10,10 +10,11 @@ import { kindOf } from "../enemies/kinds";
 import { besiegingFoe, setBesiegingFoe } from "../foeTarget";
 import { game, hero, lights } from "../state";
 import { shake } from "../world";
-import { defense } from "./defense";
+import { bigFoeStands, defense } from "./defense";
 
 const HERO_HEIGHT_WEIGHT = 0.5;
 const besiegers = new WeakSet<Enemy>();
+let harming = new Set<Enemy>();
 
 function huntsHero(e: Enemy): boolean {
   if (hero.state === "dead") return false;
@@ -72,6 +73,7 @@ export function strikeCrystal(amount: number): boolean {
   const last = crystal.struckBy.get(foe) ?? Number.NEGATIVE_INFINITY;
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
+  if (bigFoeStands(run) && !harming.has(foe)) return true;
   damageCrystal(amount * CRYSTAL.strikeShare);
   return true;
 }
@@ -86,12 +88,14 @@ export function updateSiege(dt: number): void {
   const crystal = run.crystal;
   crystal.flash = Math.max(0, crystal.flash - dt);
   if (run.end) return;
-  let chip = 0;
-  for (const e of game.enemies) {
-    if (!pressing(e, crystal.x)) continue;
-    chip += CRYSTAL.siegeDamagePerSecond * e.power * dt;
+  const pressers = game.enemies.filter((e) => pressing(e, crystal.x));
+  for (const e of pressers)
     if (kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
-  }
-  if (chip > 0) damageCrystal(chip);
+  const front = bigFoeStands(run)
+    ? pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.bigFightSiegeFoes)
+    : pressers;
+  harming = new Set(front);
+  const power = front.reduce((sum, e) => sum + e.power, 0);
+  if (power > 0) damageCrystal(CRYSTAL.siegeDamagePerSecond * power * dt);
 }

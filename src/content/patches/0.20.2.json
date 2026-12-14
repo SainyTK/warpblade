@@ -1,0 +1,149 @@
+{
+  "version": "0.20.2",
+  "kind": "small",
+  "date": "2026-12-15",
+  "title": "Clear Ground",
+  "tagline": "The crystal has more HP, and while a mini boss or boss stands only the three strongest foes on it can harm it. The result screen shows the stage you played, Rift Art cards speak in sizes you can feel, and shard pickups no longer cover a boss fight.",
+  "intro": "Since Reeling arrived, the best part of a stage should be the duel with its mini boss and boss. Too often the crystal fell before that duel could play out, so this patch gives it more HP and stops a crowd piling onto it from melting it while you fight the big foe. We also fixed three screens that told you the wrong thing or got in the way. The result screen showed the Sunlit Ruins after every stage, Rift Art cards quoted pixels, and a shard pickup could put a plate right over a boss's wind-up.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "stages",
+      "entries": [
+        {
+          "name": "The crystal",
+          "tag": "buff",
+          "summary": "The crystal lasts longer, and while a mini boss or boss stands a crowd on it can no longer tear it down in a few seconds, so you have more time to duel the big foe.",
+          "context": "In our boss fight test runs the crystal fell in 9 of 12 fights between skilled heroes and the Cinder Foundry and Veil Spires big foes, and a hero who dueled the Forge Marshal lost it about 12 s in. Most of that loss came in the last seconds of the fight, when up to ten foes pressed on the crystal at once. Raising its HP alone barely helped, so we also limited how many foes can harm it during a big foe fight.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Crystal HP, every stage",
+              "before": "187",
+              "after": "233"
+            },
+            {
+              "kind": "stat",
+              "label": "Foes near the crystal that harm it while a mini boss or boss stands",
+              "before": "Every foe within 60 px",
+              "after": "The 3 strongest within 60 px"
+            },
+            {
+              "kind": "note",
+              "text": "The three are the foes at the crystal that hit hardest, and they harm it both by pressing on it and by their blows. The rest of the crowd can still swing at the crystal during those fights, but their blows do it no harm."
+            },
+            {
+              "kind": "note",
+              "text": "In our test runs skilled Brynn now beats the Forge Marshal in 50.8 s with 23 percent of the crystal left, where before it shattered at 36.2 s. Skilled Kael beats the Rift Marshal in 66 s, where before it shattered at 45.1 s."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: skilled Kael and Brynn still lose the crystal in the Cinder Foundry before the Cinder Smith arrives at 3:45. We are watching it."
+            },
+            {
+              "kind": "note",
+              "text": "Hyper stages and co-op rooms keep their own crystal scaling on top of the new HP. Outside mini boss and boss fights, every foe near the crystal harms it as before. Siege damage per foe, the share of a blow the crystal takes and the pace of field packs are unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Rift Art level-up cards",
+          "tag": "adjusted",
+          "summary": "From level 2, a Rift Art card shows how much bigger the art gets in percent, and Forge Flare's lingering fire is called a molten floor.",
+          "context": "Cards listed size and reach in pixels, such as 'radius 20 to 23 px', which says little while you pick in the middle of a fight. Every judge on the last two patches pointed at Forge Flare's card. The card still lists only what the new level changes.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Forge Flare level 2 card",
+              "before": "Damage 4.2x to 5.3x attack, radius 20 to 23 px, reach 130 to 140 px, burn 1.9 to 2.2 s, patch 1.6 to 1.9 s",
+              "after": "Damage 4.2x to 5.3x attack, size +15%, reach +8%, burn 1.9 to 2.2 s, molten floor 1.6 to 1.9 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Size, reach and the Ink Tide's roll on every Rift Art card",
+              "before": "Pixels before and after",
+              "after": "Growth over the last level, to the nearest whole percent"
+            },
+            {
+              "kind": "note",
+              "text": "A growth that rounds to 0 percent is left off the card. Damage, seconds, stacks, counts and percent figures read as before, and level 1 cards keep the art's own description."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "forge-flare-level-2.png",
+            "alt": "The Upgrade Skills screen with three cards. The selected middle card is the Forge Flare Rift Art going from level 1 to 2, and it reads: Damage 4.2x to 5.3x attack, size +15%, reach +8%, burn 1.9 to 2.2 s, molten floor 1.6 to 1.9 s.",
+            "width": 820,
+            "height": 367
+          }
+        },
+        {
+          "name": "Heart Shard and Mana Shard pickups in big foe fights",
+          "tag": "adjusted",
+          "summary": "Pick up a shard while a mini boss or boss stands and a small '+2 MAX MP' or '+3 MAX HP' rises over your hero, with no plate across the middle of the stage.",
+          "context": "Minions drop shards during big foe fights, and the pickup plate sat right over the boss. Since 0.20.0 a timed parry or dodge makes a big foe reel, so covering its wind-up costs you that chance.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Picking up a shard while a mini boss or boss stands",
+              "before": "'MANA SHARD +2 MAX MP' plate across the middle of the stage",
+              "after": "'+2 MAX MP' or '+3 MAX HP' in the shard's colour, rising and fading over your hero"
+            },
+            {
+              "kind": "note",
+              "text": "The ring, light, sparkles and sound of a pickup stay the same. Outside mini boss and boss fights, and in the wave arena, the plate shows as before. The pixel font gained a '+' sign for these cues."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the cue can rise into the name of a charged skill shown over your hero."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "shard-cue-forge-marshal.mp4",
+            "poster": "shard-cue-forge-marshal.png",
+            "alt": "In the Cinder Foundry, Kael runs at the Forge Marshal, who stands by the crystal with his foundry hounds. Kael picks up a Mana Shard and a small cyan +2 MAX MP rises and fades over his head. No plate covers the stage, and the fight goes straight on with a Forge Flare pillar and a burst of hits on the Marshal.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Result screen backdrop",
+          "tag": "fix",
+          "summary": "The result screen now shows the stage you just played behind its panel, as it looked when the run ended.",
+          "context": "The run's stage was cleared before the result screen drew, so it fell back to the Sunlit Ruins after every stage. After a Cinder Foundry run you saw blue sky and vines behind a panel that said Cinder Foundry.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Backdrop of a solo stage's result screen",
+              "before": "Always the Sunlit Ruins",
+              "after": "The stage you played, at the look it had when the run ended"
+            },
+            {
+              "kind": "note",
+              "text": "The title screen, the main menu, co-op rooms and the wave arena keep their usual backdrop."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "result-foundry.png",
+            "alt": "The Crystal Lost result screen after Kael lost the crystal at minute 5 of a Cinder Foundry run. Behind the panel is the Foundry: dark iron halls, glowing lava falls and hanging lamps, with Kael standing on the iron floor to the left.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

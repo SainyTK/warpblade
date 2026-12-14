@@ -1,4 +1,5 @@
 import type { CueWord, DamageTag } from "../types/game";
+import { SHARD_GAIN } from "./vitals";
 
 /** Damage numbers over the foes: how they merge, stack and stay readable when many hits land at once. */
 export const DAMAGE_NUMBERS = {
@@ -47,6 +48,8 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   noMp: "NO MP",
   notReady: "NOT READY",
   reel: "REELING",
+  maxHp: `+${SHARD_GAIN.heart} MAX HP`,
+  maxMp: `+${SHARD_GAIN.mana} MAX MP`,
 };
 /** how far above a number its word sits */
 export const WORD_LIFT = 7;

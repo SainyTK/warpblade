@@ -1,3 +1,4 @@
+import type { EraId } from "../constants/eras";
 import type { SourceId } from "./build";
 import type { StageId } from "./campaign";
 import type { StageRecordKey } from "./records";
@@ -46,7 +47,13 @@ export interface StageResult {
   beaten: readonly StageRecordKey[];
 }
 
+/** the look a solo stage had when its run ended, for the scene behind the result screen */
+export interface RunScene {
+  era: EraId;
+  share: number;
+}
+
 export type RunResult = { outcome: RunOutcome; coins: number } & (
-  | { stage: StageResult; report: RunReport; wave?: never }
-  | { stage?: never; report?: RunReport; wave: number }
+  | { stage: StageResult; report: RunReport; scene?: RunScene; wave?: never }
+  | { stage?: never; report?: RunReport; scene?: never; wave: number }
 );

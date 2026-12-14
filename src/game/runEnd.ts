@@ -1,7 +1,7 @@
 import { track } from "../services/analytics";
 import type { RunOutcome, RunResult } from "../types/run";
 import { bySourceDamage } from "../utils/runReport";
-import { currentStage, isAdventure, stageProgress, stageWon } from "./adventure";
+import { currentStage, isAdventure, stageLookShare, stageProgress, stageWon } from "./adventure";
 import { bankCoins } from "./coins";
 import { coop } from "./coopHooks";
 import { feat } from "./feat";
@@ -35,8 +35,14 @@ export function endRun(fate: RunOutcome): void {
     feat({ kind: "stageCleared", stage: stage.id, hyper: stageProgress().hyper, hero: character.id });
   const report = runReport();
   const coins = bankCoins();
-  const result: RunResult = adventure
-    ? { outcome, stage: recordStageResult(stageResult(report, outcome), report), coins, report }
+  const result: RunResult = stage
+    ? {
+        outcome,
+        stage: recordStageResult(stageResult(report, outcome), report),
+        coins,
+        report,
+        scene: { era: stage.era, share: stageLookShare() },
+      }
     : { outcome, wave: game.wave, coins, report };
   resetRun("");
   hero.inv = 0;

@@ -25,7 +25,7 @@ const level = (at: number, damageTimesAttack: number, radius: number, range: num
   freeze: 0,
   effects: [
     { label: "burn", value: HEAT[at].burn, unit: "seconds" },
-    { label: "patch", value: HEAT[at].patch, unit: "seconds" },
+    { label: "molten floor", value: HEAT[at].patch, unit: "seconds" },
   ],
 });
 

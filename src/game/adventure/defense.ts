@@ -131,6 +131,8 @@ export const stageRunId = (): number | null => defense?.id ?? null;
 export const isAdventure = (): boolean => defense !== null;
 export const currentStage = (): StageDef | null => defense?.stage ?? null;
 export const stageBoss = (): Enemy | null => defense?.bigFoes.at(-1)?.foe ?? null;
+export const bigFoeStands = (run: Defense | null = defense): boolean =>
+  run?.bigFoes.some((entry) => entry.kind !== "elite") ?? false;
 export const stageBand = (): number => defense?.band ?? 1;
 export const stageCameraX = (slot: number): number => defense?.cameras.get(slot) ?? 0;
 export const heroCameraX = (): number => stageCameraX(heroSlot());

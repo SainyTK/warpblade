@@ -35,7 +35,7 @@ import { createRift } from "../effects/rift";
 import { kindOf } from "../enemies/kinds";
 import { game } from "../state";
 import { shake } from "../world";
-import { type Defense, defense, type Swarm } from "./defense";
+import { bigFoeStands, type Defense, defense, type Swarm } from "./defense";
 import { claimFoe, stageFoe, stageFoeHp } from "./foes";
 
 const PACK_STAGGER = 0.35;
@@ -222,8 +222,7 @@ function pourSwarm(run: Defense, swarm: Swarm, dt: number): void {
 
 function sendTimedPack(run: Defense, side: DefenseSide): void {
   const size = packSizeFor(run, side);
-  const fighting = run.bigFoes.some((entry) => entry.kind !== "elite");
-  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (fighting ? BIG_FIGHT_PACE : 1));
+  const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (bigFoeStands(run) ? BIG_FIGHT_PACE : 1));
   run.packIn = interval;
   if (fieldFull(run)) return;
   const until = Math.max(run.xpPaidTo, run.elapsed + interval);

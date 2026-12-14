@@ -2,8 +2,10 @@ import { FH, FN, FW } from "../constants/stage";
 import { STAGE_WAVES } from "../constants/waves";
 import { bayerAt } from "../engine/frame";
 import { currentStage, isAdventure, stageLookShare } from "../game/adventure";
+import { lastRun } from "../game/runEnd";
 import { game } from "../game/state";
-import { menuContext } from "../ui/menu/menuState";
+import type { RunScene } from "../types/run";
+import { menuContext, menuScreen } from "../ui/menu/menuState";
 import { eraOf, eraProgress } from "../utils/eras";
 import { clamp } from "../utils/math";
 import { buildBackground } from "./background";
@@ -30,13 +32,23 @@ export function sceneWave(): number {
   return clamp(wave, 1, STAGE_WAVES);
 }
 
-const usesArena = (): boolean => menuContext() === "title" || !isAdventure();
+const endedScene = (): RunScene | null =>
+  menuContext() === "title" && menuScreen() === "result" ? (lastRun().scene ?? null) : null;
+
+const usesArena = (): boolean => !endedScene() && (menuContext() === "title" || !isAdventure());
+
+function stageLook(): RunScene | null {
+  const ended = endedScene();
+  if (ended) return ended;
+  const stage = currentStage();
+  return stage ? { era: stage.era, share: stageLookShare() } : null;
+}
 
 function lookFor(wave: number, arena: boolean): Omit<Look, "bg" | "layers" | "bodiless"> {
-  const stage = arena ? null : currentStage();
-  if (stage) {
-    const k = stageLookShare();
-    return { key: `${stage.era}:${k}:${arena}`, def: SCENES[stage.era], k, arena };
+  const look = arena ? null : stageLook();
+  if (look) {
+    const k = look.share;
+    return { key: `${look.era}:${k}:${arena}`, def: SCENES[look.era], k, arena };
   }
   const era = eraOf(wave);
   const k = eraProgress(wave);
