@@ -177,7 +177,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   A build holds 4 skills at first and up to 6 as levels 10 and 20 open more slots, and every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
   A skill card raises a skill by one rank, and a skill has three ranks, so 6 skills would need 18 picks and a stage gives 12: picks alone cannot max them all.
   The cards also offer ranks for the charged skill, element attunements and Rift Art levels.
-  A Rift Art card from level 2 lists in figures only what that level changes: damage as a multiple of attack, radius and reach in pixels, and each status it applies.
+  A Rift Art card from level 2 lists in figures only what that level changes: damage as a multiple of attack, size and reach as their growth in percent, and each status it applies.
   Each skill card names the threat it answers in a crystal defense: Crowd, Boss, Air or Survival, and the cards of one pick answer different threats whenever the hero has the skills for it.
 - **Chests and evolutions.** Elites with a gold ring and bosses drop chests in solo play.
   In a stage the elite called at 0:48 and the mini boss always drop one, and the other elites one in every fifteen.

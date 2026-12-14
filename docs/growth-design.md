@@ -49,7 +49,8 @@ Every hit that is not damage over time resonates (`src/game/resonance/`):
 Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and the card's Resonance line read, with the labels in `RESONANCE_FIGURE`.
 A step that leaves the figure where it was reads `still` before it, as in Frost 2 to 3: still freezes in 8 hits.
 
-A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, radius, reach, freeze and the art's own statuses from the `effects` of its level rows.
+A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
+A figure in pixels (size, reach, the Ink Tide's roll) reads as its growth over the previous level rounded to a whole percent ("size +15%"), and a growth that rounds to 0% is left out.
 Each art keeps its status numbers in one per-level table in its own folder, which both its `status()` and its level rows read.
 
 Arcs and echoes are hits that resonate again, up to `PROC_DEPTH`, which is where the multiplying growth comes from.
