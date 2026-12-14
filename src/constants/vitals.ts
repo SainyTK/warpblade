@@ -17,6 +17,9 @@ export const SHARD_MOTION = {
   pullSpeed: 200,
 } as const;
 
+/** in a big foe fight a shard shows as a word this high over the hero, with no plate across the stage */
+export const SHARD_CUE_LIFT = 38;
+
 export const SHARD_NAME: Readonly<Record<ShardKind, string>> = { heart: "Heart Shard", mana: "Mana Shard" };
 
 export const PACT = {

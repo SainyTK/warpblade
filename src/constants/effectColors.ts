@@ -23,6 +23,8 @@ export const NUMBER_INK: Record<DamageTag | CueWord, number> = {
   noMp: hex("#7fb8ff"),
   notReady: hex("#b8b2d8"),
   reel: hex("#fff3a6"),
+  maxHp: PAL.heart[4],
+  maxMp: PAL.crystal[4],
 };
 /** numbers of a skill's own hits in duller inks of the same hues */
 export const NUMBER_INK_QUIET: Partial<Record<DamageTag | CueWord, number>> = {

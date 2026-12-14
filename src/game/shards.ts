@@ -1,14 +1,15 @@
 import { PAL } from "../constants/palette";
 import { SHARD_LIFT, SHARD_PIXELS } from "../constants/pickupPixels";
-import { SHARD_MOTION as M, SHARD_DROP, SHARD_GAIN, SHARD_NAME } from "../constants/vitals";
+import { SHARD_MOTION as M, SHARD_CUE_LIFT, SHARD_DROP, SHARD_GAIN, SHARD_NAME } from "../constants/vitals";
 import { sfx } from "../services/audio";
 import type { Enemy } from "../types/enemy";
 import type { Shard, ShardKind } from "../types/game";
 import { PK } from "../types/particle";
-import { isAdventure } from "./adventure";
+import { bigFoeStands, isAdventure } from "./adventure";
 import { showBanner } from "./banners";
 import { fall, home } from "./coins";
 import { coop } from "./coopHooks";
+import { cue } from "./cue";
 import { createFloorRing } from "./effects/floorRing";
 import { fightOver } from "./endWave";
 import { refreshGrowing } from "./progress";
@@ -38,15 +39,25 @@ export function dropShards(e: Enemy, x: number, y: number): void {
   });
 }
 
+const SHARD_CUE = { heart: "maxHp", mana: "maxMp" } as const;
+
+function announceShard(kind: ShardKind): void {
+  if (bigFoeStands()) {
+    cue(hero.x, hero.y - SHARD_CUE_LIFT, SHARD_CUE[kind]);
+    return;
+  }
+  const label = kind === "heart" ? "HP" : "MP";
+  const room = coop();
+  const who = room ? `P${room.slot() + 1} ` : "";
+  showBanner(`${who}${SHARD_NAME[kind]} +${SHARD_GAIN[kind]} max ${label}`, 1.6, "build");
+}
+
 function gainShard(s: Shard): void {
   if (s.kind === "heart") progress.heartShards++;
   else progress.manaShards++;
   refreshGrowing();
   const rp = SHARD_RAMP[s.kind];
-  const label = s.kind === "heart" ? "HP" : "MP";
-  const room = coop();
-  const who = room ? `P${room.slot() + 1} ` : "";
-  showBanner(`${who}${SHARD_NAME[s.kind]} +${SHARD_GAIN[s.kind]} max ${label}`, 1.6, "build");
+  announceShard(s.kind);
   game.fx.push(createFloorRing(hero.x, hero.y, 26, rp, 0.5));
   lights.add(hero.x, hero.y - 18, 50, rp[4], 0.9, 0.5);
   for (let i = 0; i < 14; i++)
