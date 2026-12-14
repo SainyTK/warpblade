@@ -129,6 +129,7 @@ export const CRYSTAL = {
   strikeShare: 0.2625,
   siegeReach: 60,
   siegeDamagePerSecond: 1.125,
+  bigFightSiegeFoes: 3,
   lowShare: 0.3,
   flashSeconds: 0.25,
   shatterSeconds: 2.2,

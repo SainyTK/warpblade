@@ -10,7 +10,7 @@ import { kindOf } from "../enemies/kinds";
 import { besiegingFoe, setBesiegingFoe } from "../foeTarget";
 import { game, hero, lights } from "../state";
 import { shake } from "../world";
-import { defense } from "./defense";
+import { bigFoeStands, defense } from "./defense";
 
 const HERO_HEIGHT_WEIGHT = 0.5;
 const besiegers = new WeakSet<Enemy>();
@@ -86,12 +86,14 @@ export function updateSiege(dt: number): void {
   const crystal = run.crystal;
   crystal.flash = Math.max(0, crystal.flash - dt);
   if (run.end) return;
-  let chip = 0;
+  const powers: number[] = [];
   for (const e of game.enemies) {
     if (!pressing(e, crystal.x)) continue;
-    chip += CRYSTAL.siegeDamagePerSecond * e.power * dt;
+    powers.push(e.power);
     if (kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
   }
-  if (chip > 0) damageCrystal(chip);
+  const chipping = bigFoeStands(run) ? powers.sort((a, b) => b - a).slice(0, CRYSTAL.bigFightSiegeFoes) : powers;
+  const power = chipping.reduce((sum, each) => sum + each, 0);
+  if (power > 0) damageCrystal(CRYSTAL.siegeDamagePerSecond * power * dt);
 }
