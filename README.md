@@ -74,6 +74,8 @@ The West sends crowds of weaker foes, the East fewer and tougher ones with more 
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
 While the mini boss or the boss stands, foes come at 0.3 of the pace.
 Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, an enrage timer, and Reeling: a parry or perfect dodge against their blow opens them to heavier blows for 2 seconds.
+STAGGERED and REELING show on a plate over the foe they belong to, a hero standing inside a big foe gets an outline in their own light, and hits on a big foe ring it in white with small sparks on its near edge, so the fight stays readable under a long string.
+While a big foe stands, only the three strongest foes at the crystal harm it; blows from the rest glance off a blue ward.
 The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge; a stagger in the tangle keeps it tangled.
 The Cinder Foundry's mini boss, the Forge Marshal, slams his maul and sends fire cracks running along the floor, and when a hero dodges or jumps the slam the maul sticks in the floor and leaves him open to heavier blows.
 
