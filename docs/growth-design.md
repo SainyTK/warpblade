@@ -323,11 +323,12 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 
 Big foe fights stay readable (`src/scene/callouts.ts`, `src/scene/heroRim.ts`, `BIG_FOE_HIT` and `HERO_RIM` in `src/constants/hitFeel.ts`):
 
-- A stagger break or a reel shows a callout over the foe it belongs to: STAGGERED in red while the stagger lasts, or REELING in gold while the reel lasts, never both, with STAGGERED first.
+- A stagger break or a reel shows a callout over the foe it belongs to: STAGGERED in red while the stagger lasts and for at least 1.2 s after the break (a boss that shrugs off stuns, such as the Cinder Smith, ends the stun at once), or REELING in gold while the reel lasts, never both, with STAGGERED first.
   It is a dark plate with a 1 px dark edge whose bottom sits 4 px over the foe's box, kept 4 px inside the screen's sides and 2 px under the HUD and the crystal bar.
   It pops one size larger for its first 0.08 s and fades over the last 0.2 s; with reduced motion it skips the pop.
   Damage numbers over that foe stop rising 1 px under the plate and fade there, so no figure sits under it.
-- A hit's word (KEEN, CRIT, BACK, AIR, BREAK) shows once per foe: a new number over a foe that already shows the same word carries only its figure.
+- A hit's word (CRIT, BACK, AIR, BREAK) shows once per foe: a new number over a foe that already shows the same word carries only its figure.
+  A word cue without a number (KEEN, PARRY, PERFECT) gives way to the same word popping within 40 px of it, so a string of Keen blows shows one KEEN (`CUE_REPEAT`).
 - A hero's hit sparks on a mini boss or boss are 0.7 times as large, sit on the edge of the foe's box nearest the hero, at the hero's height kept within the middle 60% of the box, and at most 3 show on one foe, a new one ending the oldest.
 - A mini boss's or boss's hit flash goes at most 0.45 of the way to white, or 0.6 for heavy blows and crits, and a 1 px white rim rings it while the flash lasts, so its face and gear stay in view.
 - A hero whose box overlaps a living mini boss's or boss's box, or comes within 4 px of it, gets a rim: a dark outer line and an inner line in the hero's own light.
