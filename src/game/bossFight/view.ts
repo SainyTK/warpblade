@@ -1,4 +1,4 @@
-import { BOSS_PHASES, ENRAGE_AFTER } from "../../constants/bossFight";
+import { BOSS_PHASES, BOSS_POISE, ENRAGE_AFTER } from "../../constants/bossFight";
 import type { BossBar, BossCard } from "../../types/bossFight";
 import type { Enemy } from "../../types/enemy";
 import { isReeling } from "../enemies/reel";
@@ -27,4 +27,10 @@ export function bossCardView(): BossCard | null {
 export function miniLight(e: Enemy): number | null {
   const f = currentBossFight();
   return f && f.boss === e && f.kind === "mini" ? f.profile.light : null;
+}
+
+export function bossStagger(e: Enemy): { age: number; left: number } | null {
+  const f = currentBossFight();
+  if (!f || f.boss !== e || f.poise.broken <= 0) return null;
+  return { age: BOSS_POISE.broken - f.poise.broken, left: Math.min(f.poise.broken, e.stun) };
 }

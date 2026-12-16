@@ -1,7 +1,6 @@
 import { BOSS_POISE } from "../../constants/bossFight";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
-import { showBanner } from "../banners";
 import { shake } from "../world";
 
 export interface Poise {
@@ -22,7 +21,6 @@ function breakPoise(p: Poise, boss: Enemy): void {
   boss.vx = 0;
   shake(0.4, 3);
   sfx.shatter();
-  showBanner("Staggered", 1.2, "threat");
 }
 
 export function updatePoise(p: Poise, boss: Enemy, dt: number): void {

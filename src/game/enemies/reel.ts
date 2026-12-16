@@ -4,7 +4,6 @@ import { REEL_LOOK } from "../../constants/reelLook";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
 import { PK } from "../../types/particle";
-import { cue } from "../cue";
 import { feat } from "../feat";
 import { fxRng, game, hero, particles } from "../state";
 import { hitStop, shake } from "../world";
@@ -38,8 +37,6 @@ export function reelFoe(e: Enemy | null): void {
   shake(REEL_LOOK.shake, REEL_LOOK.shakeAmp);
   if (game.freeze <= 0) hitStop(REEL_LOOK.hitStop);
   sfx.shatter(REEL_LOOK.pitch);
-  const [cx] = enemyCenter(e);
-  cue(cx, enemyBox(e)[1] - REEL_LOOK.wordLift, "reel");
   feat({ kind: "reel" });
 }
 

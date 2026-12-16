@@ -16,6 +16,7 @@ import { drawAdventureTerrain } from "./adventureTerrain";
 import { beginHeroLayer, drawFoeLayer, endHeroLayer } from "./calmLayer";
 import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
 import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbience";
+import { drawCallouts } from "./drawCallouts";
 import { drawCoins } from "./drawCoins";
 import { drawCrystalWard } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
@@ -91,6 +92,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawDrillOverEffects();
   drawNumbers();
   if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
+  drawCallouts();
   if (!arena) eachHero(drawReviveCountdown);
   drawDrillOver(cameraX);
   eachHero(() => shownKit().drawOver?.());
