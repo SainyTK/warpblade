@@ -59,6 +59,7 @@ export const BOSS_POISE = {
   idle: 2,
   drain: 0.06,
   broken: 2.6,
+  shown: 1.2,
 } as const;
 
 export const CONTROL_RESIST = { keep: 0.6, forget: 8 } as const;

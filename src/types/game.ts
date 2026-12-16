@@ -89,6 +89,8 @@ export interface DamageNumber {
   big: boolean;
   /** a hit a skill dealt on its own, drawn smaller and dimmer than the hero's own */
   quiet: boolean;
+  /** its word already shows over the same foe on another number, so this one carries only its figure */
+  bare: boolean;
   /** the foe it pops over, so later hits on it merge in; none for a word */
   foe: Enemy | null;
   life: number;

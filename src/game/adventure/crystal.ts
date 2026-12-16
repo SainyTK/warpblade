@@ -1,5 +1,5 @@
 import { FLYER_REACH } from "../../constants/campaign";
-import { CRYSTAL, HERO_HUNT_RANGE } from "../../constants/defense";
+import { CRYSTAL, CRYSTAL_WARD, HERO_HUNT_RANGE } from "../../constants/defense";
 import { PAL } from "../../constants/palette";
 import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
@@ -73,7 +73,11 @@ export function strikeCrystal(amount: number): boolean {
   const last = crystal.struckBy.get(foe) ?? Number.NEGATIVE_INFINITY;
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
-  if (bigFoeStands(run) && !harming.has(foe)) return true;
+  if (bigFoeStands(run) && !harming.has(foe)) {
+    crystal.glance = CRYSTAL_WARD.seconds;
+    crystal.glanceSide = Math.sign(foe.x - crystal.x) || 1;
+    return true;
+  }
   damageCrystal(amount * CRYSTAL.strikeShare);
   return true;
 }
@@ -87,6 +91,7 @@ export function updateSiege(dt: number): void {
   if (!run) return;
   const crystal = run.crystal;
   crystal.flash = Math.max(0, crystal.flash - dt);
+  crystal.glance = Math.max(0, crystal.glance - dt);
   if (run.end) return;
   const pressers = game.enemies.filter((e) => pressing(e, crystal.x));
   for (const e of pressers)

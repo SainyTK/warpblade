@@ -39,6 +39,10 @@ export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce:
 
 export const STAGE_PULSE = { radius: 72, strength: 0.16, life: 0.2, whiteRadius: 26, whiteStrength: 0.35 } as const;
 
+export const HERO_RIM = { reach: 4, fadeIn: 0.08, fadeOut: 0.15 } as const;
+
+export const BIG_FOE_HIT = { sparkScale: 0.7, sparkBand: 0.6, sparksPerFoe: 3, flash: 0.25, heavyFlash: 0.35 } as const;
+
 export const HIT_SPARK = {
   life: 0.12,
   open: 0.025,

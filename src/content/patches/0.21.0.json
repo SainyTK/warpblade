@@ -1,0 +1,371 @@
+{
+  "version": "0.21.0",
+  "kind": "big",
+  "date": "2026-12-17",
+  "title": "Read the Duel",
+  "tagline": "Mini boss and boss fights are easier to read. Your hero keeps an outline inside a huge foe, STAGGERED and REELING sit on a plate over the foe they belong to, and the boss stays in view under a long string.",
+  "intro": "Over the last few patches we gave big foes punish windows, stagger breaks and Reeling, and then made those fights hard to follow. In a busy Cinder Smith fight, Kael vanished into the boss, STAGGERED covered the damage numbers in the middle of the screen, KEEN showed twice, and hit flashes and sparks turned the boss into a white blur. This patch changes how every mini boss and boss fight looks, on every stage, for all nine heroes, in solo and co-op. No damage, HP, timing or AI number changed, so the fights play the same and you can see more of them. Kael's spells also get one name each, Blaze, Frost and Storm, the names the cards and the result screen already use.",
+  "highlights": [
+    {
+      "title": "Your hero stands out",
+      "text": "When your hero stands inside or right next to a mini boss or boss, they get a dark outline with an inner line in their own light. It fades in fast and fades out a moment after you step away. In co-op each player gets their own outline in their own colour.",
+      "media": {
+        "kind": "image",
+        "file": "kael-rim-cinder-smith.png",
+        "alt": "Side-by-side crop of the same moment in the Cinder Smith fight. On the left, labelled 0.20.2, Kael stands inside the Smith's armoured body and his sprite blends into the bronze plates. On the right, labelled 0.21.0, Kael has a dark and light blue outline and stands out clearly against the boss.",
+        "width": 804,
+        "height": 280
+      }
+    },
+    {
+      "title": "STAGGERED over the boss",
+      "text": "Break a big foe's stagger bar and STAGGERED appears on a small dark plate just above its head. The banner in the middle of the screen is gone, and damage numbers stop rising just under the plate, so nothing hides behind it.",
+      "media": {
+        "kind": "image",
+        "file": "cinder-smith-staggered.png",
+        "alt": "Kael fights the Cinder Smith in the Cinder Foundry just after breaking his poise. A dark plate reading STAGGERED in red sits right above the Smith's head, with the KEEN word below it, and nothing covers the middle of the screen.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "REELING for the whole window",
+      "text": "Parry or perfect-dodge a big foe's blow and a gold REELING plate pops over it. It stays for the whole reel and fades as the window closes, so you can see how long you have left to hit hard.",
+      "media": {
+        "kind": "video",
+        "file": "rift-marshal-reeling.mp4",
+        "poster": "rift-marshal-reeling.png",
+        "alt": "In Veil Spires, Cerise raises her guard as the Rift Marshal swings and parries the blow. A gold REELING plate pops up over the Marshal, who is ringed in gold, while Cerise ripostes. The plate holds for the length of the reel and fades out as it ends.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "The boss stays in view",
+      "text": "Hits on a mini boss or boss now ring it in a thin white outline and tint it only part of the way to white, so its face and gear stay readable through a long string. Your hit sparks on it are smaller, land on the edge facing you, and never pile up past three. A string of Keen blows shows one KEEN.",
+      "media": {
+        "kind": "video",
+        "file": "cinder-smith-hit-sparks.mp4",
+        "poster": "cinder-smith-hit-sparks.png",
+        "alt": "Kael strings sword blows into the Cinder Smith. Each hit draws a thin white outline around the boss and a few small sparks on the edge nearest Kael. The Smith's armour and hammer stay readable, and a single KEEN word shows over him while damage numbers rise.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "The crystal's ward",
+      "text": "While a mini boss or boss stands, only the three strongest foes at the Warp crystal can harm it. Blows from the rest of the crowd now glance off a small blue ward on the side they struck, so you can tell at a glance which hits cost you nothing.",
+      "media": {
+        "kind": "video",
+        "file": "crystal-ward-glance.mp4",
+        "poster": "crystal-ward-glance.png",
+        "alt": "During the Forge Marshal fight in the Cinder Foundry, a crowd of foes swings at the Warp crystal while Kael fights the Marshal nearby. Blows from the foes held back by the fight bounce off a small blue ward arc that ripples on the side of the crystal they struck. The crystal bar drains slowly only from the few foes that can still harm it.",
+        "width": 640,
+        "height": 360
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Kael",
+          "tag": "adjusted",
+          "summary": "Kael's elements are called Blaze, Frost and Storm everywhere in his kit, matching the cards and the result screen.",
+          "context": "Kael's spell tabs said FIRE, ICE and THUNDER, his skill texts said Fire, Ice and Thunder, and his level-up cards and result screen said Blaze, Frost and Storm. One element should have one name, so the whole kit moved to the names the cards already use.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Spell tabs on the HUD",
+              "before": "FIRE, ICE, THUNDER",
+              "after": "BLAZE, FROST, STORM"
+            },
+            {
+              "kind": "stat",
+              "label": "Ability labels",
+              "before": "FIRE, ICE, BOLT",
+              "after": "BLAZE, FROST, STORM"
+            },
+            {
+              "kind": "stat",
+              "label": "Wide cast in the Controls list",
+              "before": "a wall of fire, an ice field, a chain of bolts",
+              "after": "a Blaze wall, a Frost field, a Storm chain"
+            },
+            {
+              "kind": "stat",
+              "label": "Switch text",
+              "before": "Select the next of Fire, Ice and Thunder.",
+              "after": "Select the next of Blaze, Frost and Storm."
+            },
+            {
+              "kind": "stat",
+              "label": "Fire Flask, first level",
+              "before": "Fire sets foes burning for 2 s.",
+              "after": "Blaze sets foes burning for 2 s."
+            },
+            {
+              "kind": "note",
+              "text": "Every level, evolution and card line of Fire Flask, Ice Spikes and Lightning now names the element the same way, such as 'Frost freezes foes 0.5 s longer.' and 'Storm arcs to 1 more foe.'"
+            },
+            {
+              "kind": "note",
+              "text": "Skill names keep their names: Fire Flask, Ice Spikes, Lightning, Sunflask and Thunderhead. No number changed."
+            },
+            {
+              "kind": "note",
+              "text": "Every tab fits on one line on phones held upright or sideways."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "kael-element-tabs.png",
+            "alt": "Kael at the crystal in the Sunlit Ruins on a wide phone-sized screen. The spell tabs in the top right of the HUD read WARP, BLAZE, FROST and STORM, followed by his other spells, with BLAZE selected.",
+            "width": 820,
+            "height": 367
+          }
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Hero outline against big foes",
+          "tag": "new",
+          "summary": "Your hero gets an outline while standing inside or next to a mini boss or boss, so you never lose them in a big sprite.",
+          "context": "Large bosses like the Cinder Smith fill much of the screen, and a hero standing in front of one blended into its armour. The outline uses the same dark edge as the game's other feedback outlines, with an inner line in the hero's own light, so it never looks like the gold Reeling outline on foes.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Hero overlapping a mini boss or boss, or within 4 px of it",
+              "before": "No outline",
+              "after": "Dark outer line and an inner line in the hero's own light"
+            },
+            {
+              "kind": "stat",
+              "label": "Fade in / fade out",
+              "before": "None",
+              "after": "0.08 s / 0.15 s"
+            },
+            {
+              "kind": "note",
+              "text": "It never blinks, and it hides while your hero is hidden by their own kit and for the first 0.06 s of being hurt."
+            },
+            {
+              "kind": "note",
+              "text": "In co-op every player has their own outline in their own colour."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "kael-rim-cinder-smith.png",
+            "alt": "Side-by-side crop of the same moment in the Cinder Smith fight. On the left, labelled 0.20.2, Kael stands inside the Smith's armoured body and his sprite blends into the bronze plates. On the right, labelled 0.21.0, Kael has a dark and light blue outline and stands out clearly against the boss.",
+            "width": 804,
+            "height": 280
+          }
+        },
+        {
+          "name": "STAGGERED and REELING callouts",
+          "tag": "rework",
+          "summary": "STAGGERED and REELING now show on a plate over the foe they belong to, and the banner in the middle of the screen is gone.",
+          "context": "The STAGGERED banner sat in the middle of the screen and covered the damage numbers, and the REELING word rose and faded long before the reel ended. A plate over the foe tells you which foe it is and how long the window lasts. Some bosses, such as the Cinder Smith, shrug off the stun at once, so STAGGERED stays up for at least 1.2 s to make sure you see the break.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "STAGGERED",
+              "before": "Banner in the middle of the screen for 1.2 s",
+              "after": "Red plate over the foe while the stagger lasts, and at least 1.2 s"
+            },
+            {
+              "kind": "stat",
+              "label": "REELING",
+              "before": "A word that rises over the foe and fades after 0.8 s",
+              "after": "Gold plate over the foe for the whole reel"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage numbers over a foe with a plate",
+              "before": "Rise freely, behind the banner",
+              "after": "Stop 1 px under the plate and fade there"
+            },
+            {
+              "kind": "note",
+              "text": "A foe shows one plate at a time. When a stagger and a reel overlap, STAGGERED shows."
+            },
+            {
+              "kind": "note",
+              "text": "The plate sits 4 px above the foe, stays 4 px inside the screen's sides, and stays clear of the HUD and the crystal bar on phones."
+            },
+            {
+              "kind": "note",
+              "text": "It pops one size larger for its first 0.08 s and fades over its last 0.2 s. With reduced motion on, it appears without the pop."
+            },
+            {
+              "kind": "note",
+              "text": "The boss bar's stagger bar and its gold Reeling colour are unchanged, as are the banners for the stage, sides, big foe arrivals, enrage, falls and the end of the run."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "cinder-smith-staggered.png",
+            "alt": "Kael fights the Cinder Smith in the Cinder Foundry just after breaking his poise. A dark plate reading STAGGERED in red sits right above the Smith's head, with the KEEN word below it, and nothing covers the middle of the screen.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "One word per hit",
+          "tag": "fix",
+          "summary": "A hit's word, such as KEEN or CRIT, shows once over a foe, never twice side by side.",
+          "context": "Each Keen blow popped its own KEEN, and each one lingered for 0.8 s, so a quick string showed KEEN KEEN over the boss. A new word now replaces the same word still showing nearby.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "KEEN words showing at once during a Keen string",
+              "before": "Up to 3",
+              "after": "1"
+            },
+            {
+              "kind": "stat",
+              "label": "A word without a number (KEEN, PARRY, PERFECT)",
+              "before": "Pops again beside the same word",
+              "after": "Replaces the same word still showing within 40 px"
+            },
+            {
+              "kind": "stat",
+              "label": "A number's word (CRIT, BACK, AIR, BREAK)",
+              "before": "Shows on every number",
+              "after": "Shows once per foe; a second number with the same word shows only its figure"
+            },
+            {
+              "kind": "note",
+              "text": "How numbers merge, stack and cap is unchanged."
+            }
+          ]
+        },
+        {
+          "name": "Hit sparks and flash on big foes",
+          "tag": "rework",
+          "summary": "Mini bosses and bosses stay readable under your hits, with a white outline flash and a few small sparks on the edge facing you.",
+          "context": "On a big foe, full-size sparks at its centre and a strong white flash on every hit buried its face and gear under a fast string. The plan first tried a flash cap of 0.45, but Kael's Keen string still washed the Cinder Smith out, since every Keen blow is a critical hit. A lower cap with a white outline keeps every hit easy to see and leaves the boss in view.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "White tint on a mini boss or boss when hit",
+              "before": "Up to 0.72 of the way to white",
+              "after": "Up to 0.25, or 0.35 for heavy blows and critical hits"
+            },
+            {
+              "kind": "stat",
+              "label": "Outline while the hit flash lasts",
+              "before": "None",
+              "after": "1 px white outline for 0.1 s"
+            },
+            {
+              "kind": "stat",
+              "label": "Hit spark size on a mini boss or boss",
+              "before": "1 times",
+              "after": "0.7 times"
+            },
+            {
+              "kind": "stat",
+              "label": "Where the sparks land",
+              "before": "Near the foe's centre",
+              "after": "On the edge facing your hero, within the middle 60 percent of its height"
+            },
+            {
+              "kind": "stat",
+              "label": "Your sparks on one big foe at once",
+              "before": "No limit per foe",
+              "after": "3, a new one ending the oldest"
+            },
+            {
+              "kind": "note",
+              "text": "Minions and elites flash and spark as before. Hit-stop, screen shake, squash, sound and damage are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the impact burst of a heavy blow still draws at the big foe's centre."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "cinder-smith-hit-sparks.mp4",
+            "poster": "cinder-smith-hit-sparks.png",
+            "alt": "Kael strings sword blows into the Cinder Smith. Each hit draws a thin white outline around the boss and a few small sparks on the edge nearest Kael. The Smith's armour and hammer stay readable, and a single KEEN word shows over him while damage numbers rise.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Crystal ward",
+          "tag": "new",
+          "summary": "Blows that the Warp crystal shrugs off during a big foe fight now glance off a visible blue ward.",
+          "context": "Since 0.20.2, only the three strongest foes at the crystal harm it while a mini boss or boss stands. The rest of the crowd kept swinging at it with no damage and no sign of why, which looked like a bug. The ward shows you those blows cost nothing.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "A blow from a foe outside the three that harm the crystal",
+              "before": "No effect on screen",
+              "after": "A blue three-facet ward on the side of the blow for 0.25 s, with 3 flecks drifting out"
+            },
+            {
+              "kind": "note",
+              "text": "A glance still costs no HP, does not flash the crystal red, does not move the crystal bar and plays no sound. The crystal's HP and the three-foe rule are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "With reduced motion on, the ward shows without its drifting flecks."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "crystal-ward-glance.mp4",
+            "poster": "crystal-ward-glance.png",
+            "alt": "During the Forge Marshal fight in the Cinder Foundry, a crowd of foes swings at the Warp crystal while Kael fights the Marshal nearby. Blows from the foes held back by the fight bounce off a small blue ward arc that ripples on the side of the crystal they struck. The crystal bar drains slowly only from the few foes that can still harm it.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Growth design notes",
+          "tag": "fix",
+          "summary": "The design notes now match the game on shard pickups, the crystal's ward and which banners show.",
+          "context": "After 0.20.2 the notes still said every shard pickup shows a banner and that foes past the strongest three wait behind at the crystal. They also listed staggers among the banners, which this patch moves onto the foe.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Shard pickup during a big foe fight",
+              "before": "Shows a banner",
+              "after": "Shows a cue over the hero, such as +3 MAX HP"
+            },
+            {
+              "kind": "stat",
+              "label": "Foes past the strongest three at the crystal",
+              "before": "Wait behind",
+              "after": "Keep swinging, and their blows glance off a ward"
+            },
+            {
+              "kind": "stat",
+              "label": "Threat banners",
+              "before": "Stage name, sides, big foes, staggers, enrages, waves",
+              "after": "Stage name, sides, big foes, enrages, waves"
+            },
+            {
+              "kind": "note",
+              "text": "The README now describes the callouts, the hero outline, the boss hit flash and the crystal ward."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

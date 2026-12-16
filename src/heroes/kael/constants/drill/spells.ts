@@ -3,7 +3,7 @@ import type { DrillSpell } from "../../../../types/drill";
 export const KAEL_SPELLS: readonly DrillSpell[] = [
   {
     id: "fire",
-    name: "Fire",
+    name: "Blaze",
     color: 0xff713c,
     core: 0xffefad,
     damage: 32,
@@ -18,7 +18,7 @@ export const KAEL_SPELLS: readonly DrillSpell[] = [
   },
   {
     id: "ice",
-    name: "Ice",
+    name: "Frost",
     color: 0x70eaff,
     core: 0xe9fcff,
     damage: 24,
@@ -33,7 +33,7 @@ export const KAEL_SPELLS: readonly DrillSpell[] = [
   },
   {
     id: "volt",
-    name: "Thunder",
+    name: "Storm",
     color: 0xdab6ff,
     core: 0xfff3a6,
     damage: 48,

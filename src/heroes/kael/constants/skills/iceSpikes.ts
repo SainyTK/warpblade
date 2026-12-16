@@ -16,11 +16,11 @@ const NATIVE: readonly NativeStep[] = [
 ];
 
 const LEVELS = drillLevels(NATIVE, [
-  { text: "Ice freezes foes 0.5 s longer.", drill: { freeze: 0.5 } },
+  { text: "Frost freezes foes 0.5 s longer.", drill: { freeze: 0.5 } },
   { text: "New: a slash on a frozen foe shatters it for 1 AD.", drill: { shatter: 1 } },
-  { text: "New: ice hits 0.4 AD harder.", drill: { spike: 0.4 } },
+  { text: "New: Frost hits 0.4 AD harder.", drill: { spike: 0.4 } },
   { text: "Freeze 1 s longer; shatter 2 AD.", drill: { freeze: 1, shatter: 2 } },
-  { text: "New: ice chills the foes around.", drill: { chill: 2 } },
+  { text: "New: Frost chills the foes around.", drill: { chill: 2 } },
   { text: "New: a shatter splashes foes near for 0.8 AD.", drill: { splash: 0.8 } },
   { text: "Shatter 4 AD; splash 1.5 AD.", drill: { shatter: 4, splash: 1.5 } },
   { text: "Freeze 1.5 s longer; shatter 7 AD.", drill: { freeze: 1.5, shatter: 7 } },
@@ -34,7 +34,7 @@ export const ICE_SPIKES: SkillDef = {
   risk: "timed",
   button: "I",
   roles: ["boss", "crowd"],
-  text: "Ice freezes longer, and a slash shatters a frozen foe.",
+  text: "Frost freezes longer, and a slash shatters a frozen foe.",
   levels: LEVELS,
   evolution: {
     partner: "k_reap",

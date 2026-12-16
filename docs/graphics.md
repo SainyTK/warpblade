@@ -14,7 +14,7 @@ The light buffer holds additive light per art pixel.
 Light alone never turns a dark pixel white, so outlines under a burst stay readable, and stacking more glow on one spot adds little.
 Put the brightest part of an effect in the color buffer as pixels, and use light for the bloom around it.
 
-Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, weather, mist, numbers, foe effects in front.
+Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
 Foe effects are every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
 They draw last, so no hero effect, particle or number ever covers them.
 

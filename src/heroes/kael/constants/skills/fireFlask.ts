@@ -16,14 +16,14 @@ const NATIVE: readonly NativeStep[] = [
 ];
 
 const LEVELS = drillLevels(NATIVE, [
-  { text: "Fire sets foes burning for 2 s.", drill: { burn: 2 } },
-  { text: "New: fire hits 0.5 AD harder.", drill: { blast: 0.5 } },
-  { text: "New: fire knocks foes off balance.", drill: { knock: 0.4 } },
-  { text: "Burns 2 to 4 s; fire 1 AD harder.", drill: { burn: 4, blast: 1 } },
+  { text: "Blaze sets foes burning for 2 s.", drill: { burn: 2 } },
+  { text: "New: Blaze hits 0.5 AD harder.", drill: { blast: 0.5 } },
+  { text: "New: Blaze knocks foes off balance.", drill: { knock: 0.4 } },
+  { text: "Burns 2 to 4 s; Blaze 1 AD harder.", drill: { burn: 4, blast: 1 } },
   { text: "New: a slash on a burning foe flares around it for 0.6 AD.", drill: { flare: 0.6 } },
   { text: "Every spell blast is 20% wider.", drill: { area: 0.2 } },
-  { text: "New: Fire throws two flasks.", drill: { flasks: 1 } },
-  { text: "Fire 2.5 AD harder; flare 1.5 AD.", drill: { blast: 2.5, flare: 1.5 } },
+  { text: "New: Blaze throws two flasks.", drill: { flasks: 1 } },
+  { text: "Blaze 2.5 AD harder; flare 1.5 AD.", drill: { blast: 2.5, flare: 1.5 } },
 ]);
 
 export const FIRE_FLASK: SkillDef = {
@@ -34,13 +34,13 @@ export const FIRE_FLASK: SkillDef = {
   risk: "easy",
   button: "I",
   roles: ["crowd"],
-  text: "Fire sets foes burning, and the sword makes burning foes flare.",
+  text: "Blaze sets foes burning, and the sword makes burning foes flare.",
   levels: LEVELS,
   evolution: {
     partner: "k_familiar",
     name: "Sunflask",
-    text: "Each fire blast throws three smaller blasts at the foes near it.",
-    row: evolvedRow(LEVELS[7], "Each fire blast throws three more.", {
+    text: "Each Blaze blast throws three smaller blasts at the foes near it.",
+    row: evolvedRow(LEVELS[7], "Each Blaze blast throws three more.", {
       ...drillValues({ children: 3 }),
       children: 3,
     }),

@@ -12,4 +12,4 @@ export {
   updateBossFight,
 } from "./fight";
 export { bossProfile } from "./profiles";
-export { bossBarView, bossCardView, miniLight } from "./view";
+export { bossBarView, bossCardView, bossStagger, miniLight } from "./view";

@@ -7,6 +7,7 @@ import type { HudPlace, Insets, StageLayout } from "../types/layout";
 import { hudPlace, outsideHudRoom } from "../utils/hudPlace";
 import { stageLayout } from "../utils/stageLayout";
 import { touchHeight } from "../utils/touchReach";
+import { measureCrystalWatch } from "./crystalWatch";
 import { sizeDangerGlow } from "./dangerGlow";
 import { byId } from "./dom";
 
@@ -110,6 +111,7 @@ export function fitStage(): void {
     }
     document.body.dataset.hud = hudPlace(layout.stageY / dpr, safe.top, heights);
     setHudReach(reachInStage());
+    measureCrystalWatch();
     const { cols, rows } = layout;
     const key = [cols, rows, layout.artLeft, layout.artTop].join();
     if (!ctx || key === painted) return;

@@ -1,13 +1,13 @@
 import { STAGGER } from "../constants/combat";
 import { HP_BAR, MOTE_COLORS, STUN_STAR, STUN_STAR_DIM } from "../constants/effectColors";
 import { HERO_CANVAS } from "../constants/hero";
-import { FROZEN_TINT_BY_RANK, HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
+import { BIG_FOE_HIT, FROZEN_TINT_BY_RANK, HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { ULT_LEVELS } from "../constants/ultimate";
 import { drillView, usesDrill } from "../drill";
 import { ellipseRing, fleck, glow, glowLine, hairline, place, px, viewX } from "../engine/frame";
-import { blit, detailCanvas } from "../engine/sprite";
+import { blit, blitRing, detailCanvas } from "../engine/sprite";
 import { bossCharging, miniLight } from "../game/bossFight";
 import { fineRing, stampArt } from "../game/effects/fine";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
@@ -20,12 +20,14 @@ import { game, hero } from "../game/state";
 import { fieldPace } from "../game/timeFields";
 import { REDUCED_MOTION } from "../game/world";
 import type { Enemy } from "../types/enemy";
+import type { SpriteImage } from "../types/sprite";
 import { hex, mix, WHITE } from "../utils/color";
 import { clamp, TAU } from "../utils/math";
 import { bladeAngle } from "../utils/poseFrame";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
 import { foeAway, foeBlow, foeDrawX, foeWinding, HIT_FLASH } from "./foePlace";
 import { foeSprite } from "./foeSprites";
+import { drawHeroRim } from "./heroRim";
 
 const heroSprite = detailCanvas(HERO_CANVAS.w, HERO_CANVAS.h, HERO_CANVAS.ox, HERO_CANVAS.oy);
 /** how solid the hero shows on the off beats of the blink while a blow cannot land */
@@ -69,6 +71,19 @@ function drawMinionBar(e: Enemy): void {
     fleck(x, by, HP_BAR.edge);
     fleck(x, by + 0.5, HP_BAR.edge);
   }
+}
+
+function struckFlash(e: Enemy, blow: number): number {
+  const feel = HIT_WEIGHTS[e.struck];
+  const amount = HIT_FLASH.rest + (feel.flash - HIT_FLASH.rest) * blow;
+  if (e.rank === "minion") return amount;
+  const loud = e.struck === "heavy" || e.struck === "crit";
+  return Math.min(amount, loud ? BIG_FOE_HIT.heavyFlash : BIG_FOE_HIT.flash);
+}
+
+function drawFlashRim(e: Enemy, s: SpriteImage, x: number): void {
+  if (e.rank === "minion" || e.flash <= 0) return;
+  blitRing(s, x, e.y, e.face < 0, s.res, () => WHITE);
 }
 
 /** a foe inside a field that slows it is rimmed in teal */
@@ -127,7 +142,7 @@ export function drawEnemies(): void {
             : e.chill > 0
               ? PAL.ice[3]
               : 0;
-    const struck = HIT_FLASH.rest + (struckFeel.flash - HIT_FLASH.rest) * blow;
+    const struck = struckFlash(e, blow);
     const tintAmount =
       e.flash > 0 ? struck : e.frozen > 0 ? frozen.amount : time.amount ? time.amount : e.chill > 0 ? 0.3 : 0;
     const light = miniLight(e);
@@ -135,6 +150,7 @@ export function drawEnemies(): void {
     if (light !== null) drawEliteRing(e, s, at, ringRamp(light), miniRingWidth(charge));
     else if (e.elite) drawEliteRing(e, s, at);
     blit(s, at, e.y, e.face < 0, { tint, tintAmount, lean, squash });
+    drawFlashRim(e, s, at);
     place();
     const [cx, cy] = enemyCenter(e);
     glow(cx, cy, kind.glowRadius?.(e) ?? kind.glow.radius, kind.glow.color, winding ? 0.5 : 0.22);
@@ -205,6 +221,7 @@ export function drawHeroLayer(): void {
     Math.floor(game.t * 20) % 2 === 0;
   const struck = h.state === "hurt" && h.st < 0.06;
   const shown = shownKit().heroAlpha?.() ?? 1;
+  drawHeroRim(heroSprite, shown, struck);
   if (shown > 0)
     blit(heroSprite, h.x, h.y, h.face < 0, {
       alpha: shown,

@@ -75,6 +75,7 @@ A Fusion's name stays ??? on cards and in the Codex until the player has made it
 - An elite drops each kind with a 10% chance; any other foe with a 0.15% chance. Training drops none.
 - Shards pop out, fall and bounce, and are picked up by touch. Any left lying fly to the nearest standing hero after 7 seconds, so none is lost.
 - Picking one up shows a banner ("Heart Shard +3 max HP", with the player's tag in a room), a ring and a burst in the shard's colour, and the bar flashes.
+  While a mini boss or boss stands, the pickup shows a cue over the hero ("+3 MAX HP") in place of the banner.
 - The HP and MP bars start at 60% of their width and grow to full as shards come in: full at 36 Heart Shards and 21 Mana Shards (`VITAL_BAR`).
 - The shard counts live in `progress`, so each player in a room keeps their own.
 
@@ -147,7 +148,9 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`); the rest of the crowd waits behind them, so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
+While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`), so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
+The rest of the crowd keeps swinging, and its blows glance off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
+A glance does not flash the crystal, does not count as a hit on the crystal bar and plays no sound.
 Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
 
 ### The clock
@@ -193,7 +196,7 @@ The banners name the sides in short: "Foes from the West", "Next from the West a
 Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
-Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, staggers, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
 Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
 It sits at 38% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/bannerPlace.ts`, measured each time a banner shows).
 When the room between is short, as late in a run at 640 by 360, the text shrinks a pixel at a time, down to 12 px, until the plate fits.
@@ -316,7 +319,20 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
   Stage hazards and effects no foe owns run with no acting foe and report no blower (`asNoFoe`); only foe code that runs outside a foe's step falls back to the nearest foe within 44 px when that is a mini boss or boss.
   Hazards, minions, elites and the crystal never make anything reel, and The Unblinking never reels.
   In a co-op room any seat's parry or perfect dodge starts it and every seat's hits get the bonus.
-  A reeling foe shows REELING over it and a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
+  A reeling foe shows a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
+
+Big foe fights stay readable (`src/scene/callouts.ts`, `src/scene/heroRim.ts`, `BIG_FOE_HIT` and `HERO_RIM` in `src/constants/hitFeel.ts`):
+
+- A stagger break or a reel shows a callout over the foe it belongs to: STAGGERED in red while the stagger lasts and for at least 1.2 s after the break (a boss that shrugs off stuns, such as the Cinder Smith, ends the stun at once), or REELING in gold while the reel lasts, never both, with STAGGERED first.
+  It is a dark plate with a 1 px dark edge whose bottom sits 4 px over the foe's box, kept 4 px inside the screen's sides and 2 px under the HUD and the crystal bar.
+  It pops one size larger for its first 0.08 s and fades over the last 0.2 s; with reduced motion it skips the pop.
+  Damage numbers over that foe stop rising 1 px under the plate and fade there, so no figure sits under it.
+- A hit's word (CRIT, BACK, AIR, BREAK) shows once per foe: a new number over a foe that already shows the same word carries only its figure.
+  A word cue without a number (KEEN, PARRY, PERFECT) gives way to the same word popping within 40 px of it, so a string of Keen blows shows one KEEN (`CUE_REPEAT`).
+- A hero's hit sparks on a mini boss or boss are 0.7 times as large, sit on the edge of the foe's box nearest the hero, at the hero's height kept within the middle 60% of the box, and at most 3 show on one foe, a new one ending the oldest.
+- A mini boss's or boss's hit flash goes at most 0.25 of the way to white, or 0.35 for heavy blows and crits, and a 1 px white rim rings it while the flash lasts, so its face and gear stay in view under a fast string.
+- A hero whose box overlaps a living mini boss's or boss's box, or comes within 4 px of it, gets a rim: a dark outer line and an inner line in the hero's own light.
+  It fades in over 0.08 s and out over 0.15 s, per seat in a room, and never shows while the hero is hidden or in the first 0.06 s of being hurt.
 
 A mini boss is one of its stage's own foes, or a foe of its own, drawn with its art inside a ring in its own light, with a name, an epithet card, the boss bar and telegraphed moves it casts every 6.5 s (4.5 s from phase 2): a floor ring and light flare for 0.75 s, then pillars of light onto the hero, a row of floor spikes both ways, a call of two or three adds, or a fan of thorns to both sides (`src/game/miniBoss/`).
 
