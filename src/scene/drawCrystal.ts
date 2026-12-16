@@ -1,8 +1,9 @@
-import { CRYSTAL } from "../constants/defense";
+import { CRYSTAL, CRYSTAL_WARD } from "../constants/defense";
 import { PAL } from "../constants/palette";
 import { GROUND } from "../constants/stage";
-import { ellipseRing, fleck, glow, hairline, place, polygon, shade, sparkle } from "../engine/frame";
+import { ellipseRing, fleck, glow, hairline, line, place, polygon, shade, sparkle } from "../engine/frame";
 import type { CrystalView } from "../game/adventure";
+import { REDUCED_MOTION } from "../game/world";
 import { mix, scale, WHITE } from "../utils/color";
 import { grain } from "../utils/grain";
 import type { ScenePalette } from "./eras/sceneDef";
@@ -116,6 +117,40 @@ function shards(x: number): void {
   }
 }
 
+const crystalCenterY = (t: number): number => GROUND - CRYSTAL.floatY - CRYSTAL.height / 2 + Math.sin(t * 2) * BOB;
+
+function wardFacets(x: number, cy: number, side: number, out: number): (readonly [number, number])[] {
+  const half = CRYSTAL.height / 2;
+  const tip = half * (1 - (1 - TAPER) * 0.4);
+  return [
+    [x + side * (HALF_WIDTH * 0.4 + out), cy - tip - out],
+    [x + side * (HALF_WIDTH + out), cy - half * TAPER],
+    [x + side * (HALF_WIDTH + out), cy + half * TAPER],
+    [x + side * (HALF_WIDTH * 0.4 + out), cy + tip + out],
+  ];
+}
+
+export function drawCrystalWard(view: CrystalView, t: number): void {
+  if (view.shattered || view.glance <= 0) return;
+  place();
+  const { x, glance, glanceSide: side } = view;
+  const cy = crystalCenterY(t);
+  const a = CRYSTAL_WARD.alpha * glance;
+  const ward = wardFacets(x, cy, side, CRYSTAL_WARD.gap);
+  const seam = wardFacets(x, cy, side, CRYSTAL_WARD.gap - 0.5);
+  for (let i = 0; i + 1 < ward.length; i++) {
+    line(ward[i][0], ward[i][1], ward[i + 1][0], ward[i + 1][1], PAL.crystal[3], a);
+    hairline(seam[i][0], seam[i][1], seam[i + 1][0], seam[i + 1][1], WHITE, a);
+  }
+  if (REDUCED_MOTION) return;
+  const drift = (1 - glance) * CRYSTAL_WARD.drift;
+  for (let i = 0; i < CRYSTAL_WARD.flecks; i++) {
+    const [x0, y0] = ward[i];
+    const [x1, y1] = ward[i + 1];
+    fleck((x0 + x1) / 2 + side * (1 + drift), (y0 + y1) / 2, PAL.crystal[4], a);
+  }
+}
+
 export function drawCrystal(view: CrystalView, t: number, palette: ScenePalette): void {
   place();
   const { x, flash, share } = view;
@@ -124,7 +159,7 @@ export function drawCrystal(view: CrystalView, t: number, palette: ScenePalette)
     shards(x);
     return;
   }
-  const cy = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2 + Math.sin(t * 2) * BOB;
+  const cy = crystalCenterY(t);
   const pulse = view.low ? 0.5 + 0.5 * Math.sin(t * 9) : 0.75 + 0.1 * Math.sin(t * 2.4);
   glow(x, cy, 34, view.low ? PAL.heart[3] : PAL.crystal[3], 0.32 * pulse);
   ellipseRing(x, GROUND - PEDESTAL.height, 10, 2, PAL.crystal[4], 0.5 * pulse);

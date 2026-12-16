@@ -1,7 +1,7 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
 import { drawDrillOver, drawDrillOverEffects } from "../drill";
 import { beginFrame, composite, setCameraX, setShake, setViewX } from "../engine/frame";
-import { drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
+import { crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/build/chests";
 import { coop, eachHero } from "../game/coopHooks";
@@ -17,6 +17,7 @@ import { beginHeroLayer, drawFoeLayer, endHeroLayer } from "./calmLayer";
 import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
 import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbience";
 import { drawCoins } from "./drawCoins";
+import { drawCrystalWard } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
 import { drawNumbers } from "./drawNumbers";
 import { drawReels } from "./drawReels";
@@ -74,6 +75,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   lights.draw();
   endHeroLayer();
   drawReels();
+  const crystal = arena ? null : crystalView();
+  if (crystal) drawCrystalWard(crystal, game.t);
   eachHero(() => hero.sword?.draw());
   drawPickups();
   drawCoins();

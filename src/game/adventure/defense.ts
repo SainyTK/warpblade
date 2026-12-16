@@ -1,5 +1,5 @@
 import type { BigFoeCall } from "../../constants/defense";
-import { CRYSTAL, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
+import { CRYSTAL, CRYSTAL_WARD, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
 import { stageSeed } from "../../services/stageSeed";
 import { STAGES } from "../../stages";
 import { runRates } from "../../store/meta";
@@ -20,6 +20,8 @@ export interface Crystal {
   flash: number;
   lastHitAt: number;
   struckBy: WeakMap<Enemy, number>;
+  glance: number;
+  glanceSide: number;
 }
 
 export interface Fronts {
@@ -87,7 +89,16 @@ export function resetAdventure(): void {
 }
 
 function freshCrystal(x: number): Crystal {
-  return { x, hp: CRYSTAL.hp, max: CRYSTAL.hp, flash: 0, lastHitAt: Number.NEGATIVE_INFINITY, struckBy: new WeakMap() };
+  return {
+    x,
+    hp: CRYSTAL.hp,
+    max: CRYSTAL.hp,
+    flash: 0,
+    lastHitAt: Number.NEGATIVE_INFINITY,
+    struckBy: new WeakMap(),
+    glance: 0,
+    glanceSide: 1,
+  };
 }
 
 export function beginAdventure(stageId: StageId, hyper: boolean): void {
@@ -158,11 +169,13 @@ export interface CrystalView {
   flash: number;
   shattered: boolean;
   struckAt: number;
+  glance: number;
+  glanceSide: number;
 }
 
 export function crystalView(): CrystalView | null {
   if (!defense) return null;
-  const { x, hp, max, flash, lastHitAt } = defense.crystal;
+  const { x, hp, max, flash, lastHitAt, glance, glanceSide } = defense.crystal;
   const share = Math.max(0, hp) / max;
   return {
     x,
@@ -171,6 +184,8 @@ export function crystalView(): CrystalView | null {
     flash: flash / CRYSTAL.flashSeconds,
     shattered: defense.end === "shattered",
     struckAt: lastHitAt,
+    glance: glance / CRYSTAL_WARD.seconds,
+    glanceSide,
   };
 }
 

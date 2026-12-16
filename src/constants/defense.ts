@@ -137,6 +137,8 @@ export const CRYSTAL = {
   floatY: 14,
 } as const;
 
+export const CRYSTAL_WARD = { seconds: 0.25, gap: 2, alpha: 0.9, flecks: 3, drift: 4 } as const;
+
 export const REVIVE = { firstSeconds: 3, growth: 1.5, mostSeconds: 30, guardSeconds: 2 } as const;
 
 export const PICK_DELAY_SECONDS = 0.35;
