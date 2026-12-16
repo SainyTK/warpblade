@@ -31,6 +31,8 @@ export function miniLight(e: Enemy): number | null {
 
 export function bossStagger(e: Enemy): { age: number; left: number } | null {
   const f = currentBossFight();
-  if (!f || f.boss !== e || f.poise.broken <= 0) return null;
-  return { age: BOSS_POISE.broken - f.poise.broken, left: Math.min(f.poise.broken, e.stun) };
+  if (!f || f.boss !== e) return null;
+  const { broken, shown } = f.poise;
+  if (broken <= 0 && shown <= 0) return null;
+  return { age: BOSS_POISE.shown - shown, left: Math.max(shown, Math.min(broken, e.stun)) };
 }

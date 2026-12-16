@@ -9,14 +9,16 @@ export interface Poise {
   idle: number;
   broken: number;
   breaks: number;
+  shown: number;
 }
 
-export const freshPoise = (): Poise => ({ taken: 0, fill: 0, idle: 0, broken: 0, breaks: 0 });
+export const freshPoise = (): Poise => ({ taken: 0, fill: 0, idle: 0, broken: 0, breaks: 0, shown: 0 });
 
 function breakPoise(p: Poise, boss: Enemy): void {
   p.fill = 1;
   p.broken = BOSS_POISE.broken;
   p.breaks++;
+  p.shown = BOSS_POISE.shown;
   boss.stun = Math.max(boss.stun, BOSS_POISE.broken);
   boss.vx = 0;
   shake(0.4, 3);
@@ -24,6 +26,7 @@ function breakPoise(p: Poise, boss: Enemy): void {
 }
 
 export function updatePoise(p: Poise, boss: Enemy, dt: number): void {
+  p.shown = Math.max(0, p.shown - dt);
   if (p.broken > 0) {
     p.broken -= dt;
     p.taken = 0;

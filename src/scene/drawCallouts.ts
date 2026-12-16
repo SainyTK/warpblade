@@ -10,11 +10,11 @@ import { drawFineText } from "./numberText";
 
 const SHADE = 0.78;
 
-function drawPlate(c: Callout): void {
-  const x0 = Math.round(projectX(c.left) * RES);
-  const y0 = Math.round(projectY(c.top) * RES);
-  const x1 = Math.round(projectX(c.right) * RES);
-  const y1 = Math.round(projectY(c.bottom) * RES);
+function drawPlate(c: Callout, dx: number, dy: number): void {
+  const x0 = (projectX(c.left) + dx) * RES;
+  const y0 = (projectY(c.top) + dy) * RES;
+  const x1 = (projectX(c.right) + dx) * RES;
+  const y1 = (projectY(c.bottom) + dy) * RES;
   const edge = CALLOUT.border * RES;
   for (let y = y0; y < y1; y++)
     for (let x = x0; x < x1; x++) {
@@ -28,8 +28,11 @@ export function drawCallouts(): void {
   for (const e of game.enemies) {
     const c = calloutOver(e);
     if (!c) continue;
-    drawPlate(c);
-    const top = c.top + CALLOUT.border + CALLOUT.pad;
-    drawFineText(c.word, (c.left + c.right) / 2, top, c.ink, scale(c.ink, SHADE), FEEDBACK_EDGE, c.cell, c.alpha);
+    const dx = Math.round(projectX(c.left)) - projectX(c.left);
+    const dy = Math.round(projectY(c.top)) - projectY(c.top);
+    drawPlate(c, dx, dy);
+    const top = c.top + dy + CALLOUT.border + CALLOUT.pad;
+    const mid = (c.left + c.right) / 2 + dx;
+    drawFineText(c.word, mid, top, c.ink, scale(c.ink, SHADE), FEEDBACK_EDGE, c.cell, c.alpha);
   }
 }
