@@ -330,7 +330,7 @@ Big foe fights stay readable (`src/scene/callouts.ts`, `src/scene/heroRim.ts`, `
 - A hit's word (CRIT, BACK, AIR, BREAK) shows once per foe: a new number over a foe that already shows the same word carries only its figure.
   A word cue without a number (KEEN, PARRY, PERFECT) gives way to the same word popping within 40 px of it, so a string of Keen blows shows one KEEN (`CUE_REPEAT`).
 - A hero's hit sparks on a mini boss or boss are 0.7 times as large, sit on the edge of the foe's box nearest the hero, at the hero's height kept within the middle 60% of the box, and at most 3 show on one foe, a new one ending the oldest.
-- A mini boss's or boss's hit flash goes at most 0.45 of the way to white, or 0.6 for heavy blows and crits, and a 1 px white rim rings it while the flash lasts, so its face and gear stay in view.
+- A mini boss's or boss's hit flash goes at most 0.25 of the way to white, or 0.35 for heavy blows and crits, and a 1 px white rim rings it while the flash lasts, so its face and gear stay in view under a fast string.
 - A hero whose box overlaps a living mini boss's or boss's box, or comes within 4 px of it, gets a rim: a dark outer line and an inner line in the hero's own light.
   It fades in over 0.08 s and out over 0.15 s, per seat in a room, and never shows while the hero is hidden or in the first 0.06 s of being hurt.
 
