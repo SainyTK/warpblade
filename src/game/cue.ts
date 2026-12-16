@@ -6,12 +6,13 @@ import { game } from "./state";
 export function cue(x: number, y: number, word: CueWord): void {
   game.numbers.push({
     x,
-    y: freeY({ x, value: 0, tag: word, big: false, quiet: false, punch: 0 }, y),
+    y: freeY({ x, value: 0, tag: word, big: false, quiet: false, bare: false, punch: 0 }, y),
     vy: -40,
     value: 0,
     tag: word,
     big: false,
     quiet: false,
+    bare: false,
     foe: null,
     life: 0.8,
     age: 0,

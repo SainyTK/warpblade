@@ -13,6 +13,9 @@ import { fxRng, game } from "./state";
 const mergeable = (n: DamageNumber, e: Enemy, tag: DamageTag, big: boolean, quiet: boolean): boolean =>
   n.foe === e && n.tag === tag && n.big === big && n.quiet === quiet && n.age < N.merge;
 
+const wordShowing = (n: DamageNumber, e: Enemy, tag: DamageTag): boolean =>
+  n.foe === e && n.tag === tag && !n.quiet && !n.bare && n.age < NUMBER_LOOK.wordShow + NUMBER_LOOK.wordFade;
+
 const remove = (n: DamageNumber): void => {
   game.numbers.splice(game.numbers.indexOf(n), 1);
 };
@@ -46,9 +49,10 @@ export function popNumber(e: Enemy, value: number, tag: DamageTag, big: boolean,
     return;
   }
   makeRoom(e, quiet);
+  const bare = Boolean(NUMBER_WORDS[tag]) && !quiet && game.numbers.some((n) => wordShowing(n, e, tag));
   const box = enemyBox(e);
   const x = (box[0] + box[2]) / 2 + fxRng.range(-4, 4);
-  const shape = { x, value, tag, big, quiet, punch };
+  const shape = { x, value, tag, big, quiet, bare, punch };
   game.numbers.push({
     x,
     y: freeY(shape, box[1] - 2),
@@ -58,6 +62,7 @@ export function popNumber(e: Enemy, value: number, tag: DamageTag, big: boolean,
     tag,
     big,
     quiet,
+    bare,
     foe: e,
     life: big ? N.bigLife : N.life,
     kick: N.kick,
@@ -65,12 +70,12 @@ export function popNumber(e: Enemy, value: number, tag: DamageTag, big: boolean,
   });
 }
 
-type NumberShape = Pick<DamageNumber, "x" | "value" | "tag" | "big" | "quiet" | "punch">;
+type NumberShape = Pick<DamageNumber, "x" | "value" | "tag" | "big" | "quiet" | "bare" | "punch">;
 
 /** the art pixels a number covers with its word, as left, top, right, bottom */
 function numberRect(n: NumberShape, y: number): [number, number, number, number] {
   const scale = ((n.big ? NUMBER_LOOK.bigCell : NUMBER_LOOK.cell) + n.punch) / RES;
-  const word = n.value && !n.quiet ? NUMBER_WORDS[n.tag] : "";
+  const word = n.value && !n.quiet && !n.bare ? NUMBER_WORDS[n.tag] : "";
   const w = Math.max(textWidth(n.value ? numberFigure(n.value) : NUMBER_WORDS[n.tag], scale), textWidth(word));
   const top = word ? y - WORD_LIFT : y;
   return [n.x - w / 2 - 1, top - 1, n.x + w / 2 + 1, y + GLYPH.h * scale + 1];
