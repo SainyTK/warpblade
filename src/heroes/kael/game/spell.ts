@@ -108,9 +108,9 @@ export function castFree(a: KaelAbility, power: number): void {
 const TAB: Readonly<Record<KaelAbility, { label: string; tint: string }>> = {
   lance: { label: "LANCE", tint: "var(--crystal)" },
   burst: { label: "BURST", tint: "var(--mist)" },
-  fire: { label: "FIRE", tint: "var(--fire)" },
-  ice: { label: "ICE", tint: "var(--ice)" },
-  volt: { label: "BOLT", tint: "var(--volt)" },
+  fire: { label: "BLAZE", tint: "var(--fire)" },
+  ice: { label: "FROST", tint: "var(--ice)" },
+  volt: { label: "STORM", tint: "var(--volt)" },
 };
 
 /** Kael's abilities on I, in the order O turns through them: Crystal Lance and Crystal Burst, then the element spells */

@@ -11,7 +11,7 @@ export const KAEL_CONTROLS: HeroControls = {
       "Guard: hold to block blows from the front. Press just as a blow lands to parry: a riposte cut, then Attack blinks you behind the attacker",
     cast: "Cast the selected ability: Crystal Lance, Crystal Burst or a spell you learn. If it is recharging, the next ready one goes",
     castWide:
-      "Wide form for half again the MP: three lances, a burst that pulls foes in, a wall of fire, an ice field, a chain of bolts",
+      "Wide form for half again the MP: three lances, a burst that pulls foes in, a Blaze wall, a Frost field, a Storm chain",
     cycle: "Switch ability: lance, burst and the spells you learn",
   },
   touch: {

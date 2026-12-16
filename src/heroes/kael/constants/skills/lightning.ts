@@ -16,11 +16,11 @@ const NATIVE: readonly NativeStep[] = [
 ];
 
 const LEVELS = drillLevels(NATIVE, [
-  { text: "Thunder arcs to 1 more foe.", drill: { arcs: 1, arc: 0.6 } },
+  { text: "Storm arcs to 1 more foe.", drill: { arcs: 1, arc: 0.6 } },
   { text: "New: the struck foe takes an extra bolt.", drill: { bolt: 0.5 } },
   { text: "New: the arcs shock foes.", drill: { shock: 1 } },
   { text: "Arcs to 2 more foes.", drill: { arcs: 2 } },
-  { text: "New: thunder-infused slashes arc too.", drill: { infused: 1 } },
+  { text: "New: Storm-infused slashes arc too.", drill: { infused: 1 } },
   { text: "Arcs hit twice as hard.", drill: { arc: 1.2 } },
   { text: "Arcs to 4 more foes.", drill: { arcs: 4 } },
   { text: "Arcs and the bolt hit far harder.", drill: { arc: 2.5, bolt: 2 } },
@@ -34,13 +34,13 @@ export const LIGHTNING: SkillDef = {
   risk: "easy",
   button: "I",
   roles: ["crowd", "air"],
-  text: "Thunder arcs on to more foes, and thunder-infused slashes arc too.",
+  text: "Storm arcs on to more foes, and Storm-infused slashes arc too.",
   levels: LEVELS,
   evolution: {
     partner: "k_static",
     name: "Thunderhead",
-    text: "Thunder strikes the same foe again 0.3 s later.",
-    row: evolvedRow(LEVELS[7], "Thunder strikes twice.", {
+    text: "Storm strikes the same foe again 0.3 s later.",
+    row: evolvedRow(LEVELS[7], "Storm strikes twice.", {
       ...drillValues({ again: 0.3 }),
       cloud: 5,
       cloudArcs: 2,
