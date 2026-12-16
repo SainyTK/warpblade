@@ -28,6 +28,9 @@ export const DAMAGE_NUMBERS = {
   kick: 0.09,
 } as const;
 
+/** a cue word gives way to the same word popping within this many art pixels of it */
+export const CUE_REPEAT = { reach: 40 } as const;
+
 export const NUMBER_PUNCH = { quiet: 0, plain: 0, heavy: 1, big: 1 } as const;
 
 /** the word drawn over each kind of number; plain and burn hits carry none */
