@@ -12,7 +12,7 @@ import { ceriseArt } from "./ui/touchArt";
 
 /**
  * Cerise's code entry, read by the hero registry (src/heroes/index.ts): her kit, combo moves, skill code, Rose Tempest,
- * icons, touch art and the PT bar. Her data entry is `character.ts` beside it.
+ * icons, touch art and the POINT bar. Her data entry is `character.ts` beside it.
  */
 export const CERISE_MODULE: HeroModule = {
   kit: CERISE_KIT,

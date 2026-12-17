@@ -179,9 +179,9 @@ The lunge reaches 62 px, 10 px more for each Point it spends; with three Points 
 A thrust strikes on frame 4 and the string runs at about 0.27 real seconds from one blow to the next with J pressed on the beat, against Kael's 0.45, so the string's damage a second is a little under Kael's when mashed and far over it on the beat.
 The lunge closes the combo once its follow-through starts, so J starts the next string over its recovery.
 
-### Points (PT bar)
+### Points (POINT bar)
 
-Points are pips on a bar under stamina, label PT, five at most.
+Points are pips on a bar under stamina, label POINT, five at most.
 
 - A Keen blow that lands gives one Point.
 - A parry gives one, and each riposte that lands one more.

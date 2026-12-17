@@ -59,7 +59,7 @@ The hop back is a travel move: it calls `travelEnded()` when it lands.
 
 ### The meter: the chamber
 
-`RD` on the HUD: six cells, one per round, with the count after the bar.
+`ROUND` on the HUD: six cells, one per round, with the count after the bar.
 The bar glows while the rounds are hot and flashes when a Trigger clicks on an empty chamber.
 Rounds come from a reload (to full) and a parry (2).
 Spend: a Trigger 1, the warp arrival 1, Slug Shot 1, Scatter Blast 2, Cylinder Break all.

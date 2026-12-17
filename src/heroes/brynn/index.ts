@@ -11,7 +11,7 @@ import { BRYNN_ICONS } from "./ui/icons";
 import { brynnArt } from "./ui/touchArt";
 
 /** Brynn's code entry, read by the hero registry (src/heroes/index.ts): her kit, moves, skill code, ultimate, icons,
- *  touch art and the HF bar. Her data entry is `character.ts` beside it */
+ *  touch art and the HEFT bar. Her data entry is `character.ts` beside it */
 export const BRYNN_MODULE: HeroModule = {
   kit: BRYNN_KIT,
   moves: BRYNN_MOVES,

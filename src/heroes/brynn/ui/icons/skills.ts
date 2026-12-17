@@ -178,7 +178,7 @@ export const BRYNN_SKILL_BASE_ICONS: Record<string, (s: SpriteCanvas) => void> =
     fill(s, () => s.stroke(3, 10, 13, 10, 0.4, hex("#c48a3c")));
     fill(s, () => s.set(6, 6, WHITE));
   },
-  /** the HF bar filling, a flame under it */
+  /** the HEFT bar filling, a flame under it */
   br_bellows: (s) => {
     fill(s, () => s.block(2, 4, CRIMSON[1], 12, 3));
     fill(s, () => s.block(2, 4, CRIMSON[4], 9, 3));

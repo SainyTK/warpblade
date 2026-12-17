@@ -336,7 +336,7 @@ A hero with a resource of its own gives the HUD one bar under stamina:
 
 ```ts
 meter: {
-  label: "RD",                 // two capitals, as HP, MP and ST
+  label: "ROUND",              // one word of at most five capitals, as HP, MP and DASH
   tint: "#9ad0ff",             // any CSS colour
   share: () => rounds / 6,     // 0 to 1
   cells: () => 6,              // optional: notches between equal cells

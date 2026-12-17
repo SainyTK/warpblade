@@ -5,7 +5,7 @@ import { calder } from "./state";
 
 /** the chamber on the HUD: a cell per round, the count after it, aglow while hot and flashing on a dry click */
 export const CALDER_METER: HeroMeter = {
-  label: "RD",
+  label: "ROUND",
   get tint() {
     return calder.hot ? CHAMBER_TINT.hot : CHAMBER_TINT.cold;
   },

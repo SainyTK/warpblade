@@ -13,4 +13,4 @@ export const FOCUS = {
 } as const;
 
 /** the Focus bar's label and colour on the HUD */
-export const FOCUS_BAR = { label: "FO", tint: "#dfe5ff" } as const;
+export const FOCUS_BAR = { label: "FOCUS", tint: "#dfe5ff" } as const;

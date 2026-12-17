@@ -6,7 +6,7 @@ import { ringTier } from "./whirl";
 
 /** the Whirl bar on the HUD: it glows while the ring's top tier turns round him */
 export const WHIRL_METER: HeroMeter = {
-  label: "WH",
+  label: "WHIRL",
   tint: ZAFIR_ACCENT,
   share: () => zafir.whirl / WHIRL.most,
   lit: () => ringTier() === RING_TIERS[RING_TIERS.length - 1],

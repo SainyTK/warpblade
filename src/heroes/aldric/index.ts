@@ -24,7 +24,7 @@ export const ALDRIC_MODULE: HeroModule = {
     tint: (ability) => hex(ABILITY_TAB[(ability || "rush") as AldricAbility].tint),
   },
   meter: {
-    label: "VL",
+    label: "VALOR",
     tint: DAWN_CSS,
     share: valorShare,
     lit: radiant,

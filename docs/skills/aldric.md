@@ -65,7 +65,7 @@ Every skill is on a single press or runs on its own; nothing asks for a directio
 | U | Sanctuary: a dome of 40 to 80 px by charge level for 3 s, six burns of 0.2 of the level's power each; foe shots break on it and he takes half damage inside. |
 | Up | Jump; again in the air. |
 
-Valor (VL bar, 0 to 100) fills from blocks (12), parries (25), Guard bash hits (8), Counterbashes (16) and Shield bash hits (6).
+Valor (VALOR bar, 0 to 100) fills from blocks (12), parries (25), Guard bash hits (8), Counterbashes (16) and Shield bash hits (6).
 At 100 it becomes Radiance for 6 s: each of his own blows deals 35% more, and the first landed blow of each move throws a wave of light (0.5 AD, 64 px).
 
 The ability order is Shield Rush, Sunpillar, Dawn Lance, Mending Light, Rallying Cry, the spells shown once their skill is held.

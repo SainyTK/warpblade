@@ -2,9 +2,9 @@ import type { HeroMeter } from "../../../types/heroModule";
 import { pointCap } from "./points";
 import { cerise } from "./state";
 
-/** the PT bar: one rose pip per Point, glowing when full, flashing when one comes or goes */
+/** the POINT bar: one rose pip per Point, glowing when full, flashing when one comes or goes */
 export const POINTS_METER: HeroMeter = {
-  label: "PT",
+  label: "POINT",
   tint: "#ff8fb0",
   share: () => cerise.points / pointCap(),
   cells: pointCap,
