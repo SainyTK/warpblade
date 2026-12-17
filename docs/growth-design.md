@@ -487,6 +487,22 @@ With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 186 HP at 3:
 The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP: the swarm pours in at the two edges and had not reached the crystal when it fell, and one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
 A share of 0.4 held most of these fights to the clock but cut the skill gap to 0.024 and went past the 25% limit, so 0.75 shipped; the next lever is crystal HP.
 
+Crystal HP then went from 233 to 291 beside the 0.75 share, measured on the same fights:
+
+| Fight | 233 HP | 291 HP |
+| --- | --- | --- |
+| Cinder Smith, skilled Kael | 17 HP at 3:45, shattered 2.2 s in | 75 HP at 3:45, shattered 6.7 s in |
+| Cinder Smith, skilled Brynn | 21 HP at 3:45, shattered 3 s in | 79 HP at 3:45, shattered 13.2 s in with 24% of his HP removed |
+| Cinder Smith, skilled Cerise | shattered 33 s in with 34% removed | shattered 60.9 s in with 69% removed |
+| Rift Warden, skilled Kael | shattered 25.9 s in | shattered 32.5 s in |
+| Rift Warden, skilled Brynn | shattered 61.5 s in with 55% removed | shattered 90.2 s in with 76% removed |
+| Rift Warden, skilled Cerise | shattered 64.6 s in | shattered 74.2 s in |
+| Mash runs, both stages | shattered 28.5 to 91.5 s in | shattered 31.3 to 99 s in |
+
+Every fight still ends on a shattered crystal.
+M2.1 stayed at 41.7, M2.4 is 0.624 and M6.1 fell to -0.02 (skilled 6.75 bosses of HP removed, mash 6.88): the mash bot stays at the crystal, so longer crystal life lengthens its fights as much as the skilled bot's.
+Between 3:30 and 3:45 one to three heavy foes at the crystal still take about 13 HP a second while the hero fights elsewhere.
+
 ## Experience and picks
 
 - In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
