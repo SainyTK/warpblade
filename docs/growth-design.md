@@ -148,10 +148,11 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`), so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
+From the moment the rifts tear open at 3:30 (`SWARM.at`) to the end of the stage, and while a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`heldSiegeFoes`), so a pile on the crystal during the swarm or a big foe fight cannot melt it while the hero fights.
 The rest of the crowd keeps swinging, and its blows glance off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
 A glance does not flash the crystal, does not count as a hit on the crystal bar and plays no sound.
 Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
+Patch 0.21.1 started it at the swarm's tear: the swarm's 48 foes come from both edges at once, and with every one of them chipping, every sampled stage boss fight in 0.21.0 ended on a shattered crystal, two of them before the boss arrived.
 
 ### The clock
 
@@ -218,6 +219,7 @@ Every rift is at an edge, so the swarm has to cross the field to reach the cryst
 The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
 Once 48 stand, spawning returns to the clock's packs.
 The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
+From the tear onward the crystal's ward holds the crowd back: only the three strongest foes at the crystal harm it, and the rest of the swarm's blows glance off ("Field and crystal").
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.
@@ -461,6 +463,24 @@ Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on th
 
 Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
 The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
+
+### Tuning record (the ward from the swarm's tear, 18 December 2026)
+
+Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) as well as during big foe fights.
+Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires), with the crystal's HP read at 3:30, at 3:45 and when it shattered, on 0.21.0 and on the 0.21.1 branch:
+
+| Fight | Crystal at 3:30 | At 3:45 | Shattered at |
+| --- | --- | --- | --- |
+| Cinder Smith, skilled Kael | 209 | fell first | 3:42.6, before the boss arrived |
+| Cinder Smith, skilled Brynn | 193 | fell first | 3:42.5, before the boss arrived |
+| Cinder Smith, skilled Cerise | 226 | 216 | 4:02 |
+| Rift Warden, skilled Kael | 225 | 108 | 3:57.5 |
+| Rift Warden, skilled Brynn | 233 | 233 | 4:21.7 |
+| Rift Warden, skilled Cerise | 223 | 152 | 4:21 |
+
+Every skilled reading was the same on both builds; of the six mash runs only mash Cerise on the Cinder Foundry moved (183.6 HP at 3:45 against 182.4, shattered 0.2 s later).
+The swarm pours in at the two edges and had not reached the crystal when it fell.
+One to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it, so the three-foe rule had nothing to hold back.
 
 ## Experience and picks
 
