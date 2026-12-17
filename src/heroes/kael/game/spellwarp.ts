@@ -21,7 +21,7 @@ function selectedAbility(): KaelAbility | null {
   return id && knowsAbility(id) ? id : null;
 }
 
-/** the element strikes one foe: its damage, and its status (fire burns, ice slows, lightning shocks, crystal only cuts) */
+/** the element strikes one foe: its damage, and its status (Blaze burns, Frost slows, Storm shocks, crystal only cuts) */
 function strikeWith(a: KaelAbility, e: Enemy, damage: number, v: Readonly<Record<string, number>>): void {
   const [ex, ey] = enemyCenter(e);
   dealDamage(e, damage, { fromX: hero.x, kx: hero.face * 40, ky: -30, source: "abilities" });
