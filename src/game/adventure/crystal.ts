@@ -17,6 +17,7 @@ const besiegers = new WeakSet<Enemy>();
 let harming = new Set<Enemy>();
 
 const crowdHeld = (run: Defense): boolean => bigFoeStands(run) || run.swarm !== null;
+const wardShare = (run: Defense): number => (crowdHeld(run) ? CRYSTAL.heldHarmShare : 1);
 
 function huntsHero(e: Enemy): boolean {
   if (hero.state === "dead") return false;
@@ -80,7 +81,7 @@ export function strikeCrystal(amount: number): boolean {
     crystal.glanceSide = Math.sign(foe.x - crystal.x) || 1;
     return true;
   }
-  damageCrystal(amount * CRYSTAL.strikeShare);
+  damageCrystal(amount * CRYSTAL.strikeShare * wardShare(run));
   return true;
 }
 
@@ -102,5 +103,5 @@ export function updateSiege(dt: number): void {
   const front = crowdHeld(run) ? pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.heldSiegeFoes) : pressers;
   harming = new Set(front);
   const power = front.reduce((sum, e) => sum + e.power, 0);
-  if (power > 0) damageCrystal(CRYSTAL.siegeDamagePerSecond * power * dt);
+  if (power > 0) damageCrystal(CRYSTAL.siegeDamagePerSecond * power * wardShare(run) * dt);
 }
