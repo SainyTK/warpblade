@@ -140,9 +140,10 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 233 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The crystal stands at the center with 291 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 Patch 0.20.2 raised it from 187 to 233 to give room to duel the big foes: skilled heroes lost it before the boss arrived or about 12 s into the Forge Marshal fight.
+Patch 0.21.1 raised it from 233 to 291: skilled Kael and Brynn lost it in the Cinder Foundry before the Cinder Smith arrived, to heavy foes at the crystal while they fought elsewhere.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).

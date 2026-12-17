@@ -124,7 +124,7 @@ export const COOP_ALIVE_CAP_SCALE = 1.5;
 export const HERO_HUNT_RANGE = { minion: 84, mini: 150, boss: 200 } as const;
 
 export const CRYSTAL = {
-  hp: 233,
+  hp: 291,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.2625,
   siegeReach: 60,
