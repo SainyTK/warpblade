@@ -467,24 +467,24 @@ The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so
 
 ### Tuning record (the ward from the swarm's tear, 18 December 2026)
 
-Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) and let the ward pass 40% of the held foes' harm (`heldHarmShare`).
+Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) and, from the tear only, let the ward pass 75% of the held foes' harm (`swarmHarmShare`).
 Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires), with the crystal's HP read at 3:45 and the fight's end, on 0.21.0 and on the 0.21.1 branch:
 
 | Fight | 0.21.0 | 0.21.1 |
 | --- | --- | --- |
-| Cinder Smith, skilled Kael | shattered at 3:42.6, before he arrived | 107 HP at 3:45, shattered 42.3 s into the fight |
-| Cinder Smith, skilled Brynn | shattered at 3:42.5, before he arrived | 101 HP at 3:45, shattered 41.4 s in with 33% of his HP removed |
-| Cinder Smith, skilled Cerise | shattered 23.8 s in with 28% removed | cleared in 66.6 s with 49 HP left |
-| Cinder Smith, mash Kael, Brynn, Cerise | shattered 21.1 to 65.2 s in | Kael and Cerise held to the clock, Brynn shattered 86.7 s in |
-| Rift Warden, skilled Kael | 108 HP at 3:45, shattered 17.1 s in | 178 HP at 3:45, shattered 45.8 s in |
-| Rift Warden, skilled Brynn | shattered 46.7 s in | held to the clock with 48 HP and 76% of its HP removed |
-| Rift Warden, skilled Cerise | shattered 50.8 s in | held to the clock with 55 HP |
-| Rift Warden, mash Kael, Brynn, Cerise | shattered 45.4 to 60.5 s in | all held to the clock with 29 to 49 HP |
+| Cinder Smith, skilled Kael | shattered at 3:42.6, before he arrived | 17 HP at 3:45, shattered 2.2 s into the fight |
+| Cinder Smith, skilled Brynn | shattered at 3:42.5, before he arrived | 21 HP at 3:45, shattered 3 s in |
+| Cinder Smith, skilled Cerise | shattered 23.8 s in with 28% of his HP removed | shattered 33 s in with 34% removed |
+| Rift Warden, skilled Kael | 108 HP at 3:45, shattered 17.1 s in | 137 HP at 3:45, shattered 25.9 s in |
+| Rift Warden, skilled Brynn | shattered 46.7 s in | shattered 61.5 s in with 55% of its HP removed |
+| Rift Warden, skilled Cerise | shattered 50.8 s in | shattered 64.6 s in |
+| Mash runs, both stages | shattered 21.1 to 65.2 s in | shattered 28.5 to 91.5 s in |
 
-The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP.
-The swarm pours in at the two edges and had not reached the crystal when it fell; one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
-With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 208 HP at 3:45 (168 on 0.21.0) and shatters at 4:40.5 (4:14.9).
-Over the job's 24 mini boss and boss fights, skilled clears rose from 5 to 7 of 12 (M2.1 41.7 to 58.3) and the median skilled time to kill over the designed time fell from 18.966 to 0.622 (M2.4). The skill gap in boss HP removed fell from 0.303 to 0.024 (M6.1): skilled 8.26 bosses against mash 8.06, since the mash bot stays near the crystal and now lasts as long.
+Every boss now arrives, and every fight still ends on a shattered crystal.
+Over the job's 24 mini boss and boss fights, skilled clears stayed at 5 of 12 (M2.1 41.7), the median skilled time to kill over the designed time fell from 18.966 to 0.785 (M2.4), and the skill gap went from 0.303 to 0.263 (M6.1).
+With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 186 HP at 3:45 (168 on 0.21.0) and shatters at 4:19.2 (4:14.9).
+The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP: the swarm pours in at the two edges and had not reached the crystal when it fell, and one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
+A share of 0.4 held most of these fights to the clock but cut the skill gap to 0.024 and went past the 25% limit, so 0.75 shipped; the next lever is crystal HP.
 
 ## Experience and picks
 
