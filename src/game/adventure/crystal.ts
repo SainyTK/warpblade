@@ -17,7 +17,7 @@ const besiegers = new WeakSet<Enemy>();
 let harming = new Set<Enemy>();
 
 const crowdHeld = (run: Defense): boolean => bigFoeStands(run) || run.swarm !== null;
-const wardShare = (run: Defense): number => (crowdHeld(run) ? CRYSTAL.heldHarmShare : 1);
+const wardShare = (run: Defense): number => (run.swarm !== null ? CRYSTAL.swarmHarmShare : 1);
 
 function huntsHero(e: Enemy): boolean {
   if (hero.state === "dead") return false;

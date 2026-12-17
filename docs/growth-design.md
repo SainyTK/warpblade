@@ -148,11 +148,12 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-From the moment the rifts tear open at 3:30 (`SWARM.at`) to the end of the stage, and while a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`heldSiegeFoes`), and the ward lets 40% of their harm through (`heldHarmShare`), so a pile on the crystal during the swarm or a big foe fight cannot melt it while the hero fights.
+From the moment the rifts tear open at 3:30 (`SWARM.at`) to the end of the stage, and while a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`heldSiegeFoes`), so a pile on the crystal during the swarm or a big foe fight cannot melt it while the hero fights.
 The rest of the crowd keeps swinging, and its blows glance off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
 A glance does not flash the crystal, does not count as a hit on the crystal bar and plays no sound.
 Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
-Patch 0.21.1 started it at the swarm's tear and added the ward's share: every sampled stage boss fight in 0.21.0 ended on a shattered crystal, two of them before the boss arrived, because one to three heavy foes at the crystal took it at 8 to 20 HP a second while the hero fought elsewhere, and holding back the rest of the crowd alone saved almost nothing.
+From the tear to the end of the stage the ward also lets only 75% of that harm through, by chip and by blow (`swarmHarmShare`); before the tear, a mini boss or boss fight keeps full harm.
+Patch 0.21.1 started the rule at the swarm's tear and added the ward's share: every sampled stage boss fight in 0.21.0 ended on a shattered crystal, two of them before the boss arrived, because one to three heavy foes at the crystal took it at 8 to 20 HP a second while the hero fought elsewhere, and holding back the rest of the crowd alone saved almost nothing.
 
 ### The clock
 
@@ -219,7 +220,7 @@ Every rift is at an edge, so the swarm has to cross the field to reach the cryst
 The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
 Once 48 stand, spawning returns to the clock's packs.
 The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
-From the tear onward the crystal's ward holds the crowd back: only the three strongest foes at the crystal harm it, at 40% of their harm, and the rest of the swarm's blows glance off ("Field and crystal").
+From the tear onward the crystal's ward holds the crowd back: only the three strongest foes at the crystal harm it, at 75% of their harm, and the rest of the swarm's blows glance off ("Field and crystal").
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.

@@ -130,7 +130,7 @@ export const CRYSTAL = {
   siegeReach: 60,
   siegeDamagePerSecond: 1.125,
   heldSiegeFoes: 3,
-  heldHarmShare: 0.4,
+  swarmHarmShare: 0.75,
   lowShare: 0.3,
   flashSeconds: 0.25,
   shatterSeconds: 2.2,
