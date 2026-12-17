@@ -466,21 +466,23 @@ The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so
 
 ### Tuning record (the ward from the swarm's tear, 18 December 2026)
 
-Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) as well as during big foe fights.
-Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires), with the crystal's HP read at 3:30, at 3:45 and when it shattered, on 0.21.0 and on the 0.21.1 branch:
+Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) and let the ward pass 40% of the held foes' harm (`heldHarmShare`).
+Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires), with the crystal's HP read at 3:45 and the fight's end, on 0.21.0 and on the 0.21.1 branch:
 
-| Fight | Crystal at 3:30 | At 3:45 | Shattered at |
-| --- | --- | --- | --- |
-| Cinder Smith, skilled Kael | 209 | fell first | 3:42.6, before the boss arrived |
-| Cinder Smith, skilled Brynn | 193 | fell first | 3:42.5, before the boss arrived |
-| Cinder Smith, skilled Cerise | 226 | 216 | 4:02 |
-| Rift Warden, skilled Kael | 225 | 108 | 3:57.5 |
-| Rift Warden, skilled Brynn | 233 | 233 | 4:21.7 |
-| Rift Warden, skilled Cerise | 223 | 152 | 4:21 |
+| Fight | 0.21.0 | 0.21.1 |
+| --- | --- | --- |
+| Cinder Smith, skilled Kael | shattered at 3:42.6, before he arrived | 107 HP at 3:45, shattered 42.3 s into the fight |
+| Cinder Smith, skilled Brynn | shattered at 3:42.5, before he arrived | 101 HP at 3:45, shattered 41.4 s in with 33% of his HP removed |
+| Cinder Smith, skilled Cerise | shattered 23.8 s in with 28% removed | cleared in 66.6 s with 49 HP left |
+| Cinder Smith, mash Kael, Brynn, Cerise | shattered 21.1 to 65.2 s in | Kael and Cerise held to the clock, Brynn shattered 86.7 s in |
+| Rift Warden, skilled Kael | 108 HP at 3:45, shattered 17.1 s in | 178 HP at 3:45, shattered 45.8 s in |
+| Rift Warden, skilled Brynn | shattered 46.7 s in | held to the clock with 48 HP and 76% of its HP removed |
+| Rift Warden, skilled Cerise | shattered 50.8 s in | held to the clock with 55 HP |
+| Rift Warden, mash Kael, Brynn, Cerise | shattered 45.4 to 60.5 s in | all held to the clock with 29 to 49 HP |
 
-Every skilled reading was the same on both builds; of the six mash runs only mash Cerise on the Cinder Foundry moved (183.6 HP at 3:45 against 182.4, shattered 0.2 s later).
-The swarm pours in at the two edges and had not reached the crystal when it fell.
-One to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it, so the three-foe rule had nothing to hold back.
+The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP.
+The swarm pours in at the two edges and had not reached the crystal when it fell; one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
+With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 208 HP at 3:45 (168 on 0.21.0) and shatters at 4:40.5 (4:14.9).
 
 ## Experience and picks
 
