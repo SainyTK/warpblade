@@ -483,6 +483,7 @@ Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (K
 The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP.
 The swarm pours in at the two edges and had not reached the crystal when it fell; one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
 With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 208 HP at 3:45 (168 on 0.21.0) and shatters at 4:40.5 (4:14.9).
+Over the job's 24 mini boss and boss fights, skilled clears rose from 5 to 7 of 12 (M2.1 41.7 to 58.3) and the median skilled time to kill over the designed time fell from 18.966 to 0.622 (M2.4). The skill gap in boss HP removed fell from 0.303 to 0.024 (M6.1): skilled 8.26 bosses against mash 8.06, since the mash bot stays near the crystal and now lasts as long.
 
 ## Experience and picks
 
