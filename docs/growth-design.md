@@ -140,21 +140,18 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
 Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 291 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
+The crystal stands at the center with 233 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
 Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
 Patch 0.20.2 raised it from 187 to 233 to give room to duel the big foes: skilled heroes lost it before the boss arrived or about 12 s into the Forge Marshal fight.
-Patch 0.21.1 raised it from 233 to 291: skilled Kael and Brynn lost it in the Cinder Foundry before the Cinder Smith arrived, to heavy foes at the crystal while they fought elsewhere.
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-From the moment the rifts tear open at 3:30 (`SWARM.at`) to the end of the stage, and while a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`heldSiegeFoes`), so a pile on the crystal during the swarm or a big foe fight cannot melt it while the hero fights.
+While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`), so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
 The rest of the crowd keeps swinging, and its blows glance off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
 A glance does not flash the crystal, does not count as a hit on the crystal bar and plays no sound.
 Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
-From the tear to the end of the stage the ward also lets only 75% of that harm through, by chip and by blow (`swarmHarmShare`); before the tear, a mini boss or boss fight keeps full harm.
-Patch 0.21.1 started the rule at the swarm's tear and added the ward's share: every sampled stage boss fight in 0.21.0 ended on a shattered crystal, two of them before the boss arrived, because one to three heavy foes at the crystal took it at 8 to 20 HP a second while the hero fought elsewhere, and holding back the rest of the crowd alone saved almost nothing.
 
 ### The clock
 
@@ -221,7 +218,6 @@ Every rift is at an edge, so the swarm has to cross the field to reach the cryst
 The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
 Once 48 stand, spawning returns to the clock's packs.
 The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
-From the tear onward the crystal's ward holds the crowd back: only the three strongest foes at the crystal harm it, at 75% of their harm, and the rest of the swarm's blows glance off ("Field and crystal").
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
 A mini boss or boss waits for an earlier boss fight to end; an elite never holds the next call.
@@ -465,43 +461,6 @@ Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on th
 
 Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
 The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
-
-### Tuning record (the ward from the swarm's tear, 18 December 2026)
-
-Patch 0.21.1 started the three-foe crystal rule at the swarm's tear (3:30) and, from the tear only, let the ward pass 75% of the held foes' harm (`swarmHarmShare`).
-Measured with the Fun benchmark's `bossFights` setup on the stage boss fights (Kael, Brynn and Cerise on the Cinder Foundry and the Veil Spires), with the crystal's HP read at 3:45 and the fight's end, on 0.21.0 and on the 0.21.1 branch:
-
-| Fight | 0.21.0 | 0.21.1 |
-| --- | --- | --- |
-| Cinder Smith, skilled Kael | shattered at 3:42.6, before he arrived | 17 HP at 3:45, shattered 2.2 s into the fight |
-| Cinder Smith, skilled Brynn | shattered at 3:42.5, before he arrived | 21 HP at 3:45, shattered 3 s in |
-| Cinder Smith, skilled Cerise | shattered 23.8 s in with 28% of his HP removed | shattered 33 s in with 34% removed |
-| Rift Warden, skilled Kael | 108 HP at 3:45, shattered 17.1 s in | 137 HP at 3:45, shattered 25.9 s in |
-| Rift Warden, skilled Brynn | shattered 46.7 s in | shattered 61.5 s in with 55% of its HP removed |
-| Rift Warden, skilled Cerise | shattered 50.8 s in | shattered 64.6 s in |
-| Mash runs, both stages | shattered 21.1 to 65.2 s in | shattered 28.5 to 91.5 s in |
-
-Every boss now arrives, and every fight still ends on a shattered crystal.
-Over the job's 24 mini boss and boss fights, skilled clears stayed at 5 of 12 (M2.1 41.7), the median skilled time to kill over the designed time fell from 18.966 to 0.785 (M2.4), and the skill gap went from 0.303 to 0.263 (M6.1).
-With an idle Kael from 3:00 in the Cinder Foundry the crystal reads 186 HP at 3:45 (168 on 0.21.0) and shatters at 4:19.2 (4:14.9).
-The three-foe rule alone at the tear changed one of the twelve readings by about 1 HP: the swarm pours in at the two edges and had not reached the crystal when it fell, and one to three heavy foes at the crystal (Anvil Hulks and Slag Titans in the Foundry, Runebinders and Facet Seers in the Veil) took it at 8 to 20 HP a second while the hero fought far from it.
-A share of 0.4 held most of these fights to the clock but cut the skill gap to 0.024 and went past the 25% limit, so 0.75 shipped; the next lever is crystal HP.
-
-Crystal HP then went from 233 to 291 beside the 0.75 share, measured on the same fights:
-
-| Fight | 233 HP | 291 HP |
-| --- | --- | --- |
-| Cinder Smith, skilled Kael | 17 HP at 3:45, shattered 2.2 s in | 75 HP at 3:45, shattered 6.7 s in |
-| Cinder Smith, skilled Brynn | 21 HP at 3:45, shattered 3 s in | 79 HP at 3:45, shattered 13.2 s in with 24% of his HP removed |
-| Cinder Smith, skilled Cerise | shattered 33 s in with 34% removed | shattered 60.9 s in with 69% removed |
-| Rift Warden, skilled Kael | shattered 25.9 s in | shattered 32.5 s in |
-| Rift Warden, skilled Brynn | shattered 61.5 s in with 55% removed | shattered 90.2 s in with 76% removed |
-| Rift Warden, skilled Cerise | shattered 64.6 s in | shattered 74.2 s in |
-| Mash runs, both stages | shattered 28.5 to 91.5 s in | shattered 31.3 to 99 s in |
-
-Every fight still ends on a shattered crystal.
-M2.1 stayed at 41.7, M2.4 is 0.624 and M6.1 fell to -0.02 (skilled 6.75 bosses of HP removed, mash 6.88): the mash bot stays at the crystal, so longer crystal life lengthens its fights as much as the skilled bot's.
-Between 3:30 and 3:45 one to three heavy foes at the crystal still take about 13 HP a second while the hero fights elsewhere.
 
 ## Experience and picks
 
