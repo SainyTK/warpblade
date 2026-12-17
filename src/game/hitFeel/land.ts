@@ -36,6 +36,12 @@ function hitSpark(e: Enemy, x: number, y: number, dir: number, size: number, loo
   return holdBigFoeSpark(e, createHitSpark(ex, ey, dir, size * BIG_FOE_HIT.sparkScale, look.sparks));
 }
 
+function impactBurst(e: Enemy, x: number, y: number, dir: number, heavy: boolean, look: HitLook): Effect {
+  if (!isBigFoe(e)) return createImpact(x, y, dir, heavy, look.sparks);
+  const [ex, ey] = bigFoeSparkSpot(e, dir);
+  return createImpact(ex, ey, dir, heavy, look.sparks);
+}
+
 export function landHit(e: Enemy, hit: LandedHit): void {
   const own = ownWeight(hit);
   const { look } = hit;
@@ -52,7 +58,7 @@ export function landHit(e: Enemy, hit: LandedHit): void {
   const dir = Math.sign(cx - (hit.fromX ?? cx)) || 1;
   const x = cx - dir * 3;
   if (now <= HIT_CROWD.sparksAtOnce) game.fx.push(hitSpark(e, x, cy, dir, feel.spark, look));
-  if (feel.impact && lead) game.fx.push(createImpact(x, cy, dir, weight !== "light", look.sparks));
+  if (feel.impact && lead) game.fx.push(impactBurst(e, x, cy, dir, weight !== "light", look));
   hitStop(feel.stop);
   if (feel.shake) shake(feel.shake[0], feel.shake[1]);
   if (feel.pulse && lead) {
