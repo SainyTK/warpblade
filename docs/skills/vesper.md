@@ -66,7 +66,7 @@ Every skill is on a single press or runs on its own; nothing asks for a directio
 | U | Dusk Waltz, charged in four levels. |
 | Up | Jump and double jump. |
 
-Tempo (TP): 0 to 10 stacks, one per blow of the string that lands; each stack plays her moves 3% faster and her walk 1.5% faster; it falls a stack every 0.3 s after 1.3 s without a blow; a blow taken costs half; at the top each short-blade blow sends a 0.35 AD echo cut.
+Tempo (TEMPO bar): 0 to 10 stacks, one per blow of the string that lands; each stack plays her moves 3% faster and her walk 1.5% faster; it falls a stack every 0.3 s after 1.3 s without a blow; a blow taken costs half; at the top each short-blade blow sends a 0.35 AD echo cut.
 
 ## Air string limit
 

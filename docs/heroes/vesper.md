@@ -55,9 +55,9 @@ Another ability pressed during a woven ability goes off once the first has left 
 A press made during either waits for that moment, or for the moment the stitch settles, so none is lost.
 When nothing cuts a woven ability, the string goes on after it as before.
 
-## Tempo (TP)
+## Tempo (TEMPO bar)
 
-The meter under stamina, label TP, one cell a stack, glowing at the top (`constants/tempo.ts`).
+The meter under stamina, label TEMPO, one cell a stack, glowing at the top (`constants/tempo.ts`).
 
 - 0 to 10 stacks; Unbroken Rhythm raises the top.
 - A blow of the string that lands adds 1, a Keen one 2; a warp arrival adds 2 and a parry 3.

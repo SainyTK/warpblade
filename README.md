@@ -55,7 +55,7 @@ Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
 They turn on a hero who comes close, so the hero runs from side to side to meet them.
-The clock at the top of the screen counts down the stage, and the bar under it, marked with a small crystal, shows the crystal's HP and turns red when it runs low.
+The clock at the top of the screen counts down the stage, and the bar under it, labelled CRYSTAL and marked with a small crystal, shows the crystal's HP and turns red when it runs low.
 The stage is cleared when its boss falls or when the clock runs out with the crystal standing, and lost when the crystal shatters.
 
 The clock sets how strong the foes are and how many come:
@@ -171,7 +171,7 @@ From there, play the stage again, choose another stage, go back to the main menu
 - **Fights that need skill.** Many foes guard from the front, flyers dive and shoot, and every attack has a wind-up you can read.
   Parry a blow to take nothing and turn it back, or dash through it at the last moment for a perfect dodge and slow motion.
   Parry or perfect-dodge a mini boss's or boss's blow and it reels for 2 seconds in a gold outline: your own blows, abilities and ultimate hit it 1.5 times as hard, its stagger bar fills twice as fast and its next attack waits.
-- **Stamina.** The green stamina bar pays for dodges and blocks.
+- **Stamina.** The green stamina bar, labelled DASH, pays for dodges and blocks.
   Each dodge spends 50, half of Kael's bar, so two dodges in a row leave him out of breath until it refills, and every blow the guard blocks costs some more.
   It comes back after a short pause, slower while the hero attacks, and a perfect dodge or a parry gives some back.
 - **Hero skills.** Every hero has 20 skills of their own, each with eight levels taken in three ranks, an element and an evolution: attacks, movement, spells, damage over time, summons and one skill that upgrades the charged skill.

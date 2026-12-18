@@ -24,9 +24,9 @@ Drill code: `src/heroes/kael/game/drill/skills/` (one file per redesigned skill)
 | `k_passing` | Passing Cut | dash | dashing through foes cuts them | stagger, a dash through a foe recharges the dash, sure crits, larger cuts | Phantom Rush (`k_skydance`): a phantom repeats each cut at 60% |
 | `k_spellwarp` | Spellwarp | warp and infusion | an arrival infuses the sword for 1 hit | faster preparation (up to 45%), an arrival shortens a preparation, longer infusions, an arrival burst | Arcane Arrival (`k_warpcraft`): every arrival readies the selected spell |
 | `k_skydance` | Sky Dance | jump, wall kick, air | one more air slash | a cutting wall kick, a stomp after air slashes, one more air dash, a third air slash | Comet Dance (`k_reap`): the stomp reaches 70 px and draws foes in |
-| `k_flame` | Fire Flask | Fire | Fire sets foes burning | harder fire, knock, a flare on slashing burning foes, wider blasts, two flasks | Sunflask (`k_familiar`): each blast throws three more |
-| `k_frost` | Ice Spikes | Ice | Ice freezes longer | a slash shatters a frozen foe, chill, a shatter splash | Glacier Bloom (`k_reap`): a shatter freezes what it splashes |
-| `k_volt` | Lightning | Thunder | Thunder arcs to one more foe | an extra bolt, shock, more arcs (up to 4), thunder-infused slashes arc | Thunderhead (`k_static`): Thunder strikes twice |
+| `k_flame` | Fire Flask | Blaze | Blaze sets foes burning | harder fire, knock, a flare on slashing burning foes, wider blasts, two flasks | Sunflask (`k_familiar`): each blast throws three more |
+| `k_frost` | Ice Spikes | Frost | Frost freezes longer | a slash shatters a frozen foe, chill, a shatter splash | Glacier Bloom (`k_reap`): a shatter freezes what it splashes |
+| `k_volt` | Lightning | Storm | Storm arcs to one more foe | an extra bolt, shock, more arcs (up to 4), Storm-infused slashes arc | Thunderhead (`k_static`): Storm strikes twice |
 | `k_splinters` | Crystal Splinters | dot on slashes | as in the native kit | the chain's last hit lodges three | Shatterstorm (`k_keen`): the chain's last hit and every Keen blow shatter the splinters |
 | `k_rift` | Rift Wound | dot on the warp | as in the native kit | the chain's last hit adds a layer | Rift Collapse (`k_warpcraft`) |
 | `k_static` | Static Charge | dot on the dash | foes the dash passes are charged | as in the native kit | Overload (`k_passing`): every dash strikes the charged foes |
@@ -79,7 +79,7 @@ Base abilities:
 - **Crystal Lance**: a crystal crescent flies forward and cuts every foe in its line once, 2.5 AP, passes guards. 12 MP, 4 s. Reuses `createCrystalWave`.
 - **Crystal Burst**: a ring of crystal around Kael, 40 px, 1.5 AP, pushes foes away. 15 MP, 6 s. An escape when cornered. Reuses `createFloorRing` and an `around` hit.
 
-The ability order is Lance, Burst, Fire, Ice, Lightning, the spells shown once their skill is held.
+The ability order is Lance, Burst, Blaze, Frost, Storm, the spells shown once their skill is held.
 
 Wide forms (I held), each for 1.5 times the MP and the same recharge:
 
@@ -522,11 +522,11 @@ Code: `aegis.ts` (crystals, block cost and chip, shatter), `guardStyle.ts`.
 #### `k_spellwarp` Spellwarp
 
 Movement, timed, J held. The warp lands with the element of the ability selected on I, and a cast right after it leaves the hand at once.
-It ties the warp to the ability bar: switch to fire with O, warp in, and the foe burns before the flask even leaves the hand.
+It ties the warp to the ability bar: switch to Blaze with O, warp in, and the foe burns before the flask even leaves the hand.
 
 | Lv | Card line | Values |
 | --- | --- | --- |
-| 1 | The warp lands with the selected ability's element: fire burns, ice slows, lightning shocks. | power 0.6, burn 2, chill 1.5, shock 1 |
+| 1 | The warp lands with the selected ability's element: Blaze burns, Frost slows, Storm shocks. | power 0.6, burn 2, chill 1.5, shock 1 |
 | 2 | New: a cast just after a warp is a Spellblade cast. | window 1 |
 | 3 | Element power 0.6 to 1.2. | power 1.2 |
 | 4 | New: the element also strikes foes beside the one you land on. | reach 30 |
@@ -584,7 +584,7 @@ Bands at level 8 in AD (or AP) per second on the intended target: easy 4.2, time
 Ultimates are measured per cast against Crystal Nova at charge 3 (5.25 AD a foe): level 8 about 6 times, evolved about 15 times.
 
 The moveset rework (13 November 2026) added the guard, the counter, the wide forms and two skills, and cut two ultimates.
-The wide forms cost 1.5 times the MP and spread the same blow wider: a foe is cut by one lance of the fan, the burst and the ice keep their damage, the fire wall burns only foes that stay in it, and the chain of bolts deals 0.6 of the bolt on each foe.
+The wide forms cost 1.5 times the MP and spread the same blow wider: a foe is cut by one lance of the fan, the burst and the Frost spikes keep their damage, the Blaze wall burns only foes that stay in it, and the chain of bolts deals 0.6 of the bolt on each foe.
 The parry's riposte, the counter and Crystal Aegis pay only on a parry, which needs a fresh press of K just as a blow lands.
 Spellwarp sits at about 2 AP a second at level 8 at the model's warp rate with Warpcraft, under the movement band of 5.4.
 

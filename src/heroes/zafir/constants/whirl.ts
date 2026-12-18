@@ -1,5 +1,5 @@
 /**
- * Whirl (WH): Zafir's meter. It fills while his own blows keep landing and drains once they stop, and at its two
+ * Whirl (WHIRL): Zafir's meter. It fills while his own blows keep landing and drains once they stop, and at its two
  * thresholds a ring of sand and wind turns round him and cuts the foes it touches.
  */
 export const WHIRL = {

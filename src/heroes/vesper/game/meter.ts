@@ -3,7 +3,7 @@ import { tempoMost, tempoShare, tempoTop } from "./tempo";
 
 /** Tempo on the HUD: one cell a stack, glowing at the top */
 export const TEMPO_METER: HeroMeter = {
-  label: "TP",
+  label: "TEMPO",
   tint: "#b8a0ff",
   share: tempoShare,
   cells: tempoMost,

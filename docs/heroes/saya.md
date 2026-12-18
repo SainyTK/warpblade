@@ -74,7 +74,7 @@ One per airtime: she draws as she drops, cutting down and ahead, and the blow dr
 It stores like a draw cut and spends a breath like one.
 When she lands, the blade clicks home and the cuts release in full.
 
-### Focus (FO bar)
+### Focus (FOCUS bar)
 
 A bar of three breaths under stamina, in moon white, that glows when full (`constants/focus.ts`).
 

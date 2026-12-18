@@ -63,7 +63,7 @@ The string contract on a lone walker: the first three spins push the foe 6 to 10
 One spinning descent per jump (`spinDrop`): he is pushed down at 140 px/s and turns over and over, cutting both sides on frames 2, 6, 10, 14 and 18 (0.4 AD each), until he lands, where a ring of sand cuts 30 px each side for 0.9 AD and knocks foes down 0.5 s.
 After the cyclone's launch, a jump and J lands the descent on the foes he threw up: that is his way to carry on after a launch.
 
-### Whirl (WH bar)
+### Whirl (WHIRL bar)
 
 - 0 to 100 (`WHIRL` in `constants/whirl.ts`). Each of his own hits that lands adds 7, a Keen spin 10 more.
 - It holds 1.1 s after his last hit, then drains 32 a second.

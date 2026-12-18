@@ -55,7 +55,7 @@ Solo Adventure runs Aldric on the shared drill engine through `ALDRIC_DRILL` (`s
 
 ## The meter: Valor
 
-A bar labelled VL under stamina, in gold, from 0 to 100.
+A bar labelled VALOR under stamina, in gold, from 0 to 100.
 Blocks, parries and bashes that land fill it; the Counterbash and the parry fill it most.
 At 100 it empties into Radiance: for a few seconds his blows deal extra light damage and each blow of the string or a bash throws a short wave of light ahead.
 The bar glows while Radiance runs and drains as it runs out.

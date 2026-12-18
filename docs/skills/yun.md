@@ -64,7 +64,7 @@ Every skill is on a single button press or runs on its own; nothing asks for a d
 | U | Jade Rain, charged in four levels: three spirit swords fall on each foe on screen (up to 6), together 75% of the level power. Heaven's Grove upgrades it. |
 | Up | Jump; Up again in the air is a double jump. |
 
-Spirit swords (the SW bar): he holds up to 4, starts a run with 2, and one comes back every 2.5 s while he holds fewer than 2.
+Spirit swords (the SWORD bar): he holds up to 4, starts a run with 2, and one comes back every 2.5 s while he holds fewer than 2.
 Returning Tide landing and a parry each give one.
 
 Base abilities:

@@ -41,7 +41,7 @@ export function streak(s: SpriteCanvas, x0: number, y: number, x1: number, c: Co
   });
 }
 
-/** a rose pip, as on the PT bar */
+/** a rose pip, as on the POINT bar */
 export function pip(s: SpriteCanvas, cx: number, cy: number): void {
   fill(s, () => {
     s.dot(cx, cy, 1.1, R[3]);

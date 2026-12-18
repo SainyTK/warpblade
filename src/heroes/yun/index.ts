@@ -16,7 +16,7 @@ const asAbility = (a: string): YunAbility =>
   (YUN_ABILITIES as readonly string[]).includes(a) ? (a as YunAbility) : "stream";
 
 /**
- * Yun's code entry, read by the hero registry: his kit, combo moves, skill code, ultimate, icons, touch art and the SW
+ * Yun's code entry, read by the hero registry: his kit, combo moves, skill code, ultimate, icons, touch art and the SWORD
  * meter. His data entry is `character.ts` beside it.
  */
 export const YUN_MODULE: HeroModule = {

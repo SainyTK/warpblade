@@ -55,9 +55,9 @@ Every cut carries the tassel round in a trail.
 Each blow before the last staggers long enough to reach the next, and the last one knocks down.
 When the last cut lands on a foe it gives a spirit sword.
 
-### Spirit swords (SW bar)
+### Spirit swords (SWORD bar)
 
-- He holds 0 to 4 spirit swords, shown in four cells on the SW bar under stamina; the bar glows when all four are held.
+- He holds 0 to 4 spirit swords, shown in four cells on the SWORD bar under stamina; the bar glows when all four are held.
 - A run starts with 2.
 - While he holds fewer than 2, one comes back every 2.5 seconds.
 - Returning Tide landing on a foe gives one, and a parry gives one, up to 4.

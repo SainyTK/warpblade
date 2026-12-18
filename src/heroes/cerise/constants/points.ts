@@ -1,4 +1,4 @@
-/** Points: rose pips on the PT bar, earned by timing and spent by the lunge and the abilities */
+/** Points: rose pips on the POINT bar, earned by timing and spent by the lunge and the abilities */
 export const POINTS = {
   /** the most she holds, before Poise */
   most: 5,

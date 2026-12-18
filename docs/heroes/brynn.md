@@ -4,7 +4,7 @@ The seventh hero of the sword roster (patch 0.11.0).
 Id `brynn`, name Brynn (she/her), title "The heavy blade".
 Blurb: "Small, loud, and carrying a sword as tall as she is. Her swings stop for nothing and end in a slam that shakes the floor."
 Price: 1000 coins, the seventh price of the roster (`docs/achievements.md`).
-Accent `#ff4f5e` (crimson): the hero screen, the ability tabs, the HF bar, her slashes, rings and sparks.
+Accent `#ff4f5e` (crimson): the hero screen, the ability tabs, the HEFT bar, her slashes, rings and sparks.
 
 Her module is `src/heroes/brynn/`, laid out as `docs/hero-module.md` says.
 Her skill tables are in `docs/skills/brynn.md`.
@@ -95,9 +95,9 @@ Her abilities and Crimson Fall carry the same armour.
 Outside a swing she takes blows as any hero does, so the guard and the dodge still matter.
 A blow her armour takes shows as a crimson flash on her pauldron.
 
-### Heft (HF bar)
+### Heft (HEFT bar)
 
-A bar under stamina, label HF, in four cells.
+A bar under stamina, label HEFT, in four cells.
 
 - A string blow that lands adds 14, and 4 more for each foe past the first, up to 26 a blow.
 - A Keen blow that lands adds 10 more. A parry adds 30.
@@ -174,7 +174,7 @@ Aftershock answers the shared warp and dodge, and the Falling Slam's landing cal
 
 ## Co-op
 
-Her kit state (Heft, the recharges, the cast under way, the carried string, the heavy streak, the War Cry timer) is one object registered with `rememberPerSeat`, so each player on Brynn keeps their own HF bar.
+Her kit state (Heft, the recharges, the cast under way, the carried string, the heavy streak, the War Cry timer) is one object registered with `rememberPerSeat`, so each player on Brynn keeps their own HEFT bar.
 The dodge's start point for Battering Ram is host-only seat memory, and every wave, crack, shard and blade is a host-side effect.
 
 ## What I chose not to build

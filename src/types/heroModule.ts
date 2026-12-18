@@ -17,7 +17,7 @@ export interface IconArt {
  * HUD draws one bar from it every frame the hero is in play; a hero without a resource leaves it out.
  */
 export interface HeroMeter {
-  /** two capitals shown before the bar, as HP, MP and ST are */
+  /** the resource's name in one word of at most five capitals, shown before the bar as HP, MP and DASH are */
   label: string;
   /** the fill's colour, a CSS colour */
   tint: string;
