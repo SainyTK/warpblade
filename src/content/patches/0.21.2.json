@@ -1,0 +1,247 @@
+{
+  "version": "0.21.2",
+  "kind": "small",
+  "date": "2026-12-19",
+  "title": "Clearer fights and HUD fixes",
+  "tagline": "The dark box around a staggered boss is gone, the Warp crystal now shows through the foes standing over it, and Resonance lines on level-up cards say what they do in plain words. Three HUD slips are fixed too.",
+  "intro": "This patch fixes things our playtest reviewers could not read in a fight. When a boss staggered under your skills, a dark rectangle sat around him and cut off your hero's glow, so we removed it. Foes that crowd the Warp crystal used to hide it, and now its outline shows through them. The Resonance line on a level-up card now says what the step does for you, in place of words like echo and cap. We also fixed three HUD layout slips that QA found last patch. No fight number changes in this patch: foes, bosses, heroes and the crystal play exactly as before.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Warp crystal behind foes",
+          "tag": "adjusted",
+          "summary": "When foes stand over the Warp crystal, its outline and cracks now show through them, so you can always see what you are defending.",
+          "context": "Heavy foes often stand right in front of the crystal during a siege in the Cinder Foundry, and then only its glow showed. The CRYSTAL bar had no object on screen to match. This works the same way as the hero outline against big foes from 0.21.0.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Crystal with a foe in front of it",
+              "before": "Hidden behind the foe, only its glow showing",
+              "after": "A 1 pixel outline in crystal blue at 80% strength, its cracks, and its centre line at 40% strength, drawn over the foe"
+            },
+            {
+              "kind": "stat",
+              "label": "Outline when the crystal is low",
+              "before": "None",
+              "after": "Red, pulsing in time with the crystal's low glow"
+            },
+            {
+              "kind": "note",
+              "text": "The outline shows only while a living foe overlaps the crystal. Nothing is drawn when the crystal has shattered or in the wave arena."
+            },
+            {
+              "kind": "note",
+              "text": "The crystal's HP, how hard foes strike it and every other crystal number are unchanged."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: up close, the centre line reads as a dotted column across the foe in front."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "crystal-outline-siege.mp4",
+            "poster": "crystal-outline-siege.png",
+            "alt": "Kael guards the Warp crystal in the Cinder Foundry siege, with about 1:30 on the clock. He steps aside as three heavy foes march in from the left. The front one stands right over the crystal, and the crystal's thin blue outline and centre line stay drawn on top of it. Kael casts spells at the foes, which flash pale under the hits, and the outline stays visible the whole time.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Resonance lines on level-up cards",
+          "tag": "adjusted",
+          "summary": "The Resonance line on a card now says what the step does in plain words, with the same numbers as before.",
+          "context": "Our reviewers quoted 'echo chance' and 'still freezes in 8 hits' as game jargon on the cards. Echo, arc and cap are words from inside the game's code, so each line now describes what you see happen to a foe.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Blaze",
+              "before": "Blaze 4 to 6: burn ticks 8% to 10% of the hit",
+              "after": "Blaze 4 to 6: burns deal 8% to 10% of the hit"
+            },
+            {
+              "kind": "stat",
+              "label": "Frost",
+              "before": "Frost 2 to 3: freezes in 8 to 7 hits",
+              "after": "Frost 2 to 3: foes freeze after 8 to 7 frost hits"
+            },
+            {
+              "kind": "stat",
+              "label": "Storm",
+              "before": "Storm 1 to 2: arc chance 15% to 18%",
+              "after": "Storm 1 to 2: chance to arc to a nearby foe 15% to 18%"
+            },
+            {
+              "kind": "stat",
+              "label": "Venom",
+              "before": "Venom 1 to 2: poison cap 11 to 12 stacks",
+              "after": "Venom 1 to 2: poison stacks up to 11 to 12 on a foe"
+            },
+            {
+              "kind": "stat",
+              "label": "Void",
+              "before": "Void 2 to 3: echo chance 11% to 14%",
+              "after": "Void 2 to 3: chance a hit strikes again 11% to 14%"
+            },
+            {
+              "kind": "stat",
+              "label": "A step that changes nothing yet",
+              "before": "Frost 2 to 3: still freezes in 8 hits",
+              "after": "Frost 2 to 3: foes freeze after 8 frost hits, no change yet"
+            },
+            {
+              "kind": "note",
+              "text": "The lines show in full with no cut-off text in every window size we checked, from a phone held upright to 1280 by 720."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: Fusion texts on the same cards still use the word echo, such as 'Every echo arcs'."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "resonance-cards.png",
+            "alt": "Kael's Upgrade Skills screen with three cards. Under Forge Flare, the Resonance line reads 'Blaze 4 to 6: burns deal 8% to 10% of the hit'. Under Mirror Knight it reads 'Void 2 to 3: chance a hit strikes again 11% to 14%'. Under Crystal Aegis it reads 'Frost 2 to 3: foes freeze after 8 frost hits, no change yet'.",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "name": "Stage clock",
+          "tag": "adjusted",
+          "summary": "The stage clock now sits centred over the crystal's bar, so the clock and the bar read as one piece.",
+          "context": "Since 0.21.1 added the CRYSTAL label, the clock was centred over the whole label, gem and bar row, which left it sitting left of the bar's middle at every size.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Clock centre in a 1280 by 720 window",
+              "before": "640 px (the bar runs from 605 to 755 px)",
+              "after": "679.5 px, over the bar's middle"
+            },
+            {
+              "kind": "stat",
+              "label": "Clock centre in an 844 by 390 window",
+              "before": "422 px (the bar runs from 384 to 534 px)",
+              "after": "459.5 px, over the bar's middle"
+            },
+            {
+              "kind": "note",
+              "text": "The CRYSTAL row and the pause button stay where they were."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Dark box around a mini boss or boss",
+          "tag": "fix",
+          "summary": "Your hero's glow now reaches across a mini boss or boss with no dark rectangle around him.",
+          "context": "To keep a big foe readable under a full build, the game softens hero effects over him. It did this inside a hard box that also dimmed your hero's light, so Brynn's Ember Arc and Quake left a dark rectangle around the staggered Cinder Smith. It looked like a broken frame.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Hero light near a big foe",
+              "before": "Dimmed inside a hard box around the foe, up to 22 art pixels past him for a boss",
+              "after": "Dimmed only as much as across the rest of the screen, so the glow runs straight across him"
+            },
+            {
+              "kind": "stat",
+              "label": "Edge of the softened area",
+              "before": "A straight line 8 to 22 art pixels out from the foe",
+              "after": "Fades back to full over those same 8 to 22 art pixels, with round corners and no edge"
+            },
+            {
+              "kind": "note",
+              "text": "How much hero effects soften over a foe is unchanged: 25% strength over a mini boss or boss that is winding up or striking, 55% over a calm one, and 60% over a minion that is winding up or striking."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "staggered-smith-before-after.png",
+            "alt": "The same moment of the Cinder Smith fight, side by side. Brynn swings at the staggered Smith while a Quake ring spreads under them. On the left, the old build: a dim, hard-edged rectangle sits around the Smith and cuts off Brynn's warm light at its edges. On the right, this patch: the light reaches across him evenly and there is no box.",
+            "width": 1284,
+            "height": 400
+          }
+        },
+        {
+          "name": "CRYSTAL label over the FLOW multiplier",
+          "tag": "fix",
+          "summary": "In a 640 by 360 window the CRYSTAL label no longer covers the FLOW multiplier.",
+          "context": "0.21.1 listed this as a known issue: the label sat on top of most of the x1.0 after the FLOW bar.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "CRYSTAL label's left edge at 640 by 360",
+              "before": "208 px, over FLOW's x1.0 (202 to 232 px)",
+              "after": "238 px, clear of it"
+            },
+            {
+              "kind": "note",
+              "text": "At any window size, the crystal's clock and bar now move right until they are clear of the bars on the left, and move down if the clock would touch a skill tab. With Kael's three rows of skill tabs at 640 by 360 they sit about 25 px lower than before."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: in a 568 by 320 window the crystal's clock and bar move about 28 px right, so they no longer sit centred over the banner under them."
+            }
+          ]
+        },
+        {
+          "name": "COMBO word on a phone held upright",
+          "tag": "fix",
+          "summary": "On a phone held upright, the word COMBO now shows before the combo pips, as it does in landscape.",
+          "context": "Only the empty pips showed at 390 by 844 and 360 by 800, while every other bar on the HUD names itself in one word since 0.21.1.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "COMBO label at 390 by 844 and 360 by 800",
+              "before": "Hidden",
+              "after": "Shown, in the same column as HP, MP, DASH, FLOW and LV"
+            },
+            {
+              "kind": "note",
+              "text": "The combo pips now start at the same point as the bar tracks above them, upright and in landscape."
+            }
+          ]
+        },
+        {
+          "name": "Kael's skill docs",
+          "tag": "fix",
+          "summary": "Kael's skill docs now use Blaze, Frost and Storm everywhere, including the three lines 0.21.1 missed.",
+          "context": "0.21.1 listed these three lines as a known issue.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Fire Flask",
+              "before": "Learn the fire spell",
+              "after": "Learn Blaze"
+            },
+            {
+              "kind": "stat",
+              "label": "Ice Spikes",
+              "before": "Learn the ice spell",
+              "after": "Learn Frost"
+            },
+            {
+              "kind": "stat",
+              "label": "Lightning",
+              "before": "Learn the lightning spell",
+              "after": "Learn Storm"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
