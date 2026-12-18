@@ -326,7 +326,7 @@ Code: `src/game/skills/airLimit.ts` (air string), `kit.ts` (air dash, through th
 
 #### `k_flame` Fire Flask
 
-Spell, easy, I. Learn the fire spell: a flask that bursts and sets foes burning.
+Spell, easy, I. Learn Blaze: a flask that bursts and sets foes burning.
 
 | Lv | Card line | Values |
 | --- | --- | --- |
@@ -345,7 +345,7 @@ Code: `spells/fire.ts`, `spells/floorFire.ts`, `spells/sunflask.ts`, `src/game/d
 
 #### `k_frost` Ice Spikes
 
-Spell, timed, I. Learn the ice spell: a running line of spikes that freezes foes.
+Spell, timed, I. Learn Frost: a running line of spikes that freezes foes.
 
 | Lv | Card line | Values |
 | --- | --- | --- |
@@ -364,7 +364,7 @@ Code: `spells/ice.ts`, `src/game/damage.ts` (shatter), `skills/iceSpikes.ts` (de
 
 #### `k_volt` Lightning
 
-Spell, easy, I. Learn the lightning spell: a bolt on a foe ahead that arcs on.
+Spell, easy, I. Learn Storm: a bolt on a foe ahead that arcs on.
 
 | Lv | Card line | Values |
 | --- | --- | --- |

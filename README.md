@@ -54,6 +54,7 @@ Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 
 
 The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
 Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
+When foes stand in front of the crystal, its outline and cracks show through them.
 They turn on a hero who comes close, so the hero runs from side to side to meet them.
 The clock at the top of the screen counts down the stage, and the bar under it, labelled CRYSTAL and marked with a small crystal, shows the crystal's HP and turns red when it runs low.
 The stage is cleared when its boss falls or when the clock runs out with the crystal standing, and lost when the crystal shatters.
@@ -130,7 +131,7 @@ Arcs and echoes are hits too, so they burn, poison and arc again.
 A build that leans into two or three elements multiplies its damage, and by the Citadel a good build fills the screen.
 Two elements at rank 12 fuse into one of ten Fusions, such as Plasma (Blaze and Storm: arcs set foes burning) or Thunder Echo (Storm and Void: every echo arcs).
 At rank 20 an element gains a finishing power, such as Wildfire, where burning foes explode when they fall.
-A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: arc chance 24% to 30%, or Frost 2 to 3: still freezes in 8 hits when the step leaves the figure where it was, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
+A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: chance to arc to a nearby foe 24% to 30%, or Frost 2 to 3: foes freeze after 8 frost hits, no change yet when the step leaves the figure where it was, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
 
 <table>
   <tr>

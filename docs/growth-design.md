@@ -47,7 +47,8 @@ Every hit that is not damage over time resonates (`src/game/resonance/`):
 - Void may echo the hit a moment later; from rank 24 it echoes twice.
 
 Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and the card's Resonance line read, with the labels in `RESONANCE_FIGURE`.
-A step that leaves the figure where it was reads `still` before it, as in Frost 2 to 3: still freezes in 8 hits.
+The labels say what the player sees: Blaze 4 to 6: burns deal 8% to 10% of the hit, Frost 2 to 3: foes freeze after 8 to 7 frost hits, Storm 1 to 2: chance to arc to a nearby foe 15% to 18%, Venom 1 to 2: poison stacks up to 11 to 12 on a foe, Void 2 to 3: chance a hit strikes again 11% to 14%.
+A step that leaves the figure where it was reads `, no change yet` after it, as in Frost 2 to 3: foes freeze after 8 frost hits, no change yet.
 
 A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
 A figure in pixels (size, reach, the Ink Tide's roll) reads as its growth over the previous level rounded to a whole percent ("size +15%"), and a growth that rounds to 0% is left out.
