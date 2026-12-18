@@ -91,7 +91,7 @@ export function resonanceStep(element: ElementId, before: number, after: number)
   const from = figureText(element, before);
   const to = figureText(element, after);
   if (before > 0 && from === to) {
-    return `still ${label} ${to}${suffix}`;
+    return `${label} ${to}${suffix}, no change yet`;
   }
   const figures = before > 0 ? `${from} to ${to}` : to;
   return `${label} ${figures}${suffix}`;

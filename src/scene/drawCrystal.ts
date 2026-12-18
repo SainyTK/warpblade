@@ -4,6 +4,8 @@ import { GROUND } from "../constants/stage";
 import { ellipseRing, fleck, glow, hairline, line, place, polygon, shade, sparkle } from "../engine/frame";
 import type { CrystalView } from "../game/adventure";
 import { REDUCED_MOTION } from "../game/world";
+import type { Color } from "../types/color";
+import type { Box } from "../types/world";
 import { mix, scale, WHITE } from "../utils/color";
 import { grain } from "../utils/grain";
 import type { ScenePalette } from "./eras/sceneDef";
@@ -78,6 +80,11 @@ function body(x: number, cy: number, flash: number, share: number): void {
     const base = ramp[Math.min(ramp.length - 1, facet + (cap ? 1 : 0) + (edge ? 1 : 0))];
     out.c = mix(scale(base, dim), WHITE, flash * 0.7);
   });
+  highlight(x, cy, mix(ramp[5], WHITE, flash), 0.55);
+}
+
+function highlight(x: number, cy: number, c: Color, a: number): void {
+  const half = CRYSTAL.height / 2;
   polygon(
     [
       [x - 1, cy - half + 3],
@@ -85,8 +92,8 @@ function body(x: number, cy: number, flash: number, share: number): void {
       [x + 1, cy + half - 5],
       [x - 1, cy + half - 5],
     ],
-    mix(ramp[5], WHITE, flash),
-    0.55,
+    c,
+    a,
   );
 }
 
@@ -149,6 +156,41 @@ export function drawCrystalWard(view: CrystalView, t: number): void {
     const [x1, y1] = ward[i + 1];
     fleck((x0 + x1) / 2 + side * (1 + drift), (y0 + y1) / 2, PAL.crystal[4], a);
   }
+}
+
+export function crystalBodyBox(view: CrystalView, t: number): Box {
+  const cy = crystalCenterY(t);
+  const half = CRYSTAL.height / 2;
+  return [view.x - HALF_WIDTH, cy - half, view.x + HALF_WIDTH, cy + half];
+}
+
+function outline(x: number, cy: number): (readonly [number, number])[] {
+  const half = CRYSTAL.height / 2;
+  return [
+    [x, cy - half],
+    [x + HALF_WIDTH, cy - half * TAPER],
+    [x + HALF_WIDTH, cy + half * TAPER],
+    [x, cy + half],
+    [x - HALF_WIDTH, cy + half * TAPER],
+    [x - HALF_WIDTH, cy - half * TAPER],
+  ];
+}
+
+export function drawCrystalThroughFoes(view: CrystalView, t: number): void {
+  if (view.shattered) return;
+  place();
+  const { x, share } = view;
+  const cy = crystalCenterY(t);
+  const edge = view.low ? PAL.heart[3] : PAL.crystal[4];
+  const a = view.low ? 0.8 * (0.75 + 0.25 * Math.sin(t * 9)) : 0.8;
+  const points = outline(x, cy);
+  for (let i = 0; i < points.length; i++) {
+    const [x0, y0] = points[i];
+    const [x1, y1] = points[(i + 1) % points.length];
+    line(x0, y0, x1, y1, edge, a);
+  }
+  cracks(x, cy, share);
+  highlight(x, cy, PAL.crystal[5], 0.4);
 }
 
 export function drawCrystal(view: CrystalView, t: number, palette: ScenePalette): void {

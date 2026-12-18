@@ -1,14 +1,16 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
 import { drawDrillOver, drawDrillOverEffects } from "../drill";
 import { beginFrame, composite, setCameraX, setShake, setViewX } from "../engine/frame";
-import { crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
+import { type CrystalView, crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/build/chests";
 import { coop, eachHero } from "../game/coopHooks";
+import { enemyBox } from "../game/enemies/enemy";
 import { isFoeFx } from "../game/foeFx";
 import { shownKit } from "../game/hero/kits";
 import { drawSkills, drawSkillsBack } from "../game/skills/runtime";
 import { fxRng, game, hero, lights, particles } from "../game/state";
+import { boxHit } from "../game/world";
 import { settings } from "../store/settings";
 import type { Effect } from "../types/effect";
 import { adventureBackdrop } from "./adventureBackdrop";
@@ -18,7 +20,7 @@ import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
 import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbience";
 import { drawCallouts } from "./drawCallouts";
 import { drawCoins } from "./drawCoins";
-import { drawCrystalWard } from "./drawCrystal";
+import { crystalBodyBox, drawCrystalThroughFoes, drawCrystalWard } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
 import { drawNumbers } from "./drawNumbers";
 import { drawReels } from "./drawReels";
@@ -30,6 +32,11 @@ import { scene, sceneBackground } from "./scenery";
 
 const SHAKE_FULL = 0.25;
 const FLASH_STRENGTH = 70;
+
+function crystalBehindFoes(crystal: CrystalView): boolean {
+  const body = crystalBodyBox(crystal, game.t);
+  return game.enemies.some((e) => e.hp > 0 && boxHit(enemyBox(e), body));
+}
 
 export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   const s = game.shake > 0 && settings.shake ? game.shake / SHAKE_FULL : 0;
@@ -67,6 +74,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawShadows();
   eachHero(() => shownKit().drawFloor?.());
   drawEnemies();
+  const crystal = arena ? null : crystalView();
+  if (crystal && crystalBehindFoes(crystal)) drawCrystalThroughFoes(crystal, game.t);
   room?.drawUnderlay();
   eachHero(drawHeroLayer);
   beginHeroLayer();
@@ -76,7 +85,6 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   lights.draw();
   endHeroLayer();
   drawReels();
-  const crystal = arena ? null : crystalView();
   if (crystal) drawCrystalWard(crystal, game.t);
   eachHero(() => hero.sword?.draw());
   drawPickups();

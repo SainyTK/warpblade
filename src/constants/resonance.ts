@@ -78,11 +78,11 @@ export interface ResonanceFigureLabel {
 }
 
 export const RESONANCE_FIGURE: Readonly<Record<ElementId, ResonanceFigureLabel>> = {
-  blaze: { label: "burn ticks", percent: true, suffix: " of the hit" },
-  frost: { label: "freezes in", percent: false, suffix: " hits" },
-  storm: { label: "arc chance", percent: true, suffix: "" },
-  venom: { label: "poison cap", percent: false, suffix: " stacks" },
-  void: { label: "echo chance", percent: true, suffix: "" },
+  blaze: { label: "burns deal", percent: true, suffix: " of the hit" },
+  frost: { label: "foes freeze after", percent: false, suffix: " frost hits" },
+  storm: { label: "chance to arc to a nearby foe", percent: true, suffix: "" },
+  venom: { label: "poison stacks up to", percent: false, suffix: " on a foe" },
+  void: { label: "chance a hit strikes again", percent: true, suffix: "" },
 };
 
 export const FUSION_RANK = 12;

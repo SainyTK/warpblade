@@ -9,17 +9,29 @@ import type { Enemy, EnemyState } from "../types/enemy";
 const CALM_STATES: ReadonlySet<EnemyState> = new Set(["drift", "walk", "recover"]);
 
 const opacity = new Float32Array(N);
+const lightOpacity = new Float32Array(N);
 const telegraphs = new Uint8Array(N);
 let calmed = 1;
 let cover = 0;
 
-function lowerRect(x0: number, y0: number, x1: number, y1: number, k: number): void {
-  const left = Math.max(0, Math.floor(x0));
-  const right = Math.min(W - 1, Math.ceil(x1));
-  const top = Math.max(0, Math.floor(y0));
-  const bottom = Math.min(H - 1, Math.ceil(y1));
+function lowerAround(x0: number, y0: number, x1: number, y1: number, k: number, margin: number, frame: number): void {
+  const left = Math.max(0, Math.floor(x0 - margin));
+  const right = Math.min(W - 1, Math.ceil(x1 + margin));
+  const top = Math.max(0, Math.floor(y0 - margin));
+  const bottom = Math.min(H - 1, Math.ceil(y1 + margin));
+  const rise = frame - k;
   for (let y = top; y <= bottom; y++) {
-    for (let i = y * W + left, end = y * W + right; i <= end; i++) if (opacity[i] > k) opacity[i] = k;
+    const cy = y + 0.5;
+    const dy = cy < y0 ? y0 - cy : cy > y1 ? cy - y1 : 0;
+    for (let x = left; x <= right; x++) {
+      const cx = x + 0.5;
+      const dx = cx < x0 ? x0 - cx : cx > x1 ? cx - x1 : 0;
+      const reach = Math.hypot(dx, dy) / margin;
+      if (reach >= 1) continue;
+      const wanted = k + rise * reach;
+      const i = y * W + x;
+      if (opacity[i] > wanted) opacity[i] = wanted;
+    }
   }
 }
 
@@ -30,18 +42,19 @@ function threatOpacity(e: Enemy): number {
   return e.rank === "minion" ? 1 : C.bigFoeOpacity;
 }
 
-function veilThreats(): void {
+function veilThreats(frame: number): void {
   for (const e of game.enemies) {
     const k = threatOpacity(e);
-    if (k >= 1) continue;
+    if (k >= frame) continue;
     const [l, t, r, b] = enemyBox(e);
-    const m = C.threatMargin[e.rank];
-    lowerRect(projectX(l) - m, projectY(t) - m, projectX(r) + m, projectY(b) + m, k);
+    lowerAround(projectX(l), projectY(t), projectX(r), projectY(b), k, C.threatMargin[e.rank], frame);
   }
 }
 
 function veilTelegraphs(): void {
-  for (let i = 0; i < N; i++) if (telegraphs[i] && opacity[i] > C.telegraphOpacity) opacity[i] = C.telegraphOpacity;
+  for (let i = 0; i < N; i++) {
+    if (telegraphs[i] && lightOpacity[i] > C.telegraphOpacity) lightOpacity[i] = C.telegraphOpacity;
+  }
 }
 
 function settle(): number {
@@ -53,10 +66,12 @@ function settle(): number {
 export const beginHeroLayer = holdLayer;
 
 export function endHeroLayer(): void {
-  opacity.fill(settle());
-  veilThreats();
+  const frame = settle();
+  lightOpacity.fill(frame);
   veilTelegraphs();
-  cover = fadeLayer(opacity);
+  opacity.set(lightOpacity);
+  veilThreats(frame);
+  cover = fadeLayer(opacity, lightOpacity);
   telegraphs.fill(0);
 }
 

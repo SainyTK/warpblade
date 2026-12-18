@@ -14,7 +14,7 @@ The light buffer holds additive light per art pixel.
 Light alone never turns a dark pixel white, so outlines under a burst stay readable, and stacking more glow on one spot adds little.
 Put the brightest part of an effect in the color buffer as pixels, and use light for the bloom around it.
 
-Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
+Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, the crystal's outline when a foe stands over it, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
 Foe effects are every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
 They draw last, so no hero effect, particle or number ever covers them.
 
@@ -147,9 +147,10 @@ After it is drawn, it is faded back toward the picture under it, one art pixel a
 
 - The whole layer draws at 0.85.
 - When the layer covers more than 5% of the screen, it fades further with the square root of how far past that it goes, down to 0.4 of its strength. It fades at once and recovers over a few frames, so a big cast never flickers.
-- Over a foe that is winding up or striking (any state but drift, walk or recover, and not stunned or frozen) it fades to 0.6 over a minion and 0.25 over a mini boss or boss, with a margin of 8, 16 or 22 art pixels around the foe.
-- Over a calm mini boss or boss it fades to 0.55, so a big foe's body and its next move read through any build.
+- Over a foe that is winding up or striking (any state but drift, walk or recover, and not stunned or frozen) its colours fade to 0.6 over a minion and 0.25 over a mini boss or boss inside the foe's box, rising back to the frame's strength across 8, 16 or 22 art pixels around it, so the veil has no straight edge.
+- Over a calm mini boss or boss its colours fade to 0.55 the same way, so a big foe's body and its next move read through any build.
 - Within 2 art pixels of a foe effect drawn in the last frame it fades to 0.15, so telegraphs and projectiles have a clear edge.
+- The layer's lights follow only the frame's strength and the telegraph fade, so a hero's glow reaches across a big foe with no box cut out of it.
 
 The heroes, the thrown sword, pickups and damage numbers sit outside the layer and stay crisp.
 A flash from a lightning strike, the top level ultimate or a boss phase lifts the screen by at most 24 (`SKY_FLASH_LIGHT`), under a third of the scene's own lightning.

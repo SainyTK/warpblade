@@ -40,6 +40,13 @@ export interface StageRoom {
 }
 
 /** a box on the stage in art pixels, from its top left corner */
+export interface PixelBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
 export interface ArtBox {
   left: number;
   top: number;
