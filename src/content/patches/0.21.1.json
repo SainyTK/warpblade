@@ -1,0 +1,212 @@
+{
+  "version": "0.21.1",
+  "kind": "small",
+  "date": "2026-12-18",
+  "title": "HUD labels and fixes",
+  "tagline": "Every HUD bar now says what it is in one word, with CRYSTAL on the crystal's bar. The burst of a heavy blow on a mini boss or boss now flares at the edge you hit, so you can still see him.",
+  "intro": "This patch is about reading the screen. For three patches in a row our playtest reviewers asked what FL, ST and the bar under the clock meant, so every bar now names itself in a word and all of them line up. We also moved the big burst of a heavy blow on a mini boss or boss to the edge you hit, which finishes the hit spark work from 0.21.0. Tonight we also tried to keep the crystal standing through the 3:30 swarm, so the stage boss becomes a real fight. Three versions of that change barely moved the crystal in our tests, and one made skilled play pay less than mashing, so we took it out and are looking for a better fix.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "HUD bar labels",
+          "tag": "adjusted",
+          "summary": "Every bar on the left of the HUD now says what it is in a word, and all of their tracks start at the same point.",
+          "context": "ST and FL were two-letter codes the game never explained, and our reviewers named them as a reason the screen is hard to read in each of the last three patches. A word reads at a glance, and one shared label column keeps the bars lined up.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Stamina bar label",
+              "before": "ST",
+              "after": "DASH"
+            },
+            {
+              "kind": "stat",
+              "label": "Flow bar label",
+              "before": "FL",
+              "after": "FLOW"
+            },
+            {
+              "kind": "stat",
+              "label": "Label column",
+              "before": "22 px for HP, MP, ST and FL, 34 px for LV (16 px and 30 px on small screens)",
+              "after": "One column for every bar, wide enough for a five-letter word"
+            },
+            {
+              "kind": "note",
+              "text": "HP, MP and LV keep their names. The Flow multiplier, such as x1.0, still sits after its bar."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: in a 640 by 360 window, the CRYSTAL label covers most of the Flow multiplier."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "hud-labels-foundry.png",
+            "alt": "Close-up of the top of the screen in the Cinder Foundry while Brynn fights at 0:42. On the left, every bar has a one-word label and its track starts at the same point: HP, MP, DASH, FLOW with its x1.1 multiplier, and LV 7. In the top centre, the word CRYSTAL in pale blue comes before the crystal gem and a full crystal bar, with the stage clock above.",
+            "width": 1580,
+            "height": 400
+          }
+        },
+        {
+          "name": "Crystal bar label",
+          "tag": "adjusted",
+          "summary": "The bar under the stage clock now reads CRYSTAL, so you know at once what you are defending.",
+          "context": "The crystal's bar had only a small gem beside it, and our reviewers asked for a label on it in each of the last three patches.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Crystal bar label",
+              "before": "A small crystal gem only",
+              "after": "The word CRYSTAL in the crystal's colour, then the gem"
+            },
+            {
+              "kind": "note",
+              "text": "The bar keeps its length, and the clock stays above it."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: the clock now sits a little left of the bar's middle."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "hud-labels-phone-landscape.png",
+            "alt": "Full game screen in a landscape phone window at 844 by 390. Cerise lunges through a line of foes in the Cinder Foundry. The top-left labels HP, MP, DASH, FLOW and LV show in full, with their tracks lined up. The CRYSTAL label, gem and bar sit under the clock in the centre, clear of the pause button and the ability tabs on the right.",
+            "width": 844,
+            "height": 390
+          }
+        },
+        {
+          "name": "Hero meter labels",
+          "tag": "adjusted",
+          "summary": "Each hero's own meter now shows the name of their resource in place of a two-letter code.",
+          "context": "HF, PT, WH and the other codes had the same problem as ST and FL, for eight of the nine heroes. Kael has no meter of his own, so his HUD only gains DASH and FLOW.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Aldric",
+              "before": "VL",
+              "after": "VALOR"
+            },
+            {
+              "kind": "stat",
+              "label": "Brynn",
+              "before": "HF",
+              "after": "HEFT"
+            },
+            {
+              "kind": "stat",
+              "label": "Calder",
+              "before": "RD",
+              "after": "ROUND"
+            },
+            {
+              "kind": "stat",
+              "label": "Cerise",
+              "before": "PT",
+              "after": "POINT"
+            },
+            {
+              "kind": "stat",
+              "label": "Saya",
+              "before": "FO",
+              "after": "FOCUS"
+            },
+            {
+              "kind": "stat",
+              "label": "Vesper",
+              "before": "TP",
+              "after": "TEMPO"
+            },
+            {
+              "kind": "stat",
+              "label": "Yun",
+              "before": "SW",
+              "after": "SWORD"
+            },
+            {
+              "kind": "stat",
+              "label": "Zafir",
+              "before": "WH",
+              "after": "WHIRL"
+            },
+            {
+              "kind": "note",
+              "text": "The hero meter shows in the wave arena. In stage runs it stays hidden, as before."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "hud-labels-heft.png",
+            "alt": "Close-up of the top-left HUD while Brynn fights in the wave arena. The bars read HP, MP, DASH, HEFT, FLOW with x1.3, and LV 1, all labels in one column and all tracks starting at the same point. Brynn's red HEFT bar is partly filled.",
+            "width": 800,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Impact burst on mini bosses and bosses",
+          "tag": "fix",
+          "summary": "The burst from a heavy blow, crit or spell on a mini boss or boss now flares at the edge you hit, so his body and wind-ups stay in view.",
+          "context": "0.21.0 moved hit sparks on big foes to their near edge, but the larger impact burst still bloomed over the middle of the foe. It came from the blows you land most in a duel, charged skills and crits.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Where the impact burst draws on a mini boss or boss",
+              "before": "Over the foe's middle",
+              "after": "At the foe's near edge, with the hit spark"
+            },
+            {
+              "kind": "note",
+              "text": "The burst's size, colours and light pulse are unchanged. Minions and elites show it at their centre as before."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "cinder-smith-impact-burst.png",
+            "alt": "Cerise lands a heavy rapier thrust on the Cinder Smith in the Cinder Foundry. The pink impact burst flares at the tip of her blade on his near edge. His armoured body, glowing forge belly and fire breath stay clear behind it, with a STAGGERED plate over his head and his boss bar along the bottom.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Kael's skill docs",
+          "tag": "fix",
+          "summary": "Kael's skill docs now name his elements Blaze, Frost and Storm, as his tabs and cards do.",
+          "context": "Since 0.21.0 the game says Blaze, Frost and Storm on every screen, while the docs still said Fire, Ice and Thunder.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Element names in the skill table and the Spellwarp text",
+              "before": "Fire, Ice and Thunder",
+              "after": "Blaze, Frost and Storm"
+            },
+            {
+              "kind": "stat",
+              "label": "Ability order",
+              "before": "Lance, Burst, Fire, Ice, Lightning",
+              "after": "Lance, Burst, Blaze, Frost, Storm"
+            },
+            {
+              "kind": "note",
+              "text": "Skill names stay as they are: Fire Flask, Ice Spikes, Lightning and Thunderhead."
+            },
+            {
+              "kind": "note",
+              "text": "Known issue: three lines in the docs still say 'Learn the fire spell', 'Learn the ice spell' and 'Learn the lightning spell'."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

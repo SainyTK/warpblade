@@ -1021,6 +1021,43 @@
         ]
       },
       "owner": null
+    },
+    {
+      "date": "2026-12-18",
+      "build": "0.21.1 (c03e7e0f), base 58.5 at 9231e10c",
+      "definitionVersion": 3,
+      "studio": {
+        "fun": 58.5,
+        "dimensions": {
+          "control": 91.7,
+          "challenge": 42.4,
+          "progress": 90,
+          "clarity": 50,
+          "audiovisual": 50,
+          "mastery": 42.8,
+          "autonomy": 57.1,
+          "variety": 75,
+          "immersion": 50
+        }
+      },
+      "readings": {
+        "M2.1": 41.7,
+        "M2.4": 18.966,
+        "M6.1": 0.303
+      },
+      "rubric": {
+        "R2": [
+          2,
+          2,
+          2
+        ],
+        "R4": [
+          3,
+          3,
+          3
+        ]
+      },
+      "owner": null
     }
   ]
 }
