@@ -33,7 +33,7 @@ export function markLayerChanges(mask: Uint8Array, spread: number): void {
   }
 }
 
-export function fadeLayer(opacity: Float32Array): number {
+export function fadeLayer(opacity: Float32Array, lightOpacity: Float32Array): number {
   let changed = 0;
   for (let i = 0; i < FN; i++) {
     const now = color[i];
@@ -52,7 +52,7 @@ export function fadeLayer(opacity: Float32Array): number {
         (b + ((((now & 255) - b) * t) >> 8)) || 0x010101;
   }
   for (let i = 0; i < N; i++) {
-    const k = opacity[i];
+    const k = lightOpacity[i];
     if (k >= 1) continue;
     lightR[i] = heldR[i] + (lightR[i] - heldR[i]) * k;
     lightG[i] = heldG[i] + (lightG[i] - heldG[i]) * k;
