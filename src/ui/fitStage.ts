@@ -150,6 +150,11 @@ export function fitStage(): void {
   for (const id of ["abilityReserve", "ultName"]) {
     rewritten.observe(byId(id), { childList: true, characterData: true, subtree: true });
   }
+  new MutationObserver(measureCrystalWatch).observe(byId("hudTabs"), {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["hidden"],
+  });
   document.addEventListener("fullscreenchange", fit);
   // the HUD's rows are measured in its pixel fonts, which may still be loading at the first fit
   document.fonts.addEventListener("loadingdone", fit);

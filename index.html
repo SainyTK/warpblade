@@ -25,7 +25,7 @@
       <canvas id="game" width="320" height="180" tabindex="0" aria-label="Warpblade game. Open the menu with Escape or P, or the pause button, to see the controls."></canvas>
       <canvas class="danger-glow" id="dangerGlow" aria-hidden="true" hidden></canvas>
       <div class="hud">
-        <div class="bars">
+        <div class="bars" id="bars">
           <div class="bar hp" id="hpBar"><span>HP</span><div class="lane"><div class="track"><div class="fill" id="hpFill"></div></div><b id="hpRate" hidden></b></div></div>
           <div class="bar mp" id="mpBar"><span>MP</span><div class="lane"><div class="track"><div class="fill" id="mpFill"></div></div></div></div>
           <div class="bar st" id="stBar"><span>DASH</span><div class="track"><div class="fill" id="stFill"></div></div></div>
@@ -42,7 +42,7 @@
           <div class="chest-notice" id="chestNotice" role="status"></div>
         </div>
         <div class="right">
-          <div class="elements">
+          <div class="elements" id="hudTabs">
             <span class="el warp" id="warpTab">WARP</span>
             <span class="ability-tabs" id="abilityTabs"></span>
           </div>
@@ -58,17 +58,15 @@
       </div>
       <div class="crystal-watch" id="crystalWatch" role="group" aria-label="Crystal" hidden>
         <b id="crystalClock"></b>
-        <div class="crystal-bar">
-          <span class="crystal-name">CRYSTAL</span>
-          <svg class="gem" viewBox="0 0 7 9" width="14" height="18" aria-hidden="true">
-            <path class="edge" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
-            <path class="core" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
-            <path class="shade" d="M4 2h1v1h1v3h-1v1h-1z" />
-            <path class="glint" d="M2 3h1v2h-1z" />
-          </svg>
-          <div class="track" id="crystalMeter" role="meter" aria-label="Crystal HP" aria-valuemin="0" aria-valuemax="100">
-            <div class="fill" id="crystalFill"></div>
-          </div>
+        <span class="crystal-name">CRYSTAL</span>
+        <svg class="gem" viewBox="0 0 7 9" width="14" height="18" aria-hidden="true">
+          <path class="edge" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
+          <path class="core" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
+          <path class="shade" d="M4 2h1v1h1v3h-1v1h-1z" />
+          <path class="glint" d="M2 3h1v2h-1z" />
+        </svg>
+        <div class="track" id="crystalMeter" role="meter" aria-label="Crystal HP" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" id="crystalFill"></div>
         </div>
       </div>
       <div class="boss" id="boss" hidden>
