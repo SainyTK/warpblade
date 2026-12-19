@@ -11,6 +11,7 @@ export function smooth(e0: number, e1: number, x: number): number {
 export const ease = {
   outExpo: (t: number): number => (t >= 1 ? 1 : 1 - 2 ** (-10 * t)),
   outQuad: (t: number): number => 1 - (1 - t) * (1 - t),
+  inOutQuad: (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2),
   outCubic: (t: number): number => 1 - (1 - t) ** 3,
   outBack: (t: number): number => {
     const c = 1.70158;

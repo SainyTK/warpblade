@@ -20,7 +20,7 @@ const mixPt = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], 
 export const spentFor = (e: Enemy): number => (e.phase >= 2 ? SMITH_SPENT.crackedDuration : SMITH_SPENT.duration);
 
 export function spentShares(e: Enemy): { slump: number; rise: number } {
-  const slump = ease.outCubic(clamp(e.st / SMITH_SPENT.slump));
+  const slump = ease.inOutQuad(clamp(e.st / SMITH_SPENT.slump));
   if (e.stun > 0) return { slump, rise: 0 };
   return { slump, rise: clamp((e.st - (spentFor(e) - SMITH_SPENT.heave)) / SMITH_SPENT.heave) };
 }

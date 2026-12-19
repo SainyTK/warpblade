@@ -368,7 +368,7 @@ Close in front of a hero between slams it bashes with the shield after a 0.45 s 
 The Cinder Foundry's stage boss, the Cinder Smith, has a fight of his own (`src/stages/foundry/foes/cindersmith/`).
 He has no contact damage: walking into him while he walks no longer hurts the hero.
 His Furnace Breath is his main attack: with a hero within 58 px it is weighted 4.5 against the Hammerfall's 4, and 1.5 from farther away.
-It warms up for 0.9 s (times the wave's wind-up scale) with the flame's outline flickering and a 2 px ember post on the floor where the flame stops, 88 px from his mouth, then burns for 1.05 s.
+It warms up for 0.9 s (times the wave's wind-up scale) while his body warms toward molten gold, the flame's outline flickers and a glowing ember stake rises 12 px out of a ring on the floor where the flame stops, 88 px from his mouth, drawn over the foes in front of it, then burns for 1.05 s.
 The flame drops steeply from his mouth before it fans out along the floor, so a hero meleeing him from the front stands in it.
 When the breath starts, the game notes whether any standing hero is within 100 px of him (`SMITH_SPENT.answerReach`).
 A hero counts as burned only when the breath actually lowers their HP: a perfect dodge, a parry, a block, a guard, armour that absorbs it or a crystal strike burns no one.
@@ -377,10 +377,12 @@ If a hero was within reach at the start and no hero was burned or caught, the fl
 Stepping behind him, backing out past the post during the warm-up or a perfect dodge through the flame all open it; standing in the flame or staying far away does not.
 
 SPENT lasts 2.2 s, or 1.7 s once his armour has cracked (`SMITH_SPENT` in the Smith's `constants.ts`).
-He slumps over his hammer with its head on the floor and his body cools toward dull iron, so his beard, furnace and seams lose their glow; steam puffs from his mouth and pauldrons, his own glow shrinks to 24 px, and SPENT shows in steel on the plate over him.
-The cooling is a tint of his own (`EnemyKind.tint`) over his art; a hit's flash, a freeze or a slow field tints over it.
+Over 0.45 s he sags and then slumps forward over his hammer: his upper body drops 8 px and pitches toward his facing, and he breathes with a 1 px bob while he stays down.
+His beard and furnace cool to dull red and his hot pixels to iron, steam puffs from his mouth and pauldrons, his own glow shrinks to 24 px, and SPENT shows in steel on the plate over him.
+The slump and cooling are drawn in code over his painted frame (`EnemyKind.artShape`), with a light iron tint of his own (`EnemyKind.tint`) on top; a hit's flash, a freeze or a slow field tints over it.
+Without the painted art (`foeart=off`) his code-drawn sprite takes the same pose, with flat bellows, a two-row ember beard and iron seams.
 He takes 1.75 times the damage from the hero's own blows, abilities and ultimate (damage over time and skill procs get no bonus), and each such hit spits 3 steel sparks; Reeling never stacks on it.
-He does not walk, attack, summon or cast; in the last 0.35 s his body reheats with a warm flash and molten sparks from his chest, and he stands and walks on.
+He does not walk, attack, summon or cast; in the last 0.35 s he heaves upright, swelling past his stance for a moment as his body reheats with a warm flash and molten sparks from his chest, and walks on.
 While he is spent a stagger break knocks him down for the full 2.6 s: STAGGERED replaces SPENT, the bonus still applies, and when the stun ends the window ends with it and he walks on.
 Outside SPENT he still shrugs off stuns: a break resets the bar and the next one costs 1.4 times more.
 In a room, any seat within reach at the start can open it, a burn on any seat closes it, and every seat's hits get the bonus.

@@ -7,7 +7,7 @@ import { sfx } from "../../../../services/audio";
 import type { CalloutWord } from "../../../../types/callout";
 import type { Color } from "../../../../types/color";
 import type { Effect } from "../../../../types/effect";
-import type { Enemy, EnemyState } from "../../../../types/enemy";
+import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
 import { FORGE, FORGE_SPARKS } from "../../colors";
 import { SMITH_SPENT, SPENT_LOOK } from "./constants";
@@ -39,9 +39,6 @@ export function spentTint(e: Enemy): { color: Color; amount: number } | null {
   const warm = (rise - SPENT_LOOK.standAt) / (1 - SPENT_LOOK.standAt);
   return { color: FORGE.molten[3], amount: SPENT_LOOK.reheat * Math.sin(Math.PI * warm) };
 }
-
-export const spentArt = (e: Enemy): EnemyState =>
-  spent(e) && spentShares(e).rise < SPENT_LOOK.standAt ? "swipe" : e.state === "drift" ? "walk" : e.state;
 
 export const spentGlow = (e: Enemy): boolean => spent(e) && (e.stun > 0 || e.st < spentFor(e) - SMITH_SPENT.heave);
 

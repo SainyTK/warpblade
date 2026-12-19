@@ -63,4 +63,6 @@ export interface EnemyKind {
   artVariant?(e: Enemy): string | null;
   artState?(e: Enemy): EnemyState;
   artAge?(e: Enemy): number;
+  /** reshapes the atlas frame chosen for it in code, such as a slump and a cooled body over the painted art */
+  artShape?(e: Enemy, frame: SpriteImage): SpriteImage;
 }
