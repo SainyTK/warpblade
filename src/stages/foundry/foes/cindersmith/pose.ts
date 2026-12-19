@@ -1,6 +1,7 @@
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
 import { SMITH_TIMES } from "./behavior";
+import { spentPose } from "./spentPose";
 
 export type Pt = readonly [number, number];
 
@@ -18,6 +19,8 @@ export interface SmithPose {
   step: number;
   cracked: boolean;
   burst: number;
+  ember: number;
+  seamHeat: number;
 }
 
 const mixPt = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
@@ -46,6 +49,8 @@ function base(e: Enemy, time: number): SmithPose {
     step,
     cracked: e.phase >= 2,
     burst: 0,
+    ember: 1,
+    seamHeat: 1,
   };
 }
 
@@ -53,6 +58,7 @@ export function smithPose(e: Enemy, t: number): SmithPose {
   const time = t + e.seed;
   const p = base(e, time);
   const st = e.st;
+  if (e.state === "drift") return spentPose(e, p, time);
   if (e.state === "charge") {
     const wind = e.n > 0 ? SMITH_TIMES.quickSlam : SMITH_TIMES.slam;
     const u = ease.outCubic(clamp(st / (wind * 0.6)));

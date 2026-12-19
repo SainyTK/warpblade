@@ -3,7 +3,6 @@ import { GROUND } from "../../../../constants/stage";
 import { clampStageX, stageLeft, stageRight } from "../../../../game/adventure";
 import { eachStanding } from "../../../../game/coopHooks";
 import { foeSees } from "../../../../game/enemies/awareness";
-import { enemyBox } from "../../../../game/enemies/enemy";
 import { turnToHero } from "../../../../game/enemies/facing";
 import { hurtHero } from "../../../../game/hurtHero";
 import { fxRng, game, hero, lights, particles, rng } from "../../../../game/state";
@@ -15,12 +14,15 @@ import { approach } from "../../../../utils/math";
 import { waveScale } from "../../../../utils/progression";
 import { FORGE, FORGE_SPARKS } from "../../colors";
 import { createBreath } from "./breath";
+import { SMITH_SPENT } from "./constants";
 import { createIngot } from "./ingot";
+import { smithMemory } from "./memory";
 import { createMoltenDrop } from "./moltenRain";
 import { createShockwave, createSlamMark } from "./shockwave";
+import { startSpent, updateSpent } from "./spent";
 import { slaglingsAlive, spawnFromAnvil } from "./summon";
 
-export const SMITH_HITS = { slam: 22, shock: 16, ingot: 14, breath: 18, rain: 14, touch: 10 } as const;
+export const SMITH_HITS = { slam: 22, shock: 16, ingot: 14, breath: 18, rain: 14 } as const;
 export const SMITH_TIMES = {
   slam: 0.95,
   quickSlam: 0.42,
@@ -50,7 +52,7 @@ function pickAttack(e: Enemy): Attack {
   const weights: [Attack, number][] = near
     ? [
         ["slam", 4],
-        ["breath", 3.5],
+        ["breath", 4.5],
         ["summon", slaglingsAlive() < 2 ? 1.5 : 0],
         ["rain", enraged(e) ? 2 : 0],
         ["ingots", 0.8],
@@ -60,7 +62,7 @@ function pickAttack(e: Enemy): Attack {
         ["slam", 3],
         ["summon", slaglingsAlive() < 2 ? 2 : 0],
         ["rain", enraged(e) ? 3 : 0],
-        ["breath", 0.6],
+        ["breath", 1.5],
       ];
   const last = lastAttack.get(e);
   const open = weights.filter(([a, w]) => a !== last && w > 0);
@@ -85,6 +87,7 @@ function startAttack(e: Enemy, attack: Attack): void {
   if (attack === "rain") Object.assign(e, { state: "hop", st: 0 });
   if (attack === "breath") {
     Object.assign(e, { state: "wind", st: 0 });
+    readyAnswer(e);
     game.fx.push(
       createBreath(e, {
         x: e.x + e.face * SMITH_POINTS.mouthX,
@@ -97,6 +100,20 @@ function startAttack(e: Enemy, attack: Attack): void {
     );
   }
   sfx.swing(0.4);
+}
+
+function readyAnswer(e: Enemy): void {
+  const memory = smithMemory(e);
+  Object.assign(memory, { answerable: false, burned: false, sputtered: false });
+  eachStanding(() => {
+    if (hero.state !== "dead" && Math.abs(hero.x - e.x) <= SMITH_SPENT.answerReach) memory.answerable = true;
+  });
+}
+
+function endBurn(e: Enemy): void {
+  const memory = smithMemory(e);
+  if (memory.answerable && !memory.burned) startSpent(e);
+  else Object.assign(e, { state: "recover", st: 0 });
 }
 
 function smash(e: Enemy): void {
@@ -216,7 +233,9 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (e.st >= SMITH_TIMES.warm * windup) Object.assign(e, { state: "beam", st: 0 });
   } else if (e.state === "beam") {
-    if (e.st >= SMITH_TIMES.burn) Object.assign(e, { state: "recover", st: 0 });
+    if (e.st >= SMITH_TIMES.burn) endBurn(e);
+  } else if (e.state === "drift") {
+    updateSpent(e);
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (e.st >= SMITH_TIMES.summon * windup) {
@@ -234,7 +253,7 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
   if (e.state !== "walk") e.vx -= e.vx * 4 * dt;
   e.x = clampStageX(e.x + e.vx * dt, 18);
   e.y = GROUND;
-  if (fxRng.chance((enraged(e) ? 0.5 : 0.15) * ts))
+  if (e.state !== "drift" && fxRng.chance((enraged(e) ? 0.5 : 0.15) * ts))
     particles.spawn(
       PK.EMBER,
       e.x + fxRng.range(-10, 10),
@@ -246,7 +265,4 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
         sparks: FORGE_SPARKS.ember,
       },
     );
-  eachStanding(() => {
-    if (e.state === "walk" && boxHit(enemyBox(e), heroBox())) hurtHero(SMITH_HITS.touch * e.power, e.x);
-  });
 }
