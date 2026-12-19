@@ -8,7 +8,9 @@ import { RES, W } from "../constants/stage";
 import { viewX } from "../engine/frame";
 import { bossStagger } from "../game/bossFight";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
+import { kindOf } from "../game/enemies/kinds";
 import { REDUCED_MOTION } from "../game/world";
+import type { CalloutWord } from "../types/callout";
 import type { Color } from "../types/color";
 import type { Enemy } from "../types/enemy";
 import { clamp } from "../utils/math";
@@ -26,19 +28,12 @@ export interface Callout {
   bottom: number;
 }
 
-interface CalloutState {
-  word: string;
-  ink: Color;
-  age: number;
-  left: number;
-}
-
-function calloutState(e: Enemy): CalloutState | null {
+function calloutState(e: Enemy): CalloutWord | null {
   if (e.rank === "minion" || e.hp <= 0) return null;
   const stagger = bossStagger(e);
   if (stagger) return { word: "STAGGERED", ink: NUMBER_INK.break, ...stagger };
   if (e.reel > 0) return { word: "REELING", ink: REEL_LOOK.outline[0], age: REELING.duration - e.reel, left: e.reel };
-  return null;
+  return kindOf(e.type).callout?.(e) ?? null;
 }
 
 const popCell = (age: number): number => (!REDUCED_MOTION && age < CALLOUT.pop ? 1 : 0);

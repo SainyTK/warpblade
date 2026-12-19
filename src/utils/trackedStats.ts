@@ -19,6 +19,7 @@ const COUNT_STATS: readonly CountStat[] = [
   "flowFulls",
   "falls",
   "reels",
+  "smithSpent",
 ];
 const BEST_STATS: readonly BestStat[] = [
   "wave",
@@ -139,6 +140,9 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       break;
     case "reel":
       c.reels++;
+      break;
+    case "smithSpent":
+      c.smithSpent++;
       break;
     case "ultimateLearned":
       c.ultimates++;

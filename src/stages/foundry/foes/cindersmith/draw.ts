@@ -3,6 +3,7 @@ import type { Color } from "../../../../types/color";
 import type { Enemy } from "../../../../types/enemy";
 import { WHITE } from "../../../../utils/color";
 import { grain } from "../../../../utils/grain";
+import { clamp } from "../../../../utils/math";
 import { FORGE } from "../../colors";
 import { drawAnvil } from "./drawAnvil";
 import { drawBellows, drawHammer, drawHelm } from "./drawGear";
@@ -15,6 +16,9 @@ const M = FORGE.molten;
 const B = FORGE.brass;
 const H = FORGE.hide;
 const L = FORGE.leather;
+const COOL_BELOW = 0.34;
+const EMBER_BELOW = 0.35;
+const WARM_BELOW = 0.67;
 const CORE_CRACKS: readonly Pt[] = [
   [-7, -8],
   [6, -9],
@@ -63,10 +67,12 @@ function legs(s: SpriteCanvas, p: SmithPose, c: number): void {
 function core(s: SpriteCanvas, cx: number, cy: number, p: SmithPose, time: number): void {
   const pulse = Math.sin(time * 6) * 0.6;
   const open = p.cracked ? 1 : p.burst;
+  const dim = p.seamHeat < COOL_BELOW;
   s.begin();
-  for (const [dx, dy] of CORE_CRACKS) s.stroke(cx, cy, cx + dx * open, cy + dy * open, 0.6, M[3]);
-  s.dot(cx, cy, (2 + open * 3.5 + pulse * open) * Math.max(0.35, open), M[3]);
+  for (const [dx, dy] of CORE_CRACKS) s.stroke(cx, cy, cx + dx * open, cy + dy * open, 0.6, dim ? M[1] : M[3]);
+  s.dot(cx, cy, (2 + open * 3.5 + pulse * open) * Math.max(0.35, open), dim ? M[1] : M[3]);
   s.commit(false);
+  if (dim) return;
   s.begin();
   s.dot(cx - 0.5, cy - 0.5, (1 + open * 2.4) * Math.max(0.4, open), M[4]);
   s.dot(cx - 1, cy - 1, 0.6 + open * 1.2, open > 0.5 ? M[5] : M[4]);
@@ -74,10 +80,17 @@ function core(s: SpriteCanvas, cx: number, cy: number, p: SmithPose, time: numbe
   if (open > 0.5) s.set(cx - 1.5, cy - 1.5, WHITE);
 }
 
+function seamInk(p: SmithPose, hot: Color): Color {
+  if (p.seamHeat < COOL_BELOW) return I[3];
+  if (p.seamHeat < WARM_BELOW) return M[1];
+  if (p.seamHeat < 1) return M[3];
+  return hot;
+}
+
 function torso(s: SpriteCanvas, p: SmithPose, c: number, time: number): void {
   const x = p.lean * 0.5;
   const y = c;
-  const seam = p.cracked ? M[2] : M[1];
+  const seam = seamInk(p, p.cracked ? M[2] : M[1]);
   s.begin();
   s.poly(
     [
@@ -121,11 +134,11 @@ function torso(s: SpriteCanvas, p: SmithPose, c: number, time: number): void {
   }
   s.hairline(x - 14, y - 56.5, x + 10, y - 58.5, P[4]);
   s.hairline(x + 11, y - 58.5, x + 18.5, y - 50, FORGE.ironGlint);
-  s.hairline(x - 10, y - 29.5, x + 11, y - 29.5, M[1]);
+  s.hairline(x - 10, y - 29.5, x + 11, y - 29.5, seamInk(p, M[1]));
   if (!p.cracked && p.burst <= 0) {
-    s.hairline(x + 1, y - 46, x + 3, y - 40, M[2]);
-    s.hairline(x + 3, y - 40, x + 1, y - 35, M[1]);
-    s.set(x + 2, y - 42, M[3]);
+    s.hairline(x + 1, y - 46, x + 3, y - 40, seamInk(p, M[2]));
+    s.hairline(x + 3, y - 40, x + 1, y - 35, seamInk(p, M[1]));
+    s.set(x + 2, y - 42, seamInk(p, M[3]));
   }
   s.commit(false);
   if (p.cracked || p.burst > 0) core(s, x + 2, y - 42, p, time);
@@ -149,28 +162,43 @@ function torso(s: SpriteCanvas, p: SmithPose, c: number, time: number): void {
   s.commit(false);
 }
 
+function emberBeard(s: SpriteCanvas, x: number, y: number, time: number): void {
+  s.begin();
+  for (let row = 0; row < 2; row++)
+    for (let i = 0; i < 5 - row; i++) {
+      const lit = Math.sin(time * 5 + i * 2.3 + row) > 0.2;
+      s.set(x - 2 + row + i * 2, y + 1 + row * 2, lit ? FORGE.crust[3] : FORGE.beard[0]);
+    }
+  s.commit(false);
+}
+
 function flameBeard(s: SpriteCanvas, p: SmithPose, c: number, time: number): void {
   const x = 9 + p.lean;
   const y = -55 + c;
-  const flick = (i: number): number => Math.sin(time * 11 + i * 1.9) * 1.2;
+  if (p.ember < EMBER_BELOW) {
+    emberBeard(s, x, y, time);
+    return;
+  }
+  const grow = 0.4 + 0.6 * clamp((p.ember - EMBER_BELOW) / (1 - EMBER_BELOW));
+  const flick = (i: number): number => Math.sin(time * 11 + i * 1.9) * 1.2 * grow;
   s.begin();
   s.poly(
     [
       [x - 3, y],
       [x + 7, y],
-      [x + 7 + flick(1) * 0.5, y + 5],
-      [x + 4 + flick(2), y + 11],
-      [x + 2, y + 7],
-      [x - 1 + flick(3), y + 12],
-      [x - 2, y + 5],
+      [x + 7 + flick(1) * 0.5, y + 5 * grow],
+      [x + 4 + flick(2), y + 11 * grow],
+      [x + 2, y + 7 * grow],
+      [x - 1 + flick(3), y + 12 * grow],
+      [x - 2, y + 5 * grow],
     ],
     FORGE.beard[1],
   );
   s.shadeEdges(FORGE.beard[1], FORGE.beard[2], FORGE.beard[0]);
   s.commit(false);
   s.begin();
-  s.hairline(x + 1, y + 1, x + 0.5 + flick(4) * 0.5, y + 8, FORGE.beard[3]);
-  s.hairline(x + 4, y + 1, x + 4 + flick(5) * 0.6, y + 7, FORGE.beard[3]);
+  s.hairline(x + 1, y + 1, x + 0.5 + flick(4) * 0.5, y + 8 * grow, FORGE.beard[3]);
+  s.hairline(x + 4, y + 1, x + 4 + flick(5) * 0.6, y + 7 * grow, FORGE.beard[3]);
   s.set(x + 2, y + 1, M[5]);
   s.commit(false);
 }

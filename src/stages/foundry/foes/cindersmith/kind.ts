@@ -2,7 +2,11 @@ import { GROUND } from "../../../../constants/stage";
 import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { FORGE } from "../../colors";
 import { updateCindersmith } from "./behavior";
+import { SPENT_LOOK } from "./constants";
 import { drawCindersmith } from "./draw";
+import { smithCallout, smithTakes, spentGlow, steadySmith } from "./spent";
+import { shapeSpent } from "./spentFrame";
+import { smithTint } from "./tint";
 
 const GLOW = { calm: 40, cracked: 58 } as const;
 
@@ -16,6 +20,11 @@ export const cindersmithKind: EnemyKind = {
   update: updateCindersmith,
   draw: drawCindersmith,
   glow: { radius: GLOW.calm, color: FORGE.molten[2], eyeY: -14 },
-  glowRadius: (e) => (e.phase >= 2 ? GLOW.cracked : GLOW.calm),
-  steady: () => true,
+  glowRadius: (e) => (spentGlow(e) ? SPENT_LOOK.glow : e.phase >= 2 ? GLOW.cracked : GLOW.calm),
+  glowColor: (e) => (spentGlow(e) ? FORGE.molten[1] : FORGE.molten[2]),
+  takes: smithTakes,
+  steady: steadySmith,
+  callout: smithCallout,
+  tint: smithTint,
+  artShape: shapeSpent,
 };

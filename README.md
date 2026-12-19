@@ -79,6 +79,7 @@ STAGGERED and REELING show on a plate over the foe they belong to, a hero standi
 While a big foe stands, only the three strongest foes at the crystal harm it; blows from the rest glance off a blue ward.
 The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge; a stagger in the tangle keeps it tangled.
 The Cinder Foundry's mini boss, the Forge Marshal, slams his maul and sends fire cracks running along the floor, and when a hero dodges or jumps the slam the maul sticks in the floor and leaves him open to heavier blows.
+The Cinder Foundry's boss, the Cinder Smith, breathes fire from his furnace, and when the flame burns no one he stands spent over his hammer, open to heavier blows, and a stagger then knocks him down.
 
 A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
 
@@ -131,7 +132,8 @@ Arcs and echoes are hits too, so they burn, poison and arc again.
 A build that leans into two or three elements multiplies its damage, and by the Citadel a good build fills the screen.
 Two elements at rank 12 fuse into one of ten Fusions, such as Plasma (Blaze and Storm: arcs set foes burning) or Thunder Echo (Storm and Void: every echo arcs).
 At rank 20 an element gains a finishing power, such as Wildfire, where burning foes explode when they fall.
-A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: chance to arc to a nearby foe 24% to 30%, or Frost 2 to 3: foes freeze after 8 frost hits, no change yet when the step leaves the figure where it was, and when it would complete a Fusion; a Fusion's name stays ??? until you make it once.
+A card says what it adds to your Resonance and what that step buys, such as Storm 4 to 6: chance to arc to a nearby foe 24% to 30%, or Frost 2 to 3: foes freeze after 8 frost hits.
+A card adds "no change yet" when the step leaves the figure where it was, and names the Fusion a step would complete; a Fusion's name stays ??? until you make it once.
 
 <table>
   <tr>

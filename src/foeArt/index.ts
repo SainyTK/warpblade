@@ -72,5 +72,7 @@ export function foeArtImage(e: Enemy): SpriteImage | null {
   const { clip, age } = chosen;
   const step = Math.floor(Math.max(0, age) * clip.fps);
   const at = clip.loop ? step % clip.frames.length : Math.min(step, clip.frames.length - 1);
-  return art.frames[clip.frames[at]] ?? null;
+  const frame = art.frames[clip.frames[at]];
+  if (!frame) return null;
+  return kindOf(e.type).artShape?.(e, frame) ?? frame;
 }

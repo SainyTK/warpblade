@@ -324,7 +324,8 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 
 Big foe fights stay readable (`src/scene/callouts.ts`, `src/scene/heroRim.ts`, `BIG_FOE_HIT` and `HERO_RIM` in `src/constants/hitFeel.ts`):
 
-- A stagger break or a reel shows a callout over the foe it belongs to: STAGGERED in red while the stagger lasts and for at least 1.2 s after the break (a boss that shrugs off stuns, such as the Cinder Smith, ends the stun at once), or REELING in gold while the reel lasts, never both, with STAGGERED first.
+- A stagger break or a reel shows a callout over the foe it belongs to: STAGGERED in red while the stagger lasts and for at least 1.2 s after the break (a boss that shrugs off stuns ends the stun at once, as the Cinder Smith does outside SPENT), or REELING in gold while the reel lasts, never both, with STAGGERED first.
+  A foe kind may show a word of its own after those two (`EnemyKind.callout`), such as the Cinder Smith's SPENT in steel, so only one plate ever shows.
   It is a dark plate with a 1 px dark edge whose bottom sits 4 px over the foe's box, kept 4 px inside the screen's sides and 2 px under the HUD and the crystal bar.
   It pops one size larger for its first 0.08 s and fades over the last 0.2 s; with reduced motion it skips the pop.
   Damage numbers over that foe stop rising 1 px under the plate and fade there, so no figure sits under it.
@@ -363,6 +364,29 @@ A slam on the crystal sticks it for 2.8 s; the crystal takes the blow.
 A stagger break while it is stuck keeps it stuck until the stun or the window ends, whichever is later, and it wrenches the maul free in 0.25 s.
 From phase 2 a missed slam is followed by a second slam with a 0.5 s wind-up before it sticks; a hit on either slam ends the chain with no window.
 Close in front of a hero between slams it bashes with the shield after a 0.45 s draw-back, never twice without an Anvil Fall between, and its signature move is the shared pillars of light, cast only while it walks.
+
+The Cinder Foundry's stage boss, the Cinder Smith, has a fight of his own (`src/stages/foundry/foes/cindersmith/`).
+He has no contact damage: walking into him while he walks no longer hurts the hero.
+His Furnace Breath is his main attack: with a hero within 58 px it is weighted 4.5 against the Hammerfall's 4, and 1.5 from farther away.
+It warms up for 0.9 s (times the wave's wind-up scale) while his body warms toward molten gold, the flame's outline flickers and a glowing ember stake rises 12 px out of a ring on the floor where the flame stops, 88 px from his mouth, drawn over the foes in front of it, then burns for 1.05 s.
+The flame drops steeply from his mouth before it fans out along the floor, so a hero meleeing him from the front stands in it.
+When the breath starts, the game notes whether any standing hero is within 100 px of him (`SMITH_SPENT.answerReach`).
+A hero counts as burned only when the breath actually lowers their HP: a perfect dodge, a parry, a block, a guard, armour that absorbs it or a crystal strike burns no one.
+A hero who stands in the flame while untouchable for a moment (just hurt by another foe, warping, in an ultimate) is caught in it all the same, so no SPENT, and is burned if they still stand in it once that ends; a dodge is judged as a dodge.
+If a hero was within reach at the start and no hero was burned or caught, the flame sputters in its last 0.15 s and he goes SPENT; otherwise he recovers as before.
+Stepping behind him, backing out past the post during the warm-up or a perfect dodge through the flame all open it; standing in the flame or staying far away does not.
+
+SPENT lasts 2.2 s, or 1.7 s once his armour has cracked (`SMITH_SPENT` in the Smith's `constants.ts`).
+Over 0.45 s he sags and then slumps forward over his hammer: his upper body drops 8 px and pitches toward his facing, and he breathes with a 1 px bob while he stays down.
+His beard and furnace cool to dull red and his hot pixels to iron, steam puffs from his mouth and pauldrons, his own glow shrinks to 24 px, and SPENT shows in steel on the plate over him.
+The slump and cooling are drawn in code over his painted frame (`EnemyKind.artShape`), with a light iron tint of his own (`EnemyKind.tint`) on top; a hit's flash, a freeze or a slow field tints over it.
+Without the painted art (`foeart=off`) his code-drawn sprite takes the same pose, with flat bellows, a two-row ember beard and iron seams.
+He takes 1.75 times the damage from the hero's own blows, abilities and ultimate (damage over time and skill procs get no bonus), and each such hit spits 3 steel sparks; Reeling never stacks on it.
+He does not walk, attack, summon or cast; in the last 0.35 s he heaves upright, swelling past his stance for a moment as his body reheats with a warm flash and molten sparks from his chest, and walks on.
+While he is spent a stagger break knocks him down for the full 2.6 s: STAGGERED replaces SPENT, the bonus still applies, and when the stun ends the window ends with it and he walks on.
+Outside SPENT he still shrugs off stuns: a break resets the bar and the next one costs 1.4 times more.
+In a room, any seat within reach at the start can open it, a burn on any seat closes it, and every seat's hits get the bonus.
+Each SPENT window in a real run counts toward the Quenched achievement.
 
 | Stage | Mini boss | Built from | Moves |
 | --- | --- | --- | --- |
