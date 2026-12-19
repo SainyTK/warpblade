@@ -18,7 +18,9 @@ export type CountStat =
   | "chests"
   | "flowFulls"
   | "falls"
-  | "reels";
+  | "reels"
+  /** times the Cinder Smith went spent after a Furnace Breath that burned no one */
+  | "smithSpent";
 /** the best a player has ever done; the `run` ones are the most in one run */
 export type BestStat = "wave" | "level" | "combo" | "skillLevel" | "chestUpgrades" | "runPerfects" | "runSkillKills";
 
@@ -104,6 +106,7 @@ export type Feat =
   | { kind: "comboHit"; moves: number }
   | { kind: "perfect" }
   | { kind: "reel" }
+  | { kind: "smithSpent" }
   | { kind: "ultimateLearned" }
   | { kind: "banked"; coins: number }
   | { kind: "skillLevel"; skill: string; level: number }

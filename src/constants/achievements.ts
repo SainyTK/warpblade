@@ -129,6 +129,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     reward: 40,
   },
   {
+    id: "quenched",
+    name: "Quenched",
+    text: "Catch the Cinder Smith spent 10 times.",
+    group: "Foes",
+    goal: { kind: "count", stat: "smithSpent", need: 10 },
+    reward: 40,
+  },
+  {
     id: "warden",
     name: "Warden's End",
     text: "Slay the Rift Warden.",
