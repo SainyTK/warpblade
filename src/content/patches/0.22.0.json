@@ -1,0 +1,253 @@
+{
+  "version": "0.22.0",
+  "kind": "big",
+  "date": "2026-12-20",
+  "title": "Spent Bellows",
+  "tagline": "The Cinder Smith gets a fight of his own. Make his Furnace Breath burn no one and he slumps over his hammer, SPENT and open to heavier blows, and a stagger break in that window finally knocks him down.",
+  "intro": "For a long time the Cinder Foundry's boss has been a wall of HP that shrugged off every stun, and nothing you did in that fight changed much. This patch gives him what the Bramble Tusk and the Forge Marshal already have: one attack to read and a reward for reading it. His Furnace Breath is now the move he reaches for, with an ember stake on the floor that shows where the flame stops. Step behind him, back out of its reach or perfect-dodge through it, and he stands spent for a moment, taking more from your blows and staggering for real if you break him. He also no longer hurts you just for walking into him, and the Quenched achievement counts every time you catch him spent.",
+  "highlights": [
+    {
+      "title": "The Furnace Breath and SPENT",
+      "text": "The Cinder Smith now breathes fire far more often, and while he draws the breath a glowing ember stake rises from the floor where the flame will end. If a hero was within reach when the breath began and the flame burns no one, it sputters out and he slumps over his hammer with SPENT over his head. For 2.2 seconds, or 1.7 seconds once his armour has cracked, your blows, abilities and ultimate deal 1.75 times damage to him.",
+      "media": {
+        "kind": "video",
+        "file": "smith-spent-bellows.mp4",
+        "poster": "smith-spent-bellows.png",
+        "alt": "Kael faces the Cinder Smith in the Cinder Foundry boss fight. The Smith draws the Furnace Breath, and a glowing ember stake rises from the floor where the flame will end. Kael dashes past him to his back, and the flame roars out over empty floor and sputters. The Smith slumps over his hammer, gray and cooled, with steam rising, and a steel SPENT plate appears over his head. Kael slashes him from behind and the damage numbers jump to 556, 695 and 799. Kael steps back, and the Smith heaves upright, glows hot again and walks on.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "A stagger that sticks",
+      "text": "Until now, breaking the Cinder Smith's poise only reset his stagger bar. Break it while he is SPENT and he stays down for the full 2.6 seconds with STAGGERED over him, still taking the bonus damage. When the stun ends, the window ends with it and he walks on.",
+      "media": {
+        "kind": "video",
+        "file": "smith-spent-stagger.mp4",
+        "poster": "smith-spent-stagger.png",
+        "alt": "The Cinder Smith is slumped and SPENT while Kael slashes him from behind with wide blue arcs. One more hit breaks his poise, and a red STAGGERED plate replaces SPENT. The Smith stays slumped and cooled for several seconds while Kael waits beside him. Then he stands up, his furnace glows hot again and he walks on.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "The spent pose",
+      "text": "A spent Smith is easy to spot at any size: he sags forward over his hammer, his beard and furnace cool to dull red, steam puffs from his shoulders and his glow shrinks. Each hit you land in the window spits a few steel sparks so you can feel the bonus.",
+      "media": {
+        "kind": "image",
+        "file": "smith-spent-touch.png",
+        "alt": "A landscape phone view of the Cinder Foundry boss fight with the touch controller on screen: the stick on the left and the action buttons on the right. The Cinder Smith is slumped forward over his level hammer. His body is cooled to dull iron, steam puffs from his shoulders and a steel SPENT plate sits over his head. Kael thrusts his sword into the Smith's back. Kael's HP bar is almost empty.",
+        "width": 844,
+        "height": 390
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "The Cinder Smith",
+          "tag": "rework",
+          "summary": "Answer his Furnace Breath and he stands SPENT, takes 1.75 times damage from your own blows and can be staggered for real.",
+          "context": "The Cinder Smith shrugged off every stun and lost almost none of his HP whatever your hero did, so the fight asked nothing of you. The Furnace Breath is now his readable main attack, and answering it opens a punish window, the same kind of fight the Bramble Tusk and the Forge Marshal have. His touch damage had no wind-up to react to, so it is gone, as the Forge Marshal's went in 0.19.0.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Furnace Breath weight with a hero within 58 px (Hammerfall is 4)",
+              "before": "3.5",
+              "after": "4.5"
+            },
+            {
+              "kind": "stat",
+              "label": "Furnace Breath weight from farther away",
+              "before": "0.6",
+              "after": "1.5"
+            },
+            {
+              "kind": "stat",
+              "label": "Where the flame stops",
+              "before": "Shown only by the flickering outline",
+              "after": "A glowing ember stake rises 12 px out of a ring on the floor during the warm-up, 88 px from his mouth"
+            },
+            {
+              "kind": "stat",
+              "label": "The flame close in front of him",
+              "before": "Slopes gently from his mouth to the floor",
+              "after": "Drops steeply from his mouth, then fans out along the floor, so a hero hugging his front stands in it"
+            },
+            {
+              "kind": "stat",
+              "label": "After a breath that burns no one, with a hero within 100 px when it began",
+              "before": "Recovers as usual",
+              "after": "SPENT for 2.2 s, or 1.7 s once his armour has cracked"
+            },
+            {
+              "kind": "stat",
+              "label": "Damage from your blows, abilities and ultimate while SPENT",
+              "before": "1 times",
+              "after": "1.75 times"
+            },
+            {
+              "kind": "stat",
+              "label": "Stun from a poise break",
+              "before": "Ends at once, and the bar resets",
+              "after": "Full 2.6 s while SPENT; outside SPENT it still ends at once"
+            },
+            {
+              "kind": "stat",
+              "label": "Touch damage while he walks",
+              "before": "10 base damage",
+              "after": "None"
+            },
+            {
+              "kind": "note",
+              "text": "Stepping behind him, backing out past the ember stake or a perfect dodge through the flame all open SPENT. Standing in the flame, or staying more than 100 px away when the breath begins, does not."
+            },
+            {
+              "kind": "note",
+              "text": "A perfect dodge, a parry, a block, a guard or armour that soaks the flame all count as not burned. Being untouchable for another reason, such as a warp, an ultimate or a moment after another foe's hit, counts as caught, so no SPENT."
+            },
+            {
+              "kind": "note",
+              "text": "While SPENT he does not walk, attack, summon or cast. Damage over time gets no bonus, and Reeling does not stack on it."
+            },
+            {
+              "kind": "note",
+              "text": "In co-op any hero within reach can open SPENT, a burn on any hero closes it, and every hero's hits get the bonus."
+            },
+            {
+              "kind": "note",
+              "text": "His HP, his other moves, their timing and damage, his arrival at 3:45 and the crystal rules are unchanged."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "smith-spent-bellows.mp4",
+            "poster": "smith-spent-bellows.png",
+            "alt": "Kael faces the Cinder Smith in the Cinder Foundry boss fight. The Smith draws the Furnace Breath, and a glowing ember stake rises from the floor where the flame will end. Kael dashes past him to his back, and the flame roars out over empty floor and sputters. The Smith slumps over his hammer, gray and cooled, with steam rising, and a steel SPENT plate appears over his head. Kael slashes him from behind and the damage numbers jump to 556, 695 and 799. Kael steps back, and the Smith heaves upright, glows hot again and walks on.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Quenched",
+          "tag": "new",
+          "summary": "A new achievement in the Foes group pays 40 coins for catching the Cinder Smith spent 10 times.",
+          "context": "Every big patch should add something to reach for. Quenched rewards learning the Smith's new answer, and it sits beside Gate Breaker, the Forge Marshal's achievement.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Achievements",
+              "before": "45, paying 3,130 coins",
+              "after": "46, paying 3,170 coins"
+            },
+            {
+              "kind": "note",
+              "text": "Each SPENT window in a run counts once. Saves from 0.21.2 keep their coins, purchases and options and start Quenched at 0 of 10."
+            },
+            {
+              "kind": "note",
+              "text": "Off Balance and Quenched can both progress in the same fight."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "The Cinder Smith's spent look",
+          "tag": "new",
+          "summary": "You can tell at a glance when the Smith is winding up his breath, when he is SPENT and when he is about to get up.",
+          "context": "A punish window only works if you can see it open and close. The look is drawn in code over his painted sprite, with the Foundry's own colours, and his plate follows the same one-plate rule as STAGGERED and REELING.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "While he draws the Furnace Breath",
+              "before": "No change to his body",
+              "after": "His body warms toward molten gold"
+            },
+            {
+              "kind": "stat",
+              "label": "The last 0.15 s of a breath that burns no one",
+              "before": "Burns out as usual",
+              "after": "The flame thins and sputters, with soot puffs at his mouth"
+            },
+            {
+              "kind": "stat",
+              "label": "His pose while SPENT",
+              "before": "None",
+              "after": "Sags over 0.45 s, then slumps forward over his hammer with his upper body 8 px lower and a slow breathing bob"
+            },
+            {
+              "kind": "stat",
+              "label": "His glow while SPENT",
+              "before": "40 px, or 58 px once cracked",
+              "after": "24 px, in a dull red"
+            },
+            {
+              "kind": "stat",
+              "label": "Plate over him",
+              "before": "STAGGERED or REELING",
+              "after": "STAGGERED, then REELING, then SPENT in steel, one at a time"
+            },
+            {
+              "kind": "note",
+              "text": "As he goes SPENT, 8 puffs of steam burst from his mouth and shoulders with a short hiss and a light shake, and a puff rises from a shoulder every 0.15 s while he stays down."
+            },
+            {
+              "kind": "note",
+              "text": "In the last 0.35 s he heaves upright, his body reheats and 6 molten sparks spit from his chest, and he walks on with no jump in his sprite."
+            },
+            {
+              "kind": "note",
+              "text": "Each of your hits while he is SPENT spits 3 steel sparks on top of the usual hit effects."
+            },
+            {
+              "kind": "note",
+              "text": "Known issues: his hammer stays level as he slumps, so its head does not rest on the floor, and on a phone the SPENT plate can slip under the right-hand buttons when he stands near the right edge."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "smith-spent-touch.png",
+            "alt": "A landscape phone view of the Cinder Foundry boss fight with the touch controller on screen: the stick on the left and the action buttons on the right. The Cinder Smith is slumped forward over his level hammer. His body is cooled to dull iron, steam puffs from his shoulders and a steel SPENT plate sits over his head. Kael thrusts his sword into the Smith's back. Kael's HP bar is almost empty.",
+            "width": 844,
+            "height": 390
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "README Resonance example",
+          "tag": "fix",
+          "summary": "The README's example of how level-up cards show Resonance now reads as separate cases.",
+          "context": "The sentence ran the Frost example straight into the rule for steps that change nothing, so it described the cards wrongly.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "README Resonance example",
+              "before": "Frost 2 to 3: foes freeze after 8 frost hits, no change yet when the step leaves the figure where it was, and when it would complete a Fusion",
+              "after": "Frost 2 to 3: foes freeze after 8 frost hits. A card adds \"no change yet\" when the step leaves the figure where it was, and names the Fusion a step would complete"
+            },
+            {
+              "kind": "note",
+              "text": "The README and the growth design notes also describe the Cinder Smith's breath, SPENT and the stun rule."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
