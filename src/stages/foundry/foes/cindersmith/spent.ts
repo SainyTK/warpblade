@@ -12,7 +12,7 @@ import { PK } from "../../../../types/particle";
 import { FORGE, FORGE_SPARKS } from "../../colors";
 import { SMITH_SPENT, SPENT_LOOK } from "./constants";
 import { smithMemory } from "./memory";
-import { SPENT_POSE, spentShares } from "./spentPose";
+import { SPENT_POSE, spentFor, spentShares } from "./spentPose";
 
 export const spent = (e: Enemy): boolean => e.state === "drift" && e.hp > 0;
 
@@ -27,7 +27,7 @@ export function smithTakes(e: Enemy, dmg: number, loud: boolean): number {
 export function smithCallout(e: Enemy): CalloutWord | null {
   if (!spent(e)) return null;
   if (e.stun > 0) return { word: "STAGGERED", ink: NUMBER_INK.break, age: CALLOUT.pop, left: e.stun };
-  const left = smithMemory(e).spentFor - e.st;
+  const left = spentFor(e) - e.st;
   return { word: "SPENT", ink: FORGE.steel[4], age: e.st, left };
 }
 
@@ -43,8 +43,7 @@ export function spentTint(e: Enemy): { color: Color; amount: number } | null {
 export const spentArt = (e: Enemy): EnemyState =>
   spent(e) && spentShares(e).rise < SPENT_LOOK.standAt ? "swipe" : e.state === "drift" ? "walk" : e.state;
 
-export const spentGlow = (e: Enemy): boolean =>
-  spent(e) && (e.stun > 0 || e.st < smithMemory(e).spentFor - SMITH_SPENT.heave);
+export const spentGlow = (e: Enemy): boolean => spent(e) && (e.stun > 0 || e.st < spentFor(e) - SMITH_SPENT.heave);
 
 function at(e: Enemy, local: readonly [number, number]): [number, number] {
   return [e.x + e.face * local[0], e.y + local[1]];
@@ -105,7 +104,6 @@ export function startSpent(e: Enemy): void {
   const memory = smithMemory(e);
   Object.assign(e, { state: "drift", st: 0, vx: 0 });
   Object.assign(memory, {
-    spentFor: e.phase >= 2 ? SMITH_SPENT.crackedDuration : SMITH_SPENT.duration,
     hits: 0,
     puffIn: SPENT_LOOK.puffEvery,
     heaved: false,
@@ -139,9 +137,9 @@ function heave(e: Enemy): void {
 export function updateSpent(e: Enemy): void {
   const memory = smithMemory(e);
   e.vx = 0;
-  if (!memory.heaved && e.st >= memory.spentFor - SMITH_SPENT.heave) {
+  if (!memory.heaved && e.st >= spentFor(e) - SMITH_SPENT.heave) {
     memory.heaved = true;
     heave(e);
   }
-  if (e.st >= memory.spentFor) Object.assign(e, { state: "walk", st: 0, cd: rng.range(0.2, 0.6) });
+  if (e.st >= spentFor(e)) Object.assign(e, { state: "walk", st: 0, cd: rng.range(0.2, 0.6) });
 }

@@ -1,7 +1,6 @@
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
 import { SMITH_SPENT, SPENT_LOOK } from "./constants";
-import { smithMemory } from "./memory";
 import type { Pt, SmithPose } from "./pose";
 
 export const SPENT_POSE = {
@@ -18,11 +17,12 @@ export const SPENT_POSE = {
 
 const mixPt = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 
+export const spentFor = (e: Enemy): number => (e.phase >= 2 ? SMITH_SPENT.crackedDuration : SMITH_SPENT.duration);
+
 export function spentShares(e: Enemy): { slump: number; rise: number } {
   const slump = ease.outCubic(clamp(e.st / SMITH_SPENT.slump));
   if (e.stun > 0) return { slump, rise: 0 };
-  const spentFor = smithMemory(e).spentFor;
-  return { slump, rise: clamp((e.st - (spentFor - SMITH_SPENT.heave)) / SMITH_SPENT.heave) };
+  return { slump, rise: clamp((e.st - (spentFor(e) - SMITH_SPENT.heave)) / SMITH_SPENT.heave) };
 }
 
 export function spentPose(e: Enemy, p: SmithPose, time: number): SmithPose {

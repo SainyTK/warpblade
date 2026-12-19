@@ -4,7 +4,6 @@ export interface SmithMemory {
   answerable: boolean;
   caught: boolean;
   sputtered: boolean;
-  spentFor: number;
   hits: number;
   puffIn: number;
   heaved: boolean;
@@ -19,7 +18,6 @@ export function smithMemory(e: Enemy): SmithMemory {
     answerable: false,
     caught: false,
     sputtered: false,
-    spentFor: 0,
     hits: 0,
     puffIn: 0,
     heaved: false,
