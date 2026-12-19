@@ -108,7 +108,7 @@ export function createBreath(owner: Enemy, b: BreathSpec): Effect {
   let age = 0;
   const struck = new Set<number>();
   const memory = smithMemory(owner);
-  const quiet = (): boolean => memory.answerable && !memory.burned;
+  const quiet = (): boolean => memory.answerable && !memory.caught;
   return {
     update(dt) {
       if (owner.hp <= 0) return false;
@@ -123,11 +123,15 @@ export function createBreath(owner: Enemy, b: BreathSpec): Effect {
         const cy = centerAt(b, d);
         const h = halfAt(d);
         eachStanding(() => {
-          if (struck.has(heroSlot()) || hero.inv > 0 || !boxHit([x - 4, cy - h, x + 4, cy + h], heroBox())) return;
+          if (struck.has(heroSlot()) || !boxHit([x - 4, cy - h, x + 4, cy + h], heroBox())) return;
+          if (hero.inv > 0 && hero.state !== "dash") {
+            memory.caught = true;
+            return;
+          }
           struck.add(heroSlot());
           const before = hero.hp;
           hurtHero(b.damage, b.x);
-          if (hero.hp < before) memory.burned = true;
+          if (hero.hp < before) memory.caught = true;
         });
       }
       if (!memory.sputtered && sputters(b, age, quiet())) {

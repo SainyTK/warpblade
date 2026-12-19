@@ -104,7 +104,7 @@ function startAttack(e: Enemy, attack: Attack): void {
 
 function readyAnswer(e: Enemy): void {
   const memory = smithMemory(e);
-  Object.assign(memory, { answerable: false, burned: false, sputtered: false });
+  Object.assign(memory, { answerable: false, caught: false, sputtered: false });
   eachStanding(() => {
     if (hero.state !== "dead" && Math.abs(hero.x - e.x) <= SMITH_SPENT.answerReach) memory.answerable = true;
   });
@@ -112,7 +112,7 @@ function readyAnswer(e: Enemy): void {
 
 function endBurn(e: Enemy): void {
   const memory = smithMemory(e);
-  if (memory.answerable && !memory.burned) startSpent(e);
+  if (memory.answerable && !memory.caught) startSpent(e);
   else Object.assign(e, { state: "recover", st: 0 });
 }
 

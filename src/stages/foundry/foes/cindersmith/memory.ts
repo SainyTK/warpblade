@@ -2,7 +2,7 @@ import type { Enemy } from "../../../../types/enemy";
 
 export interface SmithMemory {
   answerable: boolean;
-  burned: boolean;
+  caught: boolean;
   sputtered: boolean;
   spentFor: number;
   hits: number;
@@ -17,7 +17,7 @@ export function smithMemory(e: Enemy): SmithMemory {
   if (known) return known;
   const fresh: SmithMemory = {
     answerable: false,
-    burned: false,
+    caught: false,
     sputtered: false,
     spentFor: 0,
     hits: 0,

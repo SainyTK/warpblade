@@ -372,8 +372,8 @@ It warms up for 0.9 s (times the wave's wind-up scale) with the flame's outline 
 The flame drops steeply from his mouth before it fans out along the floor, so a hero meleeing him from the front stands in it.
 When the breath starts, the game notes whether any standing hero is within 100 px of him (`SMITH_SPENT.answerReach`).
 A hero counts as burned only when the breath actually lowers their HP: a perfect dodge, a parry, a block, a guard, armour that absorbs it or a crystal strike burns no one.
-A hero who is untouchable for a moment (just hurt, warping, in an ultimate) is passed over, and burned if they still stand in the flame once that ends.
-If a hero was within reach at the start and no hero was burned, the flame sputters in its last 0.15 s and he goes SPENT; otherwise he recovers as before.
+A hero who stands in the flame while untouchable for a moment (just hurt by another foe, warping, in an ultimate) is caught in it all the same, so no SPENT, and is burned if they still stand in it once that ends; a dodge is judged as a dodge.
+If a hero was within reach at the start and no hero was burned or caught, the flame sputters in its last 0.15 s and he goes SPENT; otherwise he recovers as before.
 Stepping behind him, backing out past the post during the warm-up or a perfect dodge through the flame all open it; standing in the flame or staying far away does not.
 
 SPENT lasts 2.2 s, or 1.7 s once his armour has cracked (`SMITH_SPENT` in the Smith's `constants.ts`).
