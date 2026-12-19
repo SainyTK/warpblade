@@ -4,7 +4,8 @@ import { FORGE } from "../../colors";
 import { updateCindersmith } from "./behavior";
 import { SPENT_LOOK } from "./constants";
 import { drawCindersmith } from "./draw";
-import { smithCallout, smithTakes, spentArt, spentGlow, spentTint, steadySmith } from "./spent";
+import { smithCallout, smithTakes, spentArt, spentGlow, steadySmith } from "./spent";
+import { smithTint } from "./tint";
 
 const GLOW = { calm: 40, cracked: 58 } as const;
 
@@ -23,6 +24,6 @@ export const cindersmithKind: EnemyKind = {
   takes: smithTakes,
   steady: steadySmith,
   callout: smithCallout,
-  tint: spentTint,
+  tint: smithTint,
   artState: spentArt,
 };

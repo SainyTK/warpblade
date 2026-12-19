@@ -26,3 +26,5 @@ export const SPENT_LOOK = {
   shake: [0.1, 1],
   hiss: [0.5, 7000, 2500, 0.035],
 } as const;
+
+export const WARM_LOOK = { base: 0.12, swing: 0.14, pulse: 22 } as const;
