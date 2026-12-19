@@ -1,3 +1,5 @@
+import { CALLOUT } from "../../../../constants/callout";
+import { NUMBER_INK } from "../../../../constants/effectColors";
 import { feat } from "../../../../game/feat";
 import { fxRng, game, hero, lights, particles, rng } from "../../../../game/state";
 import { shake } from "../../../../game/world";
@@ -24,6 +26,7 @@ export function smithTakes(e: Enemy, dmg: number, loud: boolean): number {
 
 export function smithCallout(e: Enemy): CalloutWord | null {
   if (!spent(e)) return null;
+  if (e.stun > 0) return { word: "STAGGERED", ink: NUMBER_INK.break, age: CALLOUT.pop, left: e.stun };
   const left = smithMemory(e).spentFor - e.st;
   return { word: "SPENT", ink: FORGE.steel[4], age: e.st, left };
 }
