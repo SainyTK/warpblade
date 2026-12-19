@@ -1,3 +1,4 @@
+import type { CalloutWord } from "../../../types/callout";
 import type { Color } from "../../../types/color";
 import type { Enemy, EnemyState } from "../../../types/enemy";
 import type { SpriteImage } from "../../../types/sprite";
@@ -28,6 +29,8 @@ export interface EnemyKind {
   glow: { radius: number; color: Color; eyeY: number };
   /** the glow's radius right now, for a foe whose glow grows over the fight; left out, glow.radius */
   glowRadius?(e: Enemy): number;
+  /** the glow's color right now, for a foe whose glow dims or heats; left out, glow.color */
+  glowColor?(e: Enemy): Color;
   /** blocks frontal sword blows while in its rest state, from this wave on */
   guardFrom?: number;
   /** true while this foe may raise its guard; left out, always */
@@ -49,6 +52,8 @@ export interface EnemyKind {
   holdsSignature?(e: Enemy): boolean;
   /** true while a boss fight's next signature must wait to start once its countdown is due; the countdown still runs */
   delaysSignature?(e: Enemy): boolean;
+  /** a word of its own on the plate over it, shown when neither STAGGERED nor REELING is */
+  callout?(e: Enemy): CalloutWord | null;
   /** MP orbs it drops, when not the rank's usual count */
   orbs?: number;
   /** chance of a heal orb, when not the usual 6% */
