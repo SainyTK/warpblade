@@ -52,6 +52,8 @@ export interface EnemyKind {
   holdsSignature?(e: Enemy): boolean;
   /** true while a boss fight's next signature must wait to start once its countdown is due; the countdown still runs */
   delaysSignature?(e: Enemy): boolean;
+  /** a tint of its own state over its sprite, such as a cooled body; a hit's flash, a freeze or a slow field tints over it */
+  tint?(e: Enemy): { color: Color; amount: number } | null;
   /** a word of its own on the plate over it, shown when neither STAGGERED nor REELING is */
   callout?(e: Enemy): CalloutWord | null;
   /** MP orbs it drops, when not the rank's usual count */

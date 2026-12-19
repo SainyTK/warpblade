@@ -149,7 +149,13 @@ export function drawEnemies(): void {
     const charge = bossCharging(e);
     if (light !== null) drawEliteRing(e, s, at, ringRamp(light), miniRingWidth(charge));
     else if (e.elite) drawEliteRing(e, s, at);
-    blit(s, at, e.y, e.face < 0, { tint, tintAmount, lean, squash });
+    const own = tint ? null : kind.tint?.(e);
+    blit(s, at, e.y, e.face < 0, {
+      tint: own ? own.color : tint,
+      tintAmount: own ? own.amount : tintAmount,
+      lean,
+      squash,
+    });
     drawFlashRim(e, s, at);
     place();
     const [cx, cy] = enemyCenter(e);
