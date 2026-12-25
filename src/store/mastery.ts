@@ -37,7 +37,7 @@ export const mayStartIn = (heroId: string, formId: FormId): boolean =>
 export const startsWithTechnique = (heroId: string, formId: FormId): boolean =>
   formId !== BASE_FORM && reached(heroId, formId, MASTERY_TECHNIQUE);
 
-const mastered = (heroId: string, formId: FormId): boolean =>
+export const mastered = (heroId: string, formId: FormId): boolean =>
   !isPlaytestSession() && masteryRank(heroId, formId) >= MASTERY_TOP;
 
 /** the colours a class wears once it is mastered, or null while it wears its own */

@@ -75,7 +75,8 @@ export function updateLanternwarden(e: Enemy, dt: number, ts: number): void {
       const [lx, ly] = lanternPoint(e);
       particles.spawn(PK.SMOKE, lx, ly, fxRng.range(-4, 4), -12, 0.8, { size: 0.6 });
     }
-    if (e.st >= rest) Object.assign(e, { state: "walk", st: 0, n: 0, cd: rng.range(1.2, 1.9) * waveScale(game.wave).cooldown });
+    if (e.st >= rest)
+      Object.assign(e, { state: "walk", st: 0, n: 0, cd: rng.range(1.2, 1.9) * waveScale(game.wave).cooldown });
   }
   e.x = clampStageX(e.x + e.vx * dt, 12);
   e.y = GROUND;
