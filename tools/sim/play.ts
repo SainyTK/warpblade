@@ -1,5 +1,6 @@
 import type { Bot, Pad, Seen } from "./bots/types.ts";
 import type { Game } from "./load.ts";
+import { seedCrypto } from "./shims.ts";
 
 const THINK_EVERY = 13;
 const TAP_STEPS = 5;
@@ -10,6 +11,7 @@ export interface PlayOptions {
   form: string;
   stage: string;
   seconds: number;
+  seed: number;
   bot: Bot;
 }
 
@@ -18,8 +20,10 @@ export interface PlayReport {
   form: string;
   bot: string;
   stage: string;
+  seed: number;
   outcome: string;
   seconds: number;
+  stageSeconds: number;
   level: number;
   kills: number;
   falls: number;
@@ -115,6 +119,10 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   state.setCharacter(character);
   game.menu.closeMenu?.();
   run.resetRun("");
+  seedCrypto(options.seed);
+  state.rng.s = Math.imul(options.seed, 2654435761) >>> 0 || 1;
+  state.fxRng.s = (Math.imul(options.seed, 40503) + 1) >>> 0;
+  options.bot.start?.(options.seed);
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   const { pad, age } = makePad(game);
@@ -176,8 +184,10 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     form: options.form,
     bot: options.bot.name,
     stage: options.stage,
+    seed: options.seed,
     outcome: adventure.crystalShattered() ? "lost" : adventure.stageWon() ? "clear" : "time",
     seconds: Math.round(state.game.clock),
+    stageSeconds: Math.round(adventure.stageSeconds()),
     level: state.progress.level,
     kills: state.game.kills,
     falls,

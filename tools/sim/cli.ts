@@ -1,10 +1,7 @@
 import { parseArgs } from "node:util";
-import { mash } from "./bots/mash.ts";
-import { thinker } from "./bots/thinker.ts";
+import { BOTS } from "./bots/index.ts";
 import { loadGame } from "./load.ts";
 import { play } from "./play.ts";
-
-const BOTS = { mash, thinker };
 
 const { values } = parseArgs({
   options: {
@@ -12,11 +9,16 @@ const { values } = parseArgs({
     form: { type: "string", default: "base" },
     stage: { type: "string", default: "prologue" },
     bot: { type: "string", default: "thinker" },
-    seconds: { type: "string", default: "300" },
+    seconds: { type: "string", default: "420" },
+    seed: { type: "string", default: "1" },
     brief: { type: "boolean", default: false },
   },
 });
 
+const bot = BOTS[values.bot];
+if (!bot) {
+  throw new Error(`no bot ${values.bot}: ${Object.keys(BOTS).join(", ")}`);
+}
 const { game, server } = await loadGame(`?stage=${values.stage}`);
 const started = performance.now();
 const report = play(game, {
@@ -24,7 +26,8 @@ const report = play(game, {
   form: values.form,
   stage: values.stage,
   seconds: Number(values.seconds),
-  bot: BOTS[values.bot as keyof typeof BOTS],
+  seed: Number(values.seed),
+  bot,
 });
 const wall = Math.round(performance.now() - started) / 1000;
 if (values.brief) {
