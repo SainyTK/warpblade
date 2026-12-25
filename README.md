@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://warpblade.sainytk.com"><img src="docs/media/banner.png" alt="Warpblade: Kael stands in the night ruins as lightning strikes beside him" width="100%"></a>
+  <a href="https://warpblade.sainytk.com"><img src="docs/media/banner.png" alt="Warpblade: Kael as the Rift Dancer, the Warp Knight and the Prism Knight in the moonlit ruins" width="100%"></a>
 </p>
 
 <p align="center">
