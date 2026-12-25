@@ -143,7 +143,7 @@ The field is the middle of the stage's first area (`StageDef.areas[0]`), cropped
 The ledges that fit stay: a ledge that would cover the crystal or a Rift gate goes, one that only just reaches a gate moves inward, and a stage left with ledges on one side gets them mirrored on the other (`buildField`).
 The stage hazards move with the crop, and floor hazards keep clear of the crystal and the gates.
 Walls, spikes, the exit and the mentor are gone.
-The crystal stands at the center with 300 HP on every stage (`CRYSTAL`).
+The crystal stands at the center with 325 HP on every stage (`CRYSTAL`).
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (185 px for minions, 190 for mini bosses, 240 for bosses, `HERO_HUNT_RANGE`), and a foe that has started to hunt keeps on to 1.25 times that range (`HUNT`).
