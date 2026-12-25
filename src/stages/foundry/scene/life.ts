@@ -1,14 +1,15 @@
 import { DEPTH, type Depth } from "../../../constants/depth";
 import { GROUND } from "../../../constants/stage";
-import { fleck, glow, glowLine } from "../../../engine/frame";
+import { fleck, glow, glowLine, hairline } from "../../../engine/frame";
 import type { Point } from "../../../types/world";
 import { grain } from "../../../utils/grain";
 import { ceilingAt } from "./cavern";
+import { roofAt } from "./halls";
 import { SCENE_COLORS as SC } from "./palette";
-import { FALLS, FAR_CHIMNEYS, NEAR_CHIMNEYS } from "./structures";
+import { FALLS, FAR_CHIMNEYS, NEAR_CHIMNEYS, NEAR_HALLS } from "./structures";
 
 const HEAT_GLOWS = [60, 160, 260, 360, 460, 560];
-const FALL_DROPS = 6;
+const FALL_DROPS = 9;
 const FALL_SPEED = 70;
 
 let windows: readonly Point[] = [];
@@ -17,14 +18,19 @@ export function setWindows(lit: readonly Point[]): void {
   windows = lit;
 }
 
+const footOf = (x: number): number => Math.min(GROUND, ...NEAR_HALLS.map((h) => roofAt(h, x) ?? GROUND));
+const FALL_FEET = FALLS.map((f) => footOf(f.x));
+
 function falls(t: number, k: number): void {
-  for (const f of FALLS) {
+  for (const [n, f] of FALLS.entries()) {
     if (f.from > k) continue;
+    const foot = FALL_FEET[n];
     const top = ceilingAt(f.x);
     glowLine(f.x, top, f.x, GROUND - 10, 7 + f.half * 2, SC.glow, 0.12);
     for (let i = 0; i < FALL_DROPS; i++) {
-      const y = top + ((t * FALL_SPEED + i * 23 + f.x) % (GROUND - top));
-      fleck(f.x + Math.sin(y * 0.21 + f.x) * 0.6, y, i % 2 ? SC.ember[3] : SC.ember[2]);
+      const y = top + ((t * (FALL_SPEED + grain(i, f.x) * 24) + i * 23 + f.x) % (foot - top));
+      const x = f.x + Math.sin(y * 0.21 + f.x) * 0.6 + (grain(i, f.x + 1) - 0.5) * f.half * 1.3;
+      hairline(x, y, x, Math.min(foot, y + 4 + grain(i, 5) * 6), i % 2 ? SC.fall[3] : SC.fall[1], 0.8);
     }
   }
 }

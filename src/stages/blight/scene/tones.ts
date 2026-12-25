@@ -53,7 +53,7 @@ const HEART: Source = {
   trunkFar: "#2e2026",
   trunkNear: "#1c1216",
   trunkRim: "#604250",
-  glowA: "#de7ea0",
+  glowA: "#b86ee6",
   glowB: "#c6e05a",
   loam: "#2c1820",
   loamDeep: "#14080e",
