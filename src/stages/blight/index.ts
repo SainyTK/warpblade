@@ -27,7 +27,7 @@ export const blight: StageDef = {
     power: 1,
     adds: ["sporepuff", "rotcrawler"],
   },
-  twist: { name: "Rot Bloom", text: "Hearts drop half as often.", heartChance: 0.5 },
+  twist: { name: "Rot Bloom", text: "Hearts drop less often.", heartChance: 0.75 },
   weakTo: "riftlance",
   areas: BLIGHT_AREAS,
   hazard: blightHazard,
