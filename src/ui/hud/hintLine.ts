@@ -11,12 +11,11 @@ import {
   HINT_SECONDS,
   HINT_START_SECONDS,
 } from "../../constants/hints";
-import { BUTTON_KEY } from "../../constants/input";
 import { character, game } from "../../game/state";
 import { loadHintsSeen, saveHintsSeen } from "../../services/hintsSeen";
 import type { CrystalWatch } from "../../types/defense";
 import type { Button } from "../../types/moves";
-import { buttonGlyphUrl } from "../buttonGlyph";
+import { buttonMark } from "../buttonMark";
 import { byId, el } from "../dom";
 import { isTouchMode } from "../touch/touchMode";
 import { crystalView } from "./crystalPiece";
@@ -37,19 +36,9 @@ function count(id: string): void {
   saveHintsSeen(seen);
 }
 
-function keyOf(button: Button): HTMLElement {
-  if (isTouchMode()) {
-    const glyph = el("img", "hint-glyph");
-    glyph.alt = BUTTON_KEY[button];
-    glyph.src = buttonGlyphUrl(button, form().look.accent);
-    return glyph;
-  }
-  return el("kbd", "", BUTTON_KEY[button]);
-}
-
 function show(text: string, seconds: number, button?: Button): void {
   showing = { until: game.t + seconds };
-  line.replaceChildren(el("span", "", text), ...(button ? [keyOf(button)] : []));
+  line.replaceChildren(el("span", "", text), ...(button ? [buttonMark(button, form().look.accent)] : []));
   line.hidden = false;
 }
 

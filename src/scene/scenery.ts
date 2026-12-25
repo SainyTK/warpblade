@@ -27,6 +27,7 @@ interface Look extends Mood {
 interface Building extends Mood {
   steps: Generator<void, WorldLayers>;
   wait: number;
+  world: WorldLayers | null;
 }
 
 const sceneWave = (): number => clamp(game.wave, 1, STAGE_WAVES);
@@ -45,14 +46,21 @@ function stageLook(): RunScene | null {
   return stage ? { era: stage.era, share: stageLookShare() } : null;
 }
 
-const lookStep = (share: number): number =>
-  (LOOKS.from.filter((from) => share >= from).length - 1) / (LOOKS.from.length - 1);
+const LAST_LOOK = LOOKS.from.length - 1;
+
+const lookStep = (share: number): number => (LOOKS.from.filter((from) => share >= from).length - 1) / LAST_LOOK;
+
+const stageMood = (era: RunScene["era"], k: number, arena: boolean): Mood => ({
+  key: `${era}:${k}:${arena}`,
+  def: SCENES[era],
+  k,
+  arena,
+});
 
 function moodFor(wave: number, arena: boolean): Mood {
   const look = arena ? null : stageLook();
   if (look) {
-    const k = lookStep(look.share);
-    return { key: `${look.era}:${k}:${arena}`, def: SCENES[look.era], k, arena };
+    return stageMood(look.era, lookStep(look.share), arena);
   }
   const era = eraOf(wave);
   const k = eraProgress(wave);
@@ -86,27 +94,44 @@ function finish(steps: Generator<void, WorldLayers>): WorldLayers {
   return step.value;
 }
 
+const plan = (mood: Mood): Building => ({
+  ...mood,
+  steps: buildWorld(mood.def, mood.k, mood.arena),
+  wait: LOOKS.stepEvery,
+  world: null,
+});
+
 function build(from: Building): void {
   from.wait--;
-  if (from.wait > 0) return;
+  if (from.world || from.wait > 0) return;
   from.wait = LOOKS.stepEvery;
   const step = from.steps.next();
-  if (step.done) show(from, step.value);
+  if (step.done) from.world = step.value;
+}
+
+function nextLook(now: Mood): Mood | null {
+  const look = now.arena ? null : stageLook();
+  const at = Math.round(now.k * LAST_LOOK) + 1;
+  return look && at <= LAST_LOOK ? stageMood(look.era, at / LAST_LOOK, now.arena) : null;
+}
+
+export function prepareScenery(): void {
+  const next = current && nextLook(current);
+  if (!next) return;
+  if (building?.key !== next.key) building = plan(next);
+  build(building);
 }
 
 function refresh(arena: boolean): void {
   const next = moodFor(sceneWave(), arena);
-  if (current?.key === next.key) {
-    building = null;
-    return;
-  }
+  if (current?.key === next.key) return;
   if (building?.key === next.key) {
     build(building);
+    if (building.world) show(next, building.world);
     return;
   }
-  const steps = buildWorld(next.def, next.k, arena);
-  if (current && sameScene(current, next)) building = { ...next, steps, wait: LOOKS.stepEvery };
-  else show(next, finish(steps));
+  if (current && sameScene(current, next)) building = plan(next);
+  else show(next, finish(buildWorld(next.def, next.k, arena)));
 }
 
 function shown(): Look {

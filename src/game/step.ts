@@ -1,4 +1,5 @@
 import { PACE, STEP } from "../constants/stage";
+import { prepareScenery } from "../scene/scenery";
 import { menuContext } from "../ui/menu/menuState";
 import { game } from "./state";
 import { update, updateAmbience } from "./update";
@@ -16,6 +17,7 @@ export function stepGame(): void {
   }
   if (game.mode === "pick") {
     settleShake(1);
+    prepareScenery();
     return;
   }
   // the run clock counts real play time, hit-stop and slow motion included

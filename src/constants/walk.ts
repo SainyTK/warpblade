@@ -7,6 +7,7 @@ export const WALK = {
   riseGravity: 940,
   fallGravity: 1380,
   rise: 331,
+  ceiling: 36,
   airRise: 292,
   release: 122,
   fall: 430,

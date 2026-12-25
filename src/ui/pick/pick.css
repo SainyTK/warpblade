@@ -705,9 +705,9 @@ body:has(.level-up[open]) .kill-count {
   }
   .pick[data-kind="class"] {
     grid-template-columns: 112px minmax(0, 1fr);
-    grid-template-rows: auto;
+    grid-template-rows: 1fr;
     min-height: 0;
-    padding-bottom: 6px;
+    padding-bottom: 0;
   }
   .pick[data-kind="class"] .pick-text {
     font-size: 12px;
@@ -716,6 +716,7 @@ body:has(.level-up[open]) .kill-count {
     width: 112px;
     height: 100%;
     min-height: 150px;
+    align-self: stretch;
     border-bottom: 0;
     border-right: 3px solid var(--accent);
   }

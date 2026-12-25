@@ -1,11 +1,12 @@
 import { REST as REST_ART } from "../../constants/buttonArt";
 import { REST, TECHNIQUE_RANKS } from "../../constants/growth";
-import { BUTTON_KEY, BUTTON_NAME, BUTTON_ORDER, TECHNIQUE_KEY } from "../../constants/input";
+import { BUTTON_ORDER, TECHNIQUE_KEY } from "../../constants/input";
 import type { Card } from "../../types/build";
 import type { CharacterDef } from "../../types/character";
 import type { FormDef } from "../../types/form";
 import type { FormId } from "../../types/heroSheet";
 import { formOf } from "../../utils/forms";
+import { buttonMark } from "../buttonMark";
 import { el } from "../dom";
 import { ascensionIcon } from "../menu/formIcon";
 import { pixelIconUrl } from "../pixelIconUrl";
@@ -76,8 +77,7 @@ function buttonLines(f: FormDef, base: FormDef): HTMLElement {
       continue;
     }
     const key = el("dt", "");
-    key.append(el("kbd", "", BUTTON_KEY[b]));
-    key.title = BUTTON_NAME[b];
+    key.append(buttonMark(b, f.look.accent));
     list.append(key, el("dd", "", f.buttons[b]));
   }
   return list;

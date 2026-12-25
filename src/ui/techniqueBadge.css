@@ -26,6 +26,9 @@
   background: var(--text);
   border: 1px solid var(--night);
 }
+.touch-mode .technique-key {
+  display: none;
+}
 .technique-pips {
   position: absolute;
   right: 1px;

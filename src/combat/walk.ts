@@ -131,7 +131,10 @@ function travel(dt: number): void {
     land(floor);
     return;
   }
-  hero.y = nextY;
+  hero.y = Math.max(WALK.ceiling, nextY);
+  if (hero.y > nextY) {
+    hero.vy = 0;
+  }
   if (hero.droppedPlatform && hero.y > hero.droppedPlatform.y + 1) {
     hero.droppedPlatform = null;
   }

@@ -497,7 +497,7 @@
   align-items: center;
   gap: calc(var(--p) * 4);
 }
-.hint-glyph {
+.hint-line .button-mark {
   width: calc(var(--p) * 10);
   height: calc(var(--p) * 10);
   image-rendering: pixelated;
@@ -548,7 +548,7 @@
   align-items: center;
   gap: calc(var(--p) * 3);
 }
-.touch-play .skill-bar {
+.touch-mode .skill-bar {
   display: none;
 }
 .button-slot {
@@ -879,6 +879,7 @@ body[data-menu="title"] .banner {
     bottom: calc(100% - var(--stage-top) + 10px);
   }
   .hud-left {
+    align-content: start;
     min-height: calc(var(--p) * 60);
   }
   .hud-right,
@@ -894,6 +895,20 @@ body[data-menu="title"] .banner {
     grid-column: 1 / -1;
     align-content: start;
     min-height: calc(var(--p) * 52);
+  }
+  .touch-play .rank {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    right: calc(max(12px, env(safe-area-inset-right, 0px)) + 54px);
+  }
+  .touch-play .hit-count,
+  .touch-play .kill-count {
+    right: calc(max(12px, env(safe-area-inset-right, 0px)) + 62px + var(--p) * 22);
+  }
+  .touch-play .hit-count {
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+  }
+  .touch-play .kill-count {
+    top: calc(env(safe-area-inset-top, 0px) + 10px + var(--p) * 26);
   }
   .skill-bar {
     top: calc(var(--stage-top) + var(--art) * 180 + 18px);
