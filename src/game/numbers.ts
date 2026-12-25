@@ -52,28 +52,26 @@ export function popNumber(e: Enemy, value: number, tag: DamageTag, big: boolean,
   const bare = Boolean(NUMBER_WORDS[tag]) && !quiet && game.numbers.some((n) => wordShowing(n, e, tag));
   const box = enemyBox(e);
   const x = (box[0] + box[2]) / 2 + fxRng.range(-4, 4);
-  const shape = { x, value, tag, big, quiet, bare, punch };
+  const vy = big ? N.bigRise : quiet ? N.quietRise : N.rise;
+  const shape = { x, vy, value, tag, big, quiet, bare, punch };
   game.numbers.push({
-    x,
+    ...shape,
     y: freeY(shape, box[1] - N.above),
     age: 0,
-    vy: big ? N.bigRise : quiet ? N.quietRise : N.rise,
-    value,
-    tag,
-    big,
-    quiet,
-    bare,
     foe: e,
     life: big ? N.bigLife : N.life,
     kick: N.kick,
-    punch,
   });
 }
 
 type NumberShape = Pick<DamageNumber, "x" | "value" | "tag" | "big" | "quiet" | "bare" | "punch">;
 
-/** the art pixels a number covers with its word, as left, top, right, bottom */
-function numberRect(n: NumberShape, y: number): [number, number, number, number] {
+type Rect = readonly [left: number, top: number, right: number, bottom: number];
+
+const overlap = ([l, t, r, b]: Rect, [ol, ot, or, ob]: Rect): boolean => l < or && r > ol && t < ob && b > ot;
+
+/** the art pixels a number covers with its word */
+function numberRect(n: NumberShape, y: number): Rect {
   const scale = ((n.big ? NUMBER_LOOK.bigCell : NUMBER_LOOK.cell) + n.punch) / RES;
   const word = n.value && !n.quiet && !n.bare ? NUMBER_WORDS[n.tag] : "";
   const w = Math.max(textWidth(n.value ? numberFigure(n.value) : NUMBER_WORDS[n.tag], scale), textWidth(word));
@@ -81,24 +79,35 @@ function numberRect(n: NumberShape, y: number): [number, number, number, number]
   return [n.x - w / 2 - 1, top - 1, n.x + w / 2 + 1, y + GLYPH.h * scale + 1];
 }
 
-/** the lowest height from `y` up where a new number overlaps none of the fresh ones, so a crowd of hits stacks */
+/** the lowest height from `y` up where a new number overlaps none still showing, so a crowd of hits stacks */
 export function freeY(n: NumberShape, y: number): number {
-  const fresh = game.numbers.filter((o) => o.age < N.stackFresh).map((o) => numberRect(o, o.y));
+  const fresh = game.numbers.filter((o) => o.life > NUMBER_LOOK.fade).map((o) => numberRect(o, o.y));
   for (let i = 0; i < N.stackTries; i++, y -= N.stackStep) {
-    const [l, t, r, b] = numberRect(n, y);
-    if (!fresh.some(([ol, ot, or, ob]) => l < or && r > ol && t < ob && b > ot)) return y;
+    const at = numberRect(n, y);
+    if (!fresh.some((o) => overlap(at, o))) return y;
   }
   return y;
 }
 
-/** damage numbers drift up, slow down and expire */
+/** whether rising to `y` would run a number into one above it that it is clear of now */
+function meetsAbove(n: DamageNumber, y: number): boolean {
+  const now = numberRect(n, n.y);
+  const next = numberRect(n, y);
+  return game.numbers.some((o) => {
+    const above = numberRect(o, o.y);
+    return o !== n && o.y < n.y && overlap(next, above) && !overlap(now, above);
+  });
+}
+
+/** damage numbers drift up until they meet one above them, slow down and expire */
 export function updateNumbers(dt: number): void {
   for (const n of game.numbers) {
     n.life -= dt;
     n.age += dt;
     n.kick = Math.max(0, n.kick - dt);
-    n.y += n.vy * dt;
-    n.vy = Math.min(0, n.vy + 110 * dt);
+    const y = n.y + n.vy * dt;
+    if (!meetsAbove(n, y)) n.y = y;
+    n.vy = Math.min(0, n.vy + N.slowdown * dt);
   }
   game.numbers = game.numbers.filter((n) => n.life > 0);
 }

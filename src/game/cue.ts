@@ -10,21 +10,15 @@ const repeats = (n: DamageNumber, x: number, y: number, word: CueWord): boolean 
 /** a word that pops at a point without a number: an evade, a perfect dodge; the same word still showing near the
  *  point gives way, so a word never shows twice side by side */
 export function cue(x: number, y: number, word: CueWord): void {
+  const shape = { x, vy: -40, value: 0, tag: word, big: false, quiet: false, bare: false, punch: 0 };
   flareDefence(word);
   game.numbers = game.numbers.filter((n) => !repeats(n, x, y, word));
   game.numbers.push({
-    x,
-    y: freeY({ x, value: 0, tag: word, big: false, quiet: false, bare: false, punch: 0 }, y),
-    vy: -40,
-    value: 0,
-    tag: word,
-    big: false,
-    quiet: false,
-    bare: false,
+    ...shape,
+    y: freeY(shape, y),
     foe: null,
     life: 0.8,
     age: 0,
     kick: 0,
-    punch: 0,
   });
 }

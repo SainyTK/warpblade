@@ -11,12 +11,11 @@ export const DAMAGE_NUMBERS = {
    *  oldest such number gives way */
   quietCap: 3,
   perFoe: 2,
-  /** a new number moves up past numbers this recent until it overlaps none, in steps, at most this many times */
-  stackFresh: 0.7,
   /** a number starts this far over the foe's head, clear of its HP bar */
   above: 12,
+  /** a new number moves up past those still showing until it overlaps none, in steps, at most this many times */
   stackStep: 5,
-  stackTries: 8,
+  stackTries: 12,
   /** seconds a number lives, plain and big */
   life: 0.7,
   bigLife: 0.9,
@@ -25,6 +24,8 @@ export const DAMAGE_NUMBERS = {
   bigRise: -60,
   /** numbers of a skill's own hits rise slower, so the hero's own hits read first */
   quietRise: -32,
+  /** how fast the rise dies away */
+  slowdown: 110,
   /** from this value on a number is drawn in thousands, as 123K */
   thousandsFrom: 100_000,
   kick: 0.09,
