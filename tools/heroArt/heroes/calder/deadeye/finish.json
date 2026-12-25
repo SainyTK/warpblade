@@ -1,0 +1,49 @@
+{
+  "intro": "air slashes, a high noon shot and an execution with a slim gun sword and a revolver, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "air1a",
+      "in the air, the slim gun sword raised behind his head, the revolver aimed ahead, knees bent, duster flying up"
+    ],
+    [
+      "air1b",
+      "in the air, the slim gun sword swept down in front, the revolver pointed ahead, body curled forward"
+    ],
+    [
+      "air2b",
+      "in the air, turning, the slim gun sword swung up and forward, the revolver held out behind, legs tucked"
+    ],
+    [
+      "burstA",
+      "standing tall and still, tipping the brim of his black hat down with the revolver hand, the slim gun sword low, duster hanging, eyes hidden"
+    ],
+    [
+      "burstB",
+      "one shot: the revolver fired straight ahead with the arm fully extended, hat brim snapping up, duster blown back, the slim gun sword held low behind"
+    ],
+    [
+      "executeA",
+      "pressing the revolver and the slim gun sword crossed against a foe's chest height ahead, leaning in close, front foot planted"
+    ],
+    [
+      "executeB",
+      "both weapons fire point-blank: body rocked back by the recoil, both arms straight ahead, heels skidding, hat flying up off his head"
+    ],
+    [
+      "mark",
+      "ONLY one small sharp red diamond target mark by itself, no character, centred in the cell, about one sixteenth of the height of the character"
+    ]
+  ],
+  "refs": [
+    "calder/deadeye/key"
+  ],
+  "grounded": [
+    "burstA",
+    "burstB",
+    "executeA",
+    "executeB"
+  ],
+  "items": [
+    "mark"
+  ]
+}
