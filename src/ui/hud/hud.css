@@ -207,6 +207,10 @@
 .xp .fill {
   background: var(--gold);
 }
+.hero-plate.mastered .hero-frame {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 var(--p) var(--gold-dark);
+}
 .hero-plate.hurt .hero-frame {
   animation: plate-hurt 220ms steps(1);
 }

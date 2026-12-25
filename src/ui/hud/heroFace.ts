@@ -1,6 +1,7 @@
 import { form } from "../../combat";
 import { FACE_PIXELS } from "../../constants/portrait";
 import { character, hero, progress } from "../../game/state";
+import { mastered } from "../../store/mastery";
 import { xpToNext } from "../../utils/progression";
 import { changeGate } from "../changeGate";
 import { byId } from "../dom";
@@ -18,6 +19,7 @@ let lastLevel = 0;
 export function updateHeroFace(): void {
   if (faceChanged(character.id, hero.form)) {
     plate.style.setProperty("--accent", form().look.accent);
+    plate.classList.toggle("mastered", mastered(character.id, hero.form));
     showPortrait(face, character.id, hero.form, "face", FACE_PIXELS);
   }
   if (!levelChanged(progress.level, progress.xp)) {

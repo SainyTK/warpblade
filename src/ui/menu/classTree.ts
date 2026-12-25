@@ -1,6 +1,6 @@
 import { FACE_PIXELS } from "../../constants/portrait";
 import { sfx } from "../../services/audio";
-import { chooseStartForm, MASTERY_START, masteryRank, mayStartIn, startForm } from "../../store/mastery";
+import { chooseStartForm, MASTERY_START, mastered, masteryRank, mayStartIn, startForm } from "../../store/mastery";
 import type { CharacterDef } from "../../types/character";
 import type { FormDef } from "../../types/form";
 import { BASE_FORM } from "../../utils/forms";
@@ -35,6 +35,7 @@ function node(c: CharacterDef, f: FormDef, focus: (f: FormDef) => void, locked: 
   box.style.setProperty("--class", f.look.accent);
   box.toggleAttribute("data-base", base);
   box.toggleAttribute("data-start", startForm(c.id) === f.id);
+  box.toggleAttribute("data-mastered", mastered(c.id, f.id));
   const face = el("img", "class-face");
   face.alt = "";
   showPortrait(face, c.id, f.id, "face", FACE_PIXELS);

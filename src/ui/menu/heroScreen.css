@@ -310,6 +310,12 @@
   color: var(--night);
   background: var(--class);
 }
+.class-node[data-mastered] {
+  border-color: var(--gold);
+}
+.class-node[data-mastered] .class-name {
+  color: var(--gold);
+}
 .class-node[data-start] .class-start {
   visibility: visible;
 }
