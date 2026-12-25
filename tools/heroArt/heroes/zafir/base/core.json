@@ -8,8 +8,8 @@
     ["cart2", "the second half of a sideways cartwheel: body upside down on one straight arm, legs split wide in the air, scimitar held out in the other hand, sash hanging down"],
     ["moonA", "wind-up to fling a blade of light: body twisted back, scimitar raised behind him glowing at the edge, free hand forward, weight on the back foot"],
     ["moonB", "the fling: body turned forward and low, scimitar arm swept across his body and out to the right, open free hand pointing ahead, sash whipping forward"],
-    ["skid", "skidding to a sudden stop while running: front foot planted, body leaning back, arms thrown up for balance, scimitar raised, dust kicked up behind is NOT drawn, sash flying forward"]
+    ["flingC", "skidding to a sudden stop after a big swing: front foot planted, body leaning back, arms thrown up for balance, scimitar raised, dust kicked up behind is NOT drawn, sash flying forward"]
   ],
   "refs": ["zafir/base/key"],
-  "grounded": ["vaultA", "vaultLand", "mirage", "cart2", "moonA", "moonB", "skid"]
+  "grounded": ["vaultA", "vaultLand", "mirage", "cart2", "moonA", "moonB", "flingC"]
 }
