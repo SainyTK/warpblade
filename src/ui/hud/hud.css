@@ -188,7 +188,7 @@
   opacity: 0;
 }
 .flow[data-tier="1"] {
-  --c: var(--mist);
+  --c: var(--text);
 }
 .flow[data-tier="2"] {
   --c: var(--gold);

@@ -11,7 +11,7 @@ Numbers here are starting values; balance changes them in the constants files, n
 
 - **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 3 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
 - **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS`).
-  The HUD build strip, the chest notice and the card pips show ranks.
+  The HUD strip of held skills, the chest notice, the pause screen and the card pips show ranks.
 - **Resonance**: an element's rank, from the skills and Arts held in it.
 - **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.
 - **Card**: one choice in a pick. A card offers a new skill, a held skill's next rank, a Deeper Charge rank, an Attunement level or a Rift Art's next level.
@@ -46,11 +46,12 @@ Every hit that is not damage over time resonates (`src/game/resonance/`):
 - Venom lays poison stacks; each makes the foe take 1.5% more from every source; at rank 20 poison spreads on death.
 - Void may echo the hit a moment later; from rank 24 it echoes twice.
 
-Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and the card's Resonance line read, with the labels in `RESONANCE_FIGURE`.
+Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and an Attunement card read, with the labels in `RESONANCE_FIGURE`.
 The labels say what the player sees: Blaze 4 to 6: burns deal 8% to 10% of the hit, Frost 2 to 3: foes freeze after 8 to 7 frost hits, Storm 1 to 2: chance to arc to a nearby foe 15% to 18%, Venom 1 to 2: poison stacks up to 11 to 12 on a foe, Void 2 to 3: chance a hit strikes again 11% to 14%.
 A step that leaves the figure where it was reads `, no change yet` after it, as in Frost 2 to 3: foes freeze after 8 frost hits, no change yet.
 
-A Rift Art card from level 2 lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
+A Rift Art's level text lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
+Its card and the chest notice show the first two of them.
 A figure in pixels (size, reach, the Ink Tide's roll) reads as its growth over the previous level rounded to a whole percent ("size +15%"), and a growth that rounds to 0% is left out.
 Each art keeps its status numbers in one per-level table in its own folder, which both its `status()` and its level rows read.
 
@@ -113,8 +114,8 @@ Rules:
 - Pacts add up across held skills into `progress.hpPerSecond` and `progress.mpPerSecond` and a power share on attack damage and ability power (`refreshProgress`).
 - Drain never kills: HP drain stops at 1 HP (`DRAIN_FLOOR`). A hero at 1 HP still falls to the next blow. MP drain stops at 0.
 - Regeneration stops at max. The rates run only while the hero stands and the game plays.
-- A card shows the pact at the level it reaches: power in gold, a drain in red ("Drains 1.2 to 1.6 HP/s"), a regeneration in green ("Regains 0.7 to 1 MP/s").
-- The HUD shows the net HP a second after the HP bar when it is not zero, red for a drain and green for regeneration.
+- A card shows the pact at the level it reaches: power in gold, a drain in red ("Drains 1.6 HP/s"), a regeneration in green ("Regains 1 MP/s").
+- The pause screen shows the net HP a second under the held skills when it is not zero, red for a drain and green for regeneration.
 - Resonance does not touch pacts.
 
 ## Flow
@@ -124,7 +125,7 @@ Rules:
 - Every hit of the hero's own (`attacks`, `abilities`, `ultimate`) that lands on a foe adds 1 stack. A perfect dodge or a parry adds 6.
 - Up to 25 stacks, +20% per Resonance level. Each stack is +4% damage on every source, skill sources included, so a full bar doubles damage.
 - 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt leaves three eighths of them, rounded down.
-- The HUD shows the bar and the multiplier.
+- The HUD shows the multiplier beside the hero's bars, larger and hotter in four steps as the stacks rise (`FLOW_TIERS` in `src/constants/hud.ts`), and hides it with no stacks.
 
 ## Stage arc: crystal defense, level 1 to 30 in 5 minutes
 
@@ -198,8 +199,8 @@ Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/dra
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
 Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
-Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/styles.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
-It sits at 38% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/bannerPlace.ts`, measured each time a banner shows).
+Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/ui/hud/hud.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
+It sits at 24% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/hud/bannerPlace.ts`, measured each time a banner shows).
 When the room between is short, as late in a run at 640 by 360, the text shrinks a pixel at a time, down to 12 px, until the plate fits.
 A higher priority replaces the banner showing at once, and an equal alarm, threat or build banner replaces it once it has shown for 1 s.
 An alarm that arrives earlier waits and takes over as soon as the banner showing reaches 1 s, so a fall during the swarm's alarm shows at most 1 s after it.
@@ -493,7 +494,7 @@ The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so
 - A pick deals 3 cards, 4 with luck, without repeats (`dealCards` in `src/utils/cards.ts`).
 - Whenever both are open, one card is a new skill and one is the next rank of a held skill, so every pick weighs wide against deep. The other cards are drawn by weight (`CARD_WEIGHT`).
 - Every card of a pick answers a different threat while the pool allows it (owner decision, 3 December 2026): a skill card's lane is its main role (Crowd, Boss, Air or Survival), and every other card shares one lane, so taking one card leaves the threats of the others unanswered. When no card of a new lane is left, the draw takes any card.
-- The card shows its lane as a tag under the rank line; the skill's second role is no longer shown.
+- The card shows its lane at the right of its top bar; the skill's second role is no longer shown.
 - Picks have no prerequisites; once an ultimate skill is held no other ultimate skill is dealt.
 - Every run starts with 2 rerolls, 2 skips and 1 banish. Reroll deals new cards without the ones shown. Skip spends the point for nothing. Banish removes one card from the run and deals again.
 - When nothing is left to offer, Second Wind fills the cards.
@@ -524,7 +525,7 @@ Card kinds and their supply:
 | Card | Weight | Steps | When it is dealt |
 | --- | --- | --- | --- |
 | New skill | 100 | rank 1 | an open slot is free and the skill is available |
-| Skill rank | 14 | ranks 2 and 3 | the skill is held below rank 3; the card shows the lines of every level the rank passes |
+| Skill rank | 14 | ranks 2 and 3 | the skill is held below rank 3; the card shows one figure line, from the first value the rank passes to the last, and the newest effect it adds (`rankCardLine` in `src/utils/cardLine.ts`) |
 | Deeper Charge | 10 | 6 | solo play; each rank makes the charged skill (held J) deal +15% and charge 6% faster |
 | Attunement | 8 | 3 per element | the hero ranks in that element; each level adds +3 Resonance |
 | Rift Art level | 45 | 2 to 5 | an Art is held |
@@ -586,7 +587,7 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 - Chests are the only source of Mastery.
 - Opening never pauses the game, so chests add no stops to those of the level-up picks.
   The rewards apply at once, with the chest sound and a burst of gold.
-  A small panel under the HUD bars lists what changed, one row per reward, for 3.5 seconds of play plus 0.8 for each reward after the first, then fades (`CHEST_NOTICE` in `src/constants/growth.ts`, `src/ui/chest/chestNotice.ts`).
+  A small panel under the hero's bars lists what changed, one row per reward, for 3.5 seconds of play plus 0.8 for each reward after the first, then fades (`CHEST_NOTICE` in `src/constants/growth.ts`, `src/ui/chest/chestNotice.ts`).
   The pause menu and the level-up cards hold that time, since the run clock stops under them.
   A newer chest replaces the panel, and chests one hero opens in the same step share it.
   An evolution keeps its own celebration on the hero: a floor ring, rising stars, the evolution's name as a banner and the level-up sound, none of which pause the game.
@@ -607,7 +608,8 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 ## End of run screen
 
 - Every hit is recorded by source (`src/game/damageLedger.ts`): total damage, the time the source was first held.
-- The result screen lists each source with its level (or Evolved), a bar, total damage and damage per second over the time held, plus time, level reached and foes defeated.
+- The result screen shows the hero's portrait with the grade, then time, level, foes and damage with the best run beside each, what the run gained, the three unlocks closest to opening, and the six top sources of damage with a bar, the damage and its share.
+- The first clear of the Abyss Citadel shows the ending before the result screen (`src/ui/menu/endingScreen.ts`, its lines in `src/constants/ending.ts`); it is kept with the hero and the time, and the Codex shows it again.
 - Sources are named after the hero: "Kael's attacks", "Kael's abilities", "Ultimate", and the names of skills that dealt hits on their own (their evolution's name once evolved).
 
 ## Discovery
@@ -616,6 +618,7 @@ Owner request on 7 November 2026: not everything is there on day one, and the ga
 A new player starts with four charms (Might, Haste, Vigor, Insight) and three charm slots; every skill can be dealt from the first run.
 Every other charm and charm slot unlocks when a goal is met; the Codex in the main menu shows locked ones as silhouettes with a short cryptic hint, and a few as "???".
 Until the player has made an evolution once, its card and Codex entry name only the partner's element ("Evolves with a Frost skill").
+A card names an evolution only when the hero holds a skill that could be its partner.
 The goals, their exact rules and the pacing are in `docs/unlocks.md`.
 
 ## Ownership while building

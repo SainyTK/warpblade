@@ -1,10 +1,10 @@
 import { BOONS } from "../../constants/boons";
 import { ELEMENTS } from "../../constants/elements";
-import { ATTUNEMENT, CHARGE_RANK, EVOLVE_PARTNER_LEVEL, SKILL_RANKS } from "../../constants/growth";
+import { ATTUNEMENT, CHARGE_RANK, SKILL_RANKS } from "../../constants/growth";
 import { FUSION_RANK, FUSIONS } from "../../constants/resonance";
 import { ART_KIND, ATTUNEMENT_KIND, BOON_KIND, CHARGE_KIND, KIND_LABEL, ROLE_LABEL } from "../../constants/skillLabels";
 import { ARTS } from "../../stages/arts";
-import { knowsFusion } from "../../store/unlocks";
+import { knowsFusion, knowsRecipe } from "../../store/unlocks";
 import type { Build, Card } from "../../types/build";
 import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
@@ -61,12 +61,17 @@ function pactNotes(def: SkillDef, level: number): CardNote[] {
   return notes;
 }
 
+const evolutionNote = (text: string): CardNote => ({ text, tone: "evolution" });
+
 function evolutionNotes(c: CharacterDef, def: SkillDef, build: Build): CardNote[] {
-  const partner = (build.skills[def.evolution.partner] ?? 0) >= EVOLVE_PARTNER_LEVEL;
-  const own = partner ? def : c.skills.find((s) => s.evolution.partner === def.id && build.skills[s.id]);
-  if (!own) return [];
-  const other = partner ? skillOf(c, def.evolution.partner) : own;
-  return other ? [{ text: `Evolves with ${other.name}`, tone: "evolution" }] : [];
+  const partner = skillOf(c, def.evolution.partner);
+  if (partner && knowsRecipe(def.id)) {
+    if (build.skills[partner.id]) return [evolutionNote(`Evolves with ${partner.name}`)];
+  } else if (partner && c.skills.some((s) => s !== def && build.skills[s.id] && s.element === partner.element)) {
+    return [evolutionNote(`Evolves with a ${ELEMENTS[partner.element].name} skill`)];
+  }
+  const helped = c.skills.find((s) => s.evolution.partner === def.id && build.skills[s.id] && knowsRecipe(s.id));
+  return helped ? [evolutionNote(`Evolves ${helped.name}`)] : [];
 }
 
 function skillFace(c: CharacterDef, id: string, level: number, build: Build): CardFace {

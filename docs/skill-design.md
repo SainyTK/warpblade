@@ -159,7 +159,7 @@ The base kit is the drill with no skill: every spell of the set is known from th
   The Codex recipe names the ranks.
 - From wave 8, a chest evolves one ready skill, as it evolved relics before.
 - Partners are other skills of the same hero, so evolutions shape which skills a player keeps together.
-- Until the player has made an evolution once, cards and the Codex name only the partner's element ("Evolves with a Frost skill").
+- Until the player has made an evolution once, cards and the Codex name only the partner's element ("Evolves with a Frost skill"), and a card only when the hero holds a skill of that element.
 - Target: in most runs a player evolves at most three skills, and only by steering with skips, banishes and rerolls. Evolving all eight is possible in theory and almost never happens.
 
 ## Slots and cards

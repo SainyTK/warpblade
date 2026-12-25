@@ -107,9 +107,9 @@ export const KAEL: CharacterDef = {
 | Field | Read by |
 | --- | --- |
 | `id`, `name`, `title`, `blurb` | the hero screen, the result screen, the co-op lobby, the save |
-| `accent` | the hero's menu colour: its tile, frame and stat bars on the hero screen, and its ability tabs unless a tab sets a tint; the hero screen needs no CSS per hero |
+| `accent` | the hero's menu colour: its tile, frame and stat bars on the hero screen, and its frame on the HUD; the hero screen needs no CSS per hero |
 | `price` | coins to unlock; 0 is open from the start. The prices are fixed: kael 0, cerise 0, aldric 300, vesper 400, saya 550, yun 750, brynn 1000, zafir 1350, calder 1800 |
-| `special` | the ultimate on U: `name` shows on the HUD in capitals and on the hero screen; `id` goes into the run report |
+| `special` | the ultimate on U: `name` shows on the hero screen; `id` goes into the run report |
 | `base` | stats at level 1; levels add power only (`src/utils/stats.ts`) |
 | `skills` | the hero's 20 `SkillDef`s (`docs/skill-design.md`) |
 | `comboHits` | blows in the ground string for the whole run |
@@ -245,7 +245,7 @@ export const KAEL_MODULE: HeroModule = {
 | `castUltimate(level)` | the ultimate let loose at charge level 1 to 4 |
 | `icons` | 16 by 16 icon drawings by id: every skill id, `<skill id>_evo` for evolved forms, and the three `sourceIcons` |
 | `touch` | `art(action, ability)`, the face of each touch button, and `tint(ability)`, the rim colour of buttons that follow the selected ability |
-| `meter` | optional: the hero's own bar on the HUD |
+| `meter` | optional: the hero's own resource as a share, for the native kit; the HUD does not draw it |
 | `drill` | optional: the hero's `DrillProfile`, which puts the hero on the shared drill engine in solo runs (The drill engine, below) |
 
 ### The kit
@@ -332,7 +332,7 @@ An icon is a function `(s: SpriteCanvas) => void` on a 16 by 16 canvas; `src/ui/
 
 ### The meter
 
-A hero with a resource of its own gives the HUD one bar under stamina:
+A hero with a resource of its own describes it as one bar, which the HUD does not draw:
 
 ```ts
 meter: {
@@ -347,7 +347,7 @@ meter: {
 ```
 
 Kael has no meter.
-The functions read the hero's per-seat state; the HUD calls them every frame for the hero in play.
+The functions read the hero's per-seat state.
 
 ### Achievements
 
@@ -366,7 +366,7 @@ The stats are saved with the player's other tracked stats.
 Kael's are in `constants/controls.ts`.
 `HeroModule.touch.art` returns the pixel face of each button as an `IconArt`, up to 13 by 13; reuse `JUMP`, `DODGE` and `NOVA` from `src/ui/touch/icons/sharedArt.ts` where the hero has nothing of its own.
 The touch layout and the keys are the same for every hero.
-A hero needs no CSS: the HUD meter, the ability tabs and the hero screen take their colours from the module.
+A hero needs no CSS: the HUD and the hero screen take their colours from the module.
 
 ## The drill engine
 
@@ -384,8 +384,8 @@ A job with no entry in `drill.jobs` keeps the hero's native kit.
 Every co-op room and the playtest wave arena (`localStorage["warpblade-playtest"]` without `?section=`) keep the native kit, since the engine keeps one session for the hero in play and is not per seat yet.
 A hero without a profile keeps the native kit everywhere.
 
-While it runs, `updateDrill` (`src/drill/adventure.ts`) replaces the shared hero loop, and the HUD, the ability tabs, the warp tab, the touch buttons, the keyboard map, the Controls screen and the touch legend read only the profile and the live session.
-The hero's native meter is hidden, the U button is hidden, and J held charges the tiers.
+While it runs, `updateDrill` (`src/drill/adventure.ts`) replaces the shared hero loop, and the HUD, its skill bar, the touch buttons, the keyboard map, the Controls screen and the touch legend read only the profile and the live session.
+The hero's native meter is hidden, U warps, and J held charges the tiers.
 
 ### What the engine does for every hero
 
@@ -435,7 +435,7 @@ export interface DrillProfile {
 | --- | --- |
 | `strikes` | `first`, `second`, `third` and `air`: timing (`hit`, `duration`), `reach`, `height`, forward `step`, `next` in the chain, `damage` as a multiple of one plain slash, `finisher`, an optional `force` (`push` in pixels per second, `stagger` seconds, and `heavy`, which breaks guards and wind-ups) for a weightier blow, the four `poses` the slash blends through (left out when `clips.strikes` gives the frames) and the trail `arc` |
 | `attack` | the drill's damage unit; every damage number in the profile is divided by it and multiplied by the hero's AD (slashes) or AP (spells, tiers). Kael and Cerise use 10 |
-| `spells` | the spell set in O order: `id` (also the touch art id and the `cast` event's ability), `name` (the HUD tab), `color`, `core`, `damage`, `radius`, `range`, `speed` (a travelling bolt) or `null` with a `delay` (strikes the nearest foe ahead), `look` (`flame`, `shard` or `spark`), `freeze` seconds, an optional `status(foe)` that both the spell and every infused hit apply, optional `drawBolt` and `drawImpact` that replace the shared look, and an optional effect sprite `art` slot |
+| `spells` | the spell set in O order: `id` (also the touch art id and the `cast` event's ability), `name` (shown when the HUD slot is selected), `color`, `core`, `damage`, `radius`, `range`, `speed` (a travelling bolt) or `null` with a `delay` (strikes the nearest foe ahead), `look` (`flame`, `shard` or `spark`), `freeze` seconds, an optional `status(foe)` that both the spell and every infused hit apply, optional `drawBolt` and `drawImpact` that replace the shared look, and an optional effect sprite `art` slot |
 | `known()` | the spells known now; skills that unlock a spell filter here |
 | `tiers` | four charged tiers: `name`, `threshold` seconds, `damage`, `reach`, `height`, `intro` (cut-in time before the strike), `duration`, `color`, `look` (`crescent`, `spires`, `rift`, `nova`), `around` for a strike on both sides, optional `windup` and `cut` body poses for this tier, an optional `drawStrike(cast, progress, fade)` that replaces the look, and an optional effect sprite `art` slot |
 | `warpSlash` | the slash drawn as the warp strike lands |
@@ -594,8 +594,8 @@ npm run -s playtest -- scenario <file.ts> --hero <id> [--viewport 844x390] [--st
 ```
 
 Each command starts its own dev server on a free port, so runs in several worktrees do not meet.
-The bots read only the hero's position, HP and MP, the foes and the HUD, and press the shared moveset: J to attack, J held when the WARP tab is ready, L to dodge, I when the selected ability tab is ready, O to switch, U when the ultimate's pips are lit.
-A hero whose tabs and pips tell the truth is played sensibly without any settings.
+The bots read only the hero's position, HP and MP, the foes and the HUD, and press the shared moveset: J to attack, J held when the warp slot is ready, L to dodge, I when the selected spell slot is ready, O to switch, U when the ultimate's pips are lit.
+A hero whose slots and pips tell the truth is played sensibly without any settings.
 With no auto-turn, a scenario must turn the hero toward a foe that got behind it.
 J and I act on key-up for a tap, so a scenario advances a frame after a tap before it reads state.
 After hot reloads a page that imports game modules by path gets stale copies; restart the dev server before such a test.

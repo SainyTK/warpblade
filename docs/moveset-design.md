@@ -70,7 +70,8 @@ Each ability has its own recharge, and casting one adds no wait to any other.
 I casts the selected one; when it is recharging or cannot be paid for, I casts the next ready one in order and selects it.
 `cast(wide)` returns false when the hero cannot cast right now, which keeps the press waiting a moment.
 With none ready the press is refused with a tick, unless one off its recharge will be paid for in a moment (`paidSoon`, Calder's shots while a reload loads the rounds), when it waits.
-The HUD's ability tabs (`src/ui/abilityTabs.ts`) and the touch I button read the same list, so every hero's tabs look and behave alike.
+The HUD's skill bar (`src/ui/hud/skillBar.ts`) and the touch I button read the live drill session's spells, so every hero's slots look and behave alike.
+The warp and the charged skill have slots of their own at its two ends, and a new spell needs an icon in `src/constants/spellIcons.ts`.
 
 ## Cutting a move, and presses that wait
 
