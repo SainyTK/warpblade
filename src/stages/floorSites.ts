@@ -1,6 +1,8 @@
+import { FIELD } from "../constants/defense";
 import { GROUND, W } from "../constants/stage";
 import type { Approach } from "../types/campaign";
 import type { Platform } from "../types/world";
+import { cropOf } from "./geometry";
 
 const ENTRY_CLEAR = 96;
 const ROOM_CLEAR = 40;
@@ -13,7 +15,9 @@ const near = (x: number, spans: readonly Platform[]): boolean =>
 function approachSites(approach: Approach, spacing: number, phase: number): number[] {
   const floorSpikes = approach.spikes.filter((strip) => strip.y >= GROUND);
   const mentors = approach.mentorSites.map(({ x }) => ({ x0: x, x1: x, y: GROUND }));
-  const blockers = [approach.walls, floorSpikes, mentors];
+  const center = Math.round(approach.length / 2);
+  const crystal = [{ x0: center - FIELD.crystalClear, x1: center + FIELD.crystalClear, y: GROUND }];
+  const blockers = [approach.walls, floorSpikes, mentors, crystal];
   const sites: number[] = [];
   const free = (x: number) => !blockers.some((spans) => near(x, spans));
   for (let x = ENTRY_CLEAR + phase; x < approach.length - ROOM_CLEAR; x += spacing) {
@@ -29,7 +33,7 @@ export interface FloorSites {
 }
 
 export function floorSites(areas: readonly Approach[], spacing: number, phase: number): FloorSites {
-  let start = 0;
+  let start = -cropOf(areas[0]);
   const xs: number[] = [];
   for (const approach of areas) {
     for (const x of approachSites(approach, spacing, phase)) xs.push(start + x);

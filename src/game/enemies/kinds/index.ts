@@ -9,6 +9,7 @@ import { mire } from "./mire";
 import { moth } from "./moth";
 import { husk, warden, wisp } from "./night";
 import { oakheart } from "./oakheart";
+import { riftgate } from "./riftgate";
 import { shepherd } from "./shepherd";
 import { sovereign } from "./sovereign";
 import { sprite } from "./sprite";
@@ -36,6 +37,7 @@ export const KINDS: Record<EnemyType, EnemyKind> = {
   maw,
   sovereign,
   unblinking,
+  riftgate,
   ...STAGE_KINDS,
 };
 

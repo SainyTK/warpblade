@@ -1,9 +1,10 @@
 import { W } from "../../../constants/stage";
 import type { Platform } from "../../../types/world";
+import { cropOf } from "../../geometry";
 import { ARCHIVE_AREAS, ARCHIVE_TIDES } from "../layout";
 
 const starts = ARCHIVE_AREAS.map((_, i) =>
-  ARCHIVE_AREAS.slice(0, i).reduce((sum, previous) => sum + previous.length + W, 0),
+  ARCHIVE_AREAS.slice(0, i).reduce((sum, previous) => sum + previous.length + W, -cropOf(ARCHIVE_AREAS[0])),
 );
 
 export const POOLS: readonly Platform[] = ARCHIVE_TIDES.flatMap((tide, i) =>

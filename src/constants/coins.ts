@@ -25,6 +25,7 @@ export const COIN_DROP: Record<EnemyType, number> = {
   maw: 9,
   sovereign: 40,
   unblinking: 60,
+  riftgate: 6,
   ...STAGE_COINS,
 };
 

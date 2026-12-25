@@ -43,7 +43,7 @@ function updateEnemy(e: Enemy, dt: number): void {
   if (e.hp <= 0 || bossHeld(e)) return;
   room?.nearest(e.x, e.y);
   const [cx, cy] = enemyCenter(e);
-  const ts = status * fieldPace(cx, cy, e.rank) * stageFoePace();
+  const ts = status * fieldPace(cx, cy, e.rank) * stageFoePace(e);
   const sdt = dt * ts;
   const staggered = updateStagger(e, sdt);
   if (updateAirborne(e, sdt) || updateStunned(e, sdt) || staggered) return;

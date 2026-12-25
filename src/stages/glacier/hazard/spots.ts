@@ -1,5 +1,6 @@
 import { W } from "../../../constants/stage";
 import type { Approach } from "../../../types/campaign";
+import { cropOf } from "../../geometry";
 import { frozenCorridor, icicleCavern, lynxDen } from "../layout";
 
 const AREAS: readonly Approach[] = [frozenCorridor, icicleCavern, lynxDen];
@@ -27,7 +28,7 @@ const AREA_SLICK: readonly (readonly (readonly [number, number])[])[] = [
 ];
 
 const starts = AREAS.reduce<number[]>(
-  (acc, _area, i) => [...acc, i === 0 ? 0 : acc[i - 1] + AREAS[i - 1].length + W],
+  (acc, _area, i) => [...acc, i === 0 ? -cropOf(AREAS[0]) : acc[i - 1] + AREAS[i - 1].length + W],
   [],
 );
 

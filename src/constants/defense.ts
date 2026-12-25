@@ -5,7 +5,7 @@ type Anchors = readonly (readonly [share: number, value: number])[];
 
 export const DEFENSE_SECONDS = 300;
 
-export const FIELD = { screens: 4, edgeClear: 70, crystalClear: 70, spawnInset: 18 } as const;
+export const FIELD = { half: 440, edgeClear: 80, crystalClear: 60, edgeInset: 24 } as const;
 
 /** the level band: fast early, slower toward the top, since each level costs more experience */
 export const LEVEL_BY_SHARE: Anchors = [
@@ -121,15 +121,22 @@ export const STAGE_CHEST = { eliteEvery: 15 } as const;
 
 export const COOP_ALIVE_CAP_SCALE = 1.5;
 
-export const HERO_HUNT_RANGE = { minion: 84, mini: 150, boss: 200 } as const;
+export const HERO_HUNT_RANGE = { minion: 150, mini: 190, boss: 240 } as const;
+
+export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as const;
+
+export const MARCH = { near: 120, ease: 40, speed: 120, slowest: 18, most: 6 } as const;
 
 export const CRYSTAL = {
   hp: 233,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.2625,
+  strikeShare: 0.3,
   siegeReach: 60,
-  siegeDamagePerSecond: 1.125,
+  shotReach: 90,
   bigFightSiegeFoes: 3,
+  strikeSoundGap: 0.18,
+  recoil: 2,
+  strikeFlecks: 6,
   lowShare: 0.3,
   flashSeconds: 0.25,
   shatterSeconds: 2.2,
