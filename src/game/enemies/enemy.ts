@@ -10,6 +10,10 @@ import { kindOf } from "./kinds";
 
 export const enemyBox = (e: Enemy): Box => kindOf(e.type).box(e);
 export const enemyCenter = (e: Enemy): [number, number] => kindOf(e.type).center(e);
+export function enemyHalfWidth(e: Enemy): number {
+  const [left, , right] = enemyBox(e);
+  return (right - left) / 2;
+}
 /** whether the foe stands on the floor rather than floating */
 export const walks = (e: Enemy): boolean => !kindOf(e.type).flies;
 

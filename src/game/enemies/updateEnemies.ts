@@ -1,4 +1,5 @@
 import { FLINCH } from "../../constants/combat";
+import { FORMATION } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
 import { bossHeld } from "../bossFight";
@@ -8,6 +9,7 @@ import { game, hero } from "../state";
 import { fieldPace } from "../timeFields";
 import { updateAirborne } from "./airborne";
 import { enemyCenter } from "./enemy";
+import { coolDown, foeTempo, holdPost, takePost, updateFormation } from "./formation";
 import { kindOf } from "./kinds";
 import { tickReel } from "./reel";
 import { separateFoes } from "./separate";
@@ -17,7 +19,7 @@ import { updateStatus } from "./status";
 function attackPace(e: Enemy): number {
   if (e.armored) return 1;
   const [cx, cy] = enemyCenter(e);
-  const near = Math.abs(hero.x - cx) <= FLINCH.reach && Math.abs(hero.y - cy) <= FLINCH.lift;
+  const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FLINCH.lift;
   return near ? FLINCH.cooldownPace : 0;
 }
 
@@ -43,15 +45,17 @@ function updateEnemy(e: Enemy, dt: number): void {
   if (e.hp <= 0 || bossHeld(e)) return;
   room?.nearest(e.x, e.y);
   const [cx, cy] = enemyCenter(e);
-  const ts = status * fieldPace(cx, cy, e.rank) * stageFoePace(e);
+  const ts = status * fieldPace(cx, cy, e.rank) * stageFoePace(e) * foeTempo(e);
   const sdt = dt * ts;
   const staggered = updateStagger(e, sdt);
   if (updateAirborne(e, sdt) || updateStunned(e, sdt) || staggered) return;
   e.st += sdt;
   const heldAt = e.x;
   actOnFoe(e, () => {
-    e.cd -= sdt * attackPace(e);
+    takePost(e);
+    coolDown(e, sdt * attackPace(e));
     asFoe(() => kindOf(e.type).update(e, sdt, ts), e);
+    holdPost(e, heldAt, sdt);
   });
   if (e.pinned > 0) {
     e.x = heldAt;
@@ -62,5 +66,6 @@ function updateEnemy(e: Enemy, dt: number): void {
 export function updateEnemies(dt: number): void {
   for (const e of game.enemies) updateEnemy(e, dt);
   game.enemies = game.enemies.filter((e) => e.hp > 0);
+  updateFormation(dt);
   separateFoes(dt);
 }

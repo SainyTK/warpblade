@@ -6,13 +6,15 @@ export const DAMAGE_NUMBERS = {
   /** hits on the same foe within this many seconds of a number popping add into it */
   merge: 0.45,
   /** at most this many numbers show at once; the oldest quiet one, then the oldest plain one, then the oldest gives way */
-  cap: 14,
+  cap: 9,
   /** at most this many of them are a skill's quiet numbers, and at most `perFoe` sit over one foe; past either the
    *  oldest such number gives way */
-  quietCap: 5,
-  perFoe: 3,
+  quietCap: 3,
+  perFoe: 2,
   /** a new number moves up past numbers this recent until it overlaps none, in steps, at most this many times */
-  stackFresh: 0.4,
+  stackFresh: 0.7,
+  /** a number starts this far over the foe's head, clear of its HP bar */
+  above: 12,
   stackStep: 5,
   stackTries: 8,
   /** seconds a number lives, plain and big */
@@ -53,6 +55,7 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   reel: "REELING",
   maxHp: `+${SHARD_GAIN.heart} MAX HP`,
   maxMp: `+${SHARD_GAIN.mana} MAX MP`,
+  kills: "KILLS",
 };
 /** how far above a number its word sits */
 export const WORD_LIFT = 7;

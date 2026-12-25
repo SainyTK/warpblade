@@ -1,4 +1,4 @@
-import { REELING } from "../../constants/combat";
+import { OPENED, REELING } from "../../constants/combat";
 import { SPARKS } from "../../constants/palette";
 import { REEL_LOOK } from "../../constants/reelLook";
 import { sfx } from "../../services/audio";
@@ -8,13 +8,13 @@ import { feat } from "../feat";
 import { fxRng, game, hero, particles } from "../state";
 import { hitStop, shake } from "../world";
 import { enemyBox, enemyCenter } from "./enemy";
+import { kindOf } from "./kinds";
 
 const NEVER_REELS = new Set(["unblinking"]);
 
 export const isReeling = (e: Enemy): boolean => e.reel > 0;
 
-const mayReel = (e: Enemy): boolean =>
-  e.rank !== "minion" && !NEVER_REELS.has(e.type) && e.hp > 0 && e.reel <= 0 && e.reelLock <= 0;
+const mayReel = (e: Enemy): boolean => !NEVER_REELS.has(e.type) && e.hp > 0 && e.reel <= 0 && e.reelLock <= 0;
 
 function burst(e: Enemy): void {
   const [cx, cy] = enemyCenter(e);
@@ -28,16 +28,27 @@ function burst(e: Enemy): void {
   }
 }
 
-export function reelFoe(e: Enemy | null): void {
-  if (!e || !mayReel(e)) return;
+function openMinion(e: Enemy): void {
+  Object.assign(e, { state: kindOf(e.type).rest, st: 0, vx: 0 });
+  e.reel = OPENED;
+  e.stagger = Math.max(e.stagger, OPENED);
+}
+
+function openBigFoe(e: Enemy): void {
   e.reel = REELING.duration;
   e.cd = Math.max(e.cd, REELING.reel);
+}
+
+export function reelFoe(e: Enemy | null): void {
+  if (!e || !mayReel(e)) return;
+  if (e.rank === "minion") openMinion(e);
+  else openBigFoe(e);
   e.flash = Math.max(e.flash, REEL_LOOK.flash);
   burst(e);
   shake(REEL_LOOK.shake, REEL_LOOK.shakeAmp);
   if (game.freeze <= 0) hitStop(REEL_LOOK.hitStop);
   sfx.shatter(REEL_LOOK.pitch);
-  feat({ kind: "reel" });
+  if (e.rank !== "minion") feat({ kind: "reel" });
 }
 
 export function tickReel(e: Enemy, dt: number): void {

@@ -4,7 +4,7 @@ import { game, hero } from "../game/state";
 import type { Enemy } from "../types/enemy";
 import { clamp } from "../utils/math";
 
-export const HIT_FLASH = { rest: 0.3, life: 0.1 } as const;
+export const HIT_FLASH = { life: 0.1 } as const;
 
 export const foeWinding = (e: Enemy): boolean =>
   e.state === "wind" || e.state === "volley" || e.state === "charge" || (e.state === "leap" && e.vy === 0);
