@@ -10,6 +10,7 @@ export const cryomancer: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 32, e.x + 8, e.y],
   center: (e) => [e.x, e.y - 17],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => 1.1,
   rift: { height: 20, y: () => GROUND, riftY: () => GROUND - 17 },
   update: updateCryomancer,

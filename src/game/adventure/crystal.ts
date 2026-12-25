@@ -20,9 +20,11 @@ const CENTER_Y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
 const CRACK_PITCH = 1.7;
 const MEND_MOTES = 14;
 const besiegers = new WeakSet<Enemy>();
+let realHero: Pick<typeof hero, "x" | "state"> = hero;
 
 function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
   const saved = { ...hero };
+  realHero = saved;
   Object.assign(hero, {
     x: run.crystal.x,
     y: GROUND,
@@ -40,6 +42,7 @@ function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
   } finally {
     setBesiegingFoe(null);
     Object.assign(hero, saved);
+    realHero = hero;
   }
 }
 
@@ -123,6 +126,12 @@ export function mendCrystal(run: Defense, share: number): void {
     );
 }
 
+export function crystalAlone(): boolean {
+  const run = defense;
+  if (!run) return false;
+  return realHero.state === "dead" || Math.abs(realHero.x - run.crystal.x) > CRYSTAL.alone.farFrom;
+}
+
 export function strikeCrystal(amount: number): boolean {
   const foe = besiegingFoe();
   const run = defense;
@@ -132,14 +141,17 @@ export function strikeCrystal(amount: number): boolean {
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
   const side = Math.sign(foe.x - crystal.x) || 1;
+  const alone = crystalAlone();
+  const share = alone ? CRYSTAL.alone.strikeShare : CRYSTAL.strikeShare;
+  const most = alone ? CRYSTAL.alone.strikeMost : CRYSTAL.strikeMost;
   crystal.blowTimes = crystal.blowTimes.filter((at) => game.t - at < 1);
-  if (crystal.blowTimes.length >= CRYSTAL.blowsPerSecond) {
+  if (crystal.blowTimes.length >= (alone ? CRYSTAL.alone.blowsPerSecond : CRYSTAL.blowsPerSecond)) {
     crystal.glance = CRYSTAL_WARD.seconds;
     crystal.glanceSide = side;
     return true;
   }
   crystal.blowTimes.push(game.t);
-  damageCrystal(Math.min(CRYSTAL.strikeMost, amount * CRYSTAL.strikeShare), side);
+  damageCrystal(Math.min(most, amount * share), side);
   return true;
 }
 

@@ -10,6 +10,7 @@ export const ivygargoyle: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 12, e.x + 12, e.y + 11],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 16, y: () => rng.range(40, 80), riftY: (y) => y },
   update: updateGargoyle,

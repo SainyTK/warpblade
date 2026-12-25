@@ -1,3 +1,4 @@
+import { holdTell } from "../../../combat/duel";
 import { SCRIPT } from "../../../constants/bossScript";
 import { GROUND } from "../../../constants/stage";
 import { sfx } from "../../../services/audio";
@@ -43,6 +44,7 @@ function startBeat(e: Enemy, script: BossScript, beat: ScriptBeat, light: Color)
     matter: script.matter,
     light,
   });
+  holdTell(e, "red", cast.ends);
   asFoe(() => game.fx.push(createStrike(cast)), e);
   sfx.chargeStep(1);
   return { aim, cast };

@@ -12,6 +12,7 @@ export const riftgate: EnemyKind = {
   box: (e) => [e.x - RIFT_GATE.half, e.y - RIFT_GATE.height, e.x + RIFT_GATE.half, e.y],
   center: (e) => [e.x, e.y - RIFT_GATE.height / 2],
   rest: "walk",
+  duel: { role: "fighter", attacks: {} },
   firstCooldown: () => Number.POSITIVE_INFINITY,
   rift: { height: RIFT_GATE.height / 2, y: () => GROUND, riftY: () => GROUND - RIFT_GATE.height / 2 },
   update(e, dt) {

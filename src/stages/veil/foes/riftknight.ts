@@ -9,6 +9,7 @@ export const riftknight: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 30, e.x + 9, e.y],
   center: (e) => [e.x, e.y - 15],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold", charge: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 18, y: () => GROUND, riftY: () => GROUND - 16 },
   update: updateRiftknight,

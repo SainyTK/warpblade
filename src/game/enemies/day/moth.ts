@@ -14,11 +14,12 @@ import { createPollen } from "./pollen";
 export const MOTH_HITS = { pollen: 9 } as const;
 const SHED = { wind: 0.5, hold: 0.2, dip: 0.8, drift: 42 } as const;
 
-/** two puffs of pollen, thrown a little toward Kael and apart so they fall either side of where he stands */
 function shed(e: Enemy): void {
-  const toward = clamp((hero.x - e.x) * 0.9, -45, 45);
+  const toward = clamp((hero.x - e.x) * 2, -90, 90);
   for (const side of [-1, 1])
-    game.fx.push(createPollen(e.x + side * 3, e.y + 4, toward + side * SHED.drift * 0.5, MOTH_HITS.pollen * e.power));
+    game.fx.push(
+      createPollen(e.x + side * 3, e.y + 4, toward + (side + 1) * SHED.drift * 0.5, MOTH_HITS.pollen * e.power),
+    );
   for (let i = 0; i < 10; i++) {
     const a = fxRng.range(0, TAU);
     particles.spawn(PK.MOTE, e.x, e.y, Math.cos(a) * 40, Math.sin(a) * 40, fxRng.range(0.3, 0.5), {

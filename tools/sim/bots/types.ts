@@ -18,6 +18,8 @@ export interface Pad {
 
 export interface Bot {
   name: string;
+  /** a new run begins: forget the last one and roll from this seed */
+  start?(seed: number): void;
   /** called every `EVERY` steps, about eight times a second */
   think(game: Game, pad: Pad, seen: readonly Seen[]): void;
 }

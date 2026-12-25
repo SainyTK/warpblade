@@ -10,6 +10,7 @@ export const thunderray: EnemyKind = {
   box: (e) => [e.x - 15, e.y - 9, e.x + 15, e.y + 9],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { shoot: "red", dive: "gold" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 20, y: () => rng.range(50, 90), riftY: (y) => y },
   update: updateThunderray,

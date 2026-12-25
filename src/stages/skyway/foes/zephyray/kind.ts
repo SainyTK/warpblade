@@ -10,6 +10,7 @@ export const zephyray: EnemyKind = {
   box: (e) => [e.x - 11, e.y - 8, e.x + 11, e.y + 8],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1.4, 2.2),
   rift: { height: 16, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateZephyray,

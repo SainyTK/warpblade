@@ -9,6 +9,7 @@ export const gravedigger: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 25, e.x + 8, e.y],
   center: (e) => [e.x, e.y - 13],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 13 },
   update: updateGravedigger,

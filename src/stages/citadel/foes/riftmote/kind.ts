@@ -10,6 +10,7 @@ export const riftmote: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 5, e.x + 6, e.y + 5],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.8, 1.6),
   rift: { height: 9, y: () => rng.range(50, 100), riftY: (y) => y },
   update: updateRiftmote,

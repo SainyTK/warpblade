@@ -11,6 +11,7 @@ export const anvilhulkKind: EnemyKind = {
   box: (e) => [e.x - 12, e.y - 36, e.x + 12, e.y],
   center: (e) => [e.x, e.y - 18],
   rest: "walk",
+  duel: { role: "brute", attacks: { charge: "gold", wind: "red" } },
   firstCooldown: () => 1.6,
   rift: { height: 22, y: () => GROUND, riftY: () => GROUND - 20 },
   update: updateAnvilhulk,

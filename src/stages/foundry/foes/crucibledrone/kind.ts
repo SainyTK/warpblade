@@ -9,6 +9,7 @@ export const crucibledroneKind: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 13, e.x + 9, e.y + 8],
   center: (e) => [e.x, e.y - 3],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.5, 2.5),
   rift: { height: 16, y: () => rng.range(50, 84), riftY: (y) => y },
   update: updateCrucibledrone,

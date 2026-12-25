@@ -10,6 +10,7 @@ export const inkling: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 13, e.x + 7, e.y],
   center: (e) => [e.x, e.y - 6],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => 1.1,
   rift: { height: 12, y: () => GROUND, riftY: () => GROUND - 10 },
   update: updateInkling,

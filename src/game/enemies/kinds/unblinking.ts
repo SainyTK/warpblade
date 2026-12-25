@@ -12,6 +12,7 @@ export const unblinking: EnemyKind = {
   box: (e) => [e.x - 22, e.y - 16, e.x + 22, e.y + 16],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red", charge: "red" } },
   firstCooldown: () => 1.6,
   rift: { height: 40, y: () => 56, riftY: (y) => y },
   update: updateUnblinking,

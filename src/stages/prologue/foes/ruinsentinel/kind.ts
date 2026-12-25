@@ -9,6 +9,7 @@ export const ruinsentinel: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 34, e.x + 12, e.y],
   center: (e) => [e.x, e.y - 18],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.4,
   rift: { height: 21, y: () => GROUND, riftY: () => GROUND - 18 },
   update: updateSentinel,

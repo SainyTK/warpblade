@@ -10,6 +10,7 @@ export const lanternwarden: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 46, e.x + 8, e.y],
   center: (e) => [e.x, e.y - 24],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => 1.2,
   rift: { height: 26, y: () => GROUND, riftY: () => GROUND - 24 },
   update: updateLanternwarden,

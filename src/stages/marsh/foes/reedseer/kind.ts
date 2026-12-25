@@ -10,6 +10,7 @@ export const reedseer: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 34, e.x + 7, e.y],
   center: (e) => [e.x, e.y - 18],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.6),
   rift: { height: 20, y: () => GROUND, riftY: () => GROUND - 17 },
   update: updateReedseer,

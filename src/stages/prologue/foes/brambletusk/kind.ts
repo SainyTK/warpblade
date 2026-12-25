@@ -12,6 +12,7 @@ export const brambletusk: EnemyKind = {
   box: (e) => [e.x - 20, e.y - 26, e.x + 20, e.y],
   center: (e) => [e.x + e.face * 4, e.y - 14],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", lunge: "gold", swipe: "gold" } },
   firstCooldown: () => 1.4,
   rift: { height: 22, y: () => GROUND, riftY: () => GROUND - 16 },
   update: updateBrambleTusk,

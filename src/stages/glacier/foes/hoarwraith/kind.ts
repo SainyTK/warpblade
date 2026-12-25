@@ -9,6 +9,7 @@ export const hoarwraith: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 20, e.x + 8, e.y + 14],
   center: (e) => [e.x, e.y - 4],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold", volley: "gold" } },
   firstCooldown: () => rng.range(1.1, 1.8),
   rift: { height: 20, y: () => rng.range(46, 90), riftY: (y) => y },
   update: updateHoarwraith,

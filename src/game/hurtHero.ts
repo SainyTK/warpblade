@@ -9,8 +9,7 @@ import { showBanner } from "./banners";
 import { foeBlowing } from "./blower";
 import { coop, heroSlot } from "./coopHooks";
 import { strikeDecoy } from "./decoys";
-import { kindOf } from "./enemies/kinds";
-import { actingBody } from "./foeFx";
+import { actingBody, actingTell } from "./foeFx";
 import { noteHurt } from "./heavyShake";
 import { loseHitCount } from "./hitCount";
 import { character, game, hero, progress } from "./state";
@@ -20,13 +19,11 @@ const KNOCK = { x: 150, y: -170 } as const;
 const HURT_STOP = 0.07;
 const CHEST = 17;
 
-/** a foe at rest that only brushes the hero does no harm: its attacks do */
-const brushes = (foe: Enemy | null): boolean =>
-  foe !== null && foe === actingBody() && foe.state === kindOf(foe.type).rest;
+const brushes = (foe: Enemy | null): boolean => foe !== null && foe === actingBody() && foe.duel.tell === null;
 
 function readBlow(damage: number, fromX: number, foe: Enemy | null): FoeBlow {
   const shot = foe === null || foe !== actingBody();
-  return { damage, fromX, foe, shot, red: !shot && foe?.duel.tell === "red" };
+  return { damage, fromX, foe, shot, red: (actingTell() ?? foe?.duel.tell) === "red" };
 }
 
 function fall(): void {
@@ -38,7 +35,7 @@ function fall(): void {
 
 export function hurtHero(damage: number, fromX: number): void {
   const foe = foeBlowing(fromX);
-  if (strikeCrystal(damage) || strikeDecoy(damage, foe) || hero.state === "dead" || brushes(foe)) {
+  if (brushes(foe) || strikeCrystal(damage) || strikeDecoy(damage, foe) || hero.state === "dead") {
     return;
   }
   const outcome = meetBlow(readBlow(damage, fromX, foe));

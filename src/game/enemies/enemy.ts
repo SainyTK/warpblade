@@ -75,7 +75,6 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     airHits: 0,
     evadeCd: 0,
     stagger: 0,
-    armored: def.rank !== "minion",
     halt: 0,
     pinned: 0,
     blind: 0,

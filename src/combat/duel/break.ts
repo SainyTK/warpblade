@@ -1,5 +1,5 @@
 import { BREAK_BAR, BROKEN, ENERGY } from "../../constants/duel";
-import { bossBroken } from "../../game/bossFight";
+import { bossBroken, bossOpen } from "../../game/bossFight";
 import { cue } from "../../game/cue";
 import { enemyBox, enemyCenter } from "../../game/enemies/enemy";
 import { kindOf } from "../../game/enemies/kinds";
@@ -10,7 +10,7 @@ import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
 import { RAMPS, vfx } from "../../vfx";
 import { giveEnergy } from "../meters";
-import { roleOf } from "./roleOf";
+import { ownBreakBar, roleOf } from "./roleOf";
 import { breakBar } from "./state";
 
 const WORD_LIFT = 8;
@@ -48,7 +48,7 @@ export function breakFoe(e: Enemy, amount: number, stagger = 0): boolean {
   if (e.hp <= 0 || amount <= 0 || isBroken(e)) {
     return false;
   }
-  const max = breakBar(roleOf(e));
+  const max = breakBar(roleOf(e), ownBreakBar(e));
   if (max <= 0) {
     if (stagger > 0) {
       e.stagger = Math.max(e.stagger, stagger);
@@ -59,7 +59,7 @@ export function breakFoe(e: Enemy, amount: number, stagger = 0): boolean {
   if (duel.breakMax !== max) {
     Object.assign(duel, { breakMax: max, breakLeft: max });
   }
-  duel.breakLeft -= amount;
+  duel.breakLeft -= bossOpen(e) ? amount * BREAK_BAR.openShare : amount;
   duel.mending = 0;
   if (duel.breakLeft <= 0) {
     breakOpen(e);

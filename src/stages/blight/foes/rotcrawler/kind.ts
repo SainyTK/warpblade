@@ -10,6 +10,7 @@ export const rotcrawler: EnemyKind = {
   box: (e) => (rolling(e) ? [e.x - 7, e.y - 14, e.x + 7, e.y] : [e.x - 11, e.y - 14, e.x + 12, e.y]),
   center: (e) => [e.x, e.y - 7],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.6),
   rift: { height: 12, y: () => GROUND, riftY: () => GROUND - 10 },
   update: updateRotcrawler,

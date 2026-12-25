@@ -10,6 +10,7 @@ export const hyphamancer: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 8, e.y - 38, e.x + 11, e.y] : [e.x - 11, e.y - 38, e.x + 8, e.y]),
   center: (e) => [e.x + e.face * 2, e.y - 20],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.9, 1.5),
   rift: { height: 22, y: () => GROUND, riftY: () => GROUND - 19 },
   update: updateHyphamancer,
