@@ -1,8 +1,10 @@
 import { DEPTH, PLATE_FW } from "../../../constants/depth";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
 import { LAYER } from "../../../scene/plate";
+import { hex } from "../../../utils/color";
 import { paintBridge } from "./bridge";
 import { paintCloudSea, paintFarBank } from "./cloudSea";
+import { paintSkywayFront } from "./front";
 import { FAR_ISLANDS, NEAR_ISLANDS, paintIslands } from "./islands";
 import { SKYWAY_PALETTE } from "./palette";
 import { newPicture, SKY_ROWS } from "./picture";
@@ -38,6 +40,8 @@ export const skywayScene: SceneDef = {
     });
   },
   near: paintCloudSea,
+  front: paintSkywayFront,
+  danger: { color: hex("#b07ae8"), most: 0.5 },
   live(depth, t) {
     if (depth === DEPTH.sky) headLightning(t);
     if (depth === DEPTH.near) seaLightning(t);

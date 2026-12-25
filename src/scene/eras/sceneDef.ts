@@ -1,6 +1,7 @@
 import type { Depth } from "../../constants/depth";
 import type { Color, Ramp } from "../../types/color";
 import type { Rng } from "../../utils/rng";
+import type { DangerTint } from "../danger";
 import type { PlatePaint } from "../platePaint";
 import type { Tower } from "../towerPlaces";
 
@@ -60,6 +61,8 @@ export interface SceneDef {
    * The paint knows which layer each pixel belongs to, so detail can go only on the sky, the towers or the floor.
    */
   detail?(paint: PlatePaint, stream: Stream, k: number): void;
+  /** the hue the whole picture leans toward as the boss comes near */
+  danger?: DangerTint;
   /** the towers of the mid layer, when the scene stands its own in place of the ruins */
   towers?: readonly Tower[];
   /** static: the layer between the towers and the floor, painted alone on a clear sheet */

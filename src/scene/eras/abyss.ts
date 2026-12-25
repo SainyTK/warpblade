@@ -1,10 +1,15 @@
 import { DEPTH } from "../../constants/depth";
 import { hex, mix } from "../../utils/color";
+import { drawFogBank, type FogBank } from "../fog";
+import { scrollOf } from "../world";
 import { drawAsh } from "./abyss/ash";
 import { drawChunks } from "./abyss/chunks";
+import { EMBER_GLOW } from "./abyss/colors";
 import { drawEclipseLight } from "./abyss/eclipse";
 import { drawVoidFlames } from "./abyss/flames";
+import { paintCitadelFront, paintCitadelNear } from "./abyss/near";
 import { drawTearLight, paintAbyss } from "./abyss/paintAbyss";
+import { TOWERS } from "./abyss/towers";
 import { drawVeinLight } from "./abyss/veins";
 import type { SceneDef, ScenePalette } from "./sceneDef";
 
@@ -44,8 +49,8 @@ const P0_P1: Record<Exclude<keyof ScenePalette, "sky">, Pair> = {
   ironEdge: ["#0a060e", "#080409"],
   mist: ["#6a2a54", "#7a2040"],
 };
-const SKY0 = ["#0b0611", "#0f0815", "#150a1b", "#1d0c21", "#280e25", "#361228"];
-const SKY1 = ["#050308", "#07040a", "#0a050e", "#100612", "#190816", "#260a1a"];
+const SKY0 = ["#0b0611", "#110818", "#1c0b22", "#2e0f2c", "#481636", "#6a1e3e"];
+const SKY1 = ["#070309", "#0d050d", "#1a0712", "#300a18", "#541020", "#861c2a"];
 
 let cached: { k: number; p: ScenePalette } | null = null;
 /** the palette at k, kept while k stays the same since the mist asks for it every frame */
@@ -58,6 +63,8 @@ function paletteAt(k: number): ScenePalette {
   return cached.p;
 }
 
+const EMBER_HAZE: FogBank = { y: 140, deep: 18, count: 6, strength: 0.3, drift: 3 };
+
 export const abyss: SceneDef = {
   palette: paletteAt,
   stars: (k) => Math.round(28 - k * 20),
@@ -65,6 +72,10 @@ export const abyss: SceneDef = {
   braziers: 0,
   mist: 0.7,
   detail: (paint, _r, k) => paintAbyss(paint, paletteAt(k), k),
+  towers: TOWERS,
+  danger: { color: hex("#ff5a4a"), most: 0.35 },
+  near: (sheet, k) => paintCitadelNear(sheet, paletteAt(k), k),
+  front: (sheet, k) => paintCitadelFront(sheet, paletteAt(k)),
   live(depth, t, k) {
     if (depth === DEPTH.sky) {
       drawEclipseLight(t, k);
@@ -72,6 +83,7 @@ export const abyss: SceneDef = {
     } else if (depth === DEPTH.mid) {
       drawChunks(t);
       drawVeinLight(t, k);
+      drawFogBank(EMBER_HAZE, mix(EMBER_GLOW, paletteAt(k).mist, 0.4), scrollOf(DEPTH.mid), t);
     }
   },
   ambient(t, _k, arena) {

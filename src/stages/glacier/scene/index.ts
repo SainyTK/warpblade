@@ -1,11 +1,13 @@
 import { DEPTH } from "../../../constants/depth";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
+import { hex } from "../../../utils/color";
 import { paintCave } from "./cave";
 import { paintFloor } from "./floor";
+import { paintGlacierFront } from "./front";
 import { drawCaveLight } from "./light";
 import { glacierPalette } from "./palette";
 import { drawSnow } from "./snow";
-import { paintIcicleFront, paintStrata } from "./strata";
+import { paintStrata } from "./strata";
 
 export const glacierScene: SceneDef = {
   palette: glacierPalette,
@@ -21,7 +23,8 @@ export const glacierScene: SceneDef = {
   near(sheet, k) {
     paintStrata(sheet, glacierPalette(k));
   },
-  front: paintIcicleFront,
+  front: paintGlacierFront,
+  danger: { color: hex("#a890ff"), most: 0.45 },
   live: drawCaveLight,
   weather: drawSnow,
 };

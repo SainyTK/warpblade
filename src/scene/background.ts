@@ -2,6 +2,7 @@ import { DEPTH, type Depth, PLATE_N, PLATE_W } from "../constants/depth";
 import { BRAZIERS, GROUND, H, PLATFORMS } from "../constants/stage";
 import { mix } from "../utils/color";
 import { Rng } from "../utils/rng";
+import { tintForDanger } from "./danger";
 import { paletteAt, type SceneDef, type ScenePalette, starsAt } from "./eras/sceneDef";
 import { DECORATED, developPlate, LAYER } from "./plate";
 import { PlatePaint } from "./platePaint";
@@ -134,5 +135,6 @@ export function buildBackground(
   painted((i) => (layers[i] |= DECORATED));
   const plate = developPlate(bg, layers, P);
   def.detail?.(new PlatePaint(plate, layers, arena, upTo), (part) => new Rng(SEEDS.detail + part * PART_STRIDE), k);
+  if (def.danger && k > 0) tintForDanger(plate, def.danger, k);
   return { plate, layers };
 }

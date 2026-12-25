@@ -414,15 +414,6 @@ const TONE = Uint8Array.from({ length: TONE_SIZE }, (_, l) =>
 const toned = (l: number): number => TONE[l >= TONE_SIZE ? TONE_SIZE - 1 : l | 0];
 /** light may tint a pixel as bright as it likes but never lift its darkest channel past this, so no glow bleaches a body to white */
 const BLEACH_FLOOR = 180;
-const toned3 = { r: 0, g: 0, b: 0 };
-/** a sum of light toned by its brightest channel, so stacked coloured light keeps its hue instead of clipping to white */
-function toneLight(r: number, g: number, b: number): void {
-  const most = r > g ? (r > b ? r : b) : g > b ? g : b;
-  const k = most > TONE_KNEE ? toned(most) / most : 1;
-  toned3.r = r * k;
-  toned3.g = g * k;
-  toned3.b = b * k;
-}
 /** the share of light (lr, lg, lb) a pixel (r, g, b) takes so at least one channel stays at or under the bleach floor */
 function unbleached(r: number, g: number, b: number, lr: number, lg: number, lb: number): number {
   if (r + lr <= BLEACH_FLOOR || g + lg <= BLEACH_FLOOR || b + lb <= BLEACH_FLOOR) return 1;
@@ -432,51 +423,52 @@ function unbleached(r: number, g: number, b: number, lr: number, lg: number, lb:
   const k = kr > kg ? (kr > kb ? kr : kb) : kg > kb ? kg : kb;
   return k > 0 ? k : 0;
 }
-const byte = (v: number): number => (v >= 255 ? 255 : v);
+const opaque = (c: number): number => 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff);
+const flashed = { r: 0, g: 0, b: 0 };
+/** one color pixel under toned light (lr, lg, lb) and the frame's flash, as an ABGR word */
+function litPixel(c: number, lr: number, lg: number, lb: number): number {
+  const cr0 = (c >> 16) & 0xff;
+  const cg0 = (c >> 8) & 0xff;
+  const cb0 = c & 0xff;
+  const k = unbleached(cr0, cg0, cb0, lr, lg, lb);
+  const r = (cr0 + lr * k + flashed.r) | 0;
+  const g = (cg0 + lg * k + flashed.g) | 0;
+  const b = (cb0 + lb * k + flashed.b) | 0;
+  return 0xff000000 | ((b > 255 ? 255 : b) << 16) | ((g > 255 ? 255 : g) << 8) | (r > 255 ? 255 : r);
+}
+function copyDarkRows(out32: Uint32Array, ly: number): void {
+  for (let i = ly * RES * FW, end = i + RES * FW; i < end; i++) out32[i] = opaque(color[i]);
+}
 /** color plus light into RGBA bytes, with an optional flat cold flash; rows and pixels without light skip the sums */
 export function composite(out: Uint8ClampedArray, flash: number): void {
   // little endian RGBA bytes read as one word are ABGR
   const out32 = new Uint32Array(out.buffer, out.byteOffset, FN);
-  const fr = flash * 0.7;
-  const fg = flash * 0.75;
-  for (let iy = 0; iy < FH; iy++) {
-    const ly = (iy / RES) | 0;
-    const lit = flash > 0 || (ly >= litRows.top && ly <= litRows.bottom);
-    const row = iy * FW;
-    if (!lit) {
-      for (let i = row, end = row + FW; i < end; i++) {
-        const c = color[i];
-        out32[i] = 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff);
-      }
+  flashed.r = toned(flash * 0.7);
+  flashed.g = toned(flash * 0.75);
+  flashed.b = toned(flash);
+  for (let ly = 0; ly < H; ly++) {
+    if (flash <= 0 && (ly < litRows.top || ly > litRows.bottom)) {
+      copyDarkRows(out32, ly);
       continue;
     }
-    for (let lx = 0, li = ly * W, i = row; lx < W; lx++, li++) {
-      const sum = lightR[li] + lightG[li] + lightB[li] + flash;
-      if (sum < 1) {
-        for (let u = 0; u < RES; u++, i++) {
-          const c = color[i];
-          out32[i] = 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff);
+    const first = ly * RES * FW;
+    for (let lx = 0, li = ly * W; lx < W; lx++, li++) {
+      let lr = lightR[li];
+      let lg = lightG[li];
+      let lb = lightB[li];
+      const lit = lr + lg + lb + flash >= 1;
+      if (lit) {
+        const most = lr > lg ? (lr > lb ? lr : lb) : lg > lb ? lg : lb;
+        if (most > TONE_KNEE) {
+          // toned by the brightest channel, so stacked coloured light keeps its hue instead of clipping to white
+          const share = toned(most) / most;
+          lr *= share;
+          lg *= share;
+          lb *= share;
         }
-        continue;
       }
-      toneLight(lightR[li], lightG[li], lightB[li]);
-      const lr = toned3.r;
-      const lg = toned3.g;
-      const lb = toned3.b;
-      const flr = toned(fr);
-      const flg = toned(fg);
-      const flb = toned(flash);
-      for (let u = 0; u < RES; u++, i++) {
-        const c = color[i];
-        const cr0 = (c >> 16) & 0xff;
-        const cg0 = (c >> 8) & 0xff;
-        const cb0 = c & 0xff;
-        const k = unbleached(cr0, cg0, cb0, lr, lg, lb);
-        const r = byte((cr0 + lr * k + flr) | 0);
-        const g = byte((cg0 + lg * k + flg) | 0);
-        const b = byte((cb0 + lb * k + flb) | 0);
-        out32[i] = 0xff000000 | (b << 16) | (g << 8) | r;
-      }
+      for (let v = 0, i = first + lx * RES; v < RES; v++, i += FW)
+        for (let u = i; u < i + RES; u++) out32[u] = lit ? litPixel(color[u], lr, lg, lb) : opaque(color[u]);
     }
   }
 }

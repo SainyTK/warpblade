@@ -2,11 +2,14 @@ import { DEPTH, PLATE_W } from "../../constants/depth";
 import { WORLD_COLORS as WC } from "../../constants/palette";
 import { MOON, W } from "../../constants/stage";
 import { bayerAt, fleck, glow, place, px } from "../../engine/frame";
-import { mix, ramp, scale } from "../../utils/color";
+import { hex, mix, ramp, scale } from "../../utils/color";
+import { drawFogBank, drawShafts, type FogBank, type Shaft } from "../fog";
 import { scrollOf } from "../world";
 import { paintFloor } from "./night/floor";
 import { drawMeteor, drawTwinkles } from "./night/life";
 import { paintMoon } from "./night/moon";
+import { paintGraveFront, paintGraveNear } from "./night/near";
+import { GRAVE_TOWERS } from "./night/ruins";
 import { type BrightStar, paintSky } from "./night/sky";
 import { paintTowers } from "./night/towers";
 import type { SceneDef, ScenePalette } from "./sceneDef";
@@ -98,6 +101,13 @@ const sky: { stars: BrightStar[] } = { stars: [] };
 /** the moon's wide glow is painted into the scene; this small one over it breathes a little */
 const MOON_GLOW = { radius: 34, strength: 0.2, swell: 0.03 };
 
+const BLOOD_LIGHT = hex("#ff5a6a");
+const MOON_SHAFTS: readonly Shaft[] = [
+  { x: 238, y: 54, lean: -0.7, reach: 100, wide: 14 },
+  { x: 262, y: 58, lean: 0.25, reach: 98, wide: 11 },
+];
+const GRAVE_FOG: FogBank = { y: 144, deep: 13, count: 6, strength: 0.3, drift: 3 };
+
 export const night: SceneDef = {
   palette: NIGHT_PALETTE,
   stars: 90,
@@ -111,9 +121,23 @@ export const night: SceneDef = {
     paintTowers(paint, stream(1), NIGHT_PALETTE);
     if (paint.upTo >= DEPTH.floor) paintFloor(paint);
   },
-  live(depth, t) {
+  towers: GRAVE_TOWERS,
+  danger: { color: hex("#e85a78"), most: 0.62 },
+  near: (sheet) => paintGraveNear(sheet, NIGHT_PALETTE),
+  front: (sheet) => paintGraveFront(sheet, NIGHT_PALETTE),
+  live(depth, t, k) {
+    if (depth === DEPTH.mid) {
+      drawShafts(MOON_SHAFTS, mix(WC.moonGlow, BLOOD_LIGHT, k), 0.1, t);
+      drawFogBank(GRAVE_FOG, mix(NIGHT_PALETTE.mist, BLOOD_LIGHT, k * 0.4), scrollOf(DEPTH.mid), t);
+    }
     if (depth !== DEPTH.sky) return;
-    glow(MOON.x, MOON.y, MOON_GLOW.radius, WC.moonGlow, MOON_GLOW.strength + Math.sin(t * 0.7) * MOON_GLOW.swell);
+    glow(
+      MOON.x,
+      MOON.y,
+      MOON_GLOW.radius,
+      mix(WC.moonGlow, BLOOD_LIGHT, k),
+      MOON_GLOW.strength + Math.sin(t * 0.7) * MOON_GLOW.swell,
+    );
     drawTwinkles(t, sky.stars);
     drawMeteor(t);
   },

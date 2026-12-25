@@ -4,7 +4,9 @@ import { BRAZIERS, MOON, W } from "../../constants/stage";
 import { glow, place, px } from "../../engine/frame";
 import { fxRng, particles } from "../../game/state";
 import { PK } from "../../types/particle";
-import { mix, WHITE } from "../../utils/color";
+import { hex, mix, WHITE } from "../../utils/color";
+import { drawFogBank, type FogBank } from "../fog";
+import { scrollOf } from "../world";
 import { drawFireflies, drawMoon } from "./night";
 import { paintMoon } from "./night/moon";
 import type { SceneDef } from "./sceneDef";
@@ -14,6 +16,7 @@ import { veilAt } from "./twilight/growth";
 import { type CrystalLight, paintGrowths } from "./twilight/growths";
 import { paintIslands } from "./twilight/islands";
 import { drawFlames, drawGrowthLight, drawIslandLight, drawMotes, drawVeilLight } from "./twilight/life";
+import { paintVeilFront, paintVeilNear } from "./twilight/near";
 import { twilightPalette } from "./twilight/palette";
 import { paintRunes } from "./twilight/runes";
 import { paintSky } from "./twilight/skyPlate";
@@ -27,6 +30,8 @@ const EMBERS = [0, 0.25, 0.5, 0.75, 1].map((k) => FLAME_NIGHT.map((c, i) => mix(
 const haloAt = (k: number) => mix(WC.moonHalo, MOON_HALO, k);
 /** the crystals painted on the plate now showing, for the frame's light */
 let crystalLights: readonly CrystalLight[] = [];
+
+const VEIL_FOG: FogBank = { y: 146, deep: 11, count: 5, strength: 0.26, drift: -3 };
 
 export const twilight: SceneDef = {
   palette: twilightPalette,
@@ -54,9 +59,15 @@ export const twilight: SceneDef = {
     paintRunes(paint, k, horizon);
     crystalLights = paintGrowths(paint, P, k);
   },
+  danger: { color: hex("#d878e8"), most: 0.25 },
+  near: (sheet, k) => paintVeilNear(sheet, twilightPalette(k), k),
+  front: (sheet, k) => paintVeilFront(sheet, twilightPalette(k)),
   live(depth, t, k) {
     if (depth === DEPTH.far) drawIslandLight(t, k);
-    if (depth === DEPTH.mid) drawGrowthLight(t, k, crystalLights);
+    if (depth === DEPTH.mid) {
+      drawGrowthLight(t, k, crystalLights);
+      drawFogBank(VEIL_FOG, mix(twilightPalette(k).mist, MOON_HALO, 0.5), scrollOf(DEPTH.mid), t);
+    }
     if (depth !== DEPTH.sky) return;
     glow(MOON.x, MOON.y, 60, mix(WC.moonGlow, MOON_HALO, k), 0.26);
     if (k >= PLANET_FROM) glow(PLANET_AT.x, PLANET_AT.y, 18, PLANET_LIGHT, 0.2 * k);

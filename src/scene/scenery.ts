@@ -71,8 +71,10 @@ export function onSceneChange(fn: () => void): void {
   listeners.push(fn);
 }
 
+const sameScene = (a: Mood, b: Mood): boolean => a.def === b.def && a.arena === b.arena;
+
 function show(mood: Mood, world: WorldLayers): void {
-  previous = current?.arena === mood.arena ? current : null;
+  previous = current && sameScene(current, mood) ? current : null;
   current = { ...mood, world };
   building = null;
   fade = previous ? 0 : 1;
@@ -92,8 +94,6 @@ function build(from: Building): void {
   const step = from.steps.next();
   if (step.done) show(from, step.value);
 }
-
-const sameScene = (a: Mood, b: Mood): boolean => a.def === b.def && a.arena === b.arena;
 
 function refresh(arena: boolean): void {
   const next = moodFor(sceneWave(), arena);

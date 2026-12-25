@@ -6,6 +6,7 @@ import { Rng } from "../../../utils/rng";
 import { ridgeTopAt } from "../../terrain";
 import { scrollOf } from "../../world";
 import { RAIN_COLORS as RC } from "./palette";
+import { MARSH_GAPS } from "./ruins";
 import { TOWER_EDGES } from "./towers";
 
 /**
@@ -14,7 +15,7 @@ import { TOWER_EDGES } from "./towers";
  */
 
 /** gaps between the towers where a far bolt can reach the ridge */
-const GAPS = [47, 84, 132, 186, 220, 272];
+const GAPS = MARSH_GAPS;
 const FLASH_LIFE = 0.6;
 const BOLT_LIFE = 0.24;
 

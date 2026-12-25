@@ -1,9 +1,11 @@
 import { DEPTH } from "../../../constants/depth";
 import { glow } from "../../../engine/frame";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
+import { hex } from "../../../utils/color";
 import { CLOCK } from "./clock";
 import { drawBubbles, drawMotes, drawPages, drawTendrils } from "./drift";
 import { paintFloor } from "./floor";
+import { paintArchiveFront, paintArchiveNear } from "./near";
 import { ARCHIVE_PALETTE, SCENE } from "./palette";
 import { drawCandles, paintStacks } from "./stacks";
 import { paintVault } from "./vault";
@@ -22,6 +24,9 @@ export const archiveScene: SceneDef = {
     if (paint.upTo >= DEPTH.mid && !paint.arena) paintStacks(paint);
     if (paint.upTo >= DEPTH.floor) paintFloor(paint);
   },
+  near: paintArchiveNear,
+  front: paintArchiveFront,
+  danger: { color: hex("#8f78e8"), most: 0.6 },
   live(depth, t, _k, arena) {
     if (depth === DEPTH.mid && !arena) drawCandles(t);
     if (depth !== DEPTH.sky) return;

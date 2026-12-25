@@ -4,12 +4,17 @@ import { BRAZIERS } from "../../constants/stage";
 import { glow, place } from "../../engine/frame";
 import { particles } from "../../game/state";
 import { PK } from "../../types/particle";
+import { hex } from "../../utils/color";
 import { lerp } from "../../utils/math";
 import { Rng } from "../../utils/rng";
+import { drawFogBank, type FogBank } from "../fog";
+import { scrollOf } from "../world";
 import { paintClouds, SUN } from "./rain/clouds";
 import { paintFloor } from "./rain/floor";
 import { drawBolt, drawTowerRims, drawWetFlash, lightningFlash } from "./rain/lightning";
+import { paintMarshFront, paintMarshNear } from "./rain/near";
 import { RAIN_COLORS as RC, rainPalette } from "./rain/palette";
+import { MARSH_TOWERS } from "./rain/ruins";
 import { drawRunoff } from "./rain/runoff";
 import { paintSlabs } from "./rain/slabs";
 import { paintTowers } from "./rain/towers";
@@ -22,6 +27,8 @@ import type { SceneDef } from "./sceneDef";
 const steam = new Rng(717);
 /** the braziers burn low in the wet */
 const BRAZIER_FIRE = 0.5;
+
+const MARSH_FOG: FogBank = { y: 138, deep: 14, count: 6, strength: 0.26, drift: 4 };
 
 export const rain: SceneDef = {
   palette: rainPalette,
@@ -39,8 +46,15 @@ export const rain: SceneDef = {
     paintFloor(paint, stream(2), paint.arena ? BRAZIER_FIRE : 0);
     if (paint.arena) paintSlabs(paint, stream(3), P, BRAZIER_FIRE);
   },
+  towers: MARSH_TOWERS,
+  danger: { color: hex("#8ab4a0"), most: 0.45 },
+  near: (sheet, k) => paintMarshNear(sheet, rainPalette(k)),
+  front: (sheet, k) => paintMarshFront(sheet, rainPalette(k)),
   live(depth, t, k) {
-    if (depth === DEPTH.mid) drawTowerRims(t, k);
+    if (depth === DEPTH.mid) {
+      drawTowerRims(t, k);
+      drawFogBank(MARSH_FOG, rainPalette(k).mist, scrollOf(DEPTH.mid), t);
+    }
     if (depth !== DEPTH.sky) return;
     if (k < 1) glow(SUN.x, SUN.y, 70, RC.sunGlow, 0.1 * (1 - k));
     drawBolt(t, k);

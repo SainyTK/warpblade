@@ -2,6 +2,7 @@ import { DEPTH, FOREGROUND, PLATE_FN, PLATE_FW, PLATE_N } from "../../constants/
 import { RES } from "../../constants/stage";
 import type { FrontStrip, Strip, WorldLayers } from "../../types/worldLayers";
 import { buildBackground } from "../background";
+import { tintForDanger } from "../danger";
 import type { SceneDef } from "../eras/sceneDef";
 import { PlatePaint } from "../platePaint";
 import { cutStrip, fullStrip, sheetStrip } from "./cut";
@@ -16,6 +17,7 @@ function nearStrip(def: SceneDef, k: number): Strip | null {
   if (!def.near) return null;
   const sheet = blankSheet();
   def.near(sheet, k);
+  if (def.danger && k > 0) tintForDanger(sheet.plate, def.danger, k);
   return sheetStrip(DEPTH.near, sheet.plate);
 }
 
