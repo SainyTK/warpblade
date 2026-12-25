@@ -51,7 +51,7 @@ export const EARTH_RELEASES: Readonly<Record<string, MoveDef>> = {
     time: 0.5,
     cancel: 0.32,
     frames: [
-      { at: 0, frame: "braceA", squash: [0.92, 1.06] },
+      { at: 0, frame: "stompA", squash: [0.92, 1.06] },
       { at: 0.04, frame: "stompB", squash: [1.22, 0.84] },
     ],
     hits: [{ at: 0.05, until: 0.1, box: [-6, -42, 46, 4], power: 2.2, breaks: 1, push: 80 }],
@@ -69,6 +69,7 @@ export const EARTH_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "rendA", squash: [0.94, 1.04] },
       { at: 0.08, frame: "rendB", squash: [0.9, 1.14] },
+      { at: 0.36, frame: "rendC", squash: [0.97, 1.03] },
     ],
     hits: [{ at: 0.09, until: 0.16, box: [-8, -62, 56, 4], power: 3, breaks: 2, launch: -220, push: 40 }],
     cues: [
@@ -85,6 +86,7 @@ export const EARTH_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "faultA", squash: [0.9, 1.12] },
       { at: 0.16, frame: "faultB", squash: [1.3, 0.76] },
+      { at: 0.52, frame: "faultC", squash: [0.95, 1.05] },
     ],
     motion: [{ at: 0.1, until: 0.18, vx: 120, settle: true }],
     hits: [{ at: 0.17, until: 0.22, box: [-8, -62, 68, 8], power: 5.5, breaks: 3, push: 140, weight: "crush" }],
@@ -104,7 +106,10 @@ export const EARTH_TOOLS: Readonly<Record<string, MoveDef>> = {
     cancel: 0.4,
     always: true,
     safe: [0, 0.24],
-    frames: [{ at: 0, frame: "roar", squash: [1.08, 0.94] }],
+    frames: [
+      { at: 0, frame: "roar", squash: [1.08, 0.94] },
+      { at: 0.14, frame: "roarB", squash: [1.12, 0.92] },
+    ],
     cues: [doAt(0.1, roarSlabs)],
   },
   heave: {

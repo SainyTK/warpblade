@@ -14,7 +14,7 @@ const POWER = 1.3;
 
 function erupt(x: number, floor: number): void {
   strikeAround(x, floor - 10, RADIUS, { power: POWER, breaks: 1, launch: -220 }, { kind: "burst", move: "burst" });
-  vfx({ kind: "book", book: "pillar", x, y: floor - 12, ramp: formRamp(), size: 44, life: 0.26 });
+  vfx({ kind: "book", book: "pillar", x, y: floor - 12, ramp: formRamp(), size: 24, life: 0.18 });
   dust(x, floor, 5);
 }
 

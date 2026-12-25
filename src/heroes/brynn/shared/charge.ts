@@ -2,6 +2,7 @@ import { buttonHeld, formRamp, heldDirection, own, start } from "../../../combat
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { vfx } from "../../../vfx";
+import { markTiers } from "./tierMarks";
 
 const CHEST = 18;
 const NONE = -1;
@@ -121,6 +122,7 @@ export function tickCharge(plan: ChargePlan, dt: number): void {
   if (state.chargeT < 0) {
     return;
   }
+  markTiers(state.tier, dt);
   if (!charging(plan)) {
     if (!lifting()) {
       state.chargeT = NONE;

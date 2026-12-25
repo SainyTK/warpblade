@@ -33,5 +33,5 @@ export function spendFury(): boolean {
 
 export const furyGauge = (): GaugeView => {
   const { fury } = own<FuryState>();
-  return { kind: "bar", label: "FURY", value: fury, max: FURY.full, mark: FURY.roar, lit: fury >= FURY.roar };
+  return { kind: "bar", label: "FURY", value: fury, max: FURY.full, marks: [FURY.roar], lit: fury >= FURY.roar };
 };

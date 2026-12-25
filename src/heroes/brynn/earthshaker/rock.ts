@@ -6,7 +6,7 @@ import type { Enemy } from "../../../types/enemy";
 import type { Box } from "../../../types/world";
 import { sheetId } from "../../../utils/forms";
 import { vfx } from "../../../vfx";
-import { raiseSlab, type Slab, slabsIn } from "./slabs";
+import { raiseSlab, SLAB_SCALE, type Slab, slabsIn } from "./slabs";
 
 const ROCK = { reach: 90, height: 54, power: 2.2, breaks: 2, push: 170, launch: -170 } as const;
 const ROLL = { speed: 380, reach: 160, half: 9, power: 2.6, breaks: 2, push: 200 } as const;
@@ -119,6 +119,8 @@ export function hurlSlab(slab: Slab, face: number): void {
         y: rolling.y - 14,
         face,
         angle: -age * SPIN * face,
+        scaleX: SLAB_SCALE,
+        scaleY: SLAB_SCALE,
         layer: "front",
         rim: formRamp()[1],
       },

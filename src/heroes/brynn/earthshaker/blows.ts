@@ -11,9 +11,9 @@ import { hurlSlab, smashSlab } from "./rock";
 import { raiseSlab, slabsIn, standingSlabs } from "./slabs";
 
 const WAVES = [
-  { reach: 70, size: 22, power: 1.2, slab: false },
-  { reach: 120, size: 30, power: 1.5, slab: true },
-  { reach: 180, size: 40, power: 2, slab: true },
+  { reach: 70, size: 12, power: 1.2, slab: false },
+  { reach: 120, size: 16, power: 1.5, slab: true },
+  { reach: 180, size: 20, power: 2, slab: true },
 ] as const;
 const TRUE_REACH = 1.3;
 const HEART_GAP = 26;
@@ -127,7 +127,7 @@ export function fault(run: MoveRun): void {
       move: "fault",
     },
   );
-  vfx({ kind: "book", book: "groundWave", x, y: hero.y, ramp, size: clean ? 180 : 120, life: 0.4 });
+  vfx({ kind: "book", book: "groundWave", x, y: hero.y, ramp, size: clean ? 140 : 100, life: 0.34 });
   vfx({
     kind: "sparks",
     x,

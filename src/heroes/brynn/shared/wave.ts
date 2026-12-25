@@ -58,7 +58,7 @@ export function sendWave(wave: WaveSpec): void {
       if (gone - spiked >= SPIKE_EVERY) {
         spiked = gone;
         const grow = 0.7 + (0.5 * gone) / wave.reach;
-        vfx({ kind: "book", book: "pillar", x, y: wave.y - 6, ramp: formRamp(), size: wave.size * grow, life: 0.24 });
+        vfx({ kind: "book", book: "pillar", x, y: wave.y - 6, ramp: formRamp(), size: wave.size * grow, life: 0.16 });
       }
       const over = gone >= wave.reach || offFloor(x, wave.y);
       if (over) {

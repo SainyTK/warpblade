@@ -49,6 +49,7 @@ export const BASE_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "chargeA", squash: [0.92, 1.06] },
       { at: 0.04, frame: "upcutB", squash: [0.86, 1.18] },
+      { at: 0.3, frame: "riseC", squash: [1.04, 0.97] },
     ],
     hits: [{ at: 0.05, until: 0.12, box: [-10, -86, 50, 4], power: 2.4, breaks: 1, launch: -320, push: 30 }],
     cues: [slashAt(0.03, { radius: 56, from: -80, to: 120, width: 22 }), dustAt(0.05, 5, 10)],
@@ -61,6 +62,7 @@ export const BASE_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "sweepA", squash: [0.94, 1.04] },
       { at: 0.08, frame: "sweepB", squash: [1.22, 0.88] },
+      { at: 0.38, frame: "sweepC", squash: [0.97, 1.03] },
     ],
     hits: [{ at: 0.09, until: 0.18, box: [-64, -46, 68, 4], power: 3.3, breaks: 2, push: 200, around: true }],
     cues: [slashAt(0.07, { radius: 68, from: 200, to: -160, width: 24, squash: 0.4, life: 0.26 }), dustAt(0.1, 8)],
@@ -73,6 +75,7 @@ export const BASE_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "smashA", squash: [0.9, 1.12] },
       { at: 0.16, frame: "smashB", squash: [1.3, 0.76] },
+      { at: 0.52, frame: "smashC", squash: [0.96, 1.04] },
     ],
     motion: [{ at: 0.1, until: 0.18, vx: 140, settle: true }],
     hits: [
@@ -90,7 +93,10 @@ export const BASE_TOOLS: Readonly<Record<string, MoveDef>> = {
     cancel: 0.4,
     always: true,
     safe: [0, 0.24],
-    frames: [{ at: 0, frame: "roar", squash: [1.08, 0.94] }],
+    frames: [
+      { at: 0, frame: "roar", squash: [1.08, 0.94] },
+      { at: 0.14, frame: "roarB", squash: [1.12, 0.92] },
+    ],
     cues: [doAt(0.1, roarBlast)],
   },
   quake: {
@@ -102,6 +108,7 @@ export const BASE_TOOLS: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "quakeA", squash: [0.9, 1.1] },
       { at: 0.22, frame: "quakeB", squash: [1.26, 0.8] },
+      { at: 0.48, frame: "quakeC", squash: [0.96, 1.04] },
     ],
     motion: [
       { at: 0, until: 0.12, vy: -150 },

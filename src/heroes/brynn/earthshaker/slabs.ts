@@ -16,6 +16,7 @@ const TALL = 72;
 const FEET = 6;
 const WARD = 20;
 const RISE_SECONDS = 0.1;
+export const SLAB_SCALE = 0.6;
 const LIFE = 6;
 const MOST = 3;
 const RISE = { power: 1, breaks: 1, launch: -260 } as const;
@@ -79,7 +80,8 @@ function slabView(slab: Slab, age: number): SpriteView {
     x: slab.x,
     y: slab.y - (HEIGHT / 2) * risen,
     face: 1,
-    scaleY: risen,
+    scaleX: SLAB_SCALE,
+    scaleY: SLAB_SCALE * risen,
     layer: "back",
     alpha: left < 1 ? 0.5 + left * 0.5 : 1,
   };
@@ -125,7 +127,7 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
   raiseWard(ward);
   state.slabs = [...state.slabs, slab];
   strike([x - HALF - 4, y - (tall ? TALL : HEIGHT), x + HALF + 4, y], RISE, { kind: "core", move: "slab" });
-  vfx({ kind: "book", book: "pillar", x, y: y - 10, ramp: formRamp(), size: tall ? 56 : 40, life: 0.22 });
+  vfx({ kind: "book", book: "pillar", x, y: y - 10, ramp: formRamp(), size: tall ? 30 : 22, life: 0.16 });
   dust(x, y, 6);
   sfx.block();
   return addObject(slab);

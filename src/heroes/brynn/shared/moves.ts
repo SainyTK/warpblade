@@ -24,6 +24,7 @@ export const BRYNN_SHARED: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "tackleA", squash: [0.9, 1.08] },
       { at: 0.1, frame: "tackleB", squash: [1.22, 0.86] },
+      { at: 0.3, frame: "tackleC", squash: [0.96, 1.03] },
     ],
     motion: [{ at: 0.08, until: 0.28, vx: 330, settle: true }],
     hits: [{ at: 0.1, until: 0.26, ...TACKLE_HIT, power: 1.8, breaks: 2 }],
@@ -38,6 +39,7 @@ export const BRYNN_SHARED: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "tackleA", squash: [0.9, 1.08] },
       { at: 0.1, frame: "tackleB", squash: [1.24, 0.84] },
+      { at: 0.42, frame: "tackleC", squash: [0.96, 1.03] },
     ],
     motion: [{ at: 0.08, until: 0.4, vx: 380, settle: true }],
     hits: [{ at: 0.1, until: 0.38, ...TACKLE_HIT, power: 1.8, breaks: 2 }],
@@ -103,6 +105,7 @@ export const BRYNN_SHARED: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "executeA", squash: [0.9, 1.12] },
       { at: 0.26, frame: "executeB", squash: [1.3, 0.78] },
+      { at: 0.5, frame: "executeC", squash: [0.97, 1.03] },
     ],
     motion: [{ at: 0.22, until: 0.32, vx: 140, settle: true }],
     cues: [

@@ -1,0 +1,15 @@
+{
+  "intro": "follow-through and recovery poses after heavy greatsword blows in a hand-drawn arcade fighting game, the enormous greatsword always fully visible, every pose clearly different",
+  "poses": [
+    ["tackleC", "skidding to a stop after a shoulder tackle: leaning back, front heel digging into the floor, steel shoulder plate still forward, the greatsword trailing behind her in the right hand"],
+    ["riseC", "landing back down after a rising cut: knees bent, the greatsword coming back down over her right shoulder, eyes up"],
+    ["sweepC", "recovering from a full spin: feet crossed mid-step, the greatsword swinging back to her side, sash and hair settling around her"],
+    ["smashC", "hauling the greatsword back up out of the floor after a colossal blow: legs wide, leaning back, both hands pulling the blade up, its tip still in the ground"],
+    ["quakeC", "rising from one knee, pulling the greatsword up out of the cracked floor with both hands, head lifting"],
+    ["burstC", "standing tall after a world-splitting blow: the greatsword lifted onto her shoulder, looking over the destruction with a fierce grin"],
+    ["executeC", "after the finishing blow: straightening up, the greatsword planted point down beside her, one hand on the hilt, shoulders heaving"],
+    ["roarB", "arms flung wide open to both sides after a roar, legs planted, chin up, the greatsword held out to the side in her right hand, hair and sash blown back"]
+  ],
+  "refs": ["brynn/base/key"],
+  "grounded": ["tackleC", "riseC", "sweepC", "smashC", "quakeC", "burstC", "executeC", "roarB"]
+}

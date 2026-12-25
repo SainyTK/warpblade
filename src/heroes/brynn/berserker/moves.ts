@@ -5,6 +5,7 @@ import { bloodRoar, redWorld } from "./rites";
 
 const BLOOD_CRAWL = 0.5;
 const WHIRL_EVERY = 0.12;
+const WHIRL_FRAMES = ["whirlA", "whirlB", "whirlC"] as const;
 
 const whirlHit = (from: number, until: number): HitSpec => ({
   at: from,
@@ -19,9 +20,9 @@ const whirlHit = (from: number, until: number): HitSpec => ({
 
 const whirlMove = (spins: number): MoveDef => {
   const turn = 0.24;
-  const frames = Array.from({ length: spins * 2 }, (_, i) => ({
-    at: 0.04 + i * (turn / 2),
-    frame: i % 2 === 0 ? "whirlA" : "whirlB",
+  const frames = Array.from({ length: spins * 3 }, (_, i) => ({
+    at: 0.04 + i * (turn / 3),
+    frame: WHIRL_FRAMES[i % 3],
     squash: [1.12, 0.9] as const,
   }));
   const end = 0.08 + spins * turn;
@@ -84,6 +85,7 @@ export const BLOOD_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "crouchA", squash: [0.92, 1.06] },
       { at: 0.03, frame: "ripB", squash: [0.86, 1.18] },
+      { at: 0.24, frame: "ripC", squash: [1.04, 0.97] },
     ],
     hits: [{ at: 0.04, until: 0.1, box: [-8, -82, 46, 4], power: 2.5, breaks: 1, launch: -300, push: 30 }],
     cues: [slashAt(0.02, { radius: 52, from: -90, to: 120, width: 20 })],
@@ -96,6 +98,7 @@ export const BLOOD_RELEASES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "maulA", squash: [0.9, 1.1] },
       { at: 0.08, frame: "maulB", squash: [1.26, 0.8] },
+      { at: 0.34, frame: "maulC", squash: [0.96, 1.04] },
     ],
     motion: [{ at: 0.04, until: 0.12, vx: 180, settle: true }],
     hits: [{ at: 0.09, until: 0.14, box: [-6, -58, 60, 6], power: 4.6, breaks: 3, push: 130, weight: "crush" }],
@@ -120,6 +123,7 @@ export const BLOOD_TOOLS: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "lungeA", squash: [0.9, 1.06] },
       { at: 0.05, frame: "lungeB", squash: [1.24, 0.84] },
+      { at: 0.22, frame: "lungeC", squash: [0.96, 1.04] },
     ],
     motion: [{ at: 0, until: 0.2, vx: 400, settle: true }],
     hits: [{ at: 0.05, until: 0.16, box: [-4, -38, 40, 2], power: 0.9, push: 60 }],
@@ -135,6 +139,7 @@ export const BLOOD_TOOLS: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "lungeA", squash: [0.9, 1.06] },
       { at: 0.05, frame: "lungeB", squash: [1.28, 0.82] },
+      { at: 0.26, frame: "lungeC", squash: [0.96, 1.04] },
     ],
     motion: [{ at: 0, until: 0.24, vx: 520, settle: true }],
     hits: [{ at: 0.05, until: 0.2, box: [-4, -38, 40, 2], power: 0.9, push: 60 }],

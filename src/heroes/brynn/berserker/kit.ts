@@ -244,7 +244,7 @@ export const BLOOD_BERSERKER: HeroKit = {
     label: "FRENZY",
     value: Math.round(missing() * 100),
     max: 100,
-    mark: 50,
+    marks: [50],
     lit: roaring() || reddened(),
   }),
 };

@@ -25,7 +25,7 @@ export function earthbreak(run: MoveRun): void {
     { power: SHOCK.power, breaks: 1, launch: -280, push: 90 },
     { kind: "heavy", move: "smash" },
   );
-  vfx({ kind: "book", book: "groundWave", x, y: hero.y, ramp, size: clean ? 190 : 130, life: 0.4 });
+  vfx({ kind: "book", book: "groundWave", x, y: hero.y, ramp, size: clean ? 150 : 110, life: 0.34 });
   vfx({ kind: "book", book: "smash", x, y: hero.y - 8, ramp, size: clean ? 110 : 80, life: 0.3, face: hero.face });
   vfx({
     kind: "sparks",
@@ -64,6 +64,6 @@ export function quakeWave(): void {
     reach: QUAKE.reach,
     blow: { power: QUAKE.power, breaks: 1, launch: -240 },
     options: { kind: "skill", move: "quake" },
-    size: 30,
+    size: 16,
   });
 }

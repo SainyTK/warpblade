@@ -1,0 +1,49 @@
+{
+  "intro": "brutal saw-sword blows in a hand-drawn arcade fighting game, the jagged blood-red saw-tooth greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "maulA",
+      "the top of a mauling overhead blow: leaping forward a little, the saw-tooth greatsword raised high behind her head in both hands, mouth open in a howl"
+    ],
+    [
+      "maulB",
+      "the mauling blow has landed: very deep crouch, the saw-tooth greatsword driven down into the floor in front of her, both arms straight, fur mantle thrown up"
+    ],
+    [
+      "maulC",
+      "wrenching the saw-tooth greatsword back out of the floor: leaning back, one foot on the floor pushing, both hands pulling the blade up"
+    ],
+    [
+      "whirlA",
+      "spinning like a whirlwind, seen from behind in back three-quarter view, the saw-tooth greatsword held level out at arm's length, fur mantle and hair flaring in a circle"
+    ],
+    [
+      "whirlB",
+      "spinning, facing right, the saw-tooth greatsword swung level all the way out in front at waist height, body leaning into the spin, hair whipping around"
+    ],
+    [
+      "whirlC",
+      "spinning, side-on with her back half turned, the saw-tooth greatsword sweeping level behind her, one foot lifted off the floor, war skirt flaring"
+    ],
+    [
+      "tackleA",
+      "bracing for a shoulder charge: crouched side-on, her furred shoulder pointed ahead, the saw-tooth greatsword held low behind her in the right hand"
+    ],
+    [
+      "tackleB",
+      "a goring shoulder charge at full drive: body thrown forward almost level, shoulder leading, back leg straight, the saw-tooth greatsword dragged behind her, hair streaming"
+    ]
+  ],
+  "refs": [
+    "brynn/berserker/key"
+  ],
+  "grounded": [
+    "maulB",
+    "maulC",
+    "whirlA",
+    "whirlB",
+    "whirlC",
+    "tackleA",
+    "tackleB"
+  ]
+}

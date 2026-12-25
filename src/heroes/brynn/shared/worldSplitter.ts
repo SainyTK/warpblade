@@ -51,6 +51,7 @@ export const worldSplitterCues = (after?: () => void): readonly MoveCue[] => [
 export const WORLD_SPLITTER_FRAMES = [
   { at: 0, frame: "burstA", squash: [0.9, 1.12] },
   { at: SPLIT_AT, frame: "burstB", squash: [1.3, 0.76] },
+  { at: 1.04, frame: "burstC", squash: [0.96, 1.04] },
 ] as const;
 
 export const WORLD_SPLITTER_MOTION = [
