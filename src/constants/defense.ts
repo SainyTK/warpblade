@@ -29,15 +29,15 @@ export const FOES_PER_HUNDREDTH: Anchors = [
 
 export const ALIVE_CAP_BY_SHARE: Anchors = [
   [0, 14],
-  [0.45, 19],
-  [1, 23],
+  [0.45, 23],
+  [1, 30],
 ];
 
 export const THIN_FIELD_BY_SHARE: Anchors = [
   [0, 12],
-  [0.2, 14],
-  [0.45, 17],
-  [1, 20],
+  [0.2, 16],
+  [0.45, 20],
+  [1, 26],
 ];
 
 export const THIN_FIELD_HASTE = 5;
@@ -88,7 +88,7 @@ export const SURGING_SIDE_SHARE = 0.6;
 /** while a mini boss or the boss stands, packs come at this share of the clock's rate */
 export const BIG_FIGHT_PACE = 0.3;
 
-export const BIG_FIGHT_ALIVE_CAP = 7;
+export const BIG_FIGHT_ALIVE_CAP = 9;
 
 export const SIDE_WARNING_SECONDS = 4;
 
@@ -139,7 +139,7 @@ export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as co
 export const MARCH = { from: 34, ease: 20, closing: 110, speed: 230, fullAt: 180, slowest: 18, most: 8 } as const;
 
 export const CRYSTAL = {
-  hp: 325,
+  hp: 370,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.28,
   strikeMost: 7.5,
