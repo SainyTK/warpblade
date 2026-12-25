@@ -126,7 +126,7 @@ export const QUICKDRAW_CORE: Readonly<Record<string, MoveDef>> = {
     always: true,
     safe: [0, 0.4],
     frames: [{ at: 0, frame: "stillA", squash: [0.96, 1.04] }],
-    cues: [doAt(0, beginStillness)],
+    cues: [doAt(0, () => beginStillness())],
   },
   stillCut: {
     name: "Stillness",

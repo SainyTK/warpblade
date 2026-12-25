@@ -28,10 +28,10 @@ export const freshStill = (): StillState => ({ still: null });
 
 export const stilled = (): boolean => own<StillState>().still !== null;
 
-export function beginStillness(): void {
-  own<StillState>().still = { left: SECONDS, cuts: [] };
+export function beginStillness(more = 0): void {
+  own<StillState>().still = { left: SECONDS + more, cuts: [] };
   const ramp = formRamp();
-  vfx({ kind: "hush", life: SECONDS + 0.6, amount: 0.8 });
+  vfx({ kind: "hush", life: SECONDS + more + 0.6, amount: 0.8 });
   vfx({ kind: "speedLines", x: hero.x, y: hero.y - CHEST, life: 0.3, color: ramp[1] });
   vfx({ kind: "punch", x: hero.x, y: hero.y - CHEST, zoom: 0.1, life: 0.5 });
   sfx.ultimate(3);

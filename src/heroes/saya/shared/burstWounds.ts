@@ -12,13 +12,15 @@ export interface WoundBurst {
   breaks: number;
   move: string;
   picture(x: number, y: number, count: number): void;
-  /** after a foe's wounds burst, while it still stands or as it falls */
-  after?(foe: Enemy, count: number): void;
+  /** after a foe's wounds burst; `due` is every foe this sheathe set off */
+  after?(foe: Enemy, count: number, due: ReadonlySet<Enemy>): void;
 }
 
-/** every open wound in the world bursts, the nearest first; wounds opened meanwhile wait for the next sheathe */
-export function burstWounds(burst: WoundBurst): number {
-  const due = wounded(hero.x).map((foe) => ({ foe, count: closeWounds(foe) }));
+/** every open wound bursts, the nearest first, or only one foe's; wounds opened meanwhile wait for the next sheathe */
+export function burstWounds(burst: WoundBurst, only?: Enemy): number {
+  const foes = only ? [only] : wounded(hero.x);
+  const due = foes.map((foe) => ({ foe, count: closeWounds(foe) })).filter(({ count }) => count > 0);
+  const set: ReadonlySet<Enemy> = new Set(due.map(({ foe }) => foe));
   due.forEach(({ foe, count }, i) => {
     let left = i * RIPPLE;
     addObject({
@@ -34,7 +36,7 @@ export function burstWounds(burst: WoundBurst): number {
           { power: burst.power * count, breaks: burst.breaks * count, push: 30, weight: "heavy" },
           { kind: "heavy", move: burst.move, fromX: x },
         );
-        burst.after?.(foe, count);
+        burst.after?.(foe, count, set);
         return false;
       },
     });

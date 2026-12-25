@@ -1,15 +1,50 @@
 {
-  "intro": "quick petal cuts that gather foes in, a rising cut and sheathing the blade, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "intro": "quick petal cuts that gather foes in, a rising cut and sheathing the blade, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, the pale pink katana always full length, long and straight-backed like a real katana",
   "poses": [
-    ["tap1a", "a light flick wind-up: the pink katana half drawn and held low across her body, wrist cocked back, stepping in on her toes, ribbon swinging"],
-    ["tap1b", "a light hooking flick: the pink katana swept inward toward her body from far ahead, as if pulling something close, front foot stepping forward, sleeves swirling"],
-    ["tap2a", "turning on one foot with the pink katana held out flat behind her, ribbon obi wrapping around her waist"],
-    ["tap2b", "a second hooking flick: spinning back to face right, the pink katana drawn back toward her chest in a curling arc, petals spiralling in toward her"],
-    ["riseA", "crouched low, the pink katana held low behind her near the floor, ready to cut upward, looking up"],
-    ["riseB", "a rising cut at its top: up on her toes, sword arm straight up, the pink katana pointing at the sky, ribbons and petals pulled upward"],
-    ["sheathe", "sheathing the blade slowly: standing tall and still, eyes closed, the pink katana sliding back into the white scabbard at her left hip, petals hanging in the air around her"],
-    ["click", "the blade fully home in the white scabbard: head bowed, eyes closed, right hand resting on the hilt, perfectly still, ribbon settling"]
+    [
+      "tap1a",
+      "a light flick wind-up: the pink katana half drawn and held low across her body, wrist cocked back, stepping in on her toes, ribbon swinging"
+    ],
+    [
+      "tap1b",
+      "a light hooking flick: the full-length pink katana swept inward toward her body from far ahead in one hand, as if pulling something close, front foot stepping forward, sleeves swirling"
+    ],
+    [
+      "tap2a",
+      "turning on one foot with the pink katana held out flat behind her, ribbon obi wrapping around her waist"
+    ],
+    [
+      "tap2b",
+      "a second hooking flick: spinning back to face right, the full-length pink katana drawn back across her chest in a curling arc, petals spiralling in toward her"
+    ],
+    [
+      "riseA",
+      "crouched low, the pink katana held low behind her near the floor, ready to cut upward, looking up"
+    ],
+    [
+      "riseB",
+      "a rising cut at its top: up on her toes, sword arm straight up, the pink katana pointing at the sky, ribbons and petals pulled upward"
+    ],
+    [
+      "sheathe",
+      "sheathing the blade slowly: standing tall and still, eyes closed, the pink katana sliding back into the white scabbard at her left hip, petals hanging in the air around her"
+    ],
+    [
+      "click",
+      "the blade fully home in the white scabbard: head bowed, eyes closed, right hand resting on the hilt, perfectly still, ribbon settling"
+    ]
   ],
-  "refs": ["saya/petalblade/key"],
-  "grounded": ["tap1a", "tap1b", "tap2a", "tap2b", "riseA", "riseB", "sheathe", "click"]
+  "refs": [
+    "saya/petalblade/key"
+  ],
+  "grounded": [
+    "tap1a",
+    "tap1b",
+    "tap2a",
+    "tap2b",
+    "riseA",
+    "riseB",
+    "sheathe",
+    "click"
+  ]
 }

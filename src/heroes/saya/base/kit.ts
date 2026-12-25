@@ -1,28 +1,36 @@
-import { ascended, downHeld, evade, formRamp, own, spendBurst, start, tech } from "../../../combat";
+import { ascended, evade, formRamp, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { burstWounds } from "../shared/burstWounds";
-import { drawId, PERFECT_DRAWS } from "../shared/drawMoves";
+import { PERFECT_DRAWS } from "../shared/drawMoves";
+import {
+  type AirDrawState,
+  clearAirDraw,
+  freshAirDraw,
+  isPerfect,
+  noteAirDraw,
+  paidPerfect,
+  pressDraw,
+  type Taps,
+  unleashDraw,
+} from "../shared/draws";
 import { type FlowState, flowMeets, freshFlow, pressFlow, tickFlow } from "../shared/flow";
-import { type FocusState, freshFocus, giveFocus, makeReady, spendFocus, takeReady, tickFocus } from "../shared/focus";
+import { type FocusState, freshFocus, giveFocus, makeReady, tickFocus } from "../shared/focus";
 import { focusGauge } from "../shared/focusGauge";
 import { glintViews } from "../shared/glint";
 import { bothWays, perfectReach } from "../shared/reach";
-import { beginStance, hoverStance, landStance, letGo, stanceRun, tickStance } from "../shared/stance";
+import { hoverStance, landStance, stanceRun, tickStance } from "../shared/stance";
 import { freshStill, pressStill, type StillState, stilled, tickStill } from "../shared/stillness";
-import { freshTaps, type TapState, tapString, tickTaps } from "../shared/taps";
+import { freshTaps, type TapState, tickTaps } from "../shared/taps";
 import type { Glint } from "../shared/timing";
 import { anyWound, freshWounds, openWound, tickWounds, type WoundState } from "../shared/wounds";
 import { QUICKDRAW_DRAW, QUICKDRAW_MOVES } from "./moves";
 import { QUICKDRAW_BURST } from "./sheathe";
 
-interface QuickdrawState extends FocusState, WoundState, FlowState, StillState, TapState {
-  airDrawn: boolean;
-}
+interface QuickdrawState extends FocusState, WoundState, FlowState, StillState, TapState, AirDrawState {}
 
-const FREE = 1;
-const PAID = 2;
+const TAPS: Taps = ["tap1", "tap2"];
 const WOUND_CAP = 1;
 const STEP_EVERY = { plain: 0.8, quick: 0.4 } as const;
 const KNOCKED_DOWN = 0.7;
@@ -35,27 +43,13 @@ export function quickdrawGlint(): Glint {
   return { at, span: tech("sa_glint") > 0 ? span * 1.5 : span };
 }
 
-function freeDraw(): boolean {
-  return takeReady() || (downHeld() && spendFocus());
-}
-
-function pressLight(): boolean {
-  if (freeDraw()) {
-    return start(drawId("perfect", hero.ground), { n: FREE });
-  }
-  if (!hero.ground && own<QuickdrawState>().airDrawn) {
-    return tapString("tap1", "tap2");
-  }
-  return beginStance();
-}
-
 function press(button: Button): boolean {
   if (stilled()) {
     return pressStill(button);
   }
   switch (button) {
     case "light":
-      return pressLight();
+      return pressDraw(TAPS);
     case "heavy":
       return start(anyWound() ? (tech("sa_sheathe") > 0 ? "quickSheathe" : "sheathe") : "chop");
     case "evade":
@@ -69,27 +63,9 @@ function press(button: Button): boolean {
   }
 }
 
-function unleash(): void {
-  const grade = letGo(quickdrawGlint());
-  if (!grade) {
-    return;
-  }
-  if (grade === "tap") {
-    tapString("tap1", "tap2");
-    return;
-  }
-  start(drawId(grade, hero.ground));
-}
-
 function began(run: MoveRun): void {
   if (PERFECT_DRAWS.has(run.id) && ascended("sa_asc_one")) {
     burstWounds(QUICKDRAW_BURST);
-  }
-}
-
-function ended(run: MoveRun): void {
-  if (run.id === "airDraw" || run.id === "airHasty" || run.id === "airTired") {
-    own<QuickdrawState>().airDrawn = true;
   }
 }
 
@@ -113,15 +89,13 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 }
 
 function landed(hit: Landed): void {
-  const run = hero.run;
-  if (hit.move && PERFECT_DRAWS.has(hit.move)) {
+  if (isPerfect(hit)) {
     openWound(hit.foe, 1, WOUND_CAP);
-    if (run?.id === hit.move && run.n === 0) {
-      run.n = PAID;
-      giveFocus();
-      if (ascended("sa_asc_line")) {
-        makeReady();
-      }
+  }
+  if (paidPerfect(hit)) {
+    giveFocus();
+    if (ascended("sa_asc_line")) {
+      makeReady();
     }
   }
   if (hit.move === "ring") {
@@ -148,7 +122,7 @@ function tick(dt: number): void {
   tickTaps(dt);
   tickWounds(dt, formRamp());
   tickStance(quickdrawGlint());
-  unleash();
+  unleashDraw(quickdrawGlint(), TAPS);
   hoverStance();
   tickStill(dt);
 }
@@ -161,17 +135,17 @@ export const QUICKDRAW: HeroKit = {
     ...freshFlow(),
     ...freshStill(),
     ...freshTaps(),
-    airDrawn: false,
+    ...freshAirDraw(),
   }),
   press,
   tick,
   began,
-  ended,
+  ended: noteAirDraw,
   shape,
   landed,
   meets,
   landedOnFloor() {
-    own<QuickdrawState>().airDrawn = false;
+    clearAirDraw();
     landStance();
   },
   views() {

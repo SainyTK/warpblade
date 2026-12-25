@@ -58,3 +58,8 @@ export function tickFlow(dt: number): void {
   const state = own<FlowState>();
   state.flowIn = Math.max(0, state.flowIn - dt);
 }
+
+/** the step may be taken again at once */
+export function readyStep(): void {
+  own<FlowState>().flowIn = 0;
+}
