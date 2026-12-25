@@ -6,9 +6,9 @@
     <title>Warpblade effect lab</title>
     <style>
       body { margin: 0; padding: 16px; background: #0c0a16; color: #d8d4ec; font: 13px/1.4 "IBM Plex Mono", monospace; }
-      main { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
-      canvas { width: 960px; height: 540px; image-rendering: pixelated; background: #000; display: block; }
-      #side { max-width: 520px; }
+      main { display: flex; gap: 16px; align-items: flex-start; }
+      canvas { width: min(960px, 72vw); aspect-ratio: 16 / 9; height: auto; image-rendering: pixelated; background: #000; display: block; }
+      #side { flex: 1 1 200px; min-width: 200px; max-height: calc(100vh - 32px); overflow-y: auto; }
       h1 { font-size: 15px; margin: 0 0 10px; }
       h2 { font-size: 12px; margin: 12px 0 4px; color: #8f88b8; text-transform: uppercase; letter-spacing: 0.08em; }
       .row, #settings, #stress { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
