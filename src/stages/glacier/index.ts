@@ -28,7 +28,6 @@ export const glacier: StageDef = {
     adds: ["shardling", "rimehound"],
   },
   twist: { name: "Hard Ice", text: "Foes last longer and hit softer.", foeHp: 1.25, foeDamage: 0.85 },
-  grantsArt: "rimefang",
   weakTo: "forgeflare",
   areas: [frozenCorridor, icicleCavern, lynxDen],
   hazard: glacierHazard,

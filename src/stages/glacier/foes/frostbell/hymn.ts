@@ -1,3 +1,4 @@
+import { steelFoe } from "../../../../combat";
 import { ellipseRing, glow, hairline, place } from "../../../../engine/frame";
 import { enemyCenter } from "../../../../game/enemies/enemy";
 import { fxRng, game, particles } from "../../../../game/state";
@@ -42,7 +43,7 @@ function createWard(bell: Enemy, ally: Enemy): Effect {
 
 export function singHymn(e: Enemy): void {
   for (const ally of hymnAllies(e)) {
-    ally.brace = Math.max(ally.brace, BELL.hymnBrace);
+    steelFoe(ally);
     ally.hp = Math.min(ally.max, ally.hp + ally.max * BELL.hymnMend);
     game.fx.push(createWard(e, ally));
   }

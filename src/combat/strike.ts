@@ -88,7 +88,12 @@ export function landBlow(e: Enemy, blow: Blow, first: boolean): Landed {
   const damage = damageOf(e, blow, crit, behind);
   const before = e.hp;
   const result = dealDamage(e, damage, {
-    source: kind === "light" || kind === "heavy" || kind === "evade" ? "attacks" : kind === "burst" ? "ultimate" : "abilities",
+    source:
+      kind === "light" || kind === "heavy" || kind === "evade"
+        ? "attacks"
+        : kind === "burst"
+          ? "ultimate"
+          : "abilities",
     fromX: blow.fromX,
     kx: held ? 0 : knockOf(e, blow),
     launch: held ? undefined : spec.launch,

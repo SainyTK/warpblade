@@ -1,7 +1,7 @@
 import { WALK } from "../constants/walk";
-import { landingAt, moveHeroX, oneWayAt } from "../game/terrain";
 import { isHeld, peek, take } from "../game/input";
 import { hero, progress } from "../game/state";
+import { landingAt, moveHeroX, oneWayAt } from "../game/terrain";
 import { dust } from "../game/world";
 import { sfx } from "../services/audio";
 import type { MoveRun } from "../types/moves";
@@ -76,13 +76,7 @@ function steer(dt: number): void {
     hero.face = dir;
   }
   const share = run?.def.steer ?? 1;
-  const rate = hero.ground
-    ? dir
-      ? WALK.groundAccel
-      : WALK.groundBrake
-    : dir
-      ? WALK.airAccel
-      : WALK.airBrake;
+  const rate = hero.ground ? (dir ? WALK.groundAccel : WALK.groundBrake) : dir ? WALK.airAccel : WALK.airBrake;
   hero.vx = approach(hero.vx, dir * runSpeed() * share, rate * dt);
 }
 

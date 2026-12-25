@@ -1,0 +1,15 @@
+{
+  "intro": "throwing his sword and teleporting to it, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["throwA", "wind-up for a throw: leaning back, sword held behind his shoulder like a spear, left arm pointing ahead"],
+    ["throwB", "just after the throw: body lunging forward, right arm fully extended with an open EMPTY hand, no sword anywhere"],
+    ["plant", "kneeling on one knee, driving the sword straight down into the floor in front of him with both hands"],
+    ["warp", "body turned into a fast streak: stretched out flat in the air, diving forward head first, both arms back along his sides, no sword"],
+    ["arrive", "arriving out of the teleport: low skidding stance, sword swung hard in front, scarf and coat whipping forward past him"],
+    ["palmA", "EMPTY hands, no sword: a fast open right palm strike ahead, small pale blue crystal light around the palm, front stance"],
+    ["palmB", "EMPTY hands, no sword: a fast open left palm strike ahead, small pale blue crystal light around the palm, body turned"],
+    ["cross", "standing tall, left hand raised with two fingers pointing ahead, calling power, sword held out low behind him, coat lifting"]
+  ],
+  "refs": ["kael/base/key"],
+  "grounded": ["throwA", "throwB", "plant", "arrive", "palmA", "palmB", "cross"]
+}

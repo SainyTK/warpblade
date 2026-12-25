@@ -1,0 +1,36 @@
+import numpy as np
+from scipy import ndimage
+
+from constants import BODY_SHARE, COLS, OPAQUE, ROWS, SPECK_AREA
+
+EIGHT = np.ones((3, 3), dtype=bool)
+
+
+def cell_of(centre: tuple[float, float], shape: tuple[int, ...]) -> int:
+    row = min(int(centre[0] / shape[0] * ROWS), ROWS - 1)
+    col = min(int(centre[1] / shape[1] * COLS), COLS - 1)
+    return row * COLS + col
+
+
+def cut_cells(rgba: np.ndarray) -> list[np.ndarray]:
+    alpha = rgba[..., 3]
+    labels, count = ndimage.label(alpha >= OPAQUE, structure=EIGHT)
+    ids = np.arange(1, count + 1)
+    areas = ndimage.sum_labels(np.ones_like(alpha), labels, ids)
+    centres = ndimage.center_of_mass(np.ones_like(alpha), labels, ids)
+    bodies = [i for i in range(count) if areas[i] >= BODY_SHARE * areas.max()]
+    owner = {i: cell_of(centres[i], alpha.shape) for i in bodies}
+    reach = {b: ndimage.distance_transform_edt(labels != b + 1) for b in bodies}
+    for i in range(count):
+        if i in owner or areas[i] < SPECK_AREA:
+            continue
+        part = labels == i + 1
+        owner[i] = owner[min(bodies, key=lambda b: float(reach[b][part].min()))]
+    cells: list[np.ndarray] = []
+    for cell in range(COLS * ROWS):
+        members = [i + 1 for i, c in owner.items() if c == cell]
+        if not members:
+            raise ValueError(f"Cell {cell + 1} holds no figure")
+        solid = np.isin(labels, members)
+        cells.append(ndimage.binary_dilation(solid, iterations=2) & (alpha > 0))
+    return cells

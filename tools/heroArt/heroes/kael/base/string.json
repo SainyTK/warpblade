@@ -1,0 +1,15 @@
+{
+  "intro": "one continuous four-hit sword string in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["cut1a", "wind-up for a downward cut: body coiled, sword raised high behind his head in the right hand, left arm forward, weight on the back leg"],
+    ["cut1b", "the downward cut at full extension: deep forward lunge, sword swept down in front of him, blade pointing down and forward, scarf whipping behind"],
+    ["cut2a", "wind-up for a rising back cut: torso twisted, sword low behind his left hip, right shoulder forward, crouched"],
+    ["cut2b", "the rising back cut at full extension: body uncoiling upward, right arm swung up and forward, blade pointing up and forward"],
+    ["cut3a", "turning, seen from behind in back three-quarter view, sword trailing around his body at waist height, coat flaring out in a circle"],
+    ["cut3b", "coming out of the turn facing right, wide low stance, sword swung flat all the way out in front at waist height, coat and scarf flying around him"],
+    ["cut4a", "wind-up for a thrust: body pulled far back, sword drawn back at the shoulder with the blade level, left hand pointing ahead"],
+    ["cut4b", "a long explosive thrust: body stretched almost flat along the line, back leg straight, sword arm fully extended, blade level and pointing right"]
+  ],
+  "refs": ["kael/base/key"],
+  "grounded": ["cut1a", "cut1b", "cut2a", "cut2b", "cut3a", "cut3b", "cut4a", "cut4b"]
+}

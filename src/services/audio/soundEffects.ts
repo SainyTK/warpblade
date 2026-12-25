@@ -88,6 +88,17 @@ export const sfx = {
   resonance(element: ElementId): void {
     play("resonance", { pitch: RESONANCE_PITCH[element] });
   },
+  /** a heavy blow through steel or a wind-up */
+  crush(): void {
+    sfx.layer("hitHeavy", 0.72, 1);
+    sfx.layer("shatter", 1.25, 0.7);
+    noise(0.12, 900, 120, 0.22, "lowpass");
+  },
+  execute(): void {
+    sfx.layer("hitHeavy", 0.6, 1);
+    sfx.layer("boom", 1.1, 0.8);
+    tone(420, 60, 0.32, "sawtooth", 0.08);
+  },
   denied(): void {
     if (!play("denied")) tone(180, 150, 0.05, "square", 0.03);
   },

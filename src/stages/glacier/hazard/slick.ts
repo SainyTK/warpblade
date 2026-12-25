@@ -1,5 +1,4 @@
 import { GROUND, W } from "../../../constants/stage";
-import { drillFighter } from "../../../drill";
 import { fleck, glow, place, shade } from "../../../engine/frame";
 import { hero } from "../../../game/state";
 import { clamp, smooth } from "../../../utils/math";
@@ -36,12 +35,9 @@ function onSlick(x: number): boolean {
 }
 
 function slide(): void {
-  const fighter = drillFighter();
-  const body = fighter ?? hero;
-  const grounded = fighter ? fighter.grounded : hero.ground;
-  const dashing = fighter
-    ? fighter.dashTime > 0 || !!fighter.warp
-    : hero.state === "dash" || hero.state === "warpStrike";
+  const body = hero;
+  const grounded = hero.ground;
+  const dashing = hero.run !== null;
   if (!grounded || dashing || hero.state === "dead" || body.y < GROUND - 0.5 || !onSlick(body.x)) {
     carried = null;
     return;

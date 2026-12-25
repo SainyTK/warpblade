@@ -1,0 +1,56 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "fighting stance, knees bent, both swords held low and ready, coat tails floating"
+    ],
+    [
+      "windup",
+      "wind-up, both swords drawn back over the right shoulder, body coiled"
+    ],
+    [
+      "blow",
+      "explosive forward double slash lunge, both blades extended forward"
+    ],
+    [
+      "back",
+      "spinning slash seen from behind in back three-quarter view, both swords swung wide, the back of the coat and scarf clearly shown"
+    ],
+    [
+      "throw",
+      "throwing one sword forward, throwing arm fully extended, the other sword low in the rear hand"
+    ],
+    [
+      "air",
+      "teleport arrival in the air, diving forward and down, both swords pointing down ahead of him, coat tails flaring up"
+    ],
+    [
+      "low",
+      "crossing X slash landing in a deep low crouch, both blades crossed low in front"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs together and straight, both swords pointed down at his sides, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "ref/kael-riftdancer-class.png",
+    "ref/kael-base-attack.png"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

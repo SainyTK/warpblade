@@ -1,5 +1,5 @@
-import { heroModule } from "../heroes/registry";
 import { character, hero, progress } from "../game/state";
+import { heroModule } from "../heroes/registry";
 import type { FormDef } from "../types/form";
 import type { FormId } from "../types/heroSheet";
 import type { HeroKit } from "../types/kit";

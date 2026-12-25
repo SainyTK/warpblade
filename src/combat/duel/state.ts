@@ -36,7 +36,8 @@ export function pressureLimit(role: FoeRole): number {
   return role === "elite" ? PRESSURE.elite : role === "brute" ? PRESSURE.brute : PRESSURE.fighter;
 }
 
-export const freshDuel = (): Duel => ({
+/** `attacks` starts anywhere, so foes of one pack do not turn red together */
+export const freshDuel = (attacks = 0): Duel => ({
   pressure: 0,
   calm: 0,
   steel: 0,
@@ -46,5 +47,5 @@ export const freshDuel = (): Duel => ({
   broken: 0,
   tell: null,
   tellFor: 0,
-  attacks: 0,
+  attacks,
 });

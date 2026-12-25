@@ -1,5 +1,5 @@
-import { FALLEN_SECONDS, HURT_SECONDS } from "../constants/walk";
 import { PACE } from "../constants/stage";
+import { FALLEN_SECONDS, HURT_SECONDS } from "../constants/walk";
 import { heroLiesFallen } from "../game/adventure";
 import { hero } from "../game/state";
 import { tickEvades } from "./evade";

@@ -4,7 +4,6 @@ import type { Effect } from "../../types/effect";
 import { PK } from "../../types/particle";
 import { WHITE } from "../../utils/color";
 import { ease } from "../../utils/math";
-import { skin } from "../hero/skin";
 import { fxRng, game, lights, particles } from "../state";
 import { ray } from "./fine";
 
@@ -32,7 +31,7 @@ function lightFree(x: number, y: number, life: number): boolean {
  * a hit: a small white core, a fan of thin rays thrown along the blow that leave the core as they age, sparks thrown
  * forward and a small light that flares and dies; the hero's own sparks unless given
  */
-export function createImpact(x: number, y: number, dir: number, big: boolean, sparks: Ramp = skin.sparks): Effect {
+export function createImpact(x: number, y: number, dir: number, big: boolean, sparks: Ramp): Effect {
   const R = fxRng;
   const forward = dir < 0 ? Math.PI : 0;
   const { along, back, reach } = big ? RAYS.big : RAYS.plain;

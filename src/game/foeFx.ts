@@ -5,6 +5,7 @@ import { game } from "./state";
 const foeOwned = new WeakMap<Effect, Enemy | null>();
 let acting: Enemy | null = null;
 let ownerless = false;
+let body: Enemy | null = null;
 
 function scoped<T>(act: () => T, foe: Enemy | null, unowned: boolean): T {
   const outer = acting;
@@ -37,3 +38,16 @@ export const fxOwner = (effect: Effect): Enemy | null => foeOwned.get(effect) ??
 export const actingFoe = (): Enemy | null => acting;
 
 export const noFoeActing = (): boolean => ownerless;
+
+/** run a foe's own body for a step, so a blow it lands is told from its shots */
+export function asBody<T>(act: () => T, foe: Enemy): T {
+  const outer = body;
+  body = foe;
+  try {
+    return asFoe(act, foe);
+  } finally {
+    body = outer;
+  }
+}
+
+export const actingBody = (): Enemy | null => body;

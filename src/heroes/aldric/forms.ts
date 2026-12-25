@@ -4,20 +4,20 @@ import { ALDRIC_ASCENSIONS, ALDRIC_TECHNIQUES } from "./techniques";
 
 export const ALDRIC_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Shield Knight",
-      blurb: "Hold the shield up to store Oath from every blow. Spend it all on Judgement.",
-      buttons: {
-        light: "Three cuts from behind the shield.",
-        heavy: "Shield bash. Hold to spend Oath on Judgement.",
-        evade: "Shield charge: carry foes into walls and each other.",
-        core: "Hold the shield. The first moment throws the blow back.",
-        skill: "Shield Throw: bounces between foes. No guard until it returns.",
-        burst: "Aegis Dawn: a dome that bursts with all it stopped.",
-      },
-      look: { ramp: RAMPS.gold, accent: "#ffd76a" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Shield Knight",
+    blurb: "Hold the shield up to store Oath from every blow. Spend it all on Judgement.",
+    buttons: {
+      light: "Three cuts from behind the shield.",
+      heavy: "Shield bash. Hold to spend Oath on Judgement.",
+      evade: "Shield charge: carry foes into walls and each other.",
+      core: "Hold the shield. The first moment throws the blow back.",
+      skill: "Shield Throw: bounces between foes. No guard until it returns.",
+      burst: "Aegis Dawn: a dome that bursts with all it stopped.",
     },
+    look: { ramp: RAMPS.gold, accent: "#ffd76a" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "lightwarden",

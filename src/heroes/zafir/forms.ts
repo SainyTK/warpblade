@@ -4,20 +4,20 @@ import { ZAFIR_ASCENSIONS, ZAFIR_TECHNIQUES } from "./techniques";
 
 export const ZAFIR_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Dervish",
-      blurb: "Every spin carries you. Change direction to build Momentum, then let it out in a whirl.",
-      buttons: {
-        light: "A spin the way you hold. In the air it bounces off foes.",
-        heavy: "Hold to whirl and steer. Letting go flings what is left.",
-        evade: "A cartwheel. Momentum pays for more of them.",
-        core: "Vault over the foe ahead and leave a mirage it strikes.",
-        skill: "Returning Moon: a scimitar that circles you.",
-        burst: "Simoom: you are the eye of the storm.",
-      },
-      look: { ramp: RAMPS.sand, accent: "#ffc060" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Dervish",
+    blurb: "Every spin carries you. Change direction to build Momentum, then let it out in a whirl.",
+    buttons: {
+      light: "A spin the way you hold. In the air it bounces off foes.",
+      heavy: "Hold to whirl and steer. Letting go flings what is left.",
+      evade: "A cartwheel. Momentum pays for more of them.",
+      core: "Vault over the foe ahead and leave a mirage it strikes.",
+      skill: "Returning Moon: a scimitar that circles you.",
+      burst: "Simoom: you are the eye of the storm.",
     },
+    look: { ramp: RAMPS.sand, accent: "#ffc060" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "sandcaller",

@@ -11,7 +11,7 @@ import { WHITE } from "../utils/color";
 import { TAU } from "../utils/math";
 import { isRiftGate } from "../utils/riftGate";
 import { eliteLeavesChest, isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
-import { dropChest } from "./build/chests";
+import { dropChest } from "./chests";
 import { dropCoins } from "./coins";
 import { throwBody } from "./effects/body";
 import { createKillBurst } from "./effects/killBurst";
@@ -19,11 +19,8 @@ import { endWaveOnLastKill } from "./endWave";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { feat } from "./feat";
-import { kit } from "./hero/kits";
 import { noteKill } from "./multiKill";
-import { resonateDeath } from "./resonance";
 import { dropShards } from "./shards";
-import { emitSkillEvent } from "./skills/events";
 import { character, fxRng, game, lights, particles, rng } from "./state";
 import { isTraining } from "./training";
 import { fullStop, shake } from "./world";
@@ -61,8 +58,6 @@ function lightShare(k: number): number {
 const LIMP_BLOW: KillBlow = { dir: 0, damage: 0, heavy: false, bodiesPassed: 0 };
 
 /** elites, mini bosses and the boss of any wave but the last leave a chest */
-const BOSS_CHEST_LEAST = 3;
-
 const leavesChest = (e: Enemy): boolean =>
   (e.elite && eliteLeavesChest(e)) ||
   e.rank === "mini" ||
@@ -74,7 +69,6 @@ const leavesChest = (e: Enemy): boolean =>
  */
 export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLOW): void {
   if (e.rank === "minion" && !isRiftGate(e)) throwBody(e, blow, source);
-  resonateDeath(e);
   const [x, y] = enemyCenter(e);
   const S = PAL.shadow;
   const big = e.rank !== "minion" || e.elite;
@@ -84,8 +78,6 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   game.kills++;
   recordStageKill(e);
   feat({ kind: "kill", rank: e.rank, foe: e.type, hero: character.id, source });
-  if (source) emitSkillEvent({ type: "kill", foe: e, source });
-  if (source) kit().onKill?.(e);
   if (source) noteKill();
   const glow = big ? 0.9 : KILL_BURST.minionGlow;
   const shine = lightShare(glow);
@@ -129,12 +121,12 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   const kind = kindOf(e.type);
   const orbs = kind.orbs ?? ORBS[e.rank];
   for (let i = 0; i < orbs; i++)
-    game.pickups.push({ x, y, vx: rng.range(-70, 70), vy: rng.range(-140, -60), t: 0, kind: "mp" });
+    game.pickups.push({ x, y, vx: rng.range(-70, 70), vy: rng.range(-140, -60), t: 0, kind: "energy" });
   const hearts = big ? HEARTS.big : rng.chance((kind.heartChance ?? HEARTS.other) * stageHeartRate()) ? 1 : 0;
   for (let i = 0; i < hearts; i++) game.pickups.push({ x, y, vx: rng.range(-50, 50), vy: -150, t: 0, kind: "hp" });
   if (!isTraining()) {
     dropCoins(e, x, y);
-    if (leavesChest(e)) dropChest(x, y, e.rank === "boss" ? BOSS_CHEST_LEAST : 1);
+    if (leavesChest(e)) dropChest(x, y);
     dropXp(e.xp, x, y);
     dropShards(e, x, y);
   }

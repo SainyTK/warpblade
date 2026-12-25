@@ -4,20 +4,20 @@ import { BRYNN_ASCENSIONS, BRYNN_TECHNIQUES } from "./techniques";
 
 export const BRYNN_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Heavy Blade",
-      blurb: "Hold J to charge through three tiers. Let go on the pulse for a True blow.",
-      buttons: {
-        light: "Tap: a slow, wide swing. Hold: charge. Gold blows cost half while you charge.",
-        heavy: "Shoulder tackle with armour. During a charge it lifts it one tier.",
-        evade: "A heavy roll.",
-        core: "Roar: spend Fury to stagger all near and start the next charge at tier two.",
-        skill: "Quake Cleaver: a wave along the floor.",
-        burst: "World Splitter: one blow for the whole screen.",
-      },
-      look: { ramp: RAMPS.amber, accent: "#ff9a5a" },
-      stats: { hp: 1, attack: 1.1, speed: 1 },
+    id: "base",
+    name: "Heavy Blade",
+    blurb: "Hold J to charge through three tiers. Let go on the pulse for a True blow.",
+    buttons: {
+      light: "Tap: a slow, wide swing. Hold: charge. Gold blows cost half while you charge.",
+      heavy: "Shoulder tackle with armour. During a charge it lifts it one tier.",
+      evade: "A heavy roll.",
+      core: "Roar: spend Fury to stagger all near and start the next charge at tier two.",
+      skill: "Quake Cleaver: a wave along the floor.",
+      burst: "World Splitter: one blow for the whole screen.",
     },
+    look: { ramp: RAMPS.amber, accent: "#ff9a5a" },
+    stats: { hp: 1, attack: 1.1, speed: 1 },
+  },
   classes: [
     {
       id: "earthshaker",

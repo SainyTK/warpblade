@@ -32,7 +32,6 @@ export const marsh: StageDef = {
     adds: ["bogleech", "stormkite"],
   },
   twist: { name: "Swarming Fen", text: "More foes crowd each surge.", crowd: 1.3 },
-  grantsArt: "mirespit",
   weakTo: "sporeburst",
   areas: AREAS,
   hazard: createMarshHazard(AREAS),

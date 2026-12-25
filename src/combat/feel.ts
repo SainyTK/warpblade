@@ -1,13 +1,13 @@
-import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { ENEMIES } from "../constants/enemies";
 import { cue } from "../game/cue";
+import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { fxRng, hero } from "../game/state";
 import { hitStop, shake } from "../game/world";
 import { sfx } from "../services/audio";
 import type { Enemy } from "../types/enemy";
 import type { BlowWeight, Landed } from "../types/moves";
-import { RAMPS, vfx } from "../vfx";
 import { lerp } from "../utils/math";
+import { RAMPS, vfx } from "../vfx";
 import { form } from "./form";
 
 const STOP: Readonly<Record<BlowWeight, number>> = { light: 0.035, heavy: 0.075, crush: 0.13 };
@@ -35,7 +35,16 @@ export function feelBlow(e: Enemy, weight: BlowWeight, crit: boolean, fromX: num
   if (weight === "light") {
     vfx({ kind: "book", book: "burst", x, y, ramp, size: 20 * grown, life: 0.12, angle: fxRng.range(0, 360) });
   } else {
-    vfx({ kind: "book", book: "burstHeavy", x, y, ramp, size: (weight === "crush" ? 62 : 38) * grown, life: 0.18, angle: fxRng.range(0, 360) });
+    vfx({
+      kind: "book",
+      book: "burstHeavy",
+      x,
+      y,
+      ramp,
+      size: (weight === "crush" ? 62 : 38) * grown,
+      life: 0.18,
+      angle: fxRng.range(0, 360),
+    });
   }
   vfx({
     kind: "sparks",

@@ -4,20 +4,20 @@ import { KAEL_ASCENSIONS, KAEL_TECHNIQUES } from "./techniques";
 
 export const KAEL_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Warp Knight",
-      blurb: "Throw the sword past the crowd, then warp to it and cut down everyone on the line.",
-      buttons: {
-        light: "Four cuts. While the sword is out, quick crystal palms.",
-        heavy: "After one, two or three cuts: launch, sweep both sides, or break. Alone: a heavy cleave.",
-        evade: "Blink through foes.",
-        core: "Throw the sword. Press again to warp to it. Hold down to plant it at your feet.",
-        skill: "Rift Cross: a burst at the sword, wherever it is.",
-        burst: "Thousand Blades: warp through every foe on the screen.",
-      },
-      look: { ramp: RAMPS.crystal, accent: "#7fe3ff" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Warp Knight",
+    blurb: "Throw the sword past the crowd, then warp to it and cut down everyone on the line.",
+    buttons: {
+      light: "Four cuts. While the sword is out, quick crystal palms.",
+      heavy: "After one, two or three cuts: launch, sweep both sides, or break. Alone: a heavy cleave.",
+      evade: "Blink through foes.",
+      core: "Throw the sword. Press again to warp to it. Hold down to plant it at your feet.",
+      skill: "Rift Cross: a burst at the sword, wherever it is.",
+      burst: "Thousand Blades: warp through every foe on the screen.",
     },
+    look: { ramp: RAMPS.crystal, accent: "#7fe3ff" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "riftdancer",
@@ -37,7 +37,8 @@ export const KAEL_FORMS: HeroForms = {
     {
       id: "prism",
       name: "Prism Knight",
-      blurb: "The sword stays in hand. Cuts lodge prism shards, heavies shatter them, and a held ward turns blows into light.",
+      blurb:
+        "The sword stays in hand. Cuts lodge prism shards, heavies shatter them, and a held ward turns blows into light.",
       buttons: {
         light: "Three wide cuts that lodge shards.",
         heavy: "Enders shatter every shard near the blow.",

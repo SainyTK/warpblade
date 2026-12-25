@@ -112,19 +112,12 @@ export interface Enemy {
   marks: FoeMark[];
   /** boss phase: 1, or 2 once it is enraged */
   phase: number;
-  /** frontal blows blocked in a row; the next one breaks the guard */
-  guardHits: number;
   /** hits taken while airborne: each holds it up less */
   airHits: number;
   /** time before a wisp can slip away from a swing again */
   evadeCd: number;
   /** staggered by a hero's blow for this long: its action is cut and it cannot act (game/enemies/stagger.ts) */
   stagger: number;
-  /** blows in a row it has staggered for, and seconds since the last stagger ended */
-  staggerHits: number;
-  staggerIdle: number;
-  /** braced after too many staggers in a row: it cannot be staggered for this long */
-  brace: number;
   /** its feet are held for this long (burning ground, a brand): a walker stops walking and does not hurt by touch */
   halt: number;
   /** pinned to the floor for this long: held still, whatever its own step asks for */

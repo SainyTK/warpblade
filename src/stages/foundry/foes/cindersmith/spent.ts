@@ -26,7 +26,7 @@ export function smithTakes(e: Enemy, dmg: number, loud: boolean): number {
 
 export function smithCallout(e: Enemy): CalloutWord | null {
   if (!spent(e)) return null;
-  if (e.stun > 0) return { word: "STAGGERED", ink: NUMBER_INK.break, age: CALLOUT.pop, left: e.stun };
+  if (e.stun > 0) return { word: "STAGGERED", ink: NUMBER_INK.broken, age: CALLOUT.pop, left: e.stun };
   const left = spentFor(e) - e.st;
   return { word: "SPENT", ink: FORGE.steel[4], age: e.st, left };
 }

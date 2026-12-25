@@ -10,7 +10,7 @@ import { answersBack, pressureLimit } from "./state";
 
 export const steeled = (e: Enemy): boolean => e.duel.steel > 0;
 
-function steelFoe(e: Enemy): void {
+export function steelFoe(e: Enemy): void {
   Object.assign(e.duel, { steel: STEEL.seconds, pressure: 0 });
   Object.assign(e, { stagger: 0, cd: Math.min(e.cd, STEEL.answerIn) });
   giveTurn(e);

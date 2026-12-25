@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm heavy ready stance, knees bent, weight low, the greatblade held in both hands in front of him, point forward and slightly up"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, scarf drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, the greatblade held low and back in both hands, cape trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, coat and scarf blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, the greatblade point planted on the floor in front to brace"
+    ],
+    [
+      "evade",
+      "a short heavy guard step forward behind the greatblade held flat across his body like a wall, the prism in his chest glowing"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on his back on the floor, head toward the left side of the cell and feet toward the right, the greatblade lying beside him"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

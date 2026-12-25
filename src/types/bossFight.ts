@@ -90,7 +90,6 @@ export interface BossBar {
   shielded: boolean;
   poise: number;
   broken: boolean;
-  reeling: boolean;
   enrageIn: number | null;
 }
 

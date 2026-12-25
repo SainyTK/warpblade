@@ -1,9 +1,7 @@
 import { CALLOUT } from "../constants/callout";
-import { REELING } from "../constants/combat";
 import { NUMBER_INK } from "../constants/effectColors";
 import { NUMBER_LOOK } from "../constants/effectLook";
 import { GLYPH } from "../constants/font";
-import { REEL_LOOK } from "../constants/reelLook";
 import { RES, W } from "../constants/stage";
 import { viewX } from "../engine/frame";
 import { bossOpen, bossStagger } from "../game/bossFight";
@@ -33,8 +31,7 @@ function calloutState(e: Enemy): CalloutWord | null {
   const open = bossOpen(e);
   if (open) return open;
   const stagger = bossStagger(e);
-  if (stagger) return { word: "STAGGERED", ink: NUMBER_INK.break, ...stagger };
-  if (e.reel > 0) return { word: "REELING", ink: REEL_LOOK.outline[0], age: REELING.duration - e.reel, left: e.reel };
+  if (stagger) return { word: "BROKEN", ink: NUMBER_INK.broken, ...stagger };
   return kindOf(e.type).callout?.(e) ?? null;
 }
 

@@ -18,13 +18,12 @@ import type { Enemy, EnemyState } from "../../types/enemy";
 import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
-import { isReeling, reelPoise } from "../enemies/reel";
 import { asFoe } from "../foeFx";
 import { game, hero, rng } from "../state";
 import { createBodyBreak } from "./bodyBreak";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
 import { bodyBreaks, burst, callAdds, deflect, holdBreath, roar, shiftBlast, telegraph } from "./moments";
-import { freshPoise, type Poise, updatePoise } from "./poise";
+import { breakPoise, freshPoise, type Poise, updatePoise } from "./poise";
 import {
   dropRun,
   type Opening,
@@ -357,7 +356,7 @@ export function bossCharging(e: Enemy): number {
 
 /** the hero's own blows bite deeper while the boss stands open */
 export const openTaken = (e: Enemy, dmg: number, loud: boolean): number =>
-  loud && fight?.boss === e && fight.opening && !isReeling(e) ? dmg * OPENING.taken : dmg;
+  loud && fight?.boss === e && fight.opening && e.duel.broken <= 0 ? dmg * OPENING.taken : dmg;
 
 export function bossDeflects(e: Enemy): boolean {
   if (!fight || !bossUntouchable(e)) return false;
@@ -368,9 +367,11 @@ export function bossDeflects(e: Enemy): boolean {
   return true;
 }
 
-export function bossTook(e: Enemy, amount: number): void {
-  if (fight?.boss !== e || fight.moment !== "fight" || fight.opening) return;
-  fight.poise.taken += amount * reelPoise(e);
+/** a big foe's break bar ran out */
+export function bossBroken(e: Enemy, seconds: number): void {
+  if (fight?.boss === e) {
+    breakPoise(fight.poise, seconds);
+  }
 }
 
 /** a big foe is coming apart: nothing may cover the moment */

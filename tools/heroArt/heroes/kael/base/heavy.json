@@ -1,0 +1,15 @@
+{
+  "intro": "heavy sword blows in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["cleaveA", "both hands on the grip, sword raised straight up behind his head for a crushing blow, back arched, front foot lifting"],
+    ["cleaveB", "the crushing blow has landed: very deep crouch, both arms down, blade driven down in front of him, coat thrown up behind"],
+    ["liftA", "crouched very low, sword held low behind him with the tip near the floor, ready to cut upward, looking up"],
+    ["liftB", "the upward launching cut at its top: body stretched tall on his toes, sword arm straight up, blade pointing at the sky, coat pulled upward"],
+    ["crescentA", "wind-up for a full circle sweep: body twisted hard to the back, both hands holding the sword level behind him, knees bent"],
+    ["crescentB", "the full circle sweep: legs wide and low, body leaning, one arm swinging the sword level at full reach in front, coat and scarf making a circle around him"],
+    ["breakA", "leaping high in the air, back arched like a bow, both hands holding the sword far behind his head, knees bent back"],
+    ["breakB", "smashing down onto the floor: low wide landing, sword slammed into the ground in front with both hands, scarf and coat flying straight up"]
+  ],
+  "refs": ["kael/base/key"],
+  "grounded": ["cleaveA", "cleaveB", "liftA", "liftB", "crescentA", "crescentB", "breakB"]
+}

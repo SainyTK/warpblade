@@ -4,20 +4,20 @@ import { CERISE_ASCENSIONS, CERISE_TECHNIQUES } from "./techniques";
 
 export const CERISE_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Duelist",
-      blurb: "Press J on the glint to stay on the beat. Tempo makes every thrust longer and faster.",
-      buttons: {
-        light: "Five thrusts. Press on the glint for Tempo; a mashed press loses it.",
-        heavy: "Lunge, one more stab for each Tempo spent.",
-        evade: "A step back, or a pass through the foe ahead.",
-        core: "Riposte stance. Meet a gold blow, then choose: J disarms, K runs the foe through.",
-        skill: "Rose Flourish: a fan of thrusts, more with Tempo.",
-        burst: "Crimson Finale: five dashes that double on the beat.",
-      },
-      look: { ramp: RAMPS.rose, accent: "#ff8fb0" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Duelist",
+    blurb: "Press J on the glint to stay on the beat. Tempo makes every thrust longer and faster.",
+    buttons: {
+      light: "Five thrusts. Press on the glint for Tempo; a mashed press loses it.",
+      heavy: "Lunge, one more stab for each Tempo spent.",
+      evade: "A step back, or a pass through the foe ahead.",
+      core: "Riposte stance. Meet a gold blow, then choose: J disarms, K runs the foe through.",
+      skill: "Rose Flourish: a fan of thrusts, more with Tempo.",
+      burst: "Crimson Finale: five dashes that double on the beat.",
     },
+    look: { ramp: RAMPS.rose, accent: "#ff8fb0" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "rosemaestra",
