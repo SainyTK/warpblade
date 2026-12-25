@@ -200,3 +200,28 @@ The moveset rework of 13 November 2026 gave Kael the guard, the counter, the wid
 Those have not been through the room; their budgets are the design estimates in `docs/skills/kael.md`, "Balance".
 The eight sword heroes of patch 0.11.0 were each measured in a room of their own built to this method; their figures and what is still off are in each hero's skill note (`docs/skills/<id>.md`).
 Those rooms differ from this one and from each other, so their figures compare only within one hero.
+
+## The roster in a crowd (25 December 2026)
+
+A new room measures all nine heroes the same way on the drill engine, since every solo run plays there.
+
+- Stage marsh, minute 1, hero level 8, seven random picks, the hero's HP kept full.
+- Fourteen ground foes stand within 180 px on both sides, and a fallen one is replaced at once.
+- One scripted player plays 60 s: J, a dash from a wind-up beside it, a warp at 55 to 180 px, a spell when ready, and J held for 1.7 s when three foes are close.
+- Each figure is the mean of two or three seeds; one seed swings by about 10%, and Vesper's by up to 30%.
+
+| Hero | Kills before | Kills after | Damage before | Damage after |
+| --- | --- | --- | --- | --- |
+| Kael | 168 | 306 | 28.4k | 52.8k |
+| Cerise | 203 | 344 | 35.1k | 56.3k |
+| Aldric | 178 | 280 | 25.0k | 44.6k |
+| Vesper | 186 | 278 | 27.8k | 45.6k |
+| Saya | 171 | 275 | 31.0k | 44.0k |
+| Yun | 185 | 276 | 37.9k | 57.6k |
+| Brynn | 194 | 330 | 32.9k | 58.3k |
+| Zafir | 288 | 375 | 43.5k | 55.0k |
+| Calder | 192 | 302 | 33.4k | 54.2k |
+
+Before, the best hero killed 1.7 times as many as the weakest; after, 1.4 times.
+Zafir stays first in a crowd because every one of his cuts strikes both sides.
+Most of the rise is shared: the string restarts without a pause, one blow of it covers the hero's back, a spell pressed during a slash is cast as well as poured into the blade, and a new skill opens at level 2.

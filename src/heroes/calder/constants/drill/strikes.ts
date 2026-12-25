@@ -1,3 +1,4 @@
+import { FLOOR_SWEEP } from "../../../../constants/drillArc";
 import { frame } from "../../../../constants/hero";
 import type { DrillStrike, DrillStrikeId } from "../../../../types/drill";
 import type { ActionClip } from "../../../../types/pose";
@@ -50,7 +51,7 @@ export const CALDER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     behind: {
       reach: 38,
       share: 0.85,
-      arc: { cx: 0, cy: -7, sy: 0.22, rot: 0, a0: -2.4, a1: 0.7, W: 12, hold: 0.06, trail: 0.22 },
+      arc: { ...FLOOR_SWEEP, W: 12 },
     },
     poses: posesOf(STRING_CLIPS.breaker, 4, 12, 0.68),
     arc: { cx: 6, cy: -24, sy: 1, rot: 0.05, a0: -3.3, a1: 0.7, W: 16, hold: 0.07 },
