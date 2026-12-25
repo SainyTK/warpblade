@@ -7,7 +7,7 @@ import type { Boon, SkillRole } from "../types/skill";
 import { skillSlots } from "./cardSupply";
 import { type Ranks, resonanceRanks } from "./resonance";
 import type { Rng } from "./rng";
-import { nextRankLevel, skillOf } from "./skills";
+import { nextRankLevel, skillOf, skillRank } from "./skills";
 
 export interface CardView {
   build: Build;
@@ -52,7 +52,7 @@ function skillCards(c: CharacterDef, v: CardView, ranks: Ranks): Weighted[] {
         weight: CARD_WEIGHT.skillLevel * pull,
       });
     } else if (!full && !(s.kind === "ultimate" && ultimate) && isAvailable(s.id)) {
-      out.push({ card: { type: "skill", id: s.id, level: 1 }, weight: CARD_WEIGHT.newSkill * pull });
+      out.push({ card: { type: "skill", id: s.id, level: nextRankLevel(level) }, weight: CARD_WEIGHT.newSkill * pull });
     }
   }
   return out;
@@ -112,8 +112,8 @@ function drawWeighted(pool: Weighted[], count: number, rng: Rng): Card[] {
   return out;
 }
 
-const isNewSkill = (card: Card): boolean => card.type === "skill" && card.level === 1;
-const isRankUp = (card: Card): boolean => card.type === "skill" && card.level > 1;
+const isNewSkill = (card: Card): boolean => card.type === "skill" && skillRank(card.level) === 1;
+const isRankUp = (card: Card): boolean => card.type === "skill" && skillRank(card.level) > 1;
 
 /** cards in a pick: three, and a fourth at `1 - 1/luck` */
 export const cardCount = (luck: number, rng: Rng): number => PICK_COUNT + (rng.chance(1 - 1 / luck) ? 1 : 0);

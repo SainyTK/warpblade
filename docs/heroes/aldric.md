@@ -49,6 +49,7 @@ Solo Adventure runs Aldric on the shared drill engine through `ALDRIC_DRILL` (`s
 
 - Body: his own stance with the kite shield carried forward and the sword low, a shield-first run over the shared run legs, a shield-first dash, his own jump, wall, landing, guard and shield-punch parry poses (`constants/drill/body.ts`). He runs at 100 (Kael 110), jumps a little lower, falls harder and lands 25% longer.
 - Chain: Oath cut, Shield bash (a short shove behind the shield) and Crest breaker, with Sky cut in the air, sampled from his native clips with the shield pushed forward (`constants/drill/strikes.ts`).
+  His answer to being surrounded is the Crest breaker, whose light breaks over the floor just as hard on both sides.
 - Spells: Dawn Lance (a fast gold shard that marks the foe, +15% damage taken for 3 s), Sunpillar (a column on the nearest foe ahead that staggers) and Mending Light (a short burst that heals him 1.5% HP per foe). Each status also rides on infused hits.
 - Charged tiers: Dawn Ward (two piercing light waves), Sunpillar Rank (three pillars ahead), Noon Verdict (a beam that marks and staggers) and Sanctuary (all around; heals 12% HP and leaves burning dawn light), each with his sunburst face cut-in (`ui/cutIn.ts`).
 - Skills: the drill set in `docs/skills/aldric.md`.

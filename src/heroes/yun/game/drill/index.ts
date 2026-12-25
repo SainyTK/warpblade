@@ -26,7 +26,7 @@ export const YUN_DRILL: DrillProfile = {
     attack:
       "Cut with the jian. Press again during the cut to flow into the next, up to three: Willow Cut, Crane Wheel, Returning Tide.",
     ultimate: "Hold to charge Jade Rain through four levels. Release to call down the highest level reached.",
-    cast: "Send the selected sword art at once, or the next ready one. During a cut, fill the jian with it for the next three hits.",
+    cast: "Send the selected sword art at once, or the next ready one. During a cut, it also fills the jian for three hits.",
     cycle: "Select the next of Sword Stream, Sword Lotus and Qi Crescent.",
   },
   modifiers: () => yunModifiers(NEUTRAL_MODIFIERS),

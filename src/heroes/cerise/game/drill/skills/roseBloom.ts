@@ -1,3 +1,4 @@
+import { launchEnemy } from "../../../../../game/enemies/airborne";
 import { game, progress } from "../../../../../game/state";
 import type { CeriseDrillSkill } from "../../../types/drillSkill";
 import { createPetalRing } from "../../effects/petals";
@@ -26,7 +27,7 @@ export const ROSE_BLOOM_DRILL: CeriseDrillSkill = {
       game.fx.push(createPetalRing(foe.x, foe.y - 12, values.ring, values.linger, progress.stats.ap * values.tick, ID));
     }
     if (values.launch && !foe.air) {
-      foe.vy = -180;
+      launchEnemy(foe, -200);
     }
     if (evolved) {
       for (const near of foesNear(foe.x, foe.y - 12, values.full).filter((other) => other !== foe)) {

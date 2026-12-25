@@ -19,9 +19,9 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "One more air slash per jump.", drill: { air: 1 } },
+  { text: "New: landing after an air slash releases every stored cut.", drill: { land: 1 } },
   { text: "New: the air slash drives foes down.", drill: { drive: 1 } },
   { text: "Air slash +50%.", drill: { power: 0.5 } },
-  { text: "New: landing after an air slash releases every stored cut.", drill: { land: 1 } },
   { text: "Air slash +50% to +100%.", drill: { power: 1 } },
   { text: "New: a third air slash per jump.", drill: { air: 2 } },
   { text: "New: the landing sends an ink ring for 1.2x AD.", drill: { ring: 1.2 } },

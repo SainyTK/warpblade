@@ -2,6 +2,7 @@ import { skillEvolved, skillLevel, skillValues } from "../../../../game/skills/q
 import type { DrillHooks, DrillModifiers } from "../../../../types/drill";
 import type { DrillSkillState, KaelDrillSkill } from "../../types/drillSkill";
 import { resetLater, tickLater } from "./later";
+import { releaseCrystalWaves } from "./release";
 import { KAEL_DRILL_SKILLS } from "./skills";
 
 const PREFIX = "drill.";
@@ -51,6 +52,7 @@ export const KAEL_DRILL_HOOKS: DrillHooks = {
     }
   },
   released: (cast) => {
+    releaseCrystalWaves(cast);
     for (const [skill, state] of held()) {
       skill.released?.(cast, state);
     }

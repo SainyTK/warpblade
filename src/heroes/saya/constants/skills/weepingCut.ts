@@ -8,14 +8,14 @@ import { SKILL } from "./ids";
  *  too; `spread` a foe that dies bleeding
  *  passes its stacks on; `burst` attack damage per stack when a release finds `burstAt` or more */
 const LEVELS = levelRows([
-  { text: "A full release leaves the foe bleeding.", values: { stacks: 1, max: 3, damage: 0.06, every: 0.5, time: 3 } },
-  { text: "New: bleeding foes take +10% from releases; most stacks 5.", values: { weak: 0.1, max: 5 } },
+  { text: "A full release leaves the foe bleeding.", values: { stacks: 1, max: 3, damage: 0.16, every: 0.5, time: 3 } },
   { text: "New: early releases leave it bleeding too.", values: { early: 1 } },
-  { text: "Bleed +60%.", values: { damage: 0.1 } },
+  { text: "New: bleeding foes take +10% from releases; most stacks 5.", values: { weak: 0.1, max: 5 } },
+  { text: "Bleed +50%.", values: { damage: 0.24 } },
   { text: "New: a release lays a stack for each cut stored.", values: { perCut: 1 } },
-  { text: "Bleed +60% to +150%; most stacks 8.", values: { damage: 0.15, max: 8 } },
+  { text: "Bleed +50% to +100%; most stacks 8.", values: { damage: 0.32, max: 8 } },
   { text: "New: a foe that dies bleeding passes its stacks to the foes near it.", values: { spread: 1 } },
-  { text: "Bleed +150% to +400%.", values: { damage: 0.3 } },
+  { text: "Bleed +100% to +200%.", values: { damage: 0.5 } },
 ]);
 
 export const WEEPING_CUT: SkillDef = {

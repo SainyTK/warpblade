@@ -22,10 +22,10 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Ink Rain holds foes 0.5 s longer.", drill: { hold: 0.5 } },
+  { text: "New: a second shower falls a beat later for 50%.", drill: { second: 0.5 } },
   { text: "Ink Rain +40%.", drill: { power: 0.4 } },
   { text: "New: Ink Rain marks foes: they take 15% more damage for 3 s.", drill: { mark: 0.15 } },
   { text: "Ink Rain +40% to +90%.", drill: { power: 0.9 } },
-  { text: "New: a second shower falls a beat later for 50%.", drill: { second: 0.5 } },
   { text: "Ink Rain +90% to +160%.", drill: { power: 1.6 } },
   { text: "New: the mark grows to 30%.", drill: { mark: 0.3 } },
   { text: "Ink Rain +160% to +320%.", drill: { power: 3.2 } },

@@ -27,7 +27,7 @@ export function sendWave({ x, y, face, reach, power, source, stun, launch, half 
       half,
       source,
       stun,
-      launch: launch ? 260 : undefined,
+      launch: launch ? -260 : undefined,
     }),
   );
 }

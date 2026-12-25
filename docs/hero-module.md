@@ -392,15 +392,24 @@ The hero's native meter is hidden, U warps, and J held charges the tiers.
 The numbers live in `src/drill/constants.ts` and are the same for every hero.
 
 - Movement (`MOTION`, which a profile's `motion` tunes): direct run, buffered variable-height jump with coyote time, wall slide and wall kick, ground dash and one air dash, dash-jump that carries the dash speed.
-- Slash chain: three ground slashes and one air slash per jump, chained by pressing J during the swing.
+- Slash chain: three ground slashes and two air slashes per jump (`AIR_SLASHES`), chained by pressing J during the swing.
+  The third slash chains back into the first at 80% of its duration (`STRIKE_RESTART`), so J never dies at the end of the string.
+  A direction held as a slash begins turns the hero for that slash; nothing else ever turns them.
+  Holding forward leans each slash 9 px further while no foe stands within 18 px ahead (`STRIKE_LEAN`), and holding back keeps the feet still.
+  A slash out of a ground dash carries 22 px on (`DASH_CARRY`), and an air slash that lands halts the fall for a moment (`AIR_HIT_LIFT`).
+- Blows that cover behind: a strike with `behind` also hits foes at the hero's back, at a share of its damage, so every hero has one blow of the string that answers being surrounded.
 - Keen blow: J pressed within `KEEN_WINDOW` (0.1 seconds) after a ground slash landed a hit makes the next slash Keen; it shows the KEEN cue and its hits are sure crits, so the `blow` event carries `keen: true`.
 - Perfect dodge: the first real hit a dash avoids gives the shared perfect dodge reward (`rewardPerfectDodge`: Flow, slow motion, MP and stamina, the PERFECT cue, the `perfectDodge` event, and a reel for the mini boss or boss whose blow it was), once per dash (`src/drill/perfectDodge.ts`).
+- Buffers: jump, dash and J pressed during a lock (a spell release, a hurt, a warp) wait for its end, and a jump pressed during a ground slash fires just after the blow lands.
+  A dash pressed more than 0.09 seconds before the blow (`DASH_PATIENCE`) cuts the wind-up at once.
 - Follow-ups: U during a slash queues the warp strike, L queues a dash and K during a ground slash queues the enhanced parry; each fires at the slash's cancel point, just after its hit.
   A dash takes the slot once it is ready: an L press during a slash is kept until the dash is ready, the slash ends or the slash chains into the next one, and outside a slash an L press while the dash recharges is kept for the motion buffer (0.11 seconds); a press whose buffer runs out first is dropped.
   A warp press replaces any queued follow-up; a dash and an enhanced parry take the slot first come, first served.
 - Guard: K held blocks from the front, a press just before impact parries (`DEFENSE.parryWindow`).
-- Spells: I prepares the selected spell for 3 seconds (`SPELL_PREPARATION`), the next I once it is ready casts it, and I during a slash pours it into the weapon for 3 landed hits (`INFUSION_HITS`); O cycles the known spells while nothing is prepared, and each new selection pops an outlined emblem of its look (flame, shard or spark) over the hero (`drawSpellSelection`).
+- Spells: I casts the selected spell at once, or the next ready one; I during a slash casts it too and also pours it into the weapon for 3 landed hits (`INFUSION_HITS`); O cycles the known spells, and each new selection pops an outlined emblem of its look (flame, shard or spark) over the hero (`drawSpellSelection`).
 - Charged tiers: J held past `CHARGE_START` shows the charge; release uses the highest of the four tiers reached and plays the face cut-in.
+  A blow taken while J is held keeps the charge, so a hero in a crowd can still finish it.
+  The hero moves again 0.24 seconds after the blow (`SKILL_CUT`), sheltered for a quarter second, while the effect plays out where it struck (`Session.fadingCast`).
 
 The engine emits these skill events on top of the shared ones: `slash` (strike, landed, element), `prepare` (spell), `infuse` (spell), `cast` (the spell id), `warp`, `dash`, `jump`, `ultimate` (the tier level), `perfectDodge`, `parry` and `block`, plus `blow` (with `keen`) and `kill` from the shared damage code.
 A meter of the hero's own, such as Vesper's Tempo, is fed from these events in the hero's folder.
@@ -433,7 +442,7 @@ export interface DrillProfile {
 
 | Field | What it holds |
 | --- | --- |
-| `strikes` | `first`, `second`, `third` and `air`: timing (`hit`, `duration`), `reach`, `height`, forward `step`, `next` in the chain, `damage` as a multiple of one plain slash, `finisher`, an optional `force` (`push` in pixels per second, `stagger` seconds, and `heavy`, which breaks guards and wind-ups) for a weightier blow, the four `poses` the slash blends through (left out when `clips.strikes` gives the frames) and the trail `arc` |
+| `strikes` | `first`, `second`, `third` and `air`: timing (`hit`, `duration`), `reach`, `height`, forward `step`, `next` in the chain, `damage` as a multiple of one plain slash, `finisher`, an optional `behind` (`reach`, `share` of the damage and its own trail `arc`), an optional `force` (`push` in pixels per second, `stagger` seconds, and `heavy`, which breaks guards and wind-ups) for a weightier blow, the four `poses` the slash blends through (left out when `clips.strikes` gives the frames) and the trail `arc` |
 | `attack` | the drill's damage unit; every damage number in the profile is divided by it and multiplied by the hero's AD (slashes) or AP (spells, tiers). Kael and Cerise use 10 |
 | `spells` | the spell set in O order: `id` (also the touch art id and the `cast` event's ability), `name` (shown when the HUD slot is selected), `color`, `core`, `damage`, `radius`, `range`, `speed` (a travelling bolt) or `null` with a `delay` (strikes the nearest foe ahead), `look` (`flame`, `shard` or `spark`), `freeze` seconds, an optional `status(foe)` that both the spell and every infused hit apply, optional `drawBolt` and `drawImpact` that replace the shared look, and an optional effect sprite `art` slot |
 | `known()` | the spells known now; skills that unlock a spell filter here |
@@ -447,7 +456,7 @@ export interface DrillProfile {
 | `motion` | movement numbers over the shared `MOTION` (`src/drill/constants.ts`): run speed, jump rise and gravity, dash speed and time, wall kick, and `landing`, which scales how long the landing recovery takes; leave out what the hero shares with Kael. The engine resolves it once into `session.motion` |
 | `poses` | body poses over the shared ones (`src/drill/view/poses/`): `stance`, `breathe`, `run(phase)`, `brake`, `low`, `touchdown`, `dash`, `airDash`, `rise`, `leap`, `kick`, `fall`, `wall`, `guard`, `airGuard`, `stagger`, `parryContact`, `parryReturn`, `spell` (the release), `skillWindup` and `skillCut` (the tiers, unless a tier sets its own `windup` or `cut`), and `warpThrow(age)`, `warpFlight(age)` and `warpArrival(age)` for the three warp phases, so each hero has its own silhouette in every state |
 | `clips` | motion clips, one pose per animation frame, that replace what the engine would bake from `poses`, `strikes` and `tiers` (next section) |
-| `art` | the hero's effect atlas in `src/effectArt/`; with it the engine stamps each spell's `art` sprite under its bolt and impact, the hero's `infusion` sprite along the infused weapon, and each tier's `art` sprite under its strike (scaled in, held, faded, with an additive flash). The hero's own draw hooks and the shared particles draw on top. Kael has none |
+| `art` | the hero's effect atlas in `src/effectArt/`; with it the engine stamps each spell's `art` sprite under its bolt and impact, the hero's `infusion` sprite along the infused weapon, and each tier's `art` sprite under its strike (scaled in, held, faded, with an additive flash). The hero's own draw hooks and the shared particles draw on top. The atlas loads as the hero's run begins. Kael has none |
 | `hooks` | `spellHit(foe, spell)`, `dashed(foes)`, `swordHit(foe, infusion)`, `slashed(strike, landed)`, `released(cast)`, `tick(dt)`, `drawBack()`, `draw()`, `drawOverEffects()` (over the hit effects, under the damage numbers), `reset()` for anything the shared engine does not do |
 | `parryStrike` | optional: the ground strike J starts during the parry pose, Keen and with its load cut to two frames (`PARRY_STRIKE_LOAD`); without it J after a parry starts `first` as any other time. Cerise's Rose Warden sets `third` |
 | `jobs` | the profile of each of the hero's jobs by job id, read by the gate while that job is chosen; leave it out on the job profiles themselves |

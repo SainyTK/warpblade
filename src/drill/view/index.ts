@@ -1,5 +1,6 @@
+import { preloadEffectArt } from "../../effectArt";
 import { place } from "../../engine/frame";
-import type { DrillProfile, Session } from "../../types/drill";
+import type { DrillProfile, Session, SkillCast } from "../../types/drill";
 import type { Pose } from "../../types/pose";
 import type { Vec } from "../../types/rig";
 import type { SpriteImage } from "../../types/sprite";
@@ -20,8 +21,13 @@ import { drawSpellSelection } from "./spellSelection";
 import { drawInfusedBlade } from "./swordEffects";
 import { drawFlyingSword, drawWarpGhosts, drawWarpTrace } from "./warpEffects";
 
+const shownCast = ({ fighter, fadingCast }: Session): SkillCast | null => fighter.skillCast ?? fadingCast;
+
 export function createDrillView(profile: DrillProfile) {
   const portrait = loadPortrait(profile);
+  if (profile.art) {
+    void preloadEffectArt([profile.art]);
+  }
   const motion = createFighterMotion(drillClips(profile, drillMotion(profile)));
   const slashes = createSlashView();
   const trail = createDashTrail();
@@ -39,8 +45,9 @@ export function createDrillView(profile: DrillProfile) {
       if (!current) {
         return;
       }
-      drawSkillDarkness(current.fighter.skillCast, cameraX);
-      drawSkillArtBehind(current.profile, current.fighter.skillCast);
+      const cast = shownCast(current);
+      drawSkillDarkness(cast, cameraX);
+      drawSkillArtBehind(current.profile, cast);
       drawSkillCharge(current);
       current.profile.hooks?.drawBack?.();
       trail.draw();
@@ -60,7 +67,7 @@ export function createDrillView(profile: DrillProfile) {
       }
     },
     drawPortrait(ctx: CanvasRenderingContext2D): void {
-      const cast = current?.fighter.skillCast;
+      const cast = current ? shownCast(current) : null;
       if (current && cast) {
         (current.profile.drawCutIn ?? drawCutIn)(ctx, cast, portrait);
       }
@@ -92,7 +99,7 @@ export function createDrillView(profile: DrillProfile) {
         drawImpactArt(profile, impact);
         drawElementImpact(impact);
       }
-      drawSkillImpact(profile, fighter.skillCast);
+      drawSkillImpact(profile, shownCast(current));
       drawDefenseCue(defenseCue);
       drawSpellSelection(fighter, cameraX);
       profile.hooks?.draw?.();

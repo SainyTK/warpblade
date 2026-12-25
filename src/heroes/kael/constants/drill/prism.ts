@@ -1,12 +1,13 @@
+import { FLOOR_SWEEP } from "../../../../constants/drillArc";
 import type { DrillMotion, DrillStrike, DrillStrikeId } from "../../../../types/drill";
 
 export const PRISM_MOTION: Partial<DrillMotion> = {
-  run: 92,
-  groundAccel: 2300,
+  run: 101,
+  groundAccel: 2700,
   groundBrake: 3000,
   airAccel: 1150,
   rise: 318,
-  fallGravity: 1300,
+  fallGravity: 1440,
   dash: 250,
   dashRecovery: 0.36,
   dashJump: 196,
@@ -56,6 +57,11 @@ export const PRISM_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 2.8,
     finisher: true,
+    behind: {
+      reach: 36,
+      share: 0.7,
+      arc: { ...FLOOR_SWEEP, W: 12 },
+    },
     force: { push: 110, stagger: 0.6, heavy: true },
     arc: { cx: 8, cy: -19, sy: 0.95, rot: 0.05, a0: -2.05, a1: 1.3, W: 15, hold: 0.08, trail: 0.24 },
   },

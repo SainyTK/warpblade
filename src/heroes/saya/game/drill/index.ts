@@ -40,7 +40,7 @@ export const SAYA_DRILL: DrillProfile = {
     attack:
       "Draw, return cut, sheathe. Each cut stores ink in the foe; the sheathe's click releases every stored cut at once.",
     ultimate: "Hold to charge Silent Moon through four levels. Release to use the highest level reached.",
-    cast: "Cast the selected spell at once, or the next ready one. During a cut, ink the blade with it.",
+    cast: "Cast the selected spell at once, or the next ready one. During a cut, it also inks the blade for three hits.",
     cycle: "Select the next of Crescent Wave, Ink Rain and Still Water.",
   },
   modifiers: () => sayaModifiers(NEUTRAL_MODIFIERS),

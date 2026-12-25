@@ -1,3 +1,4 @@
+import { FLOOR_SWEEP } from "../../../../constants/drillArc";
 import { frame } from "../../../../constants/hero";
 import type { DrillStrike, DrillStrikeId } from "../../../../types/drill";
 import type { SlashShape } from "../../../../types/effect";
@@ -51,6 +52,11 @@ export const BRYNN_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 2.4,
     finisher: true,
+    behind: {
+      reach: 40,
+      share: 0.7,
+      arc: { ...FLOOR_SWEEP, W: 11 },
+    },
     poses: posesOf(BRYNN_STRING_CLIPS.slam, 7, 15, 0.7),
     arc: arcOf(SLASH.slam),
   },

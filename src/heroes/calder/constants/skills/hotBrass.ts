@@ -5,15 +5,15 @@ import { evolvedRow, levelRows } from "../../../../utils/skillRows";
 const LEVELS = levelRows([
   {
     text: "Every sixth round flings hot casings that burn foes nearby.",
-    values: { casings: 3, damage: 0.12, range: 70 },
+    values: { casings: 3, damage: 0.3, range: 70 },
   },
-  { text: "Burn 0.12 to 0.2; range 90 px.", values: { damage: 0.2, range: 90 } },
   { text: "New: twice as many casings.", values: { quick: 1 } },
+  { text: "Burn 0.3 to 0.4; range 90 px.", values: { damage: 0.4, range: 90 } },
   { text: "New: casings stagger foes.", values: { stagger: 0.4 } },
-  { text: "Burn 0.2 to 0.4.", values: { damage: 0.4 } },
+  { text: "Burn 0.4 to 0.6.", values: { damage: 0.6 } },
   { text: "New: Cylinder Break throws casings too.", values: { ult: 1 } },
   { text: "New: six casings a throw.", values: { casings: 6 } },
-  { text: "Burn 0.4 to 1.5.", values: { damage: 1.5 } },
+  { text: "Burn 0.6 to 1.5.", values: { damage: 1.5 } },
 ]);
 
 export const HOT_BRASS: SkillDef = {

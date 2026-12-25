@@ -11,8 +11,8 @@ const LEVELS = levelRows([
     text: "Brushline's stroke stays on the floor 2 s; foes on it take ink damage.",
     values: { time: 2, damage: 0.4, every: 0.4, wide: 1 },
   },
-  { text: "The trail stays 2 to 3 s.", values: { time: 3 } },
   { text: "New: Moonrise leaves a trail too.", values: { rise: 1 } },
+  { text: "The trail stays 2 to 3 s.", values: { time: 3 } },
   { text: "Trail damage +60%.", values: { damage: 0.65 } },
   { text: "New: foes on the trail are slowed.", values: { slow: 1 } },
   { text: "Trail damage +60% to +150%; 4 s.", values: { damage: 1, time: 4 } },
@@ -22,8 +22,8 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Infused hits leave a bleeding ink line: 0.3x AP every 0.5 s for 3 s.", drill: { bleed: 0.3, time: 3 } },
-  { text: "The bleed lasts 3 to 4 s.", drill: { time: 4 } },
   { text: "New: the bleed stacks up to 3 times.", drill: { stacks: 3 } },
+  { text: "The bleed lasts 3 to 4 s.", drill: { time: 4 } },
   { text: "Bleed +60%.", drill: { bleed: 0.5 } },
   { text: "New: every slash stores 40% more.", drill: { store: 0.4 } },
   { text: "Bleed +60% to +150%.", drill: { bleed: 0.75 } },

@@ -16,8 +16,8 @@ const NATIVE = levelRows([
 
 const LEVELS = onDrill(NATIVE, [
   { text: "Crest breaker +50%.", drill: { finisher: 0.5 } },
-  { text: "New: Crest breaker knocks the foe down for 0.7 s.", drill: { stagger: 0.7 } },
   { text: "New: Crest breaker shakes the floor in a 30 px ring, 0.8 attack.", drill: { ring: 0.8, radius: 30 } },
+  { text: "New: Crest breaker knocks the foe down for 0.7 s.", drill: { stagger: 0.7 } },
   { text: "Crest breaker +50% to +100%.", drill: { finisher: 1 } },
   { text: "New: a pillar of light falls on the foe it strikes.", drill: { pillar: 1 } },
   { text: "Crest breaker +100% to +160%; the ring twice as hard.", drill: { finisher: 1.6, ring: 1.6 } },

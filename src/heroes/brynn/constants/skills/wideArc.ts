@@ -15,9 +15,9 @@ const LEVELS = drillLevels(
   ],
   [
     { text: "The first slash cuts for an extra 0.4 AD.", drill: { cut: 0.4 } },
+    { text: "New: the first slash drags foes in toward her.", drill: { drag: 60 } },
     { text: "New: the first slash staggers foes.", drill: { stagger: 0.35 } },
     { text: "Extra cut 0.4 to 0.7 AD.", drill: { cut: 0.7 } },
-    { text: "New: the first slash drags foes in toward her.", drill: { drag: 60 } },
     { text: "New: the sweep also cuts foes just behind her.", drill: { behind: 1 } },
     { text: "Extra cut 0.7 to 1.4 AD.", drill: { cut: 1.4 } },
     { text: "New: foes it strikes burn.", drill: { burn: 1.5 } },

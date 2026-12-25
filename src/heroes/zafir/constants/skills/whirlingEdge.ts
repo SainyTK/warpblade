@@ -15,8 +15,8 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "The sweep turn deals +40%.", drill: { first: 0.4 } },
-  { text: "Sweep turn +40% to +70%.", drill: { first: 0.7 } },
   { text: "New: the sweep turn throws a sand crescent out each side.", drill: { crescent: 0.5 } },
+  { text: "Sweep turn +40% to +70%.", drill: { first: 0.7 } },
   { text: "Sweep turn +70% to +110%.", drill: { first: 1.1 } },
   { text: "New: the sweep turn drags the foes it cuts in toward you.", drill: { drag: 14 } },
   { text: "Sweep turn +110% to +200%; crescents twice as hard.", drill: { first: 2, crescent: 1 } },

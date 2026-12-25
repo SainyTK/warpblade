@@ -16,8 +16,8 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = onDrill(LEVELS, [
   { text: "One more air cut per jump.", drill: { airSlashes: 1 } },
-  { text: "New: a wall kick sends a qi ring for 1 AD.", drill: { kick: 1 } },
   { text: "New: landing after an air cut sends a qi ring for 1 AD.", drill: { land: 1 } },
+  { text: "New: a wall kick sends a qi ring for 1 AD.", drill: { kick: 1 } },
   { text: "Kick and landing rings 2 AD.", drill: { kick: 2, land: 2 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "Rings 3.5 AD.", drill: { kick: 3.5, land: 3.5 } },

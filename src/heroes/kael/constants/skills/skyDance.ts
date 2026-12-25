@@ -15,8 +15,8 @@ const NATIVE: readonly NativeStep[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "One more air slash per jump.", drill: { airSlashes: 1 } },
-  { text: "New: a wall kick cuts foes at the wall for 0.6 AD.", drill: { kick: 0.6 } },
   { text: "New: landing after an air slash stomps foes for 0.6 AD.", drill: { stomp: 0.6 } },
+  { text: "New: a wall kick cuts foes at the wall for 0.6 AD.", drill: { kick: 0.6 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "Kick and stomp 1.2 AD.", drill: { kick: 1.2, stomp: 1.2 } },
   { text: "A third air slash per jump.", drill: { airSlashes: 2 } },

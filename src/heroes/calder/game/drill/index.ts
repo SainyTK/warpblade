@@ -26,7 +26,7 @@ export const CALDER_DRILL: DrillProfile = {
     warp: "Throw the blade at the nearest foe ahead and warp to it, firing a round as you land.",
     ultimate:
       "Hold to charge through Breach Cut, Buckshot Wall, Green Line and Cylinder Break. Release to use the highest reached.",
-    cast: "Fire the selected shell at once, or the next ready one. During a cut, load it into the blade for the next hits.",
+    cast: "Fire the selected shell at once, or the next ready one. During a cut, it also loads the blade for three hits.",
     cycle: "Select the next of Phosphor Shell, Chain Shot and Blast Charge.",
   },
   modifiers: () => calderModifiers(NEUTRAL_MODIFIERS),

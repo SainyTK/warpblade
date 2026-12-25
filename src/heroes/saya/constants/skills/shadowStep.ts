@@ -19,9 +19,9 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Untouchable while dashing.", drill: { inv: 0.16 } },
+  { text: "New: an afterimage cuts where the dash began for 1x AD.", drill: { after: 1 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "New: the air dash restores the air slash.", drill: { refresh: 1 } },
-  { text: "New: an afterimage cuts where the dash began for 1x AD.", drill: { after: 1 } },
   { text: "Afterimage 1x to 2x AD.", drill: { after: 2 } },
   { text: "New: a third air dash.", drill: { airDashes: 2 } },
   { text: "New: the afterimage stores its cut too.", drill: { afterStore: 1 } },

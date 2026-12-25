@@ -15,11 +15,11 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "One more air dash.", drill: { airDashes: 1 } },
+  { text: "New: a dash past a foe recharges the dash.", drill: { refresh: 1 } },
   { text: "New: foes you dash past are blinded 1 s.", drill: { cloud: 1 } },
   { text: "New: nothing can hurt you while you dash.", drill: { untouchable: 1 } },
   { text: "Blind 1 to 1.5 s.", drill: { cloud: 1.5 } },
   { text: "New: a second extra air dash.", drill: { airDashes: 2 } },
-  { text: "New: a dash past a foe recharges the dash.", drill: { refresh: 1 } },
   { text: "New: foes you dash past bleed a wound; blind 1.5 to 2.2 s.", drill: { wounds: 1, cloud: 2.2 } },
   { text: "New: a third extra air dash.", drill: { airDashes: 3 } },
 ]);

@@ -1,3 +1,4 @@
+import { RES } from "../../constants/stage";
 import { type EffectSlot, effectFrameAt, effectSprite, stampEffectSprite } from "../../effectArt";
 import { place } from "../../engine/frame";
 import type { DrillProfile, ElementImpact, ElementProjectile, Fighter, SkillCast } from "../../types/drill";
@@ -66,15 +67,16 @@ export function drawTierArt(profile: DrillProfile, cast: SkillCast, progress: nu
   const fit = (tier.around ? tier.reach * 2 : tier.reach) / width;
   const scale = fit * (0.55 + 0.45 * ease.outCubic(smooth(0, 0.16, progress)));
   const ahead = tier.around ? 0 : tier.reach * 0.5;
+  const middle = (-height * scale) / (2 * RES);
   place(x, y, face < 0);
-  stampEffectSprite(sprite, ahead, (-height * scale) / 2, {
+  stampEffectSprite(sprite, ahead, middle, {
     frame: effectFrameAt(sprite, progress, false),
     scale,
     alpha: fade,
   });
   const flash = 1 - smooth(0, TIER_FLASH, progress);
   if (flash > 0) {
-    stampEffectSprite(sprite, ahead, (-height * scale) / 2, { scale: scale * 1.08, alpha: flash, blend: "additive" });
+    stampEffectSprite(sprite, ahead, middle, { scale: scale * 1.08, alpha: flash, blend: "additive" });
   }
   place();
 }

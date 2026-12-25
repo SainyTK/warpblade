@@ -2,7 +2,7 @@ import type { DrillStrikeId } from "../../../../types/drill";
 import type { Enemy } from "../../../../types/enemy";
 import { fireRound } from "./round";
 
-const POWER = { third: 0.8, warp: 0.6 } as const;
+const POWER = { third: 1.1, warp: 0.8 } as const;
 const struck: Enemy[] = [];
 
 export function noteStruck(foe: Enemy): void {

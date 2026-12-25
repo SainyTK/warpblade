@@ -49,7 +49,6 @@ export function defend(session: Session, incoming: Side): DefenseCue {
     h.airDashActive = false;
     h.spellRelease = null;
     h.warp = null;
-    h.chargeHeldFor = null;
     h.jumpBoost = false;
     h.vx = incoming * 96;
   } else if (kind === "parry" || kind === "enhancedParry") {

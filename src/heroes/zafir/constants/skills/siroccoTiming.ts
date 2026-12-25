@@ -15,9 +15,9 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "The air slash deals +50%.", drill: { air: 0.5 } },
+  { text: "New: an air slash sends a hot gust ahead along the floor.", drill: { gust: 0.6 } },
   { text: "New: one more air slash per jump.", drill: { slashes: 1 } },
   { text: "Air slash +50% to +90%.", drill: { air: 0.9 } },
-  { text: "New: an air slash sends a hot gust ahead along the floor.", drill: { gust: 0.6 } },
   { text: "New: an air slash opens a wound.", drill: { wounds: 1 } },
   { text: "Air slash +90% to +200%; gust 0.6 to 1.4.", drill: { air: 2, gust: 1.4 } },
   { text: "New: a third air slash per jump.", drill: { slashes: 2 } },

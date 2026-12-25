@@ -1,4 +1,5 @@
 import { drillFighter } from "../../../../../drill";
+import { launchEnemy } from "../../../../../game/enemies/airborne";
 import { hero, progress } from "../../../../../game/state";
 import { SKILL } from "../../../constants/skills/ids";
 import type { SayaDrillSkill } from "../../../types/drillSkill";
@@ -8,7 +9,7 @@ import { later } from "../later";
 import { cutAngle, foesAlong, skillStrike } from "../targets";
 
 const BEHIND = 36;
-const LAUNCH = 230;
+const LAUNCH = -230;
 
 function cutAround(power: number, store: number, pull: boolean, all: boolean): void {
   for (const foe of foesAlong(-BEHIND, all ? BEHIND : -2)) {
@@ -30,7 +31,7 @@ export const REVERSE_EDGE_DRILL: SayaDrillSkill = {
     }
     skillStrike(foe, values.second ?? 0, SKILL.reverse, values.launch ? { launch: LAUNCH } : {});
     if (values.launch && !values.second) {
-      foe.vy = -LAUNCH;
+      launchEnemy(foe, LAUNCH);
     }
     if (values.chill) {
       foe.chill = Math.max(foe.chill, values.chill);

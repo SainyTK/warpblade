@@ -1,4 +1,5 @@
 import { drillFighter } from "../../../../../drill";
+import { launchEnemy } from "../../../../../game/enemies/airborne";
 import { hero, progress } from "../../../../../game/state";
 import type { CalderDrillSkill } from "../../../types/drillSkill";
 import { roundBlast } from "../../effects/roundBlast";
@@ -20,7 +21,7 @@ export const RECOIL_DASH_DRILL: CalderDrillSkill = {
     for (const foe of foes) {
       fireRound(foe, { power: values.round, kind: "shot", hot: !!values.hot, source: ID });
       if (values.launch && foe.hp > 0) {
-        foe.vy = Math.min(foe.vy, -160);
+        launchEnemy(foe, -190);
       }
     }
     const h = drillFighter();

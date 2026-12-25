@@ -1,4 +1,5 @@
 import { drillFighter } from "../../../../../drill";
+import { launchEnemy } from "../../../../../game/enemies/airborne";
 import { staggerFoe } from "../../../../../game/enemies/stagger";
 import { progress } from "../../../../../game/state";
 import type { YunDrillSkill } from "../../../types/drillSkill";
@@ -20,7 +21,7 @@ export const QI_CRESCENT_DRILL: YunDrillSkill = {
       staggerFoe(foe, values.stagger);
     }
     if (values.launch) {
-      foe.vy = Math.min(foe.vy, -220);
+      launchEnemy(foe, -220);
     }
     const face = Math.sign(foe.x - (drillFighter()?.x ?? foe.x)) || 1;
     const at = { x: foe.x - face * 6, y: foe.y - 16, face, reach: 18 };

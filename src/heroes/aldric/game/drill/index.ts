@@ -43,7 +43,7 @@ export const ALDRIC_DRILL: DrillProfile = {
       "Hold the kite shield up to block from the front. Tap just before impact to parry with a shield punch. Press during a ground blow for an enhanced parry.",
     ultimate:
       "Hold to charge through Dawn Ward, Sunpillar Rank, Noon Verdict and Sanctuary. Release to use the highest reached.",
-    cast: "Cast the selected light spell at once, or the next ready one. During a blow, pour it into the sword.",
+    cast: "Cast the selected light spell at once, or the next ready one. During a blow, it also fills the sword for three hits.",
     cycle: "Select the next of Dawn Lance, Sunpillar and Mending Light.",
   },
   modifiers: () => aldricModifiers(NEUTRAL_MODIFIERS),

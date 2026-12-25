@@ -10,7 +10,7 @@ Numbers here are starting values; balance changes them in the constants files, n
 ## Words
 
 - **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 3 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
-- **Rank**: one step of a skill: rank 1 is level 1, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS`).
+- **Rank**: one step of a skill: rank 1 is level 2, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS`).
   The HUD strip of held skills, the chest notice, the pause screen and the card pips show ranks.
 - **Resonance**: an element's rank, from the skills and Arts held in it.
 - **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.

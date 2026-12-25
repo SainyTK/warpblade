@@ -1,3 +1,4 @@
+import { FLOOR_SWEEP } from "../../../../constants/drillArc";
 import { frame } from "../../../../constants/hero";
 import type { DrillStrike, DrillStrikeId } from "../../../../types/drill";
 import type { ActionClip, Pose } from "../../../../types/pose";
@@ -20,11 +21,11 @@ export const ALDRIC_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
   first: {
     hit: 0.09,
     duration: 0.31,
-    reach: 33,
+    reach: 35,
     height: 14,
     step: 4,
     next: "second",
-    damage: 1.1,
+    damage: 1.2,
     finisher: false,
     poses: posesOf(STRING_CLIPS.oathCut, 9, 0.64, 3.5),
     arc: { cx: 4, cy: -19, sy: 0.8, rot: -0.15, a0: -1.7, a1: 1.1, W: 12, ramp: DAWN_RAMP },
@@ -32,11 +33,11 @@ export const ALDRIC_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
   second: {
     hit: 0.085,
     duration: 0.3,
-    reach: 27,
+    reach: 34,
     height: 16,
     step: 9,
     next: "third",
-    damage: 0.9,
+    damage: 1.15,
     finisher: false,
     poses: posesOf(STRING_CLIPS.shieldBash, 9, 0.62, 1),
     arc: { cx: 9, cy: -18, sy: 0.28, rot: 0, a0: -1.3, a1: 1.3, W: 10, sweep: 0.03, ramp: DAWN_RAMP },
@@ -48,8 +49,13 @@ export const ALDRIC_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 16,
     step: 10,
     next: null,
-    damage: 2.1,
+    damage: 2.3,
     finisher: true,
+    behind: {
+      reach: 38,
+      share: 1,
+      arc: { ...FLOOR_SWEEP, W: 10, ramp: DAWN_RAMP },
+    },
     poses: posesOf(STRING_CLIPS.crestBreaker, 12, 0.72, 3),
     arc: { cx: 4, cy: -24, sy: 0.72, rot: 0.15, a0: -3.1, a1: 1.05, W: 15, hold: 0.06, ramp: DAWN_RAMP },
   },

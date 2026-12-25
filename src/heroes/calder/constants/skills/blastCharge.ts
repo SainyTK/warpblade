@@ -19,8 +19,8 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = withDrill(LEVELS, [
   { text: "Blast Charge +50% and throws foes.", drill: { bonus: 0.5 } },
-  { text: "New: the blast breaks guards.", drill: { heavy: 1 } },
   { text: "New: a second charge sticks to another foe.", drill: { second: 1 } },
+  { text: "New: the blast breaks guards.", drill: { heavy: 1 } },
   { text: "Blast Charge +50% to +120%.", drill: { bonus: 1.2 } },
   { text: "New: staggers for 1 s.", drill: { stagger: 1 } },
   { text: "Blast Charge +120% to +250%.", drill: { bonus: 2.5 } },

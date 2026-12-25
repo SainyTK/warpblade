@@ -15,10 +15,10 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Sandspout holds the foes it hits for 0.5 s.", drill: { halt: 0.5 } },
+  { text: "New: a sunk foe drags the foes beside it down too.", drill: { drag: 1 } },
   { text: "New: Sandspout cuts 0.6 harder.", drill: { power: 0.6 } },
   { text: "New: Sandspout opens two more wounds.", drill: { wounds: 2 } },
   { text: "Sandspout cut 0.6 to 1.2.", drill: { power: 1.2 } },
-  { text: "New: a sunk foe drags the foes beside it down too.", drill: { drag: 1 } },
   { text: "Sandspout cut 1.2 to 2.4; holds 0.5 to 1 s.", drill: { power: 2.4, halt: 1 } },
   { text: "New: a second spout follows the first.", drill: { twin: 1 } },
   { text: "Sandspout cut 2.4 to 5.", drill: { power: 5 } },

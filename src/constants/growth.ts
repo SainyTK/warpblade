@@ -4,7 +4,7 @@ export const SKILL_SLOT_LEVELS: readonly number[] = [1, 1, 1, 1, 10, 20];
 export const SKILL_SLOTS = SKILL_SLOT_LEVELS.length;
 export const SKILL_MAX_LEVEL = 8;
 /** the skill level each rank reaches: a skill card raises a skill by one rank, so a skill tops out in three picks */
-export const SKILL_RANK_LEVELS: readonly number[] = [1, 4, 8];
+export const SKILL_RANK_LEVELS: readonly number[] = [2, 4, 8];
 export const SKILL_RANKS = SKILL_RANK_LEVELS.length;
 /** picks a stage gives, at the levels the band reaches at even steps of the clock */
 export const STAGE_PICKS = 12;
@@ -16,6 +16,7 @@ export const ATTUNEMENT = { levels: 3, resonance: 3 } as const;
 export const EVOLVE_PARTNER_LEVEL = 4;
 /** foes one pull-off of a precise skill pays off on: the foe the hard move was aimed at (docs/skill-design.md) */
 export const PRECISE_TARGETS = 1;
+export const FIRST_STACK_TICK = 0.15;
 /** experience for the next level in a stage: base x growth^(level - 1), so every level costs more than the last */
 export const XP_CURVE = { base: 15, growth: 1.3 } as const;
 /** the wave arena pays fixed experience a foe, growing by wave: base + step x (level - 1) */

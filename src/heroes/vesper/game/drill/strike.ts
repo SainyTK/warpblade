@@ -16,10 +16,3 @@ export function foesNear(x: number, y: number, radius: number): Enemy[] {
     return foe.hp > 0 && Math.hypot(fx - x, fy - y) <= radius;
   });
 }
-
-export function foesAhead(x: number, y: number, face: number, reach: number, height: number): Enemy[] {
-  return game.enemies.filter((foe) => {
-    const ahead = (foe.x - x) * face;
-    return foe.hp > 0 && ahead >= -6 && ahead <= reach && Math.abs(foe.y - y) <= height;
-  });
-}

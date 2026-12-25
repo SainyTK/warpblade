@@ -7,13 +7,14 @@ export const DRILL_STATUS = {
   threadPull: 60,
   infusedEcho: { power: 0.3, delay: 0.09 },
   finisherLaunch: -240,
-  finisherLeap: 230,
+  finisherLeap: 195,
+  leapShelter: 0.45,
   airJuggle: -150,
 } as const;
 
 export const TIER_EFFECT = {
   waveShare: 0.35,
-  danceShare: 0.22,
+  danceShare: 0.28,
   danceGap: 0.07,
   phantomLife: 0.32,
 } as const;

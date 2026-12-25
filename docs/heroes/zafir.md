@@ -134,6 +134,7 @@ His movement numbers (`constants/drill/motion.ts`) make him the quickest on the 
 His own poses (`constants/drill/locomotion.ts`) keep the scimitar laid back over his shoulders with the other hand on the sash at rest, and the dash is a low spinning turn with his back to the camera.
 His run (`game/drill/runPose.ts`) is fitted to the shared reference trace with the blade trailing low behind him.
 The chain is three spins sampled from his native clips (`constants/drill/strikes.ts`): the sweep turn, the rising turn and the twin turn, plus the spinning descent in the air.
+His answer to being surrounded is the whole chain: every spin cuts behind him as well as ahead.
 Every spin also cuts behind him at 75%, and the twin turn adds a high ring 0.1 s after the low one.
 Every cut opens a wound and feeds the Whirl, so the sand ring still turns round him.
 The warp arrives in a full ring, and the enhanced parry stays open 0.25 s; a parry still leaves his mirage.

@@ -129,7 +129,7 @@ Higher charge levels draw more lines and hit harder; her one ultimate skill, Sil
 Every solo Adventure plays Saya on the shared drill engine (`docs/hero-module.md`, "The drill engine").
 Her profile is `SAYA_DRILL` in `src/heroes/saya/game/drill/index.ts`; co-op and the wave arena keep the native kit below.
 
-Movement is the shared model with lighter, quicker numbers (`constants/drill/motion.ts`): run 118, rise 338, a shorter and faster dash (300 for 0.14 s), dash-jump 232 and wall kick 184.
+Movement is the shared model with lighter, quicker numbers (`constants/drill/motion.ts`): run 126, rise 338, a shorter and faster dash (300 for 0.14 s), dash-jump 232 and wall kick 184.
 Her own poses (`constants/drill/poses.ts`, `game/drill/run.ts`) keep the katana sheathed with the sword hand on the hilt in every stance, run, jump, dash, wall and landing pose, and the guard holds the sheathed blade across her body.
 
 The chain (`constants/drill/strikes.ts`) samples her native clips:
@@ -137,6 +137,7 @@ The chain (`constants/drill/strikes.ts`) samples her native clips:
 1. Draw cut: the longest reach, a level ink crescent out of a deep lunge.
 2. Return cut: the blade whips up and back across, standing tall.
 3. Sheathe: a low lunge as the blade clicks home; it strikes and releases every stored cut.
+   It is her answer to being surrounded: the click cuts just as hard behind her.
 
 Every first, second, air and warp hit stores a share of AD in the foe (`constants/drill/store.ts`), and an infused hit stores a share of AP.
 The sheathe releases them all at once through her native store (`game/store.ts`), so her release skills (Weeping Cut, Ink Stain, Ink Crane, Paper Blades, Ink Shade) work unchanged.

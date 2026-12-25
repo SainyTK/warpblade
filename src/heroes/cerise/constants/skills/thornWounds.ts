@@ -7,10 +7,10 @@ import { drillValues, withDrill } from "./drillRows";
  *  `taken` added damage a bleeding foe takes, `riposteStacks` a riposte link lays, `halt` seconds a thorn holds a walker's feet; evolved `burst` AD per stack the
  *  lunge tears out */
 const NATIVE = levelRows([
-  { text: "Thrusts leave a bleeding thorn: 0.1 AD a tick, up to 4.", values: { damage: 0.1, max: 4, duration: 3 } },
+  { text: "Thrusts leave a bleeding thorn: 0.16 AD a tick, up to 4.", values: { damage: 0.16, max: 4, duration: 3 } },
   { text: "Up to 4 to 6 thorns.", values: { max: 6 } },
   { text: "New: the lunge leaves 3 thorns.", values: { lungeStacks: 3 } },
-  { text: "Thorns 0.1 to 0.25 AD a tick.", values: { damage: 0.25 } },
+  { text: "Thorns 0.16 to 0.25 AD a tick.", values: { damage: 0.25 } },
   { text: "New: bleeding foes take +15% from every source.", values: { taken: 0.15 } },
   { text: "New: riposte links leave 2 thorns.", values: { riposteStacks: 2 } },
   {
@@ -21,14 +21,14 @@ const NATIVE = levelRows([
 ]);
 
 const LEVELS = withDrill(NATIVE, [
-  { text: "Thrusts leave a bleeding thorn: 0.1 AD a tick, up to 4.", drill: { damage: 0.1, max: 4, lunge: 1 } },
+  { text: "Thrusts leave a bleeding thorn: 0.16 AD a tick, up to 4.", drill: { damage: 0.16, max: 4, lunge: 1 } },
   { text: "Up to 4 to 6 thorns.", drill: { max: 6 } },
   { text: "New: the lunge leaves 3 thorns.", drill: { lunge: 3 } },
-  { text: "Thorns 0.1 to 0.2 AD.", drill: { damage: 0.2 } },
+  { text: "Thorns 0.16 to 0.24 AD.", drill: { damage: 0.24 } },
   { text: "New: Rose Edge hits leave 2 more thorns.", drill: { infused: 2 } },
-  { text: "Up to 8 thorns; 0.3 AD.", drill: { max: 8, damage: 0.3 } },
+  { text: "Up to 8 thorns; 0.32 AD.", drill: { max: 8, damage: 0.32 } },
   { text: "New: the lunge leaves 5 thorns.", drill: { lunge: 5 } },
-  { text: "Thorns 0.3 to 0.6 AD.", drill: { damage: 0.6 } },
+  { text: "Thorns 0.32 to 0.6 AD.", drill: { damage: 0.6 } },
 ]);
 
 export const THORN_WOUNDS: SkillDef = {

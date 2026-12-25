@@ -18,8 +18,8 @@ const LEVELS = drillLevels(
   ],
   [
     { text: "Ember Arc sets foes burning 1.5 s longer.", drill: { burn: 1.5 } },
-    { text: "New: Ember Arc blasts 20% wider.", drill: { area: 0.2 } },
     { text: "New: a slash on a burning foe flares for 0.5 AD.", drill: { flare: 0.5 } },
+    { text: "New: Ember Arc blasts 20% wider.", drill: { area: 0.2 } },
     { text: "New: each hit blasts for an extra 0.8 AD.", drill: { blast: 0.8 } },
     { text: "Blasts 40% wider.", drill: { area: 0.4 } },
     { text: "Blast 0.8 to 1.6 AD.", drill: { blast: 1.6 } },

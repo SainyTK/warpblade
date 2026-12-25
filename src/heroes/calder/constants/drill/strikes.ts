@@ -1,3 +1,4 @@
+import { FLOOR_SWEEP } from "../../../../constants/drillArc";
 import { frame } from "../../../../constants/hero";
 import type { DrillStrike, DrillStrikeId } from "../../../../types/drill";
 import type { ActionClip } from "../../../../types/pose";
@@ -21,7 +22,7 @@ export const CALDER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 16,
     step: 5,
     next: "second",
-    damage: 1.15,
+    damage: 1.25,
     finisher: false,
     poses: posesOf(STRING_CLIPS.hew, 3, 9, 0.6),
     arc: { cx: 4, cy: -21, sy: 0.86, rot: -0.3, a0: -2.2, a1: 1.2, W: 14 },
@@ -33,7 +34,7 @@ export const CALDER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 16,
     step: 2,
     next: "third",
-    damage: 1.2,
+    damage: 1.35,
     finisher: false,
     poses: posesOf(STRING_CLIPS.rip, 3, 9, 0.6),
     arc: { cx: 2, cy: -16, sy: 0.7, rot: 0.2, a0: 1.6, a1: -1.9, W: 12, sweep: 0.04 },
@@ -45,8 +46,13 @@ export const CALDER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 20,
     step: 9,
     next: null,
-    damage: 2,
+    damage: 2.2,
     finisher: true,
+    behind: {
+      reach: 38,
+      share: 0.85,
+      arc: { ...FLOOR_SWEEP, W: 12 },
+    },
     poses: posesOf(STRING_CLIPS.breaker, 4, 12, 0.68),
     arc: { cx: 6, cy: -24, sy: 1, rot: 0.05, a0: -3.3, a1: 0.7, W: 16, hold: 0.07 },
   },

@@ -15,9 +15,9 @@ const NATIVE: readonly NativeStep[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Kael stays untouchable for 0.15 s after each dash.", drill: { inv: 0.15 } },
+  { text: "New: a cut flashes where each dash began, 0.6 AD.", drill: { after: 0.6 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "New: an air dash restores the air slash.", drill: { refresh: 1 } },
-  { text: "New: a cut flashes where each dash began, 0.6 AD.", drill: { after: 0.6 } },
   { text: "Afterimage cut 0.6 to 1.2 AD.", drill: { after: 1.2 } },
   { text: "New: a third air dash.", drill: { airDashes: 2 } },
   { text: "Untouchable 0.15 to 0.3 s after each dash.", drill: { inv: 0.3 } },

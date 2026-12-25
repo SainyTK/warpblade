@@ -29,7 +29,7 @@ export const VESPER_TIERS: DrillProfile["tiers"] = [
   },
   {
     look: "rift",
-    around: false,
+    around: true,
     level: 3,
     name: "Dusk Waltz III",
     threshold: 1.24,

@@ -1,6 +1,6 @@
 import { drillFighter, drillSession } from "../../../../drill";
 import { skillEvolved, skillLevel, skillValues } from "../../../../game/skills/query";
-import { game, progress } from "../../../../game/state";
+import { game, hero, progress } from "../../../../game/state";
 import type { DefenseCue, DrillHooks, DrillModifiers, DrillStrikeId } from "../../../../types/drill";
 import { DRILL_STATUS } from "../../constants/drill/statuses";
 import type { DrillSkillState, VesperDrillSkill } from "../../types/drillSkill";
@@ -74,6 +74,7 @@ export const VESPER_DRILL_HOOKS: DrillHooks = {
       h.grounded = false;
       h.vy = -DRILL_STATUS.finisherLeap;
       h.airSlashes = 0;
+      hero.inv = Math.max(hero.inv, DRILL_STATUS.leapShelter);
     }
     for (const [skill, state] of held()) {
       skill.slashed?.(strike, landed, state);

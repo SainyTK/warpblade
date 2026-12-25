@@ -15,11 +15,11 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "An arrival adds 30 Whirl; the Whirl holds 0.5 s longer.", drill: { whirl: 30 } },
-  { text: "New: hits fill the Whirl 30% faster." },
   {
     text: "New: an arrival infuses the scimitar with the selected spell for 1 hit; the ring turns from 10 less Whirl.",
     drill: { infuse: 1 },
   },
+  { text: "New: hits fill the Whirl 30% faster." },
   { text: "New: the ring reaches 20% farther; spell cooldowns 15% shorter.", drill: { preparation: 0.85 } },
   { text: "Arrival infusion 1 to 2 hits; the Whirl holds 2.2 s.", drill: { infuse: 2 } },
   { text: "New: an arrival takes 1 s off every spell cooldown; the ring cuts 0.1 harder.", drill: { shorten: 1 } },

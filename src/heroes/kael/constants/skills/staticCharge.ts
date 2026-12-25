@@ -5,14 +5,14 @@ import { evolvedRow, levelRows } from "../../../../utils/skillRows";
  *  sword blow calls (once per 2 s per foe), `arcs`, `contagion` the charge jumps to foes touching, `death` a dying
  *  charged foe arcs, `perfect` a perfect dodge charges foes near */
 const LEVELS = levelRows([
-  { text: "Foes the dash passes through are charged and crackle.", values: { tick: 0.2, life: 3 } },
-  { text: "Charge lasts 3 to 5 s.", values: { life: 5 } },
+  { text: "Foes the dash passes through are charged and crackle.", values: { tick: 0.6, life: 3 } },
   { text: "New: a sword blow on a charged foe calls lightning.", values: { bolt: 1.5, arc: 1, arcs: 1 } },
-  { text: "Charged foes crackle 0.2 to 0.5 a second.", values: { tick: 0.5 } },
+  { text: "Charge lasts 3 to 5 s.", values: { life: 5 } },
+  { text: "Charged foes crackle 0.6 to 0.9 a second.", values: { tick: 0.9 } },
   { text: "New: the charge jumps to foes touching a charged one.", values: { contagion: 1 } },
   { text: "New: a charged foe that dies arcs to foes near it.", values: { death: 1, bolt: 2 } },
   { text: "New: a perfect dodge charges every foe near.", values: { perfect: 1 } },
-  { text: "Charged foes crackle harder; lightning arcs to 3.", values: { tick: 1.2, arcs: 3 } },
+  { text: "Charged foes crackle harder; lightning arcs to 3.", values: { tick: 1.8, arcs: 3 } },
 ]);
 
 export const STATIC_CHARGE: SkillDef = {

@@ -22,7 +22,7 @@ const WARP_KNIGHT_DRILL: DrillProfile = {
   portrait: () => loadGeneratedHeroPortrait("kael"),
   text: {
     cycle: "Select the next of Blaze, Frost and Storm.",
-    cast: "Cast the selected spell at once, or the next ready one. During a slash, infuse the sword with it.",
+    cast: "Cast the selected spell at once, or the next ready one. During a slash, it also fills the sword for three hits.",
   },
   modifiers: () => kaelModifiers(NEUTRAL_MODIFIERS),
   hooks: KAEL_DRILL_HOOKS,

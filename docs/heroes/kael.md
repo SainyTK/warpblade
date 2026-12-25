@@ -129,6 +129,13 @@ Any finisher of the ground string shatters them: Shatterfall, and Keen Edge's ho
 On the finisher's hit frame every foe within 56 pixels of the impact point (22 pixels ahead of Kael, at his feet) loses all its shards and takes 0.55 times attack damage per shard in one hit of his attacks, which can crit.
 Each shard bursts with a white flash, 4 to 6 prism flecks and a light that falls away over 0.25 seconds, and each foe rings once with a high glassy tone.
 
+### The string on the drill
+
+Three cuts (`constants/drill/strikes.ts`): a falling cut that reaches 36 px, a wheel that turns all the way round him and a smash that reaches 40 px.
+His answer to being surrounded is the wheel, which cuts behind him at 80%.
+The Prism Knight's answer is his third cut, whose shock breaks behind him at 70%.
+Every charged skill also sends crystal waves out of the blow: one ahead at level 1, two at level 2, and both ways at levels 3 and 4 (`constants/drill/release.ts`).
+
 ### The string (native kit)
 
 The step cut and the rising backhand are unchanged.

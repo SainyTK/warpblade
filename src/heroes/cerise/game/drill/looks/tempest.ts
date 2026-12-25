@@ -1,5 +1,5 @@
 import { H } from "../../../../../constants/stage";
-import { drawStrikeHeart } from "../../../../../drill";
+import { drawShockFronts, drawStrikeHeart } from "../../../../../drill";
 import { ellipseRing, glow, glowLine, hairline, polygon, sparkle } from "../../../../../engine/frame";
 import type { SkillCast } from "../../../../../types/drill";
 import { ease, smooth, TAU } from "../../../../../utils/math";
@@ -100,4 +100,5 @@ export function drawRoseTempest({ tier }: SkillCast, u: number, fade: number): v
     }
   }
   drawStrikeHeart(ROSE_RAMP[4], fade);
+  drawShockFronts(radius, u, ROSE_RAMP[3], fade);
 }

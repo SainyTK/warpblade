@@ -20,8 +20,8 @@ const LEVELS = drillLevels(
   ],
   [
     { text: "Untouchable while dashing.", drill: { inv: 0.05 } },
-    { text: "New: untouchable 0.1 s after a dash.", drill: { inv: 0.1 } },
     { text: "New: one more air dash.", drill: { airDashes: 1 } },
+    { text: "New: untouchable 0.1 s after a dash.", drill: { inv: 0.1 } },
     { text: "Untouchable 0.1 to 0.2 s after a dash.", drill: { inv: 0.2 } },
     { text: "New: untouchable 0.4 s after a warp arrival.", drill: { warp: 0.4 } },
     { text: "New: two more air dashes.", drill: { airDashes: 2 } },

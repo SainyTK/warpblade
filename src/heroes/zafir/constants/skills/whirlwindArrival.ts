@@ -15,10 +15,10 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Warp recharge -15%; warp strike +30%.", drill: { cooldown: 0.85, damage: 1.3 } },
+  { text: "New: the arrival throws a sand ring that cuts 40 px each side.", drill: { ring: 1.2 } },
   { text: "New: the arrival opens two wounds on every foe within 34 px.", drill: { wounds: 2 } },
   { text: "Warp strike +30% to +60%.", drill: { damage: 1.6 } },
   { text: "New: the arrival staggers the foes it cuts.", drill: { stagger: 0.4 } },
-  { text: "New: the arrival throws a sand ring that cuts 40 px each side.", drill: { ring: 1.2 } },
   { text: "Warp recharge -15% to -30%; warp strike +60% to +120%.", drill: { cooldown: 0.7, damage: 2.2 } },
   { text: "New: the sand ring blinds minions for 1.5 s.", drill: { blind: 1.5 } },
   {

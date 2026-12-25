@@ -62,6 +62,7 @@ export function createSession(profile: DrillProfile, x: number, y: number): Sess
     elementImpacts: [],
     releasedStrike: null,
     defenseCue: null,
+    fadingCast: null,
   };
 }
 
@@ -89,21 +90,25 @@ export function stepSession(session: Session, input: DrillInput, dt: number): vo
   const casting = h.skillCast !== null;
   h.dashReadyIn = Math.max(0, h.dashReadyIn - dt);
   h.warpReadyIn = Math.max(0, h.warpReadyIn - dt);
-  if (casting) {
+  if (h.skillCast && h.skillCast.age < h.skillCast.tier.intro) {
     h.jumpBuffer = 0;
     h.dashBuffer = 0;
     h.attackBuffer = 0;
   } else {
-    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing ? 0 : dt);
-    queueFollowUp(h, input);
+    const locked = casting || h.spellRelease !== null || h.stun > 0 || warpLocksActions(h);
+    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing || locked ? 0 : dt);
+    const jumpWaits = locked || (h.swing !== null && h.grounded);
+    h.jumpBuffer = buffer(session.motion.buffer, input.jump, h.jumpBuffer, jumpWaits ? 0 : dt);
+    h.attackBuffer = buffer(session.motion.buffer, input.attack, h.attackBuffer, locked ? 0 : dt);
+  }
+  if (!casting) {
+    queueFollowUp(session, input);
     if (!warpLocksActions(h)) {
       readSpellBook(session, input);
     }
     readWarp(session, input);
-    h.jumpBuffer = buffer(session.motion.buffer, input.jump, h.jumpBuffer, dt);
-    h.attackBuffer = buffer(session.motion.buffer, input.attack, h.attackBuffer, dt);
   }
-  tickSpellRelease(h, dt);
+  tickSpellRelease(h, input, dt);
   tickSpellStrikes(session, dt);
   tickWarpStrike(session, dt);
   const actionLocked = casting || warpLocksActions(h);

@@ -23,10 +23,10 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Still Water stills foes 0.6 s longer.", drill: { freeze: 0.6 } },
+  { text: "New: Still Water releases every stored cut.", drill: { release: 1 } },
   { text: "Still Water +40%.", drill: { power: 0.4 } },
   { text: "New: Still Water restores 6 MP per foe.", drill: { mp: 6 } },
   { text: "Still Water +40% to +90%.", drill: { power: 0.9 } },
-  { text: "New: Still Water releases every stored cut.", drill: { release: 1 } },
   { text: "Still Water +90% to +160%.", drill: { power: 1.6 } },
   { text: "New: Still Water stores 1x AP in each foe.", drill: { store: 1 } },
   { text: "Still Water +160% to +320%.", drill: { power: 3.2 } },

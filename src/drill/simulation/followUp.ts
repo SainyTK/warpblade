@@ -1,9 +1,14 @@
 import { deny } from "../../game/hero/deny";
-import type { Direction, DrillInput, Fighter, FollowUp, Session } from "../../types/drill";
+import type { Direction, DrillInput, FollowUp, Session } from "../../types/drill";
+import { DASH_PATIENCE } from "../constants";
 import { dash, dashReady } from "./dash";
 import { startWarpStrike, warpLocksActions } from "./warpStrike";
 
-export function queueFollowUp(h: Fighter, input: DrillInput): void {
+const strikeFarOff = ({ profile, fighter: { swing } }: Session): boolean =>
+  swing !== null && profile.strikes[swing.kind].hit - swing.age > DASH_PATIENCE;
+
+export function queueFollowUp(session: Session, input: DrillInput): void {
+  const h = session.fighter;
   const swing = h.swing;
   if (!swing || swing.followUp) {
     return;
@@ -14,7 +19,11 @@ export function queueFollowUp(h: Fighter, input: DrillInput): void {
     return;
   }
   if (h.dashBuffer > 0 && dashReady(h)) {
-    swing.followUp = "dash";
+    if (strikeFarOff(session)) {
+      executeFollowUp(session, "dash", input.dir);
+    } else {
+      swing.followUp = "dash";
+    }
   }
 }
 

@@ -1,3 +1,4 @@
+import { FIRST_STACK_TICK } from "../../constants/growth";
 import type { Enemy, SkillStacks } from "../../types/enemy";
 import { coop } from "../coopHooks";
 import { dealDamage } from "../damage";
@@ -39,7 +40,7 @@ export function addStacks(e: Enemy, source: string, spec: StackSpec): void {
     max: spec.max,
     damage: spec.damage,
     every: spec.every,
-    next: spec.every,
+    next: Math.min(spec.every, FIRST_STACK_TICK),
     left: spec.duration,
     owner: ownerMark(),
   });

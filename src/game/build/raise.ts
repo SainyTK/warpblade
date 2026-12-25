@@ -2,7 +2,7 @@ import { ATTUNEMENT, CHARGE_RANK, MASTERY } from "../../constants/growth";
 import { learnRecipe } from "../../store/unlocks";
 import type { Card } from "../../types/build";
 import type { ArtId, ElementId } from "../../types/campaign";
-import { nextRankLevel, skillOf } from "../../utils/skills";
+import { nextRankLevel, skillOf, skillRank } from "../../utils/skills";
 import { feat } from "../feat";
 import { character, progress } from "../state";
 
@@ -12,7 +12,7 @@ export function raiseSkill(id: string): void {
   const level = nextRankLevel(skills[id] ?? 0);
   skills[id] = level;
   feat({ kind: "skillLevel", skill: id, level });
-  if (level === 1 && skillOf(character, id)?.kind === "ultimate") feat({ kind: "ultimateLearned" });
+  if (skillRank(level) === 1 && skillOf(character, id)?.kind === "ultimate") feat({ kind: "ultimateLearned" });
 }
 
 export const ART_MAX_LEVEL = 5;

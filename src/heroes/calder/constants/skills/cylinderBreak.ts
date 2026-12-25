@@ -16,8 +16,8 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = withDrill(LEVELS, [
   { text: "Charged skills +30%.", drill: { tier: 0.3 } },
-  { text: "New: charge 15% faster.", drill: { rate: 0.15 } },
   { text: "New: each charged skill fires an extra hot round.", drill: { rounds: 1 } },
+  { text: "New: charge 15% faster.", drill: { rate: 0.15 } },
   { text: "Charged skills +30% to +80%.", drill: { tier: 0.8 } },
   { text: "New: charged skills reach 25% farther.", drill: { reach: 0.25 } },
   { text: "Charged skills +150%; charge 30% faster.", drill: { tier: 1.5, rate: 0.3 } },
