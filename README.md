@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://warpblade.sainytk.com"><img src="docs/media/banner.png" alt="Warpblade: Kael stands in the night ruins as lightning strikes beside him" width="100%"></a>
+  <a href="https://warpblade.sainytk.com"><img src="docs/media/banner.png" alt="Warpblade: Kael as the Rift Dancer, the Warp Knight and the Prism Knight in the moonlit ruins" width="100%"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ Kael is the last of the knights, and eight other sword fighters now carry blades
 Eight rifts have torn open across the land, each guarded by a lord that came through it, and behind them all waits the Abyss Citadel.
 
 <p align="center">
-  <img src="docs/media/gameplay.gif" alt="Gameplay: Aldric runs to the glowing Warp crystal in the Sunlit Ruins and releases a Crystal Surge that throws every foe around it into the air" width="100%">
+  <img src="docs/media/gameplay.gif" alt="Gameplay, four heroes one after another: Cerise lunges through a row of blooming roses, Saya draws in one long line through a pack, Yun rains blue swords from the air, and Zafir leaves a tornado of sand behind him" width="100%">
 </p>
 
 ## Stages
@@ -93,24 +93,24 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
 
 <table>
   <tr>
-    <td><img src="docs/media/stage-foundry.png" alt="Cinder Foundry: a forge city in a volcano, with lava falls, lava pits and a Forgeguard"></td>
-    <td><img src="docs/media/boss-rimeclaw.png" alt="Aldric fights Rimeclaw, the frost lynx of Frostglass Caverns"></td>
+    <td><img src="docs/media/stage-foundry.png" alt="Cinder Foundry: a forge city in a volcano, with lava falls behind Brynn as she fights toward a Rift gate"></td>
+    <td><img src="docs/media/boss-rimeclaw.png" alt="Aldric the Oathbreaker breaks Rimeclaw, the frost lynx of Frostglass Caverns, beside a line of frost beasts"></td>
   </tr>
   <tr>
     <td align="center">Cinder Foundry</td>
     <td align="center">Rimeclaw, Frostglass Caverns</td>
   </tr>
   <tr>
-    <td><img src="docs/media/boss-tempest-roc.png" alt="Yun faces the Tempest Roc on a stone bridge above the storm"></td>
-    <td><img src="docs/media/boss-pagewyrm.png" alt="Zafir cuts at the Pagewyrm in the Drowned Archive"></td>
+    <td><img src="docs/media/boss-tempest-roc.png" alt="Saya cuts petals out of the Tempest Roc as it dives at her on a stone bridge above the storm"></td>
+    <td><img src="docs/media/boss-pagewyrm.png" alt="Kael the Rift Dancer crushes the Pagewyrm in the Drowned Archive"></td>
   </tr>
   <tr>
     <td align="center">Tempest Roc, Thunderhead Skyway</td>
     <td align="center">The Pagewyrm, Drowned Archive</td>
   </tr>
   <tr>
-    <td><img src="docs/media/stage-blight.png" alt="Brynn in Blightroot Hollow among glowing spores and roots"></td>
-    <td><img src="docs/media/stage-veil.png" alt="Aldric guards the crystal in Veil Spires as a Spire Colossus raises its fists to slam"></td>
+    <td><img src="docs/media/stage-blight.png" alt="Calder the Deadeye fires beside the Warp crystal in Blightroot Hollow, among giant mushrooms"></td>
+    <td><img src="docs/media/stage-veil.png" alt="Vesper the Eclipse Dancer guards the crystal in Veil Spires under a ringed moon"></td>
   </tr>
   <tr>
     <td align="center">Blightroot Hollow</td>
@@ -168,7 +168,11 @@ At level 22 that class ascends in one of two ways, and each ascension changes a 
 | **Calder**, Trigger Blade | Fire as a cut lands, ride the recoil, and reload on the mark | **Siege Gunner** braces and fires a beam whose shell changes with every reload. **Deadeye** fires two guns and bounces shots off a coin |
 
 Kael and Cerise are open from the start.
-The other seven open through goals or with gold.
+The other seven are for sale once each hero's goal is met.
+
+<p align="center">
+  <img src="docs/media/classes.png" alt="The class choice: Rift Dancer on a violet card and Prism Knight on a blue one, each with a portrait, the hero in costume and what the six buttons do" width="80%">
+</p>
 
 ## Growth
 

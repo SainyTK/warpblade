@@ -1,0 +1,13 @@
+.cannot-draw {
+  display: grid;
+  gap: 12px;
+  place-content: center;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+
+  & p {
+    max-width: 46ch;
+    margin: 0 auto;
+  }
+}
