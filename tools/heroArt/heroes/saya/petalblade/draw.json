@@ -1,0 +1,15 @@
+{
+  "intro": "a quickdraw sword stance and the draw cut out of it, with cherry blossom petals, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, the pink katana drawn only where a pose says so",
+  "poses": [
+    ["stance", "deep crouched draw stance facing right: knees bent low, weight on the back leg, right hand gripping the hilt of the SHEATHED pale pink katana in its white scabbard at her left hip, ribbon obi trailing, eyes narrowed ahead"],
+    ["glint", "exactly the same crouched draw stance, left thumb pushing the guard so a finger's width of pale pink blade shows, a few petals lifting around her, eyes wide open"],
+    ["draw", "the perfect draw at full extension: a very long low lunge to the right, back leg straight, right arm swept all the way out ahead with the pale pink katana level at chest height, white scabbard held back, ribbon obi and sleeves streaming behind with petals"],
+    ["hasty", "a hasty early draw: standing half upright and off balance, the pink katana only half swung out pointing up and ahead, ribbons tangled, surprised face"],
+    ["tired", "a heavy late draw: body overreaching forward, the pink katana swept down low to the floor ahead, sleeves drooping, ribbon falling"],
+    ["airStance", "in the air with knees tucked up, body curled, right hand gripping the hilt of the SHEATHED pink katana at her hip, ribbon obi floating in a loop above her"],
+    ["airDraw", "a draw cut in the air: body stretched out level, legs trailing, right arm and pink katana swept straight out ahead at full reach, ribbons and petals flying behind"],
+    ["recover", "after the cut: standing low and graceful, the pink katana held out to the side and down behind her, ribbon settling, petals drifting"]
+  ],
+  "refs": ["saya/petalblade/key"],
+  "grounded": ["stance", "glint", "draw", "hasty", "tired", "recover"]
+}
