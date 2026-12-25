@@ -3,7 +3,7 @@ import type { FormId } from "../types/heroSheet";
 import type { MasteryGain } from "../types/mastery";
 import { BASE_FORM } from "../utils/forms";
 import { MASTERY_TOP, type MasteryRun, masteryEarned, masteryKey, rankOfPoints } from "../utils/mastery";
-import { saveMastery, saveStartForm, savedMastery, savedStartForms } from "./meta";
+import { savedMastery, savedStartForms, saveMastery, saveStartForm } from "./meta";
 
 export const MASTERY_SECRET = 2;
 export const MASTERY_START = 3;
@@ -14,10 +14,20 @@ export const masteryPoints = (heroId: string, formId: FormId): number =>
 
 export const masteryRank = (heroId: string, formId: FormId): number => rankOfPoints(masteryPoints(heroId, formId));
 
+let wornSecrets: ReadonlySet<string> | null = null;
+
 const reached = (heroId: string, formId: FormId, rank: number): boolean =>
   isPlaytestSession() || masteryRank(heroId, formId) >= rank;
 
-export const secretOpen = (heroId: string, formId: FormId): boolean => reached(heroId, formId, MASTERY_SECRET);
+export const secretOpen = (heroId: string, formId: FormId): boolean =>
+  wornSecrets ? wornSecrets.has(masteryKey(heroId, formId)) : reached(heroId, formId, MASTERY_SECRET);
+
+export const openSecrets = (): string[] =>
+  Object.keys(savedMastery()).filter((key) => rankOfPoints(savedMastery()[key] ?? 0) >= MASTERY_SECRET);
+
+export function wearSecrets(keys: readonly string[] | null): void {
+  wornSecrets = keys ? new Set(keys) : null;
+}
 
 export const mayStartIn = (heroId: string, formId: FormId): boolean =>
   formId !== BASE_FORM && reached(heroId, formId, MASTERY_START);

@@ -1,5 +1,5 @@
 import { type Scene, type Texture, Vector2, Vector4 } from "three";
-import { BOOK_STEPS, VIEW } from "../constants";
+import { CROWD, VIEW } from "../constants";
 import { setRamp } from "../gpu/color";
 import { RAMP } from "../gpu/glsl";
 import { placeBox } from "../gpu/placeBox";
@@ -39,7 +39,7 @@ const makeMaterial = (atlas: Texture) => () =>
     uAtlas: { value: atlas },
     uAtlasSize: { value: new Vector2(ATLAS.width, ATLAS.height) },
     uFrame: { value: new Vector4() },
-    uSteps: { value: new Vector4(BOOK_STEPS.edge, BOOK_STEPS.mid, BOOK_STEPS.light, BOOK_STEPS.core) },
+    uSteps: { value: new Vector4(ATLAS.steps.edge, ATLAS.steps.mid, ATLAS.steps.light, ATLAS.steps.core) },
     uAlpha: { value: 1 },
     uErode: { value: 0 },
   });
@@ -63,8 +63,8 @@ export function bookFx(scene: Scene, atlas: Texture) {
       setRamp(u.uRamp.value, cue.ramp);
       const [fx, fy] = meta.frames[step];
       u.uFrame.value.set(fx, fy, meta.w, meta.h);
-      u.uAlpha.value = cue.alpha ?? 1;
-      u.uErode.value = within * 0.06 + (step === FRAMES - 1 ? within * 0.3 : 0);
+      u.uAlpha.value = (cue.alpha ?? 1) * (live.thin ? CROWD.alpha : 1);
+      u.uErode.value = within * 0.06 + (step === FRAMES - 1 ? within * 0.3 : 0) + (live.thin ? CROWD.erode : 0);
       u.uT.value = t;
       const across = cue.size * VIEW.res;
       placeBox(u, {

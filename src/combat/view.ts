@@ -1,4 +1,5 @@
 import { WALK } from "../constants/walk";
+import { stageWon } from "../game/adventure";
 import { character, game, hero } from "../game/state";
 import type { FrameSpec } from "../types/moves";
 import type { SpriteView } from "../types/stageView";
@@ -7,6 +8,7 @@ import { sheetId } from "../utils/forms";
 import { clamp, lerp } from "../utils/math";
 import { form, kit } from "./form";
 import { heroObjects } from "./objects";
+import { heldDirection } from "./presses";
 
 const RUN_FRAMES = 8;
 const BREATH_SECONDS = 1.1;
@@ -30,7 +32,7 @@ function currentFrame(frames: readonly FrameSpec[], t: number): FrameSpec {
   return current;
 }
 
-type Body = Pick<SpriteView, "frame" | "angle" | "scaleX" | "scaleY"> & { dx: number; dy: number };
+type Body = Pick<SpriteView, "frame" | "instead" | "angle" | "scaleX" | "scaleY"> & { dx: number; dy: number };
 
 const standing = (frame: string, more: Partial<Body> = {}): Body => ({ frame, dx: 0, dy: 0, ...more });
 
@@ -51,6 +53,21 @@ function moveBody(): Body | null {
   };
 }
 
+const SKID_SPEED = 26;
+const WIN_AFTER = 0.6;
+
+/** stopping or turning at speed: the feet brake before the body follows */
+function brakeBody(): Body | null {
+  const dir = heldDirection();
+  if (hero.ground && dir !== 0 && Math.sign(hero.vx) === -dir && Math.abs(hero.vx) > SKID_SPEED) {
+    return standing("turn", { instead: "run2" });
+  }
+  if (hero.ground && dir === 0 && Math.abs(hero.vx) > SKID_SPEED) {
+    return standing("skid", { instead: "run2" });
+  }
+  return null;
+}
+
 function runBody(): Body {
   const at = (((hero.strideAt / WALK.strideLength) % 1) + 1) % 1;
   return standing(`run${1 + Math.floor(at * RUN_FRAMES)}`, { angle: 0 });
@@ -66,6 +83,13 @@ function freeBody(): Body {
   if (stance) {
     return standing(stance.frame, stance);
   }
+  if (stageWon() && hero.ground && hero.st > WIN_AFTER) {
+    return standing("win", { instead: "idle1" });
+  }
+  const braking = brakeBody();
+  if (braking) {
+    return braking;
+  }
   if (hero.state === "run") {
     return runBody();
   }
@@ -80,14 +104,23 @@ function freeBody(): Body {
   return idleBody();
 }
 
+function inGuise(shape: Body): Body {
+  const guise = kit().guise?.();
+  if (!guise) {
+    return shape;
+  }
+  const frame = `${guise}${shape.frame[0].toUpperCase()}${shape.frame.slice(1)}`;
+  return { ...shape, frame, instead: shape.instead ?? shape.frame };
+}
+
 function body(): Body {
   if (hero.state === "dead") {
     return standing(hero.ground ? "down" : "hurt");
   }
   if (hero.state === "hurt") {
-    return standing("hurt");
+    return inGuise(standing("hurt"));
   }
-  return moveBody() ?? freeBody();
+  return moveBody() ?? inGuise(freeBody());
 }
 
 /** the hero's own body as the stage draws it now */

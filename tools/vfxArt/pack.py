@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from constants import ATLAS_WIDTH, COLUMNS, DARK, FRAME_MOST, OUT, ROWS, SHEET_LIST, SHEETS
+from constants import ATLAS_WIDTH, COLUMNS, DARK, FRAME_MOST, OUT, ROWS, SHEET_LIST, SHEETS, STEPS, WHITE_MOST
 from models import Book, Pivot
 
 PAD = 2
@@ -39,14 +39,39 @@ def union_box(frames: list[np.ndarray]) -> tuple[int, int, int, int]:
     return max(0, xs.min() - PAD), max(0, ys.min() - PAD), min(w, xs.max() + 1 + PAD), min(h, ys.max() + 1 + PAD)
 
 
+def cap_white(frame: np.ndarray) -> np.ndarray:
+    lit = frame[frame >= STEPS["edge"] * 255]
+    core = STEPS["core"] * 255
+    light = STEPS["light"] * 255
+    if not len(lit) or np.mean(lit >= core) <= WHITE_MOST:
+        return frame
+    top = float(np.quantile(lit, 1 - WHITE_MOST))
+    if top <= light:
+        return frame
+    values = frame.astype(np.float32)
+    upper = values >= light
+    values[upper] = light + (values[upper] - light) * (core - light) / max(top - light, 1.0)
+    return np.clip(values, 0, 255).astype(np.uint8)
+
+
+def white_share(frame: np.ndarray) -> float:
+    lit = frame[frame >= STEPS["edge"] * 255]
+    return float(np.mean(lit >= STEPS["core"] * 255)) if len(lit) else 0.0
+
+
 def flipbook(book: Book, row_cells: list[np.ndarray]) -> Flipbook:
     x0, y0, x1, y1 = union_box(row_cells)
     scale = min(1.0, FRAME_MOST / max(x1 - x0, y1 - y0))
     size = (max(1, round((x1 - x0) * scale)), max(1, round((y1 - y0) * scale)))
     frames = [
-        np.asarray(Image.fromarray(cell[y0:y1, x0:x1]).resize(size, Image.Resampling.LANCZOS), dtype=np.uint8)
+        cap_white(
+            np.asarray(Image.fromarray(cell[y0:y1, x0:x1]).resize(size, Image.Resampling.LANCZOS), dtype=np.uint8)
+        )
         for cell in row_cells
     ]
+    over = [f"{white_share(f):.2f}" for f in frames if white_share(f) > WHITE_MOST + 0.02]
+    if over:
+        print(f"{book.name}: white still over a third in {len(over)} frames ({', '.join(over)})")
     return Flipbook(book, frames)
 
 
@@ -87,7 +112,7 @@ def pack() -> None:
         placed[fb.book.name] = {"w": w, "h": h, "pivotX": pivot_x, "pivotY": pivot_y, "frames": rects}
     OUT.mkdir(parents=True, exist_ok=True)
     Image.fromarray(atlas).convert("RGB").save(OUT / "vfx.webp", lossless=True, exact=True, method=6)
-    sheet = {"width": ATLAS_WIDTH, "height": height, "books": placed}
+    sheet = {"width": ATLAS_WIDTH, "height": height, "steps": STEPS, "books": placed}
     (OUT / "vfx.json").write_text(json.dumps(sheet, indent=1) + "\n")
     kb = (OUT / "vfx.webp").stat().st_size / 1024
     print(f"{len(books)} books packed into {ATLAS_WIDTH} x {height}, {kb:.0f} KB")

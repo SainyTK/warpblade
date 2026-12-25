@@ -13,7 +13,6 @@ import { dealDamage } from "../damage";
 import { fxRng, game, particles } from "../state";
 
 const C = PAL.crystal;
-const PAST_PROCS = 99;
 const DOME = { flat: 0.62, spokes: 26 } as const;
 const SPIKES = { count: 7, gap: 9, tall: 30, half: 3.4 } as const;
 

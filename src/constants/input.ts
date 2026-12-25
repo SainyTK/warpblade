@@ -1,3 +1,4 @@
+import type { TechniqueMove } from "../types/form";
 import type { InputAction, MenuCommand } from "../types/input";
 import type { Button } from "../types/moves";
 
@@ -78,3 +79,10 @@ export const HOLD_STEPS = 30;
 
 export const CARDS_AWAY_TEXT =
   "Put the cards away. They open again at the next level up that gives a pick, or when a big foe falls.";
+
+export const TECHNIQUE_KEY: Readonly<Record<TechniqueMove, string>> = {
+  ...BUTTON_KEY,
+  air: "Air",
+  jump: "W",
+  all: "All",
+};

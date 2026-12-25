@@ -4,7 +4,7 @@ import { goalText } from "../../utils/goalText";
 import type { CodexEntry } from "./codexRow";
 
 export interface Shown {
-  icon: string;
+  icon: HTMLElement;
   name: string;
   text: string;
 }

@@ -11,6 +11,7 @@ import { isKind, type Live, progress } from "./live";
 import { liveList } from "./liveList";
 import { ringFx } from "./ringFx";
 import { sparks } from "./sparks";
+import { trails } from "./trails";
 import { loadAtlas } from "./vfxAtlas";
 
 export interface EffectLayer {
@@ -30,15 +31,24 @@ export function effectLayer(scene: Scene, renderer: WebGLRenderer, reducedMotion
   const rings = ringFx(scene);
   const pools = [books, arcs, lines, rings];
   const sparkField = sparks(scene);
+  const ribbons = trails(scene);
   const screen = emptyScreen();
   const start = (live: Live) => {
     if (isKind(live, "sparks")) {
-      sparkField.spawn(live.cue);
+      sparkField.spawn(live.cue, live.thin);
     }
   };
   return {
     step(cues, dt) {
-      list.intake(cues);
+      const rest: VfxCue[] = [];
+      for (const cue of cues) {
+        if (cue.kind === "trail") {
+          ribbons.add(cue);
+        } else {
+          rest.push(cue);
+        }
+      }
+      list.intake(rest);
       list.advance(dt, start);
     },
     draw(view, sprites, dt) {
@@ -61,7 +71,7 @@ export function effectLayer(scene: Scene, renderer: WebGLRenderer, reducedMotion
           rings.draw(live, orderIn(live.cue.layer, ORDER.effect, drawn), view);
         } else if (isKind(live, "ghost")) {
           const { sprite, color } = live.cue;
-          const look = { alpha: GHOST.alpha * (1 - progress(live)), tint: color, tintAmount: 1, add: false };
+          const look = { alpha: GHOST.alpha * (1 - progress(live)), tint: color, fill: GHOST.fill };
           sprites.add(sprite, orderIn(sprite.layer ?? "body", ORDER.ghost, drawn), view, look);
         }
       }
@@ -69,13 +79,15 @@ export function effectLayer(scene: Scene, renderer: WebGLRenderer, reducedMotion
         pool.end();
       }
       sparkField.update(dt, view);
+      const ribbonCount = ribbons.update(dt, view);
       readScreen(list.all, view, screen);
-      screen.glow = drawn > 0 || sparkField.alive > 0;
+      screen.glow = drawn > 0 || sparkField.alive > 0 || ribbonCount > 0;
       return screen;
     },
     clear() {
       list.clear();
       sparkField.clear();
+      ribbons.clear();
       for (const pool of pools) {
         pool.clear();
       }
