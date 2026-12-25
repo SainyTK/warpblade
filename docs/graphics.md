@@ -57,6 +57,8 @@ What a scene adds to its layers (`src/scene/eras/sceneDef.ts`):
 
 A stage has four looks over its five minutes (`LOOKS` in `src/constants/depth.ts`), from its calm start to full danger a little before the boss.
 A new look dissolves in over the old one in a Bayer pattern.
+Painting a look takes 130 to 290 ms on a fast desktop, so the next one is painted a part at a time while the player chooses a card and nothing moves (`prepareScenery` in `src/scene/scenery.ts`).
+A look that comes due before any card was dealt is painted the same way during play, which can drop frames.
 The world beyond the stage (`src/scene/backdrop.ts`) carries the same wide plate on past both edges without its slabs and braziers, so the sun or moon shows only once.
 Above the stage the sky rises out of the stage's top rows and fades into the era's top sky band.
 Anything that does not move belongs in a layer, where it costs nothing more per frame.

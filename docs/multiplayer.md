@@ -28,13 +28,13 @@ The host's browser runs the one simulation, with every player's hero in it.
 The game was written around a single hero held in module state (`hero`, `progress`, the hero's ropes, the input buffer and the kit parts' own memories).
 Each of those pieces registers itself as per-player memory (`src/game/seatMemory.ts`), which avoided rewriting more than a hundred files to take a hero as an argument.
 The host keeps a copy of that memory for every player and swaps a player's copy in before running or drawing their hero (`src/game/coop/hostRun.ts`).
-Between steps the host's own hero is swapped in, so the host's keyboard, HUD and skill cards work exactly as in solo play.
+Between steps the host's own hero is swapped in, so the host's keyboard, HUD and cards work exactly as in solo play.
 
 The shared game code asks a small set of hooks which hero to act on (`src/game/coopHooks.ts`):
 
 - each foe acts against the nearest standing hero, and so do coins, orbs and pickups;
 - a foe's blow, shot or hazard strikes every standing hero it reaches, each one once;
-- every effect remembers the hero who made it, so a flask, a familiar or an ultimate keeps hitting and following for its owner;
+- every effect remembers the hero who made it, so a thrown sword, a decoy or a Burst keeps hitting and following for its owner;
 - the step runs each hero's update, afterimages and input ageing once per hero;
 - the scene draws each hero and their thrown sword, a ring in the player's colour on the floor under each one so two of the same hero can be told apart, and a P1 to P4 tag in the same colour over each one, stacked when heroes stand together.
 
@@ -59,7 +59,7 @@ The guest draws each video frame onto its own game canvas without smoothing.
 The video opens at 2 Mbit/s (`STREAM.startKbps` in `src/constants/coop.ts`), so the first seconds of a run are sharp.
 WebRTC would otherwise start near 300 kbit/s and ramp up.
 Only Chromium-based browsers read that start hint; in Safari and Firefox a guest's first seconds can still look soft.
-Fifteen times a second the host also sends each guest the per-player memory of their own hero, and the guest loads it into its own game state, so its HUD, touch controller and skill cards run on the game's own code.
+Fifteen times a second the host also sends each guest the per-player memory of their own hero, and the guest loads it into its own game state, so its HUD, touch controller and cards run on the game's own code.
 
 This differs from the reference, which sends the whole race state and interpolates it on every client.
 Warpblade has more than a hundred effect types written as closures that move and draw themselves, plus particles and lights, and none of that can be sent as data without a rewrite of the renderer.
@@ -74,22 +74,22 @@ Each fallen hero stands up at the crystal on their own countdown, which grows wi
 The run ends when the crystal shatters, the stage boss falls or the clock runs out.
 Each player past the first adds 40% more minions to every pack and tougher foes.
 
-## Skill cards
+## Cards
 
 Experience is shared: an orb picked up by anyone gives its experience to every hero, so the room levels together.
-Each player still has their own skill points and cards, rolled from their own hero's tree.
-Cards open for every player with points waiting when anyone levels up and when a big foe falls, as in solo play.
-The game pauses for everyone while those players choose, and each player may Leave the cards and keep their points.
+Each player still picks their own techniques, class and ascension, dealt from their own hero.
+Cards open for every player with a pick waiting when anyone levels up and when a big foe falls, as in solo play.
+The game pauses for everyone while those players choose, and each player may Leave a technique pick and keep it for later.
 A player with nothing to choose reads "Waiting for P2 to pick".
 Anyone may still open the pause menu, for instance to leave the room; open cards step aside under the menu and come back the same.
 A chest goes to the first standing hero who touches it, and its rewards are that player's alone.
 Opening one never pauses the room.
 The panel that lists what it gave shows only on that player's screen, since it reads the last chest from the player's own hero memory.
-A guest's choice travels to the host as a skill id, and the host checks that the hero can still learn it before applying it.
+A guest's choice travels to the host as a card id, and the host checks that the hero can still take it before applying it.
 
 ## Coins, the Armory and unlocks
 
-Each player's hero plays with what that player bought in their own Armory and the skills they have unlocked, since the guest sends its loadout (Armory levels switched on, open skills, Rift Arts and pick tools) when it joins and again after each change, such as from the result screen between runs.
+Each player's hero plays with what that player bought in their own Armory and the secret techniques their Class Mastery has opened, since the guest sends its loadout (Armory levels switched on, secret techniques and pick tools) when it joins and again after each change, such as from the result screen between runs.
 The host's Curse applies to the whole room.
 Co-op runs count toward unlocks and achievements for every player: the host sends each guest the feats that count for them (`docs/unlocks.md`, Co-op).
 Coins a hero picks up are theirs, and coins left on the floor at the end are split evenly.
