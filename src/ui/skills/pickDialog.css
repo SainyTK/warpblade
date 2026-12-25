@@ -19,7 +19,8 @@
 body:has(.level-up[open]) .hud,
 body:has(.level-up[open]) .pause,
 body:has(.level-up[open]) .banner,
-body:has(.level-up[open]) .hit-count {
+body:has(.level-up[open]) .hit-count,
+body:has(.level-up[open]) .kill-count {
   visibility: hidden;
 }
 .level-up-head {

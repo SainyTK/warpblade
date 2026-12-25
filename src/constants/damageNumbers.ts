@@ -55,7 +55,6 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   reel: "REELING",
   maxHp: `+${SHARD_GAIN.heart} MAX HP`,
   maxMp: `+${SHARD_GAIN.mana} MAX MP`,
-  kills: "KILLS",
 };
 /** how far above a number its word sits */
 export const WORD_LIFT = 7;

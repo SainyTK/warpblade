@@ -805,6 +805,42 @@
   opacity: 1;
   transition: none;
 }
+.kill-count {
+  position: absolute;
+  right: calc(var(--art) * 8);
+  top: calc(36% + var(--p) * 28);
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--art) * 2);
+  font-family: var(--display);
+  color: var(--fire);
+  text-shadow: var(--outline);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: right center;
+  transition: opacity 300ms;
+}
+.touch-play .kill-count {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 60px + var(--p) * 28);
+}
+.kill-count.show {
+  opacity: 1;
+  transition: none;
+}
+.kill-count b {
+  font-weight: 400;
+  font-size: calc(var(--p) * 16);
+  line-height: 1;
+}
+.kill-count span {
+  font-size: calc(var(--p) * 9);
+  letter-spacing: 0.08em;
+}
+.kill-count.pop {
+  animation: hit-pop 160ms ease-out;
+}
 .hit-count b {
   font-weight: 400;
   font-size: calc(var(--p) * 24);
@@ -861,6 +897,7 @@ body:not([data-menu="none"]) .pause,
 body[data-menu="title"] .hud,
 body[data-menu="title"] .boss-card,
 body[data-menu="title"] .hit-count,
+body[data-menu="title"] .kill-count,
 body[data-menu="title"] .banner {
   visibility: hidden;
 }

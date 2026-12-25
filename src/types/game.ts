@@ -76,8 +76,7 @@ export type CueWord =
   | "notReady"
   | "reel"
   | "maxHp"
-  | "maxMp"
-  | "kills";
+  | "maxMp";
 /** a number that pops out of a struck foe */
 export interface DamageNumber {
   x: number;
