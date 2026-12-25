@@ -29,14 +29,26 @@ export const sendRange = (): number => RANGE * (tech("yu_flight") > 0 ? LONG_FLI
 
 const sendCut = (): SwordCut => (tech("yu_flight") > 1 ? { ...SEND, pin: FLIGHT_PIN } : SEND);
 
-export function sendOne(dx = hero.face, dy = 0, range = sendRange(), up = 0): FlyingSword {
-  const [hx, hy] = swordHand();
-  return sendSword(hx + hero.face * AHEAD, hy - up, dx, dy, range, sendCut());
+export interface SendLine {
+  dx?: number;
+  dy?: number;
+  range?: number;
+  up?: number;
+  ahead?: number;
+  cut?: Partial<SwordCut>;
 }
 
-export function plantAtFeet(): FlyingSword {
-  return plantSword(hero.x + hero.face * 8, hero.y - FEET, SEND);
+export function sendOne(line: SendLine = {}): FlyingSword {
+  const { dx = hero.face, dy = 0, range = sendRange(), up = 0, ahead = AHEAD, cut = {} } = line;
+  const [hx, hy] = swordHand();
+  return sendSword(hx + hero.face * ahead, hy - up, dx, dy, range, { ...sendCut(), ...cut });
 }
+
+export function plantAt(x: number, y: number): FlyingSword {
+  return plantSword(x, y - FEET, SEND);
+}
+
+export const plantAtFeet = (): FlyingSword => plantAt(hero.x + hero.face * 8, hero.y);
 
 function burstHome(): void {
   strikeAround(
@@ -63,10 +75,16 @@ export function recallCut(sword: FlyingSword, power: number): SwordCut {
   };
 }
 
-export function recallAll(power = 1, waitOf: (sword: FlyingSword) => number = () => 0): number {
+export interface RecallWay {
+  waitOf?(sword: FlyingSword): number;
+  shape?(cut: SwordCut): SwordCut;
+}
+
+export function recallAll(power = 1, way: RecallWay = {}): number {
   const swords = callable();
   for (const sword of swords) {
-    recallSword(sword, recallCut(sword, power), waitOf(sword));
+    const cut = recallCut(sword, power);
+    recallSword(sword, way.shape?.(cut) ?? cut, way.waitOf?.(sword) ?? 0);
   }
   if (swords.length) {
     sfx.warp();

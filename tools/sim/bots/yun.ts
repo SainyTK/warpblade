@@ -5,7 +5,12 @@ const REACTION = 0.17;
 const RED_LEAD = 0.3;
 const THREAT = 70;
 const CLOSE = 30;
-const KEEP = { near: 34, far: 95 } as const;
+const KEEP = { near: 30, far: 70 } as const;
+const REARM = 180;
+const TURN_AFTER = 0.25;
+const BEYOND = 70;
+const PULL_REACH = 90;
+const PULL_AGAIN = 1.5;
 const LINE = 26;
 const HAND = 18;
 
@@ -15,7 +20,7 @@ interface Sword {
   mode: string;
 }
 
-const memory = { guarding: false, rain: 0 };
+const memory = { guarding: false, rain: 0, pulledAt: 0 };
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
 
@@ -102,23 +107,27 @@ function useMeters(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
 function place(game: Game, pad: Pad, seen: readonly Seen[], target: Seen, held: number, cap: number): void {
   const { hero } = game.state;
   const out = swordsOf(game);
-  const hits = crossed(game, seen);
   const settled = out.length > 0 && out.every((s) => s.mode === "planted");
-  if (settled && hits >= Math.max(2, out.length)) {
+  const hits = crossed(game, seen);
+  const steel = seen.some((s) => s.foe.duel.steel > 0 && s.foe.rank !== "minion" && s.gap < 150);
+  if (settled && (hits >= Math.min(3, out.length + 1) || (steel && hits > 0))) {
     pad.tap("heavy");
     return;
   }
-  const beyond = out.filter((s) => s.mode === "planted" && Math.abs(s.x - hero.x) < Math.abs(target.foe.x - hero.x) + 10);
-  if (settled && beyond.length >= 2 && target.gap < 150) {
-    pad.walk(0);
-    if (!target.ahead) {
-      pad.walk(toward(target, hero.face));
-      return;
+  if (target.gap > KEEP.far) {
+    pad.walk(toward(target, hero.face));
+    if (settled && hits === 0 && target.gap > REARM) {
+      pad.tap("heavy");
     }
+    return;
+  }
+  const short = out.filter((s) => s.mode === "planted" && Math.abs(s.x - hero.x) < target.gap - 6);
+  if (settled && short.length * 2 >= out.length && target.ahead) {
+    pad.walk(hero.face);
     pad.tap("core");
     return;
   }
-  if (held > 0 && out.length < cap - 1 + (target.gap < KEEP.far ? 1 : 0)) {
+  if (held > 0) {
     if (!target.ahead) {
       pad.walk(toward(target, hero.face));
       return;
@@ -127,57 +136,150 @@ function place(game: Game, pad: Pad, seen: readonly Seen[], target: Seen, held: 
     pad.tap("light");
     return;
   }
-  if (settled) {
+  pad.walk(0);
+  if (settled || out.length >= cap) {
+    pad.tap("heavy");
+  }
+}
+
+function execute(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
+  const { hero } = game.state;
+  const broken = seen.find((s) => s.foe.duel.broken > 0 && s.gap < 120);
+  if (!broken) {
+    return false;
+  }
+  if (broken.gap > CLOSE || !broken.ahead) {
+    pad.walk(toward(broken, hero.face));
+    if (broken.gap > 70) {
+      pad.tap("evade");
+    }
+    return true;
+  }
+  pad.walk(0);
+  pad.tap("heavy");
+  return true;
+}
+
+function swordThink(game: Game, pad: Pad, seen: readonly Seen[]): void {
+  const { hero } = game.state;
+  const near = seen[0];
+  const gauge = game.combat.kit().gauge();
+  const held = gauge.value as number;
+  const cap = gauge.max as number;
+  if (!near) {
+    guard(pad, false);
+    pad.walk(0);
+    if (swordsOf(game).length) {
+      pad.tap("heavy");
+    }
+    return;
+  }
+  if (answerThreat(game, pad, seen, held)) {
+    return;
+  }
+  guard(pad, false);
+  if (execute(game, pad, seen)) {
+    return;
+  }
+  if (near.foe.duel.steel > 0 && near.gap < CLOSE + 10 && near.ahead) {
     pad.tap("heavy");
     return;
   }
-  pad.walk(target.gap > KEEP.far ? toward(target, hero.face) : 0);
+  if (useMeters(game, pad, seen)) {
+    return;
+  }
+  if (near.lift > 50 && hero.ground && near.gap < 60) {
+    pad.tap("jump");
+    return;
+  }
+  place(game, pad, seen, near, held, cap);
+}
+
+function redirectThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
+  const { hero } = game.state;
+  const threat = seen.find((s) => s.foe.duel.tell && s.gap < THREAT && s.foe.duel.broken <= 0);
+  if (!threat) {
+    return false;
+  }
+  if (threat.foe.duel.tell === "red") {
+    if (threat.foe.duel.tellFor > RED_LEAD) {
+      pad.walk(-toward(threat, hero.face));
+      pad.tap("evade");
+    }
+    return true;
+  }
+  if (threat.gap < CLOSE + 10 && threat.ahead && threat.foe.duel.tellFor > REACTION) {
+    pad.tap("heavy");
+    return true;
+  }
+  if (threat.foe.duel.tellFor > TURN_AFTER && hero.run?.id !== "redirect") {
+    pad.walk(0);
+    pad.tap("core");
+  }
+  return threat.foe.duel.tellFor > REACTION;
+}
+
+function lined(game: Game, target: Seen, seen: readonly Seen[]): boolean {
+  const dir = Math.sign(target.foe.x - game.state.hero.x);
+  return seen.some((s) => s !== target && Math.sign(s.foe.x - target.foe.x) === dir && Math.abs(s.foe.x - target.foe.x) < BEYOND);
+}
+
+function mirrorThink(game: Game, pad: Pad, seen: readonly Seen[]): void {
+  const { hero } = game.state;
+  const near = seen[0];
+  if (!near) {
+    pad.walk(0);
+    return;
+  }
+  if (redirectThreat(game, pad, seen) || execute(game, pad, seen)) {
+    return;
+  }
+  const crowd = seen.filter((s) => s.gap < 140).length;
+  const big = seen.some((s) => s.gap < 140 && s.foe.rank !== "minion");
+  if (game.combat.burstReady() && (crowd >= 5 || big)) {
+    pad.tap("burst");
+    return;
+  }
+  if (hero.energy >= 40 && crowd >= 4 && memory.rain++ % 2 === 0) {
+    pad.tap("skill");
+    return;
+  }
+  if (!near.ahead) {
+    pad.walk(toward(near, hero.face));
+    return;
+  }
+  if (near.gap > PULL_REACH) {
+    pad.walk(hero.face);
+    return;
+  }
+  const steeled = near.foe.duel.steel > 0;
+  const clock = game.state.game.clock;
+  if (near.gap > CLOSE + 6 && !steeled) {
+    if (clock - memory.pulledAt < PULL_AGAIN) {
+      pad.walk(hero.face);
+      return;
+    }
+    pad.walk(0);
+    memory.pulledAt = clock;
+    pad.tap("heavy");
+    return;
+  }
+  pad.walk(0);
+  const wanted = lined(game, near, seen) ? 3 : 2;
+  if (steeled || hero.chain >= wanted) {
+    pad.tap("heavy");
+    return;
+  }
+  pad.tap("light");
 }
 
 export const yun: Bot = {
   name: "yun",
   think(game, pad, seen) {
-    const { hero } = game.state;
-    const near = seen[0];
-    const gauge = game.combat.kit().gauge();
-    const held = gauge.value as number;
-    const cap = gauge.max as number;
-    if (!near) {
-      guard(pad, false);
-      pad.walk(0);
-      if (swordsOf(game).length) {
-        pad.tap("heavy");
-      }
+    if (game.state.hero.form === "mirror") {
+      mirrorThink(game, pad, seen);
       return;
     }
-    if (answerThreat(game, pad, seen, held)) {
-      return;
-    }
-    guard(pad, false);
-    const broken = seen.find((s) => s.foe.duel.broken > 0 && s.gap < 120);
-    if (broken) {
-      if (broken.gap > CLOSE || !broken.ahead) {
-        pad.walk(toward(broken, hero.face));
-        if (broken.gap > 70) {
-          pad.tap("evade");
-        }
-        return;
-      }
-      pad.walk(0);
-      pad.tap("heavy");
-      return;
-    }
-    if (near.foe.duel.steel > 0 && near.gap < CLOSE + 10 && near.ahead) {
-      pad.tap("heavy");
-      return;
-    }
-    if (useMeters(game, pad, seen)) {
-      return;
-    }
-    if (near.lift > 50 && hero.ground && near.gap < 60) {
-      pad.tap("jump");
-      return;
-    }
-    place(game, pad, seen, near, held, cap);
+    swordThink(game, pad, seen);
   },
 };

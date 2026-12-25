@@ -31,6 +31,7 @@ export interface SwordCut {
   half?: number;
   push?: number;
   pin?: number;
+  launch?: number;
   home?: () => void;
 }
 
@@ -75,10 +76,10 @@ function settle(sword: FlyingSword): void {
 }
 
 function cutAlong(sword: FlyingSword, kind: "light" | "heavy" | "core", move: string): void {
-  const { power, breaks, half = REACH, push = 30, pin } = sword.cut;
+  const { power, breaks, half = REACH, push = 30, pin, launch } = sword.cut;
   const hits = strike(
     box(sword.x, sword.y, half),
-    { power, breaks, push, around: true, weight: kind === "light" ? "light" : "heavy" },
+    { power, breaks, push, launch, around: true, weight: kind === "light" ? "light" : "heavy" },
     { kind, move, but: sword.struck, fromX: sword.x - Math.sign(sword.dx || 1) * 20 },
   );
   for (const { foe } of hits) {
