@@ -2,8 +2,7 @@ import { DEPTH, type Depth, PLATE_N, PLATE_W } from "../constants/depth";
 import { BRAZIERS, GROUND, H, PLATFORMS } from "../constants/stage";
 import { mix } from "../utils/color";
 import { Rng } from "../utils/rng";
-import { tintForDanger } from "./danger";
-import { paletteAt, type SceneDef, type ScenePalette, starsAt } from "./eras/sceneDef";
+import { paletteAt, type SceneDef, type ScenePalette, type Stream, starsAt } from "./eras/sceneDef";
 import type { GroundPaint } from "./grounds";
 import { DECORATED, developPlate, LAYER } from "./plate";
 import { PlatePaint } from "./platePaint";
@@ -96,6 +95,8 @@ function braziers(bg: Uint32Array, P: ScenePalette): void {
       }
 }
 
+export const detailStream: Stream = (part) => new Rng(SEEDS.detail + part * PART_STRIDE);
+
 export function buildBackground(
   def: SceneDef,
   k: number,
@@ -136,7 +137,6 @@ export function buildBackground(
   def.decorate?.(bg, new Rng(SEEDS.decorate), k);
   painted((i) => (layers[i] |= DECORATED));
   const plate = developPlate(bg, layers, P, !def.ground);
-  def.detail?.(new PlatePaint(plate, layers, arena, upTo), (part) => new Rng(SEEDS.detail + part * PART_STRIDE), k);
-  if (def.danger && k > 0) tintForDanger(plate, def.danger, k);
+  def.detail?.(new PlatePaint(plate, layers, arena, upTo), detailStream, k);
   return { plate, layers };
 }

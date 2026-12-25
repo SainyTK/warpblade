@@ -1,4 +1,4 @@
-import { DEPTH, type Depth, PLATE_FW } from "../../../constants/depth";
+import { DEPTH, PLATE_FW } from "../../../constants/depth";
 import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { noise } from "../../../scene/eras/rain/noise";
@@ -61,7 +61,11 @@ function shafts(x: number, y: number): number {
   return sum * SHAFT.strength;
 }
 
-function wall(x: number, y: number, ix: number, iy: number, k: number, P: ScenePalette, upTo: Depth): Color {
+const lightIn = (c: Color, x: number, y: number, k: number, P: ScenePalette): Color =>
+  mix(mix(c, auroraColor(k), clamp(shafts(x, y))), P.sky[4], smooth(104, GROUND, y) * 0.4);
+
+function wall(x: number, y: number, ix: number, iy: number, k: number, P: ScenePalette): Color {
+  if (grain(ix * 0.37, iy * 0.53) > 0.9985) return G.ice[6];
   const f = facetAt(x, y * 0.7, 44);
   const streak = noise(x * 0.45, y * 0.014) - 0.5;
   const mass = noise(x * 0.014 + 3, y * 0.022);
@@ -69,29 +73,38 @@ function wall(x: number, y: number, ix: number, iy: number, k: number, P: SceneP
   t -= 0.22 * smooth(CEILING_SHADE + 34, CEILING_SHADE, y);
   let c = dithered(WALL_RAMP, t, ix, iy);
   if (f.edge < 0.45 && f.lit && mass > 0.35) c = mix(c, G.ice[4], 0.55);
-  const part = upTo >= DEPTH.far ? fossilAt(x, y) : FOSSIL.none;
-  if (part === FOSSIL.body) c = mix(c, G.fossil[noise(x * 0.4, y * 0.4) > 0.55 ? 1 : 0], 0.7);
-  else if (part === FOSSIL.rim) c = mix(c, G.fossilBone, 0.5);
-  else if (part === FOSSIL.socket) c = G.void;
-  if (part !== FOSSIL.none && streak > 0.2) c = mix(c, G.ice[2], 0.3);
-  const fall = upTo >= DEPTH.mid ? fallAt(x, y) : -1;
-  if (fall >= 0) c = dithered(G.ice, 0.3 + fall * 0.62, ix, iy);
-  c = mix(c, auroraColor(k), clamp(shafts(x, y)));
-  c = mix(c, P.sky[4], smooth(104, GROUND, y) * 0.4);
-  if (grain(ix * 0.37, iy * 0.53) > 0.9985 && part === FOSSIL.none) c = G.ice[6];
-  return c;
+  return lightIn(c, x, y, k, P);
+}
+
+function fossil(x: number, y: number, k: number, P: ScenePalette, behind: Color): Color {
+  const part = fossilAt(x, y);
+  if (part === FOSSIL.none) return 0;
+  if (part === FOSSIL.socket) return lightIn(G.void, x, y, k, P);
+  const c =
+    part === FOSSIL.body
+      ? mix(behind, G.fossil[noise(x * 0.4, y * 0.4) > 0.55 ? 1 : 0], 0.7)
+      : mix(behind, G.fossilBone, 0.5);
+  return noise(x * 0.45, y * 0.014) > 0.7 ? mix(c, G.ice[2], 0.3) : c;
+}
+
+function vaultAndFalls(x: number, y: number, ix: number, iy: number, k: number, P: ScenePalette): Color {
+  const depth = VAULT[ix];
+  if (y < depth) return vault(x, y, depth, ix, k, iy);
+  const fall = fallAt(x, y);
+  return fall >= 0 ? lightIn(dithered(G.ice, 0.3 + fall * 0.62, ix, iy), x, y, k, P) : 0;
 }
 
 export function paintCave(paint: PlatePaint, k: number, P: ScenePalette): void {
-  const rows = GROUND * RES;
-  for (let iy = 0; iy < rows; iy++) {
+  for (let iy = 0; iy < GROUND * RES; iy++) {
     const y = (iy + 0.5) / RES;
     for (let ix = 0; ix < PLATE_FW; ix++) {
       const x = (ix + 0.5) / RES;
-      const depth = VAULT[ix];
-      const c =
-        paint.upTo >= DEPTH.mid && y < depth ? vault(x, y, depth, ix, k, iy) : wall(x, y, ix, iy, k, P, paint.upTo);
-      paint.plate[iy * PLATE_FW + ix] = c;
+      const i = iy * PLATE_FW + ix;
+      let c: Color;
+      if (paint.upTo === DEPTH.sky) c = wall(x, y, ix, iy, k, P);
+      else if (paint.upTo === DEPTH.far) c = fossil(x, y, k, P, paint.plate[i]);
+      else c = vaultAndFalls(x, y, ix, iy, k, P);
+      if (c) paint.plate[i] = c;
     }
   }
 }

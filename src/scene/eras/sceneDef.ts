@@ -69,7 +69,10 @@ export interface SceneDef {
   ledge?: LedgePaint;
   /** the floor's picture for each art pixel, stone courses when left out */
   ground?: GroundPaint;
-  /** the layers are painted solid, so a pixel that happens to match what is behind still belongs to its layer */
+  /**
+   * the detail paints every pixel itself: it is called once for each depth, over the picture of the depths behind it,
+   * and paints only what stands at that depth. A pixel that happens to match what is behind still belongs to its layer
+   */
   solid?: boolean;
   /** the towers of the mid layer, when the scene stands its own in place of the ruins */
   towers?: readonly Tower[];

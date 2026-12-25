@@ -103,17 +103,17 @@ function nearCavernAt(x: number, y: number, k: number, threshold: number): Color
   return hallsAt(NEAR_HALLS, x, y, true, threshold) || bridge(x, y) || fall(x, y, k, threshold);
 }
 
-function cavernAt(x: number, y: number, k: number, threshold: number, P: ScenePalette, upTo: Depth): Color {
-  const near = upTo >= DEPTH.mid ? nearCavernAt(x, y, k, threshold) : 0;
-  if (near) return near;
-  const sky = skyColor(y, threshold, P);
-  if (upTo < DEPTH.far) return sky;
+function cavernAt(x: number, y: number, k: number, threshold: number, P: ScenePalette, depth: Depth): Color {
+  if (depth === DEPTH.mid) return nearCavernAt(x, y, k, threshold);
+  if (depth === DEPTH.sky) return skyColor(y, threshold, P);
   const far = hallsAt(FAR_HALLS, x, y, false, threshold);
-  return far ? mix(far, sky, FAR_HAZE) : sky;
+  return far && mix(far, skyColor(y, threshold, P), FAR_HAZE);
 }
 
 export function paintCavern(paint: PlatePaint, k: number, P: ScenePalette): void {
   for (let iy = 0; iy < GROUND * RES; iy++)
-    for (let ix = 0; ix < PLATE_FW; ix++)
-      paint.plate[iy * PLATE_FW + ix] = cavernAt((ix + 0.5) / RES, (iy + 0.5) / RES, k, bayerAt(ix, iy), P, paint.upTo);
+    for (let ix = 0; ix < PLATE_FW; ix++) {
+      const c = cavernAt((ix + 0.5) / RES, (iy + 0.5) / RES, k, bayerAt(ix, iy), P, paint.upTo);
+      if (c) paint.plate[iy * PLATE_FW + ix] = c;
+    }
 }

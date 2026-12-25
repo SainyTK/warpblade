@@ -22,15 +22,14 @@ export const foundryScene: SceneDef = {
   braziers: 0,
   mist: 0.45,
   detail(paint, _r, k) {
-    paintCavern(paint, k, foundryPalette(k));
-    if (paint.upTo >= DEPTH.floor) paintFloor(paint);
+    if (paint.upTo === DEPTH.floor) paintFloor(paint);
+    else paintCavern(paint, k, foundryPalette(k));
     setWindows(litWindows(NEAR_HALLS, NEAR_WINDOW_CHANCE));
   },
   ledge: girderLedge,
   near: paintFoundryNear,
   front: paintFoundryFront,
   solid: true,
-  towers: [],
   danger: { color: hex("#ff7a4a"), most: 0.3 },
   live: drawForgeLight,
   ambient(t) {

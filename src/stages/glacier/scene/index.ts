@@ -17,15 +17,14 @@ export const glacierScene: SceneDef = {
   mist: 0.55,
   detail(paint, _r, k) {
     const P = glacierPalette(k);
-    paintCave(paint, k, P);
-    if (paint.upTo >= DEPTH.floor) paintFloor(paint);
+    if (paint.upTo === DEPTH.floor) paintFloor(paint);
+    else paintCave(paint, k, P);
   },
   near(sheet, k) {
     paintStrata(sheet, glacierPalette(k));
   },
   front: paintGlacierFront,
   solid: true,
-  towers: [],
   danger: { color: hex("#a890ff"), most: 0.45 },
   live: drawCaveLight,
   weather: drawSnow,

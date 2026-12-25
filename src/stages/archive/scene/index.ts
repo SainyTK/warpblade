@@ -20,14 +20,13 @@ export const archiveScene: SceneDef = {
   braziers: 0,
   mist: 0.7,
   detail(paint, _r, k) {
-    paintVault(paint, k);
-    if (paint.upTo >= DEPTH.mid && !paint.arena) paintStacks(paint);
-    if (paint.upTo >= DEPTH.floor) paintFloor(paint);
+    if (paint.upTo === DEPTH.sky) paintVault(paint, k);
+    if (paint.upTo === DEPTH.mid) paintStacks(paint);
+    if (paint.upTo === DEPTH.floor) paintFloor(paint);
   },
   near: paintArchiveNear,
   front: paintArchiveFront,
   solid: true,
-  towers: [],
   danger: { color: hex("#8f78e8"), most: 0.6 },
   live(depth, t, _k, arena) {
     if (depth === DEPTH.mid && !arena) drawCandles(t);

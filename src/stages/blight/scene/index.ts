@@ -17,8 +17,8 @@ export const blightScene: SceneDef = {
   detail(paint, _r, k) {
     const P = blightPalette(k);
     const T = sceneTones(k);
-    paintBackdrop(paint, P, T);
-    if (paint.upTo >= DEPTH.floor) paintFloor(paint, P, T);
+    if (paint.upTo === DEPTH.floor) paintFloor(paint, P, T);
+    else paintBackdrop(paint, P, T);
   },
   near: (sheet, k) => paintBlightNear(sheet, blightPalette(k), sceneTones(k)),
   front: (sheet, k) => paintBlightFront(sheet, sceneTones(k)),
@@ -30,7 +30,6 @@ export const blightScene: SceneDef = {
   ambient(t, k) {
     drawHangingRoots(t, sceneTones(k));
   },
-  towers: [],
   weather(t, k) {
     drawBlightWeather(t, sceneTones(k));
   },
