@@ -1,5 +1,5 @@
 import { H } from "../../../../../constants/stage";
-import { drawStrikeHeart } from "../../../../../drill";
+import { drawShockFronts, drawStrikeHeart } from "../../../../../drill";
 import { disc, ellipseRing, glow, glowLine, hairline, polygon } from "../../../../../engine/frame";
 import type { SkillCast } from "../../../../../types/drill";
 import { ease, smooth, TAU } from "../../../../../utils/math";
@@ -90,4 +90,5 @@ export function drawCylinderBreak({ tier }: SkillCast, u: number, fade: number):
     blast(bx, by, 10 * pop, i % 2 ? GOLD : 0x9ae05a, fade * pop);
   }
   drawStrikeHeart(GOLD, fade);
+  drawShockFronts(radius, u, 0x9ae05a, fade);
 }

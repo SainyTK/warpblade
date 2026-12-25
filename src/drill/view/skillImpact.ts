@@ -5,6 +5,7 @@ import { clamp, ease, smooth, TAU } from "../../utils/math";
 import { drawTierArt } from "./effectArt";
 
 const WHITE = 0xfaffff;
+const NOVA_FRONT = { at: 0.92, tall: 52, sink: 0.45 } as const;
 const HEART = { rx: 13, ry: 19, grow: 5 } as const;
 
 export function drawSkillDarkness(cast: SkillCast | null, cameraX: number): void {
@@ -121,6 +122,20 @@ export function drawStrikeHeart(color: number, fade: number): void {
   ellipseRing(0, -18, HEART.rx + HEART.grow * fade, HEART.ry + HEART.grow * fade, color, fade);
 }
 
+function shockFront(x: number, side: number, tall: number, color: number, fade: number): void {
+  const at = (out: number, up: number): [number, number] => [x + side * out, -tall * up];
+  polygon([at(-18, 0), at(-7, 0.6), at(-15, 1), at(3, 0.58), at(8, 0.2), at(6, 0)], color, fade);
+  hairline(...at(-15, 1), ...at(3, 0.58), WHITE, fade);
+  hairline(...at(3, 0.58), ...at(8, 0.2), WHITE, fade);
+  hairline(...at(8, 0.2), ...at(6, 0), WHITE, fade);
+}
+
+export function drawShockFronts(radius: number, u: number, color: number, fade: number): void {
+  for (const side of [-1, 1]) {
+    shockFront(side * radius * NOVA_FRONT.at, side, NOVA_FRONT.tall * (1 - u * NOVA_FRONT.sink), color, fade);
+  }
+}
+
 function nova(reach: number, color: number, u: number, fade: number): void {
   const radius = 9 + ease.outCubic(u) * reach;
   glow(0, -21, 52, color, fade * 0.45);
@@ -129,6 +144,7 @@ function nova(reach: number, color: number, u: number, fade: number): void {
   ellipseRing(0, -5, radius * 0.84, radius * 0.19, WHITE, fade * 0.88);
   ellipseRing(0, -22, radius * 0.63, radius * 0.41, color, fade * 0.57);
   drawStrikeHeart(color, fade);
+  drawShockFronts(radius, u, color, fade);
   for (let i = 0; i < 18; i++) {
     const a = (i / 18) * TAU + u * 0.6;
     const d = radius * (0.35 + ((i * 13) % 7) * 0.1);
