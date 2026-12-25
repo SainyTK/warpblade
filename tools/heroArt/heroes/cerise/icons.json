@@ -1,0 +1,28 @@
+{
+  "sheets": {
+    "sheet1": [
+      ["ce_glint", "the needle point of a rapier with a bright four-pointed star glint at its tip"],
+      ["ce_lunge", "a rapier thrusting far forward to the right, a long straight streak of light behind its point"],
+      ["ce_riposte", "a rapier parrying a heavy enemy blade aside, sparks where the blades meet"],
+      ["ce_flourish", "a fan of five rose-pink thrust streaks spreading out from one rapier guard"],
+      ["ce_step", "a dancer's black boot mid-step with rose petals swirling around the heel"],
+      ["ce_disarm", "an enemy sword spinning away out of an open hand, knocked loose by a rapier point"],
+      ["ce_m_thorn", "a thorny rose vine coiling tightly into a knot"],
+      ["ce_m_bloom", "a red rose bursting open in full bloom, petals flying outward"],
+      ["ce_m_waltz", "a ring of rose petals spinning around a baton rapier in a full circle"],
+      ["ce_m_overture", "a baton rapier raised high, a long sweep of rose vines unrolling from its tip"],
+      ["ce_m_petal", "a trail of footprints made of rose petals"],
+      ["ce_m_encore", "a single red rose falling into a white-gloved open hand"],
+      ["ce_c_mark", "a crimson duelling mark like a target burning on a dark foe silhouette"],
+      ["ce_c_point", "a ruby rapier point striking a gold spark"],
+      ["ce_c_lunge", "a ruby rapier flying forward like an arrow, the fencer's whole body behind it"],
+      ["ce_c_challenge", "a red gauntlet thrown down on the ground in challenge"],
+      ["ce_c_measure", "a ruby rapier blade with three gold marks along it, measured like a ruler"],
+      ["ce_c_honor", "a ruby rapier held point down in a salute inside a gold laurel wreath"],
+      ["ce_garden", "a whole ring of red roses blooming at once around a planted rapier"],
+      ["ce_symphony", "a baton rapier unleashing a radiant spiral of blooming roses"],
+      ["ce_feud", "two crossed ruby rapiers over a cracked crimson heart"],
+      ["ce_arena", "a round golden duelling arena seen from above, a ruby rapier planted in its centre"]
+    ]
+  }
+}

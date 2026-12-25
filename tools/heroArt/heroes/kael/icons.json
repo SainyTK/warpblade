@@ -1,0 +1,28 @@
+{
+  "sheets": {
+    "sheet1": [
+      ["k_throw", "the pale blue crystal sword flying to the right like a spear, a long trail of crystal light behind it"],
+      ["k_anchor", "four glowing diamond-shaped crystal anchor marks standing in a row"],
+      ["k_wake", "one straight blade of crystal light slicing clean through two dark foe silhouettes"],
+      ["k_lift", "a crystal sword sweeping upward in a rising arc, tossing a dark foe silhouette into the air"],
+      ["k_moon", "a full ring of crystal sword light, a complete crescent turned into a circle"],
+      ["k_palm", "an open palm thrust forward, sharp crystal shards bursting from it"],
+      ["k_rift_linger", "a jagged rift tear hanging in the air, pulling sparks and debris inward"],
+      ["k_rift_hunger", "a violet crystal sword cutting along a glowing line, bright energy orbs flowing back up the blade"],
+      ["k_rift_fangs", "two violet crystal blades crossing in an X like a pair of fangs"],
+      ["k_rift_star", "a violet crystal sword plunging point first into the ground like a falling star, a burst where it lands"],
+      ["k_rift_slip", "a running silhouette splitting apart through a vertical rift tear"],
+      ["k_rift_endless", "three violet crystal swords chasing each other in a spiral"],
+      ["k_prism_facets", "a cluster of sharp faceted crystal shards lodged together"],
+      ["k_prism_focus", "a faceted prism splitting one white beam into many rays of light"],
+      ["k_prism_splinter", "a large crystal shattering outward into flying splinters"],
+      ["k_prism_bastion", "a tall faceted crystal ward standing like a wall"],
+      ["k_prism_edge", "a broad crystal greatblade sending a crescent of light flying ahead of it"],
+      ["k_prism_heart", "a glowing faceted crystal heart"],
+      ["k_threefold", "three violet crystal swords standing point down in a triangle, joined by lines of rift light"],
+      ["k_horizon", "a swirling vortex where two rift tears cross, dragging everything inward"],
+      ["k_lightbringer", "a broad crystal greatblade held upright, firing straight beams of light outward in every direction"],
+      ["k_living", "a foe silhouette turned completely to glowing faceted crystal, cracking apart"]
+    ]
+  }
+}
