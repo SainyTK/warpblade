@@ -1,3 +1,4 @@
+import { loadBitmap } from "../services/images";
 import type { SpriteImage } from "../types/sprite";
 import type { FoeArtSheet } from "./types";
 
@@ -5,12 +6,10 @@ const OPAQUE = 128;
 const NEAR_BLACK = 0x010101;
 
 export async function decodeSheet(url: string, sheet: FoeArtSheet): Promise<SpriteImage[]> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+  const image = await loadBitmap(url);
   const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+  canvas.width = image.width;
+  canvas.height = image.height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return [];
   ctx.drawImage(image, 0, 0);

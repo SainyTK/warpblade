@@ -1,5 +1,25 @@
-import type { SourceId } from "../types/build";
+import type { HeroSource, SourceId } from "../types/build";
+import type { BlowKind } from "../types/moves";
 
-/** the hero's own sources: their hits build Flow, and the hero holds them from the start of the run; every other
- *  source is a skill's id */
-export const HERO_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(["attacks", "abilities", "ultimate"]);
+export const HERO_SOURCE_ORDER: readonly HeroSource[] = ["attacks", "heavies", "core", "skill", "burst", "executions"];
+
+export const HERO_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(HERO_SOURCE_ORDER);
+
+export const SOURCE_OF_BLOW: Readonly<Record<BlowKind, HeroSource>> = {
+  light: "attacks",
+  evade: "attacks",
+  heavy: "heavies",
+  core: "core",
+  skill: "skill",
+  burst: "burst",
+  execute: "executions",
+};
+
+export const SOURCE_LABEL: Readonly<Record<HeroSource, string>> = {
+  attacks: "Attacks",
+  heavies: "Heavies",
+  core: "Core",
+  skill: "Skill",
+  burst: "Burst",
+  executions: "Executions",
+};

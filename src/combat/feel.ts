@@ -33,7 +33,7 @@ export function feelBlow(e: Enemy, weight: BlowWeight, crit: boolean, fromX: num
   const away = Math.sign(e.x - fromX) || hero.face;
   const grown = crit ? CRIT_SIZE : 1;
   if (weight === "light") {
-    vfx({ kind: "book", book: "burst", x, y, ramp, size: 20 * grown, life: 0.12, angle: fxRng.range(0, 360) });
+    vfx({ kind: "book", book: "burst", x, y, ramp, size: 17 * grown, life: 0.12, angle: fxRng.range(0, 360) });
   } else {
     vfx({
       kind: "book",
@@ -41,7 +41,7 @@ export function feelBlow(e: Enemy, weight: BlowWeight, crit: boolean, fromX: num
       x,
       y,
       ramp,
-      size: (weight === "crush" ? 62 : 38) * grown,
+      size: (weight === "crush" ? 44 : 30) * grown,
       life: 0.18,
       angle: fxRng.range(0, 360),
     });
@@ -76,7 +76,7 @@ export function feelContact(landed: readonly Landed[]): void {
 export function feelCrush(e: Enemy): void {
   const [cx, cy] = enemyCenter(e);
   cue(cx, enemyBox(e)[1] - WORD_LIFT, "crush");
-  vfx({ kind: "ring", x: cx, y: cy, ramp: RAMPS.gold, radius: 50, life: 0.3, bend: 0.9 });
+  vfx({ kind: "ring", x: cx, y: cy, ramp: RAMPS.gold, radius: 38, life: 0.24, bend: 0.8 });
   vfx({ kind: "punch", x: cx, y: cy, zoom: 0.06, life: 0.28 });
   shake(0.22, 3);
   sfx.crush();
