@@ -11,6 +11,7 @@ const TURN_AFTER = 0.25;
 const BEYOND = 70;
 const PULL_REACH = 90;
 const PULL_AGAIN = 1.5;
+const RIDE = { reach: 60, crowd: 3, start: 40, keep: 12, hover: 20 } as const;
 const LINE = 26;
 const HAND = 18;
 
@@ -20,7 +21,7 @@ interface Sword {
   mode: string;
 }
 
-const memory = { guarding: false, rain: 0, pulledAt: 0 };
+const memory = { guarding: false, rain: 0, pulledAt: 0, riding: false };
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
 
@@ -160,6 +161,38 @@ function execute(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
   return true;
 }
 
+function ride(pad: Pad, on: boolean): void {
+  if (memory.riding !== on) {
+    pad.hold("jump", on);
+    memory.riding = on;
+  }
+}
+
+function rideOver(game: Game, pad: Pad, seen: readonly Seen[], held: number): boolean {
+  const { hero } = game.state;
+  if (hero.form !== "immortal") {
+    return false;
+  }
+  const below = seen.filter((s) => s.gap < RIDE.reach).length;
+  const want = below >= RIDE.crowd && hero.energy > (memory.riding ? RIDE.keep : RIDE.start);
+  if (!want) {
+    ride(pad, false);
+    return false;
+  }
+  ride(pad, true);
+  const near = seen[0];
+  pad.walk(near && near.gap > RIDE.hover ? toward(near, hero.face) : 0);
+  const out = swordsOf(game);
+  if (held > 0 && !hero.ground && hero.vy >= 0) {
+    pad.tap("light");
+    return true;
+  }
+  if (out.length && out.every((s) => s.mode === "planted")) {
+    pad.tap("heavy");
+  }
+  return true;
+}
+
 function swordThink(game: Game, pad: Pad, seen: readonly Seen[]): void {
   const { hero } = game.state;
   const near = seen[0];
@@ -175,17 +208,19 @@ function swordThink(game: Game, pad: Pad, seen: readonly Seen[]): void {
     return;
   }
   if (answerThreat(game, pad, seen, held)) {
+    ride(pad, false);
     return;
   }
   guard(pad, false);
   if (execute(game, pad, seen)) {
+    ride(pad, false);
     return;
   }
   if (near.foe.duel.steel > 0 && near.gap < CLOSE + 10 && near.ahead) {
     pad.tap("heavy");
     return;
   }
-  if (useMeters(game, pad, seen)) {
+  if (useMeters(game, pad, seen) || rideOver(game, pad, seen, held)) {
     return;
   }
   if (near.lift > 50 && hero.ground && near.gap < 60) {
