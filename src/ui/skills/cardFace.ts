@@ -78,7 +78,7 @@ function skillFace(c: CharacterDef, id: string, level: number, build: Build): Ca
   const def = skillOf(c, id);
   if (!def) throw new Error(`No skill ${id} for ${c.name}`);
   const held = build.skills[id] ?? 0;
-  const line = level === 1 ? { figure: "", text: plainCardText(def.text) } : rankCardLine(rankLines(def, held, level));
+  const line = held === 0 ? { figure: "", text: plainCardText(def.text) } : rankCardLine(rankLines(def, held, level));
   return {
     ...line,
     branch: def.element,
