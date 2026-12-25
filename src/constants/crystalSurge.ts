@@ -1,4 +1,6 @@
 export const SURGE = {
+  /** Burst the hero gets from releasing it */
+  burst: 35,
   perKill: 0.0035,
   perElite: 0.015,
   reach: 28,

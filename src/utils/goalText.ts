@@ -1,3 +1,4 @@
+import { RANKS } from "../constants/duel";
 import { ENEMIES } from "../constants/enemies";
 import { CHARACTERS } from "../heroes/roster";
 import { STAGES } from "../stages";
@@ -13,11 +14,17 @@ const COUNT_TEXT: Readonly<Partial<Record<CountStat, (n: number) => string>>> = 
   bossKills: (n) => (n === 1 ? "Defeat a stage boss" : `Defeat ${n} stage bosses`),
   coinsBanked: (n) => `Bank ${plural(n, "gold", "gold")} from runs`,
   falls: (n) => `Fall in ${plural(n, "run", "runs")}`,
-  evolutions: (n) => (n === 1 ? "Evolve a skill" : `Evolve ${n} skills`),
+  perfects: (n) => `Make ${plural(n, "perfect evade", "perfect evades")}`,
+  counters: (n) => `Counter ${plural(n, "blow", "blows")}`,
+  executions: (n) => `Execute ${plural(n, "foe", "foes")}`,
+  breaks: (n) => `Break ${plural(n, "foe", "foes")}`,
+  classes: (n) => (n === 1 ? "Advance into a class" : `Advance into a class in ${n} runs`),
+  ascensions: (n) => (n === 1 ? "Ascend a class" : `Ascend a class in ${n} runs`),
 };
 
 const BEST_TEXT: Readonly<Partial<Record<BestStat, (n: number) => string>>> = {
   level: (n) => `Reach level ${n}`,
+  rank: (n) => `Reach rank ${RANKS[n]}`,
 };
 
 const HERO_TEXT: Readonly<Record<HeroStat, (n: number, hero: string) => string>> = {
@@ -25,7 +32,6 @@ const HERO_TEXT: Readonly<Record<HeroStat, (n: number, hero: string) => string>>
   level: (n, hero) => `Reach level ${n} with ${hero}`,
   minis: (n, hero) => (n === 1 ? `Defeat a mini boss with ${hero}` : `Defeat ${n} mini bosses with ${hero}`),
   bosses: (n, hero) => (n === 1 ? `Defeat a stage boss with ${hero}` : `Defeat ${n} stage bosses with ${hero}`),
-  evolutions: (n, hero) => (n === 1 ? `Evolve a skill with ${hero}` : `Evolve ${n} skills with ${hero}`),
   clears: (n, hero) => (n === 1 ? `Clear a stage with ${hero}` : `Clear ${n} stages with ${hero}`),
 };
 
@@ -63,10 +69,8 @@ export function goalText(g: Goal): string {
       return `Buy ${plural(g.need, "level", "levels")} in the Armory`;
     case "heroesBought":
       return g.need === 1 ? "Unlock a hero with gold" : `Unlock ${g.need} heroes with gold`;
-    case "skillsFound":
-      return `Unlock ${plural(g.need, "skill", "skills")}`;
-    case "fusionsFound":
-      return g.need === 1 ? "Make a Fusion" : `Make ${g.need} different Fusions`;
+    case "classesMastered":
+      return g.need === 1 ? "Master a class" : `Master ${g.need} classes`;
     case "goldSpent":
       return `Spend ${plural(g.need, "gold", "gold")}`;
     case "stageClears":

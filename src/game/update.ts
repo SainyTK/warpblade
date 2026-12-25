@@ -1,28 +1,22 @@
-import { PERFECT } from "../constants/combat";
+import { updateHero } from "../combat";
+import { WORLD_SLOW } from "../constants/duel";
 import { BRAZIERS } from "../constants/stage";
 import { scene, updateScenery } from "../scene/scenery";
 import { PF, PK } from "../types/particle";
 import { actOnShot, claimSurge, isAdventure, updateAdventure } from "./adventure";
 import { updateBanners } from "./banners";
 import { updateBlazes } from "./blazes";
-import { updateChests } from "./build/chests";
-import { updateFlow } from "./build/flow";
-import { tickVitals } from "./build/vitals";
+import { updateChests } from "./chests";
 import { updateCoins } from "./coins";
 import { coop, eachHero } from "./coopHooks";
 import { updateEnemies } from "./enemies/updateEnemies";
-import { celebrateEvolutions } from "./evolve";
 import { asFoe, asNoFoe, fxOwner, isFoeFx } from "./foeFx";
-import { keptPresses } from "./hero/keptPresses";
-import { updateHero } from "./hero/updateHero";
 import { updateHitCount } from "./hitCount";
 import { agePresses } from "./input";
 import { updateDanger } from "./lowHealth";
 import { updateNumbers } from "./numbers";
 import { updatePickups } from "./pickups";
-import { updateResonance } from "./resonance";
 import { updateShards } from "./shards";
-import { updateSkills } from "./skills/runtime";
 import { fxRng, game, lights, particles } from "./state";
 import { isTraining, updateTraining } from "./training";
 import { updateWaves } from "./waves";
@@ -75,19 +69,12 @@ function updateEffects(dt: number): void {
   game.fx = kept.concat(game.fx);
 }
 
-/** afterimages fade */
-function ageGhosts(dt: number): void {
-  for (const g of game.ghosts) g.life -= dt;
-  game.ghosts = game.ghosts.filter((g) => g.life > 0);
-}
-
 /** one simulation step */
 export function update(dt: number): void {
   // after a perfect dodge the world crawls while Kael moves at full speed
-  const world = game.slow > 0 ? dt * PERFECT.timeScale : dt;
+  const world = game.slow > 0 ? dt * WORLD_SLOW : dt;
   game.slow = Math.max(0, game.slow - dt);
   game.t += world;
-  eachHero(celebrateEvolutions);
   updateScenery(dt);
   eachHero(() => {
     claimSurge();
@@ -95,13 +82,9 @@ export function update(dt: number): void {
   });
   updateDanger(dt);
   eachHero(() => {
-    updateFlow(dt);
     updateHitCount(dt);
-    tickVitals(dt);
   });
-  updateSkills(world);
   updateEnemies(world);
-  updateResonance(world);
   updatePickups(dt);
   updateChests(dt);
   updateCoins(dt);
@@ -116,7 +99,6 @@ export function update(dt: number): void {
     updateWaves(dt);
   }
   updateEffects(world);
-  eachHero(() => ageGhosts(dt));
   updateBlazes(world);
   updateNumbers(dt);
   feedBraziers();
@@ -125,5 +107,5 @@ export function update(dt: number): void {
   game.shake = Math.max(0, game.shake - dt);
   game.flash = Math.max(0, game.flash - dt);
   updateBanners(dt);
-  eachHero(() => agePresses(keptPresses()));
+  eachHero(() => agePresses());
 }

@@ -7,7 +7,6 @@ import {
   BOSS_TELEGRAPH,
 } from "../../constants/bossFight";
 import { GROUND } from "../../constants/stage";
-import { drillFighter } from "../../drill";
 import { sfx } from "../../services/audio";
 import type { Ramp } from "../../types/color";
 import type { Enemy } from "../../types/enemy";
@@ -73,10 +72,7 @@ function pushHeroAway(x: number): void {
   const gap = hero.x - x;
   if (Math.abs(gap) > BOSS_SHIFT.push.reach) return;
   const dir = Math.sign(gap) || -hero.face;
-  const vx = dir * BOSS_SHIFT.push.speed;
-  Object.assign(hero, { vx, vy: BOSS_SHIFT.push.lift, ground: false });
-  const fighter = drillFighter();
-  if (fighter) Object.assign(fighter, { vx, vy: BOSS_SHIFT.push.lift, grounded: false });
+  Object.assign(hero, { vx: dir * BOSS_SHIFT.push.speed, vy: BOSS_SHIFT.push.lift, ground: false, run: null });
 }
 
 export function shiftBlast(f: BossFight, boss: Enemy): void {

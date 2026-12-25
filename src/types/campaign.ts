@@ -100,7 +100,6 @@ export interface StageDef {
   boss: EnemyType;
   mini: MiniBossDef;
   twist: StageTwist;
-  grantsArt?: ArtId;
   weakTo?: ArtId;
   areas: readonly [Approach, ...Approach[]];
   hazard?: StageHazard;

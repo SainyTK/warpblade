@@ -1,9 +1,9 @@
+import { evading } from "../../../../combat";
 import { HERO_MOVE } from "../../../../constants/combat";
 import { GROUND } from "../../../../constants/stage";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { foeSees } from "../../../../game/enemies/awareness";
 import { besiegingFoe } from "../../../../game/foeTarget";
-import { heroEvading } from "../../../../game/hero/evading";
 import { hurtHero } from "../../../../game/hurtHero";
 import { fxRng, game, hero, particles, rng } from "../../../../game/state";
 import { boxHit, dust, heroBox, shake } from "../../../../game/world";
@@ -110,7 +110,7 @@ function answerBox(e: Enemy): Box {
 }
 
 const answers = (e: Enemy): boolean =>
-  boxHit(threatBox(e), heroBox()) || (heroEvading() && boxHit(answerBox(e), heroBox()));
+  boxHit(threatBox(e), heroBox()) || (evading() && boxHit(answerBox(e), heroBox()));
 
 function watchAnswer(e: Enemy): void {
   const memory = marshalMemory(e);

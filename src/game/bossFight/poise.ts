@@ -1,48 +1,24 @@
-import { BOSS_POISE } from "../../constants/bossFight";
-import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
-import { shake } from "../world";
 
+/** the big foe's break bar as its fight reads it: how empty it is, and how long it lies broken */
 export interface Poise {
-  taken: number;
   fill: number;
-  idle: number;
   broken: number;
-  breaks: number;
   shown: number;
 }
 
-export const freshPoise = (): Poise => ({ taken: 0, fill: 0, idle: 0, broken: 0, breaks: 0, shown: 0 });
+const SHOWN_SECONDS = 1.2;
 
-function breakPoise(p: Poise, boss: Enemy): void {
-  p.fill = 1;
-  p.broken = BOSS_POISE.broken;
-  p.breaks++;
-  p.shown = BOSS_POISE.shown;
-  boss.stun = Math.max(boss.stun, BOSS_POISE.broken);
-  boss.vx = 0;
-  shake(0.4, 3);
-  sfx.shatter();
+export const freshPoise = (): Poise => ({ fill: 0, broken: 0, shown: 0 });
+
+export function breakPoise(p: Poise, seconds: number): void {
+  p.broken = seconds;
+  p.shown = SHOWN_SECONDS;
 }
 
 export function updatePoise(p: Poise, boss: Enemy, dt: number): void {
+  const { breakLeft, breakMax, broken } = boss.duel;
   p.shown = Math.max(0, p.shown - dt);
-  if (p.broken > 0) {
-    p.broken -= dt;
-    p.taken = 0;
-    if (p.broken <= 0 || boss.stun <= 0) {
-      p.broken = 0;
-      p.fill = 0;
-    }
-    return;
-  }
-  if (p.taken > 0) {
-    p.fill += p.taken / (boss.max * BOSS_POISE.share * BOSS_POISE.growth ** p.breaks);
-    p.taken = 0;
-    p.idle = 0;
-  } else {
-    p.idle += dt;
-    if (p.idle > BOSS_POISE.idle) p.fill = Math.max(0, p.fill - BOSS_POISE.drain * dt);
-  }
-  if (p.fill >= 1) breakPoise(p, boss);
+  p.broken = broken;
+  p.fill = broken > 0 ? 1 : breakMax > 0 ? 1 - breakLeft / breakMax : 0;
 }

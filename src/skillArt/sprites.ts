@@ -1,3 +1,4 @@
+import { loadBitmap } from "../services/images";
 import spritesJson from "./assets/sprites.json";
 import atlasUrl from "./assets/sprites.webp?url";
 import type { ArtSprite, SpriteSheet } from "./types";
@@ -22,9 +23,7 @@ function cut(pixels: ImageData, [x, y, w, h]: readonly number[]): ArtSprite {
 
 export async function loadSprites(): Promise<void> {
   try {
-    const image = new Image();
-    image.src = atlasUrl;
-    await image.decode();
+    const image = await loadBitmap(atlasUrl);
     const canvas = document.createElement("canvas");
     canvas.width = image.width;
     canvas.height = image.height;

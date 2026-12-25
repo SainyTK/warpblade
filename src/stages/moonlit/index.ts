@@ -32,7 +32,6 @@ export const moonlit: StageDef = {
     adds: ["wisp", "lanternshade"],
   },
   twist: { name: "Gloam Tithe", text: "More gold, fewer hearts.", coins: 1.5, heartChance: 0.5 },
-  grantsArt: "gloamlantern",
   weakTo: "inkwave",
   areas: AREAS,
   hazard: createMoonlitHazard(AREAS),

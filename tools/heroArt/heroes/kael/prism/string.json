@@ -1,0 +1,50 @@
+{
+  "intro": "a slow, powerful three-hit string with ONE broad crystal greatblade held in both hands, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up: greatblade raised over his back shoulder with both hands, weight on the back leg"
+    ],
+    [
+      "cut1b",
+      "the wide downward cut has landed ahead, deep lunge, greatblade low and forward"
+    ],
+    [
+      "cut2a",
+      "twisted low to the back, greatblade behind his hip near the floor, both hands on the grip"
+    ],
+    [
+      "cut2b",
+      "the rising return cut at full extension, greatblade high and forward, body uncoiled"
+    ],
+    [
+      "cut3a",
+      "turning, seen from behind in back three-quarter view, greatblade trailing level around him, short lavender cape flaring"
+    ],
+    [
+      "cut3b",
+      "out of the turn, wide low stance, greatblade swung level all the way out ahead"
+    ],
+    [
+      "cut4a",
+      "bracing before a charge, greatblade levelled at the shoulder like a lance"
+    ],
+    [
+      "cut4b",
+      "a heavy lunge thrust, greatblade fully extended ahead"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "cut4a",
+    "cut4b"
+  ]
+}

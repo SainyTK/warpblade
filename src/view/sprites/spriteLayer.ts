@@ -42,6 +42,9 @@ const makeMaterial = () =>
 
 type SpriteMesh = Mesh<ReturnType<typeof unitQuad>, ReturnType<typeof makeMaterial>>;
 
+/** a pose not drawn yet shows the hero at rest */
+const FALLBACK_FRAME = "idle1";
+
 export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
   const geometry = unitQuad();
   const pool = meshPool<SpriteMesh>(scene, () => {
@@ -55,7 +58,8 @@ export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
     clear: pool.clear,
     add(sprite, order, view, look) {
       const sheet = sheets.get(sprite.sheet);
-      const frame = sheet?.frames[sprite.frame];
+      const frame =
+        sheet?.frames[sprite.frame] ?? (sprite.layer === "body" ? sheet?.frames[FALLBACK_FRAME] : undefined);
       if (!sheet || !frame) {
         return;
       }

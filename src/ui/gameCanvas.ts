@@ -1,9 +1,13 @@
+import { heroViews } from "../combat";
 import { FH, FN, FW, MAX_FRAME } from "../constants/stage";
-import { drillView, usesDrill } from "../drill";
 import { shakeOffset } from "../engine/frame";
+import { eachHero } from "../game/coopHooks";
+import { character, game } from "../game/state";
 import { renderScene } from "../scene/renderScene";
 import { scene } from "../scene/scenery";
 import type { SpriteView, VfxCue } from "../types/stageView";
+import { formsOf, sheetId } from "../utils/forms";
+import { clamp } from "../utils/math";
 import { takeVfx } from "../vfx";
 import { createStageView } from "../view";
 import { followScene } from "./backdropView";
@@ -32,12 +36,12 @@ if (!scratchCtx) {
   throw new Error("This browser cannot draw to a 2D canvas.");
 }
 
-let lastPaint = 0;
+let paintedAt = 0;
 
-function realDt(): number {
-  const now = performance.now();
-  const dt = lastPaint ? Math.min(MAX_FRAME, (now - lastPaint) / 1000) : 0;
-  lastPaint = now;
+/** seconds of play since the last picture: hit-stop counts, menus do not, so effects run and rest with the fight */
+function playedSince(): number {
+  const dt = clamp(game.clock - paintedAt, 0, MAX_FRAME * 2);
+  paintedAt = game.clock;
   return dt;
 }
 
@@ -47,25 +51,20 @@ function splitOverlay(): void {
   }
 }
 
-function paintPortrait(ctx: CanvasRenderingContext2D): void {
-  ctx.clearRect(0, 0, FW, FH);
-  drillView()?.drawPortrait(ctx);
-  const portrait = ctx.getImageData(0, 0, FW, FH).data;
-  for (let i = 0; i < portrait.length; i += 4) {
-    const a = portrait[i + 3] / 255;
-    if (a <= 0) {
-      continue;
+/** every sprite of every hero in play; a hero's three classes load as soon as it is seen */
+function heroSprites(): SpriteView[] {
+  const sprites: SpriteView[] = [];
+  eachHero(() => {
+    for (const form of formsOf(character)) {
+      void view.loadSheet(sheetId(character, form.id));
     }
-    for (let c = 0; c < 3; c++) {
-      overlay[i + c] = portrait[i + c] * a + overlay[i + c] * (1 - a);
-    }
-    overlay[i + 3] = 255 * (a + (overlay[i + 3] / 255) * (1 - a));
-  }
+    sprites.push(...heroViews());
+  });
+  return sprites;
 }
 
 function showStill(): void {
   overlay.fill(0);
-  lastPaint = 0;
   view.draw({ base, overlay, cameraX: 0, shakeX: 0, shakeY: 0, sprites: NO_SPRITES, cues: NO_CUES, dt: 0 });
 }
 
@@ -74,9 +73,6 @@ export function paintScene(cameraX: number): void {
   renderScene(full, cameraX, base);
   followScene();
   splitOverlay();
-  if (usesDrill() && scratchCtx) {
-    paintPortrait(scratchCtx);
-  }
   const [shakeX, shakeY] = shakeOffset();
   view.draw({
     base,
@@ -84,9 +80,9 @@ export function paintScene(cameraX: number): void {
     cameraX: scene().arena ? 0 : cameraX,
     shakeX,
     shakeY,
-    sprites: NO_SPRITES,
+    sprites: heroSprites(),
     cues: takeVfx(),
-    dt: realDt(),
+    dt: playedSince(),
   });
 }
 
