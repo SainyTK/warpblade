@@ -4,6 +4,7 @@ import { cue } from "../game/cue";
 import { feat } from "../game/feat";
 import { game, hero } from "../game/state";
 import { sfx } from "../services/audio";
+import { runRates } from "../store/meta";
 import type { FoeBlow } from "../types/moves";
 import { vfx } from "../vfx";
 import { breakFoe } from "./duel";
@@ -15,6 +16,8 @@ import { type StartOptions, start } from "./run";
 const HEAD = 34;
 const CHEST = 18;
 
+const evadeEvery = (): number => EVADES.every / runRates().evade;
+
 /** spend an evade on a move of the kit's; a blow that meets its first moments is a perfect evade */
 export function evade(id = "evade", options: StartOptions = {}): boolean {
   if (hero.evades < 1) {
@@ -24,7 +27,7 @@ export function evade(id = "evade", options: StartOptions = {}): boolean {
     return false;
   }
   hero.evades--;
-  hero.evadeIn = Math.max(hero.evadeIn, EVADES.every);
+  hero.evadeIn = Math.max(hero.evadeIn, evadeEvery());
   hero.slip = PERFECT_EVADE.window;
   return true;
 }
@@ -38,7 +41,7 @@ export function tickEvades(dt: number): void {
   hero.evadeIn -= dt;
   if (hero.evadeIn <= 0) {
     hero.evades++;
-    hero.evadeIn = EVADES.every;
+    hero.evadeIn = evadeEvery();
   }
 }
 

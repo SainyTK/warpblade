@@ -4,10 +4,10 @@ import { CHARACTERS } from "../../heroes/roster";
 import { STAGES } from "../../stages";
 import { endingIsFresh, endingRecord } from "../../store/ending";
 import type { MenuView } from "../../types/menu";
-import { jobTitle } from "../../utils/jobs";
+import { BASE_FORM, formOf } from "../../utils/forms";
 import { minutesSeconds } from "../../utils/runReport";
 import { el } from "../dom";
-import { heroPortrait } from "./heroPortrait";
+import { showHeroFigure } from "../heroFigure";
 import { leaveEnding } from "./menuActions";
 import { menuItem } from "./menuItem";
 import { showStagePicture } from "./stagePicture";
@@ -17,18 +17,18 @@ const LINE_DELAY_MS = 1500;
 export function endingScreen(): MenuView {
   const record = endingRecord();
   const hero = CHARACTERS.find(({ id }) => id === record?.hero) ?? CHARACTERS[0];
-  const job = record?.job ?? null;
+  const formDef = formOf(hero, record?.form ?? BASE_FORM);
   const fresh = endingIsFresh();
   const content = el("div", "ending");
   content.toggleAttribute("data-fresh", fresh);
-  content.style.setProperty("--accent", hero.accent);
+  content.style.setProperty("--accent", formDef.look.accent);
 
   const scene = el("div", "ending-scene");
   const picture = el("img", "stage-picture");
   picture.alt = "";
   showStagePicture(picture, ENDING_PLACE);
   const figure = el("img", "ending-hero");
-  figure.src = heroPortrait(hero, job);
+  showHeroFigure(figure, hero.id, formDef.id);
   figure.alt = hero.name;
   scene.append(picture, figure);
 
@@ -36,7 +36,7 @@ export function endingScreen(): MenuView {
   const lines = endingLines(hero.name);
   story.append(...lines.map((line) => el("p", "", line)));
   const who = el("p", "ending-who");
-  who.append(el("b", "", hero.name), el("span", "", jobTitle(hero, job)));
+  who.append(el("b", "", hero.name), el("span", "", formDef.name));
   const time = minutesSeconds(record?.seconds ?? 0);
   story.append(who, el("p", "ending-time", `${STAGES[ENDING_STAGE].name} cleared in ${time}`));
   story.append(el("p", "ending-thanks", "Thank you for playing"));

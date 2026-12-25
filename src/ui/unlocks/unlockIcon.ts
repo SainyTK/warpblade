@@ -1,45 +1,30 @@
-import { FUSIONS } from "../../constants/resonance";
-import { CHARACTERS } from "../../heroes/roster";
-import { STAGES } from "../../stages";
-import { ARTS } from "../../stages/arts";
-import type { StageId } from "../../types/campaign";
+import { FACE_PIXELS } from "../../constants/portrait";
 import type { Discovery, UnlockDef, UnlockReward } from "../../types/unlock";
-import { artIcon, elementIcon } from "../skills/icons/elements";
-import { iconUrl, skillIcon } from "../skills/icons/iconImage";
+import { BASE_FORM } from "../../utils/forms";
+import { atlasIconUrl } from "../atlasIcon";
+import { pixelIconUrl } from "../pixelIconUrl";
+import { showPortrait } from "../portrait";
 
-function stageIcon(stage: StageId): string {
-  const art = STAGES[stage].grantsArt;
-  return elementIcon(art ? ARTS[art].element : "void");
-}
+const GEM_ROWS = ["...E...", "..ECE..", ".ECCSE.", "ECGCSSE", ".ECCSE.", "..ECE..", "...E..."];
 
-function rewardIcon(reward: UnlockReward): string {
-  switch (reward.kind) {
-    case "art":
-      return artIcon(reward.art);
-    case "pickTool":
-      return reward.tool;
-    case "hero":
-      return CHARACTERS.find((c) => c.id === reward.hero)?.sourceIcons.attacks ?? "vitality";
-    case "skill":
-      return reward.skill;
-    case "item":
-      return reward.item;
-    case "stage":
-    case "hyper":
-      return stageIcon(reward.stage);
+const gemUrl = (hyper: boolean): string =>
+  pixelIconUrl(`gem:${hyper}`, GEM_ROWS, {
+    E: 0x0a0612,
+    C: hyper ? 0xff7ae0 : 0x7fe3ff,
+    S: hyper ? 0xb0408c : 0x3c8cb4,
+    G: 0xffffff,
+  });
+
+function fill(img: HTMLImageElement, reward: UnlockReward): void {
+  if (reward.kind === "hero") {
+    showPortrait(img, reward.hero, BASE_FORM, "face", FACE_PIXELS);
+    return;
   }
-}
-
-export const unlockIconUrl = (def: UnlockDef): string => iconUrl(rewardIcon(def.reward));
-
-export function discoveryIconUrl(d: Discovery): string {
-  if (d.type === "fusion") {
-    const fusion = FUSIONS.find((f) => f.id === d.id);
-    return iconUrl(elementIcon(fusion?.pair[0] ?? "void"));
+  if (reward.kind === "stage" || reward.kind === "hyper") {
+    img.src = gemUrl(reward.kind === "hyper");
+    return;
   }
-  if (d.type === "job") return iconUrl(d.job.icon);
-  if (d.type === "unlock") return unlockIconUrl(d.unlock);
-  return iconUrl(skillIcon(d.skill, true));
+  img.src = atlasIconUrl(reward.kind === "pickTool" ? reward.tool : reward.item);
 }
 
 export function iconImage(url: string, cls = ""): HTMLImageElement {
@@ -51,3 +36,11 @@ export function iconImage(url: string, cls = ""): HTMLImageElement {
   img.height = 16;
   return img;
 }
+
+export function unlockIcon(def: UnlockDef, cls = ""): HTMLImageElement {
+  const img = iconImage("", cls);
+  fill(img, def.reward);
+  return img;
+}
+
+export const discoveryIcon = (d: Discovery, cls = ""): HTMLImageElement => unlockIcon(d.unlock, cls);
