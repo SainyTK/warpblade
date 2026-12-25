@@ -59,6 +59,7 @@ export const BOSS_ARENA = {
   ease: 3,
   bars: 12,
   sealWidth: 7,
+  sealInset: 5,
   glow: 110,
 } as const;
 

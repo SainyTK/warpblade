@@ -58,9 +58,9 @@ function drawSeals(f: BossFight): void {
   const light = f.profile.light;
   const pulse = 0.75 + 0.25 * Math.sin(game.t * SEAL_PULSE);
   const core = mix(light, WHITE, 0.55);
-  for (const x of [stageLeft(), stageRight()]) {
+  for (const x of [stageLeft() + BOSS_ARENA.sealInset, stageRight() - BOSS_ARENA.sealInset]) {
     glowLine(x, 0, x, GROUND, BOSS_ARENA.sealWidth, light, 0.45 * pulse * k);
-    hairline(x, 0, x, GROUND, core, 0.8 * k);
+    hairline(x, 0, x, GROUND, core, k);
   }
 }
 
