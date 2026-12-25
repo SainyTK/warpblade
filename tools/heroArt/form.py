@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 from PIL import Image
@@ -27,7 +28,7 @@ def form_frames(hero: str, form: str) -> FormFrames:
         if name in UNPACKED or not accepted(hero, form, name).exists():
             continue
         cut = cut_sheet(accepted(hero, form, name), load_sheet(hero, form, name))
-        scales[name] = cut.scale(stand) or key_scale
+        scales[name] = cut.scale(stand) or key_scale * math.sqrt(key.area() / cut.area())
         frames += cut.frames(scales[name])
     names = [f.name for f in frames]
     doubled = sorted({n for n in names if names.count(n) > 1})

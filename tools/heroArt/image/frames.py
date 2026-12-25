@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from constants import COLS
+from constants import COLS, OPAQUE
 from image.cut import cut_cells
 from image.key import chroma_key
 from image.measure import Body, measure_body
@@ -33,6 +33,10 @@ class CutSheet:
         names = self.sheet.frames
         heights = [self.bodies[names.index(n)].height for n in self.sheet.measure.frames]
         return stand_height * self.sheet.measure.ratio / float(np.mean(heights))
+
+    def area(self) -> float:
+        solid = self.rgba[..., 3] >= OPAQUE
+        return float(np.median([(m & solid).sum() for m in self.masks]))
 
     def floor(self, index: int) -> int:
         row = index // COLS
