@@ -2,6 +2,7 @@ import { bookAt, doAt, dustAt, ghostAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { SWORD_HAND_MOVES } from "../shared/sageMoves";
 import { greatUltimateCues } from "./greatUltimate";
+import { BLACK } from "./look";
 import { pullBehind, pushBehind, stepPush } from "./yinYang";
 
 export const PUSHES: ReadonlySet<string> = new Set(["push1", "push2", "push3", "airPush", "sunder"]);
@@ -56,7 +57,10 @@ export const MIRROR_MOVES: Readonly<Record<string, MoveDef>> = {
       { at: 0.18, frame: "blackB", squash: [1.16, 0.9] },
     ],
     hits: [{ at: 0.19, until: 0.24, box: [-6, -80, 96, 6], power: 1.6, breaks: 1, pull: 18 }],
-    cues: [slashAt(0.16, { radius: 60, from: -20, to: 160, width: 14, squash: 0.5 }), doAt(0.19, pullBehind)],
+    cues: [
+      slashAt(0.16, { radius: 60, from: -20, to: 160, width: 14, squash: 0.5, ramp: BLACK }),
+      doAt(0.19, pullBehind),
+    ],
   },
   gather: {
     name: "Black return",
@@ -68,7 +72,10 @@ export const MIRROR_MOVES: Readonly<Record<string, MoveDef>> = {
       { at: 0.16, frame: "gatherB", squash: [1.14, 0.9] },
     ],
     hits: [{ at: 0.17, until: 0.22, box: [-96, -80, 96, 6], power: 1.4, breaks: 1, pull: 16 }],
-    cues: [slashAt(0.14, { radius: 70, from: 180, to: -180, width: 12, squash: 0.3 }), doAt(0.17, pullBehind)],
+    cues: [
+      slashAt(0.14, { radius: 70, from: 180, to: -180, width: 12, squash: 0.3, ramp: BLACK }),
+      doAt(0.17, pullBehind),
+    ],
   },
   sunder: {
     name: "Yin and yang",
@@ -84,7 +91,7 @@ export const MIRROR_MOVES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.23, until: 0.28, box: [-10, -50, 50, 6], power: 3.4, breaks: 2, push: 140, weight: "crush" }],
     cues: [
       slashAt(0.19, { radius: 46, from: 160, to: -60, width: 20 }),
-      slashAt(0.21, { radius: 46, from: -60, to: 160, width: 16 }),
+      slashAt(0.21, { radius: 46, from: -60, to: 160, width: 16, ramp: BLACK }),
       dustAt(0.23, 8, 22),
     ],
   },
@@ -109,7 +116,7 @@ export const MIRROR_MOVES: Readonly<Record<string, MoveDef>> = {
     lands: true,
     frames: [{ at: 0, frame: "airBlack", squash: [1.1, 0.94] }],
     hits: [{ at: 0.15, until: 0.2, box: [-6, -70, 90, 40], power: 1.3, breaks: 1, pull: 14 }],
-    cues: [slashAt(0.12, { radius: 56, from: -40, to: 150, width: 13, squash: 0.6 })],
+    cues: [slashAt(0.12, { radius: 56, from: -40, to: 150, width: 13, squash: 0.6, ramp: BLACK })],
   },
   redirect: {
     name: "Redirect",

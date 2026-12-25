@@ -26,7 +26,9 @@ export interface Ring {
 
 export const freshGuard = (): GuardState => ({ ringIn: 0 });
 
-export const guarding = (): boolean => hero.run?.id === "guard";
+const STANCES: ReadonlySet<string> = new Set(["guard", "guardRide"]);
+
+export const guarding = (): boolean => STANCES.has(hero.run?.id ?? "");
 
 export function tickRing(dt: number, ring: Ring): void {
   const state = own<GuardState>();

@@ -1,0 +1,15 @@
+{
+  "intro": "riding a flying sword through the sky in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["ride", "standing upright on a long flying sword in mid air, the sword level under his feet, knees soft, arms relaxed and slightly out, ribbons and robe streaming back in the wind"],
+    ["rideDive", "diving forward and down while standing on a flying sword, body leaning far forward, the sword tilted point down under his feet, ribbons streaming straight up behind"],
+    ["windStep", "stepping on the wind in mid air: one knee driven up high in front, the other leg stretched down behind, body light and upright, arms low and out, ribbons streaming down"],
+    ["glide", "gliding high in the air, body almost level, both arms spread wide like wings, ribbons and sleeves floating out behind and below, jian held along the right forearm"],
+    ["airPalm", "EMPTY hands, no sword in hand: in the air, a downward open palm strike ahead and below, legs tucked behind, ribbons streaming up"],
+    ["heavenCall", "calling a rain of swords from the sky: standing tall, both arms raised straight up with two fingers of each hand pointing at the sky, EMPTY hands, ribbons and hair blown upward"],
+    ["burstA", "floating just above the floor, arms spread wide and palms open, head raised, EMPTY hands, robe, ribbons and hair rising in a great wind, eyes shining"],
+    ["burstB", "in the air, both arms swept wide apart to the left and right with two fingers pointing outward, EMPTY hands, body upright and calm, ribbons blown out to both sides"]
+  ],
+  "refs": ["yun/immortal/key"],
+  "grounded": ["heavenCall"]
+}

@@ -1,0 +1,15 @@
+{
+  "intro": "pushing with a white sword in the right hand and a black sword in the left hand in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["whiteA", "wind-up for a pushing thrust: weight on the back leg, the white sword in the right hand drawn back flat at the hip, the black sword in the left hand held low behind, robe coiling"],
+    ["whiteB", "the pushing thrust: front knee bent deep, the white sword in the right hand driven straight ahead flat side first like a palm, the black sword low behind, robe and sleeves blown forward"],
+    ["wheelA", "wind-up for a turning sweep: body twisted hard to the back, both swords held out level to the left, white sword in the right hand and black sword in the left hand, knees bent"],
+    ["wheelB", "the turning sweep: seen from behind in back three-quarter view, both swords swung out level at full reach to both sides, robe and the bronze mirror on his back clearly shown, hair flying in a circle"],
+    ["tideA", "gathering for a long push: very low crouch, both swords crossed in front of his chest, white over black, robe pooling, eyes ahead"],
+    ["tideB", "the long push: body stretched almost flat along a lunge, back leg straight, both swords driven ahead together side by side, white in the right hand and black in the left, robe a long streak behind"],
+    ["airWhiteA", "in the air, knees tucked, the white sword in the right hand raised high behind his head, the black sword in the left hand tucked low, robe floating up"],
+    ["airWhite", "in the air, the white sword in the right hand chopped down and ahead at full reach, the black sword back, legs kicked behind, robe streaming up"]
+  ],
+  "refs": ["yun/mirror/key"],
+  "grounded": ["whiteA", "whiteB", "wheelA", "wheelB", "tideA", "tideB"]
+}

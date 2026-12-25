@@ -1,4 +1,4 @@
-import { evade, own, pressHeavy, pressLight, spendBurst, start, tech } from "../../../combat";
+import { evade, own, pressHeavy, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, MoveRun } from "../../../types/moves";
@@ -14,7 +14,7 @@ import { callable, freshSwords, type SwordState } from "../shared/swords";
 import { immortalCap, immortalHeld } from "./cap";
 import { heavenRain } from "./heavenRain";
 import { IMMORTAL_MOVES } from "./moves";
-import { freshRide, type RideState, rideFall, ridePace, rideStance, tickRide } from "./ride";
+import { freshRide, type RideState, rideFall, ridePace, rideStance, riding, tickRide } from "./ride";
 import { twinsPerPress } from "./twinSend";
 
 interface ImmortalState extends SwordState, GuardState, GlideState, RideState {
@@ -38,7 +38,7 @@ const ring = (): Ring => ({
 
 const sends = (): Sends => ({
   ground: "twin",
-  air: "twinAir",
+  air: riding() ? "twinRide" : "twinAir",
   presses: Math.ceil(immortalCap() / twinsPerPress()),
 });
 
@@ -61,16 +61,21 @@ function recall(run: MoveRun): void {
   }
 }
 
+function riddenHeavy(): StringSpec {
+  const spec = heavyString(sends(), immortalHeld());
+  return riding() && spec.airHeavy === "recallAir" ? { ...spec, airHeavy: "recallRide" } : spec;
+}
+
 function press(button: Button): boolean {
   switch (button) {
     case "light":
       return pressLight(lightString(sends(), immortalHeld()));
     case "heavy":
-      return pressHeavy(heavyString(sends(), immortalHeld()));
+      return pressHeavy(riddenHeavy());
     case "evade":
       return evade();
     case "core":
-      return pressSageCore(immortalHeld());
+      return pressSageCore(immortalHeld(), riding() ? "guardRide" : "guard");
     case "skill":
       return start("heavenRain");
     case "burst":
@@ -79,7 +84,7 @@ function press(button: Button): boolean {
 }
 
 function began(run: MoveRun): void {
-  if (run.id === "recall" || run.id === "recallAir") {
+  if (run.id === "recall" || run.id === "recallAir" || run.id === "recallRide") {
     recall(run);
   }
   if (run.id === "leap" || run.id === "leapDown") {

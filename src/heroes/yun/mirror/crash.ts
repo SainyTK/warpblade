@@ -11,7 +11,7 @@ const THROWN_SECONDS = 0.45;
 const CHAINED_SECONDS = 0.3;
 const CRASH = { power: 1.2, breaks: 1, push: 150 } as const;
 const CHAIN_SECONDS = 2;
-const CHAIN_MOST = 5;
+export const CHAIN_MOST = 5;
 const CHAIN_BREAK_AT = 3;
 const WALL = 14;
 

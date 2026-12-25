@@ -38,6 +38,18 @@ export const IMMORTAL_MOVES: Readonly<Record<string, MoveDef>> = {
     ],
     cues: [doAt(SEND_AT, () => sendTwins(immortalHeld()))],
   },
+  twinRide: {
+    name: "Twin swords",
+    button: "light",
+    time: 0.3,
+    link: 0.16,
+    cancel: 0.16,
+    gravity: 0,
+    steer: 0.6,
+    always: true,
+    frames: [{ at: 0, frame: "rideSend", squash: [1.1, 0.93] }],
+    cues: [doAt(SEND_AT, () => sendTwins(immortalHeld()))],
+  },
   plant: {
     name: "Plant",
     button: "light",
@@ -48,8 +60,24 @@ export const IMMORTAL_MOVES: Readonly<Record<string, MoveDef>> = {
     frames: [{ at: 0, frame: "plant", squash: [1.12, 0.9] }],
     cues: [doAt(0.06, () => plantAtFeet()), dustAt(0.06, 3, 8)],
   },
-  guard: { ...SWORD_HAND_MOVES.guard, gravity: 0.12 },
-  recallAir: { ...SWORD_HAND_MOVES.recallAir, gravity: 0.1 },
+  guard: SWORD_HAND_MOVES.guard,
+  guardRide: { ...SWORD_HAND_MOVES.guard, gravity: 0, frames: [{ at: 0, frame: "rideGuard", squash: [1.06, 0.95] }] },
+  recallAir: {
+    ...SWORD_HAND_MOVES.recallAir,
+    frames: [{ at: 0, frame: "airRecall", squash: [1.1, 0.93] }],
+  },
+  recallRide: {
+    ...SWORD_HAND_MOVES.recallAir,
+    gravity: 0,
+    frames: [{ at: 0, frame: "rideRecall", squash: [1.1, 0.93] }],
+  },
+  airSweep: {
+    ...SWORD_HAND_MOVES.airSweep,
+    frames: [
+      { at: 0, frame: "airSweepA", squash: [0.92, 1.07] },
+      { at: 0.17, frame: "airSweepB", squash: [1.2, 0.88] },
+    ],
+  },
   evade: {
     name: "Wind step",
     button: "evade",

@@ -72,6 +72,17 @@ function settle(sword: FlyingSword): void {
     sword.y = floor - FLOOR_SINK;
   }
   sword.high = floor - sword.y > HAND * 1.6;
+  vfx({
+    kind: "sparks",
+    x: sword.x,
+    y: sword.y,
+    ramp: formRamp(),
+    count: 4,
+    angle: 90,
+    spread: 80,
+    speed: 110,
+    life: 0.16,
+  });
   sfx.block();
 }
 

@@ -4,10 +4,9 @@ import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { freshGlide, GLIDE_FALL, type GlideState, glideStance, landGlide, tickGlide } from "../shared/glide";
 import { lessonLanded } from "../shared/lastLesson";
-import { type CrashState, crashChain, freshCrash, throwFoe, tickCrash } from "./crash";
+import { CHAIN_MOST, type CrashState, crashChain, freshCrash, throwFoe, tickCrash } from "./crash";
 import { MIRROR_MOVES, PULLS, PUSHES } from "./moves";
 import { redirecting, turnBlow } from "./redirect";
-import { mirrorRing } from "./ring";
 import { inStillWater, stillWater } from "./stillWater";
 
 type MirrorState = CrashState & GlideState;
@@ -109,8 +108,7 @@ export const MIRROR_SAGE: HeroKit = {
     }
   },
   landedOnFloor: landGlide,
-  views: mirrorRing,
   stands: glideStance,
   glide: () => GLIDE_FALL,
-  gauge: () => ({ kind: "pips", label: "CRASH", value: crashChain(), max: 5, lit: redirecting() }),
+  gauge: () => ({ kind: "pips", label: "CRASH", value: crashChain(), max: CHAIN_MOST, lit: redirecting() }),
 };
