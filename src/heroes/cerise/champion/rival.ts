@@ -1,9 +1,10 @@
-import { ascended, breakFoe, formRamp, heal, isBroken, own, tech } from "../../../combat";
+import { ascended, breakFoe, formRamp, heal, isBroken, own, strikeAround, tech } from "../../../combat";
 import { enemyBox, enemyCenter, enemyHalfWidth } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
+import type { Landed } from "../../../types/moves";
 import { vfx } from "../../../vfx";
 
 export interface RivalState {
@@ -22,7 +23,8 @@ const RING_EVERY = 0.18;
 const POINTS_TO_BREAK = 3;
 const QUICK_POINTS = 2;
 const UTTER_BREAK = 99;
-const POINT_HEAL = 0.04;
+const POINT_HEAL = 0.07;
+const ONLOOKERS = { reach: 64, share: 0.6, push: 50 } as const;
 const PIP_GAP = 7;
 const PIP_ABOVE = 9;
 
@@ -72,6 +74,20 @@ function utterBreak(e: Enemy): void {
   vfx({ kind: "punch", x, y, zoom: 0.08, life: 0.3 });
   shake(0.22, 3);
   sfx.crush();
+}
+
+export function strikeOnlookers(hit: Landed): void {
+  const [x, y] = enemyCenter(hit.foe);
+  const met = strikeAround(
+    x,
+    y,
+    ONLOOKERS.reach,
+    { power: hit.spec.power * ONLOOKERS.share, push: ONLOOKERS.push, weight: "light" },
+    { kind: "light", move: "onlookers", but: new Set([hit.foe]) },
+  );
+  if (met.length > 0) {
+    vfx({ kind: "ring", x, y, ramp: formRamp(), radius: ONLOOKERS.reach * 0.8, life: 0.16, bend: 0.3 });
+  }
 }
 
 export function score(): void {

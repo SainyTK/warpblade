@@ -32,7 +32,7 @@ export const YUN_FORMS: HeroForms = {
         burst: "Ten Thousand Swords sweep in from both sides.",
       },
       look: { ramp: RAMPS.crystal, accent: "#c4f0ff" },
-      stats: { hp: 0.92, attack: 1, speed: 1.05 },
+      stats: { hp: 1.1, attack: 1.12, speed: 1.05 },
     },
     {
       id: "mirror",

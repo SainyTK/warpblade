@@ -47,7 +47,7 @@ export const VESPER_FORMS: HeroForms = {
         burst: "Hundred Knives: an assassination on every foe in sight.",
       },
       look: { ramp: RAMPS.jade, accent: "#7affc0" },
-      stats: { hp: 1.35, attack: 1.3, speed: 1.1 },
+      stats: { hp: 1.5, attack: 1.5, speed: 1.1 },
     },
   ],
   techniques: VESPER_TECHNIQUES,

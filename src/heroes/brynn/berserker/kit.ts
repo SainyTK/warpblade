@@ -60,8 +60,8 @@ const STRING: StringSpec = {
 };
 
 const COST = { tier: 0.04, tackle: 0.05, roar: 0.15 } as const;
-const HEAL = { quick: 0.04, charged: 0.24, rend: 0.3, thirst: 1.5, kill: 0.03, gore: 0.08 } as const;
-const SOAK = { gold: 0.5, red: 1 } as const;
+const HEAL = { quick: 0.02, charged: 0.11, rend: 0.15, thirst: 1.5, kill: 0.03, gore: 0.08 } as const;
+const SOAK = { gold: 0.7, red: 1 } as const;
 const ROAR_POWER = 1.3;
 const UNDYING = { every: 45, roar: 5 } as const;
 const LOW = { half: 0.5, quarter: 0.25 } as const;

@@ -22,7 +22,17 @@ import {
 import { pressChallenge } from "./challenge";
 import { freshLastDuel, inLastDuel, type LastDuelState, lastDuelReady, tickLastDuel } from "./lastDuel";
 import { CHAMPION_MOVES, CHAMPION_TEMPO, MEASURE } from "./moves";
-import { againstRival, foeAhead, freshRival, nameRival, type RivalState, rivalOf, score, tickRival } from "./rival";
+import {
+  againstRival,
+  foeAhead,
+  freshRival,
+  nameRival,
+  type RivalState,
+  rivalOf,
+  score,
+  strikeOnlookers,
+  tickRival,
+} from "./rival";
 
 interface ChampionState extends TempoState, RiposteState, RivalState, LastDuelState, DanceState {}
 
@@ -100,6 +110,9 @@ function meets(blow: FoeBlow): BlowAnswer {
 const onBeat = (run: MoveRun | null): boolean => run?.def.button === "light" && run.id.endsWith("On");
 
 function landedOnRival(hit: Landed): void {
+  if (hit.kind === "light" || hit.kind === "heavy") {
+    strikeOnlookers(hit);
+  }
   const run = hero.run;
   if (hit.kind === "light" && onBeat(run) && hit.move === run?.id) {
     if (tech("ce_c_measure") > 0) {

@@ -44,7 +44,7 @@ const SLIDE_ROUNDS = 2;
 const LONG_SLIDE = 3;
 const DISARM = { after: 0.2, reach: 220 } as const;
 const NEAR_KILL = 70;
-const PISTOL_HEAL = 0.015;
+const PISTOL_HEAL = 0.022;
 
 function pressCore(): boolean {
   if (roundsLeft() < 1) {

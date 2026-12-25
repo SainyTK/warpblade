@@ -49,7 +49,7 @@ export const BRYNN_FORMS: HeroForms = {
         burst: "Red World: cut all in sight; HP stays above 0 for 6 s.",
       },
       look: { ramp: RAMPS.blood, accent: "#ff5a4a" },
-      stats: { hp: 0.95, attack: 1.22, speed: 1.1 },
+      stats: { hp: 0.9, attack: 1.1, speed: 1.1 },
     },
   ],
   techniques: BRYNN_TECHNIQUES,
