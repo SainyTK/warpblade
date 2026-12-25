@@ -104,3 +104,5 @@ export const RANK = {
 export const STALE = { memory: 6, shares: [1, 1, 0.78, 0.62, 0.5, 0.45, 0.45] } as const;
 
 export const HERO_DAMAGE = { crit: 1.6, behind: 1.25, air: 1.2 } as const;
+
+export const HEAVIEST_BLOW = 0.3;

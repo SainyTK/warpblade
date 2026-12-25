@@ -39,7 +39,8 @@ function answerThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
     return false;
   }
   if (threat.foe.duel.tell === "gold" && threat.gap < CLOSE + 4 && threat.ahead) {
-    pad.tap(GOLD_ANSWER[hero.form] ?? "heavy");
+    const answer = GOLD_ANSWER[hero.form] ?? "heavy";
+    pad.tap(answer === "core" && (twin(game).veil ?? 0) < 1 ? "evade" : answer);
     return true;
   }
   if (threat.foe.duel.tellFor > RED_LEAD) {
@@ -115,12 +116,13 @@ function nightshade(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
   const { hero } = game.state;
   const state = twin(game);
   if ((state.hidden ?? 0) > 0) {
-    if (near.ahead && near.foe.face === hero.face) {
+    if (near.ahead && near.gap <= CLOSE + 4) {
+      pad.walk(0);
       pad.tap("light");
       return true;
     }
-    pad.walk(Math.sign(near.foe.x - hero.x));
-    return near.gap < CLOSE + 10;
+    pad.walk(toward(near, hero.face));
+    return true;
   }
   if ((state.veil ?? 0) >= 1 && (near.foe.rank !== "minion" || crowd >= CROWD || near.foe.duel.steel > 0)) {
     pad.tap("core");

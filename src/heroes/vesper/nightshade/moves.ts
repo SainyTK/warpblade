@@ -19,7 +19,7 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
       { at: 0.05, frame: "nsCut1b", squash: [1.16, 0.9] },
     ],
     motion: [{ at: 0.02, until: 0.1, vx: 140, settle: true }],
-    hits: [{ at: 0.06, until: 0.1, box: [-2, -26, 32, 2], power: 0.8, push: 25 }],
+    hits: [{ at: 0.06, until: 0.1, box: [-2, -26, 36, 2], power: 1.1, push: 25 }],
     cues: [slashAt(0.045, { radius: 28, up: 10, from: 160, to: -20, width: 9, squash: 0.45 })],
   },
   nsCut2: {
@@ -31,7 +31,7 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "nsCut2a", squash: [0.94, 1.06] },
       { at: 0.05, frame: "nsCut2b", squash: [1.12, 0.92] },
     ],
-    hits: [{ at: 0.06, until: 0.1, box: [0, -36, 28, -2], power: 0.85, push: 25 }],
+    hits: [{ at: 0.06, until: 0.1, box: [0, -36, 32, -2], power: 1.15, push: 25 }],
     cues: [bookAt(0.05, { book: "thrust", ahead: 18, up: 22, size: 28, life: 0.09, angle: -40 })],
   },
   nsCut3: {
@@ -44,7 +44,7 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
       { at: 0.07, frame: "nsCut3b", squash: [1.24, 0.84] },
     ],
     motion: [{ at: 0.05, until: 0.15, vx: 300, settle: true }],
-    hits: [{ at: 0.08, until: 0.15, box: [0, -30, 34, -4], power: 1, push: 40 }],
+    hits: [{ at: 0.08, until: 0.15, box: [0, -30, 36, -4], power: 1.35, push: 40 }],
     cues: [...ghostAt(0.07), bookAt(0.08, { book: "thrust", ahead: 26, size: 40, life: 0.1 })],
   },
   nsCut4: {
@@ -56,7 +56,7 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "nsCut4a", squash: [0.95, 1.05] },
       { at: 0.08, frame: "nsCut4b", squash: [1.16, 0.9] },
     ],
-    hits: [{ at: 0.1, until: 0.14, box: [-18, -42, 36, 2], power: 1.3, push: 60, around: true }],
+    hits: [{ at: 0.1, until: 0.14, box: [-18, -42, 38, 2], power: 1.7, push: 60, around: true }],
     cues: [slashAt(0.07, { radius: 36, up: 24, from: 200, to: -40, width: 12, squash: 0.4 })],
   },
   airCut: {
@@ -69,7 +69,7 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
     lands: true,
     frames: [{ at: 0, frame: "airCut", squash: [1.1, 0.94] }],
     motion: [{ at: 0, until: 0.05, vy: -60 }],
-    hits: [{ at: 0.05, until: 0.12, box: [-24, -40, 34, 10], power: 0.9, push: 40, around: true }],
+    hits: [{ at: 0.05, until: 0.12, box: [-24, -40, 34, 10], power: 1.2, push: 40, around: true }],
     cues: [slashAt(0.04, { radius: 32, from: 140, to: -160, width: 10 })],
   },
 };
@@ -85,7 +85,7 @@ export const DAGGERS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "throwA", squash: [0.94, 1.06] },
       { at: 0.07, frame: "throwB", squash: [1.14, 0.92] },
     ],
-    cues: [doAt(0.08, (run) => throwDaggers(run, [{ angle: 0, power: 0.9, breaks: 0 }]))],
+    cues: [doAt(0.08, (run) => throwDaggers(run, [{ angle: 0, power: 0.9, breaks: 1 }]))],
   },
   fan: {
     name: "Fan of Knives",
@@ -99,9 +99,9 @@ export const DAGGERS: Readonly<Record<string, MoveDef>> = {
     cues: [
       doAt(0.1, (run) =>
         throwDaggers(run, [
-          { angle: 14, power: 0.75, breaks: 0.5 },
-          { angle: 0, power: 0.75, breaks: 0.5 },
-          { angle: -10, power: 0.75, breaks: 0.5 },
+          { angle: 14, power: 0.75, breaks: 1 },
+          { angle: 0, power: 0.75, breaks: 1 },
+          { angle: -10, power: 0.75, breaks: 1 },
         ]),
       ),
     ],
@@ -122,8 +122,8 @@ export const DAGGERS: Readonly<Record<string, MoveDef>> = {
     cues: [
       doAt(0.16, (run) =>
         throwDaggers(run, [
-          { angle: -22, power: 0.9, breaks: 0.5 },
-          { angle: -38, power: 0.9, breaks: 0.5 },
+          { angle: -22, power: 0.9, breaks: 1 },
+          { angle: -38, power: 0.9, breaks: 1 },
         ]),
       ),
     ],

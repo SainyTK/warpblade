@@ -47,7 +47,7 @@ export const CERISE_FORMS: HeroForms = {
         burst: "Last Duel: others freeze, beats on the rival score.",
       },
       look: { ramp: RAMPS.crimson, accent: "#ff6a6a" },
-      stats: { hp: 1.1, attack: 1.15, speed: 1.03 },
+      stats: { hp: 1.2, attack: 1.4, speed: 1.03 },
     },
   ],
   techniques: CERISE_TECHNIQUES,

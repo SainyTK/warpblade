@@ -142,7 +142,7 @@ export const CRYSTAL = {
   hp: 370,
   secondsBetweenHitsByOneFoe: 1,
   guarded: { strikeShare: 0.05, strikeMost: 3, blowsPerSecond: 1.5 },
-  heroAway: { farFrom: 300, strikeShare: 0.2, strikeMost: 6, blowsPerSecond: 3 },
+  heroAway: { farFrom: 380, strikeShare: 0.2, strikeMost: 6, blowsPerSecond: 3 },
   heroDown: { strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
   siege: { calm: 2.5, freshSteps: 2, chime: 5 },
   siegeReach: 60,
