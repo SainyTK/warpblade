@@ -104,14 +104,23 @@ function freeBody(): Body {
   return idleBody();
 }
 
+function inGuise(shape: Body): Body {
+  const guise = kit().guise?.();
+  if (!guise) {
+    return shape;
+  }
+  const frame = `${guise}${shape.frame[0].toUpperCase()}${shape.frame.slice(1)}`;
+  return { ...shape, frame, instead: shape.instead ?? shape.frame };
+}
+
 function body(): Body {
   if (hero.state === "dead") {
     return standing(hero.ground ? "down" : "hurt");
   }
   if (hero.state === "hurt") {
-    return standing("hurt");
+    return inGuise(standing("hurt"));
   }
-  return moveBody() ?? freeBody();
+  return moveBody() ?? inGuise(freeBody());
 }
 
 /** the hero's own body as the stage draws it now */
