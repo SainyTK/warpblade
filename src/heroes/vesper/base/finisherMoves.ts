@@ -17,7 +17,7 @@ export const FINISHERS: Readonly<Record<string, MoveDef>> = {
       { at: 0.16, frame: "lean", squash: [1.12, 0.92] },
     ],
     motion: [{ at: 0.13, until: 0.2, vx: 100, settle: true }],
-    hits: [{ at: 0.18, until: 0.22, box: [-4, -38, 46, 2], power: 1.3, breaks: 1, push: 90 }],
+    hits: [{ at: 0.18, until: 0.22, box: [-4, -38, 46, 2], power: 1.49, breaks: 1, push: 90 }],
     cues: [slashAt(0.15, { radius: 40, from: 120, to: -40, width: 13 })],
   },
   fin1: {
@@ -31,7 +31,7 @@ export const FINISHERS: Readonly<Record<string, MoveDef>> = {
       { at: 0.16, frame: "finLow", squash: [1.16, 0.9] },
     ],
     motion: [{ at: 0.13, until: 0.21, vx: 120, settle: true }],
-    hits: [{ at: 0.18, until: 0.24, box: [-30, -40, 54, 4], power: 1.9, breaks: 2, push: 140, around: true }],
+    hits: [{ at: 0.18, until: 0.24, box: [-30, -40, 54, 4], power: 2.18, breaks: 2, push: 140, around: true }],
     cues: [slashAt(0.15, { radius: 50, from: 205, to: -40, width: 18, squash: 0.5, life: 0.22 })],
   },
   fin2: {
@@ -46,8 +46,8 @@ export const FINISHERS: Readonly<Record<string, MoveDef>> = {
     ],
     motion: [{ at: 0.12, until: 0.2, vx: 130, settle: true }],
     hits: [
-      { at: 0.17, until: 0.2, box: [-4, -48, 54, 4], power: 1.25, breaks: 1, push: 40 },
-      { at: 0.23, until: 0.26, box: [-4, -48, 54, 4], power: 1.25, breaks: 1, push: 130 },
+      { at: 0.17, until: 0.2, box: [-4, -48, 54, 4], power: 1.44, breaks: 1, push: 40 },
+      { at: 0.23, until: 0.26, box: [-4, -48, 54, 4], power: 1.44, breaks: 1, push: 130 },
     ],
     cues: [
       slashAt(0.14, { radius: 48, from: 140, to: -55, width: 17, ramp: RAMPS.dusk }),
@@ -67,8 +67,8 @@ export const FINISHERS: Readonly<Record<string, MoveDef>> = {
     ],
     motion: [{ at: 0.28, until: 0.36, vx: 150, settle: true }],
     hits: [
-      { at: 0.13, until: 0.27, every: 0.07, box: [-40, -42, 40, 4], power: 0.7, breaks: 0.5, push: 20, around: true },
-      { at: 0.31, until: 0.35, box: [-6, -48, 58, 4], power: 1.6, breaks: 1, push: 160 },
+      { at: 0.13, until: 0.27, every: 0.07, box: [-40, -42, 40, 4], power: 0.8, breaks: 0.5, push: 20, around: true },
+      { at: 0.31, until: 0.35, box: [-6, -48, 58, 4], power: 1.84, breaks: 1, push: 160 },
     ],
     cues: [
       slashAt(0.12, { radius: 42, from: 0, to: 355, width: 12, squash: 0.45, ramp: RAMPS.dusk }),
@@ -93,7 +93,16 @@ export const FINISHERS: Readonly<Record<string, MoveDef>> = {
       { at: 0.3, until: 0.4, vx: 120, vy: 420 },
     ],
     hits: [
-      { at: 0.4, until: 0.45, box: [-44, -52, 62, 6], power: 3.4, breaks: 3, push: 170, around: true, weight: "crush" },
+      {
+        at: 0.4,
+        until: 0.45,
+        box: [-44, -52, 62, 6],
+        power: 3.91,
+        breaks: 3,
+        push: 170,
+        around: true,
+        weight: "crush",
+      },
     ],
     cues: [
       ...ghostAt(0.14, 0.24, 0.34),

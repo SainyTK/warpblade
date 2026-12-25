@@ -21,10 +21,10 @@ export interface WeaveState {
 export const freshWeave = (): WeaveState => ({ weave: [], ender: "dusk" });
 
 /** how often the blades changed over the weave: 0 to 4 */
-export const changesOf = (weave: readonly Blade[]): number =>
+const changesOf = (weave: readonly Blade[]): number =>
   weave.filter((blade, i) => i > 0 && blade !== weave[i - 1]).length;
 
-export function weaveSoFar(): readonly Blade[] {
+function weaveSoFar(): readonly Blade[] {
   const state = own<WeaveState>();
   if (hero.chain === 0) {
     state.weave = [];

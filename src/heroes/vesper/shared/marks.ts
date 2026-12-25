@@ -70,10 +70,6 @@ function spread(caught: readonly Landed[]): void {
   }
 }
 
-export function hasMark(foe: Enemy, blade: Blade): boolean {
-  return (own<MarkState>().marks.get(foe)?.[blade] ?? 0) > 0;
-}
-
 export function tickMarks(dt: number): void {
   const all = own<MarkState>().marks;
   for (const [foe, marks] of all) {

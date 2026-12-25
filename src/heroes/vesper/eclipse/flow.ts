@@ -28,7 +28,7 @@ export interface FlowState {
 
 export const freshFlow = (): FlowState => ({ flowLast: null, flowSame: 0, danced: [] });
 
-export const danceLength = (): number => (tech("ve_ed_dance") > 0 ? LONG_DANCE : DANCE);
+const danceLength = (): number => (tech("ve_ed_dance") > 0 ? LONG_DANCE : DANCE);
 
 function remember(id: string, mark: BladeMark): void {
   const state = own<FlowState>();

@@ -3,7 +3,7 @@ import type { GaugeView } from "../../../types/moves";
 import { clamp } from "../../../utils/math";
 import type { Blade } from "./blades";
 
-export const BALANCE_END = 5;
+const BALANCE_END = 5;
 const FEEBLE = 0.35;
 const STEADY_FEEBLE = 0.7;
 

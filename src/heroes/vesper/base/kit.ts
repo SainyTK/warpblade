@@ -124,6 +124,7 @@ export const TWIN_BLADE: HeroKit = {
   landed,
   perfect: perfectFlip,
   views: markViews,
+  guise: () => (bladesOut() ? "bare" : ""),
   stands: () => (own<TwinState>().caught > 0 ? { frame: "catch" } : null),
   gauge: () => balanceGauge(shadowOut()),
 };

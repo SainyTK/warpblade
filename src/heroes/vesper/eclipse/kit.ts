@@ -6,7 +6,7 @@ import { SHADOW_MOVES } from "../base/toolMoves";
 import { AIR_STEPS } from "../base/weaveMoves";
 import { type BalanceState, balanceGauge, freshBalance } from "../shared/balance";
 import { isBladeMark } from "../shared/blades";
-import { FEEBLE_RUN, landBlade, shapeBlade, weaken } from "../shared/blows";
+import { FEEBLE_RUN, isFeeble, landBlade, shapeBlade, weaken } from "../shared/blows";
 import { freshMarks, type MarkState, mark, markViews, tickMarks } from "../shared/marks";
 import { freshShadow, type ShadowState, shadowDance, shadowOut, shadowReady, tickShadow } from "../shared/shadow";
 import { FLOW_BLADES, TURNS, TWINS } from "./blades";
@@ -75,7 +75,7 @@ function landed(hit: Landed): void {
   }
   landBlade(hit, blade);
   const run = hero.run;
-  if (hit.spec.tag !== "feeble" && run?.id === move && !fed.has(run)) {
+  if (!isFeeble(hit) && run?.id === move && !fed.has(run)) {
     fed.add(run);
     fillHalo(TURNS.has(move));
   }

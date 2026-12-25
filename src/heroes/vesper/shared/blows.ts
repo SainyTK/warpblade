@@ -54,9 +54,11 @@ export function shapeBlade(spec: HitSpec, blade: Blade, weak: boolean, heavy: bo
   return blade === "dawn" && !heavy ? dawnEdge(spec) : spec;
 }
 
+export const isFeeble = (hit: Landed): boolean => hit.spec.tag === FEEBLE_TAG;
+
 /** a blade's blow landed: Dawn's quick blows chip the break bar, and the blow leaves its mark */
 export function landBlade(hit: Landed, what: BladeMark): void {
-  if (hit.spec.tag === FEEBLE_TAG) {
+  if (isFeeble(hit)) {
     return;
   }
   if (what === "dawn" && hit.kind === "light" && !hit.killed) {

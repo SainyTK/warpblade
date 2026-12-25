@@ -5,7 +5,7 @@ import type { Enemy } from "../../../types/enemy";
 import type { Landed } from "../../../types/moves";
 import { RAMPS, vfx } from "../../../vfx";
 
-const CORE = { power: 1.6, breaks: 1, push: 40 } as const;
+const CORE = { power: 1.8, breaks: 1, push: 40 } as const;
 const AROUND = { radius: 34, wide: 52, power: 1, push: 90 } as const;
 const MOVE = "eclipse";
 
