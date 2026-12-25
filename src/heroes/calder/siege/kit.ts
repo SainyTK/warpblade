@@ -81,7 +81,7 @@ function began(run: MoveRun): void {
   if (run.id === "brace") {
     beginBrace(run);
   }
-  if (run.id === "beamFire") {
+  if (run.id === "beamFire" || run.id === "beamFull") {
     fireBeam(run.n);
   }
   if (run.id === "execute" && riteRounds()) {
@@ -161,6 +161,7 @@ export const SIEGE_GUNNER: HeroKit = {
   landed,
   felled,
   meets: braceMeets,
+  stands: () => (loadingFor() !== null && hero.state === "idle" ? { frame: "load" } : null),
   pace: () => (bracing() ? bracedPace() : loadingFor() !== null ? LOADING_PACE : 1),
   gauge: () => {
     const loading = loadingFor();

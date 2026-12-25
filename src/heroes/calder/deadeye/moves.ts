@@ -136,7 +136,7 @@ export const DEADEYE_MOVES: Readonly<Record<string, MoveDef>> = {
     turns: false,
     always: true,
     safe: [0, 0.2],
-    frames: [{ at: 0, frame: "slide", squash: [1.2, 0.86] }],
+    frames: [{ at: 0, frame: "evade", squash: [1.2, 0.86], dx: 4 }],
     motion: [{ at: 0, until: 0.2, vx: 330, settle: true }],
     cues: [dustAt(0, 4), dustAt(0.12, 3)],
   },

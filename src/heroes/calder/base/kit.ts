@@ -163,6 +163,7 @@ export const TRIGGER_BLADE: HeroKit = {
   ended,
   shape,
   landed,
+  stands: () => (reloading() && hero.state === "idle" ? { frame: "reload" } : null),
   gauge: () => {
     const reload = reloading();
     if (reload) {

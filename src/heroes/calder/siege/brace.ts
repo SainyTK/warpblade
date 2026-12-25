@@ -28,7 +28,7 @@ export function beginBrace(run: MoveRun): void {
 }
 
 function release(run: MoveRun): void {
-  start("beamFire", { n: Math.max(1, run.n), face: hero.face });
+  start(run.n >= FULL_LEVEL ? "beamFull" : "beamFire", { n: Math.max(1, run.n), face: hero.face });
 }
 
 export function tickBrace(): void {

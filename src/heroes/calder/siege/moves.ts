@@ -75,7 +75,7 @@ export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
     time: 0.54,
     cancel: 0.36,
     frames: [
-      { at: 0, frame: "cannonA", squash: [0.92, 1.07] },
+      { at: 0, frame: "bashA", squash: [0.92, 1.07] },
       { at: 0.18, frame: "bash", squash: [1.18, 0.88] },
     ],
     motion: [{ at: 0.1, until: 0.2, vx: 150, settle: true }],
@@ -122,7 +122,10 @@ export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
     gravity: 0.15,
     steer: 1,
     always: true,
-    frames: [{ at: 0, frame: "brace", squash: [1.12, 0.9] }],
+    frames: [
+      { at: 0, frame: "brace", squash: [1.12, 0.9] },
+      { at: 0.8, frame: "braceHot", squash: [1.06, 0.95] },
+    ],
   },
   beamFire: {
     name: "Beam",
@@ -134,6 +137,17 @@ export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
     turns: false,
     always: true,
     frames: [{ at: 0, frame: "beam", squash: [1.24, 0.84] }],
+  },
+  beamFull: {
+    name: "Beam",
+    button: "core",
+    time: 0.42,
+    cancel: 0.22,
+    link: 0.3,
+    gravity: 0.3,
+    turns: false,
+    always: true,
+    frames: [{ at: 0, frame: "beamFull", squash: [1.3, 0.8] }],
   },
   mortar: {
     name: "Mortar",

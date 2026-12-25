@@ -9,9 +9,9 @@ import { cannon } from "../shared/sounds";
 import { applyShell, shellRamp } from "./shells";
 
 const LEVELS = [
-  { power: 1.8, breaks: 1, half: 7, push: 60, recoil: 180 },
-  { power: 3.4, breaks: 2, half: 10, push: 110, recoil: 260 },
-  { power: 5.4, breaks: 3, half: 14, push: 160, recoil: 360 },
+  { power: 1.7, breaks: 1, half: 7, push: 60, recoil: 180 },
+  { power: 3.1, breaks: 2, half: 10, push: 110, recoil: 260 },
+  { power: 4.8, breaks: 3, half: 14, push: 160, recoil: 360 },
 ] as const;
 const REACH = 360;
 const AGAIN = 0.12;

@@ -7,6 +7,18 @@ import { fireAhead, fireDown, stabFire } from "./shots";
 const FIRE_AT = 0.03;
 const STAB_AT = 0.14;
 
+const trigger = (frame: string): MoveDef => ({
+  name: "Trigger",
+  button: "core",
+  time: 0.26,
+  cancel: 0.08,
+  link: 0.12,
+  gravity: 0.3,
+  turns: false,
+  frames: [{ at: 0, frame, squash: [1.2, 0.88] }],
+  motion: [{ at: 0, until: 0.06, vx: -160, settle: true }],
+});
+
 export const CALDER_CUTS: Readonly<Record<string, MoveDef>> = {
   cut1: {
     name: "Quick cut",
@@ -77,7 +89,7 @@ export const CALDER_CUTS: Readonly<Record<string, MoveDef>> = {
     steer: 0.6,
     lands: true,
     frames: [
-      { at: 0, frame: "air1a" },
+      { at: 0, frame: "air2a" },
       { at: 0.06, frame: "air2b", squash: [1.08, 0.95] },
     ],
     motion: [{ at: 0, until: 0.08, vy: -70 }],
@@ -87,17 +99,10 @@ export const CALDER_CUTS: Readonly<Record<string, MoveDef>> = {
 };
 
 export const CALDER_GUN: Readonly<Record<string, MoveDef>> = {
-  trigger: {
-    name: "Trigger",
-    button: "core",
-    time: 0.26,
-    cancel: 0.08,
-    link: 0.12,
-    gravity: 0.3,
-    turns: false,
-    frames: [{ at: 0, frame: "trigger", squash: [1.2, 0.88] }],
-    motion: [{ at: 0, until: 0.06, vx: -160, settle: true }],
-  },
+  trigger: trigger("trigger"),
+  triggerHigh: trigger("triggerHigh"),
+  triggerLow: trigger("triggerLow"),
+  triggerAir: trigger("triggerAir"),
   shot: {
     name: "Shot",
     button: "core",
@@ -118,7 +123,7 @@ export const CALDER_GUN: Readonly<Record<string, MoveDef>> = {
     link: 0.15,
     gravity: 0.4,
     always: true,
-    frames: [{ at: 0, frame: "shot", squash: [1.16, 0.9] }],
+    frames: [{ at: 0, frame: "shotKick", squash: [1.16, 0.9] }],
     motion: [{ at: FIRE_AT, until: 0.15, vx: -700, settle: true }],
     cues: [doAt(FIRE_AT, fireAhead), dustAt(FIRE_AT, 3)],
   },
@@ -165,7 +170,7 @@ export const CALDER_GUN: Readonly<Record<string, MoveDef>> = {
     time: 0.44,
     cancel: 0.3,
     frames: [
-      { at: 0, frame: "stabA", squash: [0.93, 1.06] },
+      { at: 0, frame: "pommelA", squash: [0.93, 1.06] },
       { at: 0.12, frame: "pommel", squash: [1.14, 0.9] },
     ],
     motion: [{ at: 0.1, until: 0.18, vx: 140, settle: true }],
@@ -228,7 +233,7 @@ export const CALDER_GUN: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "burstA", squash: [0.9, 1.12] },
       { at: 0.28, frame: "burstB" },
-      { at: 0.72, frame: "burstA", squash: [0.95, 1.05] },
+      { at: 0.72, frame: "burstReload", squash: [0.95, 1.05] },
       { at: 0.84, frame: "burstB" },
       { at: 1.3, frame: "trigger", squash: [1.24, 0.82] },
     ],

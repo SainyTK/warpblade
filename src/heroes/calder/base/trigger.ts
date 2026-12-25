@@ -39,14 +39,24 @@ function behindBox(x: number, y: number): Box {
   return [Math.min(x, far), y - BLAST.half, Math.max(x, far), y + BLAST.half];
 }
 
+const TRIGGER_AFTER: Readonly<Record<string, string>> = { cut2: "triggerHigh", cut3: "triggerLow" };
+
+function triggerMove(): string {
+  if (!hero.ground) {
+    return "triggerAir";
+  }
+  return TRIGGER_AFTER[hero.run?.id ?? ""] ?? "trigger";
+}
+
 function pull(foe: Enemy): void {
+  const move = triggerMove();
   const round = takeRound();
   if (!round) {
     return;
   }
   const power = roundPower(round);
   const [x, y] = enemyCenter(foe);
-  start("trigger");
+  start(move);
   const ramp = formRamp();
   muzzleAt(muzzleX(26), hero.y - CHEST, hero.face, 0, 34);
   vfx({ kind: "book", book: "burstHeavy", x, y, ramp, size: 40, face: hero.face, life: 0.16 });

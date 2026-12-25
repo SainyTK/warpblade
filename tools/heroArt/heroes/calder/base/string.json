@@ -1,0 +1,50 @@
+{
+  "intro": "a fast three-cut gun sword string with a trigger shot after each cut, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a quick downward diagonal cut: the gun sword raised over his right shoulder in the right hand, finger on the trigger, left hand reaching forward, weight on the back leg, coat swinging back"
+    ],
+    [
+      "cut1b",
+      "the downward diagonal cut finished: lunging forward on a bent front knee, the gun sword swept down and across in front of him, blade angled down to the right, coat tails flying behind"
+    ],
+    [
+      "cut2a",
+      "wind-up for a rising cut: crouched low, the gun sword held low behind his left hip with the blade pointing back, shoulders turned away, scarf trailing"
+    ],
+    [
+      "cut2b",
+      "the rising cut finished: body stretched up on the front foot, right arm swung high in front, the gun sword pointing up and forward, coat lifted"
+    ],
+    [
+      "cut3a",
+      "wind-up for a spinning cut: turning away in back three-quarter view, the gun sword held level at waist height trailing behind him, coat flaring out"
+    ],
+    [
+      "cut3b",
+      "the spinning cut finished facing right: wide low stance, the gun sword swung flat and level all the way out in front at waist height, coat whirling around him"
+    ],
+    [
+      "trigger",
+      "pulling the trigger point-blank: the gun sword held straight ahead at chest height with the blade level, his shoulders and head rocked back by the recoil, back foot sliding, coat blown backward"
+    ],
+    [
+      "triggerHigh",
+      "pulling the trigger after a rising cut: the gun sword held high ahead pointing slightly upward, body leaning back from the recoil, front heel lifting, scarf flicking up"
+    ]
+  ],
+  "refs": [
+    "calder/base/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "trigger",
+    "triggerHigh"
+  ]
+}
