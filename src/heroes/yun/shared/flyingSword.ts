@@ -22,6 +22,7 @@ const EDGE = 10;
 const STUCK_ANGLE = -76;
 const DEG = 180 / Math.PI;
 const TRAIL = 3;
+export const REST_SECONDS = 1;
 
 export type SwordMode = "flying" | "planted" | "leaping" | "returning";
 
@@ -162,7 +163,12 @@ function home(sword: FlyingSword, dt: number): boolean {
 }
 
 function rest(sword: FlyingSword, dt: number): boolean {
+  const before = sword.kept;
   sword.kept += dt;
+  if (before < REST_SECONDS && sword.kept >= REST_SECONDS) {
+    vfx({ kind: "ring", x: sword.x, y: sword.y, ramp: formRamp(), radius: 12, life: 0.22, bend: 0.2 });
+    sfx.chime();
+  }
   if (sword.foe && sword.foe.hp > 0) {
     const [cx, cy] = enemyCenter(sword.foe);
     sword.x = cx;
@@ -195,7 +201,7 @@ function swordView(sword: FlyingSword): SpriteView {
     face: 1,
     angle: angleOf(sword),
     layer: "front",
-    rim: sword.mode === "planted" ? formRamp()[1] : undefined,
+    rim: sword.mode !== "planted" ? undefined : formRamp()[sword.kept >= REST_SECONDS ? 0 : 2],
   };
 }
 

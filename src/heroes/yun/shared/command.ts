@@ -6,6 +6,7 @@ import {
   type FlyingSword,
   leapSword,
   plantSword,
+  REST_SECONDS,
   recallSword,
   type SwordCut,
   sendSword,
@@ -19,6 +20,7 @@ const FLIGHT_PIN = 0.8;
 const SEND: SwordCut = { power: 0.7, push: 20 };
 const RECALL = { power: 1.4, breaks: 1, half: 9, push: 50 } as const;
 const UNLANDED = 0.5;
+const REST_GAIN = 0.6;
 const SHARP_AFTER = 3;
 const LEAP = { reach: 70, power: 0.8, push: 30 } as const;
 const HOMING_BURST = { radius: 30, power: 0.8, push: 160 } as const;
@@ -65,9 +67,10 @@ function burstHome(): void {
 
 export function recallCut(sword: FlyingSword, power: number): SwordCut {
   const landed = sword.mode === "planted";
+  const rested = landed ? Math.min(1, sword.kept / REST_SECONDS) : 0;
   const sharp = tech("yu_fifth") > 1 && landed && sword.kept >= SHARP_AFTER ? 1 : 0;
   return {
-    power: RECALL.power * power * (landed ? 1 : UNLANDED),
+    power: RECALL.power * power * (landed ? 1 + REST_GAIN * rested : UNLANDED),
     breaks: (RECALL.breaks + sharp) * (landed ? 1 : UNLANDED),
     half: RECALL.half * (tech("yu_return") > 0 ? 2 : 1),
     push: RECALL.push,

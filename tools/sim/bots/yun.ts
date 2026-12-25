@@ -8,20 +8,46 @@ const CLOSE = 30;
 const KEEP = { near: 30, far: 70 } as const;
 const REARM = 180;
 const TURN_AFTER = 0.25;
+const TURN_LEAD = 0.14;
 const BEYOND = 70;
 const PULL_REACH = 90;
 const PULL_AGAIN = 1.5;
 const RIDE = { reach: 60, crowd: 3, start: 40, keep: 12, hover: 20 } as const;
 const LINE = 26;
+const SHARP = 0.95;
+const SIEGE = 70;
 const HAND = 18;
 
 interface Sword {
   x: number;
   y: number;
   mode: string;
+  kept: number;
 }
 
-const memory = { guarding: false, rain: 0, pulledAt: 0, riding: false };
+const memory = { guarding: false, rain: 0, pulledAt: 0, riding: false, struckAt: 0 };
+const lands = new Map<string, number[]>();
+
+function learn(game: Game, seen: readonly Seen[]): void {
+  const { hero } = game.state;
+  if (hero.struckAt === memory.struckAt) {
+    return;
+  }
+  memory.struckAt = hero.struckAt;
+  const by = seen.find((s) => s.foe.duel.tell && s.gap < THREAT);
+  if (by) {
+    lands.set(by.foe.type, [...(lands.get(by.foe.type) ?? []), by.foe.duel.tellFor].slice(-6));
+  }
+}
+
+function turnAt(type: string): number {
+  const seen = lands.get(type);
+  if (!seen?.length) {
+    return TURN_AFTER;
+  }
+  const sorted = [...seen].sort((a, b) => a - b);
+  return Math.max(REACTION, sorted[Math.floor(sorted.length / 2)] - TURN_LEAD);
+}
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
 
@@ -111,7 +137,8 @@ function place(game: Game, pad: Pad, seen: readonly Seen[], target: Seen, held: 
   const settled = out.length > 0 && out.every((s) => s.mode === "planted");
   const hits = crossed(game, seen);
   const steel = seen.some((s) => s.foe.duel.steel > 0 && s.foe.rank !== "minion" && s.gap < 150);
-  if (settled && (hits >= Math.min(3, out.length + 1) || (steel && hits > 0))) {
+  const sharp = settled && out.every((s) => s.kept >= SHARP);
+  if (settled && ((sharp && hits >= Math.min(3, out.length + 1)) || (steel && hits > 0))) {
     pad.tap("heavy");
     return;
   }
@@ -138,8 +165,12 @@ function place(game: Game, pad: Pad, seen: readonly Seen[], target: Seen, held: 
     return;
   }
   pad.walk(0);
-  if (settled || out.length >= cap) {
+  if (sharp || (out.length >= cap && !settled)) {
     pad.tap("heavy");
+    return;
+  }
+  if (target.gap < CLOSE && target.ahead) {
+    pad.tap("light");
   }
 }
 
@@ -247,7 +278,7 @@ function redirectThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
     pad.tap("heavy");
     return true;
   }
-  if (threat.foe.duel.tellFor > TURN_AFTER && hero.run?.id !== "redirect") {
+  if (threat.foe.duel.tellFor > turnAt(threat.foe.type) && hero.run?.id !== "redirect") {
     pad.walk(0);
     pad.tap("core");
   }
@@ -308,9 +339,25 @@ function mirrorThink(game: Game, pad: Pad, seen: readonly Seen[]): void {
   pad.tap("light");
 }
 
+function guardCrystal(game: Game, seen: readonly Seen[]): readonly Seen[] {
+  const crystal = game.adventure.crystalView?.();
+  if (!crystal) {
+    return seen;
+  }
+  const siege = seen.filter((s) => Math.abs(s.foe.x - crystal.x) < SIEGE);
+  if (!siege.length) {
+    return seen;
+  }
+  const hx = game.state.hero.x;
+  siege.sort((a, b) => Math.abs(a.foe.x - hx) - Math.abs(b.foe.x - hx));
+  return [...siege, ...seen.filter((s) => !siege.includes(s))];
+}
+
 export const yun: Bot = {
   name: "yun",
-  think(game, pad, seen) {
+  think(game, pad, all) {
+    const seen = guardCrystal(game, all);
+    learn(game, seen);
     if (game.state.hero.form === "mirror") {
       mirrorThink(game, pad, seen);
       return;

@@ -6,7 +6,7 @@ export const YUN_FORMS: HeroForms = {
   base: {
     id: "base",
     name: "Sword Sage",
-    blurb: "Send swords past the foes, then call them back through everyone between.",
+    blurb: "Send swords past the foes, let them rest, then call them back through all between.",
     buttons: {
       light: "Send a sword ahead; it stays where it ends. S: plant it.",
       heavy: "Recall every sword through all between. None out: a cut.",

@@ -54,7 +54,7 @@ function meets(blow: FoeBlow): BlowAnswer {
     return null;
   }
   turnBlow(blow, redirecting());
-  return { kind: "counter", breaks: 1, stagger: 0.8 };
+  return { kind: "counter" };
 }
 
 function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
