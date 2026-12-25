@@ -16,6 +16,7 @@ const HAND = 20;
 const SPIN = 1400;
 
 interface Flight {
+  id: string;
   x: number;
   y: number;
   face: number;
@@ -94,6 +95,7 @@ function flyOut(flight: Flight, dt: number): void {
 
 function step(flight: Flight, dt: number): boolean {
   flight.age += dt;
+  vfx({ kind: "trail", id: flight.id, x: flight.x, y: flight.y, ramp: formRamp(), width: 7, life: 0.1 });
   if (flight.age > FLIGHT.longest) {
     flight.home = true;
   }
@@ -139,6 +141,7 @@ function view(flight: Flight): SpriteView {
 /** the shield flies ahead, bounces from foe to foe and comes back; until it does there is no guard */
 export function throwShield(face: number): void {
   const flight: Flight = {
+    id: `shield-${game.clock}`,
     x: hero.x + face * 12,
     y: hero.y - HAND,
     face,

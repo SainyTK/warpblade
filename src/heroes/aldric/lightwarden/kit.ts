@@ -4,6 +4,7 @@ import type { Enemy } from "../../../types/enemy";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { type AegisState, freshAegis, meetDome } from "../shared/aegis";
+import { type CallState, freshCall, tickCall } from "../shared/call";
 import { carry, dropCarried } from "../shared/charge";
 import { meetCharge } from "../shared/chargeGuard";
 import {
@@ -26,7 +27,9 @@ import { freshHallow, type HallowState, heroHallowed, layPatch, tickHallow } fro
 import { lightwardenMoves } from "./moves";
 import { callPillars } from "./pillars";
 
-type LightwardenState = OathState & GuardState & AegisState & HallowState;
+type LightwardenState = OathState & GuardState & AegisState & HallowState & CallState;
+
+const CALL = { reach: 170, around: false } as const;
 
 const STRING: StringSpec = {
   lights: ["cut1", "cut2", "cut3"],
@@ -94,6 +97,7 @@ function press(button: Button): boolean {
 function tick(dt: number): void {
   tickOath(dt);
   tickGuard(dt, RULES);
+  tickCall(dt, guarding(), CALL);
   tickJudgement(dt, tech("al_judge") > 0);
   tickHallow(dt);
   const run = hero.run;
@@ -136,7 +140,7 @@ function landed(hit: Landed): void {
 
 export const LIGHTWARDEN: HeroKit = {
   moves: MOVES,
-  own: (): LightwardenState => ({ ...freshOath(), ...freshGuard(), ...freshAegis(), ...freshHallow() }),
+  own: (): LightwardenState => ({ ...freshOath(), ...freshGuard(), ...freshAegis(), ...freshHallow(), ...freshCall() }),
   press,
   tick,
   meets,

@@ -22,7 +22,8 @@ export const ALDRIC_FORMS: HeroForms = {
     {
       id: "lightwarden",
       name: "Lightwarden",
-      blurb: "Every blow the tower shield stops hallows the ground. It heals you and the crystal, and Judgement calls light on every foe there.",
+      blurb:
+        "Every blow the tower shield stops hallows the ground. It heals you and the crystal, and Judgement calls light on every foe there.",
       buttons: {
         light: "Three cuts of light, longer on hallowed ground.",
         heavy: "Tower bash. Hold for Judgement: a pillar on every foe over hallowed ground.",

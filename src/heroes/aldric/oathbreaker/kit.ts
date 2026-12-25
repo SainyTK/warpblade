@@ -3,9 +3,10 @@ import { hero, progress } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { type CallState, freshCall, tickCall } from "../shared/call";
 import { plungeLands } from "../shared/plunge";
 import { landedShared, shapeShared } from "../shared/techniques";
-import { type BearState, bearPace, freshBear, meetBear, startBearing, tickBear } from "./bear";
+import { type BearState, bearing, bearPace, freshBear, meetBear, startBearing, tickBear } from "./bear";
 import { OATHBREAKER_MOVES } from "./moves";
 import { savagePower, savageReach } from "./savage";
 import {
@@ -20,7 +21,9 @@ import {
   wrathHeld,
 } from "./wrath";
 
-type OathbreakerState = WrathState & BearState;
+type OathbreakerState = WrathState & BearState & CallState;
+
+const CALL = { reach: 110, around: true } as const;
 
 const THREE: StringSpec = {
   lights: ["cut1", "cut2", "cut3"],
@@ -61,6 +64,7 @@ function press(button: Button): boolean {
 function tick(dt: number): void {
   tickWrath(dt);
   tickBear(dt);
+  tickCall(dt, bearing(), CALL);
   const run = hero.run;
   if (
     run?.id === "cleave" &&
@@ -131,7 +135,7 @@ function hurt(): void {
 
 export const OATHBREAKER: HeroKit = {
   moves: OATHBREAKER_MOVES,
-  own: (): OathbreakerState => ({ ...freshWrath(), ...freshBear() }),
+  own: (): OathbreakerState => ({ ...freshWrath(), ...freshBear(), ...freshCall() }),
   press,
   tick,
   meets,

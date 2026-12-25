@@ -15,7 +15,10 @@ export const ALDRIC_TECHNIQUES: readonly TechniqueDef[] = [
     name: "Rebuke",
     move: "core",
     target: "Perfect guard",
-    ranks: ["A perfect guard throws a shock that drives back foes near you.", "The shock takes one break from every foe."],
+    ranks: [
+      "A perfect guard throws a shock that drives back foes near you.",
+      "The shock takes one break from every foe.",
+    ],
   },
   {
     id: "al_judge",

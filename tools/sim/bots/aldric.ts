@@ -5,7 +5,8 @@ const CLOSE = 30;
 const NEAR = 55;
 const THREAT = 70;
 const REACTION = 0.17;
-const GUARD_FROM = 0.22;
+const FIRST_GUESS = 0.5;
+const EARLY = 0.1;
 const RED_LEAD = 0.3;
 const MARK = 50;
 const JUDGE_THINKS = 5;
@@ -17,9 +18,30 @@ const SAFE_HP = 0.5;
 interface Plan {
   holdHeavy: number;
   lights: number;
+  struckAt: number;
+  store: number;
+  watched: { type: string; tell: number } | null;
 }
 
-const plan: Plan = { holdHeavy: 0, lights: 0 };
+const plan: Plan = { holdHeavy: 0, lights: 0, struckAt: 0, store: 0, watched: null };
+
+/** how far into its tell each kind of foe strikes, learned the way a player learns it: by being struck */
+const strikesAt = new Map<string, number>();
+
+const guardFrom = (s: Seen): number => (strikesAt.get(s.foe.type) ?? FIRST_GUESS) - EARLY;
+
+function learn(game: Game, threat: Seen | undefined): void {
+  const { hero } = game.state;
+  const kit = game.combat.own();
+  const store = kit.oath ?? kit.wrath ?? 0;
+  const struck = hero.struckAt !== plan.struckAt || store > plan.store + 1;
+  if (struck && plan.watched) {
+    strikesAt.set(plan.watched.type, plan.watched.tell);
+  }
+  plan.struckAt = hero.struckAt;
+  plan.store = store;
+  plan.watched = threat ? { type: threat.foe.type, tell: threat.foe.duel.tellFor } : null;
+}
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
 
@@ -87,7 +109,8 @@ function shieldKnight(game: Game, pad: Pad, seen: readonly Seen[]): void {
     }
     return;
   }
-  if (threat && threat.ahead && threat.foe.duel.tellFor > GUARD_FROM) {
+  learn(game, threat);
+  if (threat && threat.ahead && threat.foe.duel.tellFor > guardFrom(threat)) {
     pad.walk(0);
     pad.hold("core", true);
     return;
@@ -151,7 +174,8 @@ function oathbreaker(game: Game, pad: Pad, seen: readonly Seen[]): void {
     }
     return;
   }
-  if (threat && threat.foe.duel.tellFor > GUARD_FROM) {
+  learn(game, threat);
+  if (threat && threat.foe.duel.tellFor > guardFrom(threat)) {
     pad.hold("core", true);
     pad.walk(toward(near, hero.face));
     return;

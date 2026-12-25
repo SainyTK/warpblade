@@ -3,6 +3,7 @@ import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { type AegisState, freshAegis, meetDome } from "../shared/aegis";
+import { type CallState, freshCall, tickCall } from "../shared/call";
 import { carry, dropCarried } from "../shared/charge";
 import { meetCharge } from "../shared/chargeGuard";
 import {
@@ -24,7 +25,9 @@ import { landedShared, shapeShared } from "../shared/techniques";
 import { SHIELD_KNIGHT_MOVES } from "./moves";
 import { shieldOut } from "./shieldThrow";
 
-type ShieldKnightState = OathState & GuardState & AegisState;
+type ShieldKnightState = OathState & GuardState & AegisState & CallState;
+
+const CALL = { reach: 110, around: false } as const;
 
 const ARMED: StringSpec = {
   lights: ["cut1", "cut2", "cut3"],
@@ -91,6 +94,7 @@ function press(button: Button): boolean {
 function tick(dt: number): void {
   tickOath(dt);
   tickGuard(dt, RULES);
+  tickCall(dt, guarding(), CALL);
   tickJudgement(dt, tech("al_judge") > 0);
   const run = hero.run;
   if (run?.def.button === "evade" && run.id !== "slam") {
@@ -127,14 +131,14 @@ function landed(hit: Landed): void {
 
 export const SHIELD_KNIGHT: HeroKit = {
   moves: SHIELD_KNIGHT_MOVES,
-  own: (): ShieldKnightState => ({ ...freshOath(), ...freshGuard(), ...freshAegis() }),
+  own: (): ShieldKnightState => ({ ...freshOath(), ...freshGuard(), ...freshAegis(), ...freshCall() }),
   press,
   tick,
   meets,
   ended,
   shape,
   landed,
-  stands: () => (shieldOut() && hero.state === "idle" ? { frame: "bare" } : null),
+  guise: () => (shieldOut() ? "bare" : ""),
   pace: () => guardPace(RULES),
   gauge: () => oathGauge(guarding()),
 };
