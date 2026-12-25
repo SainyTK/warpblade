@@ -40,7 +40,7 @@ export {
 } from "./defense";
 export { summonFoe } from "./foes";
 export { drawStageHazardBack, drawStageHazardFront } from "./hazard";
-export { stageFoePace } from "./hunt";
+export { provoke, stageFoePace } from "./hunt";
 export { recordStageDamage, recordStageKill } from "./ledger";
 export { heroLiesFallen, reviveLeft } from "./revive";
 export { nextSides, openSides } from "./spawner";

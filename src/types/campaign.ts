@@ -15,8 +15,6 @@ export type StageId =
   | "archive"
   | "citadel";
 
-export type ElementId = "blaze" | "frost" | "storm" | "venom" | "void";
-
 export type ArtId =
   | "mirespit"
   | "gloamlantern"

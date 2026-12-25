@@ -1,7 +1,7 @@
-import type { Color } from "../../../types/color";
-import type { IconArt } from "../../../types/touch";
-import { hex } from "../../../utils/color";
-import { ICON_WHITE } from "./iconArt";
+import type { Color } from "../types/color";
+import type { IconArt } from "../types/touch";
+
+const WHITE = 0xffffff;
 
 export const ATTACK: IconArt = {
   rows: [
@@ -15,7 +15,7 @@ export const ATTACK: IconArt = {
     ".GG......",
     "G..G.....",
   ],
-  colors: { W: ICON_WHITE, S: hex("#c9c4ea"), G: hex("#e0ac48") },
+  colors: { W: WHITE, S: 0xc9c4ea, G: 0xe0ac48 },
 };
 
 export const HEAVY: IconArt = {
@@ -30,7 +30,7 @@ export const HEAVY: IconArt = {
     "....GG...",
     "...GGGG..",
   ],
-  colors: { W: ICON_WHITE, S: hex("#ffc86a"), G: hex("#9a6a3c") },
+  colors: { W: WHITE, S: 0xffc86a, G: 0x9a6a3c },
 };
 
 export const DODGE: IconArt = {
@@ -45,17 +45,17 @@ export const DODGE: IconArt = {
     "....WW...",
     "....W....",
   ],
-  colors: { W: ICON_WHITE, V: hex("#b4a8ff") },
+  colors: { W: WHITE, V: 0xb4a8ff },
 };
 
 export const JUMP: IconArt = {
   rows: ["....W....", "...WWW...", "..WW.WW..", ".WW...WW.", "....M....", "...MMM...", "..MM.MM..", ".MM...MM."],
-  colors: { W: ICON_WHITE, M: hex("#9a94c4") },
+  colors: { W: WHITE, M: 0x9a94c4 },
 };
 
 export const SKILL: IconArt = {
   rows: ["....W....", "...WCW...", "..WCCCW..", "WWCCWCCWW", "..WCCCW..", "...WCW...", "....W....", "........."],
-  colors: { W: ICON_WHITE, C: hex("#7fe3ff") },
+  colors: { W: WHITE, C: 0x7fe3ff },
 };
 
 export const BURST: IconArt = {
@@ -70,10 +70,10 @@ export const BURST: IconArt = {
     ".K..P..K.",
     "....W....",
   ],
-  colors: { W: ICON_WHITE, P: hex("#ff7ae0"), K: hex("#ffc8f2") },
+  colors: { W: WHITE, P: 0xff7ae0, K: 0xffc8f2 },
 };
 
 export const coreArt = (accent: Color): IconArt => ({
   rows: ["...WWW...", "..WAAAW..", ".WAAWAAW.", "WAAWWWAAW", ".WAAWAAW.", "..WAAAW..", "...WWW..."],
-  colors: { W: ICON_WHITE, A: accent },
+  colors: { W: WHITE, A: accent },
 });

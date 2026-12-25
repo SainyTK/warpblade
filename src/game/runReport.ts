@@ -11,21 +11,30 @@ import { character, game, hero, progress } from "./state";
 
 const isCleared = (outcome: RunOutcome): boolean => outcome === "clear" || outcome === "beyond";
 
-function earnRunMastery(outcome: RunOutcome, seconds: number): MasteryGain | null {
-  if (!isAdventure() || outcome === "left") {
-    return null;
-  }
-  const stage = stageProgress();
+function earnRunMastery(
+  heroId: string,
+  form: string,
+  outcome: RunOutcome,
+  seconds: number,
+  hyper: boolean,
+): MasteryGain {
   const cleared = isCleared(outcome);
-  return earnMastery(character.id, hero.form, {
-    share: cleared ? 1 : seconds / stage.parSeconds,
+  return earnMastery(heroId, form, {
+    share: cleared ? 1 : seconds / stageProgress().parSeconds,
     cleared,
     executions: goalSource().stats.run.executions,
-    hyper: stage.hyper,
+    hyper,
   });
 }
 
-export function runReport(outcome: RunOutcome): RunReport {
+export function withGuestMastery(report: RunReport, stage: StageResult, outcome: RunOutcome): RunReport {
+  if (outcome === "left") {
+    return report;
+  }
+  return { ...report, mastery: earnRunMastery(report.hero, report.form, outcome, report.seconds, stage.hyper) };
+}
+
+export function runReport(outcome: RunOutcome, earns = true): RunReport {
   const seconds = isAdventure() ? stageSeconds() : game.clock;
   return {
     hero: character.id,
@@ -36,7 +45,10 @@ export function runReport(outcome: RunOutcome): RunReport {
     form: hero.form,
     bestRank: goalSource().stats.run.rank,
     sources: heldSources(),
-    mastery: earnRunMastery(outcome, seconds),
+    mastery:
+      earns && isAdventure() && outcome !== "left"
+        ? earnRunMastery(character.id, hero.form, outcome, seconds, stageProgress().hyper)
+        : null,
   };
 }
 

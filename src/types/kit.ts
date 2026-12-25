@@ -37,6 +37,9 @@ export interface HeroKit {
   views?(): readonly SpriteView[];
   /** the drawing of the free hero in a stance of the kit's own; null for the usual walk, run and jump */
   stands?(): StandingFrame | null;
+  /** a prefix for the drawings of the free hero (`bare` turns `run1` into `bareRun1`), for a hero whose weapon is away;
+   *  a drawing the sheet does not have falls back to the usual one. Left out or empty, the usual drawings */
+  guise?(): string;
   gauge(): GaugeView;
   /** multipliers on the walk; left out, 1 */
   pace?(): number;

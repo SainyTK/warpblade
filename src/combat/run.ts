@@ -2,6 +2,7 @@ import { isHeld } from "../game/input";
 import { hero } from "../game/state";
 import { sfx } from "../services/audio";
 import type { Button, HitSpec, MoveDef, MoveRun } from "../types/moves";
+import { aftershock } from "./aftershock";
 import { kit } from "./form";
 import { deny, giveEnergy } from "./meters";
 import { heldDirection } from "./presses";
@@ -47,6 +48,7 @@ export function cutRun(): void {
   const run = hero.run;
   hero.run = null;
   if (run) {
+    aftershock(run);
     kit().ended?.(run, run.t < run.def.time);
   }
 }
@@ -193,6 +195,7 @@ export function stepRun(dt: number): void {
   if (hero.run === run && run.t >= run.def.time) {
     hero.run = null;
     hero.state = hero.ground ? "idle" : "air";
+    aftershock(run);
     kit().ended?.(run, false);
   }
 }

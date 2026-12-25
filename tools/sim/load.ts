@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { createServer, type ViteDevServer } from "vite";
 import { installShims } from "./shims.ts";
+import { takeSlot } from "./slots.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -30,6 +31,7 @@ const MODULES = {
 export type Game = Record<keyof typeof MODULES, any>;
 
 export async function loadGame(query: string): Promise<{ game: Game; server: ViteDevServer }> {
+  await takeSlot();
   installShims(query);
   const server = await createServer({
     root: ROOT,

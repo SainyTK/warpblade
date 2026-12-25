@@ -10,10 +10,11 @@ uniform sampler2D uBase;
 uniform float uHush;
 void main() {
   ivec2 p = ivec2(int(gl_FragCoord.x), ${VIEW.height - 1} - int(gl_FragCoord.y));
-  vec3 c = texelFetch(uBase, p, 0).rgb;
+  vec4 texel = texelFetch(uBase, p, 0);
+  vec3 c = texel.rgb;
   float lum = dot(c, vec3(0.299, 0.587, 0.114));
   c = mix(c, vec3(lum * 0.86), uHush);
-  outColor = vec4(c, 1.0);
+  outColor = vec4(c, step(0.5, texel.a));
 }
 `;
 

@@ -1,7 +1,8 @@
 import { PORTRAIT_COLOR_STEP, PORTRAIT_CROPS, PORTRAIT_OPAQUE } from "../../constants/portrait";
-import { loadGeneratedHeroPortrait } from "../../generatedHeroArt";
 import { loadBitmap } from "../../services/images";
+import type { FormId } from "../../types/heroSheet";
 import type { PortraitCrop } from "../../types/portrait";
+import { portraitUrl } from "./portraitUrl";
 
 const drawn = new Map<string, Promise<string | undefined>>();
 
@@ -31,22 +32,21 @@ async function draw(url: string, crop: PortraitCrop, pixels: number): Promise<st
   return canvas.toDataURL();
 }
 
-async function load(hero: string, job: string | null, crop: PortraitCrop, pixels: number): Promise<string | undefined> {
-  const own = job ? await loadGeneratedHeroPortrait(`${hero}-${job}`) : undefined;
-  const url = own ?? (await loadGeneratedHeroPortrait(hero));
+async function load(hero: string, form: FormId, crop: PortraitCrop, pixels: number): Promise<string | undefined> {
+  const url = portraitUrl(hero, form);
   return url ? draw(url, crop, pixels) : undefined;
 }
 
 export function pixelPortrait(
   hero: string,
-  job: string | null,
+  form: FormId,
   crop: PortraitCrop,
   pixels: number,
 ): Promise<string | undefined> {
-  const key = [hero, job, crop, pixels].join();
+  const key = [hero, form, crop, pixels].join();
   const hit = drawn.get(key);
   if (hit) return hit;
-  const pending = load(hero, job, crop, pixels);
+  const pending = load(hero, form, crop, pixels);
   drawn.set(key, pending);
   return pending;
 }

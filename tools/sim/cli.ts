@@ -9,7 +9,7 @@ const { values } = parseArgs({
     form: { type: "string", default: "base" },
     stage: { type: "string", default: "prologue" },
     bot: { type: "string", default: "thinker" },
-    seconds: { type: "string", default: "420" },
+    seconds: { type: "string", default: "480" },
     seed: { type: "string", default: "1" },
     brief: { type: "boolean", default: false },
   },

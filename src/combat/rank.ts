@@ -1,4 +1,5 @@
 import { RANK, STALE } from "../constants/duel";
+import { feat } from "../game/feat";
 import { hero } from "../game/state";
 import type { RankState } from "../types/hero";
 import type { BlowKind, MoveDef } from "../types/moves";
@@ -22,7 +23,11 @@ export function useMove(id: string, def: MoveDef): number {
 }
 
 export function raiseRank(amount: number): void {
+  const before = rankStep();
   hero.rank = { ...hero.rank, level: clamp(hero.rank.level + amount, 0, RANK.top) };
+  if (rankStep() > before) {
+    feat({ kind: "rankReached", rank: rankStep() });
+  }
 }
 
 export function rankHit(kind: BlowKind, fresh: number, first: boolean): void {
