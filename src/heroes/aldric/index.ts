@@ -1,6 +1,8 @@
 import type { HeroModule } from "../../types/heroModule";
-import { PLAIN_KIT } from "../plainKit";
+import { SHIELD_KNIGHT } from "./base/kit";
+import { LIGHTWARDEN } from "./lightwarden/kit";
+import { OATHBREAKER } from "./oathbreaker/kit";
 
 export const ALDRIC_MODULE: HeroModule = {
-  kits: { base: PLAIN_KIT, lightwarden: PLAIN_KIT, oathbreaker: PLAIN_KIT },
+  kits: { base: SHIELD_KNIGHT, lightwarden: LIGHTWARDEN, oathbreaker: OATHBREAKER },
 };

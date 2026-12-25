@@ -1,0 +1,52 @@
+{
+  "intro": "the shield throw, the dome of light and the shield guard turning, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "throwA",
+      "wind-up for a shield throw: kite shield cocked back across his chest like a disc held in the left hand, body coiled, sword held low, weight on the back foot"
+    ],
+    [
+      "throwB",
+      "the shield throw released: left arm fully extended forward, empty open hand, the shield already gone, body uncoiled and leaning in, sword held back"
+    ],
+    [
+      "catch",
+      "catching the returning shield: left arm reaching up and back, the shield just landing on his forearm, knees bent, cape swinging"
+    ],
+    [
+      "shield",
+      "ONLY the white kite shield with the gold sun emblem by itself, no character, no arm: seen from the front, upright, centred in the cell"
+    ],
+    [
+      "bare",
+      "no shield on his arm: ready stance with an empty left hand raised open in front, sword held forward and low in the right hand, knees bent"
+    ],
+    [
+      "turn",
+      "turning around behind the shield: seen in back three-quarter view mid-turn, shield swung across his body, feet stepping round, cape swinging wide"
+    ],
+    [
+      "aegisA",
+      "raising the shield to the sky: standing tall, shield lifted high over his head with the sun emblem facing up, sword pointed down at his side, cape lifting"
+    ],
+    [
+      "aegisB",
+      "a great release of light: feet apart, shield thrust down into the floor, sword arm thrown out wide, back arched, hair and cape blown straight up"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "throwA",
+    "throwB",
+    "catch",
+    "bare",
+    "turn",
+    "aegisA",
+    "aegisB"
+  ],
+  "items": [
+    "shield"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "intro": "heavy shield and sword blows in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "bashA",
+      "wind-up for a shield bash: shield pulled back on his left arm across his body, shoulder turned away, sword low behind him, weight on the back foot"
+    ],
+    [
+      "bashB",
+      "the shield bash: shield rammed forward with full body weight, front knee bent deep, back leg straight, sword drawn back, cape streaming behind"
+    ],
+    [
+      "judgeA",
+      "gathering for a great smash: deep crouch, shield raised over his head with the sun emblem facing forward, sword held back, knees coiled to leap, cape pooled on the floor"
+    ],
+    [
+      "judgeB",
+      "high leap: in the air at the top of the jump, sword raised far above his head in both hands, shield on his arm, knees tucked, cape flying straight up"
+    ],
+    [
+      "judgeC",
+      "the smash has landed: very low wide crouch, sword driven down into the floor in front of him with both hands, shield braced beside it, cape thrown up behind"
+    ],
+    [
+      "slam",
+      "shoulder slam at the end of a charge: driving into something ahead behind the shield, shoulder dropped into the shield, legs bent and pushing hard, sword held back, cape whipped forward"
+    ],
+    [
+      "punchA",
+      "no shield on his arm, empty left hand: wind-up for a left punch, left fist pulled back at the hip, right shoulder forward, sword held low in the right hand"
+    ],
+    [
+      "punchB",
+      "no shield on his arm: a straight left punch at full extension, armoured fist driven forward at face height, hips turned, sword held back low in the right hand"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "bashA",
+    "bashB",
+    "judgeA",
+    "judgeC",
+    "slam",
+    "punchA",
+    "punchB"
+  ]
+}
