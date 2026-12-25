@@ -29,6 +29,6 @@ export const prologue: StageDef = {
     moves: ["thorns"],
     adds: ["thornback", "moth"],
   },
-  twist: { name: "Kind Sun", text: "Foes hit softer.", foeDamage: 0.6 },
+  twist: { name: "Kind Sun", text: "Foes hit softer.", foeDamage: 0.8 },
   areas: [firstSteps, sunlit],
 };
