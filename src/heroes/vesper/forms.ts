@@ -22,7 +22,7 @@ export const VESPER_FORMS: HeroForms = {
     {
       id: "eclipse",
       name: "Eclipse Dancer",
-      blurb: "Keep the balance near the middle and a full halo opens the Eclipse.",
+      blurb: "Balance both blades to fill the halo. The Eclipse heals you, and gold blows only graze you.",
       buttons: {
         light: "Dusk steps. A change of blade turns and cuts both sides.",
         heavy: "Dawn steps. In Eclipse every press strikes with both blades.",
@@ -42,7 +42,7 @@ export const VESPER_FORMS: HeroForms = {
         light: "Dusk cuts, twice as strong into a foe's back.",
         heavy: "Poisoned Dawn daggers, thrown.",
         evade: "A roll through foes. A perfect roll hides you.",
-        core: "Vanish. The next blow assassinates; a kill gives Veil back.",
+        core: "Vanish. The next blow assassinates; a kill returns Veil and HP.",
         skill: "Black Veil: a cloud that hides you and blinds foes.",
         burst: "Hundred Knives: an assassination on every foe in sight.",
       },

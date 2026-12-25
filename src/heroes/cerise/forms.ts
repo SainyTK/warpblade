@@ -37,7 +37,7 @@ export const CERISE_FORMS: HeroForms = {
     {
       id: "champion",
       name: "Crimson Champion",
-      blurb: "Name a rival. Its red blows can be riposted too, and three points break it.",
+      blurb: "Name a rival. Its red blows can be riposted too. Every point heals you, and three break it.",
       buttons: {
         light: "Four measured thrusts on a slower beat.",
         heavy: "Lunge, reaching your rival from twice as far.",

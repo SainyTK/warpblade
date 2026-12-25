@@ -74,7 +74,7 @@ The bench counts attacks begun within 80 px of the hero: 25 to 45 a minute befor
 
 The crystal takes little from foes while its hero stands near: 5% of a blow, at most 1.5 blows a second (`CRYSTAL.guarded`).
 While the hero is more than 380 px away, beyond where a boss fight is fought, it takes 20%, at most 3 a second (`CRYSTAL.heroAway`).
-While the hero is down it takes 60%, at most 8 a second, and every besieger may attack (`CRYSTAL.heroDown`, `FORMATION.turnsAtCrystalAlone`).
+While the hero is down it takes 40%, at most 6 a second, and every besieger may attack (`CRYSTAL.heroDown`, `FORMATION.turnsAtCrystalAlone`).
 A fall keeps the hero down for 6 s, growing by 1.35 with each fall up to 16 s (`REVIVE`).
 So a player who keeps falling loses the stage, and a player who fights well near the crystal keeps it.
 A besieger's wind-up on the crystal rings a chime and lights the crystal pointer at the screen edge, so a siege is seen before it hurts.

@@ -42,7 +42,7 @@ export const CALDER_FORMS: HeroForms = {
         light: "Four quick cuts. Hold U and every cut fires too.",
         heavy: "Crossed Guns: spends a round and launches.",
         evade: "A slide that loads two rounds.",
-        core: "Quick Draw: a shot that marks. A kill gives a round back.",
+        core: "Quick Draw: a shot that marks. A kill gives back a round and HP.",
         skill: "Toss a coin. Shoot it to bounce to every marked foe.",
         burst: "High Noon: mark them all, then fire once.",
       },
