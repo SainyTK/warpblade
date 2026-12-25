@@ -139,7 +139,7 @@ function erupt(e: Enemy): void {
   enter(e, "recover");
 }
 
-export function pageStorm(e: Enemy): void {
+function pageStorm(e: Enemy): void {
   const pose = wyrmPose(e, game.t);
   const [hx, hy] = pose.main.head;
   const x = e.x + e.face * hx;
@@ -192,13 +192,6 @@ function transform(e: Enemy): void {
   splashAt(e.x, 24, 200);
   shake(0.5, 3);
   sfx.boom();
-}
-
-function touch(e: Enemy): void {
-  if (e.state !== "walk" && e.state !== "recover" && e.state !== "charge" && e.state !== "wind") return;
-  eachStanding(() => {
-    if (boxHit([e.x - 6, GROUND - 26, e.x + 6, GROUND], heroBox())) hurtHero(WYRM_HITS.touch * e.power, e.x);
-  });
 }
 
 export function updatePagewyrm(e: Enemy, dt: number): void {
@@ -283,7 +276,6 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
       }
   }
   e.y = GROUND;
-  touch(e);
 }
 
 export const wyrmUnderground = (e: Enemy): boolean =>

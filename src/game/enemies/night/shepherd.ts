@@ -89,7 +89,7 @@ function toll(e: Enemy): void {
   sfx.boom();
 }
 
-export function moonfall(e: Enemy): void {
+function moonfall(e: Enemy): void {
   const look = moonLook(enraged(e));
   const strike = { struck: new Set<number>() };
   MOONFALL.offsets.forEach((offset, i) => {

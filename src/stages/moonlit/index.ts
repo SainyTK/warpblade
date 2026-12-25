@@ -29,7 +29,6 @@ export const moonlit: StageDef = {
     base: "husk",
     light: 0xc8d4ff,
     power: 1,
-    moves: ["pillars", "call"],
     adds: ["wisp", "lanternshade"],
   },
   twist: { name: "Gloam Tithe", text: "More gold, fewer hearts.", coins: 1.5, heartChance: 0.5 },

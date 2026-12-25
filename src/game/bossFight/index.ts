@@ -3,13 +3,17 @@ export {
   bossArrived,
   bossCharging,
   bossDeflects,
+  bossFalling,
   bossFightSettled,
   bossHeld,
   bossTook,
-  type FightKind,
   openBossFight,
+  openTaken,
+  playsScript,
   resetBossFight,
+  stageBossFalling,
   updateBossFight,
 } from "./fight";
 export { bossProfile } from "./profiles";
-export { bossBarView, bossCardView, bossStagger, miniLight } from "./view";
+export { bossScript } from "./scripts";
+export { bossBarView, bossCardView, bossOpen, bossStagger, miniLight } from "./view";

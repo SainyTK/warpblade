@@ -22,6 +22,8 @@ export const HEART_ENRAGE = BOSS_PHASES.second;
 export const CORE = { x: 1, y: -34 } as const;
 export const SWEEP_REACH = 80;
 export const LASH_SPEED = 230;
+export const LASH_REACH = 150;
+export const CREEP = { speed: 26, stop: 48, margin: 24 } as const;
 
 export type HeartMove = "lash" | "bomb" | "root" | "summon" | "sweep" | "pulse";
 

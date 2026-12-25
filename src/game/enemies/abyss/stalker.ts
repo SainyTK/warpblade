@@ -107,7 +107,7 @@ export function updateStalker(e: Enemy, dt: number, ts: number): void {
       sparks: VOID_SPARKS,
     });
   eachStanding(() => {
-    if (e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
+    if (e.rank === "minion" && e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
       hurtHero(ABYSS_HITS.stalkerTouch * e.power, e.x);
   });
 }

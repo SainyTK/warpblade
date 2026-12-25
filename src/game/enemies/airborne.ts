@@ -9,7 +9,7 @@ import { kindOf } from "./kinds";
 
 /** throw a foe into the air, where it tumbles and takes double damage until it lands */
 export function launchEnemy(e: Enemy, vy: number): void {
-  if (!ENEMIES[e.type].launchable) return;
+  if (!ENEMIES[e.type].launchable || e.rank !== "minion") return;
   // a foe already in the air rises less each time it is thrown up again
   const lift = e.air ? Math.max(0.3, 1 - e.airHits / JUGGLE_LIMIT) : 1;
   if (e.air) e.airHits++;

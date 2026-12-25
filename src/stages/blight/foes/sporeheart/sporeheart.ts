@@ -1,10 +1,10 @@
 import { GROUND } from "../../../../constants/stage";
-import { stageLeft, stageRight, summonFoe } from "../../../../game/adventure";
+import { clampStageX, stageLeft, stageRight, summonFoe } from "../../../../game/adventure";
 import { createRift } from "../../../../game/effects/rift";
 import { turnToHero } from "../../../../game/enemies/facing";
 import { kindOf } from "../../../../game/enemies/kinds";
 import { fxRng, game, hero, particles, rng } from "../../../../game/state";
-import { shake, surfaceBelow } from "../../../../game/world";
+import { dust, shake, surfaceBelow } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
@@ -12,7 +12,17 @@ import { clamp, TAU } from "../../../../utils/math";
 import { waveScale } from "../../../../utils/progression";
 import { BLIGHT, BLIGHT_SPARKS } from "../../colors";
 import { createSporeShot } from "../../spores";
-import { CORE, HEART_ENRAGE, HEART_HITS, HEART_TIMES, type HeartMove, MOVE_STATE, STRIKE_STATE } from "./moves";
+import {
+  CORE,
+  CREEP,
+  HEART_ENRAGE,
+  HEART_HITS,
+  HEART_TIMES,
+  type HeartMove,
+  LASH_REACH,
+  MOVE_STATE,
+  STRIKE_STATE,
+} from "./moves";
 import { createRootEruption } from "./rootEruption";
 import { createSporePulse } from "./sporePulse";
 import { createVineLash } from "./vineLash";
@@ -79,7 +89,7 @@ function begin(e: Enemy, move: HeartMove): void {
     const dirs = e.phase === 2 ? [-1, 1] : [Math.sign(hero.x - e.x) || e.face];
     for (const dir of dirs) {
       const x0 = e.x + dir * 18;
-      const end = dir < 0 ? stageLeft() + 4 : stageRight() - 4;
+      const end = clampStageX(x0 + dir * LASH_REACH, 4);
       if ((end - x0) * dir > 10) game.fx.push(createVineLash(x0, dir, end, wind, HEART_HITS.lash * e.power));
     }
   } else if (move === "root") {
@@ -96,7 +106,7 @@ function begin(e: Enemy, move: HeartMove): void {
   }
 }
 
-export function lobBombs(e: Enemy): void {
+function lobBombs(e: Enemy): void {
   const n = e.phase === 2 ? 5 : 3;
   for (let i = 0; i < n; i++) {
     const spread = (i - (n - 1) / 2) * 30 + rng.range(-5, 5);
@@ -192,6 +202,14 @@ function ambience(e: Enemy, ts: number): void {
     });
 }
 
+/** it drags itself over the floor on its roots, so a hero who keeps away is not lashed from afar all fight */
+function creep(e: Enemy, dt: number): void {
+  const gap = hero.x - e.x;
+  if (Math.abs(gap) <= CREEP.stop || e.halt > 0) return;
+  e.x = clampStageX(e.x + Math.sign(gap) * CREEP.speed * dt, CREEP.margin);
+  if (fxRng.chance(0.15)) dust(e.x + fxRng.range(-14, 14), GROUND, 1, -Math.sign(gap));
+}
+
 export function updateSporeheart(e: Enemy, dt: number, ts: number): void {
   e.vx = 0;
   e.y = GROUND;
@@ -207,6 +225,7 @@ export function updateSporeheart(e: Enemy, dt: number, ts: number): void {
   }
   if (e.state === "walk") {
     turnToHero(e, dt);
+    creep(e, dt);
     if (e.cd <= 0 && hero.state !== "dead") begin(e, choose(e));
     return;
   }

@@ -82,6 +82,7 @@ export function updateCryomancer(e: Enemy, dt: number, ts: number): void {
       },
     );
   eachStanding(() => {
-    if (e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox())) hurtHero(CRYO_HITS.touch * e.power, e.x);
+    if (e.rank === "minion" && e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
+      hurtHero(CRYO_HITS.touch * e.power, e.x);
   });
 }

@@ -9,7 +9,7 @@ import { levelAtSecond, secondsLeft } from "../../utils/defenseClock";
 import { clamp } from "../../utils/math";
 import { bandWave } from "../../utils/stageArc";
 import { showBanner } from "../banners";
-import { resetBossFight, updateBossFight } from "../bossFight";
+import { bossFalling, resetBossFight, stageBossFalling, updateBossFight } from "../bossFight";
 import { coop, heroSlot } from "../coopHooks";
 import { feat } from "../feat";
 import { openPicks } from "../progress";
@@ -66,7 +66,7 @@ export function notePicksDue(): void {
 function updatePicks(run: Defense, dt: number): void {
   if (run.pickIn === null) return;
   run.pickIn -= dt;
-  if (run.pickIn > 0) return;
+  if (run.pickIn > 0 || bossFalling()) return;
   run.pickIn = null;
   openPicks();
 }
@@ -102,8 +102,10 @@ function updateClock(run: Defense, dt: number): void {
     holdCrystal(run);
     return;
   }
-  updateFronts(run);
-  updateSpawns(run, dt);
+  if (!stageBossFalling()) {
+    updateFronts(run);
+    updateSpawns(run, dt);
+  }
   updateBigFoes(run);
   if (run.bossDefeated) {
     holdCrystal(run);

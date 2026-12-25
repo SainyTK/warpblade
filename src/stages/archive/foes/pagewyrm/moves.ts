@@ -1,5 +1,5 @@
 import { BOSS_PHASES } from "../../../../constants/bossFight";
-export const WYRM_HITS = { erupt: 22, page: 11, wave: 16, bite: 20, touch: 8 } as const;
+export const WYRM_HITS = { erupt: 22, page: 11, wave: 16, bite: 20 } as const;
 
 export const WYRM = {
   enrage: BOSS_PHASES.second,

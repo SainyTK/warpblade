@@ -1,0 +1,32 @@
+import type { BossScript } from "../../../types/bossFight";
+import type { EnemyType } from "../../../types/enemy";
+import { grandTomeguard, pagewyrm } from "./archive";
+import { rotQueen, sporeheart } from "./blight";
+import { abyssSovereign, voidReaver } from "./citadel";
+import { rimeclaw, rimeOracle } from "./glacier";
+import { bogHulk, mireKing } from "./marsh";
+import { gloamShepherd, gravewarden } from "./moonlit";
+import { oakheart } from "./prologue";
+import { stormCaptain, tempestRoc } from "./skyway";
+import { riftWarden } from "./veil";
+
+const SCRIPTS: Partial<Record<EnemyType, BossScript>> = {
+  oakheart,
+  mire: mireKing,
+  boghulk: bogHulk,
+  cryomancer: rimeOracle,
+  rimeclaw,
+  skyguard: stormCaptain,
+  tempestroc: tempestRoc,
+  tomeguard: grandTomeguard,
+  pagewyrm,
+  husk: gravewarden,
+  shepherd: gloamShepherd,
+  warden: riftWarden,
+  rotcrawler: rotQueen,
+  sporeheart,
+  stalker: voidReaver,
+  sovereign: abyssSovereign,
+};
+
+export const bossScript = (type: EnemyType): BossScript | undefined => SCRIPTS[type];

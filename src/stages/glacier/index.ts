@@ -25,7 +25,6 @@ export const glacier: StageDef = {
     base: "cryomancer",
     light: 0x8fd3f2,
     power: 1,
-    moves: ["pillars", "call"],
     adds: ["shardling", "rimehound"],
   },
   twist: { name: "Hard Ice", text: "Foes last longer and hit softer.", foeHp: 1.25, foeDamage: 0.85 },

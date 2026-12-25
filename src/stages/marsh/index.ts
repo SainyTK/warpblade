@@ -29,7 +29,6 @@ export const marsh: StageDef = {
     base: "mire",
     light: 0x7fd0ff,
     power: 1,
-    moves: ["spikes", "call"],
     adds: ["bogleech", "stormkite"],
   },
   twist: { name: "Swarming Fen", text: "More foes crowd each surge.", crowd: 1.3 },

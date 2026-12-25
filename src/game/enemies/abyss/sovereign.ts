@@ -61,7 +61,7 @@ function riftStep(e: Enemy): void {
 }
 
 /** pillars of void light come down in a row centered on the hero, one after another */
-export function callPillars(e: Enemy): void {
+function callPillars(e: Enemy): void {
   const n = enragedNow(e) ? CALL.enraged : CALL.count;
   for (let i = 0; i < n; i++) {
     const x = clampStageX(hero.x + (i - (n - 1) / 2) * CALL.gap + rng.range(-5, 5), 10);

@@ -26,7 +26,6 @@ export const archive: StageDef = {
     base: "tomeguard",
     light: 0x7ab0ff,
     power: 1,
-    moves: ["spikes", "pillars"],
     adds: ["inkling", "pagewing"],
   },
   twist: { name: "Gilded Pages", text: "Elites come twice as often.", eliteEvery: 9 },

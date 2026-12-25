@@ -81,7 +81,6 @@ function thorns(_def: MiniBossDef, e: Enemy): number {
 
 const MOVES: Readonly<Record<MiniMove, (def: MiniBossDef, e: Enemy) => number>> = { pillars, spikes, call, thorns };
 
-export function castMiniMove(def: MiniBossDef, e: Enemy, count: number): void {
-  const move = def.moves[count % def.moves.length];
+export function castMiniMove(def: MiniBossDef, move: MiniMove, e: Enemy): void {
   settledAt.set(e, game.t + MOVES[move](def, e));
 }

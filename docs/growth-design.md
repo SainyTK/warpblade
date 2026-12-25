@@ -299,10 +299,10 @@ Late builds compound far less, since a stage now holds at most 6 skills of 3 ran
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
 - A pack elite has the HP of 36 hits at the clock's level whatever its type, 70% of that for a flyer (`PACK_ELITE`).
-- Called elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 128, boss 150) x the stage's HP multiplier.
+- Called elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 340, boss 115) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
-- Damage = `1 + 0.042 x (level - 1)` (x2.22 at 30) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
+- Damage = `1 + 0.042 x (level - 1)` (x2.22 at 30) x the stage's damage multiplier; bosses and mini bosses x0.85 of that (`BIG_FOE_POWER`) and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 29`, which is the level band itself, through the existing aggression scaling.
 
 Every stage has the same foe HP and damage, the Sunlit Ruins' (owner decision, 3 December 2026): the stage tiers' x1.3 to x3 HP and x1.1 to x1.6 damage are gone, along with the crystal's 15% more HP per tier.
@@ -331,7 +331,18 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 `src/game/bossFight/` runs every mini boss and boss fight.
 
 - Three phases: phase 2 at 70% HP (each boss's own enrage now reads `BOSS_PHASES.second`), phase 3 at 35%. Each change pushes the hero back, calls the profile's adds and makes the boss untouchable for 1.2 s.
-- Haste on the boss's attack cooldowns: x1.3 in phase 1, x1.6 in phase 2, x1.9 in phase 3 (`BOSS_HASTE`, `BOSS_FRENZY`). Phase 1 also casts the combo follow-up at half its phase 2 chance.
+- Haste on the boss's ordinary attack cooldowns: x1 in phase 1, x1.2 in phase 2, x1.4 in phase 3 (`BOSS_HASTE`, `BOSS_FRENZY`).
+- Sixteen big foes fight by a script (`src/game/bossFight/scripts/`): one main attack made of beats, each a lit wind-up of at least 0.5 s and a strike.
+  The lit floor tells the answer: a low band with arrows is jumped, a tall veil is left, and a bar at head height passes over a hero who stays on the floor.
+  When a hero stood near the attack and no hero was caught by it, the boss stands OPEN for 2.4 s (mini boss) or 2.6 s (boss) and takes x1.5 from the hero's own blows (`OPENING`).
+  Phases 2 and 3 change the beats: more of them, a new order or a new answer.
+  Bramble Tusk, the Forge Marshal, the Rift Marshal and the Cinder Smith keep their own fights and openings.
+- The entrance holds the boss for 1.5 s while the hero moves freely.
+- The finish (`bodyBreak.ts`): the world slows for 0.85 s while light runs through the seams of the body, then the body comes apart in its own pixels.
+  A stage boss's fall also clears the other foes, and no cards open and no new foes come until it is over.
+- Big foes never hurt by touch and are never launched.
+- A big foe may carry its own share of that HP (`BossProfile.hp`): Bramble Tusk 1.6, Abyss Sovereign 1.4, Oakheart 1.3, Bog Hulk 1.15, Cinder Smith 0.9, Gloam Shepherd 0.8, Sporeheart 0.6, the rest 1.
+- `BIG_FOE_POWER` (0.85) scales every blow of a mini boss or boss on top of the stage's damage, so three to four blows fell a hero.
 - A stagger bar under the HP bar fills with damage taken: 8% of max HP the first time, x1.4 more each break; it drains after 2 s without a hit. When full, the boss is stunned for 2.6 s.
 - Crowd control shortens on repeat: each new stun, freeze, hold or pin lasts x0.6 per earlier one, and one is forgotten every 8 s (`CONTROL_RESIST`). Stagger breaks count.
 - Enrage timer: a mini boss enrages after 90 s and a boss after 240 s: x2.4 haste and x1.5 damage. The HUD shows the time left in the last 30 s.
@@ -362,6 +373,7 @@ Big foe fights stay readable (`src/scene/callouts.ts`, `src/scene/heroRim.ts`, `
   It fades in over 0.08 s and out over 0.15 s, per seat in a room, and never shows while the hero is hidden or in the first 0.06 s of being hurt.
 
 A mini boss is one of its stage's own foes, or a foe of its own, drawn with its art inside a ring in its own light, with a name, an epithet card, the boss bar and telegraphed moves it casts every 6.5 s (4.5 s from phase 2): a floor ring and light flare for 0.75 s, then pillars of light onto the hero, a row of floor spikes both ways, a call of two or three adds, or a fan of thorns to both sides (`src/game/miniBoss/`).
+Only Bramble Tusk, the Forge Marshal and the Rift Marshal still cast those moves; the others fight by a script.
 
 The Sunlit Ruins' Bramble Tusk is a foe of its own (`src/stages/prologue/foes/brambletusk/`).
 It has no contact damage.
@@ -413,18 +425,31 @@ Outside SPENT he still shrugs off stuns: a break resets the bar and the next one
 In a room, any seat within reach at the start can open it, a burn on any seat closes it, and every seat's hits get the bonus.
 Each SPENT window in a real run counts toward the Quenched achievement.
 
-| Stage | Mini boss | Built from | Moves |
+| Stage | Mini boss | Built from | Main attack |
 | --- | --- | --- | --- |
-| Sunlit Ruins | Bramble Tusk | its own foe | thorns |
-| Storm Marsh | The Mire King | Mire Toad | spikes, call |
-| Cinder Foundry | Forge Marshal | its own foe | pillars |
-| Frostglass Caverns | Rime Oracle | Cryomancer | pillars, call |
-| Thunderhead Skyway | Storm Captain | Sky Guard | pillars, call |
-| Drowned Archive | Grand Tomeguard | Tomeguard | spikes, pillars |
-| Moonlit Ruins | Gravewarden | Husk | pillars, call |
-| Veil Spires | Rift Marshal | Rift Knight | spikes, pillars |
-| Blightroot Hollow | Rot Queen | Rot Crawler | spikes, call |
-| Abyss Citadel | Void Reaver | Void Stalker | pillars, spikes |
+| Sunlit Ruins | Bramble Tusk | its own foe | Gore Charge, with thorns beside it |
+| Storm Marsh | The Mire King | Mire Toad | leaps onto the hero's spot, mud runs out both ways |
+| Cinder Foundry | Forge Marshal | its own foe | the anvil, with pillars beside it |
+| Frostglass Caverns | Rime Oracle | Cryomancer | ice falls in a row, one stretch after another |
+| Thunderhead Skyway | Storm Captain | Sky Guard | bolts on every second stretch, then the ones between |
+| Drowned Archive | Grand Tomeguard | Tomeguard | low and high lines of ink in a passage |
+| Moonlit Ruins | Gravewarden | Husk | burns all the ground before it |
+| Veil Spires | Rift Marshal | Rift Knight | spikes and pillars |
+| Blightroot Hollow | Rot Queen | Rot Crawler | rings of rot to a beat |
+| Abyss Citadel | Void Reaver | Void Stalker | comes up under the hero, again and again |
+
+| Stage | Boss | Main attack |
+| --- | --- | --- |
+| Sunlit Ruins | Oakheart | a line of roots, then roots around it |
+| Storm Marsh | Bog Hulk | slides along the floor on its belly |
+| Cinder Foundry | Cinder Smith | Furnace Breath |
+| Frostglass Caverns | Rimeclaw | freezes the far floor, then the near floor |
+| Thunderhead Skyway | Tempest Roc | drops out of the sky onto the lit floor |
+| Drowned Archive | Pagewyrm | bursts up from under the floor |
+| Moonlit Ruins | Gloam Shepherd | calls moonfire home from both ends, then sends it out |
+| Veil Spires | Rift Warden | drops a cage around the hero, then crushes it |
+| Blightroot Hollow | Sporeheart | rot blooms over the floor but for one clean patch |
+| Abyss Citadel | Abyss Sovereign | a cleave, a ring of pillars and a quake in turn |
 
 The Rift Marshal casts its spikes and pillars only while it walks, like the Bramble Tusk and the Forge Marshal: a telegraph never starts while it winds up a cut, flickers for a blink, arrives or swings.
 From the moment the ring starts charging until the last spike or pillar can no longer hurt, it stands still with its glowing blade raised back over its head, so its body tells the signature as well as the ring.

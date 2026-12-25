@@ -2,13 +2,15 @@ import { BOSS_ARENA } from "../../constants/bossFight";
 import { FH, FW, GROUND, RES } from "../../constants/stage";
 import { blendImage, glow, glowLine, hairline, place } from "../../engine/frame";
 import { cb, cg, cr, mix, rgb, WHITE } from "../../utils/color";
-import { clamp } from "../../utils/math";
+import { clamp, TAU } from "../../utils/math";
 import { stageLeft, stageRight } from "../adventure";
 import { game } from "../state";
 import { type BossFight, currentBossFight } from "./fight";
+import { windShare } from "./script";
 
 const BAR_EASE = 0.45;
 const SEAL_PULSE = 5;
+const GATHER = { motes: 10, rounds: 2.5, from: 38 } as const;
 
 function veil(f: BossFight): { color: number; alpha: number } {
   const shade = f.dark;
@@ -62,12 +64,28 @@ function drawSeals(f: BossFight): void {
   }
 }
 
+/** light drawn into the body while it winds up its script */
+function drawGathering(f: BossFight, k: number): void {
+  if (k <= 0) return;
+  const { light } = f.profile;
+  const [x, y] = f.at;
+  glow(x, y, 22 + 14 * k, light, 0.06 + 0.16 * k);
+  for (let i = 0; i < GATHER.motes; i++) {
+    const age = (k * GATHER.rounds + i / GATHER.motes) % 1;
+    const a = (i / GATHER.motes) * TAU + i;
+    const far = GATHER.from * (1 - age) + 6;
+    const tail = far + 5 * (1 - age);
+    hairline(x + Math.cos(a) * tail, y + Math.sin(a) * tail, x + Math.cos(a) * far, y + Math.sin(a) * far, light, age);
+  }
+}
+
 export function drawBossArenaFront(): void {
   const f = currentBossFight();
   if (!f) return;
   place();
   drawSeals(f);
   if (f.rage > 0.01 && f.boss && f.boss.hp > 0) glow(f.at[0], f.at[1], BOSS_ARENA.glow, f.profile.light, 0.2 * f.rage);
+  if (f.run) drawGathering(f, windShare(f.run));
   const share = barShare(f);
   if (share > 0) drawBars(share);
 }

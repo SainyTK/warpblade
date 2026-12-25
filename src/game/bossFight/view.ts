@@ -1,5 +1,6 @@
 import { BOSS_PHASES, BOSS_POISE, ENRAGE_AFTER } from "../../constants/bossFight";
 import type { BossBar, BossCard } from "../../types/bossFight";
+import type { CalloutWord } from "../../types/callout";
 import type { Enemy } from "../../types/enemy";
 import { isReeling } from "../enemies/reel";
 import { bossUntouchable, currentBossFight } from "./fight";
@@ -35,4 +36,11 @@ export function bossStagger(e: Enemy): { age: number; left: number } | null {
   const { broken, shown } = f.poise;
   if (broken <= 0 && shown <= 0) return null;
   return { age: BOSS_POISE.shown - shown, left: Math.max(shown, Math.min(broken, e.stun)) };
+}
+
+export function bossOpen(e: Enemy): CalloutWord | null {
+  const f = currentBossFight();
+  if (!f || f.boss !== e || !f.opening) return null;
+  const { left, total } = f.opening;
+  return { word: "OPEN", ink: f.profile.light, age: total - left, left };
 }

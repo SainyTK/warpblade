@@ -17,12 +17,13 @@ import { boxHit, heroBox } from "../world";
 import { enemyBox } from "./enemy";
 import { turnToHero } from "./facing";
 
+const HOVER = { height: 98, sway: 8, keep: 56 } as const;
 const ORB_SPEED = 115;
 const MAX_SUMMONS = 4;
 export const WARDEN_ENRAGE = BOSS_PHASES.second;
 const RING = { orbs: 10, speed: 72, windup: 0.85, again: 0.4, hold: 0.6 } as const;
 
-export function fireVolley(e: Enemy): void {
+function fireVolley(e: Enemy): void {
   const n = e.phase === 2 ? 5 : 3;
   const base = Math.atan2(hero.y - 16 - e.y, hero.x - e.x);
   for (let i = 0; i < n; i++) {
@@ -78,8 +79,8 @@ export function updateWarden(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
   if (e.state === "drift") {
     turnToHero(e, dt);
-    const tx = clampStageX(hero.x - e.side * 80, 30);
-    const ty = 54 + Math.sin(game.t * 1.3 + e.seed) * 10;
+    const tx = clampStageX(hero.x - e.side * HOVER.keep, 30);
+    const ty = HOVER.height + Math.sin(game.t * 1.3 + e.seed) * HOVER.sway;
     e.vx = approach(e.vx, clamp((tx - e.x) * 1.2, -60, 60), 150 * dt);
     e.vy = approach(e.vy, clamp((ty - e.y) * 1.2, -40, 40), 150 * dt);
     if (e.cd <= 0 && hero.state !== "dead") {

@@ -25,7 +25,6 @@ export const skyway: StageDef = {
     base: "skyguard",
     light: 0xffe066,
     power: 1,
-    moves: ["pillars", "call"],
     adds: ["galehawk", "sparkjelly"],
   },
   twist: { name: "Storm Front", text: "Foes move and strike faster.", foePace: 1.15 },
