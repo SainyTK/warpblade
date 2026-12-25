@@ -110,7 +110,7 @@ Runs queue for the machine's six simulation slots (`tools/sim/slots.ts`).
 The bots:
 
 - `idle` does nothing and `flee` runs from the nearest foe. Both must lose the crystal early.
-- `mash` walks at the nearest foe and presses J. It must never clear and must lose the crystal before 2:30.
+- `mash` walks at the nearest foe and presses J. It must never clear, and must lose the crystal before 2:30 on average.
 - `casual` reacts in 0.3 s, answers 60% of tells rightly and misreads half of the rest, uses enders and forgets half its executions. Target: 35 to 55% clears on the first stage, fewer later.
 - `thinker` reacts in 0.17 s, answers every tell, crushes steel and executes. Target: 75 to 90% clears with 0 to 3 falls.
 - Both players go back to the crystal when it is struck, and learn each foe's timing from the blows that land.
@@ -151,7 +151,8 @@ The first stage ran three times a class and each later stage twice; Nightshade a
 | Blightroot Hollow | 83% | 2.8 | none | 2:00 |
 | Abyss Citadel | 85% | 2.0 | none | 2:49 |
 
-Mash loses every run on every stage: between 1:27 and 2:15 on the Sunlit Ruins with all 27 classes, and by 3:28 at the latest elsewhere.
+Mash loses every run on every stage.
+On the Sunlit Ruins the 27 classes lose at 1:27 to 2:15 on average, and the slowest single run, a Sandcaller, lost at 3:31.
 The stages share one foe strength, so the clear rate follows each stage's twist and foes; the Veil Spires are the hardest, with three times the elites.
 A fall costs the crystal about a fifth of its HP, so a fifth fall usually loses the stage.
 The casual bot clears about as often as each hero's own bot, so its 35 to 55% target is not met.

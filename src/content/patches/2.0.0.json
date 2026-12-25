@@ -391,7 +391,7 @@
           "name": "Steel",
           "tag": "new",
           "summary": "Quick blows alone no longer hold a foe.",
-          "context": "In 1.0 a script that walked at the nearest foe and pressed Attack had 34 kills and all of its HP after 17 seconds. Played that way, every class now loses the first stage before 2:20.",
+          "context": "In 1.0 a script that walked at the nearest foe and pressed Attack had 34 kills and all of its HP after 17 seconds. Played that way, every class now loses the first stage, most often within two minutes.",
           "changes": [
             {
               "kind": "note",
