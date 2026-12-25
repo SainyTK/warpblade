@@ -1,4 +1,4 @@
-import { ascended, own, refuseCore, tech } from "../../../combat";
+import { ascended, heal, own, refuseCore, tech } from "../../../combat";
 import { game, hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { GaugeView } from "../../../types/moves";
@@ -10,6 +10,7 @@ const RETURN_EVERY = 7;
 const HIDE_SECONDS = 2;
 const LONG_HIDE_SECONDS = 4;
 const SHORT_HIDE = 1;
+const ASSASSIN_HEAL = 0.045;
 const BLIND_REACH = 64;
 const SEEN_ALPHA = 1;
 const HIDDEN_ALPHA = 0.32;
@@ -74,6 +75,7 @@ export function reveal(): void {
 
 export function killedFromHiding(): void {
   giveVeil();
+  heal(ASSASSIN_HEAL);
   if (ascended("ve_nightfall")) {
     hide(SHORT_HIDE);
   }

@@ -3,6 +3,7 @@ import {
   downHeld,
   evade,
   formRamp,
+  heal,
   heldAhead,
   own,
   pressHeavy,
@@ -43,6 +44,7 @@ const SLIDE_ROUNDS = 2;
 const LONG_SLIDE = 3;
 const DISARM = { after: 0.2, reach: 220 } as const;
 const NEAR_KILL = 70;
+const PISTOL_HEAL = 0.015;
 
 function pressCore(): boolean {
   if (roundsLeft() < 1) {
@@ -101,6 +103,9 @@ function bounceOn(hit: Landed): void {
 
 function felled(hit: Landed): void {
   loadRounds(tech("ca_de_dead") > 0 ? 2 : 1);
+  if (hit.move === "pistol") {
+    heal(PISTOL_HEAL);
+  }
   if (tech("ca_de_dead") > 1) {
     for (const e of game.enemies) {
       if (e !== hit.foe && Math.abs(e.x - hit.foe.x) < NEAR_KILL) {

@@ -32,7 +32,7 @@ export const VESPER_FORMS: HeroForms = {
         burst: "Total Eclipse, with both blades joined to its end.",
       },
       look: { ramp: RAMPS.dawn, accent: "#ffe08a" },
-      stats: { hp: 1.15, attack: 1.2, speed: 1.05 },
+      stats: { hp: 1.2, attack: 1.2, speed: 1.05 },
     },
     {
       id: "nightshade",

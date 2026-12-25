@@ -1,4 +1,4 @@
-import { ascended, breakFoe, formRamp, isBroken, own, tech } from "../../../combat";
+import { ascended, breakFoe, formRamp, heal, isBroken, own, tech } from "../../../combat";
 import { enemyBox, enemyCenter, enemyHalfWidth } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
@@ -22,6 +22,7 @@ const RING_EVERY = 0.18;
 const POINTS_TO_BREAK = 3;
 const QUICK_POINTS = 2;
 const UTTER_BREAK = 99;
+const POINT_HEAL = 0.04;
 const PIP_GAP = 7;
 const PIP_ABOVE = 9;
 
@@ -80,6 +81,7 @@ export function score(): void {
   }
   const s = state();
   s.points++;
+  heal(POINT_HEAL);
   sfx.chime(4 + s.points);
   const needed = tech("ce_c_point") > 1 ? QUICK_POINTS : POINTS_TO_BREAK;
   if (s.points >= needed) {

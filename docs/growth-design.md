@@ -245,7 +245,7 @@ Each stage has one twist (`StageDef.twist`) that changes one rule for the whole 
 
 | Stage | Twist | Rule |
 | --- | --- | --- |
-| Sunlit Ruins | Kind Sun | foes hit x0.6 |
+| Sunlit Ruins | Kind Sun | foes hit x0.8 |
 | Storm Marsh | Swarming Fen | x1.3 foes a second |
 | Cinder Foundry | Hot Forge | foes HP x0.8, damage x1.2 |
 | Frostglass Caverns | Hard Ice | foes HP x1.25, damage x0.85 |

@@ -1,4 +1,14 @@
-import { ascended, evade, pressHeavy, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
+import {
+  ascended,
+  evade,
+  heal,
+  pressHeavy,
+  pressLight,
+  type StringSpec,
+  spendBurst,
+  start,
+  tech,
+} from "../../../combat";
 import { hero, progress } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
@@ -111,7 +121,7 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 function landed(hit: Landed): void {
   landedShared(hit);
   if (hit.kind === "light" && wrathHeld() > 0 && tech("al_ob_hunger") > 0) {
-    hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * HUNGER.heal);
+    heal(HUNGER.heal);
   }
   if (hit.kind === "execute" && hit.spec.weight === "crush" && tech("al_ob_ember") > 1) {
     gainWrath(WRATH.full);

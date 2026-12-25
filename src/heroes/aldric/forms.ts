@@ -48,7 +48,7 @@ export const ALDRIC_FORMS: HeroForms = {
         burst: "Black Verdict: Wrath stays full for eight seconds.",
       },
       look: { ramp: RAMPS.blood, accent: "#ff6a4a" },
-      stats: { hp: 1.2, attack: 1.18, speed: 1 },
+      stats: { hp: 1.05, attack: 1.05, speed: 1 },
     },
   ],
   techniques: ALDRIC_TECHNIQUES,

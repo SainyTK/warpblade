@@ -22,6 +22,7 @@ const STEP_WINDOW = 0.3;
 const fed = new WeakSet<MoveRun>();
 const SHADOW_HALO = 0.5;
 const FULL_HALO = 100;
+const ECLIPSE_TAKES = 0.4;
 
 function pressCore(): boolean {
   if (shadowOut()) {
@@ -84,7 +85,7 @@ function landed(hit: Landed): void {
 function meets(blow: FoeBlow): BlowAnswer {
   const run = hero.run;
   if (blow.red || run?.id !== "evade" || run.t > STEP_WINDOW) {
-    return null;
+    return inEclipse() ? { kind: "soak", share: ECLIPSE_TAKES } : null;
   }
   if (tech("ve_ed_step") > 1) {
     own<DancerState>().halo = FULL_HALO - 1;

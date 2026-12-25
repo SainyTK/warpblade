@@ -1,5 +1,4 @@
-import { tech } from "../../../combat";
-import { hero, progress } from "../../../game/state";
+import { heal, tech } from "../../../combat";
 import type { HitSpec, Landed, MoveRun } from "../../../types/moves";
 
 const THIRD_BEHIND = 0.7;
@@ -24,6 +23,6 @@ export function shapeShared(spec: HitSpec, run: MoveRun | null): HitSpec {
 
 export function landedShared(hit: Landed): void {
   if (hit.kind === "execute" && hit.spec.weight === "crush" && tech("al_rites") > 0) {
-    hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * RITES_HEAL);
+    heal(RITES_HEAL);
   }
 }

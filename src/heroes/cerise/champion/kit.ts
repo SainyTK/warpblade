@@ -1,5 +1,5 @@
-import { ascended, breakFoe, deny, downHeld, giveBurst, spendBurst, start, tech } from "../../../combat";
-import { hero, progress } from "../../../game/state";
+import { ascended, breakFoe, deny, downHeld, giveBurst, heal, spendBurst, start, tech } from "../../../combat";
+import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { pressAirHeavy, swoopLands } from "../shared/air";
@@ -113,7 +113,7 @@ function landedOnRival(hit: Landed): void {
     breakFoe(hit.foe, 1);
   }
   if (hit.kind === "execute" && tech("ce_c_honor") > 0) {
-    hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * HONOUR_HEAL);
+    heal(HONOUR_HEAL);
   }
   if (hit.kind === "execute" && tech("ce_c_honor") > 1) {
     giveBurst(100);

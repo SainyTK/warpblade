@@ -1,6 +1,6 @@
-import { formRamp, giveBurst, own, tech } from "../../../combat";
+import { formRamp, giveBurst, heal, own, tech } from "../../../combat";
 import { crystalView, mendCrystalBy } from "../../../game/adventure";
-import { fxRng, game, hero, progress } from "../../../game/state";
+import { fxRng, game, hero } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
 import { vfx } from "../../../vfx";
 
@@ -112,7 +112,7 @@ export function tickHallow(dt: number): void {
   });
   if (heroHallowed() && hero.state !== "dead") {
     const rate = HALLOW.heal * (tech("al_lw_mercy") > 0 ? 2 : 1);
-    hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * rate * dt);
+    heal(rate * dt);
     if (tech("al_lw_halo") > 0) {
       giveBurst(HALLOW.burst * dt);
     }

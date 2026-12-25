@@ -1,7 +1,7 @@
 import { EXECUTE } from "../constants/duel";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { feat } from "../game/feat";
-import { game, hero, progress } from "../game/state";
+import { game, hero } from "../game/state";
 import { shake } from "../game/world";
 import { sfx } from "../services/audio";
 import type { Enemy } from "../types/enemy";
@@ -9,7 +9,7 @@ import type { MoveRun } from "../types/moves";
 import { vfx } from "../vfx";
 import { isBroken, spendBroken } from "./duel";
 import { form } from "./form";
-import { giveBurst } from "./meters";
+import { giveBurst, heal } from "./meters";
 import { start } from "./run";
 import { strikeAround, strikeFoe } from "./strike";
 
@@ -74,7 +74,7 @@ export function finishExecution(run: MoveRun): void {
       but: new Set([foe]),
     },
   );
-  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * EXECUTE.heal);
+  heal(EXECUTE.heal);
   giveBurst(EXECUTE.burst);
   vfx({ kind: "book", book: "cross", x: cx, y: cy, ramp, size: big ? 120 : 84, life: 0.3, face: hero.face });
   vfx({ kind: "ring", x: cx, y: cy, ramp, radius: EXECUTE.shock * 1.3, life: 0.4, bend: 1 });

@@ -14,6 +14,10 @@ export function giveBurst(amount: number): void {
   hero.burst = clamp(hero.burst + amount, 0, BURST.full);
 }
 
+export function heal(share: number): void {
+  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * share);
+}
+
 export const burstReady = (): boolean => hero.burst >= BURST.full;
 
 export function spendBurst(): boolean {

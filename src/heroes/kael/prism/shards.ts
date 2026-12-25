@@ -1,6 +1,6 @@
-import { ascended, formRamp, giveBurst, own, strikeAround, strikeFoe, tech } from "../../../combat";
+import { ascended, formRamp, giveBurst, heal, own, strikeAround, strikeFoe, tech } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
-import { game, hero, progress } from "../../../game/state";
+import { game } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { SpriteView } from "../../../types/stageView";
@@ -92,7 +92,7 @@ export function shatter(e: Enemy, power = 1): void {
     giveBurst(HEART.burst);
   }
   if (tech("k_prism_heart") > 1) {
-    hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * HEART.heal);
+    heal(HEART.heal);
   }
 }
 

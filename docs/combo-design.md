@@ -86,8 +86,7 @@ A hero's attack grows by 1.085 a level, rank multiplies damage by up to 1.6, and
 A foe's HP is its role's hits times `FOE_HIT` (9) times that at the level it spawns, so a fighter takes about a string and an ender all run.
 Foe blows deal 2.5 times their old values (`FOE_BAND.damage`), growing 3.4% a level against the hero's 2.2% HP a level.
 No single blow takes more than 30% of the hero's HP (`HEAVIEST_BLOW`), so a few answered tells decide a fall and no one hit does.
-Each stage along the order adds 4.5% foe HP and damage, 2% pace and 4% crowd (`STAGE_TIER`), so the Abyss Citadel's foes are 40% tougher than the Sunlit Ruins' before its twist.
-The twists set the rest: the Kind Sun softens blows to 0.8, the Torn Veil adds a few elites with less HP, the Hot Forge hits 1.1 times as hard with 0.8 HP, the Rot Bloom drops fewer hearts, the Gilded Pages bring four times the elites, and the Black Sun runs 1.45 times as fast and hits 1.15 times as hard.
+Every stage plays at the Sunlit Ruins' foe strength, and only its twist sets it apart (the table is in `docs/growth-design.md`).
 A mini boss is built for a 35 to 50 s fight and a boss for 50 to 80 s (`TIME_TO_KILL`, `FIGHT_PACE`).
 The thinker measured 35 to 49 s for mini bosses and 56 s for bosses.
 

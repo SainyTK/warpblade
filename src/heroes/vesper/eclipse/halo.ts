@@ -1,4 +1,4 @@
-import { ascended, own, tech } from "../../../combat";
+import { ascended, heal, own, tech } from "../../../combat";
 import { game, hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { SpriteView } from "../../../types/stageView";
@@ -9,6 +9,7 @@ const FULL = 100;
 const PER_BLOW = 8;
 const PER_TURN = 14;
 const DRAIN = 14;
+const ECLIPSE_HEAL = 0.1;
 const ECLIPSE_SECONDS = 6;
 const LONG_ECLIPSE_SECONDS = 8;
 const TOTALITY_GRACE = 0.6;
@@ -28,6 +29,7 @@ export const inEclipse = (): boolean => own<HaloState>().eclipse > 0;
 export function enterEclipse(): void {
   const state = own<HaloState>();
   state.halo = 0;
+  heal(ECLIPSE_HEAL);
   state.eclipse = tech("ve_ed_sun") > 0 ? LONG_ECLIPSE_SECONDS : ECLIPSE_SECONDS;
   vfx({ kind: "ring", x: hero.x, y: hero.y - UP, ramp: RAMPS.dawn, radius: 46, life: 0.32, bend: 0.6 });
   vfx({ kind: "book", book: "orb", x: hero.x, y: hero.y - UP, ramp: RAMPS.dusk, size: 52, life: 0.3, layer: "back" });
