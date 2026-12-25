@@ -20,7 +20,7 @@ import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
 import { drawAmbientLight, drawMist, drawWeather, sceneFlash } from "./drawAmbience";
 import { drawCallouts } from "./drawCallouts";
 import { drawCoins } from "./drawCoins";
-import { crystalBodyBox, drawCrystalThroughFoes, drawCrystalWard } from "./drawCrystal";
+import { crystalBodyBox, drawCrystalThroughFoes, drawCrystalWard, drawSurgePrompt } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
 import { drawNumbers } from "./drawNumbers";
 import { drawReels } from "./drawReels";
@@ -101,6 +101,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawNumbers();
   if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
   drawCallouts();
+  if (crystal) drawSurgePrompt(crystal, game.t);
   if (!arena) eachHero(drawReviveCountdown);
   drawDrillOver(cameraX);
   eachHero(() => shownKit().drawOver?.());

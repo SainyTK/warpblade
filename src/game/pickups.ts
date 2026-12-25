@@ -2,11 +2,13 @@ import { PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { sfx } from "../services/audio";
 import { PK } from "../types/particle";
+import { home } from "./coins";
 import { coop } from "./coopHooks";
 import { game, hero, particles, progress } from "./state";
 import { spriteTouchesHero } from "./world";
 
-const HOMING_DELAY = 0.35;
+const HOMING_DELAY = 0.3;
+const MOTE_PULL = { pullStart: 60, pullAccel: 820, pullSpeed: 600, steer: 14 } as const;
 const RESTORE = { mp: 7, hp: 8 } as const;
 const HOMED_REACH = 8;
 
@@ -22,17 +24,11 @@ export function updatePickups(dt: number): void {
     if (o.t < HOMING_DELAY) {
       o.vx -= o.vx * 3 * dt;
       o.vy -= o.vy * 3 * dt;
+      o.x += o.vx * dt;
+      o.y += o.vy * dt;
     } else {
-      o.vx += (dx / d) * 1100 * dt;
-      o.vy += (dy / d) * 1100 * dt;
-      const sp = Math.hypot(o.vx, o.vy);
-      if (sp > 260) {
-        o.vx *= 260 / sp;
-        o.vy *= 260 / sp;
-      }
+      home(o, dx, dy, d, dt, MOTE_PULL);
     }
-    o.x += o.vx * dt;
-    o.y += o.vy * dt;
     const touched = spriteTouchesHero(o.x + MOTE_DRAW_SHIFT, o.y + MOTE_DRAW_SHIFT, MOTE_PIXELS);
     if ((touched || d < HOMED_REACH) && hero.state !== "dead") {
       o.done = true;

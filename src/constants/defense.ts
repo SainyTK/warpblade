@@ -28,15 +28,15 @@ export const FOES_PER_HUNDREDTH: Anchors = [
 ];
 
 export const ALIVE_CAP_BY_SHARE: Anchors = [
-  [0, 12],
-  [0.45, 20],
+  [0, 15],
+  [0.45, 21],
   [1, 28],
 ];
 
 export const THIN_FIELD_BY_SHARE: Anchors = [
-  [0, 9],
-  [0.2, 12],
-  [0.45, 14],
+  [0, 11],
+  [0.2, 13],
+  [0.45, 15],
   [1, 18],
 ];
 
@@ -140,6 +140,7 @@ export const CRYSTAL = {
   hp: 233,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.15,
+  strikeMost: 5,
   siegeReach: 60,
   shotReach: 90,
   siegeFoes: 3,

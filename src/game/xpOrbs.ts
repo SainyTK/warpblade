@@ -5,7 +5,7 @@ import { sfx } from "../services/audio";
 import type { XpOrb } from "../types/game";
 import { PK } from "../types/particle";
 import { waveScale } from "../utils/progression";
-import { fall, home } from "./coins";
+import { fall, home, pulled } from "./coins";
 import { coop } from "./coopHooks";
 import { earnXp } from "./progress";
 import { game, hero, particles, rng } from "./state";
@@ -46,7 +46,7 @@ export function updateXpOrbs(dt: number): void {
     const dx = hero.x - o.x;
     const dy = hero.y - 18 - o.y;
     const d = Math.hypot(dx, dy) || 1;
-    if (o.t >= M.pull && hero.state !== "dead") home(o, dx, dy, d, dt, M);
+    if (pulled(o, d, M) && hero.state !== "dead") home(o, dx, dy, d, dt, M);
     else fall(o, dt, M);
     const touched = spriteTouchesHero(o.x, o.y - LYING_PICKUP_LIFT, XP_ORB_PIXELS);
     if ((!touched && d > M.reach) || hero.state === "dead") continue;

@@ -30,11 +30,15 @@ export function dropCoins(e: Enemy, x: number, y: number): void {
     game.coinDrops.push({ x, y, vx: rng.range(-60, 60), vy: rng.range(-170, -90), t: 0, rest: false });
 }
 
-/** what falls, bounces and flies to Kael: coins and experience orbs */
-type Loose = Pick<Coin, "x" | "y" | "vx" | "vy" | "rest">;
-type Motion = Readonly<Record<"gravity" | "bounce" | "pullAccel" | "pullSpeed", number>>;
+type Loose = Pick<Coin, "x" | "y" | "vx" | "vy" | "rest" | "t">;
+type Flying = Pick<Coin, "x" | "y" | "vx" | "vy"> & Partial<Pick<Coin, "rest">>;
+type FallMotion = Readonly<Record<"gravity" | "bounce", number>>;
+type PullMotion = Readonly<Record<"near" | "nearPull" | "pull", number>>;
+type HomeMotion = Readonly<Record<"pullStart" | "pullAccel" | "pullSpeed" | "steer", number>>;
 
-export function fall(c: Loose, dt: number, m: Motion = M): void {
+export const pulled = (c: Loose, d: number, m: PullMotion): boolean => c.t >= (d <= m.near ? m.nearPull : m.pull);
+
+export function fall(c: Loose, dt: number, m: FallMotion = M): void {
   if (c.rest) return;
   c.vy += m.gravity * dt;
   c.x = clampStageX(c.x + c.vx * dt, 4);
@@ -48,30 +52,30 @@ export function fall(c: Loose, dt: number, m: Motion = M): void {
   }
 }
 
-export function home(c: Loose, dx: number, dy: number, d: number, dt: number, m: Motion = M): void {
+export function home(c: Flying, dx: number, dy: number, d: number, dt: number, m: HomeMotion = M): void {
   c.rest = false;
-  c.vx += (dx / d) * m.pullAccel * dt;
-  c.vy += (dy / d) * m.pullAccel * dt;
-  const sp = Math.hypot(c.vx, c.vy);
-  if (sp > m.pullSpeed) {
-    c.vx *= m.pullSpeed / sp;
-    c.vy *= m.pullSpeed / sp;
-  }
-  c.x += c.vx * dt;
-  c.y += c.vy * dt;
+  const along = Math.max(0, (c.vx * dx + c.vy * dy) / d);
+  const speed = Math.min(m.pullSpeed, Math.max(m.pullStart, along) + m.pullAccel * dt);
+  const turn = 1 - Math.exp(-m.steer * dt);
+  c.vx += ((dx / d) * speed - c.vx) * turn;
+  c.vy += ((dy / d) * speed - c.vy) * turn;
+  const step = Math.min(1, d / Math.max(1, Math.hypot(c.vx, c.vy) * dt));
+  c.x += c.vx * dt * step;
+  c.y += c.vy * dt * step;
 }
 
 /** coins fall and bounce, Kael picks them up by touch, and after a moment the rest fly to him */
 export function updateCoins(dt: number): void {
   const room = coop();
+  const magnet = hasGear("lodestone");
   for (const c of game.coinDrops) {
     room?.nearest(c.x, c.y);
-    const pull = hasGear("lodestone") ? M.magnetPull : M.pull;
     c.t += dt;
     const dx = hero.x - c.x;
     const dy = hero.y - 18 - c.y;
     const d = Math.hypot(dx, dy) || 1;
-    if (c.t >= pull && hero.state !== "dead") home(c, dx, dy, d, dt);
+    const drawn = magnet ? c.t >= M.magnetPull : pulled(c, d, M);
+    if (drawn && hero.state !== "dead") home(c, dx, dy, d, dt);
     else fall(c, dt);
     const touched = spriteTouchesHero(c.x, c.y - LYING_PICKUP_LIFT, COIN_TURNS[0]);
     if ((!touched && d > M.reach) || hero.state === "dead") continue;

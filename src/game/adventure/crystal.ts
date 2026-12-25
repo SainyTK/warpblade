@@ -122,7 +122,7 @@ export function strikeCrystal(amount: number): boolean {
     crystal.glanceSide = side;
     return true;
   }
-  damageCrystal(amount * CRYSTAL.strikeShare, side);
+  damageCrystal(Math.min(CRYSTAL.strikeMost, amount * CRYSTAL.strikeShare), side);
   return true;
 }
 

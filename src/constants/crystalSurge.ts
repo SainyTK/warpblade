@@ -1,6 +1,6 @@
 export const SURGE = {
-  perKill: 0.013,
-  perElite: 0.05,
+  perKill: 0.0035,
+  perElite: 0.015,
   reach: 28,
   mendShare: 0.15,
   front: { reach: 230, life: 0.55 },

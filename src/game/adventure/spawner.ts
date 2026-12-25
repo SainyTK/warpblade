@@ -75,7 +75,9 @@ function chooseSides(run: Defense, front: Front): DefenseSide[] {
   const opening = OPENING_WAVES[run.fronts.waves++];
   if (opening?.every((side) => front.sides.includes(side))) return [...opening];
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
-  return run.random.shuffle([...front.sides]).slice(0, front.openAtOnce);
+  const fresh = front.sides.filter((side) => !run.fronts.silenced.has(side));
+  const from = fresh.length >= front.openAtOnce ? fresh : front.sides;
+  return run.random.shuffle([...from]).slice(0, front.openAtOnce);
 }
 
 const nextAt = (run: Defense, share: number | undefined): number =>
