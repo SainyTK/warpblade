@@ -73,4 +73,4 @@ export const TIER_STORM = [
   { crescents: 2, spouts: 1, storm: 2.5, reach: 56 },
   { crescents: 3, spouts: 2, storm: 4, reach: 84 },
 ] as const;
-export const TIER_SHARE = { crescent: 0.3, spout: 0.25, storm: 0.6 };
+export const TIER_SHARE = { crescent: 0.3, spout: 0.25, storm: 0.5 };

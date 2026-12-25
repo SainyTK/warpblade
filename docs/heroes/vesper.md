@@ -86,7 +86,7 @@ Her drill skills are in `docs/skills/vesper.md`, "Drill set".
 - Warp strike: the shared throw with her own long blade and a dusk cross as she lands; the enhanced parry window is 0.26 s.
 - Spells (`game/drill/spells.ts`): Falling Moon (a moon on the nearest foe ahead that throws it up), Dusk Gale (a travelling gust that lays gale stacks, pushes and staggers) and Dusk Thread (a quick thread to the nearest foe ahead that marks it to take 15% more and draws it in).
   An infused cut applies the spell's status and leaves a 0.3 AD night echo on the foe.
-- Charged tiers (`constants/drill/tiers.ts`, `game/drill/release.ts`): Dusk Waltz I throws a pair of crossing dusk waves ahead, II strikes both sides and sends waves both ways, III sends her afterimage dancing through the foes ahead with two cuts each, and IV dances three cuts through every foe around and sends waves both ways.
+- Charged tiers (`constants/drill/tiers.ts`, `game/drill/release.ts`): Dusk Waltz I throws a pair of crossing dusk waves ahead, II strikes both sides and sends waves both ways, III strikes both sides and sends her afterimage dancing through every foe around with two cuts each, and IV dances three cuts through every foe around and sends waves both ways.
   The cut-in is her generated portrait in a violet panel with drifting crescents (`ui/cutIn.ts`).
 
 ## Numbers

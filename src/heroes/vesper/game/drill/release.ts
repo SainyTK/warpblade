@@ -5,7 +5,7 @@ import { TIER_EFFECT } from "../../constants/drill/statuses";
 import { DUSK_RAMP, NIGHT_RAMP } from "../../look/colors";
 import { createDuskWave } from "../effects/duskWave";
 import { dance } from "./dance";
-import { foesAhead, foesNear } from "./strike";
+import { foesNear } from "./strike";
 
 const WAVE = { speed: 260, life: 0.6, spread: 12 } as const;
 
@@ -35,8 +35,7 @@ export function releaseWaltz({ tier, x, y, face }: SkillCast, power: number): vo
     }
     return;
   }
-  const foes = tier.level === 3 ? foesAhead(x, y, face, tier.reach, tier.height) : foesNear(x, height, tier.reach);
-  dance(foes.slice(0, 8), tier.level - 1, blow * TIER_EFFECT.danceShare, "ultimate");
+  dance(foesNear(x, height, tier.reach).slice(0, 8), tier.level - 1, blow * TIER_EFFECT.danceShare, "ultimate");
   if (tier.level === 4) {
     crossingWaves(x, height, face, blow * TIER_EFFECT.waveShare);
     crossingWaves(x, height, -face, blow * TIER_EFFECT.waveShare);

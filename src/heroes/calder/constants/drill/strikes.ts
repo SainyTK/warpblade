@@ -45,7 +45,7 @@ export const CALDER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 20,
     step: 9,
     next: null,
-    damage: 2,
+    damage: 2.2,
     finisher: true,
     behind: {
       reach: 34,

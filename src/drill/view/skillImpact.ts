@@ -1,6 +1,6 @@
 import { H, W } from "../../constants/stage";
 import { ellipseRing, fleck, glow, glowLine, hairline, place, polygon } from "../../engine/frame";
-import type { DrillProfile, SkillCast } from "../../types/drill";
+import type { DrillProfile, DrillTier, DrillTierLook, SkillCast } from "../../types/drill";
 import { clamp, ease, smooth, TAU } from "../../utils/math";
 import { drawTierArt } from "./effectArt";
 
@@ -165,11 +165,21 @@ export function drawSkillArtBehind(profile: DrillProfile, cast: SkillCast | null
   if (cast && time) drawTierArt(profile, cast, time.u, time.fade);
 }
 
+const LOOKS: Readonly<Record<DrillTierLook, (reach: number, color: number, u: number, fade: number) => void>> = {
+  crescent,
+  spires,
+  rift,
+  nova,
+};
+
+const drawLook = ({ look, reach, color }: DrillTier, u: number, fade: number): void =>
+  LOOKS[look](reach, color, u, fade);
+
 export function drawSkillImpact(profile: DrillProfile, cast: SkillCast | null): void {
   if (!cast) return;
   const { x, y, face, age, tier } = cast;
   place(x, y, face < 0);
-  const { intro, reach, color } = tier;
+  const { intro, color } = tier;
   const time = strikeTime(cast);
   if (!time) {
     const pulse = smooth(0, intro * 0.54, age);
@@ -184,19 +194,10 @@ export function drawSkillImpact(profile: DrillProfile, cast: SkillCast | null): 
       place();
       return;
     }
-    switch (tier.look) {
-      case "crescent":
-        crescent(reach, color, u, fade);
-        break;
-      case "spires":
-        spires(reach, color, u, fade);
-        break;
-      case "rift":
-        rift(reach, color, u, fade);
-        break;
-      case "nova":
-        nova(reach, color, u, fade);
-        break;
+    drawLook(tier, u, fade);
+    if (tier.around && tier.look !== "nova") {
+      place(x, y, face > 0);
+      drawLook(tier, u, fade);
     }
   }
   place();

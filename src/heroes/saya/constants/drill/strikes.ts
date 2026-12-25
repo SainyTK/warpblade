@@ -42,7 +42,7 @@ export const SAYA_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     height: 14,
     step: 7,
     next: "second",
-    damage: 1,
+    damage: 1.1,
     finisher: false,
     poses: { ready: SAYA_POSES.coil, load: at(drawCut, 4), cut: DRAW_LUNGE, finish: at(drawCut, 9), settle: 0.6 },
     arc: { ...INK, cx: 2, cy: -17, sy: 0.2, rot: 0.04, a0: -2.2, a1: 0.5, W: 9, sweep: 0.03, trail: 0.16 },
@@ -62,11 +62,11 @@ export const SAYA_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
   third: {
     hit: 0.12,
     duration: 0.4,
-    reach: 32,
+    reach: 36,
     height: 16,
     step: 10,
     next: null,
-    damage: 1.3,
+    damage: 1.6,
     finisher: true,
     behind: {
       reach: 36,
