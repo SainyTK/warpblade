@@ -91,7 +91,12 @@ function misread(mind: Mind, pad: Pad, threat: Seen): boolean {
 
 function answerThreat(habits: Habits, mind: Mind, pad: Pad, seen: readonly Seen[], face: number): boolean {
   const threat = seen.find(
-    (s) => s.foe.duel.tell && s.foe.duel.tellFor > habits.reaction && s.gap < THREAT && s.foe.duel.broken <= 0,
+    (s) =>
+      s.foe.duel.tell &&
+      !s.foe.fodder &&
+      s.foe.duel.tellFor > habits.reaction &&
+      s.gap < THREAT &&
+      s.foe.duel.broken <= 0,
   );
   if (!threat) {
     return false;
