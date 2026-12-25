@@ -154,6 +154,6 @@ export const PRISM_KNIGHT: HeroKit = {
     value: own<PrismState>().ward,
     max: WARD.full,
     lit: warding(),
-    mark: WARD.least,
+    marks: [WARD.least],
   }),
 };

@@ -17,8 +17,7 @@ export function updateChestNotice(): void {
   }
   if (chest.at === shownAt) return;
   shownAt = chest.at;
-  const evolved = chest.rewards.some((r) => r.type === "evolve");
-  const title = evolved ? "Evolution" : chest.rewards.length > 1 ? `Chest: ${chest.rewards.length} upgrades` : "Chest";
+  const title = chest.rewards.length > 1 ? `Chests: ${chest.rewards.length}` : "Chest";
   const list = el("ul", "chest-rewards");
   list.append(...chest.rewards.map(chestReward));
   notice.replaceChildren(el("h2", "chest-title", title), list);

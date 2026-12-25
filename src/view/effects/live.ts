@@ -9,6 +9,7 @@ export interface Live<C extends VfxCue = VfxCue> {
   seed: number;
   seq: number;
   started: boolean;
+  thin: boolean;
 }
 
 export type LiveOf<K extends VfxCue["kind"]> = Live<Extract<VfxCue, { kind: K }>>;
@@ -24,6 +25,7 @@ export function lifeOf(cue: VfxCue): number {
     case "ring":
       return cue.life ?? LIFE.ring;
     case "sparks":
+    case "trail":
       return 0;
     default:
       return cue.life;

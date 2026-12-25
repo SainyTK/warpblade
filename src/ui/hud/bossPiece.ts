@@ -37,7 +37,6 @@ export function updateBossPiece(): void {
       bar?.shielded,
       poiseShare,
       bar?.broken,
-      bar?.reeling,
       enraged,
     )
   )
@@ -55,7 +54,6 @@ export function updateBossPiece(): void {
   boss.classList.toggle("shielded", !!bar?.shielded);
   poise.hidden = !bar;
   poise.classList.toggle("broken", !!bar?.broken);
-  poise.classList.toggle("reeling", !!bar?.reeling);
   poiseFill.style.width = `${poiseShare * 100}%`;
   enrage.textContent = enraged;
   marks.replaceChildren(

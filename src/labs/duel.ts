@@ -1,5 +1,5 @@
 import "../heroes";
-import { kit, rankStep, resetForm } from "../combat";
+import { ascend, kit, rankStep, resetForm, takeForm } from "../combat";
 import { RANKS } from "../constants/duel";
 import { KEYMAP } from "../constants/input";
 import { MAX_FRAME, STEP } from "../constants/stage";
@@ -72,6 +72,8 @@ const lab = {
   },
   press,
   release,
+  takeForm,
+  ascend,
   game,
   hero,
   progress,

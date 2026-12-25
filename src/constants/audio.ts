@@ -1,6 +1,5 @@
 import type { ElementSounds, HitMaterial, MusicTrack, SoundId, SoundSpec } from "../types/audio";
-import type { ElementId, StageId } from "../types/campaign";
-import type { DrillSpellLook } from "../types/drill";
+import type { StageId } from "../types/campaign";
 import type { EnemyType } from "../types/enemy";
 
 export const AUDIO_DIR = `${import.meta.env.BASE_URL}audio`;
@@ -109,20 +108,6 @@ export const SPELL_SOUND: ElementSounds = {
   storm: "spellStorm",
   venom: "spellVenom",
   void: "spellVoid",
-};
-
-export const LOOK_ELEMENT: Record<DrillSpellLook, ElementId> = {
-  flame: "blaze",
-  shard: "frost",
-  spark: "storm",
-};
-
-export const RESONANCE_PITCH: Record<ElementId, number> = {
-  blaze: 0.9,
-  frost: 1.25,
-  storm: 1.1,
-  venom: 0.8,
-  void: 0.7,
 };
 
 export const MUSIC_FILES: Record<MusicTrack, string> = {

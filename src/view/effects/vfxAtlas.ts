@@ -15,6 +15,7 @@ export interface BookMeta {
 interface AtlasSheet {
   width: number;
   height: number;
+  steps: { edge: number; mid: number; light: number; core: number };
   books: Readonly<Record<VfxBook, BookMeta>>;
 }
 

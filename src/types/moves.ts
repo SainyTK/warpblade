@@ -149,7 +149,7 @@ export type BlowAnswer =
 
 export type GaugeView =
   | { kind: "pips"; label: string; value: number; max: number; lit?: boolean; hot?: number }
-  | { kind: "bar"; label: string; value: number; max: number; lit?: boolean; mark?: number }
+  | { kind: "bar"; label: string; value: number; max: number; lit?: boolean; marks?: readonly number[] }
   | { kind: "balance"; label: string; value: number; max: number; lit?: boolean };
 
 /** a class's look in effects */

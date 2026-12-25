@@ -1,8 +1,8 @@
+import { ATTACK, BURST, coreArt, DODGE, HEAVY, JUMP, SKILL } from "../../../constants/buttonArt";
 import type { Color } from "../../../types/color";
 import type { SpriteImage } from "../../../types/sprite";
 import type { IconArt, TouchButtonAction } from "../../../types/touch";
 import { iconFrom } from "./iconArt";
-import { ATTACK, BURST, coreArt, DODGE, HEAVY, JUMP, SKILL } from "./sharedArt";
 
 export { stickIcon } from "./stickIcons";
 

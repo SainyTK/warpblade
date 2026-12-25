@@ -33,13 +33,12 @@
             </div>
             <div class="vitals">
               <div class="vital hp" id="hpBar"><i class="trail" id="hpTrail"></i><i class="fill" id="hpFill"></i><b id="hpText"></b></div>
-              <div class="vital mp" id="mpBar"><i class="fill" id="mpFill"></i></div>
-              <div class="dash-pips" id="dashPips"></div>
+              <div class="vital energy" id="energyBar"><i class="fill" id="energyFill"></i></div>
+              <div class="vital-row"><div class="evade-pips" id="evadePips" aria-label="Evades"></div><div class="gauge" id="gauge" role="meter"></div></div>
             </div>
-            <div class="flow" id="flow" data-tier="0"><small>FLOW</small><b id="flowMult"></b></div>
             <div class="xp"><i class="fill" id="xpFill"></i></div>
           </div>
-          <div class="build-strip" id="buildStrip" aria-label="Skills held" hidden></div>
+          <div class="build-strip" id="buildStrip" aria-label="Techniques held" hidden></div>
           <div class="chest-notice" id="chestNotice" role="status"></div>
         </div>
         <div class="hud-top" id="hudTop">
@@ -68,20 +67,14 @@
           <span class="tally" id="score"><img id="killIcon" class="kill-icon" alt="Foes defeated" width="16" height="16" /><span id="downCount">0</span></span>
           <span class="tally" id="wave" hidden></span>
         </div>
-        <div class="skill-bar" id="skillBar" role="group" aria-label="Skills">
-          <span class="skill-name" id="skillName" aria-live="polite"></span>
-          <div class="elements" id="hudTabs">
-            <span class="el slot warp" id="warpTab"></span>
-            <span class="ability-tabs" id="abilityTabs"></span>
-          </div>
-          <div class="slot ult" id="ultSlot"><span class="pips" id="ultPips"></span></div>
-        </div>
+        <div class="skill-bar" id="skillBar" role="group" aria-label="Buttons"></div>
       </div>
       <div class="boss-card" id="bossCard" aria-live="polite">
         <small id="bossCardLabel"></small>
         <b id="bossCardName"></b>
         <span id="bossCardSub"></span>
       </div>
+      <div class="rank" id="rank" data-rank="0" role="meter" aria-label="Rank"><b id="rankLetter">D</b><i class="rank-lane"><i class="rank-fill" id="rankFill"></i></i></div>
       <div class="hit-count" id="hitCount"><b id="hitCountNumber"></b><span>HITS</span></div>
       <div class="kill-count" id="killCount"><b id="killCountNumber"></b><span>KILLS</span></div>
       <div class="banner" id="banner"></div>

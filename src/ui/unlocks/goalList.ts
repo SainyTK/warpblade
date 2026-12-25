@@ -3,7 +3,7 @@ import type { GoalStep } from "../../types/unlock";
 import { goalText } from "../../utils/goalText";
 import { rewardKindLabel, rewardName } from "../../utils/unlocks";
 import { el } from "../dom";
-import { iconImage, unlockIconUrl } from "./unlockIcon";
+import { unlockIcon } from "./unlockIcon";
 
 const count = (n: number): string => n.toLocaleString("en-US");
 
@@ -29,7 +29,7 @@ export function goalList(steps: readonly GoalStep[]): HTMLElement {
     const name = el("span", "result-goal-name", rewardName(step.unlock.reward));
     name.append(el("small", "", rewardKindLabel(step.unlock.reward)));
     const goal = el("span", "result-goal-text", goalText(step.unlock.goal));
-    row.append(iconImage(unlockIconUrl(step.unlock), "result-goal-icon"), name, progress(step), goal, bar(step));
+    row.append(unlockIcon(step.unlock, "result-goal-icon"), name, progress(step), goal, bar(step));
     list.append(row);
   }
   return list;

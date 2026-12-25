@@ -1,0 +1,43 @@
+.technique-badge {
+  --size: 18px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--night);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px var(--night);
+}
+.technique-glyph {
+  width: 70%;
+  height: 70%;
+  image-rendering: pixelated;
+}
+.technique-key {
+  position: absolute;
+  left: -3px;
+  top: -4px;
+  padding: 0 2px;
+  font-family: var(--display);
+  font-size: calc(var(--size) * 0.36);
+  line-height: 1.1;
+  color: var(--night);
+  background: var(--text);
+  border: 1px solid var(--night);
+}
+.technique-pips {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  display: flex;
+  gap: 1px;
+}
+.technique-pips i {
+  width: calc(var(--size) * 0.14);
+  height: calc(var(--size) * 0.14);
+  background: color-mix(in srgb, var(--gold) 25%, var(--night));
+}
+.technique-pips i.on {
+  background: var(--gold);
+}
