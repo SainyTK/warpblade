@@ -47,7 +47,7 @@ export const CALDER_FORMS: HeroForms = {
         burst: "High Noon: mark them all, then fire once.",
       },
       look: { ramp: RAMPS.gold, accent: "#ffe08a" },
-      stats: { hp: 1.55, attack: 1.55, speed: 1.08 },
+      stats: { hp: 1.65, attack: 1.8, speed: 1.08 },
     },
   ],
   techniques: CALDER_TECHNIQUES,
