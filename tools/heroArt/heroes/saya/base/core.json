@@ -1,0 +1,15 @@
+{
+  "intro": "a flowing step, a cut all around and a finishing draw, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["flow", "a flowing sideways slide to the right: body low and turned side-on, feet skimming the floor, hand on the hilt of the SHEATHED katana, sleeves and ponytail flowing back like water"],
+    ["ringA", "wind-up for a cut all around: crouched and twisted hard to her left, the katana drawn and held level behind her, hair swinging around"],
+    ["ringB", "the cut all around at full turn: spinning on one foot, arm and katana stretched level at full reach, hakama flaring in a circle, ponytail whipping around"],
+    ["stillA", "perfect stillness: standing upright, eyes closed, right hand on the hilt of the SHEATHED katana, hair and sleeves frozen in mid air"],
+    ["stillCut", "a lightning cut in frozen time: body low and stretched forward as if appearing from a streak, katana out ahead, afterimage of hair behind"],
+    ["executeA", "about to finish: crouched very low with the knees deep, right hand on the hilt of the SHEATHED katana, eyes shut, body leaning far forward"],
+    ["executeB", "past the foe after the finishing cut: standing with her back turned toward the left, the katana held out low behind her, cloth and hair whipping forward"],
+    ["power", "a great surge of power: feet apart, back arched, arms thrown out and down, eyes glowing violet, ponytail and sleeves blown straight up"]
+  ],
+  "refs": ["saya/base/key"],
+  "grounded": ["flow", "ringA", "ringB", "stillA", "stillCut", "executeA", "executeB", "power"]
+}
