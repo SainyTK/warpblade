@@ -1,4 +1,4 @@
-import { form, rankXp, takeForm } from "../combat";
+import { ascend, form, rankXp, takeForm } from "../combat";
 import { MAX_LEVEL, REST } from "../constants/growth";
 import { PAL } from "../constants/palette";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
@@ -144,6 +144,7 @@ function takeClass(id: string): void {
 
 function takeAscension(id: string): void {
   progress.build = { ...progress.build, ascension: id };
+  ascend();
   const name = character.forms.ascensions.find((a) => a.id === id)?.name ?? id;
   showBanner(name, 2.4, "build");
   noteSeen(ascensionSeenId(id));

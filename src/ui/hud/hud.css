@@ -488,6 +488,16 @@
   clip-path: var(--notch);
   animation: hint-in 260ms steps(5) both;
 }
+.hint-line:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--p) * 4);
+}
+.hint-glyph {
+  width: calc(var(--p) * 10);
+  height: calc(var(--p) * 10);
+  image-rendering: pixelated;
+}
 
 .hud-right {
   display: flex;
