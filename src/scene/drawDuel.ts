@@ -9,6 +9,7 @@ import { game } from "../game/state";
 import type { Color } from "../types/color";
 import type { Enemy } from "../types/enemy";
 import type { SpriteImage } from "../types/sprite";
+import { calloutOver } from "./callouts";
 import { drawFineText } from "./numberText";
 
 const KEY = { half: 5, tall: 9 } as const;
@@ -116,7 +117,8 @@ export function drawExecutePrompt(): void {
     return;
   }
   const [cx] = enemyCenter(foe);
-  const top = enemyBox(foe)[1] - EXECUTE_PROMPT.lift + Math.sin(game.t * EXECUTE_PROMPT.pace) * EXECUTE_PROMPT.bob;
+  const over = calloutOver(foe)?.top ?? enemyBox(foe)[1];
+  const top = over - EXECUTE_PROMPT.lift + Math.sin(game.t * EXECUTE_PROMPT.pace) * EXECUTE_PROMPT.bob;
   const x = Math.round(cx);
   const y = Math.round(top);
   place();
