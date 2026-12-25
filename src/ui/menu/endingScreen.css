@@ -36,7 +36,12 @@
   translate: -50% 0;
   width: 256px;
   height: 224px;
+  object-fit: contain;
+  object-position: bottom;
   image-rendering: pixelated;
+}
+.ending-hero.figure-portrait {
+  image-rendering: auto;
 }
 .ending-story {
   display: grid;

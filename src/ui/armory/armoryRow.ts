@@ -1,11 +1,11 @@
 import { sfx } from "../../services/audio";
 import { bank, buyLevel, isSwitchedOff, ownedLevel, priceOf, switchItem } from "../../store/meta";
 import type { ArmoryItem } from "../../types/armory";
+import { atlasIconUrl } from "../atlasIcon";
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
 import { onAdjust } from "../menu/menuNav";
 import { shakeNode } from "../menu/shakeNode";
-import { iconUrl } from "../skills/icons/iconImage";
 import { iconImage } from "../unlocks/unlockIcon";
 
 function levelPips(level: number, levels: number): HTMLSpanElement {
@@ -45,7 +45,7 @@ export function armoryRow(item: ArmoryItem): HTMLElement {
   row.setAttribute("role", "button");
   if (level && isSwitchedOff(item.id)) row.dataset.off = "";
   const frame = el("span", "row-icon");
-  frame.append(iconImage(iconUrl(item.id)));
+  frame.append(iconImage(atlasIconUrl(item.id)));
   const head = el("span", "row-head");
   head.append(el("span", "row-name", item.name));
   if (item.levels > 1) head.append(levelPips(level, item.levels));

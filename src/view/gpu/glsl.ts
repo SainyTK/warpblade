@@ -35,6 +35,6 @@ export const RAMP = /* glsl */ `
 uniform vec3 uRamp[4];
 vec4 rampBand(int level, float alpha) {
   vec3 c = uRamp[level] * alpha;
-  return level <= 1 ? vec4(c, alpha) : vec4(c, 0.0);
+  return level <= 2 ? vec4(c, alpha) : vec4(c, 0.0);
 }
 `;

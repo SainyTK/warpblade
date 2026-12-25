@@ -1,0 +1,49 @@
+{
+  "intro": "the basic moves of the character while his sword is away. All poses with EMPTY hands: his sword is NOT in the picture at all, no sword, no weapon, no scabbard. His open hands glow faintly with pale blue crystal light",
+  "poses": [
+    [
+      "bareIdle1",
+      "calm unarmed ready stance, knees bent, weight low, both open hands held low in front, scarf hanging"
+    ],
+    [
+      "bareIdle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, scarf drifting up"
+    ],
+    [
+      "bareRise",
+      "jumping upward, body stretched tall, one knee raised, both arms swept down and back, scarf and coat trailing down"
+    ],
+    [
+      "bareFall",
+      "falling, legs reaching down for the floor, arms raised out for balance, coat and scarf blown upward"
+    ],
+    [
+      "bareLand",
+      "deep landing crouch, both knees bent hard, one hand touching the floor, the other arm out to the side"
+    ],
+    [
+      "bareHurt",
+      "knocked back by a blow to the chest, torso thrown backward, arms flung out, empty hands"
+    ],
+    [
+      "bareSkid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, arms out for balance, scarf and coat swinging forward past him"
+    ],
+    [
+      "bareTurn",
+      "turning around quickly, body side-on, scarf wrapping around him, fists close to the chest"
+    ]
+  ],
+  "refs": [
+    "kael/base/key",
+    "kael/base/motion"
+  ],
+  "grounded": [
+    "bareIdle1",
+    "bareIdle2",
+    "bareLand",
+    "bareHurt",
+    "bareSkid",
+    "bareTurn"
+  ]
+}

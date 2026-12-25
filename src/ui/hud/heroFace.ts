@@ -1,7 +1,7 @@
+import { form } from "../../combat";
 import { FACE_PIXELS } from "../../constants/portrait";
 import { isAdventure } from "../../game/adventure";
-import { heroJob } from "../../game/hero/job";
-import { character, progress } from "../../game/state";
+import { character, hero, progress } from "../../game/state";
 import { xpToNext } from "../../utils/progression";
 import { changeGate } from "../changeGate";
 import { byId } from "../dom";
@@ -17,15 +17,18 @@ const levelChanged = changeGate();
 let lastLevel = 0;
 
 export function updateHeroFace(): void {
-  const job = heroJob();
-  if (faceChanged(character.id, job)) {
-    plate.style.setProperty("--accent", character.accent);
-    showPortrait(face, character.id, job, "face", FACE_PIXELS);
+  if (faceChanged(character.id, hero.form)) {
+    plate.style.setProperty("--accent", form().look.accent);
+    showPortrait(face, character.id, hero.form, "face", FACE_PIXELS);
   }
-  if (!levelChanged(progress.level, progress.xp)) return;
+  if (!levelChanged(progress.level, progress.xp)) {
+    return;
+  }
   const need = xpToNext(progress.level, !isAdventure());
   xp.style.width = need ? `${(progress.xp / need) * 100}%` : "100%";
   level.textContent = String(progress.level);
-  if (progress.level > lastLevel && lastLevel > 0) replay(plate, "leveled");
+  if (progress.level > lastLevel && lastLevel > 0) {
+    replay(plate, "leveled");
+  }
   lastLevel = progress.level;
 }

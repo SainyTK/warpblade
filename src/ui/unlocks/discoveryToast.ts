@@ -4,7 +4,7 @@ import { onDiscovery } from "../../store/unlocks";
 import type { Discovery } from "../../types/unlock";
 import { discoveryLabel, discoveryName } from "../../utils/unlocks";
 import { showToast } from "../achievements/toastQueue";
-import { discoveryIconUrl, iconImage } from "./unlockIcon";
+import { discoveryIcon } from "./unlockIcon";
 
 function toast(d: Discovery): HTMLElement {
   const box = document.createElement("div");
@@ -18,11 +18,10 @@ function toast(d: Discovery): HTMLElement {
   name.textContent = discoveryName(d);
   box.setAttribute("aria-label", `${label.textContent}: ${name.textContent}`);
   text.append(label, name);
-  box.append(iconImage(discoveryIconUrl(d), "found-icon"), text);
+  box.append(discoveryIcon(d, "found-icon"), text);
   return box;
 }
 
-/** the achievement banner, in crystal, for every charm, slot, recipe or job found, in play or in the menu */
 export function bindDiscoveryToasts(): void {
   onDiscovery((d) => showToast(toast(d)));
 }
