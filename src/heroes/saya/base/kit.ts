@@ -1,8 +1,7 @@
-import { ascended, evade, formRamp, spendBurst, start, tech } from "../../../combat";
+import { evade, formRamp, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
-import { burstWounds } from "../shared/burstWounds";
 import { PERFECT_DRAWS } from "../shared/drawMoves";
 import {
   type AirDrawState,
@@ -16,7 +15,7 @@ import {
   unleashDraw,
 } from "../shared/draws";
 import { type FlowState, flowMeets, freshFlow, pressFlow, tickFlow } from "../shared/flow";
-import { type FocusState, freshFocus, giveFocus, makeReady, tickFocus } from "../shared/focus";
+import { type FocusState, freshFocus, giveFocus, tickFocus } from "../shared/focus";
 import { focusGauge } from "../shared/focusGauge";
 import { glintViews } from "../shared/glint";
 import { bothWays, perfectReach } from "../shared/reach";
@@ -26,7 +25,6 @@ import { freshTaps, type TapState, tickTaps } from "../shared/taps";
 import type { Glint } from "../shared/timing";
 import { anyWound, freshWounds, openWound, tickWounds, type WoundState } from "../shared/wounds";
 import { QUICKDRAW_DRAW, QUICKDRAW_MOVES } from "./moves";
-import { QUICKDRAW_BURST } from "./sheathe";
 
 interface QuickdrawState extends FocusState, WoundState, FlowState, StillState, TapState, AirDrawState {}
 
@@ -63,12 +61,6 @@ function press(button: Button): boolean {
   }
 }
 
-function began(run: MoveRun): void {
-  if (PERFECT_DRAWS.has(run.id) && ascended("sa_asc_one")) {
-    burstWounds(QUICKDRAW_BURST);
-  }
-}
-
 function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (!run) {
     return spec;
@@ -94,9 +86,6 @@ function landed(hit: Landed): void {
   }
   if (paidPerfect(hit)) {
     giveFocus();
-    if (ascended("sa_asc_line")) {
-      makeReady();
-    }
   }
   if (hit.move === "ring") {
     openWound(hit.foe, 1, WOUND_CAP);
@@ -139,7 +128,6 @@ export const QUICKDRAW: HeroKit = {
   }),
   press,
   tick,
-  began,
   ended: noteAirDraw,
   shape,
   landed,
