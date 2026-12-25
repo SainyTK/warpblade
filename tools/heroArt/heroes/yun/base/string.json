@@ -1,0 +1,15 @@
+{
+  "intro": "sending flying swords and fighting with open palms in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["sendA", "wind-up to send a flying sword: body coiled back on the rear leg, right hand drawn back to his ear in a two-finger sword gesture, the jian hovering level beside that hand, left arm forward, sleeves swirling back"],
+    ["sendB", "the sword sent: deep forward lunge, right arm thrust fully forward with two fingers pointing ahead, an EMPTY hand, the jian already gone, sleeves and robe whipping forward"],
+    ["sendAir", "in the air, knees tucked, right arm thrust forward with two fingers pointing ahead, an EMPTY hand, robe and sleeves floating up"],
+    ["plant", "crouching low on one knee, right arm pointing straight down at the floor in front of his feet with two fingers, an EMPTY hand, robe pooling on the floor, hair falling forward"],
+    ["palm1", "EMPTY hands, no sword anywhere: a fast open right palm strike straight ahead, front stance, left hand pulled back to the hip, sleeve snapping forward"],
+    ["palm2", "EMPTY hands, no sword anywhere: a fast open left palm strike straight ahead, body turned the other way, right hand pulled to the chest, robe swinging"],
+    ["palmBurstA", "EMPTY hands, no sword anywhere: sinking into a very low horse stance, both palms pulled back to the hips, breathing in, sleeves and hair rising"],
+    ["palmBurstB", "EMPTY hands, no sword anywhere: both palms driven forward together at full reach, heels of the hands touching, body leaning into it, robe and sleeves blown back"]
+  ],
+  "refs": ["yun/base/key"],
+  "grounded": ["sendA", "sendB", "plant", "palm1", "palm2", "palmBurstA", "palmBurstB"]
+}

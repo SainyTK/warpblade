@@ -1,6 +1,6 @@
 import type { HeroModule } from "../../types/heroModule";
-import { PLAIN_KIT } from "../plainKit";
+import { SWORD_SAGE } from "./base/kit";
 
 export const YUN_MODULE: HeroModule = {
-  kits: { base: PLAIN_KIT, immortal: PLAIN_KIT, mirror: PLAIN_KIT },
+  kits: { base: SWORD_SAGE, immortal: SWORD_SAGE, mirror: SWORD_SAGE },
 };
