@@ -87,7 +87,7 @@ uv run cli.py contact <hero> <form>          # a contact sheet at game size to l
 
 Every form has a key sheet (the design reference every other sheet attaches), a motion sheet and a run sheet.
 Attack sheets are the hero's own: a wind-up frame and a strike frame for each blow at least.
-Loose items (a thrown sword, a shard) are poses that say "ONLY the ... by itself, no character".
+Loose items (a thrown sword, a shard) are poses that say "ONLY the ... by itself, no character", and are named in the `items` list of the sheet so they are anchored at their centre.
 
 ## Checking a kit
 

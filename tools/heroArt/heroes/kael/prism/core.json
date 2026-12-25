@@ -42,9 +42,11 @@
     "refract",
     "lanceA",
     "lanceB",
-    "shard",
-    "blade",
     "guard",
     "power"
+  ],
+  "items": [
+    "shard",
+    "blade"
   ]
 }

@@ -36,7 +36,18 @@ class CutSheet:
 
     def area(self) -> float:
         solid = self.rgba[..., 3] >= OPAQUE
-        return float(np.median([(m & solid).sum() for m in self.masks]))
+        figures = [
+            (m & solid).sum()
+            for m, name in zip(self.masks, self.sheet.frames, strict=True)
+            if name not in self.sheet.items
+        ]
+        return float(np.median(figures))
+
+    def anchor(self, index: int) -> tuple[float, float]:
+        if self.sheet.frames[index] in self.sheet.items:
+            rows, cols = np.nonzero(self.masks[index])
+            return (float(cols.min() + cols.max()) / 2, float(rows.min() + rows.max()) / 2)
+        return (self.bodies[index].hip_x, float(self.floor(index)))
 
     def floor(self, index: int) -> int:
         row = index // COLS
@@ -49,8 +60,7 @@ class CutSheet:
     def frames(self, scale: float) -> list[Frame]:
         out: list[Frame] = []
         for index, name in enumerate(self.sheet.frames):
-            anchor = (self.bodies[index].hip_x, float(self.floor(index)))
-            small, gx, gy = shrink(self.rgba, self.masks[index], anchor, scale)
+            small, gx, gy = shrink(self.rgba, self.masks[index], self.anchor(index), scale)
             out.append(Frame(name=name, image=harden(small), anchor_x=gx, anchor_y=gy))
         return out
 
