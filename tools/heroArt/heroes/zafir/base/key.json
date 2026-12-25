@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "light dancing stance on the balls of his feet, scimitar held low and curved forward, sash flowing"
+    ],
+    [
+      "windup",
+      "wind-up for a spin, scimitar drawn far back, body twisted all the way around"
+    ],
+    [
+      "blow",
+      "spinning slash finished forward, scimitar swept out level, sash and clothes flaring in a circle"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the scimitar held out to the side mid-turn, the back of his clothes, turban and sash clearly shown"
+    ],
+    [
+      "throw",
+      "throwing the scimitar forward in a spin, throwing arm fully extended, the scimitar just leaving his hand"
+    ],
+    [
+      "air",
+      "spinning in the air horizontally like a dervish, scimitar out, sash wrapped around him"
+    ],
+    [
+      "low",
+      "low sweeping crouch, one leg stretched out, scimitar held flat"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the scimitar held up behind his head, free hand forward, smiling, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "elegant sword stance, jian pointed forward, free hand in a sword-finger gesture behind him"
+    ],
+    [
+      "windup",
+      "wind-up, jian drawn back over his shoulder, body turned, sleeves swirling"
+    ],
+    [
+      "blow",
+      "long straight thrust, front knee bent, jian and arm in one line far forward"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the jian held low, the back of the white robe and his topknot clearly shown"
+    ],
+    [
+      "throw",
+      "sending the jian flying forward with an open palm push, the sword just leaving his hand, sleeves billowing"
+    ],
+    [
+      "air",
+      "gliding in the air, arms spread like wings, robes and sleeves floating, jian in hand"
+    ],
+    [
+      "low",
+      "low crouching sweep, one leg stretched out, jian held flat"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the jian held reversed behind his forearm, free hand raised in front of his chest in a calm salute, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

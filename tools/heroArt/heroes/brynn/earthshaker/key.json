@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "heavy ready stance, the rock slab greatsword held in both hands in front, feet planted wide"
+    ],
+    [
+      "windup",
+      "charging a swing, the rock slab hoisted back over her shoulder, body coiled"
+    ],
+    [
+      "blow",
+      "huge horizontal swing finished in front, the rock slab level"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the rock slab on her shoulder, the mossy stone armour on her back clearly shown"
+    ],
+    [
+      "throw",
+      "stomping the floor with one foot, the rock slab held back"
+    ],
+    [
+      "air",
+      "leaping high, the rock slab raised overhead for a slam"
+    ],
+    [
+      "low",
+      "the rock slab slammed flat into the floor in front, crouching low behind it"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the rock slab planted upright beside her, one hand on it, the other fist on her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "brynn/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

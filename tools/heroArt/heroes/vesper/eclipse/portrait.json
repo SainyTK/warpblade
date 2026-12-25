@@ -1,0 +1,12 @@
+{
+  "poses": [
+    [
+      "bust",
+      "Show the Eclipse Dancer costume clearly on the shoulders and chest, with the class weapon held up near the face, a determined look."
+    ]
+  ],
+  "refs": [
+    "vesper/eclipse/key",
+    "ref/vesper-portrait.png"
+  ]
+}

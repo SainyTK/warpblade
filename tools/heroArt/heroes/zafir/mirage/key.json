@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "dancer's stance on his toes, one scimitar raised high, one low, veils floating"
+    ],
+    [
+      "windup",
+      "wind-up turning away, both scimitars drawn back"
+    ],
+    [
+      "blow",
+      "spinning double slash, both scimitars swept out, veils flaring in a circle"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, both scimitars out to the sides, the silks, veils and bells clearly shown"
+    ],
+    [
+      "throw",
+      "a twirl on one foot with both scimitars held out wide"
+    ],
+    [
+      "air",
+      "spinning leap in the air, veils spiralling"
+    ],
+    [
+      "low",
+      "low sweeping crouch, scimitars held flat"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, both scimitars crossed above his head, smiling, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "zafir/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

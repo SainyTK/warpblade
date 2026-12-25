@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, left hand on the scabbard, right hand near the hilt of the sheathed katana"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, hand on the hilt, ponytail trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, arms out for balance, ponytail blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, right hand touching the floor, left hand on the scabbard"
+    ],
+    [
+      "evade",
+      "a flowing gliding step forward, body low and leaning, hand on the hilt, sleeves and ponytail flowing behind"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, katana still sheathed"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on her back on the floor, head toward the left side of the cell and feet toward the right, the sheathed katana beside her, hair spread on the floor"
+    ]
+  ],
+  "refs": [
+    "saya/base/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

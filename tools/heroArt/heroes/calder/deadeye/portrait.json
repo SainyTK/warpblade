@@ -1,0 +1,12 @@
+{
+  "poses": [
+    [
+      "bust",
+      "Show the Deadeye costume clearly on the shoulders and chest, with the class weapon held up near the face, a determined look."
+    ]
+  ],
+  "refs": [
+    "calder/deadeye/key",
+    "ref/calder-portrait.png"
+  ]
+}

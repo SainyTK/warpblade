@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "menacing stance, cracked broadsword held low in his right hand, the huge spiked gauntlet clenched forward"
+    ],
+    [
+      "windup",
+      "wind-up, broadsword hoisted back over his shoulder, gauntlet forward, torn cape swirling"
+    ],
+    [
+      "blow",
+      "brutal downward cleave finished low in front, front knee bent deep"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the broadsword dragged behind, the torn red cape and the jagged back plates clearly shown"
+    ],
+    [
+      "throw",
+      "a crushing punch with the huge spiked gauntlet thrust forward, broadsword held back"
+    ],
+    [
+      "air",
+      "leaping overhead smash, broadsword raised high in both hands, cape flying up"
+    ],
+    [
+      "low",
+      "punching the floor with the spiked gauntlet in a deep crouch, broadsword held out"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the broadsword planted point down in front, both hands on the pommel, glaring, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

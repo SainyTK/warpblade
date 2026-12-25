@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "conductor's stance, rapier raised like a baton in her right hand, free hand open in front, petal tails hanging"
+    ],
+    [
+      "windup",
+      "drawing the rapier back for a downbeat, body arched, tails lifting"
+    ],
+    [
+      "blow",
+      "a sharp downbeat lunge, rapier thrust forward, the petal tails flaring behind"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the rapier held up conducting, the back of the tailcoat with its petal tails clearly shown"
+    ],
+    [
+      "throw",
+      "sweeping the rapier in a wide conducting arc, free hand raised, vines trailing from the guard"
+    ],
+    [
+      "air",
+      "spinning leap in the air, tails fanned out like a rose in bloom, rapier raised"
+    ],
+    [
+      "low",
+      "a deep curtsy bow, one knee low, rapier held out to the side"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the rapier held upright before her face, free hand on her chest, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "cerise/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

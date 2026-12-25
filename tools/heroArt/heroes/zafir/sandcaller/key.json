@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "wide stance, the great curved blade held low, cloak hem trailing into sand"
+    ],
+    [
+      "windup",
+      "wind-up for a whirl, blade drawn far back, cloak swirling"
+    ],
+    [
+      "blow",
+      "whirling slash finished forward, blade level, cloak flaring in a circle of sand"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the blade held out to the side, the long cloak and its sand hem clearly shown"
+    ],
+    [
+      "throw",
+      "raising an open hand forward to call the sand, blade held back"
+    ],
+    [
+      "air",
+      "spinning in the air, cloak spiralling"
+    ],
+    [
+      "low",
+      "low sweeping crouch, blade held flat, cloak pooled into sand"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the great blade resting on his shoulder, veiled, calm, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "zafir/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

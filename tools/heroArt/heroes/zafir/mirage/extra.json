@@ -1,0 +1,52 @@
+{
+  "intro": "in-between poses and loose items for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "blade",
+      "ONLY the two thin curved scimitars lying side by side as one pair by itself, no character, no hand, lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "skid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, weapon held back, hair and cloth swinging forward past his body"
+    ],
+    [
+      "recoverLow",
+      "coming back up from a low cut: knees half bent, weapon returning to his side, eyes ahead"
+    ],
+    [
+      "recoverHigh",
+      "bringing the weapon back down from a high cut: standing light on his feet, elbow bent, weapon angled up"
+    ],
+    [
+      "turn",
+      "turning around quickly, body side-on, cloth wrapping around his body, weapon held close"
+    ],
+    [
+      "guard",
+      "bracing: weapon held across his body, knees bent, chin low"
+    ],
+    [
+      "power",
+      "a great surge of teal and violet power: feet apart, back arched, both arms thrown out and down, head raised, hair and cloth blown straight up, hard-edged teal and violet energy flames licking up around the body, no soft glow, no haze"
+    ],
+    [
+      "win",
+      "spinning to a stop on one foot, both scimitars crossed overhead, veils settling"
+    ]
+  ],
+  "refs": [
+    "zafir/mirage/key"
+  ],
+  "grounded": [
+    "skid",
+    "recoverLow",
+    "recoverHigh",
+    "turn",
+    "guard",
+    "power",
+    "win"
+  ],
+  "items": [
+    "blade"
+  ]
+}
