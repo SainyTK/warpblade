@@ -14,7 +14,7 @@ export const DUSK_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0.07, frame: "dusk1b", squash: [1.14, 0.92] },
     ],
     motion: [{ at: 0.02, until: 0.12, vx: 110, settle: true }],
-    hits: [{ at: 0.09, until: 0.13, box: [-4, -38, 48, 2], power: 1.1, push: 50 }],
+    hits: [{ at: 0.09, until: 0.13, box: [-4, -38, 48, 2], power: 1.1, push: 16 }],
     cues: [slashAt(0.065, { radius: 42, from: 160, to: -25, width: 15, squash: 0.55, ramp: RAMPS.dusk })],
   },
   dusk2: {
@@ -27,7 +27,7 @@ export const DUSK_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0.08, frame: "dusk2b", squash: [1.18, 0.86] },
     ],
     motion: [{ at: 0.03, until: 0.13, vx: 90, settle: true }],
-    hits: [{ at: 0.1, until: 0.15, box: [-22, -16, 52, 2], power: 1, push: 30, stun: 0.3, around: true }],
+    hits: [{ at: 0.1, until: 0.15, box: [-22, -16, 52, 2], power: 1, push: 8, stun: 0.3, around: true }],
     cues: [
       slashAt(0.075, { radius: 46, up: 5, from: 205, to: -15, width: 12, squash: 0.28, ramp: RAMPS.dusk }),
       dustAt(0.1, 4, 30),
@@ -43,7 +43,7 @@ export const DUSK_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0.08, frame: "dusk3b", squash: [0.88, 1.14] },
     ],
     motion: [{ at: 0.03, until: 0.12, vx: 80, settle: true }],
-    hits: [{ at: 0.1, until: 0.15, box: [-2, -62, 42, 2], power: 1.2, launch: -260 }],
+    hits: [{ at: 0.1, until: 0.15, box: [-2, -62, 42, 2], power: 1.2, launch: -150 }],
     cues: [slashAt(0.075, { radius: 42, from: -70, to: 105, width: 15, ramp: RAMPS.dusk })],
   },
   dusk4: {
@@ -89,8 +89,8 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "dawn1a", squash: [0.95, 1.05] },
       { at: 0.04, frame: "dawn1b", squash: [1.14, 0.92] },
     ],
-    motion: [{ at: 0.02, until: 0.08, vx: 140, settle: true }],
-    hits: [{ at: 0.06, until: 0.09, box: [0, -30, 30, -6], power: 0.75, push: 30 }],
+    motion: [{ at: 0, until: 0.08, vx: 430, settle: true }],
+    hits: [{ at: 0.06, until: 0.09, box: [0, -30, 34, -6], power: 0.75, push: 12 }],
     cues: [bookAt(0.05, { book: "thrust", ahead: 22, size: 32, life: 0.1, ramp: RAMPS.dawn })],
   },
   dawn2: {
@@ -104,7 +104,8 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0.04, frame: "dawn2b", squash: [1.12, 0.92] },
       { at: 0.1, frame: "dawn1b", squash: [1.1, 0.94] },
     ],
-    hits: [{ at: 0.06, until: 0.17, every: 0.09, box: [0, -32, 30, -4], power: 0.5, push: 20 }],
+    motion: [{ at: 0, until: 0.08, vx: 380, settle: true }],
+    hits: [{ at: 0.06, until: 0.17, every: 0.09, box: [0, -32, 36, -4], power: 0.5, push: 8 }],
     cues: [
       bookAt(0.05, { book: "thrust", ahead: 20, up: 22, size: 28, life: 0.08, angle: -20, ramp: RAMPS.dawn }),
       bookAt(0.14, { book: "thrust", ahead: 22, size: 30, life: 0.08, ramp: RAMPS.dawn }),
@@ -120,8 +121,8 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "dawn3a", squash: [1.06, 0.94] },
       { at: 0.05, frame: "dawn3b", squash: [1.22, 0.86] },
     ],
-    motion: [{ at: 0.03, until: 0.14, vx: 330, settle: true }],
-    hits: [{ at: 0.06, until: 0.14, box: [0, -30, 30, -4], power: 0.9, push: 60 }],
+    motion: [{ at: 0.02, until: 0.12, vx: 480, settle: true }],
+    hits: [{ at: 0.06, until: 0.14, box: [0, -30, 30, -4], power: 0.9, push: 20 }],
     cues: [...ghostAt(0.05, 0.09), bookAt(0.07, { book: "thrust", ahead: 24, size: 36, life: 0.1, ramp: RAMPS.dawn })],
   },
   dawn4: {
@@ -134,7 +135,8 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "dawn4a", squash: [0.96, 1.04] },
       { at: 0.05, frame: "dawn4b", squash: [1.12, 0.92] },
     ],
-    hits: [{ at: 0.07, until: 0.11, box: [-24, -34, 30, 2], power: 0.8, push: 50, around: true }],
+    motion: [{ at: 0, until: 0.08, vx: 320, settle: true }],
+    hits: [{ at: 0.07, until: 0.11, box: [-24, -34, 34, 2], power: 0.8, push: 20, around: true }],
     cues: [slashAt(0.05, { radius: 28, from: 200, to: -160, width: 10, squash: 0.5, ramp: RAMPS.dawn })],
   },
   dawn5: {
@@ -148,8 +150,8 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "dawn5a", squash: [1.08, 0.92] },
       { at: 0.09, frame: "dawn5b", squash: [0.88, 1.14] },
     ],
-    motion: [{ at: 0.07, until: 0.14, vx: 90, settle: true }],
-    hits: [{ at: 0.1, until: 0.15, box: [-2, -56, 34, 2], power: 1.6, breaks: 1, launch: -280 }],
+    motion: [{ at: 0.04, until: 0.12, vx: 300, settle: true }],
+    hits: [{ at: 0.1, until: 0.15, box: [-2, -56, 36, 2], power: 1.6, breaks: 1, launch: -220 }],
     cues: [slashAt(0.08, { radius: 34, from: -80, to: 95, width: 14, ramp: RAMPS.dawn }), dustAt(0.1, 3)],
   },
 };

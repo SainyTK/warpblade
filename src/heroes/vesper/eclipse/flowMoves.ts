@@ -53,7 +53,7 @@ export const FLOW_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "edDawn1a", squash: [0.95, 1.05] },
       { at: 0.04, frame: "edDawn1b", squash: [1.14, 0.92] },
     ],
-    motion: [{ at: 0.02, until: 0.08, vx: 150, settle: true }],
+    motion: [{ at: 0, until: 0.08, vx: 430, settle: true }],
     hits: [{ at: 0.06, until: 0.09, box: [0, -30, 30, -6], power: 0.85, push: 30 }],
     cues: [bookAt(0.05, { book: "thrust", ahead: 22, size: 32, life: 0.1, ramp: RAMPS.dawn })],
   },
@@ -67,7 +67,8 @@ export const FLOW_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "edDawn2a", squash: [0.94, 1.06] },
       { at: 0.05, frame: "edDawn2b", squash: [1.12, 0.92] },
     ],
-    hits: [{ at: 0.07, until: 0.1, box: [-6, -36, 32, -2], power: 0.95, push: 35 }],
+    motion: [{ at: 0, until: 0.08, vx: 380, settle: true }],
+    hits: [{ at: 0.07, until: 0.1, box: [-6, -36, 34, -2], power: 0.95, push: 35 }],
     cues: [slashAt(0.05, { radius: 28, from: 60, to: -40, width: 9, ramp: RAMPS.dawn })],
   },
   edDawnTurn: {
@@ -80,7 +81,8 @@ export const FLOW_STEPS: Readonly<Record<string, MoveDef>> = {
       { at: 0, frame: "edTurnKa", squash: [1.08, 0.92] },
       { at: 0.05, frame: "edTurnKb", squash: [0.9, 1.1] },
     ],
-    hits: [{ at: 0.07, until: 0.12, box: [-28, -44, 32, 2], power: 1.05, push: 40, around: true }],
+    motion: [{ at: 0, until: 0.08, vx: 320, settle: true }],
+    hits: [{ at: 0.07, until: 0.12, box: [-28, -44, 34, 2], power: 1.05, push: 40, around: true }],
     cues: [slashAt(0.05, { radius: 30, from: -150, to: 200, width: 10, squash: 0.6, ramp: RAMPS.dawn })],
   },
 };
