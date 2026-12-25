@@ -1,0 +1,94 @@
+{
+  "sheets": {
+    "sheet1": [
+      [
+        "ca_trigger",
+        "a gun sword slash with a muzzle blast bursting from the cut"
+      ],
+      [
+        "ca_reload",
+        "a revolver cylinder swinging open, brass rounds sliding in"
+      ],
+      [
+        "ca_recoil",
+        "a gun sword firing with a huge recoil kick blast"
+      ],
+      [
+        "ca_stab",
+        "a gun sword stabbing forward, a point-blank blast at the tip"
+      ],
+      [
+        "ca_grenade",
+        "a cluster grenade round bursting into small bombs"
+      ],
+      [
+        "ca_rites",
+        "two brass rounds glowing above a planted gun sword"
+      ],
+      [
+        "ca_si_brace",
+        "a heavy olive armour shield brace planted firm"
+      ],
+      [
+        "ca_si_beam",
+        "a huge cannon firing a thick beam"
+      ],
+      [
+        "ca_si_fire",
+        "a fire shell exploding into napalm flames"
+      ],
+      [
+        "ca_si_ice",
+        "an ice shell freezing into sharp crystals"
+      ],
+      [
+        "ca_si_shock",
+        "a shock shell crackling with chained lightning arcs"
+      ],
+      [
+        "ca_si_breech",
+        "a glowing hot cannon breech with steam"
+      ],
+      [
+        "ca_de_mark",
+        "a red crosshair mark on a dark target"
+      ],
+      [
+        "ca_de_coin",
+        "a gold coin spinning in the air with a glint"
+      ],
+      [
+        "ca_de_fan",
+        "a revolver fanning the hammer, two muzzle flashes"
+      ],
+      [
+        "ca_de_slide",
+        "a figure sliding on one knee while reloading"
+      ],
+      [
+        "ca_de_cross",
+        "two guns crossed in an X"
+      ],
+      [
+        "ca_de_dead",
+        "a fanned hand of five playing cards seen from the back, plain red backs"
+      ],
+      [
+        "ca_juggernaut",
+        "an olive armoured juggernaut walking forward behind a blazing braced shield"
+      ],
+      [
+        "ca_twin",
+        "two shells of fire and ice loaded side by side in a glowing breech, radiant"
+      ],
+      [
+        "ca_gambler",
+        "a gold coin flipping high in a burst of blazing light"
+      ],
+      [
+        "ca_ricochet",
+        "a bullet ricocheting between targets, bright red trails"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "sheets": {
+    "sheet1": [
+      [
+        "br_true",
+        "a huge greatsword swinging with a perfect ring of crimson light at its edge"
+      ],
+      [
+        "br_tackle",
+        "an armoured shoulder ramming forward, a shockwave in front"
+      ],
+      [
+        "br_roar",
+        "an open roaring mouth with rings of sound blasting out"
+      ],
+      [
+        "br_swing",
+        "a huge greatsword sweeping a wide flat arc"
+      ],
+      [
+        "br_fury",
+        "a clenched fist wrapped in crimson fury flames"
+      ],
+      [
+        "br_plunge",
+        "a huge greatsword plunging down into the ground, cracks spreading"
+      ],
+      [
+        "br_es_wave",
+        "a long wave of rock rolling along the floor"
+      ],
+      [
+        "br_es_slab",
+        "a tall slab of stone with amber veins standing upright"
+      ],
+      [
+        "br_es_rock",
+        "chunks of stone flying outward as shrapnel"
+      ],
+      [
+        "br_es_tackle",
+        "a round stone slab rolling forward like a boulder"
+      ],
+      [
+        "br_es_heave",
+        "four stone slabs bursting up from the ground"
+      ],
+      [
+        "br_es_heart",
+        "a mountain with a glowing amber heart inside"
+      ],
+      [
+        "br_bb_thirst",
+        "a jagged blood-red blade dripping, a red drop of blood glowing"
+      ],
+      [
+        "br_bb_edge",
+        "a saw-tooth greatsword edge glowing blood red"
+      ],
+      [
+        "br_bb_lunge",
+        "a wolf head lunging forward with open jaws"
+      ],
+      [
+        "br_bb_gore",
+        "a wolf fur shoulder goring forward with blood-red streaks"
+      ],
+      [
+        "br_bb_rend",
+        "three claw marks torn across the tile in blood red"
+      ],
+      [
+        "br_bb_last",
+        "a roaring face with glowing red eyes, red breath steaming"
+      ],
+      [
+        "br_es_faults",
+        "the ground split by glowing amber fault lines, slabs rising, radiant"
+      ],
+      [
+        "br_es_avalanche",
+        "an avalanche of boulders crashing down in a blaze of amber light"
+      ],
+      [
+        "br_bb_undying",
+        "a skull wreathed in blazing red fire that will not go out"
+      ],
+      [
+        "br_bb_glutton",
+        "an overflowing goblet of glowing blood spilling red light"
+      ]
+    ]
+  }
+}
