@@ -22,7 +22,7 @@
       "turning around quickly, body side-on, cloth wrapping around his body, weapon held close"
     ],
     [
-      "guard",
+      "guardAlt",
       "bracing: weapon held across his body, knees bent, chin low"
     ],
     [
@@ -42,7 +42,7 @@
     "recoverLow",
     "recoverHigh",
     "turn",
-    "guard",
+    "guardAlt",
     "power"
   ],
   "items": [

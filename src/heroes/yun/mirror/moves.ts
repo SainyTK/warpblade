@@ -134,7 +134,7 @@ export const MIRROR_MOVES: Readonly<Record<string, MoveDef>> = {
     turns: false,
     always: true,
     safe: [0, 0.3],
-    frames: [{ at: 0, frame: "turn", squash: [1.2, 0.86] }],
+    frames: [{ at: 0, frame: "turnBlow", squash: [1.2, 0.86] }],
   },
   evade: {
     name: "Half-circle step",
