@@ -69,7 +69,7 @@ function stabFrames(most: number): FrameSpec[] {
   }));
 }
 
-function lungeMove(look: LungeLook): MoveDef {
+export function lungeMove(look: LungeLook): MoveDef {
   return {
     name: look.name,
     button: "heavy",

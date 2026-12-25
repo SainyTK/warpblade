@@ -1,0 +1,15 @@
+{
+  "intro": "a fencer's riposte, disarm and finishing thrust in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["riposte", "the riposte stance: low side-on guard, rapier held up and slightly forward with the blade angled up across her face, free hand behind her back, eyes narrowed"],
+    ["riposteMiss", "caught off guard after a missed parry: rapier swung out wide to the side, body twisted open with chest exposed, off balance on her back foot, startled face"],
+    ["parried", "the instant of a perfect parry: rapier blade swept hard to the outside at head height, sparks of contact at the blade, body steady and leaning in, a sharp smile"],
+    ["disarm", "a disarming flick: rapier point whipped sharply upward from low to high in a small circle, wrist snapped up, body rising on the front foot"],
+    ["runThrough", "running past an enemy after a thrust: low dashing stride, body almost horizontal, rapier held straight back behind her along her arm, hair and jacket streaming behind"],
+    ["executeA", "a fencer's salute before the kill: standing tall, rapier raised upright before her face, free hand on her hip, chin high, eyes closed"],
+    ["executeB", "the finishing thrust: an enormous deep lunge, back knee almost touching the floor, rapier driven straight ahead at chest height with full force, free arm flung back"],
+    ["pass", "a passing dash forward: body low and turned side-on, sliding forward through a gap, rapier held close along her body pointing back, jacket tails and hair streaming behind"]
+  ],
+  "refs": ["cerise/base/key"],
+  "grounded": ["riposte", "riposteMiss", "parried", "disarm", "executeA", "executeB", "pass"]
+}

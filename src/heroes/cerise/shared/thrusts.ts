@@ -71,7 +71,12 @@ function thrust(step: ThrustStep, kind: Kind): MoveDef {
       cancel: hit + FREE_AFTER,
       frames: [
         { at: 0, frame: step.wind, squash: [0.94, 1.06] },
-        { at: hit - 0.025, frame: step.strike, squash: SQUASH[kind], angle: kind === "off" ? OFF_DROOP : undefined },
+        {
+          at: hit - 0.025,
+          frame: kind === "off" ? FLAIL : step.strike,
+          squash: SQUASH[kind],
+          angle: kind === "off" ? OFF_DROOP : undefined,
+        },
       ],
       motion: [{ at: 0.01, until: hit + 0.03, vx: STEP_SPEED[kind], settle: true }],
       hits: [

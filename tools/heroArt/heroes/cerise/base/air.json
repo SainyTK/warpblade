@@ -1,0 +1,15 @@
+{
+  "intro": "aerial thrusts, a flourish of thrusts and her ultimate dash in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["air1a", "in mid-air, wind-up for an air thrust: knees tucked, rapier drawn back beside her cheek, free hand forward"],
+    ["air1b", "in mid-air, an air thrust: body stretched out flat, rapier arm and blade fully extended level ahead, legs trailing behind"],
+    ["swoopA", "in mid-air at the top of a jump, about to dive: body curled, rapier raised above her head with the point aimed down and forward"],
+    ["swoopB", "diving down at a steep angle in mid-air, rapier thrust straight ahead and down at the floor in front, body in one straight line behind it, hair streaming up"],
+    ["flourishA", "wind-up for a fan of thrusts: crouched, rapier held low behind her with the point near the floor, free hand sweeping forward, a red rose petal drifting"],
+    ["flourishB", "a flourish: rising tall, rapier sweeping up in a wide fan from low ahead to high ahead, free arm flung out wide, rose petals around her"],
+    ["finaleA", "ready for her ultimate: low wide stance, rapier held level at her hip pointing back, free hand forward with open fingers, determined eyes, hair lifting"],
+    ["finaleDash", "a blinding dash: body stretched flat and leaning far forward in a running dash, rapier held straight out ahead, speed in every line, hair streaming flat behind"]
+  ],
+  "refs": ["cerise/base/key"],
+  "grounded": ["flourishA", "flourishB", "finaleA", "finaleDash"]
+}
