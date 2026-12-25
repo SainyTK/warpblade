@@ -183,18 +183,18 @@ The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `THIN_FIELD_BY_SHARE`, `
 
 | Share | Clock | Level band | Foes a second | Thin field below | Most foes alive | Pack size |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0% | 0:00 | 1 | 1.3 | 11 | 15 | 3 |
-| 7% | 0:21 | 5.3 | 1.7 | 12 | 16 | 3.1 |
-| 20% | 1:00 | 11.1 | 1.7 | 13 | 18 | 3.3 |
-| 33% | 1:39 | 15.3 | 1.8 | 14 | 19 | 3.5 |
-| 45% | 2:15 | 18.5 | 1.9 | 15 | 21 | 3.8 |
-| 70% | 3:30 | 23.8 | 2 | 16 | 24 | 4.4 |
-| 80% | 4:00 | 25.9 | 2.1 | 17 | 25 | 4.6 |
-| 100% | 5:00 | 30 | 2.3 | 18 | 28 | 5 |
+| 0% | 0:00 | 1 | 1.3 | 12 | 14 | 3 |
+| 7% | 0:21 | 5.3 | 1.7 | 13 | 15 | 3.1 |
+| 20% | 1:00 | 11.1 | 1.7 | 14 | 16 | 3.3 |
+| 33% | 1:39 | 15.3 | 1.8 | 16 | 18 | 3.5 |
+| 45% | 2:15 | 18.5 | 1.9 | 17 | 19 | 3.8 |
+| 70% | 3:30 | 23.8 | 2 | 18 | 21 | 4.4 |
+| 80% | 4:00 | 25.9 | 2.1 | 19 | 22 | 4.6 |
+| 100% | 5:00 | 30 | 2.3 | 20 | 23 | 5 |
 
 Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
-While fewer foes stand than the thin field number, the wait for the next pack runs four times as fast (`THIN_FIELD_HASTE`), so a hero who clears fast is never left alone for long.
+While fewer foes stand than the thin field number, the wait for the next pack runs five times as fast (`THIN_FIELD_HASTE`), so a hero who clears fast is never left alone for long.
 Experience follows the clock, so more bodies do not raise the level.
 After the called elite or the mini boss falls there is a breather of at least 3 s (`BREATHER_SECONDS`).
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").

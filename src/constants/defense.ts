@@ -28,19 +28,19 @@ export const FOES_PER_HUNDREDTH: Anchors = [
 ];
 
 export const ALIVE_CAP_BY_SHARE: Anchors = [
-  [0, 15],
-  [0.45, 21],
-  [1, 28],
+  [0, 14],
+  [0.45, 19],
+  [1, 23],
 ];
 
 export const THIN_FIELD_BY_SHARE: Anchors = [
-  [0, 11],
-  [0.2, 13],
-  [0.45, 15],
-  [1, 18],
+  [0, 12],
+  [0.2, 14],
+  [0.45, 17],
+  [1, 20],
 ];
 
-export const THIN_FIELD_HASTE = 4;
+export const THIN_FIELD_HASTE = 5;
 
 export const BREATHER_SECONDS = 3;
 
