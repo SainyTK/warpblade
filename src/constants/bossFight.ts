@@ -8,6 +8,9 @@ export const BOSS_ENTRANCE = {
   card: 2.2,
 } as const;
 
+/** a roar throws the lesser foes near the boss aside, so its body stands clear */
+export const BOSS_SCATTER = { reach: 150, speed: 300, lift: -150 } as const;
+
 export const BOSS_SHIFT = {
   untouchable: 1.2,
   slow: 0.5,

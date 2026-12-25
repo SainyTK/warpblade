@@ -1,4 +1,11 @@
-import { BODY_BREAK, BOSS_ENTRANCE, BOSS_FINALE, BOSS_SHIFT, BOSS_TELEGRAPH } from "../../constants/bossFight";
+import {
+  BODY_BREAK,
+  BOSS_ENTRANCE,
+  BOSS_FINALE,
+  BOSS_SCATTER,
+  BOSS_SHIFT,
+  BOSS_TELEGRAPH,
+} from "../../constants/bossFight";
 import { GROUND } from "../../constants/stage";
 import { drillFighter } from "../../drill";
 import { sfx } from "../../services/audio";
@@ -13,6 +20,7 @@ import { createFloorRing } from "../effects/floorRing";
 import { createImpact } from "../effects/impact";
 import { createRift } from "../effects/rift";
 import { lightLook } from "../enemies/abyss/strikeLook";
+import { launchEnemy } from "../enemies/airborne";
 import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { fxRng, game, hero, lights, particles } from "../state";
@@ -39,7 +47,17 @@ function flare(x: number, y: number, light: number, count: number, speed: number
   }
 }
 
+function scatter(boss: Enemy): void {
+  for (const e of game.enemies) {
+    const gap = e.x - boss.x;
+    if (e === boss || e.rank !== "minion" || Math.abs(gap) > BOSS_SCATTER.reach) continue;
+    launchEnemy(e, BOSS_SCATTER.lift);
+    e.vx = (Math.sign(gap) || -boss.face) * BOSS_SCATTER.speed * (1 - Math.abs(gap) / (2 * BOSS_SCATTER.reach));
+  }
+}
+
 export function roar(f: BossFight, boss: Enemy): void {
+  scatter(boss);
   const light = f.profile.light;
   game.fx.push(createFloorRing(boss.x, GROUND, BOSS_ENTRANCE.ring, lightRamp(light), 0.7));
   lights.add(f.at[0], f.at[1], BOSS_ENTRANCE.light, light, 0.9, 0.9);
@@ -72,6 +90,7 @@ export function shiftBlast(f: BossFight, boss: Enemy): void {
   game.flash = Math.max(game.flash, BOSS_SHIFT.flash);
   slowWorld(BOSS_SHIFT.slow);
   shake(BOSS_SHIFT.shake.time, BOSS_SHIFT.shake.amp);
+  scatter(boss);
   eachStanding(() => pushHeroAway(boss.x));
   sfx.boom();
   sfx.thunder();
