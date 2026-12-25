@@ -33,7 +33,7 @@ function thrustAt(run: MoveRun, i: number): void {
   const bx = cx + hero.face * Math.cos(turn) * reach;
   const by = cy - Math.sin(turn) * reach;
   const ramp = formRamp();
-  vfx({ kind: "line", x: ax, y: ay, toX: bx, toY: by, width: 4, ramp, life: 0.14 });
+  vfx({ kind: "line", x: ax, y: ay, toX: bx, toY: by, width: 8, ramp, life: 0.16 });
   vfx({ kind: "book", book: "petals", x: bx, y: by, ramp, size: 16, life: 0.2 });
   strike(
     [Math.min(ax, bx) - PAD, Math.min(ay, by) - PAD, Math.max(ax, bx) + PAD, Math.max(ay, by) + PAD],

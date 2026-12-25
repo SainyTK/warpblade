@@ -49,8 +49,8 @@ function cutLine(from: number, echo: boolean): void {
   }
 }
 
-function beginDash(): void {
-  hero.face = heldDirection() || hero.face;
+function beginDash(i: number): void {
+  hero.face = heldDirection() || (i === 0 ? hero.face : -hero.face);
   own<FinaleState>().dashFrom = hero.x;
 }
 
@@ -109,7 +109,7 @@ export function finaleBeat(run: MoveRun): void {
 }
 
 const dashCues = (i: number): MoveCue[] => [
-  doAt(dashAt(i) - 0.01, beginDash),
+  doAt(dashAt(i) - 0.01, () => beginDash(i)),
   doAt(dashAt(i) + DASH, endDash),
   doAt(dashAt(i) + GLINT, () => glint(4, CHEST + 6)),
   doAt(dashAt(i) + ECHO, () => echoDash(i)),
