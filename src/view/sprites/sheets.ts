@@ -1,4 +1,5 @@
 import { NearestFilter, NoColorSpace, Texture, type WebGLRenderer } from "three";
+import { loadBitmap } from "../../services/images";
 import type { HeroSheet, SheetFrame } from "../../types/heroSheet";
 
 const IMAGES = import.meta.glob<string>("/src/heroes/*/art/*.webp", { eager: true, query: "?url", import: "default" });
@@ -19,14 +20,7 @@ export interface Sheets {
 
 const pathOf = (id: string, ext: string): string => `/src/heroes/${id.replace("/", "/art/")}.${ext}`;
 
-async function decoded(url: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
-  return image;
-}
-
-function sheetTexture(image: HTMLImageElement): Texture {
+function sheetTexture(image: ImageBitmap): Texture {
   const texture = new Texture(image);
   texture.minFilter = NearestFilter;
   texture.magFilter = NearestFilter;
@@ -46,10 +40,10 @@ export function createSheets(renderer: WebGLRenderer): Sheets {
     if (!url || !frames) {
       throw new Error(`No hero sheet ${id}`);
     }
-    const [image, sheet] = await Promise.all([decoded(url), frames()]);
+    const [image, sheet] = await Promise.all([loadBitmap(url), frames()]);
     const texture = sheetTexture(image);
     renderer.initTexture(texture);
-    loaded.set(id, { texture, width: image.naturalWidth, height: image.naturalHeight, frames: sheet.frames });
+    loaded.set(id, { texture, width: image.width, height: image.height, frames: sheet.frames });
   };
   return {
     load(id) {

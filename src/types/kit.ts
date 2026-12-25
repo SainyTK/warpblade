@@ -40,6 +40,8 @@ export interface HeroKit {
   gauge(): GaugeView;
   /** multipliers on the walk; left out, 1 */
   pace?(): number;
+  /** how fast the hero's moves run; left out, 1 */
+  haste?(): number;
   /** gravity while falling with jump held, for heroes that glide; left out, 1 */
   glide?(): number;
 }

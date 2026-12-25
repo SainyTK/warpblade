@@ -1,4 +1,5 @@
 import { LinearFilter, LinearMipmapLinearFilter, NoColorSpace, Texture, type WebGLRenderer } from "three";
+import { loadBitmap } from "../../services/images";
 import type { VfxBook } from "../../types/stageView";
 import sheet from "../art/vfx.json";
 import atlasUrl from "../art/vfx.webp?url";
@@ -26,11 +27,8 @@ export function loadAtlas(renderer: WebGLRenderer): Texture {
   texture.generateMipmaps = true;
   texture.flipY = false;
   texture.colorSpace = NoColorSpace;
-  const image = new Image();
-  image.src = atlasUrl;
-  image
-    .decode()
-    .then(() => {
+  loadBitmap(atlasUrl)
+    .then((image) => {
       texture.image = image;
       texture.needsUpdate = true;
       renderer.initTexture(texture);

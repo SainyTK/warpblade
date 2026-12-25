@@ -163,10 +163,11 @@ export function stepRun(dt: number): void {
     return;
   }
   const before = run.t;
-  run.t += dt;
+  const step = dt * (kit().haste?.() ?? 1);
+  run.t += step;
   run.held = run.held && isHeld(run.def.button);
   if (run.held) {
-    run.heldFor += dt;
+    run.heldFor += step;
   }
   playMotion(run);
   for (const cue of run.def.cues ?? []) {

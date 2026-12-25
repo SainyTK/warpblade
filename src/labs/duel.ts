@@ -14,10 +14,10 @@ import { beginTraining } from "../game/training";
 import { CHARACTERS } from "../heroes/roster";
 import type { StageId } from "../types/campaign";
 import type { InputAction } from "../types/input";
-import { formsOf } from "../utils/forms";
-import { xpToReach } from "../utils/progression";
 import { byId } from "../ui/dom";
 import { paintScene } from "../ui/gameCanvas";
+import { formsOf } from "../utils/forms";
+import { xpToReach } from "../utils/progression";
 
 /**
  * A bare room for one hero in one class, with no menus: `?hero=kael&form=prism&stage=prologue&level=12`. Without a
@@ -58,6 +58,7 @@ function paint(): void {
 
 const lab = {
   paused: params.has("paused"),
+  ready: false,
   begin,
   paint,
   step(count: number): void {
@@ -93,6 +94,8 @@ addEventListener("keyup", (ev) => {
 
 await preloadFoeArt();
 begin();
+paint();
+lab.ready = true;
 let last = performance.now();
 let owed = 0;
 

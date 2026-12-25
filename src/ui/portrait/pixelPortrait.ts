@@ -1,5 +1,6 @@
 import { PORTRAIT_COLOR_STEP, PORTRAIT_CROPS, PORTRAIT_OPAQUE } from "../../constants/portrait";
 import { loadGeneratedHeroPortrait } from "../../generatedHeroArt";
+import { loadBitmap } from "../../services/images";
 import type { PortraitCrop } from "../../types/portrait";
 
 const drawn = new Map<string, Promise<string | undefined>>();
@@ -14,16 +15,14 @@ function pixelate(pixels: ImageData): void {
 }
 
 async function draw(url: string, crop: PortraitCrop, pixels: number): Promise<string | undefined> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+  const image = await loadBitmap(url);
   const canvas = document.createElement("canvas");
   canvas.width = pixels;
   canvas.height = pixels;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return undefined;
   const { x, y, size } = PORTRAIT_CROPS[crop];
-  const side = image.naturalWidth;
+  const side = image.width;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(image, x * side, y * side, size * side, size * side, 0, 0, pixels, pixels);
   const small = ctx.getImageData(0, 0, pixels, pixels);

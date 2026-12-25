@@ -58,7 +58,8 @@ export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
     clear: pool.clear,
     add(sprite, order, view, look) {
       const sheet = sheets.get(sprite.sheet);
-      const frame = sheet?.frames[sprite.frame] ?? (sprite.layer === "body" ? sheet?.frames[FALLBACK_FRAME] : undefined);
+      const frame =
+        sheet?.frames[sprite.frame] ?? (sprite.layer === "body" ? sheet?.frames[FALLBACK_FRAME] : undefined);
       if (!sheet || !frame) {
         return;
       }
