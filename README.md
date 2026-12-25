@@ -54,8 +54,8 @@ Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 
 
 The hero starts beside the crystal, and the whole fight happens within about a screen and a half of it.
 Foes pour out of Rift gates on the West and the East and march on the crystal, and any foe that reaches it strikes it.
-They turn on a hero who comes close, and a foe you strike stays on you for a few seconds.
-Only a few foes attack at once; the rest hold their ranks around you, so a crowd is dense and every blow can still be read.
+They turn on a hero who comes close, and any blow of yours pulls a foe off the crystal.
+Only a few foes come for you at once, so a crowd is dense and every blow can still be read.
 The clock at the top of the screen counts down the stage, and the bar beside it shows the crystal's HP and turns red when it runs low.
 The stage is cleared when its boss falls or when the clock runs out with the crystal standing, and lost when the crystal shatters.
 
@@ -81,10 +81,11 @@ While the mini boss or the boss stands, fewer foes come, so the fight is about t
 Every mini boss and boss has one main attack to read.
 The lit floor shows where it lands and what answers it: jump, get out, or stay on the ground.
 Answer it and the foe stands OPEN to heavier blows for a moment.
-Each has three phases that change the rhythm of that attack, a stagger bar that breaks into a stun, an enrage timer, and Reeling: a parry or perfect dodge against their blow opens them to heavier blows for 2 seconds.
-A mini boss takes at least about 30 seconds to fall and a boss about 48, however strong the build, and the last blow breaks the body apart in slow motion.
+Each has three phases that change the rhythm of that attack, a break bar that opens them to one great execution, and an enrage timer.
+A mini boss is built to last 35 to 50 seconds and a boss 50 to 80, and the last blow breaks the body apart in slow motion.
 
-A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 14 seconds.
+The crystal holds while its hero fights beside it, and suffers most while they are down.
+A fallen hero stands up again at the crystal: after 6 seconds the first time, and longer after each fall, up to 16 seconds.
 
 Clear the Abyss Citadel once and the story ends; the Codex keeps the ending for another look.
 
