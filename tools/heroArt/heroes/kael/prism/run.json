@@ -1,37 +1,37 @@
 {
-  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 25 degrees, the crystal greatblade carried in both hands angled down and back at his side, lavender half cape streaming back. IMPORTANT: the second row is NOT a copy of the first row. The first row is the step on the near leg and the second row is the step on the far leg, so in every column the legs are in opposite positions between the two rows: where the top pose has the near leg forward, the pose below it has the near leg back",
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 25 degrees, the crystal greatblade carried in both hands angled down and back at his side, lavender half cape streaming back. The NEAR leg is the one closer to the viewer, drawn fully in front; the FAR leg is the one farther away, drawn partly hidden and one shade darker. The second row is the other half of the stride, so in every column the legs have swapped: where the top pose has the near leg in front of the body, the pose below it has the near leg behind the body",
   "poses": [
     [
       "run1",
-      "contact: the NEAR leg (closest to the viewer, drawn in front and fully visible) reaches far ahead with the heel touching the floor, the FAR leg (behind it, partly hidden and slightly darker) stretched out behind"
+      "the NEAR leg reaches far forward in front of the body with the heel touching the floor; the FAR leg is behind the body, stretched back"
     ],
     [
       "run2",
-      "down: the near leg bent under the body taking the weight, the far leg folding up behind, body lowest"
+      "the NEAR leg is bent under the body taking the weight; the FAR leg is behind the body, folded up with the heel high, body lowest"
     ],
     [
       "run3",
-      "passing: the near leg straight under the body, the far knee swinging forward past it"
+      "the NEAR leg is straight under the body; the FAR knee swings forward past it in front of the body"
     ],
     [
       "run4",
-      "push off: the near leg pushing off behind, the far knee raised high in front, body highest, both feet off the floor"
+      "the NEAR leg pushes off behind the body; the FAR knee is raised high in front, both feet off the floor, body highest"
     ],
     [
       "run5",
-      "contact with the legs swapped: the FAR leg reaches far ahead with the heel touching the floor, the NEAR leg stretched out behind"
+      "the FAR leg reaches far forward in front of the body with the heel touching the floor; the NEAR leg is behind the body, stretched back"
     ],
     [
       "run6",
-      "down: the far leg bent under the body taking the weight, the near leg folding up behind, body lowest"
+      "the FAR leg is bent under the body taking the weight; the NEAR leg is behind the body, folded up with the heel high, body lowest"
     ],
     [
       "run7",
-      "passing: the far leg straight under the body, the near knee swinging forward past it"
+      "the FAR leg is straight under the body; the NEAR knee swings forward past it in front of the body"
     ],
     [
       "run8",
-      "push off: the far leg pushing off behind, the near knee raised high in front, body highest, both feet off the floor"
+      "the FAR leg pushes off behind the body; the NEAR knee is raised high in front, both feet off the floor, body highest"
     ]
   ],
   "refs": [
