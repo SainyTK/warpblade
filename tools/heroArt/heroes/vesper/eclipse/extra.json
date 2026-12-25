@@ -1,46 +1,52 @@
 {
-  "intro": "her air dive, her execution and her ultimate, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "intro": "in-between poses and loose items for a hand-drawn arcade fighting game",
   "poses": [
     [
-      "airDawn",
-      "diving down from the air: body angled steeply down and to the right, gold blade driven down ahead of her, skirts streaming up"
+      "blade",
+      "ONLY the gold blade and the black blade lying side by side as one pair by itself, no character, no hand, lying perfectly level, tip pointing right, centred in the cell"
     ],
     [
-      "executeA",
-      "leaping up for a finishing blow: high in the air, back arched, both blades raised above her head in a cross, skirts streaming down"
+      "skid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, weapon held back, hair and cloth swinging forward past her body"
     ],
     [
-      "executeB",
-      "the finishing blow landed: dropped to one knee, both blades driven down and forward in a cross, hair thrown forward"
+      "recoverLow",
+      "coming back up from a low cut: knees half bent, weapon returning to her side, eyes ahead"
     ],
     [
-      "burstA",
-      "calling a total eclipse: standing tall, both blades crossed high above her head, face turned up, the glowing ring at her back huge"
+      "recoverHigh",
+      "bringing the weapon back down from a high cut: standing light on her feet, elbow bent, weapon angled up"
     ],
     [
-      "burstB",
-      "the light going out: arms flung wide to both sides with a blade in each hand, head bowed, skirts spread like wings"
+      "turn",
+      "turning around quickly, body side-on, cloth wrapping around her body, weapon held close"
     ],
     [
-      "finSlam",
-      "landing from a leap with both blades slammed down into the floor ahead of her, deep crouch, skirts crashing forward"
+      "guard",
+      "bracing: weapon held across her body, knees bent, chin low"
     ],
     [
-      "flourish",
-      "both blades joined end to end above her head into one long double blade, held in both hands, standing on one toe, the glowing ring blazing"
+      "power",
+      "a great surge of eclipse gold power: feet apart, back arched, both arms thrown out and down, head raised, hair and cloth blown straight up, hard-edged eclipse gold energy flames licking up around the body, no soft glow, no haze"
     ],
     [
-      "twinAir",
-      "in the air, both blades swept down and forward together in one cut, knees tucked, skirts flying up"
+      "win",
+      "a graceful dancer's finishing pose on one toe, both blades raised, the eclipse ring shining behind her"
     ]
   ],
   "refs": [
     "vesper/eclipse/key"
   ],
   "grounded": [
-    "executeB",
-    "burstA",
-    "burstB",
-    "finSlam"
+    "skid",
+    "recoverLow",
+    "recoverHigh",
+    "turn",
+    "guard",
+    "power",
+    "win"
+  ],
+  "items": [
+    "blade"
   ]
 }
