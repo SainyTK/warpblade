@@ -1,5 +1,7 @@
 import type { TrackedStats } from "./achievement";
 import type { PickToolKey } from "./build";
+import type { FormId } from "./heroSheet";
+import type { MasteryPoints } from "./mastery";
 import type { StatKey } from "./stats";
 
 export type ArmorySection = "Stats" | "Picks" | "Gear" | "Fortune";
@@ -35,14 +37,16 @@ export interface ArmoryRates {
   xp: number;
   foeHp: number;
   foeDamage: number;
+  heavy: number;
+  evade: number;
 }
 
-export interface FortuneItem extends ItemBase {
-  kind: "fortune";
+export interface RateItem extends ItemBase {
+  kind: "rate" | "fortune";
   perLevel: Partial<ArmoryRates>;
 }
 
-export type ArmoryItem = StatItem | ToolItem | GearItem | FortuneItem;
+export type ArmoryItem = StatItem | ToolItem | GearItem | RateItem;
 
 export interface MetaSave {
   coins: number;
@@ -52,7 +56,11 @@ export interface MetaSave {
   achievements: string[];
   tracked: TrackedStats;
   unlocks: string[];
-  recipes: string[];
+  /** classes, techniques and ascensions held at least once, for the Codex */
+  seen: string[];
+  mastery: MasteryPoints;
+  /** the class each hero starts a run in, when it is not the base class */
+  startForms: Record<string, FormId>;
 }
 
 export interface LegacyShopPrice {
