@@ -1,0 +1,15 @@
+{
+  "intro": "her execution, her ultimate and the last finishing poses, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    ["executeA", "leaping up for a finishing blow: high in the air, body arched back, both blades raised above her head in a cross, hair and coat streaming down"],
+    ["executeB", "the finishing blow landed: dropped to one knee, both blades driven down and forward through the space in front of her in a cross, hair thrown forward"],
+    ["burstA", "calling a total eclipse: standing tall, both blades crossed high above her head, face turned up, coat and hair blown upward, eyes glowing violet"],
+    ["burstB", "the light going out: arms flung wide to both sides with a blade in each hand, chest open, head bowed, coat spread like wings"],
+    ["finSpin", "spinning on one foot with both blades held straight out to her sides like the hands of a clock, coat flared into a circle, seen from the side"],
+    ["finSlam", "landing from a leap with both blades slammed down into the floor ahead of her, deep crouch, knees bent hard, coat and hair crashing forward"],
+    ["lean", "a tired one-sided cut: off balance, long dark blade dragged out to the right at the end of a swing, body tipping forward, short blade forgotten at her side"],
+    ["wheelB", "just after throwing both blades: both arms flung forward with open EMPTY hands, no blades anywhere, leaning forward on the front foot"]
+  ],
+  "refs": ["vesper/base/key"],
+  "grounded": ["executeB", "burstA", "burstB", "finSpin", "finSlam", "lean", "wheelB"]
+}

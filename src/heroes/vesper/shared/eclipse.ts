@@ -1,0 +1,28 @@
+import { strikeAround, strikeFoe, tech } from "../../../combat";
+import { enemyCenter } from "../../../game/enemies/enemy";
+import { sfx } from "../../../services/audio";
+import type { Enemy } from "../../../types/enemy";
+import type { Landed } from "../../../types/moves";
+import { RAMPS, vfx } from "../../../vfx";
+
+const CORE = { power: 1.6, breaks: 1, push: 40 } as const;
+const AROUND = { radius: 34, wide: 52, power: 1, push: 90 } as const;
+const MOVE = "eclipse";
+
+/** both marks met: the foe bursts as a black sun, the blow breaks it and the burst cuts those around */
+export function eclipseAt(foe: Enemy): Landed[] {
+  const [x, y] = enemyCenter(foe);
+  const radius = tech("ve_eclipse") > 0 ? AROUND.wide : AROUND.radius;
+  vfx({ kind: "book", book: "orb", x, y, ramp: RAMPS.dusk, size: radius * 1.2, life: 0.2 });
+  vfx({ kind: "ring", x, y, ramp: RAMPS.dawn, radius: radius * 1.15, life: 0.24, bend: 0.45 });
+  vfx({ kind: "sparks", x, y, ramp: RAMPS.dawn, count: 10, spread: 180, speed: 220, gravity: 0, life: 0.2 });
+  sfx.shatter(1.35);
+  strikeFoe(foe, CORE, { kind: "core", move: MOVE, fromX: x });
+  return strikeAround(
+    x,
+    y,
+    radius,
+    { power: AROUND.power, breaks: 0, push: AROUND.push },
+    { kind: "core", move: MOVE, but: new Set([foe]) },
+  );
+}

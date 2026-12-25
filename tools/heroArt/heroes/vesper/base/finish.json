@@ -1,0 +1,15 @@
+{
+  "intro": "the last step of a twin blade dance and the finishers that follow it, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    ["dusk5a", "wind-up for a huge overhead cut: rising on her toes, long dark blade raised high above and behind her head in both hands, back arched, hair lifting"],
+    ["dusk5b", "the huge overhead cut landed: deep wide stance, long dark blade slammed down to the floor ahead of her, short pale blade flung out behind, coat thrown forward"],
+    ["dawn5a", "wind-up for a rising stab: sunk very low, short pale blade held reversed down by her left knee, long dark blade held back for balance"],
+    ["dawn5b", "the rising stab: springing upward off one foot, left arm driven straight up and forward with the short pale blade, body stretched tall"],
+    ["finA", "gathering both blades: feet planted wide, both blades crossed in an X in front of her chest, head lowered, hair and coat lifting as if in a wind"],
+    ["finLow", "a single wide finishing cut: long stride forward, long dark blade swept all the way out to the right at waist height, short pale blade held back close"],
+    ["finCross", "a crossing finish: both arms flung outward after crossing, long dark blade out high to the right and short pale blade out low to the right, body facing right, coat flaring"],
+    ["finHigh", "leaping high for a finish: in the air with knees tucked, both blades raised above her head together, hair streaming down below her"]
+  ],
+  "refs": ["vesper/base/key"],
+  "grounded": ["dusk5a", "dusk5b", "dawn5a", "finA", "finLow", "finCross"]
+}
