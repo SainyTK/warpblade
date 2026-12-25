@@ -1,0 +1,15 @@
+{
+  "intro": "kicks and a spinning whirlwind attack in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["kickA", "wind-up for a turning kick: body turned away so his back faces us, one knee chambered high, scimitar held low behind him, arms out for balance"],
+    ["kickB", "the turning kick at full extension: standing on one leg, the other leg straight out to the right at head height, sole of the sandal leading, scimitar held back, sash whipping around"],
+    ["whirl1", "whirling like a top with arms out wide: on the ball of one foot, scimitar held straight out to the right, free arm out to the left, sash and clothes flared out flat in a disc around him"],
+    ["whirl2", "whirling like a top, a quarter turn later: seen from the front, both arms stretched out to each side, scimitar pointing toward us at the left, trousers ballooning, sash flying around"],
+    ["whirl3", "whirling like a top seen from behind in back three-quarter view: arms out wide, scimitar at the far left, the back of his turban and clothes, sash flaring out"],
+    ["flingA", "the end of a whirl: crouched deep and wound up, scimitar pulled back behind his head in both hands, sash still circling around him"],
+    ["flingB", "the flinging finish: a huge forward lunge, scimitar swung down and out ahead of him to the right at full reach, back leg straight, sash and turban tail thrown forward"],
+    ["bounce", "bouncing up off a foe in mid air: body upside down in a forward flip, legs pushing up and back, scimitar held out to the side, sash streaming below"]
+  ],
+  "refs": ["zafir/base/key"],
+  "grounded": ["kickA", "kickB", "whirl1", "whirl2", "whirl3", "flingA", "flingB"]
+}

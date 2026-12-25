@@ -1,0 +1,15 @@
+{
+  "intro": "spinning dervish sword dance in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["spin1a", "wind-up for a spin: body twisted far to the left so his back half turns to us, scimitar drawn back low behind his left hip, weight on the front foot, sash swinging behind"],
+    ["spin1b", "the spin released: body unwound facing right, scimitar swept out flat at chest height to the right, arm straight, sash and trouser legs flaring out in a wide circle around him"],
+    ["spin2a", "wind-up for a rising spin: crouched low on one heel, scimitar held high over his right shoulder pointing back, free arm wrapped across his chest, sash wound around his waist"],
+    ["spin2b", "the rising spin at full stretch: up on the toes of one foot like a dancer, other leg lifted, scimitar raised in a high arc above his head to the right, sash flying up in a spiral"],
+    ["turnA", "a sharp change of direction: skidding on the front foot, body leaning back hard, scimitar held across his body pointing behind him, sash and turban tail thrown forward by the stop"],
+    ["turnB", "the reversing slash: pivoted on one foot, scimitar whipped out low and wide to the right at knee height, body low and stretched, free arm flung back, sash snapping in a curve"],
+    ["airA", "in the air, curled into a tight horizontal spin, knees tucked, scimitar held out along his body, sash wrapped around him like a ribbon"],
+    ["airB", "in the air, opened out from the spin: body flat and stretched to the right, scimitar sweeping out in front at full reach, legs trailing, sash streaming in a circle"]
+  ],
+  "refs": ["zafir/base/key"],
+  "grounded": ["spin1a", "spin1b", "spin2a", "spin2b", "turnA", "turnB"]
+}

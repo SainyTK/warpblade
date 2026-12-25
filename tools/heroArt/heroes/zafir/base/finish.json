@@ -1,0 +1,15 @@
+{
+  "intro": "a sandstorm ultimate, a finishing execution and kicks in the air in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["burstA", "calling a storm: feet planted wide, both arms raised up and out with open palms, head thrown back, scimitar held up in one hand, sash and clothes blown upward by wind"],
+    ["burstB", "the eye of the storm: spinning on one foot with the free leg lifted, arms out wide, scimitar held straight out, head tilted, robes and sash flared out in a perfect circle"],
+    ["burstC", "the storm's end: a deep wide stance, scimitar swung down and out to the right in a huge arc, free arm thrown back, sash flung forward"],
+    ["executeA", "leaping into a finishing spin: high in the air, body coiled sideways, scimitar held overhead in both hands, knees tucked"],
+    ["executeB", "the finishing strike landing: dropped to one knee, scimitar driven down and forward to the right at full reach, body low, sash and turban tail thrown forward"],
+    ["airKickA", "in the air, winding up a kick: body leaning back, one knee pulled up to the chest, scimitar held out behind, sash floating up"],
+    ["airKickB", "in the air, a flying kick: body stretched flat, one leg driven straight out to the right and slightly down, scimitar held back, sash streaming behind"],
+    ["whirl4", "whirling like a top, leaning into the turn: on the ball of one foot, body tilted, scimitar held low out to the right, free arm raised high, clothes flared out in a tilted disc"]
+  ],
+  "refs": ["zafir/base/key"],
+  "grounded": ["burstA", "burstB", "burstC", "executeB", "whirl4"]
+}
