@@ -1,0 +1,599 @@
+{
+  "version": "2.0.0",
+  "kind": "big",
+  "date": "2026-12-26",
+  "title": "Every Blow Answers",
+  "tagline": "Mashing loses. Foes steel themselves and strike back, every hero plays by a mechanic of their own, and each one advances into one of two classes.",
+  "intro": "We called 1.0 the last version. Then we kept playing it and saw what was wrong: you could walk at the nearest foe, press Attack fast and win. The nine heroes looked different and played the same, and a class was mostly a new coat. So we took the fight, the growth, the heroes and the way they are drawn, and built all four again. The stages, the crystal and the story are where you left them.",
+  "highlights": [
+    {
+      "title": "The duel",
+      "text": "Every foe worth a second look now answers. Hit it with quick blows alone and it turns to Steel: it shines gold, stops flinching and strikes back. A heavy crushes it. Heavies, counters and the ends of strings empty its break bar, and Heavy beside a Broken foe is an execution that gives back HP.",
+      "media": {
+        "kind": "video",
+        "file": "duel.mp4",
+        "poster": "duel.png",
+        "alt": "Beside the Warp crystal in the Sunlit Ruins, the Prism Knight lifts a line of boars off the floor, breaks a guard that glows gold, and executes it with a violet cross of light while the word BROKEN hangs over it.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Two classes for every hero",
+      "text": "At level 8 the run stops for the biggest choice in it. Each hero advances into one of two classes, with a costume, a Core, a Skill and strings of its own. At level 22 the class ascends, and one rule of how it fights changes.",
+      "media": {
+        "kind": "video",
+        "file": "class.mp4",
+        "poster": "class.png",
+        "alt": "Kael shatters a Rift gate and advances. Violet light bursts out of him, the picture loses its colour for a moment, and he stands up as the Prism Knight in silver armour.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Nine ways to play",
+      "text": "Kael throws his sword and warps to it. Cerise fights on a beat. Saya holds a draw and lets go on the glint. Calder counts his shots. The same six buttons do something different in every pair of hands, and the Core on U belongs to one hero alone.",
+      "media": {
+        "kind": "video",
+        "file": "heroes.mp4",
+        "poster": "heroes.png",
+        "alt": "Four heroes one after another: Cerise lunges through a row of roses that bloom as she passes, Saya draws in one long line through a pack, Yun rains blue swords from the air over a bridge, and Zafir leaves a tornado of sand spinning in a library.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Drawn frame by frame",
+      "text": "The jointed puppets are gone. Every pose of every hero and class is its own drawing, 27 sets of them, and slashes, bursts and shock rings are painted effects that can bend the picture around them.",
+      "media": {
+        "kind": "video",
+        "file": "drawn.mp4",
+        "poster": "drawn.png",
+        "alt": "Under a black sun in the Abyss Citadel, the Oathbreaker drives a burning greatsword into the ground, and a pillar of red fire throws back a whole line of hounds.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Tells you can trust",
+      "text": "Every attack shows a colour before it lands. Gold can be crushed or countered. Red cannot be stopped, so get out of its way. An evade that begins just before the blow slows the world, and your next heavy crushes whatever it hits.",
+      "media": {
+        "kind": "image",
+        "file": "hud.png",
+        "alt": "The Prism Knight thrusts through a line of slimes beside the Warp crystal. Three of them glow gold. The HUD shows his portrait, HP, Energy and Ward gauge at the top left, the clock and crystal at the top, and the six buttons with the names of his moves at the bottom.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Kael",
+          "tag": "rework",
+          "summary": "The sword is a place: throw it, and you can be there.",
+          "context": "Throwing the sword was his whole story and only one of his buttons. Now the fight is about where the sword stands and who is between you and it.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "U throws the sword and U again warps to it, cutting everyone on the line."
+            },
+            {
+              "kind": "note",
+              "text": "With the sword away he has only short crystal palms, so choose when to let go of it."
+            },
+            {
+              "kind": "note",
+              "text": "Rift Dancer keeps two swords in the world and leaves a rift that bursts behind every warp."
+            },
+            {
+              "kind": "note",
+              "text": "Prism Knight never lets go of the sword: blows lodge shards, and his ward turns a gold blow into beams at every foe that carries one."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "kael.mp4",
+            "poster": "kael.png",
+            "alt": "The Rift Dancer bursts out of a violet rift, throws both swords ahead, and warps along the line between them toward the crystal.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Cerise",
+          "tag": "rework",
+          "summary": "She fights on a beat.",
+          "context": "A duelist should be the hero where timing matters most, and she had the same timing as everyone.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Press Attack on the glint and Tempo rises: longer, faster thrusts. Off the beat, the thrust is clumsy and Tempo falls."
+            },
+            {
+              "kind": "note",
+              "text": "Heavy spends Tempo on a lunge with one more stab for each."
+            },
+            {
+              "kind": "note",
+              "text": "U is a riposte: meet a gold blow, then J disarms and K runs the foe through."
+            },
+            {
+              "kind": "note",
+              "text": "Rose Maestra plants roses on the beat and makes them all bloom with one lunge."
+            },
+            {
+              "kind": "note",
+              "text": "Crimson Champion names a rival and can riposte even its red blows."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "cerise.mp4",
+            "poster": "cerise.png",
+            "alt": "The Rose Maestra fences with a crowd in front of a Rift gate, plants a row of red roses, and lunges through it as they all bloom.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Aldric",
+          "tag": "rework",
+          "summary": "He gives back what he is given.",
+          "context": "Blocking was the safe and slow choice. Now every blow the shield stops makes the next swing bigger.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Hold U to raise the shield and store each blow as Oath. The first moment of it is a perfect guard that counters."
+            },
+            {
+              "kind": "note",
+              "text": "Hold K to spend Oath on Judgement, a smash that grows with it."
+            },
+            {
+              "kind": "note",
+              "text": "Lightwarden hallows the ground he defends, which heals him and the crystal."
+            },
+            {
+              "kind": "note",
+              "text": "Oathbreaker throws the shield away, bears the blows and turns them into Wrath."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "aldric.mp4",
+            "poster": "aldric.png",
+            "alt": "In the Moonlit Ruins, the Lightwarden stands among pillars of golden light that burn every foe on his ground, and breaks one of them after another.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Vesper",
+          "tag": "rework",
+          "summary": "Two blades, one balance.",
+          "context": "She had two swords and one of them did the work.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "J is the long Dusk blade and K the short Dawn blade. Each press picks the next of five steps, so every order of them is a different string."
+            },
+            {
+              "kind": "note",
+              "text": "A foe that carries both marks bursts in an Eclipse. Lean on one blade too long and its blows turn feeble."
+            },
+            {
+              "kind": "note",
+              "text": "U leaves her shadow, and U again trades places with it."
+            },
+            {
+              "kind": "note",
+              "text": "Eclipse Dancer holds the balance in the middle until both blades strike together."
+            },
+            {
+              "kind": "note",
+              "text": "Nightshade vanishes and strikes from behind, and a kill gives the veil back."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "vesper.mp4",
+            "poster": "vesper.png",
+            "alt": "The Eclipse Dancer opens a violet eclipse over a crowd in Veil Spires, then weaves golden and dark cuts around the Warp crystal.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Saya",
+          "tag": "rework",
+          "summary": "One cut, at the right moment.",
+          "context": "The quickdraw drew as often as anyone else swung.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Hold J and let go on the glint for a Perfect Draw, a long cut that leaves a wound open."
+            },
+            {
+              "kind": "note",
+              "text": "K sheathes, and every open wound bursts at once."
+            },
+            {
+              "kind": "note",
+              "text": "U steps through a blow and fills the draw."
+            },
+            {
+              "kind": "note",
+              "text": "Petalblade stacks wounds to five and spreads them."
+            },
+            {
+              "kind": "note",
+              "text": "Storm Ronin flashes on to the next foe for as long as each cut kills."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "saya.mp4",
+            "poster": "saya.png",
+            "alt": "In the rain of Storm Marsh, Saya draws beside the Warp crystal. One line crosses a whole pack, and petals burst from every wound.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Yun",
+          "tag": "rework",
+          "summary": "Flying swords that stay where you send them.",
+          "context": "His spirit swords copied his blows. Now they are the blows, and where you leave them is the plan.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "J sends a sword ahead and it stays there. K calls them all back through everyone between."
+            },
+            {
+              "kind": "note",
+              "text": "Hold U and the swords in hand circle him, stopping shots."
+            },
+            {
+              "kind": "note",
+              "text": "Sword Immortal commands eight swords and rides one of them."
+            },
+            {
+              "kind": "note",
+              "text": "Mirror Sage turns a blow around and pushes and pulls the crowd into itself."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "yun.mp4",
+            "poster": "yun.png",
+            "alt": "The Sword Immortal flies over a stone bridge in the storm, plants columns of blue swords in the crowd below, and calls them back up through it.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Brynn",
+          "tag": "rework",
+          "summary": "Commit, and mean it.",
+          "context": "The heaviest sword in the game could be swung without a thought.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Hold J through three tiers and let go on the pulse for a True blow."
+            },
+            {
+              "kind": "note",
+              "text": "She shrugs off gold blows while she charges, and K is a shoulder tackle that lifts the charge."
+            },
+            {
+              "kind": "note",
+              "text": "U roars: it spends Fury, staggers everyone near and starts the next charge higher."
+            },
+            {
+              "kind": "note",
+              "text": "Earthshaker raises slabs of rock and smashes them into the crowd."
+            },
+            {
+              "kind": "note",
+              "text": "Blood Berserker pays for charges with HP and gets faster as it falls."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "brynn.mp4",
+            "poster": "brynn.png",
+            "alt": "In the Cinder Foundry, the Earthshaker raises slabs of rock, smashes them into the crowd, and brings her greatsword round in a wide arc of fire.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Zafir",
+          "tag": "rework",
+          "summary": "Keep turning.",
+          "context": "A dervish who stood still was only a swordsman with a scarf.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Every spin carries him the way you hold. Momentum grows while he turns and drains when he stops."
+            },
+            {
+              "kind": "note",
+              "text": "Hold K to whirl, and let go to fling what is left."
+            },
+            {
+              "kind": "note",
+              "text": "U vaults over a foe and leaves a mirage that foes strike."
+            },
+            {
+              "kind": "note",
+              "text": "Sandcaller leaves tornadoes that join into a storm."
+            },
+            {
+              "kind": "note",
+              "text": "Mirage Dancer leaves mirages that repeat his whirl."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "zafir.mp4",
+            "poster": "zafir.png",
+            "alt": "In the Drowned Archive, the Sandcaller turns through a crowd and back, then flings a whirl that stays behind as a tornado of sand.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Calder",
+          "tag": "rework",
+          "summary": "Count your shots.",
+          "context": "The gun in his gun sword was decoration.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Six rounds. Press U as a cut lands to fire through the foe."
+            },
+            {
+              "kind": "note",
+              "text": "U alone shoots, and the recoil moves him, or lifts him in the air."
+            },
+            {
+              "kind": "note",
+              "text": "Reload on the moving mark for hot rounds. Miss it and the reload is slow."
+            },
+            {
+              "kind": "note",
+              "text": "Siege Gunner braces and fires a beam whose shell turns from fire to ice to shock."
+            },
+            {
+              "kind": "note",
+              "text": "Deadeye fires two guns and bounces a shot off a coin through every foe he has marked."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "calder.mp4",
+            "poster": "calder.png",
+            "alt": "In Blightroot Hollow, the Deadeye slides past the Warp crystal firing two guns, breaks a foe, and finishes it with a golden cross of shots.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Steel",
+          "tag": "new",
+          "summary": "Quick blows alone no longer hold a foe.",
+          "context": "In 1.0 a script that walked at the nearest foe and pressed Attack had 34 kills and all of its HP after 17 seconds. Played that way, every class now loses the first stage within about two minutes.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A foe hit by several quick blows in a row stops flinching, takes much less from the next ones and strikes back."
+            },
+            {
+              "kind": "note",
+              "text": "A heavy, a Skill or a Core move that lands clears it. On a foe already in Steel it is a crush, which breaks the most."
+            }
+          ]
+        },
+        {
+          "name": "Gold and red",
+          "tag": "new",
+          "summary": "The colour of a tell says what you can do about it.",
+          "context": "A crowd is only fair if you can read it. Tells are drawn over everything, and only a few foes come for you at once.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Gold blows can be crushed by a heavy or met with a counter."
+            },
+            {
+              "kind": "note",
+              "text": "Red blows go through guards and counters. Evade them."
+            },
+            {
+              "kind": "note",
+              "text": "Foes no longer hurt by touch. Only their attacks do."
+            }
+          ]
+        },
+        {
+          "name": "Breaking",
+          "tag": "new",
+          "summary": "Tougher foes have a break bar, and a Broken foe can be executed.",
+          "context": "We wanted a reason to pick one foe out of a crowd and finish it.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Heavies, counters, crushes and the ends of strings fill the break. Quick blows never do."
+            },
+            {
+              "kind": "note",
+              "text": "A Broken foe is helpless and takes half as much damage again."
+            },
+            {
+              "kind": "note",
+              "text": "An execution gives back HP and shakes the foes around it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Growth",
+          "tag": "rework",
+          "summary": "Fewer choices, and each one changes how you play.",
+          "context": "Twenty skills a hero sounded like a lot, but most of them added a number. The elements, Resonance, Fusions, evolutions and Rift Arts are gone, and their place went to the class.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "What a level gives",
+              "before": "one of 20 skills",
+              "after": "a class, an ascension or a technique"
+            },
+            {
+              "kind": "note",
+              "text": "The class comes at level 8, the ascension at 22, and ten techniques between level 3 and 28."
+            },
+            {
+              "kind": "note",
+              "text": "A technique changes one of your hero's own moves and has two ranks."
+            },
+            {
+              "kind": "note",
+              "text": "Attack and HP rise with every level."
+            }
+          ]
+        },
+        {
+          "name": "Class Mastery",
+          "tag": "new",
+          "summary": "Every run in a class counts toward its Mastery, won or lost.",
+          "context": "Runs start over. The class you love should not feel new every time.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Rank 2 opens the class's secret technique."
+            },
+            {
+              "kind": "note",
+              "text": "Rank 3 lets a run start in that class."
+            },
+            {
+              "kind": "note",
+              "text": "Rank 4 starts it with a technique of your choice."
+            },
+            {
+              "kind": "note",
+              "text": "Rank 5 gives the class its master colours."
+            }
+          ]
+        },
+        {
+          "name": "Rank",
+          "tag": "new",
+          "summary": "Fight with variety and your rank climbs from D to S.",
+          "context": "The strongest thing to do should also be the most fun to watch.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A higher rank deals more damage and earns more experience."
+            },
+            {
+              "kind": "note",
+              "text": "Being hit, standing still and repeating yourself bring it down."
+            },
+            {
+              "kind": "note",
+              "text": "A move used again and again goes stale and deals less."
+            }
+          ]
+        },
+        {
+          "name": "Your save",
+          "tag": "adjusted",
+          "summary": "Everything you earned carries over.",
+          "context": "Skills are gone, so what you paid for them comes back.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Gold, heroes, stages, Hyper stages, Armory levels and achievements stay."
+            },
+            {
+              "kind": "note",
+              "text": "Gold spent on opening skills is returned."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "entries": [
+        {
+          "name": "Armory",
+          "tag": "adjusted",
+          "summary": "Every item works for every hero and class.",
+          "context": "Some items spoke about MP and dashes that no longer exist.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Arcana is now Breaker: heavies deal 6% more a level."
+            },
+            {
+              "kind": "note",
+              "text": "Wellspring raises Energy, Endurance brings evades back faster, and Aftershock now sends its shockwave from every evade."
+            },
+            {
+              "kind": "note",
+              "text": "A Hyper stage now rewards one more reroll, skip or banish in every run."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "Heroes",
+          "tag": "rework",
+          "summary": "27 sets of drawings, one for every hero and class.",
+          "context": "The old heroes were cut into parts and moved on joints, and it showed in every heavy swing.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Each class has its own costume in every pose, its own portrait and its own technique icons."
+            },
+            {
+              "kind": "note",
+              "text": "Heroes and effects are now composed on the graphics card, at the same pixel size as the world."
+            }
+          ]
+        },
+        {
+          "name": "Damage numbers",
+          "tag": "fix",
+          "summary": "Numbers no longer pile up on each other.",
+          "context": "In a crowd they used to run into the ones above and turn into a blur.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A number stops rising under the one above it and never appears on top of one still showing."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
