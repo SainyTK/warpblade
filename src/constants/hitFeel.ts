@@ -42,7 +42,7 @@ export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.17, least
 export const CONTACT_FLASH = {
   until: 0.7,
   seconds: 0.045,
-  after: 0.3,
+  after: 0.15,
   repeatGap: 0.16,
   repeat: 0.06,
   rings: 3,
