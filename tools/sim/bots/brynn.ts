@@ -81,6 +81,13 @@ function answerThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
     }
     return true;
   }
+  const high = threat.lift > FLYER_LIFT;
+  if (high && threat.foe.duel.tellFor > RED_LEAD) {
+    letGo(pad);
+    pad.walk(-toward(threat, hero.face));
+    pad.tap("evade");
+    return true;
+  }
   if (charging) {
     if (threat.gap < REACH && threat.ahead) {
       pad.tap("heavy");
@@ -206,7 +213,8 @@ export const brynn: Bot = {
       return;
     }
     pad.walk(target.ahead ? 0 : toward(target, hero.face));
-    if (target.lift > 50 && hero.ground && target.gap < 20) {
+    if (target.lift > FLYER_LIFT + 10 && hero.ground && target.gap < 30) {
+    letGo(pad);
       pad.tap("jump");
       return;
     }
