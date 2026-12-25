@@ -157,5 +157,6 @@ On the Sunlit Ruins the 27 classes lose at 1:20 to 2:39 on average, and no run o
 Good play clears 98% of first-stage runs and 85% of later ones.
 The stages share one foe strength, so the clear rate follows each stage's twist and foes; the Veil Spires are the hardest, with three times the elites.
 A fall costs the crystal about a fifth of its HP, so a fifth fall usually loses the stage.
-The casual bot clears about as often as each hero's own bot, so its 35 to 55% target is not met.
+The casual bot clears 87% of first-stage runs, above its 35 to 55% target.
+On the Storm Marsh, the Frostglass Caverns, the Veil Spires and the Abyss Citadel together it clears 61%, where each hero's own bot clears 85%.
 A base class that never advances may lose later stages; no real run stays in it.
