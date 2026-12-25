@@ -17,7 +17,7 @@ export interface BossSignature {
 export type StrikeShape = "low" | "tall" | "high";
 
 /** what a strike is made of: the boss's own stuff, so its ground and its body match */
-export type StrikeMatter = "root" | "mud" | "ice" | "bolt" | "storm" | "ink" | "moonfire" | "rift" | "rot" | "void";
+export type StrikeMatter = "root" | "mud" | "ice" | "bolt" | "storm" | "ink" | "fire" | "rift" | "rot" | "void";
 
 /** a stretch of floor one strike covers; a ripple runs from `from` to `to` over that many seconds */
 export interface StrikeZone {

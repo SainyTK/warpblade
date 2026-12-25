@@ -62,7 +62,7 @@ export const MATTER: Readonly<Record<StrikeMatter, Matter>> = {
   ice: { look: lightLook, sound: () => sfx.shatter(), draw: spike },
   rift: { look: lightLook, sound: () => sfx.shatter(), draw: spike },
   void: { look: lightLook, sound: () => sfx.shatter(), draw: spike },
-  moonfire: { look: lightLook, sound: () => sfx.boom(), draw: flame },
+  fire: { look: lightLook, sound: () => sfx.boom(), draw: flame },
   storm: { look: lightLook, sound: () => sfx.thunder(), draw: flame },
   bolt: { look: lightLook, sound: () => sfx.thunder(), draw: flame, drawTall: pillar },
 };

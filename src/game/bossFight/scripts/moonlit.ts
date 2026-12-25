@@ -11,7 +11,7 @@ const graveSweep = (wind: number): ScriptBeat => ({
 /** burns all the ground before it: only its back is safe */
 export const gravewarden: BossScript = {
   every: [6.5, 5],
-  matter: "moonfire",
+  matter: "fire",
   roar: "wind",
   hit: 17,
   beats: (phase) => (phase === 1 ? [graveSweep(1)] : [graveSweep(0.9), graveSweep(0.7), graveSweep(0.95)]),
@@ -34,7 +34,7 @@ const sent = (wind: number): ScriptBeat => ({
 /** calls the moonfire home from both ends of the field, then sends it out again: jump each time it passes */
 export const gloamShepherd: BossScript = {
   every: [7, 5.5],
-  matter: "moonfire",
+  matter: "fire",
   roar: "summon",
   hit: 18,
   beats: (phase) => {

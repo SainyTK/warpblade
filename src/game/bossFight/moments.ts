@@ -102,7 +102,7 @@ export function burst(f: BossFight, big: boolean): void {
   const y = f.at[1] + fxRng.range(-spread, spread * 0.6);
   const light = f.profile.light;
   lights.add(x, y, big ? 60 : 26, light, big ? 0.5 : 0.4, big ? 0.35 : 0.2);
-  flare(x, y, light, big ? 30 : 14, big ? 220 : 150);
+  flare(x, y, light, big ? 10 : 4, big ? 240 : 170);
   shake(big ? 0.4 : 0.15, big ? 4 : 2);
   if (big) sfx.boom();
   else sfx.hit(true, fxRng.range(0.7, 1.1));

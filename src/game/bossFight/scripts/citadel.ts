@@ -45,7 +45,7 @@ const quake = (wind: number): ScriptBeat => ({
 /** asks for every answer in turn: its back, its feet, then the air */
 export const abyssSovereign: BossScript = {
   every: [7, 5],
-  matter: "bolt",
+  matter: "fire",
   roar: "summon",
   hit: 19,
   beats: (phase) => {
