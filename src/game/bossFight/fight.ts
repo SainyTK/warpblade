@@ -280,7 +280,7 @@ function follow(f: BossFight, boss: Enemy, dt: number): void {
   resistControl(f.control, boss, dt);
   if (!f.opening) updatePoise(f.poise, boss, dt);
   if (scripting(f)) return;
-  const phase = phaseNow(f, boss);
+  const phase = Math.min(f.phase + 1, phaseNow(f, boss));
   if (phase > f.phase) {
     f.phase = phase;
     f.charging = 0;

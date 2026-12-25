@@ -94,7 +94,7 @@ function rest(e: Enemy): void {
   Object.assign(e, { state: "drift", st: 0, n: 0, cd });
 }
 
-export function releaseFeathers(e: Enemy): void {
+function releaseFeathers(e: Enemy): void {
   const count = stormy(e) ? FEATHERS.storm : FEATHERS.calm;
   const sx = e.x + e.face * 6;
   const sy = e.y - 4;

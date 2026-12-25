@@ -139,7 +139,7 @@ function erupt(e: Enemy): void {
   enter(e, "recover");
 }
 
-export function pageStorm(e: Enemy): void {
+function pageStorm(e: Enemy): void {
   const pose = wyrmPose(e, game.t);
   const [hx, hy] = pose.main.head;
   const x = e.x + e.face * hx;
