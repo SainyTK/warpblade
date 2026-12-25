@@ -30,7 +30,7 @@ const steam = new Rng(717);
 /** the braziers burn low in the wet */
 const BRAZIER_FIRE = 0.5;
 
-const MARSH_FOG: FogBank = { y: 138, deep: 14, count: 6, strength: 0.26, drift: 4 };
+const MARSH_FOG: FogBank = { y: 138, deep: 12, count: 5, strength: 0.26, drift: 4 };
 
 export const rain: SceneDef = {
   palette: rainPalette,

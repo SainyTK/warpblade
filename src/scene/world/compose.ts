@@ -9,6 +9,7 @@ export type Mask = "all" | "arriving" | "leaving";
 
 const BAYER_SIDE = 4;
 const EVERY_COLUMN = 15;
+const LONG_RUN = 96;
 
 function maskBits(iy: number, fade: number, mask: Mask): number {
   if (mask === "all") return EVERY_COLUMN;
@@ -18,6 +19,10 @@ function maskBits(iy: number, fade: number, mask: Mask): number {
 }
 
 function copyRun(pixels: Uint32Array, from: number, to: number, count: number, bits: number): void {
+  if (bits === EVERY_COLUMN && count >= LONG_RUN) {
+    color.set(pixels.subarray(from, from + count), to);
+    return;
+  }
   if (bits === EVERY_COLUMN) {
     for (let j = 0; j < count; j++) color[to + j] = pixels[from + j];
     return;

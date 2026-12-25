@@ -108,7 +108,7 @@ const MOON_SHAFTS: readonly Shaft[] = [
   { x: 238, y: 54, lean: -0.7, reach: 100, wide: 14 },
   { x: 262, y: 58, lean: 0.25, reach: 98, wide: 11 },
 ];
-const GRAVE_FOG: FogBank = { y: 144, deep: 13, count: 6, strength: 0.3, drift: 3 };
+const GRAVE_FOG: FogBank = { y: 144, deep: 11, count: 5, strength: 0.3, drift: 3 };
 
 export const night: SceneDef = {
   palette: NIGHT_PALETTE,

@@ -65,7 +65,7 @@ function paletteAt(k: number): ScenePalette {
   return cached.p;
 }
 
-const EMBER_HAZE: FogBank = { y: 140, deep: 18, count: 6, strength: 0.3, drift: 3 };
+const EMBER_HAZE: FogBank = { y: 140, deep: 14, count: 5, strength: 0.3, drift: 3 };
 
 export const abyss: SceneDef = {
   palette: paletteAt,

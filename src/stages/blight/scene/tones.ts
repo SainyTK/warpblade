@@ -35,6 +35,7 @@ const TUNNEL: Source = {
 
 const MARSH: Source = {
   ...TUNNEL,
+  glowA: "#52d67c",
   shaft: "#d0ec7a",
   trunkFar: "#262a22",
   trunkNear: "#171914",
@@ -53,7 +54,7 @@ const HEART: Source = {
   trunkFar: "#2e2026",
   trunkNear: "#1c1216",
   trunkRim: "#604250",
-  glowA: "#b86ee6",
+  glowA: "#ff7a5a",
   glowB: "#c6e05a",
   loam: "#2c1820",
   loamDeep: "#14080e",
