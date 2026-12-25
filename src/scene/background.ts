@@ -13,6 +13,7 @@ import { RUIN_TOWERS, roofRow, type Tower } from "./towerPlaces";
 // each part draws from its own seeded stream, so an era's sky or star count never reshapes the towers or the moss
 const SEEDS = { stars: 3, towers: 5, ground: 7, platforms: 9, sky: 11, decorate: 13, detail: 17 } as const;
 const PART_STRIDE = 101;
+const WINDOW_DROP = 3;
 
 function sky(bg: Uint32Array, P: ScenePalette, stars: number): void {
   const r = new Rng(SEEDS.stars);
@@ -44,7 +45,7 @@ function towers(bg: Uint32Array, P: ScenePalette, places: readonly Tower[], wind
       const wx = tx + r.int(2, tw - 4);
       const wy = top + r.int(8, 50);
       const roll = r.next();
-      if (wy >= GROUND - 6) continue;
+      if (wy >= GROUND - 6 || wy < roofRow(tower, wx, broken) + WINDOW_DROP) continue;
       const lit = roll < windows;
       bg[wy * PLATE_W + wx] = lit ? P.windowLit : P.windowDark;
       bg[(wy + 1) * PLATE_W + wx] = lit ? P.windowLow : P.windowDark;

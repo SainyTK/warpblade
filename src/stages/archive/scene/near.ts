@@ -23,6 +23,13 @@ const COLUMNS = [
   { x: 330, tall: 54 },
   { x: 556, tall: 34 },
 ] as const;
+const SWELLS = [
+  { x: 74, wide: 44, tall: 14 },
+  { x: 216, wide: 28, tall: 9 },
+  { x: 340, wide: 52, tall: 16 },
+  { x: 470, wide: 30, tall: 10 },
+  { x: 590, wide: 40, tall: 13 },
+] as const;
 const DIM = 0.5;
 
 function pile(c: Cutout, r: Rng, x: number, base: number, books: number, cover: () => Color, pages: Color): void {
@@ -70,7 +77,6 @@ export function paintArchiveNear(sheet: PlatePaint): void {
 
 export function paintArchiveFront(sheet: PlatePaint): void {
   const c = new Cutout(sheet);
-  const r = new Rng(SEED + 1);
   const dark = scale(SCENE.stone[0], 0.75);
   for (const [x, low] of [
     [70, 22],
@@ -88,13 +94,13 @@ export function paintArchiveFront(sheet: PlatePaint): void {
       dark,
     );
   }
-  for (const [x, books] of [
-    [140, 5],
-    [166, 3],
-    [300, 4],
-    [452, 5],
-    [480, 4],
-    [604, 5],
-  ] as const)
-    pile(c, r, x, 181, books, () => dark, dark);
+  const ink = scale(SCENE.ink[1], 0.7);
+  for (const swell of SWELLS)
+    c.column(
+      swell.x - swell.wide,
+      swell.x + swell.wide,
+      (x) => 181 - swell.tall * Math.cos(((x - swell.x) / swell.wide) * (Math.PI / 2)) ** 1.4 + Math.sin(x * 0.5) * 0.6,
+      () => 180,
+      ink,
+    );
 }

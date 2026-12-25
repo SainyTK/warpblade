@@ -25,7 +25,7 @@ export const boardwalk: GroundPaint = (wx, y, P) => {
   if (row === PLANK.deep) return P.mortar;
   const post = x % PLANK.posts;
   if (post < PLANK.post) return post === PLANK.post - 1 ? P.groundEdge : scale(P.stone, 0.95 - row * 0.008);
-  const ripple = Math.sin(x * 0.3 + row * 1.9) > 0.86;
+  const ripple = Math.sin(x * 0.3 + row * 1.9) + grain(x >> 4, row) > 1.72;
   const deep = mix(P.mortar, P.stone, 0.2 + 0.3 * grain(x >> 3, row >> 1));
   return ripple && row > 11 ? mix(deep, P.groundEdge, 0.5) : deep;
 };
@@ -48,7 +48,7 @@ export const graveEarth: GroundPaint = (wx, y, P) => {
   return scale(P.stone, strata - row * 0.012 + (grain(x, row) - 0.5) * 0.1);
 };
 
-const RUNE_SLAB = { wide: 32, tall: 11 } as const;
+const RUNE_SLAB = { wide: 32, tall: 11, carved: 0.55, lit: 0.84 } as const;
 
 export const runeSlabs: GroundPaint = (wx, y, P) => {
   const x = wrapped(wx);
@@ -62,9 +62,10 @@ export const runeSlabs: GroundPaint = (wx, y, P) => {
   if (u === 0 || v === RUNE_SLAB.tall - 1 || corner < 2) return P.mortar;
   if (v === 0) return P.stoneTop;
   const slab = Math.floor((x + (course % 2) * (RUNE_SLAB.wide / 2)) / RUNE_SLAB.wide);
-  const lit = grain(slab, course + 3) > 0.5;
+  const carved = grain(slab, course + 3);
   const mark = Math.abs(Math.abs(u - RUNE_SLAB.wide / 2) + Math.abs(v - 5) * 1.6 - 5) < 0.7;
-  if (mark) return lit ? P.mossTip : scale(P.stone, 0.7);
+  if (mark && carved > RUNE_SLAB.carved)
+    return carved > RUNE_SLAB.lit ? mix(P.stone, P.mossTip, 0.6) : scale(P.stone, 0.72);
   return scale(P.stone, 1.02 - v * 0.018 + (grain(slab, course) - 0.5) * 0.12);
 };
 

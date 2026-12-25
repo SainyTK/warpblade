@@ -6,6 +6,7 @@ import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { SCENE_COLORS as SC } from "./palette";
 
+const RECEDE = { from: 70, most: 0.62 } as const;
 const PIPE_ROWS = [
   { y: 141, r: 3.4 },
   { y: 149, r: 2.2 },
@@ -59,6 +60,7 @@ export function paintFoundryNear(sheet: PlatePaint): void {
     for (const p of PIPE_ROWS) c.box(x, p.y - p.r - 1, x + 3, p.y + p.r + 1, SC.steel[3]);
   c.box(0, 152, PLATE_W, GROUND, SC.steel[0]);
   c.light(mix(SC.steel[4], SC.heat, 0.35), SC.steel[0]);
+  c.haze(SC.steel[0], RECEDE.from, RECEDE.most);
 }
 
 export function paintFoundryFront(sheet: PlatePaint): void {
