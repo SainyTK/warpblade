@@ -56,7 +56,12 @@ const fits = (def: MoveDef): boolean => !def.needs || (def.needs === "floor") ==
 /** begin a move of the kit's; false when it cannot be paid for or needs other footing */
 export function start(id: string, options: StartOptions = {}): boolean {
   const def = kit().moves[id];
-  if (!def || !fits(def)) {
+  return def !== undefined && startMove(id, def, options);
+}
+
+/** begin a move every hero shares */
+export function startMove(id: string, def: MoveDef, options: StartOptions = {}): boolean {
+  if (!fits(def)) {
     return false;
   }
   if (def.energy && hero.energy < def.energy) {
