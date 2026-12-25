@@ -6,7 +6,6 @@ import type { DrawGrade } from "../shared/drawMoves";
 
 const CHEST = 18;
 
-/** a pink line that sheds petals along its length */
 export function petalCut(grade: DrawGrade, reach: number): void {
   const ramp = formRamp();
   const perfect = grade === "perfect";
@@ -22,7 +21,6 @@ export function petalCut(grade: DrawGrade, reach: number): void {
   }
 }
 
-/** a wound opens into a burst of petals */
 export function petalBurst(x: number, y: number, count: number): void {
   const ramp = formRamp();
   vfx({ kind: "book", book: "petals", x, y, ramp, size: 18 + count * 4, life: 0.26, alpha: 0.8 });
@@ -30,7 +28,6 @@ export function petalBurst(x: number, y: number, count: number): void {
   sfx.hit(false, 1.3);
 }
 
-/** a wound jumps from one foe to the next along a thin pink thread */
 export function petalJump(x: number, y: number, toX: number, toY: number): void {
   vfx({ kind: "line", x, y, toX, toY, width: 2, ramp: formRamp(), life: 0.18 });
 }

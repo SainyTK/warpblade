@@ -5,7 +5,6 @@ import { vfx } from "../../../vfx";
 const SHOCK = { radius: 52, power: 0.6, push: 190 } as const;
 const CHEST = 18;
 
-/** Rebuke: a perfect guard throws a shock around the hero */
 export function rebuke(): void {
   if (tech("al_rebuke") === 0) {
     return;

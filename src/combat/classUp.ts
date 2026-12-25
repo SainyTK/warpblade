@@ -11,13 +11,11 @@ function rise(): void {
   startMove("classUp", CLASS_UP);
 }
 
-/** take up a class in the middle of a fight, with the blast that goes with it */
 export function takeForm(id: FormId): void {
   wearForm(id);
   rise();
 }
 
-/** an ascension taken: the same blast, in the class's own colours */
 export function ascend(): void {
   rise();
 }

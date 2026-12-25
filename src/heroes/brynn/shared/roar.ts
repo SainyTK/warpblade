@@ -6,7 +6,6 @@ import { vfx } from "../../../vfx";
 
 const CHEST = 18;
 
-/** a Roar: everything near staggers and is thrown back */
 export function roarAround(radius: number, power: number): void {
   const ramp = formRamp();
   const y = hero.y - CHEST;

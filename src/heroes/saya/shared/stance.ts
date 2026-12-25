@@ -11,13 +11,11 @@ export const stanceRun = (): MoveRun | null => (hero.run && STANCES.has(hero.run
 
 export const beginStance = (): boolean => start(hero.ground ? "stance" : "airStance");
 
-/** J is up in the stance: how the draw comes out; null while it is held or outside the stance */
 export function letGo(glint: Glint): Grade | null {
   const run = stanceRun();
   return run && !buttonHeld("light") ? gradeOf(run.t, glint, pressLag()) : null;
 }
 
-/** the glint shows once per stance */
 export function tickStance(glint: Glint): void {
   const run = stanceRun();
   if (!run || run.n === GLINTED || run.t < glint.at) {
@@ -27,7 +25,6 @@ export function tickStance(glint: Glint): void {
   glintFlash(glint.span);
 }
 
-/** landing in the air stance keeps the charge in the floor stance */
 export function landStance(): void {
   const run = hero.run;
   if (run?.id !== "airStance") {
@@ -42,7 +39,6 @@ export function landStance(): void {
 
 const HOVER_FALL = 45;
 
-/** the air stance sinks slowly */
 export function hoverStance(): void {
   if (hero.run?.id === "airStance" && hero.vy > HOVER_FALL) {
     hero.vy = HOVER_FALL;

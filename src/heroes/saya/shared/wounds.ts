@@ -25,7 +25,6 @@ const wounds = (): Map<Enemy, Wound> => own<WoundState>().wounds;
 
 export const woundsOn = (e: Enemy): number => wounds().get(e)?.count ?? 0;
 
-/** every foe with an open wound, the nearest to a point first */
 export function wounded(x: number): Enemy[] {
   return [...wounds().keys()].filter((e) => e.hp > 0).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x));
 }
@@ -39,7 +38,6 @@ export function openWound(e: Enemy, count: number, cap: number, lasts = LASTS): 
   wounds().set(e, { count: Math.min(cap, woundsOn(e) + count), left: lasts });
 }
 
-/** close every wound of a foe and say how many there were */
 export function closeWounds(e: Enemy): number {
   const count = woundsOn(e);
   wounds().delete(e);
@@ -63,7 +61,6 @@ function drawMarks(e: Enemy, count: number, ramp: VfxRamp): void {
   }
 }
 
-/** wounds fade with time and close on the fallen; open ones show as fresh cuts across the foe */
 export function tickWounds(dt: number, ramp: VfxRamp, forever = false): void {
   const state = own<WoundState>();
   state.emberIn -= dt;

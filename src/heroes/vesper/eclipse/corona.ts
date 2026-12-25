@@ -12,7 +12,6 @@ const BLOW = { power: 1.8, breaks: 1, push: 120 } as const;
 const PULL = { power: 1.8, breaks: 1, pull: 10 } as const;
 const HALO = 30;
 
-/** a ring of light and dark around her that marks every foe it strikes with both blades */
 export function corona(): void {
   const wide = inEclipse() || tech("ve_ed_corona") > 0;
   const radius = wide ? WIDE : RADIUS;

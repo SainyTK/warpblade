@@ -15,7 +15,6 @@ export const STORM_DRAW: DrawSpec = {
   cut: stormCut,
 };
 
-/** no scabbard: quick spark cuts, a thunder chop, lightning called on wounds, flashes from foe to foe */
 export const STORM_MOVES: Readonly<Record<string, MoveDef>> = {
   ...drawMoves(STORM_DRAW),
   tap1: {

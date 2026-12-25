@@ -8,7 +8,7 @@ import { fxMaterial } from "./fxMaterial";
 import { fxPool } from "./fxPool";
 import { type LiveOf, progress } from "./live";
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform float uLength;

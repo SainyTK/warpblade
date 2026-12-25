@@ -6,7 +6,6 @@ import { mark } from "../shared/marks";
 const CUT = { from: 0.08, until: 0.26, box: [-14, 0, 14, 40], power: 1.1 } as const;
 const PERFECT_REACH = 52;
 
-/** with Over the Top, the flip cuts what it passes over, once */
 export function flipCut(run: MoveRun): void {
   if (run.id !== "evade" || tech("ve_flip") === 0 || run.landed > 0 || run.t < CUT.from || run.t > CUT.until) {
     return;
@@ -19,7 +18,6 @@ export function flipCut(run: MoveRun): void {
   run.landed += hits.length;
 }
 
-/** with Over the Top's second rank, a perfect flip marks every foe near her with both blades */
 export function perfectFlip(): void {
   if (hero.run?.id !== "evade" || tech("ve_flip") < 2) {
     return;

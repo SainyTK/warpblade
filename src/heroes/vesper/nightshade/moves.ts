@@ -7,7 +7,6 @@ import { blackVeil } from "./blackVeil";
 import { throwDaggers } from "./daggers";
 import { hundredKnivesCues } from "./hundredKnives";
 
-/** J: four quick cuts, weak from the front and twice as strong into a foe's back */
 export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
   nsCut1: {
     name: "Low Slash",
@@ -74,7 +73,6 @@ export const SHADE_CUTS: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** K: poisoned daggers; after one, two or three cuts a fan, a back flip throw, and a pinning blade */
 export const DAGGERS: Readonly<Record<string, MoveDef>> = {
   dagger: {
     name: "Dagger",

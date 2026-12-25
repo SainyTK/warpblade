@@ -13,7 +13,6 @@ export const DAMAGE_NUMBERS = {
   perFoe: 2,
   /** a number starts this far over the foe's head, clear of its HP bar */
   above: 12,
-  /** a new number moves up past those still showing until it overlaps none, in steps, at most this many times */
   stackStep: 5,
   stackTries: 12,
   /** seconds a number lives, plain and big */
@@ -24,7 +23,6 @@ export const DAMAGE_NUMBERS = {
   bigRise: -60,
   /** numbers of a skill's own hits rise slower, so the hero's own hits read first */
   quietRise: -32,
-  /** how fast the rise dies away */
   slowdown: 110,
   /** from this value on a number is drawn in thousands, as 123K */
   thousandsFrom: 100_000,

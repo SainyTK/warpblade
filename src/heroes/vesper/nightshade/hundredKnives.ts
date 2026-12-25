@@ -47,7 +47,6 @@ function close(): void {
   sfx.boom();
 }
 
-/** a knife from hiding into every foe in sight */
 export const hundredKnivesCues = (): readonly MoveCue[] => [
   doAt(0.02, open),
   ...Array.from({ length: MOST }, (_, i) => doAt(FIRST_AT + i * EVERY, (run) => knife(run, i))),

@@ -26,13 +26,11 @@ function turns(hue: number, saturation: number, value: number, dye: MasterDye): 
   return gold || leather;
 }
 
-/** how much of a channel a full colour of this hue holds, 0 to 1; red sits at 0, green at 120 and blue at 240 degrees */
 const channel = (hue: number, at: number): number => {
   const away = Math.abs(((hue - at + 540) % 360) - 180);
   return Math.min(1, Math.max(0, 2 - away / 60));
 };
 
-/** turn the cloth, blades and gems of a picture to a class's master colours, in place */
 export function dyePixels(data: Uint8ClampedArray, dye: MasterDye): void {
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3] === 0) {

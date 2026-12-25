@@ -50,7 +50,6 @@ function sheatheMove(time: number, click: number): MoveDef {
   };
 }
 
-/** light cuts that gather the crowd, a rising cut that wounds, and a step that wounds all it passes */
 export const PETAL_MOVES: Readonly<Record<string, MoveDef>> = {
   ...drawMoves(PETAL_DRAW),
   tap1: {

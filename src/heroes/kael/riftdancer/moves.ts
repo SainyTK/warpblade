@@ -107,7 +107,6 @@ const RIFT_STRINGS: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** the same six buttons with two swords: every string is quicker, wider and lighter on its feet */
 export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
   ...RIFT_STRINGS,
   ...KAEL_AIR,

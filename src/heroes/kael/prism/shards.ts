@@ -64,7 +64,6 @@ function crystallise(e: Enemy, x: number, y: number): void {
   vfx({ kind: "book", book: "shards", x, y, ramp: formRamp(), size: CRYSTAL.reach * 2.2, life: 0.42 });
 }
 
-/** break every shard in a foe: a blow for each */
 export function shatter(e: Enemy, power = 1): void {
   const count = shardsOn(e);
   shards().delete(e);
@@ -115,7 +114,6 @@ export function tickShards(): void {
   }
 }
 
-/** the shards a foe carries, circling its middle */
 export function shardViews(): SpriteView[] {
   return sharded().flatMap((e) => {
     const [x, y] = enemyCenter(e);

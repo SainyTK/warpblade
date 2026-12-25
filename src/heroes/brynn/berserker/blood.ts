@@ -9,11 +9,8 @@ const LEAST_HP = 1;
 const GLUTTON_SHARE = 0.5;
 
 export interface BloodState {
-  /** seconds of Blood Roar left */
   roarFor: number;
-  /** seconds of Red World left */
   redFor: number;
-  /** seconds until Undying can save her again */
   undyingIn: number;
 }
 
@@ -21,7 +18,6 @@ export const freshBlood = (): BloodState => ({ roarFor: 0, redFor: 0, undyingIn:
 
 export const hpShare = (): number => hero.hp / progress.stats.hp;
 
-/** how much of her HP is gone, 0 to 1 */
 export const missing = (): number => Math.max(0, 1 - hpShare());
 
 export const roaring = (): boolean => own<BloodState>().roarFor > 0;
@@ -46,7 +42,6 @@ function bleed(amount: number): void {
   });
 }
 
-/** pay a share of her full HP; false when it would leave her with nothing */
 export function payBlood(share: number): boolean {
   const cost = progress.stats.hp * share;
   if (hero.hp - cost < LEAST_HP) {
@@ -57,7 +52,6 @@ export function payBlood(share: number): boolean {
   return true;
 }
 
-/** heal; past full HP, Glutton turns the rest into Burst */
 export function drink(amount: number): void {
   const room = progress.stats.hp - hero.hp;
   hero.hp = Math.min(progress.stats.hp, hero.hp + amount);

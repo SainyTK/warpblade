@@ -52,7 +52,6 @@ function pulse(): void {
   });
 }
 
-/** raise the dome: it stops every blow from every side, and bursts with all it stopped when it falls */
 export function raiseDome(whole: boolean, fell?: () => void): void {
   const dome: Dome = { left: DOME.seconds, pulse: 0, stored: 0 };
   own<AegisState>().dome = dome;

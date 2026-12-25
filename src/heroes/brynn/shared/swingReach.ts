@@ -4,7 +4,6 @@ import type { HitSpec } from "../../../types/moves";
 const LONG = 1.33;
 const BEHIND = 0.7;
 
-/** Long Arm on a tap swing: farther, and behind her too */
 export function swingReach(spec: HitSpec): HitSpec {
   const rank = tech("br_swing");
   if (rank === 0) {

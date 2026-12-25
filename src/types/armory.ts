@@ -56,10 +56,8 @@ export interface MetaSave {
   achievements: string[];
   tracked: TrackedStats;
   unlocks: string[];
-  /** classes, techniques and ascensions held at least once, for the Codex */
   seen: string[];
   mastery: MasteryPoints;
-  /** the class each hero starts a run in, when it is not the base class */
   startForms: Record<string, FormId>;
 }
 

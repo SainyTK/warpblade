@@ -12,7 +12,6 @@ interface Arc {
   squash?: number;
 }
 
-/** the arc of a savage cut, as wide as the Wrath behind it */
 export const savageSlashAt = (at: number, arc: Arc): MoveCue => ({
   at,
   play: () => {

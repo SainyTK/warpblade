@@ -6,7 +6,6 @@ import type { DrawGrade } from "../shared/drawMoves";
 
 const CHEST = 18;
 
-/** a moonlit line: one hard white stroke the length of the cut, the sweep of the blade at its root */
 export function moonCut(grade: DrawGrade, reach: number): void {
   const ramp = formRamp();
   const perfect = grade === "perfect";
@@ -25,7 +24,6 @@ export function moonCut(grade: DrawGrade, reach: number): void {
   sfx.chime(9);
 }
 
-/** a wound opens along a thin crescent */
 export function moonBurst(x: number, y: number, count: number): void {
   const ramp = formRamp();
   vfx({ kind: "book", book: "crescentThin", x, y, ramp, size: 34 + count * 6, life: 0.2, angle: -30, face: hero.face });

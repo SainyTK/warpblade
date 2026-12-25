@@ -4,7 +4,6 @@ import { game, hero } from "../game/state";
 const BODY_TOP = 30;
 const BODY_FOOT = 4;
 
-/** a foe stands within this many art pixels ahead of the hero, at the hero's height */
 export function foeAhead(room: number): boolean {
   return game.enemies.some((e) => {
     if (e.hp <= 0) {

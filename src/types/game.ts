@@ -76,7 +76,6 @@ export interface DamageNumber {
   kick: number;
   punch: number;
 }
-/** play runs the simulation; pick pauses it while a choice is open; clear is the end of the stage */
 export type GameMode = "play" | "pick" | "clear";
 
 export interface GameState {
@@ -91,7 +90,6 @@ export interface GameState {
   /** slow motion after a perfect dodge: the world runs slow while Kael does not */
   slow: number;
   stage: number;
-  /** how strong and how quick foes are now, 1 to 30, set by the stage's clock */
   wave: number;
   kills: number;
   /** real seconds of play this run: menus and skill picks stop it */

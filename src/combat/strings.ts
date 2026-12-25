@@ -3,13 +3,9 @@ import { hero } from "../game/state";
 import type { Button } from "../types/moves";
 import { start } from "./run";
 
-/** the attack and heavy buttons as strings of moves: what each press plays, from how many J came before it */
 export interface StringSpec {
-  /** J, J, J, J on the floor */
   lights: readonly string[];
-  /** K after one J, two J, three J and so on; a shorter list keeps its last */
   enders: readonly string[];
-  /** K on its own */
   heavy: string;
   airLights: readonly string[];
   airHeavy: string;
@@ -54,7 +50,6 @@ export function endString(): void {
   hero.link = 0;
 }
 
-/** the string is lost a moment after its last blow */
 export function tickString(dt: number): void {
   if (!hero.chain || hero.run) {
     return;

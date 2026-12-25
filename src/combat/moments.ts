@@ -8,7 +8,6 @@ const near = (x: number): boolean => Math.abs(x - hero.x) <= HINT_NEAR;
 
 let told: ReadonlySet<DuelHintId> | null = null;
 
-/** a guest in a room is told its moments by the host, which has the foes */
 export function tellMoments(moments: readonly DuelHintId[] | null): void {
   told = moments ? new Set(moments) : null;
 }
@@ -38,5 +37,4 @@ function seenMoments(): ReadonlySet<DuelHintId> {
   return now;
 }
 
-/** what the fight asks of the hero right now, for the hints */
 export const duelMoments = (): ReadonlySet<DuelHintId> => told ?? seenMoments();

@@ -17,9 +17,7 @@ const UP = 42;
 const ITEM_SHEET = "vesper/base";
 
 export interface HaloState {
-  /** 0 to 100 while she keeps the balance */
   halo: number;
-  /** seconds of Eclipse left */
   eclipse: number;
 }
 
@@ -36,7 +34,6 @@ export function enterEclipse(): void {
   sfx.chime(4);
 }
 
-/** a balanced blow feeds the halo; a full halo opens the Eclipse */
 export function fillHalo(turned: boolean, share = 1): void {
   const state = own<HaloState>();
   if (state.eclipse > 0 || !balanced(1)) {
@@ -60,7 +57,6 @@ export function giveHalo(amount: number): void {
   }
 }
 
-/** true on the step the Eclipse ends */
 export function tickHalo(dt: number): boolean {
   const state = own<HaloState>();
   if (state.eclipse > 0) {

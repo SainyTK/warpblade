@@ -60,7 +60,6 @@ export const actingFoe = (): Enemy | null => acting;
 
 export const noFoeActing = (): boolean => ownerless;
 
-/** run a foe's own body for a step, so a blow it lands is told from its shots */
 export function asBody<T>(act: () => T, foe: Enemy): T {
   const outer = body;
   body = foe;

@@ -29,7 +29,6 @@ function arrival(sword: ThrownSword): [number, number] {
   return [x, y];
 }
 
-/** become the sword: be where it is, and cut everyone on the way */
 export function warpTo(sword: ThrownSword, power = 1): WarpCut {
   const from: [number, number] = [hero.x, hero.y];
   const to = arrival(sword);

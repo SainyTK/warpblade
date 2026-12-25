@@ -21,7 +21,6 @@ const THROW_POWER = 1.3;
 const EDGE = 12;
 
 export interface SwordState {
-  /** swords out of the hand, in the order they were thrown */
   swords: ThrownSword[];
 }
 
@@ -30,7 +29,6 @@ export interface ThrownSword extends HeroObject {
   y: number;
   foe: Enemy | null;
   flying: boolean;
-  /** called back: it flies to the hand and is gone */
   recall(): void;
 }
 
@@ -127,7 +125,6 @@ function swordView(sword: ThrownSword, flight: Flight): SpriteView {
   };
 }
 
-/** throw a sword along the floor's line; it lodges in the first solid foe, or stands where its flight ends */
 export function throwSword(face: number, planted = false): ThrownSword {
   const flight: Flight = { face, left: planted ? 0 : range(), age: 0, struck: new Set(), home: false };
   const sword: ThrownSword = {
@@ -174,7 +171,6 @@ export function throwSword(face: number, planted = false): ThrownSword {
   return addObject(sword);
 }
 
-/** foes whose body lies on a line, with some width to it */
 export function foesOnLine(
   foes: readonly Enemy[],
   x0: number,

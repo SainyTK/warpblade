@@ -17,7 +17,7 @@ import { HASH, RAMP } from "../gpu/glsl";
 import { type MeshPool, meshPool } from "../gpu/meshPool";
 import type { Projection } from "../projection";
 
-const VERTEX = /* glsl */ `
+const VERTEX = `
 in vec2 aStrip;
 out vec2 vStrip;
 void main() {
@@ -26,7 +26,7 @@ void main() {
 }
 `;
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform float uSeed;

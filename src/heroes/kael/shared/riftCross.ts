@@ -21,7 +21,6 @@ function burstAt(x: number, y: number, turn: number): void {
   sfx.shatter(1.2);
 }
 
-/** two crossing bursts wherever the swords are; with none out, just ahead */
 export function riftCross(power = 2): void {
   const spots = swordsOut().map((s) => ({ x: s.x, y: s.y }));
   const at = spots.length ? spots : [{ x: hero.x + hero.face * AHEAD, y: hero.y - CHEST }];

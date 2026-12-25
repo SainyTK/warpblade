@@ -24,7 +24,6 @@ const RISE = { power: 1, breaks: 1, launch: -260 } as const;
 export interface Slab extends HeroObject {
   x: number;
   y: number;
-  /** gone from the world: smashed, thrown or crumbled */
   gone: boolean;
 }
 
@@ -54,7 +53,6 @@ function crumble(slab: Slab): void {
   dust(slab.x, slab.y, 6);
 }
 
-/** a walking foe meets the slab and stays on its own side */
 function holdBack(slab: Slab, e: Enemy): void {
   if (e.hp <= 0 || e.air || !walks(e) || Math.abs(e.y - slab.y) > FEET) {
     return;
@@ -91,7 +89,6 @@ function slabView(slab: Slab, age: number): SpriteView {
   };
 }
 
-/** a slab of stone bursts up from the floor: it throws what stands on it, and blocks foes and shots until it falls */
 export function raiseSlab(x: number, y: number, tall = false): Slab {
   const state = own<SlabState>();
   const standing = state.slabs.filter((s) => !s.gone);

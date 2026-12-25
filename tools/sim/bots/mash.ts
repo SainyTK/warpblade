@@ -2,7 +2,6 @@ import type { Bot } from "./types.ts";
 
 const CLOSE = 26;
 
-/** walks at the nearest foe and presses J */
 export const mash: Bot = {
   name: "mash",
   think(game, pad, seen) {

@@ -64,7 +64,6 @@ function shatter(x: number, y: number, face: number): void {
   }
 }
 
-/** a slab struck by a heavy blow breaks into rock that flies on and breaks what it hits */
 export function smashSlab(slab: Slab, face: number): void {
   if (slab.gone) {
     return;
@@ -73,7 +72,6 @@ export function smashSlab(slab: Slab, face: number): void {
   shatter(slab.x, slab.y, face);
 }
 
-/** a tackled slab is torn up and rolls along the floor through the crowd, then breaks where it stops */
 export function hurlSlab(slab: Slab, face: number): void {
   if (slab.gone) {
     return;

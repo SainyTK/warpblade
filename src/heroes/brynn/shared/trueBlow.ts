@@ -9,7 +9,6 @@ const TRUE_BREAKS = 2;
 const CHEST = 18;
 const EDGE = { reach: 110, power: 1.6 } as const;
 
-/** a True blow is half as strong again and crushes */
 export const trueShape = (spec: HitSpec): HitSpec => ({
   ...spec,
   power: spec.power * TRUE_POWER,
@@ -17,7 +16,6 @@ export const trueShape = (spec: HitSpec): HitSpec => ({
   weight: "crush",
 });
 
-/** the flash of a clean release, and with Clean Release a crescent of force along the line ahead */
 export function trueFlash(): void {
   const ramp = formRamp();
   vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp, radius: 30, life: 0.16, bend: 0.5 });

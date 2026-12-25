@@ -1,4 +1,3 @@
-/** the move under way holds its whole drawing and hit list, which a guest's HUD never reads */
 const SKIPPED = new Set(["run"]);
 const DEPTH = 5;
 

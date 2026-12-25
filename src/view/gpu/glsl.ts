@@ -1,4 +1,4 @@
-export const PLACED_VERTEX = /* glsl */ `
+export const PLACED_VERTEX = `
 uniform vec2 uOrigin;
 uniform vec2 uAxisX;
 uniform vec2 uAxisY;
@@ -10,7 +10,7 @@ void main() {
 }
 `;
 
-export const HASH = /* glsl */ `
+export const HASH = `
 float hash11(float n) {
   return fract(sin(n * 12.9898) * 43758.5453);
 }
@@ -31,7 +31,7 @@ float noise21(vec2 p) {
 }
 `;
 
-export const RAMP = /* glsl */ `
+export const RAMP = `
 uniform vec3 uRamp[4];
 vec4 rampBand(int level, float alpha) {
   vec3 c = uRamp[level] * alpha;

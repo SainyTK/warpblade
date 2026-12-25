@@ -34,9 +34,7 @@ export interface StickInput {
 /** How a button looks in one frame; the face is redrawn only when this changes. */
 export interface ButtonLook {
   pressed: boolean;
-  /** false when the action cannot happen now, for example without enough Energy */
   ready: boolean;
-  /** the Burst button glows once the meter is full */
   lit: boolean;
   /** rim color as 0xRRGGBB */
   accent: number;

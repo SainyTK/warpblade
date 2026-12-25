@@ -24,7 +24,6 @@ export const lights = new Lights();
 /** the hero being played; chosen on the hero screen before a run, and fixed for the run */
 export let character: CharacterDef = CHARACTERS[0];
 
-/** play as this hero from the next run on */
 export function setCharacter(c: CharacterDef): void {
   character = c;
 }
@@ -53,7 +52,6 @@ export const game: GameState = {
   banner: { text: "", time: 0 },
 };
 
-/** a run's start: level 1, the base class, no technique held */
 export function freshProgress(): Progress {
   return {
     level: 1,

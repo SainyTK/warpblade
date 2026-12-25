@@ -12,7 +12,6 @@ const PUFF_EVERY = 0.35;
 const HIDE = 0.3;
 const UP = 16;
 
-/** a cloud where she stands: foes inside are blind, and she is hidden while she stays in it */
 export function blackVeil(): void {
   const x = hero.x;
   const y = hero.y;

@@ -12,7 +12,6 @@ const CHEST = 17;
 
 export interface FlowState {
   flowIn: number;
-  /** a blow passed through this step already */
   passed: boolean;
 }
 
@@ -34,7 +33,6 @@ export function pressFlow(every = EVERY): boolean {
   return true;
 }
 
-/** a blow that meets the step passes through her: the next draw is ready and she gains a petal */
 export function flowMeets(onPass?: () => void): BlowAnswer {
   if (!flowing()) {
     return null;
@@ -59,7 +57,6 @@ export function tickFlow(dt: number): void {
   state.flowIn = Math.max(0, state.flowIn - dt);
 }
 
-/** the step may be taken again at once */
 export function readyStep(): void {
   own<FlowState>().flowIn = 0;
 }

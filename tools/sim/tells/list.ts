@@ -1,6 +1,5 @@
 import type { TellReport } from "./watch.ts";
 
-/** the shortest a tell may show before its blow lands, by colour */
 const LEAST_LEAD = { gold: 0.35, red: 0.5 } as const;
 
 const show = (n: number | null): string => (n === null ? "-" : n.toFixed(2));
@@ -25,7 +24,6 @@ export function faultsOf(r: TellReport): string[] {
   return faults;
 }
 
-/** print one line a foe, every foe or only those with faults; returns how many have faults */
 export function listTells(reports: readonly (TellReport & { label: string })[], all: boolean): number {
   let faulty = 0;
   const width = Math.max(...reports.map((r) => r.label.length));

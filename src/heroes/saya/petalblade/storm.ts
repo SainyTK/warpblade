@@ -22,7 +22,6 @@ function drawIn(dt: number): void {
   }
 }
 
-/** petals circle her while she fights, and every foe they touch takes a wound */
 export function petalStorm(): void {
   let left: number = tech("sa_pb_storm") > 0 ? SECONDS.long : SECONDS.plain;
   let next = 0;

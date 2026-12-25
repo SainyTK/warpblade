@@ -48,10 +48,6 @@ function flashNow(): number {
   return Math.min(FLASH_STRENGTH, bolt + sceneFlash() * FLASH_STRENGTH);
 }
 
-/**
- * Draw the scene into `out`. Given an `overlay`, `out` gets only what lies under the heroes (everything up to the crystal
- * ward) and `overlay` what is drawn after it, transparent elsewhere, so the stage view can put sprites between them.
- */
 export function renderScene(out: Uint8ClampedArray, stageX: number, overlay?: Uint8ClampedArray): void {
   const s = game.shake > 0 && settings.shake ? game.shake / SHAKE_FULL : 0;
   setShake(Math.round(fxRng.range(-game.amp, game.amp) * s), Math.round(fxRng.range(-game.amp, game.amp) * s));

@@ -19,15 +19,10 @@ export interface TellReport {
   rank: string;
   tells: { gold: number; red: number };
   blows: number;
-  /** the shortest time from a tell to its first blow, by colour, in seconds */
   lead: { gold: number | null; red: number | null };
-  /** blows that came with no tell of their thrower */
   untold: number;
-  /** tells that ended with no blow while the hero stood in reach */
   empty: number;
-  /** blows whose colour did not match the tell they came under */
   miscoloured: number;
-  /** the states of the first few faults, to find them in the kind's code */
   where: string[];
 }
 
@@ -38,7 +33,6 @@ function lowest(spans: readonly TellSpan[], leads: Map<TellSpan, number>, color:
   return found.length ? Math.min(...found) : null;
 }
 
-/** play one foe against a hero that never moves or dies, and read every tell and every blow */
 export function watchFoe(game: Game, foe: Foe, seconds: number, onStep: (t: number, share: number) => void): TellReport {
   const { state, step, combat } = game;
   const kit = combat.kit();

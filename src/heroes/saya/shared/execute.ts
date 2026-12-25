@@ -1,7 +1,6 @@
 import { doAt, finishExecution } from "../../../combat";
 import type { MoveDef, MoveRun } from "../../../types/moves";
 
-/** she crouches, flashes past the broken foe, and it falls as the blade clicks home */
 export function executeMove(flash: (run: MoveRun) => void, click: (run: MoveRun) => void): MoveDef {
   return {
     name: "Execution",

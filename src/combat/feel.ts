@@ -17,7 +17,6 @@ const HERO_CHEST = 17;
 const WORD_LIFT = 8;
 const CRIT_SIZE = 1.35;
 
-/** where a blow meets a foe: on its near side, at the height of the hero's hands */
 function contactPoint(e: Enemy, fromX: number): [number, number] {
   const [cx, cy] = enemyCenter(e);
   const [left, top, right, bottom] = enemyBox(e);
@@ -61,7 +60,6 @@ export function feelBlow(e: Enemy, weight: BlowWeight, crit: boolean, fromX: num
   });
 }
 
-/** the stop and the shake of a swing, once however many foes it struck */
 export function feelContact(landed: readonly Landed[]): void {
   const heaviest = landed.reduce((most, hit) => Math.max(most, ENEMIES[hit.foe.type].weight), 0);
   const crushed = landed.some((hit) => hit.crushed);

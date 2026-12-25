@@ -7,12 +7,10 @@ import type { Enemy } from "../../../types/enemy";
 import type { HitSpec } from "../../../types/moves";
 import { RAMPS, vfx } from "../../../vfx";
 
-/** set on a move's run when it began from hiding */
 export const ASSASSIN_RUN = 2;
 export const ASSASSIN_TAG = "assassin";
 
 const FRONT = 4;
-/** with the engine's own share for a blow from behind, six times in all */
 const BEHIND = 4.8;
 const BREAKS = 3;
 const FROM_BEHIND = 2;
@@ -24,7 +22,6 @@ function foesIn(spec: HitSpec): Enemy[] {
 
 const allBehind = (foes: readonly Enemy[]): boolean => foes.length > 0 && foes.every((e) => isBehind(e, hero.x));
 
-/** a blow from hiding: four times as strong, six from behind, and it breaks */
 export function assassinate(spec: HitSpec, behind: boolean): HitSpec {
   return {
     ...spec,
@@ -37,7 +34,6 @@ export function assassinate(spec: HitSpec, behind: boolean): HitSpec {
 
 export const assassinBlow = (spec: HitSpec): HitSpec => assassinate(spec, allBehind(foesIn(spec)));
 
-/** Nightshade's cuts strike twice as hard into a foe's back */
 export function backstab(spec: HitSpec): HitSpec {
   return allBehind(foesIn(spec)) ? { ...spec, power: spec.power * FROM_BEHIND } : spec;
 }

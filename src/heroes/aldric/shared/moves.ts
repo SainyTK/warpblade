@@ -77,7 +77,6 @@ export const CHARGE_MOVES: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** the air string; `rise` is the wind-up of the second air blow */
 export const airMoves = (rise: string): Readonly<Record<string, MoveDef>> => ({
   air1: {
     name: "Air cut",

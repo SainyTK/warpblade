@@ -53,15 +53,12 @@ export interface GuestHud {
   /** the stage run, so a mentor's cards stay dealt between visits */
   runId: number | null;
   crystal: CrystalWatch | null;
-  /** the hero's own gauge, worked out by the host */
   gauge: GaugeView;
-  /** what the fight asks of the hero, for the hints */
   moments: DuelHintId[];
 }
 
 export interface Loadout {
   items: Record<string, number>;
-  /** Class Mastery keys whose secret technique is open */
   secrets: string[];
   tools: Partial<Record<PickToolKey, number>>;
 }

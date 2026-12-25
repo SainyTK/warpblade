@@ -14,7 +14,6 @@ import { freshHero, game, hero, progress } from "./state";
 import { clearFields } from "./timeFields";
 import { resetTraining } from "./training";
 
-/** after a fall, a cleared stage or a restart from the menu: the hero starts over at level 1 */
 export function resetRun(banner = "Rise again"): void {
   bankCoins();
   resetAdventure();

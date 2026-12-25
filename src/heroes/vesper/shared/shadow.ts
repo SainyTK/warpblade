@@ -33,7 +33,6 @@ const TINT = hex("#120a26");
 const FADE_SECONDS = 0.4;
 const SHELTER = 0.3;
 
-/** one move the shadow plays where it stands, and what its blows mark */
 export interface ShadowStep {
   def: MoveDef;
   mark: BladeMark;
@@ -129,7 +128,6 @@ function shadowView(shadow: Shadow): SpriteView {
   };
 }
 
-/** the shadow may be left now; refuses the press when it is still resting */
 export function shadowReady(): boolean {
   if (own<ShadowState>().shadowRest > 0) {
     refuseCore();
@@ -138,7 +136,6 @@ export function shadowReady(): boolean {
   return true;
 }
 
-/** leave the shadow where she stands, facing the way she faces */
 export function placeShadow(): void {
   const state = own<ShadowState>();
   const shadow: Shadow = {
@@ -158,7 +155,6 @@ export function placeShadow(): void {
   addObject(shadow);
 }
 
-/** the shadow plays these moves where it stands, one after another, facing her */
 export function shadowDance(steps: readonly ShadowStep[]): void {
   const shadow = own<ShadowState>().shadow;
   if (!shadow || steps.length === 0) {
@@ -172,7 +168,6 @@ export function shadowDance(steps: readonly ShadowStep[]): void {
   shadow.dance.push(...steps);
 }
 
-/** she and her shadow trade places, and every foe between them is cut */
 export function swapShadow(): Landed[] {
   const shadow = own<ShadowState>().shadow;
   if (!shadow) {

@@ -1,4 +1,3 @@
-/** which drawing of a hero: the base class, or one of its two advanced classes by id */
 export type FormId = string;
 
 export interface SheetFrame {

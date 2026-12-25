@@ -18,9 +18,7 @@ const CHEST = 18;
 export interface VeilState {
   veil: number;
   veilIn: number;
-  /** seconds she stays hidden */
   hidden: number;
-  /** seconds before a cloud can hide her again after she strikes */
   exposed: number;
 }
 
@@ -39,7 +37,6 @@ export function giveVeil(): void {
   state.veil = Math.min(PIPS, state.veil + 1);
 }
 
-/** U: spend a pip to vanish; foes lose her and the next blow assassinates */
 export function vanish(): boolean {
   const state = own<VeilState>();
   if (state.veil < 1 || state.hidden > 0) {
@@ -69,7 +66,6 @@ export function vanish(): boolean {
   return true;
 }
 
-/** striking from hiding shows her */
 export function reveal(): void {
   const state = own<VeilState>();
   state.hidden = 0;

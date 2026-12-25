@@ -66,7 +66,6 @@ function ringColor(e: Enemy): { color: Color; width: number } | null {
   return duel.steel > 0 ? { color: DUEL_INK.steel, width: STEEL_LOOK.ring } : null;
 }
 
-/** the line around a foe that says what it is about to do, or that it is steeled or broken */
 export function drawDuelRing(e: Enemy, s: SpriteImage, x: number): void {
   const ring = ringColor(e);
   if (!ring) {
@@ -79,7 +78,6 @@ export function drawDuelRing(e: Enemy, s: SpriteImage, x: number): void {
   );
 }
 
-/** the star that flashes over a foe as its attack begins */
 export function drawTellGlint(e: Enemy): void {
   const { tell, tellFor } = e.duel;
   if (!tell || tellFor > TELL_LOOK.glint) {
@@ -110,7 +108,6 @@ export function drawBreakBar(e: Enemy): void {
   }
 }
 
-/** a K over the broken foe the next heavy would execute */
 export function drawExecutePrompt(): void {
   const foe = executable();
   if (!foe) {

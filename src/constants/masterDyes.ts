@@ -1,6 +1,5 @@
 import type { MasterDye } from "../types/masterDye";
 
-/** the master colours of every class, by "<hero>/<class>" */
 export const MASTER_DYES: Readonly<Record<string, MasterDye>> = {
   "kael/base": { turn: 60 },
   "kael/riftdancer": { turn: 180 },

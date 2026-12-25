@@ -9,7 +9,7 @@ import { fxPool } from "./fxPool";
 import { type LiveOf, progress } from "./live";
 import { ATLAS } from "./vfxAtlas";
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform sampler2D uAtlas;

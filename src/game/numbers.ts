@@ -70,7 +70,6 @@ type Rect = readonly [left: number, top: number, right: number, bottom: number];
 
 const overlap = ([l, t, r, b]: Rect, [ol, ot, or, ob]: Rect): boolean => l < or && r > ol && t < ob && b > ot;
 
-/** the art pixels a number covers with its word */
 function numberRect(n: NumberShape, y: number): Rect {
   const scale = ((n.big ? NUMBER_LOOK.bigCell : NUMBER_LOOK.cell) + n.punch) / RES;
   const word = n.value && !n.quiet && !n.bare ? NUMBER_WORDS[n.tag] : "";
@@ -79,7 +78,6 @@ function numberRect(n: NumberShape, y: number): Rect {
   return [n.x - w / 2 - 1, top - 1, n.x + w / 2 + 1, y + GLYPH.h * scale + 1];
 }
 
-/** the lowest height from `y` up where a new number overlaps none still showing, so a crowd of hits stacks */
 export function freeY(n: NumberShape, y: number): number {
   const fresh = game.numbers.filter((o) => o.life > NUMBER_LOOK.fade).map((o) => numberRect(o, o.y));
   for (let i = 0; i < N.stackTries; i++, y -= N.stackStep) {
@@ -89,7 +87,6 @@ export function freeY(n: NumberShape, y: number): number {
   return y;
 }
 
-/** whether rising to `y` would run a number into one above it that it is clear of now */
 function meetsAbove(n: DamageNumber, y: number): boolean {
   const now = numberRect(n, n.y);
   const next = numberRect(n, y);
@@ -99,7 +96,6 @@ function meetsAbove(n: DamageNumber, y: number): boolean {
   });
 }
 
-/** damage numbers drift up until they meet one above them, slow down and expire */
 export function updateNumbers(dt: number): void {
   for (const n of game.numbers) {
     n.life -= dt;

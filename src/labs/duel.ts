@@ -19,10 +19,6 @@ import { paintScene } from "../ui/gameCanvas";
 import { formsOf } from "../utils/forms";
 import { xpToReach } from "../utils/progression";
 
-/**
- * A bare room for one hero in one class, with no menus: `?hero=kael&form=prism&stage=prologue&level=12`. Without a
- * stage it is the training ground. `duelLab.step(n)` runs steps by hand while `duelLab.paused` is true.
- */
 const params = new URLSearchParams(location.search);
 const character = CHARACTERS.find((c) => c.id === params.get("hero")) ?? CHARACTERS[0];
 const form = formsOf(character).find((f) => f.id === params.get("form"))?.id ?? "base";

@@ -59,7 +59,6 @@ const HEAD = [
   "hurt",
 ];
 
-/** one line for each bot, form and stage, in the order they were asked for */
 export function benchTable(results: readonly Result[]): string {
   const groups = new Map<string, Result[]>();
   for (const r of results) {

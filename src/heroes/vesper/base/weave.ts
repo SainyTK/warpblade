@@ -12,15 +12,12 @@ const AIR_BLOWS = 3;
 const AIR_MOVES: Readonly<Record<Blade, string>> = { dusk: "airDusk", dawn: "airDawn" };
 
 export interface WeaveState {
-  /** the blades of the weave so far, in order */
   weave: Blade[];
-  /** the blade of the fifth step, which a plain finisher marks */
   ender: Blade;
 }
 
 export const freshWeave = (): WeaveState => ({ weave: [], ender: "dusk" });
 
-/** how often the blades changed over the weave: 0 to 4 */
 const changesOf = (weave: readonly Blade[]): number =>
   weave.filter((blade, i) => i > 0 && blade !== weave[i - 1]).length;
 
@@ -45,7 +42,6 @@ function pressStep(blade: Blade, id: string): boolean {
   return true;
 }
 
-/** J or K: the next step of the weave, the finisher after the fifth, or a blow in the air */
 export function pressWeave(blade: Blade): boolean {
   if (!hero.ground) {
     if (hero.airBlows >= AIR_BLOWS || !pressStep(blade, AIR_MOVES[blade])) {

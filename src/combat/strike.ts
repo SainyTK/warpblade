@@ -26,14 +26,12 @@ export interface Blow {
   move: string | null;
   fresh: number;
   power: number;
-  /** where the blow comes from, for knockback and guards */
   fromX: number;
 }
 
 const blowKind = (spec: HitSpec, run: MoveRun | null): BlowKind =>
   spec.kind ?? run?.def.kind ?? run?.def.button ?? "core";
 
-/** a box in front of the hero, from pixels as if facing right */
 export function boxFrom(x: number, y: number, face: number, box: Box): Box {
   const [x0, y0, x1, y1] = box;
   return face > 0 ? [x + x0, y + y0, x + x1, y + y1] : [x - x1, y + y0, x - x0, y + y1];
@@ -82,7 +80,6 @@ function knockOf(e: Enemy, blow: Blow): number {
   return (spec.push ?? 0) * (spec.around ? away : hero.face * (away === hero.face ? 1 : -1));
 }
 
-/** land one blow on one foe, with every rule of the duel; `first` is the first foe this swing struck */
 export function landBlow(e: Enemy, blow: Blow, first: boolean): Landed {
   const { spec, kind } = blow;
   const quick = kind === "light" || kind === "evade";
@@ -156,7 +153,6 @@ function strikeBox(box: Box, blow: Blow, ready: (foe: Enemy) => boolean): Landed
   return landed;
 }
 
-/** a move's blow: called by the move runner for every hit in its window */
 export function throwBlow(spec: HitSpec, run: MoveRun, ready: (foe: Enemy) => boolean): void {
   const shaped = kit().shape?.(spec, run) ?? spec;
   const landed = strikeBox(
@@ -182,11 +178,9 @@ export interface StrikeOptions {
   move?: string;
   power?: number;
   fromX?: number;
-  /** foes it leaves alone, such as those already struck */
   but?: ReadonlySet<Enemy>;
 }
 
-/** a blow of the kit's own anywhere in the world, outside a move's timeline; the box is in world pixels */
 export function strike(box: Box, spec: Omit<HitSpec, "at" | "box">, options: StrikeOptions): Landed[] {
   const full: HitSpec = { ...spec, at: 0, box };
   const shaped = kit().shape?.(full, hero.run) ?? full;
@@ -214,7 +208,6 @@ export function strikeAround(
   return strike([x - radius, y - radius, x + radius, y + radius], { around: true, ...spec }, { fromX: x, ...options });
 }
 
-/** a blow on one foe wherever it stands */
 export function strikeFoe(e: Enemy, spec: Omit<HitSpec, "at" | "box">, options: StrikeOptions): Landed | null {
   if (e.hp <= 0) {
     return null;

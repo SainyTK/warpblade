@@ -16,7 +16,6 @@ const HAND = 18;
 const REACH = 6;
 const ITEM_SHEET = "vesper/base";
 
-/** one dagger of a throw: its angle in degrees (0 ahead, up is positive) and its blow */
 export interface DaggerThrow {
   angle: number;
   power: number;
@@ -79,7 +78,6 @@ function flyDagger(shot: DaggerThrow, assassin: boolean): void {
   });
 }
 
-/** throw daggers from her hand; a throw that began from hiding assassinates */
 export function throwDaggers(run: MoveRun, shots: readonly DaggerThrow[]): void {
   for (const shot of shots) {
     flyDagger(shot, run.n === ASSASSIN_RUN);

@@ -1,12 +1,9 @@
 import { rememberPerSeat } from "../game/seatMemory";
 import type { SpriteView } from "../types/stageView";
 
-/** something a hero leaves in the world that acts on its own: a thrown blade, a standing storm, a mirage */
 export interface HeroObject {
-  /** false once it is over */
   step(dt: number): boolean;
   views?(): readonly SpriteView[];
-  /** for the kit to find its own */
   tag?: string;
 }
 

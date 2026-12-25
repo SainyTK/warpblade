@@ -19,7 +19,6 @@ export interface FlashBlow {
   move: string;
 }
 
-/** the nearest standing foe the way she looks or the way that is held, within reach */
 export function foeAhead(dir: number, reach: number): Enemy | null {
   const chest = hero.y - CHEST;
   const ahead = game.enemies.filter((e) => {
@@ -31,7 +30,6 @@ export function foeAhead(dir: number, reach: number): Enemy | null {
   return ahead[0] ?? null;
 }
 
-/** she flashes to a point, and every foe on the way is cut */
 export function flashTo(x: number, y: number, blow: FlashBlow): Landed[] {
   const from: [number, number] = [hero.x, hero.y];
   const to = safeHeroDestination(x, y);
@@ -50,7 +48,6 @@ export function flashTo(x: number, y: number, blow: FlashBlow): Landed[] {
   });
 }
 
-/** flash through a foe to the far side of it */
 export function flashThrough(foe: Enemy, blow: FlashBlow): Landed[] {
   const [cx, cy] = enemyCenter(foe);
   const dir = Math.sign(cx - hero.x) || hero.face;

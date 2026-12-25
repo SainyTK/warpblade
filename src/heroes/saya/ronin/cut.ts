@@ -8,7 +8,6 @@ const CHEST = 18;
 const SKY = 70;
 const JAGS = 4;
 
-/** a bolt drawn as a jagged run of short lines */
 export function bolt(x0: number, y0: number, x1: number, y1: number, width: number, life: number): void {
   const ramp = formRamp();
   let px = x0;
@@ -24,7 +23,6 @@ export function bolt(x0: number, y0: number, x1: number, y1: number, width: numb
   }
 }
 
-/** a lightning line: a straight white core with a jagged bolt over it */
 export function stormCut(grade: DrawGrade, reach: number): void {
   const perfect = grade === "perfect";
   const y = hero.y - CHEST;
@@ -42,7 +40,6 @@ export function stormCut(grade: DrawGrade, reach: number): void {
   sfx.thunder();
 }
 
-/** lightning falls on a point from the sky */
 export function strikeDown(x: number, y: number, size = 1): void {
   bolt(x + fxRng.range(-10, 10), y - SKY, x, y, 3 * size, 0.16);
   vfx({
@@ -69,7 +66,6 @@ export function strikeDown(x: number, y: number, size = 1): void {
   });
 }
 
-/** the flash from one place to another */
 export function flashLine(x0: number, y0: number, x1: number, y1: number): void {
   vfx({ kind: "line", x: x0, y: y0, toX: x1, toY: y1, width: 6, ramp: formRamp(), life: 0.16 });
   bolt(x0, y0, x1, y1, 2, 0.2);

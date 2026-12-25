@@ -17,13 +17,9 @@ const JUMP_LIFT = 40;
 
 export interface Habits {
   name: string;
-  /** seconds from a tell showing to the player acting on it */
   reaction: number;
-  /** share of tells the player answers rightly; the rest they ignore */
   answers: number;
-  /** share of broken foes the player remembers to execute */
   executes: number;
-  /** share of steeled foes the player meets with a heavy */
   heavyOnSteel: number;
 }
 
@@ -161,7 +157,6 @@ function brokenTarget(mind: Mind, habits: Habits, seen: readonly Seen[]): Seen |
   return seen.find((s) => s.gap < BROKEN_REACH && willExecute(mind, habits, s.foe));
 }
 
-/** a player who knows the rules of the duel, with their own reaction time and lapses */
 export function player(habits: Habits): Bot {
   const mind: Mind = {
     luck: new Rng(1),

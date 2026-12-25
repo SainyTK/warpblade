@@ -7,7 +7,6 @@ import { WRATH } from "./wrath";
 
 const QUAKE = { radius: 46, perWrath: 0.9, power: 1.6, powerPerWrath: 0.045, far: 1.4, launch: -200 } as const;
 
-/** Wrath Quake: every point of Wrath let out at once, around the hero */
 export function quake(run: MoveRun): void {
   const wrath = run.n;
   const reach = (QUAKE.radius + QUAKE.perWrath * wrath) * (tech("al_ob_quake") > 0 ? QUAKE.far : 1);

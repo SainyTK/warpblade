@@ -189,7 +189,6 @@ export function updateSiege(dt: number): void {
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
 }
 
-/** mend the crystal by a share of its HP without a show, for a hero's own healing that draws its own effect */
 export function mendCrystalBy(share: number): void {
   if (!defense || defense.end) {
     return;

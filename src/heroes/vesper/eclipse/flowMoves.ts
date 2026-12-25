@@ -2,7 +2,6 @@ import { bookAt, ghostAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { RAMPS } from "../../../vfx";
 
-/** an endless dance: the same blade again plays its two steps in turn, a change of blade plays a turning step */
 export const FLOW_STEPS: Readonly<Record<string, MoveDef>> = {
   edDusk1: {
     name: "Gliding Dusk",
@@ -87,7 +86,6 @@ export const FLOW_STEPS: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** in Eclipse every press strikes with both blades */
 export const TWIN_STEPS: Readonly<Record<string, MoveDef>> = {
   twinDusk: {
     name: "Twin Sweep",

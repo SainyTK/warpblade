@@ -2,7 +2,6 @@ import { bookAt, dustAt, ghostAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { RAMPS } from "../../../vfx";
 
-/** J: the long Dusk blade, wide and slow, one move for each step of the weave */
 export const DUSK_STEPS: Readonly<Record<string, MoveDef>> = {
   dusk1: {
     name: "Dusk Draw",
@@ -77,7 +76,6 @@ export const DUSK_STEPS: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** K: the short Dawn blade, quick and close; it chips the break bar and turns heavy against a guard */
 export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
   dawn1: {
     name: "First Light",
@@ -156,7 +154,6 @@ export const DAWN_STEPS: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-/** in the air: Dusk turns a full circle, Dawn dives and springs off what it strikes */
 export const AIR_STEPS: Readonly<Record<string, MoveDef>> = {
   airDusk: {
     name: "Dusk Wheel",

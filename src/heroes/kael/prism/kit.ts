@@ -22,7 +22,6 @@ import { PRISM_MOVES } from "./moves";
 import { lodge, type ShardState, shardViews, shatterNear, tickShards } from "./shards";
 
 interface PrismState extends ShardState, RisenState {
-  /** the light left in the ward, 0 to 100 */
   ward: number;
 }
 
@@ -113,7 +112,6 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   return risenBlow(spec, run);
 }
 
-/** the first foe an ender strikes sets off the rest: every shard near by breaks once per ender */
 function landed(hit: Landed): void {
   const run = hero.run;
   if (hit.kind === "light" && hit.move === run?.id) {

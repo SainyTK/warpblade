@@ -140,7 +140,6 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   return { ...shaped, box: [x0, y0, x1 + HALLOWED_CUT.reach, y1], power: shaped.power * HALLOWED_CUT.power };
 }
 
-/** on hallowed ground the blade of light runs longer */
 function began(run: MoveRun): void {
   if (CUTS.has(run.id) && heroHallowed()) {
     book({ book: "beam", ahead: 40, up: 20, size: 44, stretch: 0.18, life: 0.16 });

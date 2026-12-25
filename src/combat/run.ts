@@ -17,7 +17,6 @@ const STEP_ROOM = 15;
 export interface StartOptions {
   power?: number;
   n?: number;
-  /** face this way whatever is held */
   face?: number;
 }
 
@@ -28,7 +27,6 @@ export const freeFrom = (def: MoveDef): number =>
 
 const linkFrom = (def: MoveDef): number => def.link ?? freeFrom(def);
 
-/** the hero may act on this button now: free, or far enough into the current move */
 export function mayAct(button: Button): boolean {
   if (hero.state === "hurt" || hero.state === "dead") {
     return false;
@@ -55,13 +53,11 @@ export function cutRun(): void {
 
 const fits = (def: MoveDef): boolean => !def.needs || (def.needs === "floor") === hero.ground;
 
-/** begin a move of the kit's; false when it cannot be paid for or needs other footing */
 export function start(id: string, options: StartOptions = {}): boolean {
   const def = kit().moves[id];
   return def !== undefined && startMove(id, def, options);
 }
 
-/** begin a move every hero shares */
 export function startMove(id: string, def: MoveDef, options: StartOptions = {}): boolean {
   if (!fits(def)) {
     return false;
@@ -143,7 +139,6 @@ function playHits(run: MoveRun, before: number): void {
   }
 }
 
-/** a cut steps up to the foe it is aimed at, not past it */
 const stoppedByFoe = (def: MoveDef): boolean =>
   !def.through && (def.button === "light" || def.button === "heavy") && foeAhead(STEP_ROOM);
 
@@ -165,7 +160,6 @@ function playMotion(run: MoveRun): void {
   }
 }
 
-/** the move carries the hero right now, so the walk leaves the speed alone */
 export function moveDrives(run: MoveRun): boolean {
   return (run.def.motion ?? []).some((m) => m.vx !== undefined && run.t >= m.at && run.t <= m.until);
 }

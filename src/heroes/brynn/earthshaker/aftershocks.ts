@@ -18,7 +18,6 @@ function erupt(x: number, floor: number): void {
   dust(x, floor, 5);
 }
 
-/** after World Splitter the ground keeps breaking outward from where the sword fell, twice over */
 export function aftershocks(): void {
   const from = hero.x;
   const floor = hero.y;

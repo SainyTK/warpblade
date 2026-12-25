@@ -51,7 +51,6 @@ function answerThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
   return threat.foe.duel.tell === "red";
 }
 
-/** the blade that brings the gauge back toward the middle, and changes blade when it can */
 function nextBlade(game: Game): string {
   const balance = twin(game).balance ?? 0;
   if (balance <= -2) {
@@ -142,7 +141,6 @@ function nightshade(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
   return false;
 }
 
-/** plays Vesper as a good player would: weaves to keep the balance, leaves the shadow behind crowds, crushes guards with Dawn */
 export const vesper: Bot = {
   name: "vesper",
   think(game, pad, seen) {

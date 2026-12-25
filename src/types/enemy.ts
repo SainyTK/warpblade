@@ -118,7 +118,6 @@ export interface Enemy {
   /** blinded for this long: it neither turns nor starts a wind-up at a hero (game/enemies/awareness.ts) */
   blind: number;
   duel: Duel;
-  /** falls in a blow or two and never answers back */
   fodder: boolean;
   /** free scratch values for a foe's own behavior: a target, a timer, a charge count */
   ax: number;

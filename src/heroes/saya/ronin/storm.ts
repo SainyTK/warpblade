@@ -10,10 +10,8 @@ const POWER = 2;
 const CHEST = 17;
 
 export interface StormState {
-  /** draws left that need no charge, and seconds before they fade */
   thunder: number;
   thunderLeft: number;
-  /** the next draw came from Thunder Stance */
   boltNext: boolean;
 }
 
@@ -25,7 +23,6 @@ export function takeStance(): void {
   state.thunderLeft = SECONDS;
 }
 
-/** a draw out of Thunder Stance: no charge */
 export function thunderDraw(): boolean {
   const state = own<StormState>();
   if (state.thunder < 1) {
@@ -36,7 +33,6 @@ export function thunderDraw(): boolean {
   return true;
 }
 
-/** at the second rank of Thunder Stance, lightning falls where the cut ends */
 export function boltAfterDraw(reach: number): void {
   const state = own<StormState>();
   if (!state.boltNext) {

@@ -1,6 +1,5 @@
 import { hex } from "../utils/color";
 
-/** the colours of the duel, the same everywhere: gold can be answered, red cannot */
 export const DUEL_INK = {
   gold: hex("#ffd45a"),
   goldHot: hex("#fff6cf"),
@@ -15,7 +14,6 @@ export const DUEL_INK = {
   keyEdge: hex("#ffd45a"),
 } as const;
 
-/** the glint as an attack begins, and the ring that beats until it lands */
 export const TELL_LOOK = { glint: 0.3, arm: 9, beat: 7, ring: 1 } as const;
 
 export const STEEL_LOOK = { ring: 1, shine: 11 } as const;

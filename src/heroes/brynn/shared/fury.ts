@@ -20,7 +20,6 @@ export function soakedGold(): void {
 
 export const furyFull = (): boolean => own<FuryState>().fury >= FURY.full;
 
-/** pay for a Roar; a refused press is still used, so it does not wait */
 export function spendFury(): boolean {
   const state = own<FuryState>();
   if (state.fury < FURY.roar) {

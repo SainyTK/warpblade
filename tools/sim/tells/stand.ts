@@ -16,7 +16,6 @@ function profileOf(game: Game, actor: Actor): unknown {
   return actor.fight === "mini" ? game.miniBoss.miniProfile(stage.mini) : game.bossFight.bossProfile(actor.type);
 }
 
-/** a clean field with the hero standing still and one foe facing them; a big foe gets its own fight */
 export function standFoe(game: Game, actor: Actor): { foe: Foe; onStep: (t: number, share: number) => void } {
   const { state, run, training, enemies, bossFight, stages } = game;
   run.resetRun("");

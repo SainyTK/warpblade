@@ -83,7 +83,6 @@ export class HostRun implements CoopHooks {
   readonly seats: Seat[];
   private current: Seat;
   private readonly home: Seat;
-  /** whose hero is in play between turns: the host's own, or a guest's while their picture is drawn */
   private resting: Seat;
   private readonly owners = new WeakMap<object, Seat>();
   private over = false;
@@ -201,7 +200,6 @@ export class HostRun implements CoopHooks {
     this.enter(this.resting);
   }
 
-  /** draw or read something as one player sees it, with their hero in play */
   as<T>(seat: Seat, look: () => T): T {
     this.resting = seat;
     this.enter(seat);
@@ -301,7 +299,6 @@ export class HostRun implements CoopHooks {
     this.finish(outcome);
   }
 
-  /** a player left: their hero leaves the field */
   removeSeat(seat: Seat): void {
     if (seat === this.home) return;
     this.enter(this.home);

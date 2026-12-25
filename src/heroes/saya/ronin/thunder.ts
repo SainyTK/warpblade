@@ -10,7 +10,6 @@ const RIPPLE = 0.04;
 const POWER = 2.4;
 const SPLASH = { radius: 28, power: 0.8 } as const;
 
-/** lightning falls on every open wound, the nearest first */
 export function thunderOnWounds(): number {
   const due = wounded(hero.x).filter((foe) => closeWounds(foe) > 0);
   due.forEach((foe, i) => {

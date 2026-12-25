@@ -43,7 +43,6 @@ export function jobsOf(hero: string, forms: string[], stages: string[], bots: st
   );
 }
 
-/** deal jobs out so every worker gets a like share of slow and fast runs */
 export function dealJobs(jobs: readonly Job[], workers: number): Job[][] {
   const hands: Job[][] = Array.from({ length: Math.min(workers, jobs.length) }, () => []);
   jobs.forEach((job, i) => {

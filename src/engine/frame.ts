@@ -436,20 +436,15 @@ function litPixel(c: number, lr: number, lg: number, lb: number): number {
   const b = (cb0 + lb * k + flashed.b) | 0;
   return 0xff000000 | ((b > 255 ? 255 : b) << 16) | ((g > 255 ? 255 : g) << 8) | (r > 255 ? 255 : r);
 }
-/** the colour buffer as it stood when the base of a split frame was finished */
 const baseColor = new Uint32Array(FN);
-/** the colour buffer before the figures (foes, heroes and their effects) of a split frame were drawn */
 const worldColor = new Uint32Array(FN);
-/** keep the world drawn so far: pixels of the base that change after this are figures, opaque in the base's alpha */
 export function holdWorld(): void {
   worldColor.set(color);
 }
 const WORLD_ALPHA = 0x00ffffff;
-/** keep the colour drawn so far as the base; what is drawn after it becomes the overlay of `compositeSplit` */
 export function holdBase(): void {
   baseColor.set(color);
 }
-/** the toned light of one art pixel, and whether it lights anything */
 const toning = { r: 0, g: 0, b: 0, lit: false };
 function toneAt(li: number, flash: number): void {
   let lr = lightR[li];
@@ -495,11 +490,6 @@ export function composite(out: Uint8ClampedArray, flash: number): void {
     }
   }
 }
-/**
- * One pass that writes two pictures: `base`, the colour held by `holdBase` under this frame's light, and `overlay`,
- * the pixels drawn since then, lit the same way, with every other pixel left fully transparent. The base's alpha is
- * opaque on figures (what changed after `holdWorld`) and zero on the world.
- */
 export function compositeSplit(base: Uint8ClampedArray, overlay: Uint8ClampedArray, flash: number): void {
   const base32 = new Uint32Array(base.buffer, base.byteOffset, FN);
   const over32 = new Uint32Array(overlay.buffer, overlay.byteOffset, FN);

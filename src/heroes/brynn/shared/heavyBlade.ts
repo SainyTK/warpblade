@@ -27,7 +27,6 @@ const TIERS = [0.35, 0.8, 1.3] as const;
 const OVERHOLD = 0.6;
 const HOLD_FROM = 0.14;
 
-/** a class that charges a held J through timed tiers and pays for Roar with Fury */
 export interface HeavyBladeSpec {
   swings: readonly [string, string];
   stances: ChargePlan["stances"];
@@ -35,9 +34,7 @@ export interface HeavyBladeSpec {
   moves: Readonly<Record<string, MoveDef>>;
   skill: string;
   own?(): object;
-  /** every step after the charge */
   tick?(run: MoveRun | null): void;
-  /** the plunge met the floor */
   plunged?(): void;
 }
 

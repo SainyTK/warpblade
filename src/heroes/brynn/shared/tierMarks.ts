@@ -7,7 +7,6 @@ const ABOVE = 46;
 const GAP = 9;
 const SIZE = 8;
 
-/** the tiers of a held charge as small lights over her head, one for each tier reached */
 export function markTiers(tier: number, dt: number): void {
   if (tier < 1 || Math.floor(game.clock / EVERY) === Math.floor((game.clock - dt) / EVERY)) {
     return;

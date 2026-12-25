@@ -14,10 +14,8 @@ const GATHER = 120;
 const CHAIN_MOVES: ReadonlySet<string> = new Set(["draw", "airDraw", "chainDraw", "flash", "tapFlash"]);
 
 export interface ChainState {
-  /** seconds left to press J and flash on */
   chainLeft: number;
   links: number;
-  /** Rolling Thunder lets one draw that does not kill keep the chain */
   spare: boolean;
 }
 
@@ -27,7 +25,6 @@ export const chaining = (): boolean => own<ChainState>().chainLeft > 0;
 
 const window = (): number => (tech("sa_rn_chain") > 0 ? WINDOW.long : WINDOW.plain);
 
-/** a draw that kills opens the chain */
 export function chainFelled(hit: Landed): void {
   if (!hit.move || !CHAIN_MOVES.has(hit.move)) {
     return;
@@ -47,7 +44,6 @@ export function chainFelled(hit: Landed): void {
   }
 }
 
-/** J inside the chain: flash to the next foe the held way and draw at once */
 export function chainDraw(): boolean {
   const state = own<ChainState>();
   const dir = heldDirection() || hero.face;

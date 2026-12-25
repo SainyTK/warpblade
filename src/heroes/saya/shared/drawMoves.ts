@@ -9,10 +9,8 @@ export type DrawGrade = Exclude<Grade, "tap">;
 
 const HELD = 60;
 
-/** what a class's draws reach and deal, and the picture of its cut */
 export interface DrawSpec {
   glint: Glint;
-  /** the share of the walk the stance keeps */
   slide: number;
   perfect: { reach: number; power: number; breaks: number };
   hasty: { reach: number; power: number };
@@ -22,7 +20,6 @@ export interface DrawSpec {
 
 const CHEST = 18;
 
-/** the cut as the player sees it: Long Moon lengthens a Perfect Draw and at its second rank adds the line behind */
 function showCut(spec: DrawSpec, grade: DrawGrade, reach: number): void {
   if (grade !== "perfect") {
     spec.cut(grade, reach);
@@ -112,7 +109,6 @@ function tired(spec: DrawSpec, air: boolean): MoveDef {
   };
 }
 
-/** the stance and the three draws out of it, on the floor and in the air */
 export function drawMoves(spec: DrawSpec): Readonly<Record<string, MoveDef>> {
   return {
     stance: stance(spec, false),
@@ -126,7 +122,6 @@ export function drawMoves(spec: DrawSpec): Readonly<Record<string, MoveDef>> {
   };
 }
 
-/** the move a grade of draw plays from where the hero stands */
 export function drawId(grade: DrawGrade, ground: boolean): string {
   if (grade === "perfect") {
     return ground ? "draw" : "airDraw";

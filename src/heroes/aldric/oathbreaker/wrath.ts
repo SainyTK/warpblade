@@ -22,7 +22,6 @@ export function gainWrath(amount: number): void {
   state.wrathIdle = 0;
 }
 
-/** all of it, for the quake; Black Verdict keeps it full */
 export function takeWrath(kept: number): number {
   const state = own<WrathState>();
   const all = state.wrath;

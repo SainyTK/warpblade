@@ -4,9 +4,7 @@ const MOST = 3;
 const READY_SECONDS = 1.6;
 
 export interface FocusState {
-  /** Focus petals, spent on a draw with no charge */
   focus: number;
-  /** seconds the next draw stays ready at once */
   ready: number;
 }
 

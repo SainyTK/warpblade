@@ -42,7 +42,6 @@ const makeMaterial = () =>
 
 type SpriteMesh = Mesh<ReturnType<typeof unitQuad>, ReturnType<typeof makeMaterial>>;
 
-/** a pose not drawn yet shows the hero at rest */
 const FALLBACK_FRAME = "idle1";
 
 export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {

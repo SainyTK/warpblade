@@ -142,7 +142,6 @@ function tick(dt: number): void {
   }
 }
 
-/** a blow that would fell her: Red World holds her at 1 HP, and Undying saves her once in a while */
 function lastStand(blow: FoeBlow, share: number): BlowAnswer | undefined {
   if (blow.damage * share < hero.hp) {
     return undefined;

@@ -39,7 +39,6 @@ const most = (): number => HALLOW.most + (tech("al_lw_sanctum") > 1 ? 1 : 0);
 
 const halfWidth = (scale: number): number => HALLOW.half * scale * (tech("al_lw_sanctum") > 0 ? HALLOW.wide : 1);
 
-/** lay hallowed ground at a spot; ground already there is renewed */
 export function layPatch(x: number, y: number, scale = 1): void {
   const state = own<HallowState>();
   const near = state.patches.find((p) => Math.abs(p.x - x) < HALLOW.merge && Math.abs(p.y - y) < HALLOW.stand);
@@ -59,7 +58,6 @@ export const heroHallowed = (): boolean => {
   return patch !== undefined && hero.ground && Math.abs(hero.y - patch.y) < HALLOW.stand;
 };
 
-/** foes over hallowed ground, flyers above it too */
 export const hallowedFoes = (): Enemy[] => game.enemies.filter((e) => e.hp > 0 && patchAt(e.x) !== undefined);
 
 function glow(patch: Patch): void {

@@ -35,14 +35,12 @@ if (!scratchCtx) {
 
 let paintedAt = 0;
 
-/** seconds of play since the last picture: hit-stop counts, menus do not, so effects run and rest with the fight */
 function playedSince(): number {
   const dt = clamp(game.clock - paintedAt, 0, MAX_FRAME * 2);
   paintedAt = game.clock;
   return dt;
 }
 
-/** every sprite of every hero in play; a hero's three classes load as soon as it is seen */
 function heroSprites(): SpriteView[] {
   const sprites: SpriteView[] = [];
   eachHero(() => {
@@ -80,10 +78,6 @@ export function paintScene(cameraX: number): void {
   followScene();
 }
 
-/**
- * the scene as another player's camera sees it, with every hero and effect where the last picture left them. The canvas
- * holds it until the next `paintScene`, so copy it at once.
- */
 export function paintFor(cameraX: number): HTMLCanvasElement {
   drawView(cameraX, NO_CUES, 0);
   return gameCanvas;

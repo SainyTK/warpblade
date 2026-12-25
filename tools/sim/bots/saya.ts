@@ -126,7 +126,6 @@ function spend(game: Game, pad: Pad, own: Own, seen: readonly Seen[], target: Se
   return false;
 }
 
-/** stands at the right distance, lets go on the glint, steps through gold, sheathes when the wounds pile up */
 export const saya: Bot = {
   name: "saya",
   think(game, pad, seen) {

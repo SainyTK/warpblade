@@ -1,7 +1,7 @@
 import { BLOOM, RINGS, SPEED_LINES, VIEW } from "../constants";
 import { HASH } from "../gpu/glsl";
 
-export const POST_FRAGMENT = /* glsl */ `
+export const POST_FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform sampler2D uScene;

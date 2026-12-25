@@ -9,7 +9,6 @@ const CORE = { power: 1.8, breaks: 1, push: 40 } as const;
 const AROUND = { radius: 34, wide: 52, power: 1, push: 90 } as const;
 const MOVE = "eclipse";
 
-/** both marks met: the foe bursts as a black sun, the blow breaks it and the burst cuts those around */
 export function eclipseAt(foe: Enemy): Landed[] {
   const [x, y] = enemyCenter(foe);
   const radius = tech("ve_eclipse") > 0 ? AROUND.wide : AROUND.radius;

@@ -63,7 +63,6 @@ function pressLight(): boolean {
   return pressDraw(TAPS, () => thunderDraw() || freeDraw());
 }
 
-/** U flashes through the next foe ahead; it costs a Focus petal, and nothing inside a chain */
 function pressFlash(): boolean {
   const state = own<RoninState>();
   if (!chaining() && !spendFocus()) {
@@ -151,7 +150,6 @@ function felled(hit: Landed): void {
   }
 }
 
-/** a gold blow that meets the glint is cut down where it stands */
 function meets(blow: FoeBlow): BlowAnswer {
   if (ascended("sa_asc_eye") && chaining()) {
     return { kind: "stop" };

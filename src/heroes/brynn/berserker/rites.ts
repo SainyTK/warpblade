@@ -31,7 +31,6 @@ export function bloodRoar(): void {
   });
 }
 
-/** Blood Roar's mark on her: a red wisp at her back while it lasts */
 export function bloodTrail(): void {
   vfx({
     kind: "sparks",
@@ -68,5 +67,4 @@ function paint(): void {
   sfx.boom();
 }
 
-/** Red World: she howls, the screen bleeds, everything in sight is cut, and for six seconds she cannot fall */
 export const redWorld = (): readonly MoveCue[] => [doAt(0.02, howl), doAt(RED.at, paint)];

@@ -51,7 +51,6 @@ function hold(game: Game, pad: Pad, want: number): void {
   }
 }
 
-/** a held charge: let go on the pulse of the wanted tier */
 function steerCharge(game: Game, pad: Pad): boolean {
   const run = game.state.hero.run;
   if (!grip.holding || !run || !stances.test(run.id)) {
@@ -181,8 +180,6 @@ function attack(game: Game, pad: Pad, target: Seen, crowd: number): void {
   hold(game, pad, wantedTier(game, target, crowd));
 }
 
-/** plays Brynn as a good player would: charges to the tier the moment wants, lets go on the pulse, takes gold blows
- *  in the charge or on the tackle, roars into crowds, and in her classes builds and smashes slabs or spends blood */
 export const brynn: Bot = {
   name: "brynn",
   think(game, pad, seen) {

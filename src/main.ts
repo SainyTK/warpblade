@@ -58,7 +58,6 @@ const painting = paintsStage();
 let last = performance.now();
 let acc = 0;
 
-/** the pause menu stops time and the picture outright, so nothing piles up to catch up on when the game resumes */
 function soloFrame(now: number): void {
   acc = menuContext() === "pause" ? 0 : acc + Math.min(MAX_FRAME, (now - last) / 1000);
   last = now;

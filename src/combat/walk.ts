@@ -51,7 +51,6 @@ function dropThrough(): void {
   Object.assign(hero, { ground: false, footing: 0, vy: WALK.dropSpeed, droppedPlatform: ledge, state: "air", st: 0 });
 }
 
-/** jumping cuts a quick blow at once and anything else once it may be cut */
 export function readJump(): void {
   dropThrough();
   if (!peek("jump") || !mayAct("evade")) {

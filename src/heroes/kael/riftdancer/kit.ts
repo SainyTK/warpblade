@@ -24,7 +24,6 @@ import { RIFT_MOVES } from "./moves";
 import { openRift, openShortRift, riftBlast } from "./rifts";
 
 interface DancerState extends AnchorState, SwordState, RisenState {
-  /** warps one after another, and seconds left to keep the row */
   row: number;
   rowLeft: number;
 }
@@ -55,7 +54,6 @@ function throwNext(): boolean {
   return start(downHeld() ? "plant" : "throw", { n: hero.face });
 }
 
-/** go through every sword in the world, the nearest first, and leave a rift behind each leg */
 function crossSwords(): boolean {
   const state = own<DancerState>();
   const path = [...swordsOut()].sort((a, b) => Math.abs(a.x - hero.x) - Math.abs(b.x - hero.x));
@@ -78,7 +76,6 @@ function crossSwords(): boolean {
   return start("arrive");
 }
 
-/** U throws while a sword is in hand, and crosses once both stand; down and U crosses with what is out */
 function pressCore(): boolean {
   const out = swordsOut().length;
   if (out > 0 && (!canThrow() || downHeld() || own<DancerState>().anchors < 1)) {

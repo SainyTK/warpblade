@@ -1,7 +1,6 @@
 import type { Game } from "../load.ts";
 
 export interface Actor {
-  /** the foe kind, or the stage whose boss or mini boss it is */
   type: string;
   fight: "none" | "mini" | "boss";
   stage: string | null;
@@ -10,7 +9,6 @@ export interface Actor {
 
 const OLD_KINDS = ["wisp", "husk", "thornback", "moth", "mire", "stormkite", "golem", "sprite", "stalker", "eye", "maw"];
 
-/** every foe of the ten stages and the older kinds, then every stage's mini boss and boss in its own fight */
 export function castList(game: Game): Actor[] {
   const stages = Object.values(game.stages.STAGES) as {
     id: string;

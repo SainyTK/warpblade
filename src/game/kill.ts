@@ -55,13 +55,8 @@ function lightShare(k: number): number {
 
 const LIMP_BLOW: KillBlow = { dir: 0, damage: 0, heavy: false, bodiesPassed: 0 };
 
-/** every mini boss and boss leaves a chest, and some elites do */
 const leavesChest = (e: Enemy): boolean => e.rank !== "minion" || (e.elite && eliteLeavesChest(e));
 
-/**
- * a dark burst of smoke and motes, orbs that fly back to Kael, experience orbs and coins to pick up, a chest from an
- * elite or a boss
- */
 export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLOW): void {
   if (e.rank === "minion" && !isRiftGate(e)) throwBody(e, blow, source);
   const [x, y] = enemyCenter(e);

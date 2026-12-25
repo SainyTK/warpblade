@@ -12,7 +12,6 @@ import { stepRun } from "./run";
 import { tickString } from "./strings";
 import { readJump, walk } from "./walk";
 
-/** one step of the hero in play. The world runs at PACE of real time; heroes answer in real time */
 export function updateHero(worldDt: number): void {
   const dt = worldDt / PACE;
   hero.st += dt;

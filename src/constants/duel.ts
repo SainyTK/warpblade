@@ -1,6 +1,5 @@
 import type { BlowKind } from "../types/moves";
 
-/** quick blows in a row a foe takes before it steels itself, by role, and how long without one clears the count */
 export const PRESSURE = { fighter: 3, guard: 4, brute: 3, elite: 4, big: 6, calm: 1.5 } as const;
 
 export const STEEL = {
@@ -12,7 +11,6 @@ export const STEEL = {
   mostASide: 2,
 } as const;
 
-/** break bars by role, and how they mend */
 export const BREAK_BAR = {
   fighter: 3,
   guard: 4,
@@ -27,7 +25,6 @@ export const BREAK_BAR = {
   openShare: 2,
 } as const;
 
-/** what a blow takes from a break bar when it does not say, and what a crush adds */
 export const BREAKS: Readonly<Record<BlowKind, number>> & { crush: number; counter: number } = {
   light: 0,
   heavy: 1,
@@ -57,10 +54,8 @@ export const EXECUTE = {
 
 export const RED_EVERY = { fighter: 5, guard: 4, brute: 3, flyer: 5, caster: 4, elite: 3, big: 2 } as const;
 
-/** an evade that began this short before a blow is perfect */
 export const PERFECT_EVADE = { window: 0.18, slow: 0.55, opening: 1.4, energy: 12, refund: 1 } as const;
 
-/** the share of time that passes for the world while it is slowed; heroes keep their own */
 export const WORLD_SLOW = 0.3;
 
 export const COUNTER = { slow: 0.3, stagger: 1, energy: 14, safe: 0.45 } as const;
@@ -100,7 +95,6 @@ export const RANK = {
   drain: 0.22,
 } as const;
 
-/** a move seen this often in the last `memory` moves deals this share */
 export const STALE = { memory: 6, shares: [1, 1, 0.78, 0.62, 0.5, 0.45, 0.45] } as const;
 
 export const HERO_DAMAGE = { crit: 1.6, behind: 1.25, air: 1.2 } as const;

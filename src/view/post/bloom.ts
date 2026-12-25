@@ -3,7 +3,7 @@ import { BLOOM, PASS, VIEW } from "../constants";
 import { softTarget } from "../gpu/targets";
 import { fullScreen } from "./fullScreen";
 
-const BLUR = /* glsl */ `
+const BLUR = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform sampler2D uSource;

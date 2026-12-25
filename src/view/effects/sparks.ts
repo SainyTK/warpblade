@@ -15,7 +15,7 @@ import { CROWD, LAYER_ORDER, LIFE, ORDER, PASS, SPARKS, VIEW } from "../constant
 import { unitQuad } from "../gpu/quad";
 import type { Projection } from "../projection";
 
-const VERTEX = /* glsl */ `
+const VERTEX = `
 in vec2 iHead;
 in vec2 iTail;
 in vec3 iColor;
@@ -31,7 +31,7 @@ void main() {
 }
 `;
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 in vec3 vColor;

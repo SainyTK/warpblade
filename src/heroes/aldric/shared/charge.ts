@@ -27,7 +27,6 @@ const CHEST = 18;
 
 const carriedBy = new WeakMap<MoveRun, Enemy[]>();
 
-/** too heavy to carry: the charge stops against it, and what it carries is slammed into it */
 export const heavyFoe = (e: Enemy): boolean =>
   e.rank !== "minion" || e.elite || isRiftGate(e) || ENEMIES[e.type].weight >= CHARGE.heavyWeight;
 
@@ -73,7 +72,6 @@ function place(carried: readonly Enemy[]): number {
   return front;
 }
 
-/** the charge picks up what it meets and drives it ahead; an edge, a gate or a heavy foe ends it in a slam */
 export function carry(run: MoveRun, rules: ChargeRules): void {
   if (run.t > CHARGE.carryUntil) {
     return;
@@ -106,7 +104,6 @@ export function carry(run: MoveRun, rules: ChargeRules): void {
   }
 }
 
-/** the charge ran out: two or more foes carried together are crushed into each other, one is thrown off */
 export function dropCarried(run: MoveRun): void {
   const carried = (carriedBy.get(run) ?? []).filter(alive);
   carriedBy.delete(run);

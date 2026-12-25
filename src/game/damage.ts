@@ -26,24 +26,19 @@ import { game } from "./state";
 const FLASH_SECONDS = 0.1;
 
 export interface HitOptions {
-  /** where the blow comes from, for the way it throws and for guards */
   fromX?: number;
   kx?: number;
   ky?: number;
   launch?: number;
   spike?: boolean;
   stun?: number;
-  /** breaks a wind-up, and a guard */
   heavy?: boolean;
-  /** a blow a guard can stop */
   melee?: boolean;
   /** a minion staggers for this long: its action is cut and it cannot act */
   stagger?: number;
   crit?: boolean;
   behind?: boolean;
-  /** burning and other damage over time: no numbers in white, no stagger */
   dot?: boolean;
-  /** what dealt the hit, for the end of run screen */
   source?: SourceId;
 }
 
@@ -56,7 +51,6 @@ export function isBehind(e: Enemy, fromX: number): boolean {
   return side !== 0 && side !== e.face;
 }
 
-/** guarding kinds hold up a guard while they walk or hold a stance, facing the blow; a staggered or broken foe cannot */
 function guards(e: Enemy, o: HitOptions): boolean {
   if (!o.melee || o.fromX === undefined || e.duel.broken > 0) {
     return false;
@@ -138,7 +132,6 @@ function knock(e: Enemy, o: HitOptions): void {
   }
 }
 
-/** take HP from a foe and move it: every source of damage comes through here, with its own multipliers already in `base` */
 export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResult {
   if (e.hp <= 0) {
     return "hit";

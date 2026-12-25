@@ -6,17 +6,14 @@ import { closeWounds, wounded } from "./wounds";
 
 const RIPPLE = 0.035;
 
-/** how a class's wounds burst: the blow for each wound, and the picture */
 export interface WoundBurst {
   power: number;
   breaks: number;
   move: string;
   picture(x: number, y: number, count: number): void;
-  /** after a foe's wounds burst; `due` is every foe this sheathe set off */
   after?(foe: Enemy, count: number, due: ReadonlySet<Enemy>): void;
 }
 
-/** every open wound bursts, the nearest first, or only one foe's; wounds opened meanwhile wait for the next sheathe */
 export function burstWounds(burst: WoundBurst, only?: Enemy): number {
   const foes = only ? [only] : wounded(hero.x);
   const due = foes.map((foe) => ({ foe, count: closeWounds(foe) })).filter(({ count }) => count > 0);

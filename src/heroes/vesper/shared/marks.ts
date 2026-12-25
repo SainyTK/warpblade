@@ -16,7 +16,6 @@ const FRAMES: Readonly<Record<Blade, string>> = { dusk: "markDusk", dawn: "markD
 interface Marks {
   dusk: number;
   dawn: number;
-  /** after an Eclipse the foe takes no marks for a moment */
   rest: number;
 }
 
@@ -37,7 +36,6 @@ function marksOf(foe: Enemy): Marks {
   return fresh;
 }
 
-/** a Dusk or a Dawn mark on a foe; with both on it, it bursts as an Eclipse */
 export function mark(foe: Enemy, what: BladeMark): void {
   if (foe.hp <= 0) {
     return;
@@ -58,7 +56,6 @@ export function mark(foe: Enemy, what: BladeMark): void {
   }
 }
 
-/** with the second rank of the Eclipse technique, every foe an Eclipse catches takes a Dusk mark */
 function spread(caught: readonly Landed[]): void {
   if (tech("ve_eclipse") < 2) {
     return;

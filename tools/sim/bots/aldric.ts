@@ -25,7 +25,6 @@ interface Plan {
 
 const plan: Plan = { holdHeavy: 0, lights: 0, struckAt: 0, store: 0, watched: null };
 
-/** how far into its tell each kind of foe strikes, learned the way a player learns it: by being struck */
 const strikesAt = new Map<string, number>();
 
 const guardFrom = (s: Seen): number => (strikesAt.get(s.foe.type) ?? FIRST_GUESS) - EARLY;
@@ -52,7 +51,6 @@ function holdHeavy(pad: Pad, thinks: number): void {
   plan.holdHeavy = thinks;
 }
 
-/** keep a held K for a few thinks, then let it go */
 function heavyHeld(pad: Pad): boolean {
   if (plan.holdHeavy <= 0) {
     return false;
@@ -80,7 +78,6 @@ function chooseString(game: Game, pad: Pad, target: Seen, crowd: number, longest
   pad.tap("light");
 }
 
-/** a foe right ahead with an edge or a heavy foe behind it: charge it in */
 function slamWorth(game: Game, seen: readonly Seen[], target: Seen): boolean {
   const { hero } = game.state;
   if (!target.ahead || target.gap > 40 || heavyFoe(target)) {
@@ -210,7 +207,6 @@ function oathbreaker(game: Game, pad: Pad, seen: readonly Seen[]): void {
   chooseString(game, pad, target, crowd, kit.wrath >= MARK ? 4 : 3);
 }
 
-/** plays Aldric with the Core on purpose: guards gold blows to store Oath or Wrath and spends it on the crowd */
 export const aldric: Bot = {
   name: "aldric",
   think(game, pad, seen) {

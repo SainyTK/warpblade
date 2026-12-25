@@ -28,7 +28,6 @@ function sheatheMove(time: number, click: number): MoveDef {
   };
 }
 
-/** the hilt and the scabbard, a quick overhead cut, and the sheathe that sets every wound off */
 export const QUICKDRAW_BLADE: Readonly<Record<string, MoveDef>> = {
   tap1: {
     name: "Scabbard blow",

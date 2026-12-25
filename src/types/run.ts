@@ -27,12 +27,9 @@ export interface RunReport {
   seconds: number;
   level: number;
   kills: number;
-  /** the class the run ended in */
   form: FormId;
-  /** the best rank reached, 0 for D to 4 for S */
   bestRank: number;
   sources: SourceResult[];
-  /** the Class Mastery the run earned; none for runs that earn none */
   mastery: MasteryGain | null;
 }
 

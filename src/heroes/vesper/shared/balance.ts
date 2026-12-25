@@ -8,7 +8,6 @@ const FEEBLE = 0.35;
 const STEADY_FEEBLE = 0.7;
 
 export interface BalanceState {
-  /** Dusk is below zero, Dawn above */
   balance: number;
 }
 
@@ -16,12 +15,10 @@ export const freshBalance = (): BalanceState => ({ balance: 0 });
 
 const lean = (blade: Blade): number => (blade === "dusk" ? -1 : 1);
 
-/** the blade stands at its own end of the gauge, so its blows are feeble until the other blade is used */
 export const leaning = (blade: Blade): boolean => own<BalanceState>().balance * lean(blade) >= BALANCE_END;
 
 export const feebleShare = (): number => (tech("ve_steady") > 0 ? STEADY_FEEBLE : FEEBLE);
 
-/** one step toward the blade's end; with Steady Hands, leaving the far end sets the gauge back to the middle */
 export function tip(blade: Blade): void {
   const state = own<BalanceState>();
   if (tech("ve_steady") > 1 && state.balance * lean(blade) <= -BALANCE_END) {

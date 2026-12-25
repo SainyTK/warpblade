@@ -17,11 +17,9 @@ export const freshCall = (): CallState => ({ callIn: 0 });
 
 export interface Call {
   reach: number;
-  /** calls from behind too */
   around: boolean;
 }
 
-/** while the shield is up, foes near turn on the hero: a glint runs from the shield to each */
 export function tickCall(dt: number, calling: boolean, call: Call): void {
   const state = own<CallState>();
   state.callIn = Math.max(0, state.callIn - dt);

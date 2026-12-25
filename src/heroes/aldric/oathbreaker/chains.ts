@@ -8,7 +8,6 @@ import { gainWrath } from "./wrath";
 const CHAINS = { reach: 150, far: 1.5, wrath: 5, pull: 16, power: 0.8, stun: 0.5, lowered: 26, yank: 0.8 } as const;
 const HAND = 20;
 
-/** Chains of Oath: every foe near is dragged to the hero, flyers down out of the air */
 export function castChains(): void {
   const reach = CHAINS.reach * (tech("al_ob_chains") > 0 ? CHAINS.far : 1);
   const foes = game.enemies.filter((e) => e.hp > 0 && Math.abs(e.x - hero.x) < reach);

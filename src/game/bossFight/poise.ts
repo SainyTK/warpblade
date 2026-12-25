@@ -1,6 +1,5 @@
 import type { Enemy } from "../../types/enemy";
 
-/** the big foe's break bar as its fight reads it: how empty it is, and how long it lies broken */
 export interface Poise {
   fill: number;
   broken: number;

@@ -42,7 +42,6 @@ export function tickOath(dt: number): void {
   }
 }
 
-/** harder blows give more */
 export const oathFor = (blow: FoeBlow): number =>
   clamp(OATH.least + (OATH.perHp * blow.damage) / progress.stats.hp, OATH.least, OATH.most);
 

@@ -1,6 +1,6 @@
 import { HASH, RAMP } from "../gpu/glsl";
 
-export const ARC_FRAGMENT = /* glsl */ `
+export const ARC_FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform float uRadius;

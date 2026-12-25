@@ -5,7 +5,6 @@ import { layPatch } from "./hallowed";
 
 const WAVE = { from: 30, to: 120, power: 0.9, speed: 260 } as const;
 
-/** Dawn Blade: the third cut sends a wave of light along the floor */
 export function dawnWave(): void {
   if (tech("al_lw_dawn") === 0) {
     return;

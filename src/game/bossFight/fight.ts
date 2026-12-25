@@ -371,7 +371,6 @@ export function bossDeflects(e: Enemy): boolean {
   return true;
 }
 
-/** a big foe's break bar ran out */
 export function bossBroken(e: Enemy, seconds: number): void {
   if (fight?.boss === e) {
     breakPoise(fight.poise, seconds);

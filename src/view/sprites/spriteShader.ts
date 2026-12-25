@@ -1,6 +1,6 @@
 import { HASH } from "../gpu/glsl";
 
-export const SPRITE_FRAGMENT = /* glsl */ `
+export const SPRITE_FRAGMENT = `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
 uniform sampler2D uSheet;

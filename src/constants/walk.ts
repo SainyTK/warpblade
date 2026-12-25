@@ -1,4 +1,3 @@
-/** how every hero walks, jumps and falls, in art pixels and real seconds; a class scales the run through its stats */
 export const WALK = {
   run: 118,
   groundAccel: 3200,

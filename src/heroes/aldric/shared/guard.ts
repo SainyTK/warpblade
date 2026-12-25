@@ -16,17 +16,11 @@ const RIM_COST = 6;
 const RIM_TAKEN = 0.5;
 
 export interface GuardRules {
-  /** seconds of perfect guard after the shield goes up */
   perfect: number;
-  /** seconds the back must be held before the shield turns */
   turn: number;
-  /** a red blow from the front breaks the guard, or is held at this share */
   red: "break" | number;
-  /** walking pace behind the shield */
   pace: number;
-  /** whether the shield can go up at all */
   armed(): boolean;
-  /** red blows are stopped like gold ones */
   holdsRed?(): boolean;
   stopped?(blow: FoeBlow, perfect: boolean): void;
 }
@@ -107,7 +101,6 @@ function breakGuard(): void {
   guardBrokenFx();
 }
 
-/** the shield meets a blow; undefined when the shield is not up */
 export function meetGuard(blow: FoeBlow, rules: GuardRules): BlowAnswer | undefined {
   if (!guarding()) {
     return undefined;
@@ -136,7 +129,6 @@ export function meetGuard(blow: FoeBlow, rules: GuardRules): BlowAnswer | undefi
   return { kind: "stop" };
 }
 
-/** cuts thrown from behind the shield spend Oath to take half of a gold blow from the front */
 export function meetRim(blow: FoeBlow, moves: ReadonlySet<string>): BlowAnswer | undefined {
   const run = hero.run;
   if (!run || !moves.has(run.id) || !fromFront(blow) || !stoppable(blow) || !spendOath(RIM_COST)) {

@@ -17,7 +17,6 @@ function roll(): number {
   return (t ^ (t >>> 14)) >>> 0;
 }
 
-/** every stage seed the game draws from now on follows this seed */
 export function seedCrypto(seed: number): void {
   rolled = seed >>> 0;
 }
@@ -37,7 +36,6 @@ function seededCrypto(): Crypto {
   });
 }
 
-/** the few browser globals the game's modules read while they load; nothing is ever drawn or played */
 export function installShims(query: string): void {
   const store = new Map<string, string>();
   const storage = {

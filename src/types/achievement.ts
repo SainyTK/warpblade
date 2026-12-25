@@ -33,7 +33,6 @@ export type HeroStat = "kills" | "level" | "minis" | "bosses" | "clears";
 export interface RunTally {
   perfects: number;
   executions: number;
-  /** the best rank reached, 0 for D to 4 for S */
   rank: number;
 }
 
@@ -57,7 +56,6 @@ export interface GoalSource {
   stats: TrackedStats;
   armoryLevels: number;
   heroesBought: number;
-  /** classes at the top Mastery rank */
   classesMastered: number;
   goldSpent: number;
 }

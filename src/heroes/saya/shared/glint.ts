@@ -8,7 +8,6 @@ import type { Glint } from "./timing";
 const HILT = { ahead: 5, up: 17 } as const;
 const STAR = { wide: 20, tall: 11, width: 3, life: 0.18 } as const;
 
-/** the blade shows at the mouth of the scabbard: a hard star of light at the hilt and a keen ring */
 export function glintFlash(span: number): void {
   const ramp = formRamp();
   const x = hero.x + hero.face * HILT.ahead;
@@ -23,7 +22,6 @@ export function glintFlash(span: number): void {
   sfx.block();
 }
 
-/** while the glint lasts, a rim of light around the body */
 export function glintViews(t: number, glint: Glint): SpriteView[] {
   if (t < glint.at || t > glint.at + glint.span) {
     return [];

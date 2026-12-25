@@ -21,11 +21,8 @@ export interface WaveSpec {
   reach: number;
   blow: Omit<HitSpec, "at" | "box">;
   options: StrikeOptions;
-  /** how tall the stone spikes it throws up are */
   size: number;
-  /** every step, where its front is */
   passes?(x: number, y: number): void;
-  /** where it ran out */
   ended?(x: number, y: number): void;
 }
 
@@ -34,7 +31,6 @@ function offFloor(x: number, y: number): boolean {
   return x <= left + EDGE || x >= right - EDGE || Math.abs(surfaceBelow(x, y - STEP_UP) - y) > STEP_UP;
 }
 
-/** a wave of breaking stone that runs along the floor and strikes every foe standing in its way once */
 export function sendWave(wave: WaveSpec): void {
   const struck = new Set<Enemy>();
   let x = wave.x;

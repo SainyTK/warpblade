@@ -2,7 +2,6 @@ import { bookAt, dustAt, ghostAt, shakeAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { RAMPS } from "../../../vfx";
 
-/** the finisher after the fifth step, from the plainest (no change of blade) to the most splendid (four) */
 export const FINISHER_IDS = ["fin0", "fin1", "fin2", "fin3", "fin4"] as const;
 
 export const FINISHERS: Readonly<Record<string, MoveDef>> = {

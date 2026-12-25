@@ -37,7 +37,6 @@ function beamAt(e: Enemy, delay: number, power: number): void {
   );
 }
 
-/** the ward turns a blow into light: a beam at every foe that holds a shard, or at the foe that struck */
 export function refract(struckBy: Enemy | null): void {
   const targets = sharded();
   if (struckBy && !targets.includes(struckBy)) {
@@ -54,7 +53,6 @@ export function refract(struckBy: Enemy | null): void {
   sfx.spell("storm");
 }
 
-/** Lightbringer: an ender also reaches every foe with a shard, wherever it stands */
 export function bringLight(): void {
   for (const e of sharded()) {
     beamAt(e, 0, 0.8);
@@ -89,7 +87,6 @@ export function lance(): void {
   sfx.spell("frost");
 }
 
-/** Mirror Edge: a crescent of light that runs ahead of an ender */
 export function mirrorEdge(): void {
   if (tech("k_prism_edge") === 0) {
     return;

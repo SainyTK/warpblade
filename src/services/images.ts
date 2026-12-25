@@ -1,7 +1,6 @@
 import type { MasterDye } from "../types/masterDye";
 import { dyePixels } from "../utils/dyePixels";
 
-/** a picture ready to draw. Unlike `Image.decode`, this also finishes in a tab that is not on screen */
 export async function loadBitmap(url: string): Promise<ImageBitmap> {
   const response = await fetch(url);
   if (!response.ok) {
@@ -10,7 +9,6 @@ export async function loadBitmap(url: string): Promise<ImageBitmap> {
   return createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
 }
 
-/** a hero picture in its own colours, or in the master colours of its class */
 export async function loadDyed(url: string, dye: MasterDye | null): Promise<ImageBitmap> {
   const image = await loadBitmap(url);
   const ctx = dye

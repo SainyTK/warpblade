@@ -10,32 +10,20 @@ const TRUE_MARK = 1;
 const LIFT = "lift";
 
 export interface ChargeState {
-  /** seconds the charge has been held, or -1 while none is held */
   chargeT: number;
   tier: number;
-  /** when the last pulse came, on the charge's own clock */
   pulseAt: number;
-  /** the tier the next charge starts at, after a Roar */
   primed: number;
 }
 
-/** how one class charges a held J */
 export interface ChargePlan {
-  /** the tap swings a held J turns into a charge */
   swings: readonly string[];
-  /** from this long into a swing a held J is a charge */
   holdFrom: number;
-  /** the stance moves of tiers 0 to 3 */
   stances: readonly [string, string, string, string];
-  /** the blows a release throws at tiers 0 to 3 */
   releases: readonly [string, string, string, string];
-  /** seconds of hold that reach tiers 1, 2 and 3 */
   tiers: readonly [number, number, number];
-  /** a release this soon after a pulse is a True blow; 0 has none */
   trueWindow(): number;
-  /** held this long at tier 3 the charge drops back to tier 1; null holds it */
   overhold: number | null;
-  /** pays for a tier as it is reached; false holds the charge below it */
   pay?(tier: number): boolean;
 }
 
@@ -50,7 +38,6 @@ export const charging = (plan: ChargePlan): boolean => {
 
 export const lifting = (): boolean => hero.run?.id === LIFT;
 
-/** the next charge starts at this tier */
 export function primeCharge(tier: number): void {
   const state = own<ChargeState>();
   state.primed = Math.max(state.primed, tier);
@@ -106,7 +93,6 @@ function overheld(plan: ChargePlan): boolean {
   return plan.overhold !== null && state.tier === 3 && state.chargeT >= plan.tiers[2] + plan.overhold;
 }
 
-/** every step: a held swing becomes a charge, a charge climbs its tiers, turns with the held direction and may drop */
 export function tickCharge(plan: ChargePlan, dt: number): void {
   const state = own<ChargeState>();
   const run = hero.run;
@@ -138,7 +124,6 @@ export function tickCharge(plan: ChargePlan, dt: number): void {
   climb(plan);
 }
 
-/** J let go: the charge becomes its blow, True when it was let go just after a pulse */
 export function letGo(plan: ChargePlan): boolean {
   if (!charging(plan)) {
     return false;
@@ -151,12 +136,10 @@ export function letGo(plan: ChargePlan): boolean {
   return start(plan.releases[tier], { n: clean ? TRUE_MARK : 0 });
 }
 
-/** K during a charge: a tackle that keeps the charge */
 export function liftCharge(plan: ChargePlan): boolean {
   return charging(plan) && start(LIFT);
 }
 
-/** the tackle is over: the charge goes on one tier higher, or is thrown at once if J was let go */
 export function endLift(plan: ChargePlan, cut: boolean): void {
   const state = own<ChargeState>();
   if (cut || state.chargeT < 0) {
@@ -173,7 +156,6 @@ export function endLift(plan: ChargePlan, cut: boolean): void {
   reach(plan, tier);
 }
 
-/** a charge that starts at once, at the primed tier, with J already held */
 export function chargeNow(plan: ChargePlan): void {
   begin(plan, 0);
 }

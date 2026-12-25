@@ -18,7 +18,6 @@ const CHEST = 18;
 
 const evadeEvery = (): number => EVADES.every / runRates().evade;
 
-/** spend an evade on a move of the kit's; a blow that meets its first moments is a perfect evade */
 export function evade(id = "evade", options: StartOptions = {}): boolean {
   if (hero.evades < 1) {
     return false;
@@ -64,7 +63,6 @@ export function perfectEvade(blow: FoeBlow): void {
   kit().perfect?.(blow);
 }
 
-/** a gold blow turned back on the foe that threw it */
 export function counterBlow(blow: FoeBlow, breaks: number, stagger: number): void {
   hero.inv = Math.max(hero.inv, COUNTER.safe);
   giveEnergy(COUNTER.energy);

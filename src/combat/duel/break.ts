@@ -43,7 +43,6 @@ function breakOpen(e: Enemy): void {
   }
 }
 
-/** take from a foe's break bar; true when that broke it. `stagger` also cuts what the foe was doing */
 export function breakFoe(e: Enemy, amount: number, stagger = 0): boolean {
   if (e.hp <= 0 || amount <= 0 || isBroken(e)) {
     return false;

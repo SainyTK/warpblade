@@ -56,7 +56,6 @@ function moveBody(): Body | null {
 const SKID_SPEED = 26;
 const WIN_AFTER = 0.6;
 
-/** stopping or turning at speed: the feet brake before the body follows */
 function brakeBody(): Body | null {
   const dir = heldDirection();
   if (hero.ground && dir !== 0 && Math.sign(hero.vx) === -dir && Math.abs(hero.vx) > SKID_SPEED) {
@@ -123,7 +122,6 @@ function body(): Body {
   return moveBody() ?? inGuise(freeBody());
 }
 
-/** the hero's own body as the stage draws it now */
 export function bodyView(): SpriteView {
   const { dx, dy, ...shape } = body();
   const struck = game.clock - hero.struckAt < HURT_FLASH_SECONDS;
@@ -143,7 +141,6 @@ export function bodyView(): SpriteView {
   };
 }
 
-/** every sprite of the hero in play: what the kit and its objects add, then the body */
 export function heroViews(): SpriteView[] {
   const own = kit().views?.() ?? [];
   const objects = heroObjects().flatMap((o) => o.views?.() ?? []);

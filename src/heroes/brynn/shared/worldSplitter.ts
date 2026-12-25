@@ -39,7 +39,6 @@ function split(): void {
   sfx.boom();
 }
 
-/** World Splitter: she leaps, hangs, and brings the sword down on everything on the screen */
 export const worldSplitterCues = (after?: () => void): readonly MoveCue[] => [
   doAt(0.02, gather),
   doAt(SPLIT_AT, () => {

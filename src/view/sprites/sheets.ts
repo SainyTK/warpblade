@@ -14,7 +14,6 @@ export interface LoadedSheet {
 }
 
 export interface Sheets {
-  /** load a sheet in its own colours or a dye; asked again with another dye, it loads again and takes the old one's place */
   load(id: string, dye: MasterDye | null): Promise<void>;
   ready(id: string): boolean;
   get(id: string): LoadedSheet | undefined;

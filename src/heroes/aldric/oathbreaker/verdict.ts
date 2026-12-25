@@ -14,7 +14,6 @@ export function openVerdict(): void {
   sfx.ultimate(4);
 }
 
-/** Black Verdict: a roar that breaks the ring around him, and Wrath held full */
 export function roar(): void {
   swearVerdict();
   const ramp = formRamp();

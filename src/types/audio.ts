@@ -1,4 +1,3 @@
-/** the voice of a burst of power */
 export type SpellVoice = "blaze" | "frost" | "storm" | "venom" | "void";
 
 export type SoundId =

@@ -6,7 +6,6 @@ import { lance, novaBreak, novaGather } from "./light";
 
 const HELD = 60;
 
-/** a broad crystal greatblade: slower, wider, and steady through gold blows on every ender */
 export const PRISM_MOVES: Readonly<Record<string, MoveDef>> = {
   ...KAEL_AIR,
   cut1: {

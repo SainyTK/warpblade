@@ -25,7 +25,6 @@ function holder(slot: string): number {
   }
 }
 
-/** its holder is gone, or died before it could sign */
 function abandoned(slot: string): boolean {
   const pid = holder(slot);
   if (pid > 0) {
@@ -48,8 +47,6 @@ function claim(slot: string): boolean {
   return true;
 }
 
-/** wait for one of the few places every checkout on this machine shares, so many agents can test at once without
- *  starving each other; the place is given back when the process ends */
 export async function takeSlot(): Promise<void> {
   setPriority(constants.priority.PRIORITY_LOW);
   mkdirSync(ROOT, { recursive: true });

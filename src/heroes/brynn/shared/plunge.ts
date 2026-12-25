@@ -3,7 +3,6 @@ import { hero } from "../../../game/state";
 
 const SHOCK = { radius: 36, wide: 62, power: 1.3 } as const;
 
-/** the plunge has met the floor: a shock around her, wider and tripping foes with Falling Mountain */
 export function plungeShock(): void {
   const wide = tech("br_plunge") > 0;
   strikeAround(

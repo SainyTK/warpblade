@@ -11,7 +11,6 @@ export const rankStep = (): number => Math.floor(hero.rank.level);
 export const rankDamage = (): number => RANK.damage[rankStep()];
 export const rankXp = (): number => RANK.xp[rankStep()];
 
-/** the share of its damage a move has left, from how often it was used lately; using it counts */
 export function useMove(id: string, def: MoveDef): number {
   const recent = hero.rank.recent;
   if (def.always) {

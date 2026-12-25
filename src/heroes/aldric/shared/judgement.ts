@@ -10,7 +10,6 @@ const SPARKS_PER_SECOND = 16;
 const KEPT_SHARE = 0.25;
 const CHEST = 18;
 
-/** K held through a bash turns it into the gathering, while Oath pours from the bar into the blow */
 export function tickJudgement(dt: number, fast: boolean): void {
   const run = hero.run;
   if (run?.id === "bash" && run.held && run.t >= JUDGE.holdFrom && run.landed === 0 && oathHeld() >= JUDGE.least) {
@@ -50,7 +49,6 @@ export function tickJudgement(dt: number, fast: boolean): void {
 
 export const judgementShare = (run: MoveRun): number => run.n / JUDGE.most;
 
-/** the smash grows with the Oath poured in; from the mark on it strikes both sides */
 export function judgementBlow(spec: HitSpec, run: MoveRun): HitSpec {
   const k = judgementShare(run);
   const wide = run.n >= OATH.mark;

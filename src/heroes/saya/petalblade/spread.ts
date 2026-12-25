@@ -11,7 +11,6 @@ const REACH = { near: 90, far: 180 } as const;
 
 const reach = (): number => (tech("sa_pb_bloom") > 0 ? REACH.far : REACH.near);
 
-/** the foe a wound jumps to: near, still standing, not set off by this sheathe, the least wounded first */
 function nextFoe(from: Enemy, skip: ReadonlySet<Enemy>): Enemy | null {
   const [fx] = enemyCenter(from);
   const near = game.enemies.filter(
@@ -21,7 +20,6 @@ function nextFoe(from: Enemy, skip: ReadonlySet<Enemy>): Enemy | null {
   return near.find((e) => woundsOn(e) < PETAL_CAP) ?? null;
 }
 
-/** give wounds out from a foe to those near it, one at a time */
 export function passWounds(from: Enemy, count: number, skip: ReadonlySet<Enemy>): void {
   const [x, y] = enemyCenter(from);
   for (let i = 0; i < count; i++) {

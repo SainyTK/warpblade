@@ -22,7 +22,6 @@ const STEPS: Readonly<Record<Blade, readonly [string, string]>> = {
 export interface FlowState {
   flowLast: Blade | null;
   flowSame: number;
-  /** her last steps, for the shadow to dance */
   danced: ShadowStep[];
 }
 
@@ -69,7 +68,6 @@ function stepFor(blade: Blade): string {
   return STEPS[blade][state.flowSame % 2];
 }
 
-/** J or K: the next step of the dance; a change of blade turns, both blades strike in Eclipse */
 export function pressFlow(blade: Blade): boolean {
   if (!hero.ground) {
     return pressAir(blade);

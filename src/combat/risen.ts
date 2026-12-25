@@ -44,7 +44,6 @@ function blast(): void {
   sfx.boom();
 }
 
-/** the moment a hero takes up a class or ascends: the world goes quiet, and then it does not */
 export const CLASS_UP: MoveDef = {
   name: "Class up",
   button: "burst",

@@ -12,7 +12,6 @@ const PAID = 2;
 const AIR_DRAWS: ReadonlySet<string> = new Set(["airDraw", "airHasty", "airTired"]);
 
 export interface AirDrawState {
-  /** one draw in the air until she lands */
   airDrawn: boolean;
 }
 
@@ -20,14 +19,12 @@ export type Taps = readonly [first: string, second: string];
 
 export const freshAirDraw = (): AirDrawState => ({ airDrawn: false });
 
-/** a draw with no charge: ready from a step or a sheathe, or S and J for a Focus petal */
 export const freeDraw = (): boolean => takeReady() || (downHeld() && spendFocus());
 
 export function startFreeDraw(): boolean {
   return start(drawId("perfect", hero.ground), { n: FREE });
 }
 
-/** J goes down: a free draw, a tap in the air after a draw, or the stance */
 export function pressDraw(taps: Taps, free = freeDraw): boolean {
   if (free()) {
     return startFreeDraw();
@@ -38,7 +35,6 @@ export function pressDraw(taps: Taps, free = freeDraw): boolean {
   return beginStance();
 }
 
-/** J is up in the stance: a tap, or the draw the timing earned */
 export function unleashDraw(glint: Glint, taps: Taps): void {
   const grade = letGo(glint);
   if (!grade) {
@@ -51,7 +47,6 @@ export function unleashDraw(glint: Glint, taps: Taps): void {
   start(drawId(grade, hero.ground));
 }
 
-/** the first foe a charged Perfect Draw strikes pays it out, once */
 export function paidPerfect(hit: Landed): boolean {
   const run = hero.run;
   if (!hit.move || !PERFECT_DRAWS.has(hit.move) || run?.id !== hit.move || run.n !== 0) {

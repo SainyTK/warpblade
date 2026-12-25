@@ -3,13 +3,11 @@ import { own, start } from "../../../combat";
 const KEEP = 0.6;
 
 export interface TapState {
-  /** seconds the second tap of the string stays open */
   tapLeft: number;
 }
 
 export const freshTaps = (): TapState => ({ tapLeft: 0 });
 
-/** J tapped: the first blow, or the second inside the string */
 export function tapString(first: string, second: string): boolean {
   const state = own<TapState>();
   const id = state.tapLeft > 0 ? second : first;

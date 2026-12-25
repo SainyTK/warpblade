@@ -55,7 +55,6 @@ function sear(x: number, y: number, side: number): void {
   }
 }
 
-/** a wall of light ahead: foes on the far side cannot cross it, and the ground behind it is hallowed */
 export function plantBulwark(): void {
   const side = hero.face;
   const x = hero.x + side * WALL.ahead;

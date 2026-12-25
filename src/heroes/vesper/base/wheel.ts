@@ -21,9 +21,7 @@ const ITEM_SHEET = "vesper/base";
 const FRAMES: Readonly<Record<Blade, string>> = { dusk: "bladeDusk", dawn: "bladeDawn" };
 
 export interface WheelState {
-  /** blades still out of her hands */
   wheeling: number;
-  /** seconds left of the catch */
   caught: number;
 }
 
@@ -114,7 +112,6 @@ function flyBlade(blade: Blade): void {
   });
 }
 
-/** both blades fly out, cross at the far end and come back to her hands */
 export function throwWheel(): void {
   own<WheelState>().wheeling = 2;
   flyBlade("dusk");

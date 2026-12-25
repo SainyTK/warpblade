@@ -61,7 +61,6 @@ function drag(x: number, y: number, reach: number, speed: number, dt: number): v
   }
 }
 
-/** where two rifts cross: it drags the crowd in, and bursts */
 function openVortex([x, y]: Point): void {
   const ramp = formRamp();
   let left: number = VORTEX.seconds;
@@ -112,7 +111,6 @@ function burst(rift: Rift): void {
   sfx.shatter(1.35);
 }
 
-/** a cut in the world that bursts a moment after a warp opened it */
 export function openRift(from: Point, to: Point, fuse = FUSE): void {
   const ramp = formRamp();
   const others = objectsTagged(TAG) as readonly Rift[];
@@ -162,7 +160,6 @@ export function openRift(from: Point, to: Point, fuse = FUSE): void {
   addObject(rift);
 }
 
-/** a short rift straight ahead of a point */
 export function openShortRift(x: number, y: number, face: number, length: number, fuse?: number): void {
   openRift([x, y], [x + face * length, y], fuse);
 }

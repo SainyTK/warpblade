@@ -41,7 +41,6 @@ function heartOfTheMountain(x: number, y: number, face: number): void {
   raiseSlab(x + face * HEART_GAP, y);
 }
 
-/** a released charge sends a wave along the floor; tier two and three raise a slab where it runs out */
 export function releaseWave(tier: 1 | 2 | 3, run: MoveRun): void {
   const clean = isTrue(run.n);
   const wave = WAVES[tier - 1];
@@ -68,7 +67,6 @@ export function releaseWave(tier: 1 | 2 | 3, run: MoveRun): void {
   });
 }
 
-/** a heavy blow that reaches a slab smashes it into rock; a tackle tears it up and rolls it */
 export function strikeSlabs(run: MoveRun): void {
   for (const spec of run.def.hits ?? []) {
     const kind = spec.kind ?? run.def.kind ?? run.def.button;
@@ -86,7 +84,6 @@ export function strikeSlabs(run: MoveRun): void {
   }
 }
 
-/** a plunge meets the floor: the slabs beside it break */
 export function plungeSlabs(): void {
   for (const slab of slabsIn([hero.x - 40, hero.y - 40, hero.x + 40, hero.y])) {
     smashSlab(slab, Math.sign(slab.x - hero.x) || hero.face);
@@ -100,7 +97,6 @@ export function roarSlabs(): void {
   }
 }
 
-/** Upheaval: a row of tall slabs bursts up ahead, throwing what stands or flies low over them */
 export function heave(): void {
   const count = HEAVE.count + (tech("br_es_heave") > 0 ? 1 : 0);
   const sides = tech("br_es_heave") > 1 ? [hero.face, -hero.face] : [hero.face];

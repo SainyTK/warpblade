@@ -3,7 +3,6 @@ import { hero } from "../../../game/state";
 import type { HitSpec, MoveRun } from "../../../types/moves";
 
 export interface RisenState {
-  /** Lift carried the hero up, so the blows in the air strike all around */
   risen: boolean;
 }
 

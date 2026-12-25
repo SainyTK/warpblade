@@ -7,7 +7,6 @@ import { giveBurst } from "./meters";
 import { dropRank } from "./rank";
 import { cutRun } from "./run";
 
-/** what a foe's blow comes to: nothing, or a share of its damage with or without knocking the hero back */
 export type BlowOutcome = { share: 0 } | { share: number; knocks: boolean };
 
 const MISSED: BlowOutcome = { share: 0 };
@@ -15,7 +14,6 @@ const MISSED: BlowOutcome = { share: 0 };
 const within = (span: readonly [number, number] | undefined, t: number): boolean =>
   span !== undefined && t >= span[0] && t <= span[1];
 
-/** a foe's blow reaches the hero: the evade, the kit's own answer, a move's armor, and then the body */
 export function meetBlow(blow: FoeBlow): BlowOutcome {
   if (hero.slip > 0) {
     perfectEvade(blow);
@@ -43,7 +41,6 @@ export function meetBlow(blow: FoeBlow): BlowOutcome {
   return { share: 1, knocks: true };
 }
 
-/** the hero took a blow */
 export function sufferBlow(damage: number, knocks: boolean): void {
   dropRank();
   giveBurst(BURST.hurt);

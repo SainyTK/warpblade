@@ -3,7 +3,6 @@ import { FH, FW } from "../../constants/stage";
 
 export interface GameStream {
   media: MediaStream;
-  /** send this picture as the next frame */
   paint(picture: CanvasImageSource): void;
   stop(): void;
 }

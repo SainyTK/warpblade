@@ -8,7 +8,6 @@ import { strikeAround } from "./strike";
 
 const HEIGHT = 10;
 
-/** the Armory's Aftershock: an evade ends in a small shockwave */
 export function aftershock(run: MoveRun): void {
   if (run.def.button !== "evade" || !hasGear("warpShock")) {
     return;

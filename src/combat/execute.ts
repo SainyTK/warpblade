@@ -23,7 +23,6 @@ function within(e: Enemy): boolean {
   return near <= EXECUTE.ahead && far >= -EXECUTE.behind && top <= hero.y && bottom >= hero.y - EXECUTE.lift;
 }
 
-/** the broken foe K would execute now: the nearest one ahead, within arm's reach */
 export function executable(): Enemy | null {
   let best: Enemy | null = null;
   for (const e of game.enemies) {
@@ -50,7 +49,6 @@ export function startExecution(): boolean {
 
 export const victimOf = (run: MoveRun): Enemy | null => victims.get(run) ?? null;
 
-/** the finishing blow of an execution; every kit's `execute` move calls it from a cue at the moment it lands */
 export function finishExecution(run: MoveRun): void {
   const foe = victimOf(run);
   if (!foe) {

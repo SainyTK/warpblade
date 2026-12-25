@@ -13,7 +13,6 @@ const ROAR = { radius: 74, far: 110, power: 0.8 } as const;
 const QUAKE = { reach: 160, power: 1.8 } as const;
 const STONES = 10;
 
-/** Earthbreaker meets the floor: a shock that throws the crowd into the air; a True one shakes the screen */
 export function earthbreak(run: MoveRun): void {
   const clean = isTrue(run.n);
   const ramp = formRamp();

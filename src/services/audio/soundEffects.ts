@@ -84,7 +84,6 @@ export const sfx = {
   spell(voice: SpellVoice): void {
     if (!play(SPELL_SOUND[voice])) sfx.cast();
   },
-  /** a heavy blow through steel or a wind-up */
   crush(): void {
     sfx.layer("hitHeavy", 0.72, 1);
     sfx.layer("shatter", 1.25, 0.7);

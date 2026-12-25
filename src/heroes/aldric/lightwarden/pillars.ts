@@ -32,7 +32,6 @@ function pillarOn(e: Enemy, power: number, breaks: number): void {
   );
 }
 
-/** a pillar of light on every foe over hallowed ground */
 export function callPillars(power: number, breaks: number): void {
   const foes = hallowedFoes();
   if (foes.length === 0) {

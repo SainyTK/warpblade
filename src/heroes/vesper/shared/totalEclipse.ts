@@ -45,7 +45,6 @@ function close(): void {
   sfx.boom();
 }
 
-/** the light goes out, both marks fall on every foe in sight, and both blades close it */
 export const totalEclipseCues = (): readonly MoveCue[] => [
   doAt(0.02, darken),
   doAt(FALL_AT, fall),

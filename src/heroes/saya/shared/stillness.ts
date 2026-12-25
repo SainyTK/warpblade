@@ -75,7 +75,6 @@ function finish(): void {
   start("stillEnd");
 }
 
-/** inside Stillness J places a cut and K lets them all land */
 export function pressStill(button: Button): boolean {
   const still = own<StillState>().still;
   if (!still) {
@@ -106,7 +105,6 @@ export function tickStill(dt: number): void {
   }
 }
 
-/** every placed cut lands at once */
 export function landCuts(power = POWER): Landed[] {
   const state = own<StillState>();
   const cuts = state.still?.cuts ?? [];

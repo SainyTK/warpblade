@@ -67,7 +67,6 @@ function emberFx(red: boolean): void {
   vfx({ kind: "book", book: "flame", x: hero.x, y: hero.y - CHEST, ramp: formRamp(), size: 30, life: 0.2 });
 }
 
-/** blows borne: a share taken, no knockback, and Wrath stored; the first moment answers back */
 export function meetBear(blow: FoeBlow): BlowAnswer | undefined {
   const run = hero.run;
   if (run?.id !== BEAR) {

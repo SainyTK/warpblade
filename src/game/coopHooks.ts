@@ -33,9 +33,7 @@ export interface CoopHooks {
   heroSpots(): HeroSpot[];
   /** skill cards open for every player with points to spend */
   openPicks(): void;
-  /** the crystal shattered or the stage was cleared */
   endRun(outcome: RunOutcome): void;
-  /** foes of a pack for this many players */
   scaleFoes(foes: readonly EnemyType[]): EnemyType[];
   /** draw what only a room shows under the heroes, such as the ring in each player's colour */
   drawUnderlay(): void;

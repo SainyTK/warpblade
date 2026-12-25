@@ -138,7 +138,6 @@ function view(flight: Flight): SpriteView {
   };
 }
 
-/** the shield flies ahead, bounces from foe to foe and comes back; until it does there is no guard */
 export function throwShield(face: number): void {
   const flight: Flight = {
     id: `shield-${game.clock}`,

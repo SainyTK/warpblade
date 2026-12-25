@@ -1,6 +1,5 @@
 import type { EnemyType } from "../types/enemy";
 
-/** the five looks that pass behind the start menu */
 export type MenuEraId = "day" | "rain" | "night" | "twilight" | "abyss";
 export type EraId = MenuEraId | "foundry" | "glacier" | "skyway" | "blight" | "archive";
 
@@ -8,7 +7,6 @@ export interface Era {
   id: MenuEraId;
   first: number;
   last: number;
-  /** the foe that floats, which the Rift Warden calls */
   flyer: EnemyType;
 }
 

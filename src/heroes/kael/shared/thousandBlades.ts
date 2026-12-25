@@ -19,7 +19,6 @@ const CUT_FRAMES = ["cut1b", "cut2b", "cut3b", "cut4b", "air2b"] as const;
 
 const inSight = (e: Enemy): boolean => e.hp > 0 && Math.abs(e.x - hero.x) < SIGHT;
 
-/** the foe struck least so far, the nearest among equals: every foe is cut before one is cut again */
 function nextFoe(counts: Map<Enemy, number>): Enemy | null {
   const rest = game.enemies.filter(inSight);
   rest.sort((a, b) => (counts.get(a) ?? 0) - (counts.get(b) ?? 0) || Math.abs(a.x - hero.x) - Math.abs(b.x - hero.x));

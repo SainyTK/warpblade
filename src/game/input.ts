@@ -7,7 +7,6 @@ const BUTTONS: ReadonlySet<InputAction> = new Set<Button>(["light", "heavy", "ev
 
 const isButton = (a: InputAction): a is Button => BUTTONS.has(a);
 
-/** which actions are held, for how many steps, and which were pressed or let go and not used yet */
 const held = new Map<InputAction, number>();
 const pressed = new Map<InputAction, number>();
 let released: Button[] = [];
@@ -70,7 +69,6 @@ export function clearPresses(): void {
   released = [];
 }
 
-/** called once per simulation step: unused presses expire after the buffer */
 export function agePresses(): void {
   for (const [a, age] of pressed) {
     if (age >= INPUT_BUFFER_STEPS) {
