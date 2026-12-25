@@ -10,6 +10,7 @@ export const frostmite: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 10, e.x + 6, e.y],
   center: (e) => [e.x, e.y - 5],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.6, 1.2),
   rift: { height: 9, y: () => GROUND, riftY: () => GROUND - 6 },
   update: updateFrostmite,

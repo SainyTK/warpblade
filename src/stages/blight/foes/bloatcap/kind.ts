@@ -10,6 +10,7 @@ export const bloatcap: EnemyKind = {
   box: (e) => [e.x - 14, e.y - 14, e.x + 14, e.y + 10],
   center: (e) => [e.x, e.y - 3],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 22, y: () => rng.range(50, 80), riftY: (y) => y },
   update: updateBloatcap,

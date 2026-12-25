@@ -11,6 +11,7 @@ export const cloudwyrm: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 26, e.y - 7, e.x + 11, e.y + 7] : [e.x - 11, e.y - 7, e.x + 26, e.y + 7]),
   center: (e) => [e.x - e.face * 6, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.6, 2.4),
   rift: { height: 16, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateCloudwyrm,

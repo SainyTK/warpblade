@@ -9,6 +9,7 @@ export const tempestroc: EnemyKind = {
   box: (e) => [e.x - 18, e.y - 14, e.x + 20, e.y + 12],
   center: (e) => [e.x + 2, e.y - 1],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold", charge: "gold", dive: "gold", volley: "gold" } },
   firstCooldown: () => 1.4,
   rift: { height: 30, y: () => ROC_HOVER.height, riftY: (y) => y },
   update: updateTempestroc,

@@ -13,6 +13,7 @@ export const rootcaller: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 36, e.x + 7, e.y],
   center: (e) => [e.x, e.y - 20],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => 1.3,
   rift: { height: 22, y: () => GROUND, riftY: () => GROUND - 20 },
   update: updateRootcaller,

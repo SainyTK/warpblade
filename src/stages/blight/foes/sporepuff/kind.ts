@@ -9,6 +9,7 @@ export const sporepuff: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 7, e.x + 7, e.y + 7],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 2),
   rift: { height: 12, y: () => rng.range(60, 110), riftY: (y) => y },
   update: updateSporepuff,

@@ -10,6 +10,7 @@ export const sovereign: EnemyKind = {
   box: (e) => [e.x - 13, e.y - 54, e.x + 13, e.y],
   center: (e) => [e.x, e.y - 28],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 34, y: () => GROUND, riftY: () => GROUND - 28 },
   update: updateSovereign,

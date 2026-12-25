@@ -9,6 +9,7 @@ export const duskseraph: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 24, e.x + 7, e.y + 12],
   center: (e) => [e.x, e.y - 8],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 22, y: () => rng.range(36, 70), riftY: (y) => y - 6 },
   update: updateDuskseraph,

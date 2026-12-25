@@ -10,6 +10,7 @@ export const moth: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 7, e.x + 8, e.y + 6],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.8, 1.8),
   rift: { height: 12, y: () => rng.range(40, 100), riftY: (y) => y },
   update: updateMoth,

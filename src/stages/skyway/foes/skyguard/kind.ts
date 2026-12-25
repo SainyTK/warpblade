@@ -10,6 +10,7 @@ export const skyguard: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 30, e.x + 8, e.y],
   center: (e) => [e.x, e.y - 15],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.1,
   rift: { height: 18, y: () => GROUND, riftY: () => GROUND - 16 },
   update: updateSkyguard,

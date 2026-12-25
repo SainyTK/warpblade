@@ -9,6 +9,7 @@ export const frostbell: EnemyKind = {
   box: (e) => [e.x - 11, e.y - 16, e.x + 11, e.y + 11],
   center: (e) => [e.x, e.y - 2],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 20, y: () => rng.range(40, 80), riftY: (y) => y },
   update: updateFrostbell,

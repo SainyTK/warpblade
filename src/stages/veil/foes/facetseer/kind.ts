@@ -9,6 +9,7 @@ export const facetseer: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 11, e.x + 9, e.y + 11],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.2, 2),
   rift: { height: 16, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateFacetseer,

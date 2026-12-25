@@ -9,6 +9,7 @@ export const bat: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 5, e.x + 6, e.y + 4],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.8),
   rift: { height: 10, y: () => rng.range(50, 95), riftY: (y) => y },
   update: updateBat,

@@ -10,6 +10,7 @@ export const galehawk: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 7, e.x + 9, e.y + 6],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 2),
   rift: { height: 13, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateGalehawk,

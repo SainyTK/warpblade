@@ -9,6 +9,7 @@ export const auroraray: EnemyKind = {
   box: (e) => [e.x - 13, e.y - 5, e.x + 13, e.y + 5],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1, 1.8),
   rift: { height: 14, y: () => rng.range(50, 90), riftY: (y) => y },
   update: updateAuroraray,

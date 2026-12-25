@@ -1,16 +1,18 @@
 import { RED_EVERY } from "../../constants/duel";
 import { kindOf } from "../../game/enemies/kinds";
+import type { AttackColor } from "../../game/enemies/kinds/kind";
 import type { Tell } from "../../types/duel";
 import type { Enemy, EnemyState } from "../../types/enemy";
 import { roleOf } from "./roleOf";
 
-const HARMLESS: ReadonlySet<EnemyState> = new Set(["recover", "drift", "walk"]);
+const CLOSING: ReadonlySet<EnemyState> = new Set(["recover", "drift", "walk"]);
+
+const seenState = new WeakMap<Enemy, EnemyState>();
+const held = new WeakMap<Enemy, { color: Tell; left: number }>();
 
 export const winding = (e: Enemy): boolean => e.duel.tell !== null;
 
-export const readTell = (e: Enemy | null): Tell => e?.duel.tell ?? "gold";
-
-function nextColor(e: Enemy): Tell {
+function counted(e: Enemy): Tell {
   const role = roleOf(e);
   if (role === "fodder" || role === "gate") {
     return "gold";
@@ -19,21 +21,59 @@ function nextColor(e: Enemy): Tell {
   return e.duel.attacks % every === 0 ? "red" : "gold";
 }
 
-/** an attack begins: it takes its colour */
-export function noteAttack(e: Enemy): void {
-  e.duel.attacks++;
-  Object.assign(e.duel, { tell: nextColor(e), tellFor: 0 });
+function attackColor(e: Enemy): AttackColor | null {
+  const duel = kindOf(e.type).duel;
+  return duel.pick ? duel.pick(e) : (duel.attacks[e.state] ?? null);
 }
 
-/** watch a foe's state: leaving its rest state is the start of an attack, coming back ends it */
+function begin(e: Enemy, color: AttackColor): void {
+  e.duel.attacks++;
+  Object.assign(e.duel, { tell: color === "count" ? counted(e) : color, tellFor: 0 });
+}
+
+export function holdTell(e: Enemy, color: Tell, seconds: number): void {
+  held.set(e, { color, left: seconds });
+  if (e.duel.tell !== color) {
+    e.duel.attacks++;
+    Object.assign(e.duel, { tell: color, tellFor: 0 });
+  }
+}
+
+function tickHeld(e: Enemy, dt: number): boolean {
+  const hold = held.get(e);
+  if (!hold || e.hp <= 0) {
+    return false;
+  }
+  hold.left -= dt;
+  if (hold.left <= 0) {
+    held.delete(e);
+    return false;
+  }
+  e.duel.tell = hold.color;
+  e.duel.tellFor += dt;
+  return true;
+}
+
+function able(e: Enemy): boolean {
+  return e.stun <= 0 && !e.air && e.duel.broken <= 0 && e.state !== kindOf(e.type).rest && !CLOSING.has(e.state);
+}
+
 export function tickTell(e: Enemy, dt: number): void {
-  const attacking = e.state !== kindOf(e.type).rest && !HARMLESS.has(e.state) && e.stun <= 0 && !e.air;
-  if (!attacking) {
+  if (tickHeld(e, dt)) {
+    return;
+  }
+  const entered = seenState.get(e) !== e.state;
+  seenState.set(e, e.state);
+  if (!able(e)) {
     e.duel.tell = null;
     return;
   }
-  if (e.duel.tell === null) {
-    noteAttack(e);
+  const color = entered || e.duel.tell === null ? attackColor(e) : null;
+  const shown = color === "count" ? null : color;
+  if (color !== null && (e.duel.tell === null || (shown !== null && shown !== e.duel.tell))) {
+    begin(e, color);
   }
-  e.duel.tellFor += dt;
+  if (e.duel.tell !== null) {
+    e.duel.tellFor += dt;
+  }
 }

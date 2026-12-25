@@ -10,6 +10,7 @@ export const rotboar: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 12, e.y - 19, e.x + 15, e.y] : [e.x - 15, e.y - 19, e.x + 12, e.y]),
   center: (e) => [e.x + e.face * 2, e.y - 10],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.6),
   rift: { height: 15, y: () => GROUND, riftY: () => GROUND - 12 },
   update: updateRotboar,

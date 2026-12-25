@@ -1,13 +1,24 @@
 import type { BlowKind } from "../types/moves";
 
 /** quick blows in a row a foe takes before it steels itself, by role, and how long without one clears the count */
-export const PRESSURE = { fighter: 3, brute: 3, elite: 4, big: 6, calm: 1.5 } as const;
+export const PRESSURE = { fighter: 3, guard: 4, brute: 3, elite: 4, big: 6, calm: 1.5 } as const;
 
 /** steeled: how long, the share quick blows deal, and the pause before it strikes back */
 export const STEEL = { seconds: 2.4, quickTaken: 0.35, bigQuickTaken: 0.6, answerIn: 0.12 } as const;
 
 /** break bars by role, and how they mend */
-export const BREAK_BAR = { fighter: 3, brute: 5, elite: 8, mini: 14, boss: 18, mendAfter: 5, mendPerSecond: 0.8 } as const;
+export const BREAK_BAR = {
+  fighter: 3,
+  guard: 4,
+  brute: 5,
+  flyer: 2,
+  caster: 2,
+  elite: 8,
+  mini: 14,
+  boss: 18,
+  mendAfter: 5,
+  mendPerSecond: 0.8,
+} as const;
 
 /** what a blow takes from a break bar when it does not say, and what a crush adds */
 export const BREAKS: Readonly<Record<BlowKind, number>> & { crush: number; counter: number } = {
@@ -37,8 +48,7 @@ export const EXECUTE = {
   slow: 0.25,
 } as const;
 
-/** which attacks are red: every nth attack of a role */
-export const RED_EVERY = { fighter: 5, brute: 3, elite: 3, big: 2 } as const;
+export const RED_EVERY = { fighter: 5, guard: 4, brute: 3, flyer: 5, caster: 4, elite: 3, big: 2 } as const;
 
 /** an evade that began this short before a blow is perfect */
 export const PERFECT_EVADE = { window: 0.18, slow: 0.55, opening: 1.4, energy: 12, refund: 1 } as const;

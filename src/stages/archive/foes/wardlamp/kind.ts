@@ -10,6 +10,7 @@ export const wardlamp: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 12, e.x + 7, e.y + 11],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1.4, 2.2),
   rift: { height: 16, y: () => rng.range(80, 104), riftY: (y) => y },
   update: updateWardlamp,

@@ -10,6 +10,7 @@ export const nimbit: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 13, e.x + 6, e.y],
   center: (e) => [e.x, e.y - 7],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.6, 1.2),
   rift: { height: 10, y: () => GROUND, riftY: () => GROUND - 8 },
   update: updateNimbit,

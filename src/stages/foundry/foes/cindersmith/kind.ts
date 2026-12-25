@@ -15,6 +15,7 @@ export const cindersmithKind: EnemyKind = {
   box: (e) => [e.x - 16, e.y - 54, e.x + 17, e.y],
   center: (e) => [e.x + e.face * 2, e.y - 34],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", charge: "gold", volley: "gold", hop: "gold" } },
   firstCooldown: () => 1.6,
   rift: { height: 36, y: () => GROUND, riftY: () => GROUND - 30 },
   update: updateCindersmith,

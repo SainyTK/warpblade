@@ -10,6 +10,7 @@ export const eye: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 7, e.x + 7, e.y + 7],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(0.8, 1.8),
   rift: { height: 11, y: () => rng.range(36, 90), riftY: (y) => y },
   update: updateEye,

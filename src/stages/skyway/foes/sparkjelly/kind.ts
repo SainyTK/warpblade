@@ -10,6 +10,7 @@ export const sparkjelly: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 9, e.x + 8, e.y + 8],
   center: (e) => [e.x, e.y - 1],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.2, 2.2),
   rift: { height: 14, y: () => rng.range(50, 100), riftY: (y) => y },
   update: updateSparkjelly,
