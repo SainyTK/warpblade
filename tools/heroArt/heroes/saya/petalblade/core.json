@@ -8,8 +8,8 @@
     ["stillCut", "a lightning cut in frozen time: body low and stretched forward as if appearing from a streak, pink katana out ahead, ribbon trailing behind in a long line"],
     ["executeA", "about to finish: crouched very low, right hand on the hilt of the SHEATHED pink katana, eyes shut, body leaning far forward, ribbon lifting"],
     ["executeB", "past the foe after the finishing cut: standing tall facing right, the pink katana held out low behind her to the left, ribbon and sleeves whipping forward"],
-    ["power", "a great surge of power: feet apart, back arched, arms thrown out and down, eyes glowing pink, ribbons and hair blown straight up in a whirl of petals"]
+    ["powerAlt", "a great surge of power: feet apart, back arched, arms thrown out and down, eyes glowing pink, ribbons and hair blown straight up in a whirl of petals"]
   ],
   "refs": ["saya/petalblade/key"],
-  "grounded": ["flow", "stormA", "stormB", "stillA", "stillCut", "executeA", "executeB", "power"]
+  "grounded": ["flow", "stormA", "stormB", "stillA", "stillCut", "executeA", "executeB", "powerAlt"]
 }

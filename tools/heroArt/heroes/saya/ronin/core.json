@@ -30,7 +30,7 @@
       "past the foe after the finishing cut: standing facing right, the blue katana held out low behind her to the left, haori and hair whipping forward, sparks trailing"
     ],
     [
-      "power",
+      "powerAlt",
       "a great surge of lightning: feet apart, back arched, arms thrown out and down, the blue katana in one hand, eyes glowing blue, wild hair blown straight up"
     ]
   ],
@@ -45,6 +45,6 @@
     "stillCut",
     "executeA",
     "executeB",
-    "power"
+    "powerAlt"
   ]
 }
