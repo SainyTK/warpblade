@@ -37,7 +37,7 @@ const CUT = 0;
 
 export const channelling = (e: Enemy): boolean => e.state === "summon";
 export const flickering = (e: Enemy): boolean => e.state === "wind" && e.n === BLINK;
-export const raising = (e: Enemy): boolean => (e.state === "wind" && e.n === CUT) || e.state === "charge";
+
 export const flickerTime = (): number => KNIGHT.flicker;
 export const raiseTime = (): number => KNIGHT.raise;
 export const arriveTime = (): number => KNIGHT.arrive;

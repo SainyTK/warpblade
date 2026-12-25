@@ -36,11 +36,3 @@ export type PoseKey = (typeof POSE_KEYS)[number];
  * (a katana sheathed at 1, a chamber open, a shield raised).
  */
 export type Pose = Record<PoseKey, number>;
-/** [time, pose, "snap"]: snap holds the previous key and jumps on this one. */
-export type PoseKeyframe = readonly [number, Pose, "snap"?];
-export interface ActionClip {
-  dur: number;
-  /** when the blow lands or the spell leaves the hand */
-  hit: number;
-  keys: readonly PoseKeyframe[];
-}

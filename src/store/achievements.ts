@@ -17,7 +17,7 @@ const listeners = new Set<(a: Achievement) => void>();
 const featListeners = new Set<() => void>();
 
 export const allAchievements = (): readonly Achievement[] => ACHIEVEMENTS;
-export const isEarned = (id: string): boolean => earned.has(id);
+
 export const earnedIds = (): ReadonlySet<string> => earned;
 export const goalSource = (): GoalSource => ({ stats, ...metaGoals() });
 export const runAchievements = (): readonly Achievement[] => sinceRunStart;

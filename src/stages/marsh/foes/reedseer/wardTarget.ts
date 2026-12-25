@@ -4,8 +4,6 @@ import { WARD } from "./constants";
 
 const warded = new WeakSet<Enemy>();
 
-export const isWarded = (e: Enemy): boolean => warded.has(e);
-
 export function markWarded(e: Enemy, on: boolean): void {
   if (on) warded.add(e);
   else warded.delete(e);

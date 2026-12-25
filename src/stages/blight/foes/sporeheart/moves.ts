@@ -47,11 +47,6 @@ export const STRIKE_STATE: Record<HeartMove, EnemyState> = {
 
 export const MOVES: readonly HeartMove[] = ["lash", "bomb", "root", "summon", "sweep", "pulse"];
 
-export const moveOf = (e: Enemy): HeartMove | null => {
-  for (const m of MOVES) if (MOVE_STATE[m] === e.state || STRIKE_STATE[m] === e.state) return m;
-  return null;
-};
-
 export const striking = (e: Enemy): boolean => MOVES.some((m) => STRIKE_STATE[m] === e.state);
 
 export const waking = (e: Enemy): boolean => e.state === "blink";

@@ -22,5 +22,3 @@ export const STAGES: Readonly<Record<StageId, StageDef>> = {
   archive,
   citadel,
 };
-
-export const stageDef = (id: StageId): StageDef => STAGES[id];

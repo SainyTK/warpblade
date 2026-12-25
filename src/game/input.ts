@@ -1,4 +1,4 @@
-import { HOLD_STEPS, INPUT_BUFFER_STEPS } from "../constants/input";
+import { INPUT_BUFFER_STEPS } from "../constants/input";
 import type { InputAction } from "../types/input";
 import type { Button } from "../types/moves";
 import { rememberPerSeat } from "./seatMemory";
@@ -85,8 +85,7 @@ export function agePresses(): void {
 }
 
 export const isHeld = (a: InputAction): boolean => held.has(a);
-/** held long enough to be a hold, and not a tap */
-export const isLongHeld = (a: InputAction): boolean => (held.get(a) ?? 0) >= HOLD_STEPS;
+
 export const horizontalDirection = (): number => Number(isHeld("right")) - Number(isHeld("left"));
 export const peek = (a: InputAction): boolean => pressed.has(a);
 

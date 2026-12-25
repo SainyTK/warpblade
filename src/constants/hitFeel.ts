@@ -53,11 +53,7 @@ export const CONTACT_FLASH = {
 
 export const GHOST = { alpha: 0.42, tint: 0.85 } as const;
 
-export const HERO_STRUCK = { color: "#ff4058", amount: 0.36 } as const;
-
 export const STAGE_PULSE = { radius: 40, strength: 0.14, life: 0.12 } as const;
-
-export const HERO_RIM = { reach: 4, fadeIn: 0.08, fadeOut: 0.15 } as const;
 
 export const DEFENCE_FLARE = { life: 0.34, bright: 0.14, width: 3 } as const;
 

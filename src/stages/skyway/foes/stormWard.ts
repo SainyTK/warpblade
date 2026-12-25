@@ -11,8 +11,4 @@ export function wardFoe(e: Enemy, seconds: number): void {
   wards.set(e, game.t + Math.max(wardLeft(e), seconds));
 }
 
-export function dropWard(e: Enemy): void {
-  wards.delete(e);
-}
-
 export const stormWardTakes = (e: Enemy, dmg: number): number => (wardLeft(e) > 0 ? dmg * STORM_WARD.taken : dmg);

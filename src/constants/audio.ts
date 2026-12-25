@@ -12,8 +12,6 @@ export const MUSIC_LEVEL = 0.32;
 
 export const MUSIC_FADE = 1.2;
 
-export const LAND_SOUND_SPEED = 140;
-
 const spec = (files: readonly string[], volume: number, pitchSpread: number, voices: number): SoundSpec => ({
   files,
   volume,

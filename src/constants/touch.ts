@@ -53,8 +53,5 @@ export const STICK_DIRECTIONS: readonly StickDirectionSpec[] = [
   { direction: "down", label: "With Jump, drop through a ledge" },
 ];
 
-/** the top part of the screen takes no touches, so the HUD and any buttons there stay reachable */
-export const TOUCH_ZONE_TOP = 0.16;
-
 /** vibration lengths in milliseconds */
 export const HAPTIC_MS = { press: 8, slide: 5 } as const;

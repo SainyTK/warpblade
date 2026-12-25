@@ -34,9 +34,3 @@ export function objectMemory<T extends object>(live: T, hostOnly = false): SeatM
     },
   };
 }
-
-/** a plain object only the host's simulation reads, whose fresh copy is the object as the module declared it */
-export function hostMemory<T extends object>(live: T): SeatMemory {
-  const initial = { ...live };
-  return { ...objectMemory(live, true), fresh: () => ({ ...initial }) };
-}

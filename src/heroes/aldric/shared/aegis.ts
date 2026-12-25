@@ -21,8 +21,6 @@ export interface AegisState {
 
 export const freshAegis = (): AegisState => ({ dome: null });
 
-export const domeUp = (): boolean => own<AegisState>().dome !== null;
-
 function burstDome(stored: number, whole: boolean): void {
   const ramp = formRamp();
   const radius = whole ? DOME.wide : DOME.burst;

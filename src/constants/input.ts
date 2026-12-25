@@ -75,7 +75,6 @@ export const MENU_KEYMAP: Record<string, MenuCommand> = {
   KeyP: "back",
 };
 export const INPUT_BUFFER_STEPS = 18;
-export const HOLD_STEPS = 30;
 
 export const CARDS_AWAY_TEXT =
   "Put the cards away. They open again at the next level up that gives a pick, or when a big foe falls.";

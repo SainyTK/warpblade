@@ -1,4 +1,4 @@
-import type { Color, Ramp } from "../types/color";
+import type { Ramp } from "../types/color";
 import { hex, ramp, WHITE } from "../utils/color";
 
 /** effect ramps, dark to bright */
@@ -40,58 +40,6 @@ export const FIRE_RAMP = ramp([
   "#4a1712",
 ]);
 export const SMOKE_RAMP = ramp(["#6e6478", "#544c60", "#3d3648", "#2a2532", "#1a171e"]);
-
-/**
- * The base hero palette: silver hair, teal coat with brass trim, steel plates, red scarf, crystal blade. Each material
- * runs deep to glint. A hero's look starts from it and changes the materials that differ (`HeroSkin.colors`), and the
- * figures in shared icons (Armory, charms) are drawn in it.
- */
-export const BASE_HERO_COLORS = {
-  outline: hex("#0d0a16"),
-  skinLight: hex("#ffe0c0"),
-  skin: hex("#f0c8a0"),
-  skinShade: hex("#c98f72"),
-  skinDeep: hex("#9a6452"),
-  hairGlint: hex("#ffffff"),
-  hairLight: hex("#e2e7f4"),
-  hair: hex("#b7c0d8"),
-  hairDark: hex("#7a84a6"),
-  hairDeep: hex("#4a5274"),
-  eyeWhite: hex("#e8eef8"),
-  iris: hex("#3f7fd0"),
-  pupil: hex("#14203e"),
-  coatLight: hex("#3a8494"),
-  coat: hex("#225a68"),
-  coatDark: hex("#163c48"),
-  coatDeep: hex("#0c2630"),
-  steelGlint: hex("#f2f6ff"),
-  steelLight: hex("#b8c2dc"),
-  steel: hex("#7a83a2"),
-  steelDark: hex("#454c66"),
-  steelDeep: hex("#262a3c"),
-  trimLight: hex("#ffe08a"),
-  trim: hex("#e0ac48"),
-  trimDark: hex("#9a6a26"),
-  pantsLight: hex("#45425e"),
-  pants: hex("#2c2a40"),
-  pantsDark: hex("#1c1a2c"),
-  bootLight: hex("#7a5236"),
-  boot: hex("#4a3226"),
-  bootDark: hex("#2a1a14"),
-  gloveLight: hex("#5e4436"),
-  glove: hex("#3b2a24"),
-  scarfLight: hex("#f0505a"),
-  scarf: hex("#c8283c"),
-  scarfDark: hex("#7e1530"),
-  bladeEdge: hex("#e8fdff"),
-  blade: hex("#7fe3ff"),
-  bladeBack: hex("#2f86c4"),
-  bladeDeep: hex("#1f5a96"),
-  hilt: hex("#3a2630"),
-} as const;
-export type HeroColors = Record<keyof typeof BASE_HERO_COLORS, Color>;
-/** the colours of the hero being drawn: `applySkin` (src/game/hero/skin.ts) fills them with a hero's own */
-export const HERO_COLORS: HeroColors = { ...BASE_HERO_COLORS };
 
 export const ENEMY_COLORS = {
   outline: hex("#0a0612"),

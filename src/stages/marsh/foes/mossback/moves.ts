@@ -1,4 +1,3 @@
-import { GROUND } from "../../../../constants/stage";
 import type { Enemy } from "../../../../types/enemy";
 import type { Box } from "../../../../types/world";
 import { clamp, ease } from "../../../../utils/math";
@@ -32,5 +31,3 @@ export function mossbackBox(e: Enemy): Box {
 }
 
 export const mossbackCenter = (e: Enemy): [number, number] => [e.x, e.y - (crouching(e) ? 7 : 9)];
-
-export const onFloor = (e: Enemy): boolean => e.y >= GROUND;

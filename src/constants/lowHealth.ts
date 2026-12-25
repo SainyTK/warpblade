@@ -14,6 +14,3 @@ export const DANGER_GLOW = {
   critical: { strength: 0.62, band: 28, period: 0.85, pulse: 0.55 },
   fade: 0.45,
 } as const satisfies { low: DangerTier; critical: DangerTier; color: number; fade: number };
-
-/** animation frames the idle takes to sink into the wounded stance, or to straighten out of it after a heal */
-export const WOUND_FRAMES = 12;

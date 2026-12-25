@@ -43,10 +43,6 @@ function forget(sword: ThrownSword): void {
   state.swords = state.swords.filter((s) => s !== sword);
 }
 
-export function takeBack(sword: ThrownSword): void {
-  sword.recall();
-}
-
 const range = (): number => RANGE * (tech("k_throw") > 0 ? 1.5 : 1);
 const pierces = (): boolean => tech("k_throw") > 1;
 

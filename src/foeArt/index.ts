@@ -1,5 +1,5 @@
 import { kindOf } from "../game/enemies/kinds";
-import type { Enemy, EnemyType } from "../types/enemy";
+import type { Enemy } from "../types/enemy";
 import type { SpriteImage } from "../types/sprite";
 import { decodeSheet } from "./decode";
 import type { FoeArtClip, FoeArtSheet } from "./types";
@@ -37,8 +37,6 @@ export async function preloadFoeArt(): Promise<void> {
     }),
   );
 }
-
-export const hasFoeArt = (type: EnemyType): boolean => loaded.has(type);
 
 function withVariant(variant: string | null, names: readonly (string | null)[]): (string | null)[] {
   if (!variant) return [...names];

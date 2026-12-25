@@ -31,17 +31,7 @@ export function spriteTouchesHero(centerX: number, centerY: number, pixelRows: r
   const halfH = pixelRows.length / RES / 2;
   return boxHit([centerX - halfW, centerY - halfH, centerX + halfW, centerY + halfH], heroBox());
 }
-/** a box in front of the hero, in pixels from the feet as if facing right */
-export function boxAhead(x0: number, y0: number, x1: number, y1: number): Box {
-  return hero.face > 0
-    ? [hero.x + x0, hero.y + y0, hero.x + x1, hero.y + y1]
-    : [hero.x - x1, hero.y + y0, hero.x - x0, hero.y + y1];
-}
-/** the same box mirrored behind the hero */
-export function boxBehind(x0: number, y0: number, x1: number, y1: number): Box {
-  const [ax0, ay0, ax1, ay1] = boxAhead(x0, y0, x1, y1);
-  return [2 * hero.x - ax1, ay0, 2 * hero.x - ax0, ay1];
-}
+
 export function shake(time: number, amp: number): void {
   if (REDUCED_MOTION) return;
   requestShake(time, amp);

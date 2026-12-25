@@ -1,4 +1,4 @@
-import { type IUniform, Mesh, type Scene, type ShaderMaterial } from "three";
+import { Mesh, type Scene, type ShaderMaterial } from "three";
 import { PASS } from "../constants";
 import { type MeshPool, meshPool } from "../gpu/meshPool";
 import { unitQuad } from "../gpu/quad";
@@ -14,5 +14,3 @@ export function fxPool<M extends ShaderMaterial>(
     return mesh;
   });
 }
-
-export type Uniforms<M> = M extends { uniforms: infer U } ? U & Record<string, IUniform> : never;

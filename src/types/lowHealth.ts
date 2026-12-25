@@ -1,6 +1,3 @@
-import type { HeroState } from "./hero";
-import type { Pose } from "./pose";
-
 /** how strong the red glow around the screen is at one tier of the warning */
 export interface DangerTier {
   /** opacity of the glow at the very edge, at the top of its pulse */
@@ -27,13 +24,4 @@ export interface WoundState {
   weight: number;
   /** the animation frame the weight was last stepped on */
   frame: number;
-}
-
-/** a cross from the last pose shown into or out of a wounded idle, for a hero whose clips are authored to meet on her stand */
-export interface WoundCross {
-  state: HeroState;
-  from: Pose | null;
-  /** game time the cross began, and its length in animation frames */
-  since: number;
-  frames: number;
 }

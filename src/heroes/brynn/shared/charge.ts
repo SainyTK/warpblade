@@ -50,11 +50,6 @@ export const charging = (plan: ChargePlan): boolean => {
 
 export const lifting = (): boolean => hero.run?.id === LIFT;
 
-export const chargeTier = (): number => {
-  const state = own<ChargeState>();
-  return state.chargeT < 0 ? 0 : state.tier;
-};
-
 /** the next charge starts at this tier */
 export function primeCharge(tier: number): void {
   const state = own<ChargeState>();
