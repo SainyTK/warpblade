@@ -8,6 +8,7 @@ const LOW = -12;
 const PIN = 0.8;
 const LONG = 2;
 const AIR_RANGE = 180;
+const AIR_REACH = 1.2;
 const STEEP: readonly (readonly [number, number])[] = [
   [0.9, 0.42],
   [0.57, 0.82],
@@ -23,10 +24,14 @@ function groundLines(): SendLine[] {
 }
 
 function airLines(): SendLine[] {
-  if (riding() && (ascended("yu_cloudsea") || tech("yu_im_ride") > 1)) {
+  if (riding() && ascended("yu_cloudsea")) {
     return [0, 20, -20].slice(0, twinsPerPress()).map((ahead) => ({ dx: 0, dy: 1, range: AIR_RANGE, ahead }));
   }
-  return STEEP.slice(0, twinsPerPress()).map(([dx, dy]) => ({ dx: dx * hero.face, dy, range: AIR_RANGE }));
+  return STEEP.slice(0, twinsPerPress()).map(([dx, dy]) => ({
+    dx: dx * hero.face,
+    dy,
+    range: sendRange() * AIR_REACH,
+  }));
 }
 
 export function sendTwins(held: number): void {
