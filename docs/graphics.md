@@ -145,17 +145,33 @@ A hero-specific picture goes in `signature`; it may call `ELEMENT_KITS[element].
 Everything the heroes add in front of the characters is one layer (`src/scene/calmLayer.ts`, numbers in `FX_CALM` in `src/constants/calm.ts`): hero effects, skills, particles and flaring lights.
 After it is drawn, it is faded back toward the picture under it, one art pixel at a time (`src/engine/layer.ts`), so the foes under it show through.
 
-- The whole layer draws at 0.85.
-- When the layer covers more than 5% of the screen, it fades further with the square root of how far past that it goes, down to 0.4 of its strength. It fades at once and recovers over a few frames, so a big cast never flickers.
-- Over a foe that is winding up or striking (any state but drift, walk or recover, and not stunned or frozen) its colours fade to 0.6 over a minion and 0.25 over a mini boss or boss inside the foe's box, rising back to the frame's strength across 8, 16 or 22 art pixels around it, so the veil has no straight edge.
+- The whole layer draws at full strength, so effects keep their colour; they stay calm by being small and short.
+- When the layer covers more than 7% of the screen, it fades with the square root of how far past that it goes, down to 0.62 of its strength. It fades at once and recovers over a few frames, so a big cast never flickers.
+- Over a foe that is winding up or striking (any state but drift, walk or recover, and not stunned or frozen) its colours fade to 0.45 over a minion and 0.25 over a mini boss or boss inside the foe's box, rising back to the frame's strength across 8, 16 or 22 art pixels around it, so the veil has no straight edge.
 - Over a calm mini boss or boss its colours fade to 0.55 the same way, so a big foe's body and its next move read through any build.
 - Within 2 art pixels of a foe effect drawn in the last frame it fades to 0.15, so telegraphs and projectiles have a clear edge.
-- The layer's lights follow only the frame's strength and the telegraph fade, so a hero's glow reaches across a big foe with no box cut out of it.
+- The layer's lights follow the frame's strength and the telegraph fade, so a hero's glow reaches across a big foe with no box cut out of it.
+- On the pixels of a hero or a foe those lights draw at 0.22 (`bodyLight`, marked by `keepBodyColors`), so a burst lights the scene and never pales a body.
 
 The heroes, the thrown sword, pickups and damage numbers sit outside the layer and stay crisp.
 A flash from a lightning strike, the top level ultimate or a boss phase lifts the screen by at most 24 (`SKY_FLASH_LIGHT`), under a third of the scene's own lightning.
-At most 14 damage numbers show at once, at most 5 of them a skill's quiet numbers and at most 3 over one foe (`DAMAGE_NUMBERS`).
+At most 9 damage numbers show at once, at most 3 of them a skill's quiet numbers and at most 2 over one foe (`DAMAGE_NUMBERS`).
+Quiet numbers on one foe join into one, and every number starts above the foe's HP bar.
 Storm arcs and void echoes from Resonance are short and dim (`PROC_LOOK`), burning, shocked and chilled foes shed few particles (`STATUS_PARTICLES`), at most 4 hit sparks show from hits landing at once (`HIT_CROWD`), and kill bursts thin out from the third kill at once (`KILL_BURST`).
+
+### Contact, bodies and defence
+
+- A struck minion flashes bright for 0.045 s with a dark edge, then shows its own colours again (`CONTACT_FLASH`).
+  The flash ends on the run clock, so it is over before a long hit-stop is.
+  Hits on one foe within 0.16 s of each other do not flash it again.
+- Hit-stop scales with the heaviest foe struck and draws on a budget that refills over about a third of a second (`CONTACT_STOP`, `src/game/hitFeel/contactStop.ts`), so a crowd never drags.
+- A hero who cannot be hurt blinks with a thin rim, and a struck hero flashes red; the body is never tinted pale.
+- A fallen minion or elite leaves a body (`src/game/effects/body/`, numbers in `BODY` and `BODY_KNOCK` in `src/constants/kill.ts`).
+  The blow throws it, it bounces, lies and dissolves; elites and minions of weight 0.75 or more fall slowly and land with a thud.
+  A flying body knocks down up to 2 minions for 30% of the killing blow, at most 40% of their max HP, credited to the same source, and a chain passes through at most 2 bodies.
+  At most 12 bodies lie at once, and mini bosses and bosses leave none.
+- A perfect dodge or a parry rings the hero's edge in white, then in the word's colour (`DEFENCE_FLARE`).
+- Three kills within 0.7 s of each other slow the world for 0.2 s, play one deep sound and show the count over the hero, at most once every 7 s (`MULTI_KILL`, `src/game/multiKill.ts`).
 
 ### Matching the icon
 

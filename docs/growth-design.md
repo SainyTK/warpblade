@@ -317,8 +317,9 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
   A reel is never extended, and the same foe cannot reel again for 3 s after one ends, so it is open at most 2 s in every 5 s.
   The bonus never stacks on a foe's own punish window: when its own `takes` already returns more than the damage before it (the Bramble Tusk's tangle, the Forge Marshal's stuck maul), that result is kept as it is; a guarded or armoured phase that takes 0.4 takes 0.6 while reeling.
   The blow belongs to the foe whose step dealt it, or whose effect did (`actingFoe` in `src/game/foeFx.ts`); a boss fight's combo and signature casts belong to the boss that cast them, wherever they land.
-  Stage hazards and effects no foe owns run with no acting foe and report no blower (`asNoFoe`); only foe code that runs outside a foe's step falls back to the nearest foe within 44 px when that is a mini boss or boss.
-  Hazards, minions, elites and the crystal never make anything reel, and The Unblinking never reels.
+  Stage hazards and effects no foe owns run with no acting foe and report no blower (`asNoFoe`); only foe code that runs outside a foe's step falls back to the nearest foe within 44 px.
+  Hazards and the crystal never make anything reel, and The Unblinking never reels.
+  A minion or elite whose blow was dodged or parried just in time stands open for 1.1 s (`OPENED`): its move is cut, it cannot act, it shows the same gold outline and it takes the same 1.5 times damage.
   In a co-op room any seat's parry or perfect dodge starts it and every seat's hits get the bonus.
   A reeling foe shows a pulsing gold outline that blinks in its last 0.4 s, and the boss bar's stagger bar turns gold.
 
@@ -599,6 +600,10 @@ With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels c
 - A wave has a quota of foes, `round(3 x 1.11^(wave - 1))` (3 at wave 1, 62 at wave 30), that stream in through rifts. At most `min(2 + ceil(0.6 x wave), 22)` stand at once; a new rift opens 0.35 s after a place frees. The wave ends when the quota is dead.
 - Mini boss waves bring the mini boss with a stream of flyers (the quota less one); boss waves bring the Warden with a stream of half the quota.
 - Rifts open away from every hero and spread from the foes and rifts already there. Minions standing their ground ease apart so a crowd stays readable.
+- Minions hold ranks around whoever they are after, a hero or the crystal, and take turns to attack (`src/game/enemies/formation.ts`, numbers in `FORMATION`).
+  2 may attack one target at a time, 3 from 35% of the stage and 4 from 70%, and 2 while a mini boss or boss stands.
+  The rest stand just outside reach, two in front and the others behind, each at its own spacing and pace.
+  Turns start 0.22 to 0.55 s apart, so no two wind-ups begin together.
 - Foe HP grows by x1.125 per wave (about x30 at wave 30); mini bosses have x3 and bosses x6 on top. Experience grows by x1.07 per wave. Damage keeps its slow linear growth.
 - From wave 3, waves divisible by 3 that are not boss waves bring one elite halfway through the stream: a normal foe of the era with x3 HP, x3 experience, x2 coins and a gold ring with a glint, which drops a chest.
 - Coins per run stay about where they are today (`docs/meta-progress.md`), so drops per foe shrink as foes multiply.
