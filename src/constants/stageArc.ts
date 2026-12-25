@@ -10,7 +10,7 @@ export const EXPECTED_HERO_DAMAGE: readonly (readonly [level: number, times: num
 
 export const HERO_DPS_AT_LEVEL_1 = 30;
 
-export const TIME_TO_KILL = { elite: 20, mini: 100, boss: 140 } as const;
+export const TIME_TO_KILL = { elite: 20, mini: 100, boss: 165 } as const;
 
 export const FOE_HIT = 9;
 
@@ -25,7 +25,7 @@ export const FODDER_PICK = 3;
 export const PACK_ELITE = { flyer: 0.7, spacing: 1.7 } as const;
 
 export const FOE_BAND = {
-  damage: 3,
+  damage: 2.5,
   damagePerLevel: 0.034,
   goldShare: 0.4,
   summonXpOfLevel: 0.1,

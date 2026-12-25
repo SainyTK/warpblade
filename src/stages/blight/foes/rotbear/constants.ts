@@ -13,4 +13,4 @@ export const BEAR_MOVE = {
 
 export const SHOCK = { from: 8, step: 10, segments: 4, beat: 0.06, burst: 0.32, height: 15, half: 3.5 } as const;
 
-export const ROAR_CLOUDS = { offsets: [-28, 0, 28], radius: 14, life: 2.4, rise: 11 } as const;
+export const ROAR_CLOUDS = { offsets: [14, 38, 62], radius: 14, life: 2.4, rise: 11 } as const;

@@ -10,7 +10,7 @@ export const CERISE: CharacterDef = {
   skill: 3,
   accent: "#ff8fb0",
   price: 0,
-  base: { ad: 10, hp: 92, energy: 100, crit: 0.1, move: 1.04 },
+  base: { ad: 12.5, hp: 120, energy: 100, crit: 0.1, move: 1.04 },
   forms: CERISE_FORMS,
   achievements: [],
 };

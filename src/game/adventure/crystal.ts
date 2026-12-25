@@ -126,10 +126,20 @@ export function mendCrystal(run: Defense, share: number): void {
     );
 }
 
+interface Siege {
+  strikeShare: number;
+  strikeMost: number;
+  blowsPerSecond: number;
+}
+
+function siegeNow(run: Defense): Siege {
+  if (realHero.state === "dead") return CRYSTAL.heroDown;
+  return Math.abs(realHero.x - run.crystal.x) > CRYSTAL.heroAway.farFrom ? CRYSTAL.heroAway : CRYSTAL.guarded;
+}
+
 export function crystalAlone(): boolean {
   const run = defense;
-  if (!run) return false;
-  return realHero.state === "dead" || Math.abs(realHero.x - run.crystal.x) > CRYSTAL.alone.farFrom;
+  return !!run && siegeNow(run) !== CRYSTAL.guarded;
 }
 
 export function strikeCrystal(amount: number): boolean {
@@ -141,17 +151,15 @@ export function strikeCrystal(amount: number): boolean {
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
   const side = Math.sign(foe.x - crystal.x) || 1;
-  const alone = crystalAlone();
-  const share = alone ? CRYSTAL.alone.strikeShare : CRYSTAL.strikeShare;
-  const most = alone ? CRYSTAL.alone.strikeMost : CRYSTAL.strikeMost;
+  const siege = siegeNow(run);
   crystal.blowTimes = crystal.blowTimes.filter((at) => game.t - at < 1);
-  if (crystal.blowTimes.length >= (alone ? CRYSTAL.alone.blowsPerSecond : CRYSTAL.blowsPerSecond)) {
+  if (crystal.blowTimes.length >= siege.blowsPerSecond) {
     crystal.glance = CRYSTAL_WARD.seconds;
     crystal.glanceSide = side;
     return true;
   }
   crystal.blowTimes.push(game.t);
-  damageCrystal(Math.min(most, amount * share), side);
+  damageCrystal(Math.min(siege.strikeMost, amount * siege.strikeShare), side);
   return true;
 }
 

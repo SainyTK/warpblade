@@ -141,13 +141,12 @@ export const MARCH = { from: 34, ease: 20, closing: 110, speed: 230, fullAt: 180
 export const CRYSTAL = {
   hp: 370,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.15,
-  strikeMost: 6,
-  alone: { farFrom: 300, strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
+  guarded: { strikeShare: 0.05, strikeMost: 3, blowsPerSecond: 1.5 },
+  heroAway: { farFrom: 300, strikeShare: 0.2, strikeMost: 6, blowsPerSecond: 3 },
+  heroDown: { strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
   siege: { calm: 2.5, freshSteps: 2, chime: 5 },
   siegeReach: 60,
   shotReach: 90,
-  blowsPerSecond: 3,
   strikeSoundGap: 0.18,
   recoil: 2,
   strikeFlecks: 6,
@@ -160,6 +159,6 @@ export const CRYSTAL = {
 
 export const CRYSTAL_WARD = { seconds: 0.25, gap: 2, alpha: 0.9, flecks: 3, drift: 4 } as const;
 
-export const REVIVE = { firstSeconds: 5, growth: 1.35, mostSeconds: 16, guardSeconds: 2 } as const;
+export const REVIVE = { firstSeconds: 6, growth: 1.35, mostSeconds: 16, guardSeconds: 2 } as const;
 
 export const PICK_DELAY_SECONDS = 0.35;

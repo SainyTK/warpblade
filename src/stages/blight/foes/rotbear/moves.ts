@@ -55,7 +55,7 @@ export function startHowl(e: Enemy): void {
 export function roar(e: Enemy): void {
   Object.assign(e, { state: "shoot", st: 0 });
   for (const offset of ROAR_CLOUDS.offsets) {
-    const x = clampStageX(e.x + offset, 8);
+    const x = clampStageX(e.x + e.face * offset, 8);
     game.fx.push(
       createPoisonCloud(x, GROUND - ROAR_CLOUDS.rise, ROAR_CLOUDS.radius, ROAR_CLOUDS.life, BEAR_HITS.roar * e.power),
     );

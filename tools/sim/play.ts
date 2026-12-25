@@ -136,7 +136,8 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   const { pad, age } = makePad(game);
-  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0 };
+  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0, lostAlone: 0, lostNear: 0, lostDown: 0 };
+  let crystalBefore = 1;
   const attacksSeen = new WeakMap<object, number>();
   const bigSince = new Map<object, { rank: string; from: number }>();
   const fights: { rank: string; seconds: number }[] = [];
@@ -165,6 +166,16 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     ).length;
     counts.crowded += telling >= CROWDED ? 1 / STEPS_PER_SECOND : 0;
     counts.down += state.hero.state === "dead" ? 1 / STEPS_PER_SECOND : 0;
+    const crystalNow = adventure.crystalView?.()?.share ?? crystalBefore;
+    const lost = Math.max(0, crystalBefore - crystalNow);
+    crystalBefore = crystalNow;
+    if (state.hero.state === "dead") {
+      counts.lostDown += lost;
+    } else if (adventure.crystalAlone()) {
+      counts.lostAlone += lost;
+    } else {
+      counts.lostNear += lost;
+    }
     for (const foe of state.game.enemies) {
       if (foe.rank !== "minion" && foe.title && !bigSince.has(foe)) {
         bigSince.set(foe, { rank: foe.rank, from: state.game.t });

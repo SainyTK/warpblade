@@ -9,6 +9,7 @@ const FIRST_LEAD = 0.5;
 const EVADE_AHEAD = 0.1;
 const LEARN = 0.35;
 const STRUCK_REACH = 70;
+const MISREAD = 0.5;
 const SKILL_ENERGY = 40;
 const FAR_CORE = 70;
 const BROKEN_REACH = 90;
@@ -35,6 +36,7 @@ interface Mind {
   steelHeavy: WeakMap<object, boolean>;
   leads: Map<string, number>;
   struckAt: number;
+  misreads: WeakMap<object, { attack: number; wrong: boolean }>;
 }
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
@@ -76,12 +78,31 @@ function learnFromBlows(game: Game, mind: Mind, seen: readonly Seen[]): void {
   }
 }
 
+function misread(mind: Mind, pad: Pad, threat: Seen): boolean {
+  const known = mind.misreads.get(threat.foe);
+  const wrong = known && known.attack === threat.foe.duel.attacks ? known.wrong : mind.luck.chance(MISREAD);
+  mind.misreads.set(threat.foe, { attack: threat.foe.duel.attacks, wrong });
+  if (!wrong) {
+    return false;
+  }
+  pad.tap(threat.foe.duel.tell === "red" ? "heavy" : "evade");
+  return true;
+}
+
 function answerThreat(habits: Habits, mind: Mind, pad: Pad, seen: readonly Seen[], face: number): boolean {
   const threat = seen.find(
-    (s) => s.foe.duel.tell && s.foe.duel.tellFor > habits.reaction && s.gap < THREAT && s.foe.duel.broken <= 0,
+    (s) =>
+      s.foe.duel.tell &&
+      !s.foe.fodder &&
+      s.foe.duel.tellFor > habits.reaction &&
+      s.gap < THREAT &&
+      s.foe.duel.broken <= 0,
   );
-  if (!threat || !decided(mind, threat.foe, habits.answers)) {
+  if (!threat) {
     return false;
+  }
+  if (!decided(mind, threat.foe, habits.answers)) {
+    return misread(mind, pad, threat);
   }
   const evadeAt = Math.max(habits.reaction, (mind.leads.get(threat.foe.type) ?? FIRST_LEAD) - EVADE_AHEAD);
   if (threat.foe.duel.tell === "red") {
@@ -151,6 +172,7 @@ export function player(habits: Habits): Bot {
     steelHeavy: new WeakMap(),
     leads: new Map(),
     struckAt: 0,
+    misreads: new WeakMap(),
   };
   return {
     name: habits.name,
@@ -164,6 +186,7 @@ export function player(habits: Habits): Bot {
         steelHeavy: new WeakMap(),
         leads: new Map(),
         struckAt: 0,
+        misreads: new WeakMap(),
       });
     },
     think(game, pad, seen) {
