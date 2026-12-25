@@ -98,12 +98,7 @@ body {
   font-family: var(--ui);
 }
 .menu[data-context="title"][data-screen="main"] {
-  background: radial-gradient(
-    ellipse 46rem 30rem at 50% 45%,
-    rgba(6, 4, 14, 0.82),
-    rgba(6, 4, 14, 0.55) 55%,
-    rgba(6, 4, 14, 0.15)
-  );
+  background: linear-gradient(rgba(6, 4, 14, 0.5), rgba(6, 4, 14, 0.05) 45%, rgba(6, 4, 14, 0.6));
 }
 .menu-panel {
   width: min(460px, 100%);
@@ -137,7 +132,9 @@ body {
   width: min(620px, 100%);
 }
 .menu[data-context="title"][data-screen="main"] .menu-panel {
-  width: min(560px, 100%);
+  align-content: space-between;
+  width: min(620px, 100%);
+  height: min(620px, 100%);
   background: none;
   border: 0;
   box-shadow: none;
@@ -160,11 +157,12 @@ body {
     0 0 18px rgba(127, 227, 255, 0.35);
 }
 .menu[data-context="title"][data-screen="main"] .menu-head h1 {
-  font-size: clamp(40px, 11vw, 72px);
+  font-size: clamp(56px, 15vw, 112px);
+  letter-spacing: 0.04em;
   text-shadow:
     0 var(--u) 0 #2f86c4,
     0 calc(var(--u) * 2) 0 #16224a,
-    0 0 28px rgba(127, 227, 255, 0.45);
+    0 calc(var(--u) * 3) 0 var(--night);
 }
 .menu-head p {
   margin: 6px 0 0;
@@ -172,10 +170,11 @@ body {
   color: var(--mist);
 }
 .menu[data-context="title"][data-screen="main"] .menu-head p {
-  margin-top: 12px;
-  font-size: 17px;
-  color: var(--brass);
-  letter-spacing: 0.04em;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text);
+  text-shadow: var(--outline);
 }
 .menu-body {
   display: grid;
@@ -247,23 +246,87 @@ body {
 .menu-item[data-armed] {
   color: var(--hp);
 }
-.menu[data-context="title"][data-screen="main"] .menu-list {
-  box-sizing: border-box;
-  width: min(320px, 100%);
-  padding: 10px;
+.menu[data-context="title"][data-screen="main"] .title-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
 }
-.menu[data-context="title"][data-screen="main"] .menu-item {
-  font-size: 24px;
-  min-height: 52px;
+.title-list .menu-item {
+  min-height: 44px;
+  padding: 0 8px;
+}
+.title-list .menu-item::before,
+.title-list .menu-item::after {
+  content: none;
+}
+.title-list .menu-item:focus {
+  box-shadow: inset 0 0 0 2px var(--crystal);
+}
+.title-list .title-start {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 20px 0 0;
+  color: var(--text);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 50%, var(--night)), rgba(12, 10, 24, 0.6) 60%);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.title-face {
+  width: 96px;
+  height: 96px;
+  padding: 2px 0 2px 2px;
+  image-rendering: pixelated;
+}
+.title-start-text {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.title-start-text b {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 0.9;
+}
+.title-start-text small,
+.title-cleared {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mist);
+}
+.title-cleared {
+  align-self: flex-end;
+  margin: 0 0 16px auto;
+  color: var(--gold);
+}
+.menu[data-context="pause"][data-screen="main"] .menu-panel {
+  width: min(860px, 100%);
+}
+.pause-main {
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  min-height: 0;
+}
+.pause-main:has(.held-list[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pause-main .menu-list {
+  align-content: start;
+}
+.pause-main .held-list {
+  align-self: stretch;
+  width: 100%;
+  padding-left: 24px;
+  border-left: 2px solid var(--line);
 }
 .menu-back {
   justify-self: center;
   width: min(300px, 100%);
   margin-top: 4px;
 }
-/* the footer and the note sit over the scene: a dark edge keeps them readable on the floor */
-.menu-foot,
-.menu-note {
+.menu-foot {
   margin: 0;
   font-size: 14px;
   text-align: center;
@@ -272,21 +335,15 @@ body {
     0 0 4px var(--night),
     0 0 8px var(--night);
 }
-.menu-foot {
-  color: var(--mist);
-}
-/* a one-time note on the start menu, such as a refund */
-.menu-note {
-  color: var(--gold);
-}
 .menu-foot-links {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 2px 16px;
 }
+.menu-foot,
 .menu-foot a {
-  color: var(--mist);
+  color: var(--text);
 }
 .menu-foot a:hover {
   color: var(--crystal);
@@ -438,28 +495,69 @@ body {
     font-size: 13px;
   }
   .menu[data-context="title"][data-screen="main"] .menu-head h1 {
-    font-size: 40px;
+    font-size: 64px;
   }
   .menu[data-context="title"][data-screen="main"] .menu-head p {
-    margin-top: 4px;
-    font-size: 15px;
+    margin-top: 10px;
+    font-size: 16px;
   }
-  .menu[data-context="title"][data-screen="main"] .menu-list {
-    gap: 2px;
-    padding: 6px;
+  .menu[data-context="title"][data-screen="main"] .title-list {
+    gap: 4px;
+    padding: 8px;
+  }
+  .title-face {
+    width: 64px;
+    height: 64px;
+  }
+  .title-start-text {
+    gap: 5px;
+  }
+  .title-start-text b {
+    font-size: 26px;
+  }
+  .title-start-text small,
+  .title-cleared {
+    font-size: 13px;
+  }
+  .title-cleared {
+    margin-bottom: 12px;
+  }
+  .pause-main {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pause-main .held-list {
+    padding-left: 16px;
   }
   .menu-main {
     gap: 10px;
   }
-  .menu-item,
-  .menu[data-context="title"][data-screen="main"] .menu-item {
-    min-height: 38px;
-    font-size: 16px;
+  .menu-item {
+    min-height: 34px;
+    font-size: 15px;
   }
-  /* six entries and the footer fit a phone on its side */
-  .menu[data-context="title"][data-screen="main"] .menu-item {
-    min-height: 30px;
-    font-size: 20px;
+  .title-list .menu-item {
+    min-height: 34px;
+  }
+}
+@media (max-width: 600px) {
+  .menu[data-context="title"][data-screen="main"] .title-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+  }
+  .title-start-text b {
+    font-size: 32px;
+  }
+  .title-cleared {
+    display: none;
+  }
+  .pause-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pause-main .held-list {
+    padding: 12px 0 0;
+    border-top: 2px solid var(--line);
+    border-left: 0;
   }
 }
 @media (max-width: 480px) {

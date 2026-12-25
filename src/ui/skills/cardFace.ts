@@ -1,144 +1,96 @@
 import { BOONS } from "../../constants/boons";
 import { ELEMENTS } from "../../constants/elements";
-import { ATTUNEMENT, CHARGE_RANK, SKILL_RANKS } from "../../constants/growth";
+import { ATTUNEMENT, CHARGE_RANK, EVOLVE_PARTNER_LEVEL, SKILL_RANKS } from "../../constants/growth";
 import { FUSION_RANK, FUSIONS } from "../../constants/resonance";
-import {
-  ART_KIND,
-  ATTUNEMENT_KIND,
-  BOON_KIND,
-  CHARGE_KIND,
-  KIND_LABEL,
-  RISK_LABEL,
-  ROLE_LABEL,
-} from "../../constants/skillLabels";
+import { ART_KIND, ATTUNEMENT_KIND, BOON_KIND, CHARGE_KIND, KIND_LABEL, ROLE_LABEL } from "../../constants/skillLabels";
 import { ARTS } from "../../stages/arts";
-import { knowsFusion, knowsRecipe } from "../../store/unlocks";
+import { knowsFusion } from "../../store/unlocks";
 import type { Build, Card } from "../../types/build";
 import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
 import { artLevelText } from "../../utils/artText";
+import { type CardLine, plainCardText, rankCardLine } from "../../utils/cardLine";
 import { pactAt, rateFigure } from "../../utils/pacts";
-import { type Ranks, resonanceRanks, resonanceStep } from "../../utils/resonance";
+import { resonanceRanks, resonanceStep } from "../../utils/resonance";
 import { rankLines, skillOf, skillRank } from "../../utils/skills";
 import { artOr, skillIcon } from "./icons/iconImage";
 
-/** a line under a card's text: an evolution whose partner the hero holds (gold), or one still to find */
 export interface CardNote {
   text: string;
-  tone: "recipe" | "partner" | "resonance" | "fusion" | "drain" | "regen" | "power";
+  tone: "evolution" | "fusion" | "drain" | "regen" | "power";
 }
 
-/** what a card shows, whatever it offers */
-export interface CardFace {
-  /** the colour family: a skill kind, `charm` or `boon` */
+export interface CardFace extends CardLine {
   branch: string;
-  /** the skill kind, for skills */
   kind?: string;
-  path: string;
+  kindLabel: string;
+  element?: ElementId;
   icon: string;
   name: string;
-  /** the level the card reaches */
-  line?: string;
-  /** level pips: how many in all and how many are held before this card */
-  pips?: { total: number; had: number };
-  text: string;
-  /** the threat a skill answers in a stage, its main role: packs, one big foe, flyers, staying up */
-  lane?: string;
+  rank: number;
+  ranks: number;
+  role?: string;
   notes: CardNote[];
-  isNew: boolean;
 }
 
 const ART_MAX_LEVEL = 5;
+const ART_FIGURES = 2;
 
-const artLine = (level: number): string => `Level ${level - 1} to ${level}`;
-
-function resonanceNotes(element: ElementId, gain: number, ranks: Ranks): CardNote[] {
+function fusionNotes(element: ElementId, gain: number, c: CharacterDef, build: Build): CardNote[] {
+  const ranks = resonanceRanks(build, c, ARTS);
   const before = ranks[element];
-  const after = before + gain;
-  const notes: CardNote[] = [
-    {
-      text: `${ELEMENTS[element].name} ${before} to ${after}: ${resonanceStep(element, before, after)}`,
-      tone: "resonance",
-    },
-  ];
-  for (const fusion of FUSIONS) {
-    if (!fusion.pair.includes(element)) continue;
-    const other = fusion.pair[0] === element ? fusion.pair[1] : fusion.pair[0];
-    if (before >= FUSION_RANK || after < FUSION_RANK || ranks[other] < FUSION_RANK) continue;
-    notes.push({ text: `Fusion: ${knowsFusion(fusion.id) ? fusion.name : "???"}`, tone: "fusion" });
-  }
-  return notes;
-}
-
-const stepText = (from: string, to: string): string => (from === to ? to : `${from} to ${to}`);
-
-function rateNote(label: string, before: number, after: number): CardNote | null {
-  if (!after) return null;
-  const from = before && Math.sign(before) === Math.sign(after) ? rateFigure(before) : "";
-  const verb = after < 0 ? "Drains" : "Regains";
-  const amount = from ? stepText(from, rateFigure(after)) : rateFigure(after);
-  return { text: `${verb} ${amount} ${label}/s`, tone: after < 0 ? "drain" : "regen" };
+  if (before >= FUSION_RANK || before + gain < FUSION_RANK) return [];
+  return FUSIONS.filter(({ pair }) => pair.some((id, i) => id === element && ranks[pair[1 - i]] >= FUSION_RANK)).map(
+    (fusion) => ({ text: `Fusion: ${knowsFusion(fusion.id) ? fusion.name : "???"}`, tone: "fusion" }),
+  );
 }
 
 const percent = (share: number): string => `${share > 0 ? "+" : "-"}${Math.round(Math.abs(share) * 100)}%`;
 
-function powerNote(before: number, after: number): CardNote | null {
-  if (!after) return null;
-  const amount =
-    before && Math.sign(before) === Math.sign(after) ? stepText(percent(before), percent(after)) : percent(after);
-  return { text: `${amount} power`, tone: after > 0 ? "power" : "drain" };
-}
+const rateNote = (label: string, rate: number): CardNote => ({
+  text: `${rate < 0 ? "Drains" : "Regains"} ${rateFigure(rate)} ${label}/s`,
+  tone: rate < 0 ? "drain" : "regen",
+});
 
 function pactNotes(def: SkillDef, level: number): CardNote[] {
-  const before = pactAt(def.pact, level - 1);
-  const after = pactAt(def.pact, level);
-  return [
-    powerNote(before.power, after.power),
-    rateNote("HP", before.hp, after.hp),
-    rateNote("MP", before.mp, after.mp),
-  ].filter((note): note is CardNote => note !== null);
+  const { hp, mp, power } = pactAt(def.pact, level);
+  const notes: CardNote[] = [];
+  if (power) notes.push({ text: `${percent(power)} power`, tone: power > 0 ? "power" : "drain" });
+  if (hp) notes.push(rateNote("HP", hp));
+  if (mp) notes.push(rateNote("MP", mp));
+  return notes;
 }
 
-/** the rank line of a skill card: new, or the step it takes */
-function skillLine(level: number): string {
-  const rank = skillRank(level);
-  return rank === 1 ? "New skill" : `Rank ${rank - 1} to ${rank}`;
-}
-
-/** the evolution a skill leads to, with its partner once that evolution was made before */
-export function evolutionNote(c: CharacterDef, def: SkillDef, build: Build): CardNote {
-  const evo = def.evolution;
-  const partnerDef = skillOf(c, evo.partner);
-  if (!knowsRecipe(def.id)) {
-    const hint = partnerDef ? `a ${ELEMENTS[partnerDef.element].name} skill` : "???";
-    return { text: `${evo.name}: evolves with ${hint}`, tone: "partner" };
-  }
-  const partner = partnerDef?.name ?? "???";
-  return { text: `${evo.name}: evolves with ${partner}`, tone: build.skills[evo.partner] ? "recipe" : "partner" };
+function evolutionNotes(c: CharacterDef, def: SkillDef, build: Build): CardNote[] {
+  const partner = (build.skills[def.evolution.partner] ?? 0) >= EVOLVE_PARTNER_LEVEL;
+  const own = partner ? def : c.skills.find((s) => s.evolution.partner === def.id && build.skills[s.id]);
+  if (!own) return [];
+  const other = partner ? skillOf(c, def.evolution.partner) : own;
+  return other ? [{ text: `Evolves with ${other.name}`, tone: "evolution" }] : [];
 }
 
 function skillFace(c: CharacterDef, id: string, level: number, build: Build): CardFace {
   const def = skillOf(c, id);
   if (!def) throw new Error(`No skill ${id} for ${c.name}`);
-  const ranks = resonanceRanks(build, c, ARTS);
   const held = build.skills[id] ?? 0;
+  const line = level === 1 ? { figure: "", text: plainCardText(def.text) } : rankCardLine(rankLines(def, held, level));
   return {
+    ...line,
     branch: def.element,
     kind: def.kind,
-    path: `${ELEMENTS[def.element].name} ${KIND_LABEL[def.kind].toLowerCase()}, ${RISK_LABEL[def.risk].toLowerCase()}`,
+    kindLabel: KIND_LABEL[def.kind],
+    element: def.element,
     icon: skillIcon(id, false),
     name: def.name,
-    line: skillLine(level),
-    pips: { total: SKILL_RANKS, had: skillRank(held) },
-    text: level === 1 ? def.text : rankLines(def, held, level).join(" "),
-    lane: ROLE_LABEL[def.roles[0]],
+    rank: skillRank(level),
+    ranks: SKILL_RANKS,
+    role: ROLE_LABEL[def.roles[0]],
     notes: [
       ...pactNotes(def, level),
-      ...resonanceNotes(def.element, level - held, ranks),
-      evolutionNote(c, def, build),
+      ...evolutionNotes(c, def, build),
+      ...fusionNotes(def.element, level - held, c, build),
     ],
-    isNew: level === 1,
   };
 }
 
@@ -146,19 +98,17 @@ function artFace(c: CharacterDef, id: ArtId, level: number, build: Build): CardF
   const art = ARTS[id];
   return {
     branch: art.element,
-    path: `${ELEMENTS[art.element].name} ${ART_KIND.toLowerCase()}`,
+    kindLabel: ART_KIND,
+    element: art.element,
     icon: `art_${id}`,
     name: art.name,
-    line: artLine(level),
-    pips: { total: ART_MAX_LEVEL, had: level - 1 },
-    text: artLevelText(art, level),
-    notes: resonanceNotes(art.element, 2, resonanceRanks(build, c, ARTS)),
-    isNew: false,
+    rank: level,
+    ranks: ART_MAX_LEVEL,
+    figure: artLevelText(art, level).replace(/\.$/, "").split(", ").slice(0, ART_FIGURES).join(", "),
+    text: "",
+    notes: fusionNotes(art.element, 2, c, build),
   };
 }
-
-const stepLine = (label: string, level: number): string =>
-  level === 1 ? `${label} 1` : `${label} ${level - 1} to ${level}`;
 
 const percentOf = (share: number): string => `${Math.round(share * 100)}%`;
 
@@ -166,38 +116,50 @@ function chargeFace(c: CharacterDef, level: number): CardFace {
   const ultimate = c.skills.find((s) => s.kind === "ultimate");
   return {
     branch: ultimate?.element ?? "boon",
-    path: CHARGE_KIND,
+    kindLabel: CHARGE_KIND,
     icon: artOr("deeper_charge", ultimate ? skillIcon(ultimate.id, false) : BOONS[0].id),
     name: "Deeper Charge",
-    line: stepLine("Rank", level),
-    pips: { total: CHARGE_RANK.ranks, had: level - 1 },
-    text: `Charged skills deal +${percentOf(CHARGE_RANK.damage)} and charge ${percentOf(CHARGE_RANK.chargeRate)} faster.`,
+    rank: level,
+    ranks: CHARGE_RANK.ranks,
+    figure: `Damage +${percentOf(CHARGE_RANK.damage)}, charge ${percentOf(CHARGE_RANK.chargeRate)} faster`,
+    text: "",
     notes: [],
-    isNew: false,
   };
 }
 
 function attunementFace(c: CharacterDef, element: ElementId, level: number, build: Build): CardFace {
-  const name = ELEMENTS[element].name;
+  const { name } = ELEMENTS[element];
+  const before = resonanceRanks(build, c, ARTS)[element];
+  const step = resonanceStep(element, before, before + ATTUNEMENT.resonance);
   return {
     branch: element,
-    path: ATTUNEMENT_KIND,
+    kindLabel: ATTUNEMENT_KIND,
+    element,
     icon: `el_${element}`,
     name: `${name} ${ATTUNEMENT_KIND}`,
-    line: stepLine("Level", level),
-    pips: { total: ATTUNEMENT.levels, had: level - 1 },
-    text: `${name} resonance +${ATTUNEMENT.resonance}.`,
-    notes: resonanceNotes(element, ATTUNEMENT.resonance, resonanceRanks(build, c, ARTS)),
-    isNew: false,
+    rank: level,
+    ranks: ATTUNEMENT.levels,
+    figure: `${step.charAt(0).toUpperCase()}${step.slice(1)}`,
+    text: "",
+    notes: fusionNotes(element, ATTUNEMENT.resonance, c, build),
   };
 }
 
-/** what one card shows, from the hero's skills and build */
 export function cardFace(c: CharacterDef, card: Card, build: Build): CardFace {
   if (card.type === "skill") return skillFace(c, card.id, card.level, build);
   if (card.type === "art") return artFace(c, card.id, card.level, build);
   if (card.type === "charge") return chargeFace(c, card.level);
   if (card.type === "attunement") return attunementFace(c, card.id, card.level, build);
   const boon = BOONS.find((b) => b.id === card.id) ?? BOONS[0];
-  return { branch: "boon", path: BOON_KIND, icon: boon.id, name: boon.name, text: boon.text, notes: [], isNew: false };
+  return {
+    branch: "boon",
+    kindLabel: BOON_KIND,
+    icon: boon.id,
+    name: boon.name,
+    rank: 0,
+    ranks: 0,
+    figure: "",
+    text: boon.text,
+    notes: [],
+  };
 }

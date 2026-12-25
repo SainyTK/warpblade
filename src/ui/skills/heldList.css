@@ -1,0 +1,76 @@
+.held-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.held-title {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.held-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.held-entry {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text);
+}
+.held-entry img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.held-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.held-mark {
+  font-size: 13px;
+  color: var(--mist);
+}
+.held-entry[data-gold] .held-name,
+.held-entry[data-gold] .held-mark {
+  color: var(--gold);
+}
+.held-rate {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--heal);
+}
+.held-rate[data-drain] {
+  color: var(--rust);
+}
+@media (max-height: 520px), (max-width: 480px) {
+  .held-entry {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .held-entry img {
+    width: 24px;
+    height: 24px;
+  }
+  .held-mark {
+    font-size: 11px;
+  }
+}

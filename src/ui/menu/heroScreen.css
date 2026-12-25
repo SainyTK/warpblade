@@ -1,46 +1,56 @@
-/* Hero screen: a roster of every hero over one panel for the hero in focus. Each hero brings its colour as --accent. */
-.menu[data-screen="hero"] .menu-panel {
-  width: min(720px, 100%);
+.menu[data-screen="hero"] .menu-panel,
+.menu[data-screen="stage"] .menu-panel {
+  width: min(1000px, 100%);
 }
-.hero-screen {
+.hero-screen,
+.stage-screen {
   width: 100%;
+  gap: 14px;
 }
 .hero-roster {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
 }
-.hero-tile {
+.hero-tile,
+.stage-tile {
   position: relative;
-  width: 52px;
-  height: 52px;
   padding: 0;
   overflow: hidden;
-  background: rgba(12, 10, 24, 0.55);
-  border: 2px solid rgba(180, 168, 255, 0.18);
+  background: linear-gradient(color-mix(in srgb, var(--accent) 34%, var(--night)), var(--night));
+  border: 2px solid var(--line);
+  box-shadow: 0 0 0 2px var(--night);
   cursor: pointer;
   outline: none;
 }
-/* the head and shoulders of the full portrait, at its own size */
+.hero-tile {
+  width: 68px;
+  height: 68px;
+}
 .hero-face {
-  position: absolute;
-  left: -37px;
-  top: -20px;
-  width: 128px;
-  height: 112px;
-  max-width: none;
+  display: block;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
-.hero-tile[aria-current] {
-  background: color-mix(in srgb, var(--accent) 14%, rgba(12, 10, 24, 0.55));
+.hero-tile:hover,
+.stage-tile:hover {
+  border-color: var(--mist);
+}
+.hero-tile[aria-current],
+.stage-tile[aria-current] {
   border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 4px var(--accent);
 }
 .hero-tile[data-locked] .hero-face {
   filter: brightness(0);
   opacity: 0.8;
 }
-.hero-tile .lock-icon {
+.hero-tile .lock-icon,
+.stage-tile .lock-icon {
   position: absolute;
   right: 3px;
   bottom: 3px;
@@ -49,112 +59,116 @@
   image-rendering: pixelated;
 }
 .hero-panel {
-  box-sizing: border-box;
   display: grid;
   width: 100%;
-  padding: 14px 18px;
+  padding: 0;
+  overflow: hidden;
   font: inherit;
   color: var(--mist);
   text-align: left;
-  background: rgba(12, 10, 24, 0.55);
-  border: 2px solid rgba(180, 168, 255, 0.18);
+  background: rgba(12, 10, 24, 0.7);
+  border: 2px solid var(--line);
+  box-shadow: 0 0 0 2px var(--night);
   cursor: pointer;
   outline: none;
 }
 .hero-panel:focus,
 .hero-panel:focus-within {
-  color: var(--text);
-  background: color-mix(in srgb, var(--accent) 8%, rgba(12, 10, 24, 0.55));
   border-color: var(--accent);
 }
-/* every hero's page sits in the same cell, so the panel keeps the height of the tallest one while the player looks */
 .hero-page {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  grid-template-areas:
-    "portrait name"
-    "portrait title"
-    "portrait stats"
-    "portrait traits"
-    "portrait blurb"
-    "portrait lock";
-  grid-template-rows: repeat(5, auto) 1fr;
-  align-content: start;
-  column-gap: 20px;
-  row-gap: 6px;
+  grid-template-columns: 430px minmax(0, 1fr);
 }
 .hero-page:not([data-shown]) {
   visibility: hidden;
 }
-/* the page in view of a hero with jobs takes a row for them under the stats; every other page keeps its layout, so
-   heroes without jobs keep the panel's height */
-.hero-page[data-shown][data-jobs] {
-  grid-template-areas:
-    "portrait name"
-    "portrait title"
-    "portrait stats"
-    "portrait jobs"
-    "portrait traits"
-    "portrait blurb"
-    "portrait lock";
-  grid-template-rows: repeat(6, auto) 1fr;
+.hero-art {
+  position: relative;
+  min-height: 336px;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent) 58%, var(--night)),
+    color-mix(in srgb, var(--accent) 12%, var(--night)) 70%
+  );
+  border-right: 2px solid var(--line);
 }
-.hero-page:not([data-shown]) .hero-jobs {
-  display: none;
-}
-/* at twice its size on a wide screen, with the empty edges of the image trimmed */
-.hero-portrait {
-  grid-area: portrait;
-  align-self: center;
-  justify-self: center;
-  width: 256px;
-  height: 224px;
-  margin: -16px -28px;
+.hero-bust {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 336px;
+  height: 336px;
   image-rendering: pixelated;
 }
-.hero-page[data-locked] .hero-portrait {
+.hero-figure {
+  position: absolute;
+  right: -34px;
+  bottom: -16px;
+  width: 256px;
+  height: 224px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 0 var(--night)) drop-shadow(0 4px 0 rgba(8, 6, 18, 0.5));
+}
+.hero-page[data-locked] .hero-bust,
+.hero-page[data-locked] .hero-figure {
   filter: brightness(0);
   opacity: 0.8;
 }
+.hero-info,
+.stage-info {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+}
 .hero-name {
-  grid-area: name;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-.hero-page[data-locked] .hero-name {
-  color: var(--mist);
+  color: var(--text);
 }
 .hero-title {
-  grid-area: title;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.hero-blurb {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--mist);
 }
 .hero-stats {
-  grid-area: stats;
   display: grid;
-  gap: 3px;
+  gap: 5px;
   width: 100%;
-  margin: 2px 0;
+  margin: 4px 0;
 }
 .hero-stats div {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 64px 1fr;
   align-items: center;
   gap: 8px;
 }
 .hero-stats dt {
-  font-size: 12px;
+  font-size: 15px;
+  line-height: 1;
 }
 .hero-bar {
   display: grid;
-  height: 6px;
+  height: 8px;
   margin: 0;
   background: var(--line);
+}
+.hero-stats .hero-bar {
+  height: 10px;
+  border: 2px solid var(--night);
 }
 .hero-bar span,
 .hero-bar i {
@@ -166,12 +180,10 @@
   background: var(--text);
   opacity: 0.55;
 }
-/* the job row of a hero with jobs: one chip per job, the chosen one filled with the job's colour as --job */
 .hero-jobs {
-  grid-area: jobs;
   display: grid;
   justify-items: start;
-  gap: 3px;
+  gap: 4px;
 }
 .hero-job-row {
   display: flex;
@@ -186,8 +198,9 @@
   border-color: var(--accent);
 }
 .hero-job-label {
-  width: 48px;
-  font-size: 12px;
+  width: 60px;
+  font-size: 15px;
+  line-height: 1;
 }
 .hero-job-chips {
   display: flex;
@@ -198,19 +211,18 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 4px 10px;
   font-family: var(--display);
-  font-size: 11px;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  line-height: 1;
   white-space: nowrap;
   color: var(--job);
   background: transparent;
-  border: 1px solid var(--job);
+  border: 2px solid var(--job);
   cursor: pointer;
 }
 .hero-job[aria-checked="true"] {
-  color: #0c0a18;
+  color: var(--night);
   background: var(--job);
 }
 .hero-job[data-locked] {
@@ -223,40 +235,31 @@
   height: 8px;
   image-rendering: pixelated;
 }
-.hero-job.deny {
+.hero-job.deny,
+.hero-lock.deny {
   animation: row-deny 240ms steps(1) both;
 }
 .hero-job-hint {
-  font-size: 11px;
-  font-style: italic;
-  color: var(--muted);
-}
-.hero-traits,
-.hero-blurb {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--mist);
 }
 .hero-traits {
-  grid-area: traits;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.1;
   color: var(--text);
 }
-.hero-traits span {
-  display: block;
-}
-.hero-blurb {
-  grid-area: blurb;
-  color: var(--muted);
-}
 .hero-lock {
-  grid-area: lock;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--display);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  line-height: 1.1;
   color: var(--text);
 }
 .hero-lock .lock-icon {
@@ -265,8 +268,7 @@
   image-rendering: pixelated;
 }
 .hero-lock .coins {
-  font-size: 14px;
-  letter-spacing: 0;
+  font-size: 16px;
 }
 .hero-lock .coins.short {
   color: var(--muted);
@@ -279,109 +281,128 @@
 }
 .hero-goal {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   font-family: var(--ui);
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
   color: var(--mist);
 }
 .hero-goal .ach-progress {
   margin-top: 0;
 }
-.hero-lock.deny {
-  animation: row-deny 240ms steps(1) both;
+
+@media (max-width: 960px) and (min-width: 601px) and (min-height: 521px) {
+  .hero-page {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .hero-bust {
+    left: -20px;
+  }
+  .hero-figure {
+    display: none;
+  }
 }
-/* a phone held upright: one column, centred */
 @media (max-width: 600px) and (min-height: 521px) {
-  .hero-panel {
-    padding: 12px 14px;
-    text-align: center;
+  .hero-tile {
+    width: 56px;
+    height: 56px;
   }
   .hero-page {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "portrait" "name" "title" "stats" "traits" "blurb" "lock";
-    grid-template-rows: repeat(6, auto) 1fr;
-    justify-items: center;
+    grid-template-rows: auto 1fr;
   }
-  .hero-page[data-shown][data-jobs] {
-    grid-template-areas: "portrait" "name" "title" "stats" "jobs" "traits" "blurb" "lock";
-    grid-template-rows: repeat(7, auto) 1fr;
+  .hero-art {
+    min-height: 200px;
+    border-right: 0;
+    border-bottom: 2px solid var(--line);
   }
-  .hero-portrait {
+  .hero-bust {
+    width: 224px;
+    height: 224px;
+  }
+  .hero-figure {
+    right: -4px;
+    bottom: -8px;
     width: 128px;
     height: 112px;
-    margin: 0;
   }
-  .hero-stats dt {
-    text-align: left;
+  .hero-info {
+    align-content: start;
+    padding: 12px 14px;
   }
-  .hero-jobs {
-    justify-items: center;
-  }
-  .hero-lock {
-    align-self: start;
+  .hero-name {
+    font-size: 26px;
   }
 }
-/* a phone on its side: the stats move beside the name and the blurb runs under both, so the panel fits above Back */
 @media (max-height: 520px) {
-  .menu[data-screen="hero"] .menu-panel {
-    width: min(720px, 100%);
+  .hero-screen,
+  .stage-screen {
+    gap: 8px;
   }
-  .hero-panel {
-    padding: 6px 14px;
-  }
-  .hero-screen {
+  .hero-roster {
     gap: 6px;
   }
   .hero-tile {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
-  .hero-screen .menu-back {
-    min-height: 30px;
+  .hero-screen .menu-back,
+  .stage-screen .menu-back {
+    min-height: 28px;
     margin-top: 0;
     padding-block: 0;
   }
-  .hero-traits span {
-    display: inline;
-  }
-  .hero-traits span + span::before {
-    content: ", ";
-  }
   .hero-page {
-    grid-template-columns: 128px minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "portrait name stats"
-      "portrait title stats"
-      "portrait traits stats"
-      "portrait blurb blurb"
-      "portrait lock lock";
-    grid-template-rows: auto auto auto auto 1fr;
-    column-gap: 16px;
-    row-gap: 2px;
+    grid-template-columns: 250px minmax(0, 1fr);
   }
-  .hero-page[data-shown][data-jobs] {
-    grid-template-areas:
-      "portrait name stats"
-      "portrait title stats"
-      "portrait traits stats"
-      "portrait jobs jobs"
-      "portrait blurb blurb"
-      "portrait lock lock";
-    grid-template-rows: auto auto auto auto auto 1fr;
+  .hero-art {
+    min-height: 196px;
   }
-  .hero-portrait {
+  .hero-bust {
+    left: -10px;
+    width: 224px;
+    height: 224px;
+    bottom: -28px;
+  }
+  .hero-figure {
+    right: -14px;
+    bottom: -8px;
     width: 128px;
     height: 112px;
+  }
+  .hero-info {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+    gap: 4px 18px;
+    padding: 6px 14px;
+  }
+  .hero-info > .hero-name,
+  .hero-info > .hero-title,
+  .hero-info > .hero-blurb {
+    grid-column: 1;
+  }
+  .hero-info > .hero-stats {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-content: center;
     margin: 0;
   }
-  .hero-stats {
-    align-self: center;
-    margin: 0;
+  .hero-info > .hero-jobs,
+  .hero-info > .hero-traits,
+  .hero-info > .hero-lock {
+    grid-column: 1 / -1;
   }
-  .hero-blurb {
-    font-size: 11px;
-    line-height: 1.35;
+  .hero-name {
+    font-size: 22px;
+  }
+  .hero-title,
+  .hero-blurb,
+  .hero-traits,
+  .hero-stats dt,
+  .hero-job-label {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .hero-job {
+    padding: 3px 8px;
+    font-size: 13px;
   }
 }

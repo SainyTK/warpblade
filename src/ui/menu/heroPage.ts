@@ -1,3 +1,4 @@
+import { BUST_PIXELS } from "../../constants/portrait";
 import { chosenJob } from "../../store/jobs";
 import { armoryBonus } from "../../store/meta";
 import { heroUnlock, heroUnlocked, isSkillOpen } from "../../store/unlocks";
@@ -6,6 +7,7 @@ import type { Stats } from "../../types/stats";
 import { jobBlurb, jobTitle } from "../../utils/jobs";
 import { computeStats } from "../../utils/stats";
 import { el } from "../dom";
+import { showPortrait } from "../portrait";
 import { type HeroLock, heroLock } from "./heroLock";
 import { heroPortrait } from "./heroPortrait";
 import { jobRow } from "./jobRow";
@@ -56,43 +58,50 @@ export interface HeroPage {
   jobs: HTMLElement | null;
 }
 
-/**
- * everything the hero screen tells about one hero: portrait, name, title, stats, the job row for a hero with jobs,
- * traits, blurb, and the goal or the price while locked. The portrait, title and blurb follow the chosen job, and `changed` hears of
- * each new choice.
- */
+function heroArt(c: CharacterDef): { root: HTMLElement; wear: (job: string | null) => void } {
+  const root = el("div", "hero-art");
+  const bust = el("img", "hero-bust");
+  bust.alt = "";
+  const figure = el("img", "hero-figure");
+  root.append(bust, figure);
+  return {
+    root,
+    wear(job) {
+      showPortrait(bust, c.id, job, "bust", BUST_PIXELS);
+      figure.src = heroPortrait(c, job);
+      figure.alt = `${c.name}, ${jobTitle(c, job).toLowerCase()}`;
+    },
+  };
+}
+
 export function heroPage(c: CharacterDef, changed: (job: string | null) => void): HeroPage {
   const root = el("section", "hero-page");
   root.style.setProperty("--accent", c.accent);
-  const img = el("img", "hero-portrait");
+  const art = heroArt(c);
+  const info = el("div", "hero-info");
   const title = el("span", "hero-title");
   const blurb = el("p", "hero-blurb");
   const wear = (job: string | null): void => {
-    img.src = heroPortrait(c, job);
-    img.alt = `${c.name}, ${jobTitle(c, job).toLowerCase()}`;
+    art.wear(job);
     title.textContent = jobTitle(c, job);
     blurb.textContent = jobBlurb(c, job);
   };
   wear(chosenJob(c.id));
-  const name = el("strong", "hero-name", c.name);
-  root.append(img, name, title, statBars(c));
+  info.append(el("strong", "hero-name", c.name), title, blurb, statBars(c));
   const row = c.jobs?.length
     ? jobRow(c, (job) => {
         wear(job);
         changed(job);
       })
     : null;
-  if (row) {
-    root.dataset.jobs = "";
-    root.append(row.root);
-  }
-  root.append(traits(c), blurb);
+  if (row) info.append(row.root);
+  info.append(traits(c));
+  root.append(art.root, info);
   const jobs = row?.entry ?? null;
   const def = heroUnlock(c.id);
   if (!def || heroUnlocked(c.id)) return { root, lock: null, jobs };
   root.dataset.locked = "";
-  img.alt = `${c.name}, locked`;
   const lock = heroLock(def);
-  root.append(lock.root);
+  info.append(lock.root);
   return { root, lock, jobs };
 }

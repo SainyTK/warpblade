@@ -77,10 +77,9 @@ function held(build: Build): { skills: HTMLElement[]; arts: HTMLElement[]; eleme
   return { skills, arts, elements };
 }
 
-/** the skills and charms a build holds, in their slots, filled and free */
-export function buildSlots(build: Build): HTMLElement[] {
-  const { skills, arts, elements } = held(build);
-  return [row("skill", skills, skillSlots(progress.level)), row("element", elements, 0), row("art", arts, 0)].filter(
+export function pickSlots(build: Build): HTMLElement[] {
+  const { skills, elements } = held(build);
+  return [row("skill", skills, skillSlots(progress.level)), row("element", elements, 0)].filter(
     (line) => line.childElementCount,
   );
 }

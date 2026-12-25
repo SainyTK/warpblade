@@ -1,4 +1,4 @@
-import { HUD_FACE_PIXELS } from "../../constants/hud";
+import { FACE_PIXELS } from "../../constants/portrait";
 import { isAdventure } from "../../game/adventure";
 import { heroJob } from "../../game/hero/job";
 import { character, progress } from "../../game/state";
@@ -20,7 +20,7 @@ export function updateHeroFace(): void {
   const job = heroJob();
   if (faceChanged(character.id, job)) {
     plate.style.setProperty("--accent", character.accent);
-    showPortrait(face, character.id, job, "face", HUD_FACE_PIXELS);
+    showPortrait(face, character.id, job, "face", FACE_PIXELS);
   }
   if (!levelChanged(progress.level, progress.xp)) return;
   const need = xpToNext(progress.level, !isAdventure());

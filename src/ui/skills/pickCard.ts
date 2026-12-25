@@ -1,39 +1,55 @@
-import { bindLastWords } from "../../utils/bindLastWords";
 import { el } from "../dom";
 import type { CardFace } from "./cardFace";
+import { figureText } from "./figureText";
 import { iconUrl } from "./icons/iconImage";
 import { levelPips } from "./levelPips";
 
-/** one card of a pick, as a button */
+function image(id: string, cls: string): HTMLImageElement {
+  const img = el("img", cls);
+  img.alt = "";
+  img.width = 32;
+  img.height = 32;
+  img.src = iconUrl(id);
+  return img;
+}
+
+function header(face: CardFace): HTMLElement {
+  const bar = el("span", "pick-head");
+  if (face.element) bar.append(image(`el_${face.element}`, "pick-element"));
+  bar.append(el("span", "pick-kind", face.kindLabel));
+  if (face.role) bar.append(el("span", "pick-role", face.role));
+  return bar;
+}
+
+function rankRow(face: CardFace): HTMLElement {
+  const row = el("span", "pick-rank");
+  row.append(el("span", "", face.rank === 1 ? "NEW" : `RANK ${face.rank}`));
+  row.append(levelPips(face.ranks, face.rank - 1, true));
+  row.classList.toggle("new", face.rank === 1);
+  return row;
+}
+
 export function pickCard(face: CardFace, index: number): HTMLButtonElement {
-  const b = el("button", "pick");
-  b.type = "button";
-  b.dataset.index = String(index);
-  b.dataset.branch = face.branch;
-  if (face.kind) b.dataset.kind = face.kind;
-  b.style.setProperty("--delay", `${index * 70}ms`);
-  const icon = el("img", "");
-  icon.alt = "";
-  icon.width = 16;
-  icon.height = 16;
-  icon.src = iconUrl(face.icon);
+  const card = el("button", "pick");
+  card.type = "button";
+  card.dataset.index = String(index);
+  card.dataset.branch = face.branch;
+  if (face.kind) card.dataset.kind = face.kind;
+  card.style.setProperty("--delay", `${index * 40}ms`);
   const frame = el("span", "pick-icon");
-  frame.append(icon);
-  if (face.isNew) frame.append(el("span", "pick-new", "NEW"));
+  frame.append(image(face.icon, ""));
   const body = el("span", "pick-body");
   body.append(el("span", "pick-name", face.name));
-  if (face.line || face.pips) {
-    const meta = el("span", "pick-meta");
-    if (face.line) meta.append(el("span", "pick-kind", face.line));
-    if (face.pips) meta.append(levelPips(face.pips.total, face.pips.had, true));
-    body.append(meta);
+  if (face.ranks) body.append(rankRow(face));
+  if (face.figure) body.append(figureText("pick-figure", face.figure));
+  if (face.text) body.append(figureText("pick-text", face.text));
+  if (face.notes.length) {
+    const notes = el("span", "pick-notes");
+    notes.append(...face.notes.map((note) => el("span", `pick-note pick-${note.tone}`, note.text)));
+    body.append(notes);
   }
-  if (face.lane) body.append(el("span", "pick-lane", face.lane));
-  body.append(el("span", "pick-text", face.text));
-  for (const note of face.notes) body.append(el("span", `pick-note pick-${note.tone}`, bindLastWords(note.text)));
-  const key = el("span", "pick-key", String(index + 1));
+  const key = el("kbd", "pick-key", String(index + 1));
   key.setAttribute("aria-hidden", "true");
-  const path = el("span", "pick-path", face.path);
-  b.append(path, frame, body, key);
-  return b;
+  card.append(header(face), frame, body, key);
+  return card;
 }

@@ -12,7 +12,6 @@ import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
 import { backItem } from "./backItem";
 import { type HeroPage, heroPage } from "./heroPage";
-import { heroPortrait } from "./heroPortrait";
 import { heroTile } from "./heroTile";
 import { focusEntry, onAdjust } from "./menuNav";
 import { showScreen } from "./menuState";
@@ -44,8 +43,7 @@ function act(panel: HTMLElement, c: CharacterDef, page: HeroPage): void {
 export function heroScreen(): MenuView {
   const pages = CHARACTERS.map((c, i) =>
     heroPage(c, (job) => {
-      const face = tiles[i].querySelector<HTMLImageElement>(".hero-face");
-      if (face) face.src = heroPortrait(c, job);
+      tiles[i].wear(job);
       previewCharacter(c, job);
     }),
   );
@@ -64,12 +62,12 @@ export function heroScreen(): MenuView {
   };
   const show = (i: number): void => {
     disarm();
-    tiles[at].removeAttribute("aria-current");
+    tiles[at].root.removeAttribute("aria-current");
     pages[at].root.removeAttribute("data-shown");
     pages[at].jobs?.removeAttribute("data-nav");
     at = i;
     const c = CHARACTERS[i];
-    tiles[i].setAttribute("aria-current", "true");
+    tiles[i].root.setAttribute("aria-current", "true");
     pages[i].root.dataset.shown = "";
     pages[i].jobs?.setAttribute("data-nav", "");
     panel.dataset.hero = c.id;
@@ -88,7 +86,7 @@ export function heroScreen(): MenuView {
   panel.addEventListener("blur", disarm);
   const roster = el("div", "hero-roster");
   roster.setAttribute("aria-label", "Heroes");
-  roster.append(...tiles);
+  roster.append(...tiles.map((tile) => tile.root));
   content.append(roster, panel, backItem());
   show(CHARACTERS.indexOf(character));
   // with a hero still to unlock, the bank takes the place of the keys
