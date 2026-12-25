@@ -18,9 +18,9 @@ const NATIVE = levelRows([
 
 const LEVELS = withDrill(NATIVE, [
   { text: "The lunge deals +40%.", drill: { power: 0.4 } },
+  { text: "New: the lunge sends a Rose Line streak ahead, 1 AD.", drill: { streak: 1 } },
   { text: "New: the lunge pins its foe for 0.6 s.", drill: { pin: 0.6 } },
   { text: "Lunge +40% to +80%.", drill: { power: 0.8 } },
-  { text: "New: the lunge sends a Rose Line streak ahead, 1 AD.", drill: { streak: 1 } },
   { text: "New: the lunge staggers.", drill: { stagger: 0.4 } },
   { text: "Lunge +80% to +150%; streak 2 AD.", drill: { power: 1.5, streak: 2 } },
   { text: "New: a second streak runs a little higher.", drill: { twin: 1 } },

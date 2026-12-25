@@ -19,8 +19,8 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Charged skills +30%.", drill: { damage: 0.3 } },
-  { text: "New: charging is 15% faster.", drill: { rate: 1.15 } },
   { text: "New: a charged skill stores 1x AP in every foe it strikes.", drill: { store: 1 } },
+  { text: "New: charging is 15% faster.", drill: { rate: 1.15 } },
   { text: "Charged skills +30% to +80%.", drill: { damage: 0.8 } },
   { text: "New: charged skills reach 20% farther.", drill: { reach: 0.2 } },
   { text: "Charged skills +80% to +150%.", drill: { damage: 1.5 } },

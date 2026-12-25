@@ -15,9 +15,9 @@ const NATIVE: readonly NativeStep[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "The third slash deals +50%.", drill: { finisher: 0.5 } },
+  { text: "New: the third slash sends a crystal wave forward.", drill: { wave: 1 } },
   { text: "Third slash +50% to +80%.", drill: { finisher: 0.8 } },
   { text: "New: the third slash staggers the foe.", drill: { stagger: 0.4 } },
-  { text: "New: the third slash sends a crystal wave forward.", drill: { wave: 1 } },
   { text: "New: the second slash is a sure critical hit with an extra cut.", drill: { second: 0.4 } },
   { text: "Third slash +80% to +150%; the wave doubles.", drill: { finisher: 1.5, wave: 2 } },
   { text: "New: a second wave follows, a little higher.", drill: { twin: 1 } },

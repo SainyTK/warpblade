@@ -16,8 +16,8 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = onDrill(LEVELS, [
   { text: "One more air dash.", drill: { airDashes: 1 } },
-  { text: "New: an air dash restores the air cuts.", drill: { restore: 1 } },
   { text: "New: a dash ends in a qi ring for 0.6 AD.", drill: { ring: 0.6 } },
+  { text: "New: an air dash restores the air cuts.", drill: { restore: 1 } },
   { text: "Ring 0.6 to 1.2 AD.", drill: { ring: 1.2 } },
   { text: "New: two more air dashes.", drill: { airDashes: 2 } },
   { text: "Ring 2.4 AD.", drill: { ring: 2.4 } },

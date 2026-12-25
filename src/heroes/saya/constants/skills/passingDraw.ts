@@ -19,10 +19,10 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "Warp recharge -15%, damage +30%.", drill: { cooldown: 0.85, damage: 0.3 } },
+  { text: "New: the arrival cuts every foe within 30 px for 1.2x AD.", drill: { sweep: 1.2 } },
   { text: "New: the arrival stores twice as much.", drill: { store: 2 } },
   { text: "New: the arrival restores the air dash and air slash.", drill: { refresh: 1 } },
   { text: "Recharge -25%, damage +80%.", drill: { cooldown: 0.75, damage: 0.8 } },
-  { text: "New: the arrival cuts every foe within 30 px for 1.2x AD.", drill: { sweep: 1.2 } },
   { text: "Recharge -35%, damage +150%.", drill: { cooldown: 0.65, damage: 1.5 } },
   { text: "New: a beat after the arrival, every stored cut releases.", drill: { release: 1 } },
   { text: "Recharge -40%, damage +250%; the sweep doubles.", drill: { cooldown: 0.6, damage: 2.5, sweep: 2.4 } },

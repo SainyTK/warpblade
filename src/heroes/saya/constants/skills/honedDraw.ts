@@ -18,8 +18,8 @@ const LEVELS = levelRows([
 
 const DRILL = drillRows(LEVELS, [
   { text: "The draw cut deals +40% and stores +40%.", drill: { first: 0.4, store: 0.4 } },
-  { text: "New: the draw cut staggers the foe.", drill: { stagger: 0.35 } },
   { text: "New: the draw cut sends an ink cut ahead that stores in each foe.", drill: { wave: 0.8 } },
+  { text: "New: the draw cut staggers the foe.", drill: { stagger: 0.35 } },
   { text: "Draw cut +40% to +80%.", drill: { first: 0.8, store: 0.8 } },
   { text: "New: the draw cut is a sure critical hit.", drill: { crit: 1 } },
   { text: "Draw cut +80% to +150%; the ink cut doubles.", drill: { first: 1.5, store: 1.5, wave: 1.6 } },

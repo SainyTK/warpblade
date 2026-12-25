@@ -1,5 +1,4 @@
 import { game, lights, progress } from "../../../../game/state";
-import { shake } from "../../../../game/world";
 import type { SkillCast } from "../../../../types/drill";
 import type { Enemy } from "../../../../types/enemy";
 import { TIER_EFFECT } from "../../constants/drill/statuses";
@@ -41,6 +40,5 @@ export function releaseWaltz({ tier, x, y, face }: SkillCast, power: number): vo
   if (tier.level === 4) {
     crossingWaves(x, height, face, blow * TIER_EFFECT.waveShare);
     crossingWaves(x, height, -face, blow * TIER_EFFECT.waveShare);
-    shake(0.3, 3);
   }
 }

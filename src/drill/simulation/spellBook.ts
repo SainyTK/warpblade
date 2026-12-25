@@ -4,7 +4,7 @@ import { withBuild } from "../../game/skills/query";
 import { hero } from "../../game/state";
 import { sfx } from "../../services/audio";
 import type { DrillInput, DrillProfile, DrillSpell, Fighter, Recharge, Session, SpellBook } from "../../types/drill";
-import { SPELL_RELEASE_RECOVERY, SPELL_SELECTION_CUE } from "../constants";
+import { SPELL_RELEASE_CUT, SPELL_RELEASE_RECOVERY, SPELL_SELECTION_CUE } from "../constants";
 import { idleRecharge, startRecharge, tickRecharge } from "./recharge";
 import { launchSpell } from "./spellStrike";
 import { infuseSword } from "./swordInfusion";
@@ -39,12 +39,17 @@ export function readySpell(book: SpellBook, spell: DrillSpell): void {
   spellRecharge(book, spell).remaining = 0;
 }
 
-export function tickSpellRelease(h: Fighter, dt: number): void {
-  if (h.spellRelease) {
-    h.spellRelease.life -= dt;
-    if (h.spellRelease.life <= 0) {
-      h.spellRelease = null;
-    }
+const actsNext = (h: Fighter, input: DrillInput): boolean =>
+  input.dir !== 0 || h.dashBuffer > 0 || h.jumpBuffer > 0 || h.attackBuffer > 0;
+
+export function tickSpellRelease(h: Fighter, input: DrillInput, dt: number): void {
+  if (!h.spellRelease) {
+    return;
+  }
+  h.spellRelease.life -= dt;
+  const shown = SPELL_RELEASE_RECOVERY - h.spellRelease.life;
+  if (h.spellRelease.life <= 0 || (shown >= SPELL_RELEASE_CUT && actsNext(h, input))) {
+    h.spellRelease = null;
   }
 }
 

@@ -35,6 +35,7 @@ export const YUN_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: "third",
     damage: 1,
     finisher: false,
+    behind: { reach: 38, share: 0.8 },
     poses: posesOf(STRING_CLIPS.crane, 10, 0.64),
     arc: { cx: 0, cy: -17, sy: 0.26, rot: 0, a0: 3.5, a1: -0.3, W: 9, sweep: 0.04, trail: 0.18 },
   },

@@ -1,15 +1,15 @@
 import type { DrillMotion } from "../../../../types/drill";
 
 export const VESPER_MOTION: Partial<DrillMotion> = {
-  run: 118,
+  run: 126,
   groundAccel: 3500,
-  airAccel: 1560,
+  airAccel: 1800,
   airBrake: 900,
   riseGravity: 880,
-  fallGravity: 1080,
+  fallGravity: 1250,
   rise: 344,
   release: 136,
-  fall: 360,
+  fall: 400,
   dash: 292,
   dashBurst: 46,
   dashJump: 236,

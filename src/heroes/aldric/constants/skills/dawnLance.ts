@@ -17,10 +17,10 @@ const NATIVE = levelRows([
 
 const LEVELS = onDrill(NATIVE, [
   { text: "Dawn Lance strikes 0.6 ability power harder.", drill: { extra: 0.6 } },
+  { text: "New: the lance bursts in a 30 px ring where it strikes.", drill: { burst: 0.6 } },
   { text: "New: the lance burns with light stacks.", drill: { burn: 0.15 } },
   { text: "New: the lance's mark doubles to +30%.", drill: { mark: 0.3 } },
   { text: "Lance 0.6 to 1.2 harder.", drill: { extra: 1.2 } },
-  { text: "New: the lance bursts in a 30 px ring where it strikes.", drill: { burst: 0.6 } },
   { text: "Lance 1.2 to 2 harder.", drill: { extra: 2 } },
   { text: "New: two lances fly.", drill: { twin: 1 } },
   { text: "Lance 2 to 5 harder; the burst twice as hard.", drill: { extra: 5, burst: 1.2 } },

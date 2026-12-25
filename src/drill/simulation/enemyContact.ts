@@ -31,6 +31,7 @@ export function strikeEnemy(
       heavy: heavy || !!force?.heavy || (source === "attacks" && hero.riposte > 0),
       kx: force ? (Math.sign(enemy.x - fromX) || 1) * force.push : undefined,
       stagger: force?.stagger,
+      launch: force?.launch,
       finisher,
       sureCrit: keen,
       look,

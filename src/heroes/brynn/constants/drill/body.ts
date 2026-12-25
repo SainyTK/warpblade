@@ -105,11 +105,11 @@ const PARRY_CONTACT = grip({
 
 export const BRYNN_BODY: Pick<DrillProfile, "motion" | "poses"> = {
   motion: {
-    run: 100,
-    groundAccel: 2500,
+    run: 109,
+    groundAccel: 3000,
     groundBrake: 3000,
     rise: 312,
-    fallGravity: 1330,
+    fallGravity: 1470,
     fall: 410,
     dash: 262,
     dashJump: 206,

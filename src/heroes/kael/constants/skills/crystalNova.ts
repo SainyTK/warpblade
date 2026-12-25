@@ -15,9 +15,9 @@ const NATIVE: readonly NativeStep[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Charged skills deal +30%.", drill: { tier: 0.3 } },
+  { text: "New: a charged skill strikes again 0.4 s later for 30%.", drill: { echo: 0.3 } },
   { text: "New: charged skills draw foes in.", drill: { pull: 80 } },
   { text: "Charging 15% faster.", drill: { charge: 0.15 } },
-  { text: "New: a charged skill strikes again 0.4 s later for 30%.", drill: { echo: 0.3 } },
   { text: "Charged skills +80%; reach +15%.", drill: { tier: 0.8, reach: 0.15 } },
   { text: "Charging 30% faster.", drill: { charge: 0.3 } },
   { text: "Echo 30% to 60%; reach +30%.", drill: { echo: 0.6, reach: 0.3 } },

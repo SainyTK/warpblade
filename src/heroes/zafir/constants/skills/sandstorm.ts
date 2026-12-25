@@ -15,11 +15,11 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Sandstorm tiers deal +30%.", drill: { damage: 1.3 } },
+  { text: "New: the tiers reach 30% farther.", drill: { reach: 1.3 } },
   { text: "New: the tiers charge 25% faster.", drill: { charge: 1.25 } },
   { text: "New: the storm of the high tiers lasts half again as long.", drill: { storm: 0.5 } },
   { text: "Tiers +30% to +70%.", drill: { damage: 1.7 } },
   { text: "New: minions inside the storm cannot see you.", drill: { blind: 1 } },
-  { text: "New: the tiers reach 30% farther.", drill: { reach: 1.3 } },
   { text: "New: every foe a tier strikes bleeds two wounds.", drill: { wounds: 2 } },
   { text: "Tiers +70% to +250%.", drill: { damage: 3.5 } },
 ]);

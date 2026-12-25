@@ -65,7 +65,7 @@ function steer(session: Session, dir: Direction, dt: number): void {
     return;
   }
   if (h.grounded && h.swing) {
-    h.vx = h.face * strikeTravel(session.profile, h.swing, dt);
+    h.vx = h.face * strikeTravel(session, h.swing, dir, dt);
     return;
   }
   if (dir && !h.swing) {

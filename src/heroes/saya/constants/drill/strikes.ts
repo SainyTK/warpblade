@@ -68,6 +68,11 @@ export const SAYA_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 1.3,
     finisher: true,
+    behind: {
+      reach: 36,
+      share: 0.8,
+      arc: { ...INK, cx: 0, cy: -14, sy: 0.12, rot: 0, a0: -0.6, a1: 0.6, W: 11, hold: 0.06, trail: 0.2 },
+    },
     poses: { ready: at(sheathe, 4), load: at(sheathe, 7), cut: CLICK_LUNGE, finish: CLICK_RISE, settle: 0.72 },
     arc: { ...INK, cx: 4, cy: -14, sy: 0.12, rot: 0, a0: -0.6, a1: 0.6, W: 13, hold: 0.06, trail: 0.22 },
   },

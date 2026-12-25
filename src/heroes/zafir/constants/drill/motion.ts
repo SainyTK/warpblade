@@ -1,10 +1,10 @@
 import type { DrillMotion } from "../../../../types/drill";
 
 export const ZAFIR_MOTION: Partial<DrillMotion> = {
-  run: 126,
+  run: 133,
   groundAccel: 4300,
   groundBrake: 4600,
-  airAccel: 1560,
+  airAccel: 1850,
   airBrake: 1180,
   dash: 304,
   dashBurst: 48,

@@ -51,6 +51,11 @@ export const BRYNN_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 2.4,
     finisher: true,
+    behind: {
+      reach: 40,
+      share: 0.7,
+      arc: { cx: 0, cy: -7, sy: 0.22, rot: 0, a0: -2.4, a1: 0.7, W: 11, hold: 0.06, trail: 0.22 },
+    },
     poses: posesOf(BRYNN_STRING_CLIPS.slam, 7, 15, 0.7),
     arc: arcOf(SLASH.slam),
   },

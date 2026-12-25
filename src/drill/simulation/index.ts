@@ -62,6 +62,7 @@ export function createSession(profile: DrillProfile, x: number, y: number): Sess
     elementImpacts: [],
     releasedStrike: null,
     defenseCue: null,
+    fadingCast: null,
   };
 }
 
@@ -94,16 +95,18 @@ export function stepSession(session: Session, input: DrillInput, dt: number): vo
     h.dashBuffer = 0;
     h.attackBuffer = 0;
   } else {
-    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing ? 0 : dt);
-    queueFollowUp(h, input);
+    const locked = h.spellRelease !== null || h.stun > 0 || warpLocksActions(h);
+    h.dashBuffer = buffer(session.motion.buffer, input.dash, h.dashBuffer, h.swing || locked ? 0 : dt);
+    queueFollowUp(session, input);
     if (!warpLocksActions(h)) {
       readSpellBook(session, input);
     }
     readWarp(session, input);
-    h.jumpBuffer = buffer(session.motion.buffer, input.jump, h.jumpBuffer, dt);
-    h.attackBuffer = buffer(session.motion.buffer, input.attack, h.attackBuffer, dt);
+    const jumpWaits = locked || (h.swing !== null && h.grounded);
+    h.jumpBuffer = buffer(session.motion.buffer, input.jump, h.jumpBuffer, jumpWaits ? 0 : dt);
+    h.attackBuffer = buffer(session.motion.buffer, input.attack, h.attackBuffer, locked ? 0 : dt);
   }
-  tickSpellRelease(h, dt);
+  tickSpellRelease(h, input, dt);
   tickSpellStrikes(session, dt);
   tickWarpStrike(session, dt);
   const actionLocked = casting || warpLocksActions(h);

@@ -16,9 +16,9 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "The twin turn deals +12% for each wound on the foe.", drill: { perWound: 0.12 } },
+  { text: "New: the twin turn tears the wounds open, 0.3 each.", drill: { tear: 0.3 } },
   { text: "New: the twin turn opens two more wounds.", drill: { open: 2 } },
   { text: "Per wound +12% to +20%.", drill: { perWound: 0.2 } },
-  { text: "New: the twin turn tears the wounds open, 0.3 each.", drill: { tear: 0.3 } },
   { text: "New: the twin turn staggers the foe.", drill: { stagger: 0.4 } },
   { text: "Per wound +20% to +40%; tear 0.3 to 0.6.", drill: { perWound: 0.4, tear: 0.6 } },
   { text: "New: each torn wound also cuts the foes beside it for half.", drill: { splash: 0.5 } },

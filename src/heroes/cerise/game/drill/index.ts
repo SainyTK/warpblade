@@ -32,7 +32,7 @@ const DUELIST_DRILL: DrillProfile = {
   },
   modifiers: () => ceriseModifiers(NEUTRAL_MODIFIERS),
   hooks: CERISE_DRILL_HOOKS,
-  motion: { run: 118, groundAccel: 3500, dash: 292, dashRecovery: 0.23, rise: 338, fallGravity: 1150, wallKick: 184 },
+  motion: { run: 126, groundAccel: 3500, dash: 292, dashRecovery: 0.23, rise: 338, fallGravity: 1340, wallKick: 184 },
   poses: CERISE_POSES,
   art: "cerise",
   clips: heroClips("cerise"),

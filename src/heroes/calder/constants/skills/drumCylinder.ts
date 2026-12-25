@@ -16,10 +16,10 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = withDrill(LEVELS, [
   { text: "One more air dash.", drill: { airDashes: 1 } },
+  { text: "New: a dash leaves a live round where it began.", drill: { mine: 0.6 } },
   { text: "New: untouchable while dashing.", drill: { inv: 1 } },
   { text: "New: an air dash restores the air cut.", drill: { airCut: 1 } },
   { text: "Two more air dashes.", drill: { airDashes: 2 } },
-  { text: "New: a dash leaves a live round where it began.", drill: { mine: 0.6 } },
   { text: "Round 0.6 to 1.2 AD.", drill: { mine: 1.2 } },
   { text: "Three more air dashes.", drill: { airDashes: 3 } },
   { text: "Round 1.2 to 3 AD.", drill: { mine: 3 } },

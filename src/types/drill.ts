@@ -26,6 +26,13 @@ export interface DrillForce {
   push: number;
   stagger: number;
   heavy: boolean;
+  launch?: number;
+}
+
+export interface DrillStrikeBehind {
+  reach: number;
+  share: number;
+  arc?: Omit<SlashShape, "R">;
 }
 
 export interface DrillStrike {
@@ -38,6 +45,7 @@ export interface DrillStrike {
   damage: number;
   finisher: boolean;
   force?: DrillForce;
+  behind?: DrillStrikeBehind;
   poses?: DrillStrikePoses;
   arc: Omit<SlashShape, "R">;
 }
@@ -221,6 +229,7 @@ export interface Swing {
   keen: boolean;
   keenNext: boolean;
   followUp: FollowUp | null;
+  carry: number;
 }
 
 export interface SpellRelease {
@@ -344,4 +353,5 @@ export interface Session {
   elementImpacts: ElementImpact[];
   releasedStrike: ReleasedStrike | null;
   defenseCue: DefenseCue | null;
+  fadingCast: SkillCast | null;
 }

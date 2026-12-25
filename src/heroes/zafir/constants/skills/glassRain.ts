@@ -15,8 +15,8 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "Glass Rain blinds 1 s longer.", drill: { blind: 1 } },
-  { text: "New: Glass Rain cuts 0.6 harder.", drill: { power: 0.6 } },
   { text: "New: two shards fall on the foes nearest the target.", drill: { shards: 2 } },
+  { text: "New: Glass Rain cuts 0.6 harder.", drill: { power: 0.6 } },
   { text: "Glass Rain cut 0.6 to 1.2.", drill: { power: 1.2 } },
   { text: "New: spell cooldowns 20% shorter.", drill: { preparation: 0.8 } },
   { text: "Glass Rain cut 1.2 to 2.4; four shards.", drill: { power: 2.4, shards: 4 } },

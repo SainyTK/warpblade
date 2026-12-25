@@ -3,9 +3,17 @@ import { deny } from "../../game/hero/deny";
 import { emitSkillEvent } from "../../game/skills/events";
 import { withBuild } from "../../game/skills/query";
 import { game, hero } from "../../game/state";
+import { hitStop, shake } from "../../game/world";
 import { sfx } from "../../services/audio";
 import type { DrillInput, DrillProfile, DrillTier, Fighter, Session, SkillCast } from "../../types/drill";
-import { CHARGE_PRICE, CHARGE_REFUSED_CUE_LIFT } from "../constants";
+import {
+  CHARGE_PRICE,
+  CHARGE_REFUSED_CUE_LIFT,
+  SKILL_CUT,
+  SKILL_CUT_SHELTER,
+  TIER_FORCE,
+  TIER_IMPACT,
+} from "../constants";
 import { sparkRamp } from "../sparkRamp";
 import { strikeEnemy } from "./enemyContact";
 import { startRecharge } from "./recharge";
@@ -53,19 +61,40 @@ function releaseSkill(session: Session, cast: SkillCast): void {
   sfx.ultimate(tier.level);
   emitSkillEvent({ type: "ultimate", level: tier.level });
   const look = { sparks: sparkRamp(tier.color), heavy: true };
-  for (const enemy of game.enemies) {
+  const force = TIER_FORCE[tier.level];
+  let landed = false;
+  for (const enemy of [...game.enemies]) {
     const delta = enemy.x - x;
     const reach = tier.around ? Math.abs(delta) : delta * face;
     if (reach < -5 || reach > tier.reach * tierReach || Math.abs(enemy.y - y) > tier.height) {
       continue;
     }
-    strikeEnemy(session.profile, enemy, tier.damage * tierDamage, x, "ultimate", true, false, false, look);
+    if (strikeEnemy(session.profile, enemy, tier.damage * tierDamage, x, "ultimate", true, false, false, look, force)) {
+      landed = true;
+    }
+  }
+  if (landed) {
+    const { stop, shake: jolt } = TIER_IMPACT[tier.level];
+    hitStop(stop);
+    shake(jolt[0], jolt[1]);
   }
   session.profile.hooks?.released?.(cast);
 }
 
+function fadeCast(session: Session, dt: number): void {
+  const cast = session.fadingCast;
+  if (!cast) {
+    return;
+  }
+  cast.age += dt;
+  if (cast.age >= cast.tier.duration) {
+    session.fadingCast = null;
+  }
+}
+
 export function tickSkill(session: Session, input: DrillInput, dt: number): void {
   const h = session.fighter;
+  fadeCast(session, dt);
   const cast = h.skillCast;
   if (cast) {
     const before = cast.age;
@@ -77,8 +106,10 @@ export function tickSkill(session: Session, input: DrillInput, dt: number): void
         releaseSkill(session, cast);
       }
     }
-    if (cast.age >= cast.tier.duration) {
+    if (cast.age >= cast.tier.intro + SKILL_CUT) {
       h.skillCast = null;
+      session.fadingCast = cast;
+      hero.inv = Math.max(hero.inv, SKILL_CUT_SHELTER);
     }
     return;
   }
@@ -111,6 +142,7 @@ export function tickSkill(session: Session, input: DrillInput, dt: number): void
   hero.mp -= tierMp(tier);
   startRecharge(h.chargeRecharge, withBuild("cooldown", tierCooldown(tier)));
   h.skillCast = { tier, age: 0, x: h.x, y: h.y, face: h.face };
+  session.fadingCast = null;
   h.vx = 0;
   h.dashTime = 0;
   h.airDashActive = false;

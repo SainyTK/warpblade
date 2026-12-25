@@ -19,10 +19,10 @@ const LEVELS = levelRows([
 
 const DRILL_LEVELS = onDrill(LEVELS, [
   { text: "Sword Stream cuts for +0.5 AP more.", drill: { bonus: 0.5 } },
+  { text: "New: casting Stream sends 3 more swords at three heights for 0.6 AP.", drill: { fan: 3, swordPower: 0.6 } },
   { text: "New: the Stream's cut also strikes foes just behind its target.", drill: { pierce: 1 } },
   { text: "New: the Stream knocks foes back.", drill: { knock: 1 } },
   { text: "Stream bonus 1.2 AP.", drill: { bonus: 1.2 } },
-  { text: "New: casting Stream sends 3 more swords at three heights for 0.6 AP.", drill: { fan: 3, swordPower: 0.6 } },
   { text: "Stream bonus 2.2 AP; swords 1.2 AP.", drill: { bonus: 2.2, swordPower: 1.2 } },
   { text: "New: spell cooldowns -25%.", drill: { preparation: 0.75 } },
   { text: "Stream bonus 4.5 AP; swords 2.4 AP.", drill: { bonus: 4.5, swordPower: 2.4 } },

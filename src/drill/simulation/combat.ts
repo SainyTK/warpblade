@@ -2,11 +2,21 @@ import { cue } from "../../game/cue";
 import { emitSkillEvent } from "../../game/skills/events";
 import { game } from "../../game/state";
 import { sfx } from "../../services/audio";
-import type { Direction, DrillProfile, DrillStrikeId, Session, Swing } from "../../types/drill";
+import type { Direction, DrillProfile, DrillStrikeId, Fighter, Session, Swing } from "../../types/drill";
 import { smooth } from "../../utils/math";
-import { KEEN_WINDOW, PARRY_STRIKE_LOAD, TARGET_RADIUS } from "../constants";
+import {
+  AIR_HIT_LIFT,
+  AIR_SLASHES,
+  DASH_CARRY,
+  KEEN_WINDOW,
+  PARRY_STRIKE_LOAD,
+  STRIKE_CHAIN,
+  STRIKE_LEAN,
+  STRIKE_RESTART,
+  TARGET_RADIUS,
+} from "../constants";
 import { executeFollowUp } from "./followUp";
-import { swingTouches } from "./swingArea";
+import { SWING_BODY, swingTouches } from "./swingArea";
 import { hitWithSword, spendSwordBonuses } from "./swordInfusion";
 
 const CANCEL_AFTER_HIT = 0.033;
@@ -16,11 +26,30 @@ export function canInterrupt(profile: DrillProfile, swing: Swing | null): boolea
   return !swing || swing.age >= profile.strikes[swing.kind].hit + CANCEL_AFTER_HIT;
 }
 
-export function strikeTravel(profile: DrillProfile, { kind, age }: Swing, dt: number): number {
-  const { hit, step } = profile.strikes[kind];
-  const distance = (t: number): number => smooth(hit * 0.48, hit + 0.055, t) * step;
-  return (distance(age + dt) - distance(age)) / dt;
+function pathClear(h: Fighter): boolean {
+  return !game.enemies.some((foe) => {
+    const ahead = (foe.x - h.x) * h.face;
+    return foe.hp > 0 && ahead >= 0 && ahead <= STRIKE_LEAN.clearance && Math.abs(foe.y - h.y) <= SWING_BODY;
+  });
 }
+
+function strikeStep({ profile, fighter: h }: Session, { kind, carry }: Swing, dir: Direction): number {
+  const { step } = profile.strikes[kind];
+  if (dir === -h.face) {
+    return 0;
+  }
+  const lean = dir === h.face ? STRIKE_LEAN.push : 0;
+  return lean + carry > 0 && pathClear(h) ? step + lean + carry : step;
+}
+
+export function strikeTravel(session: Session, swing: Swing, dir: Direction, dt: number): number {
+  const { hit } = session.profile.strikes[swing.kind];
+  const progress = (t: number): number => smooth(hit * 0.48, hit + 0.055, t);
+  return ((progress(swing.age + dt) - progress(swing.age)) * strikeStep(session, swing, dir)) / dt;
+}
+
+const airSlashesLeft = ({ fighter, modifiers }: Session): boolean =>
+  fighter.airSlashes < AIR_SLASHES + modifiers.airSlashes;
 
 function impact(session: Session, swing: Swing): void {
   const { kind, keen } = swing;
@@ -33,12 +62,19 @@ function impact(session: Session, swing: Swing): void {
   let landed = false;
   const near = h.x - h.face * TARGET_RADIUS;
   const far = h.x + h.face * (reach + TARGET_RADIUS);
-  for (const enemy of game.enemies) {
-    if (swingTouches(enemy, near, far, h.y, strike.height)) {
-      if (hitWithSword(session, enemy, h.face, damage, strike.finisher, keen, heavy, strike.force)) {
-        landed = true;
-      }
+  const back = strike.behind ? h.x - h.face * (strike.behind.reach * modifiers.strikeReach + TARGET_RADIUS) : near;
+  for (const enemy of [...game.enemies]) {
+    const ahead = swingTouches(enemy, near, far, h.y, strike.height);
+    if (!ahead && !swingTouches(enemy, near, back, h.y, strike.height)) {
+      continue;
     }
+    const dealt = ahead ? damage : damage * (strike.behind?.share ?? 0);
+    if (dealt > 0 && hitWithSword(session, enemy, h.face, dealt, strike.finisher, keen, heavy, strike.force)) {
+      landed = true;
+    }
+  }
+  if (landed && !h.grounded) {
+    h.vy = Math.min(h.vy, -AIR_HIT_LIFT);
   }
   const element = h.swordInfusion?.spell ?? null;
   session.releasedStrike = { x: h.x, y: h.y, face: h.face, kind, element, landed };
@@ -50,12 +86,14 @@ function impact(session: Session, swing: Swing): void {
   }
 }
 
-function beginSwing(session: Session, groundStrike: DrillStrikeId, keen = false): void {
+function beginSwing(session: Session, groundStrike: DrillStrikeId, dir: Direction, keen = false): void {
   const h = session.fighter;
-  if (!h.grounded && h.airSlashes > session.modifiers.airSlashes) {
+  if (!h.grounded && !airSlashesLeft(session)) {
     h.swing = null;
     return;
   }
+  const carry = h.dashTime > 0 && h.grounded ? DASH_CARRY : 0;
+  h.face = dir || h.face;
   h.dashTime = 0;
   h.airDashActive = false;
   h.parryAge = null;
@@ -77,6 +115,7 @@ function beginSwing(session: Session, groundStrike: DrillStrikeId, keen = false)
     keen: keen && h.grounded,
     keenNext: false,
     followUp: null,
+    carry,
   };
   if (h.swing.keen) {
     sfx.chime(2);
@@ -86,12 +125,13 @@ function beginSwing(session: Session, groundStrike: DrillStrikeId, keen = false)
 
 export function fight(session: Session, dir: Direction, dt: number): void {
   const { fighter: h, profile } = session;
-  if (!h.grounded && h.airSlashes > session.modifiers.airSlashes) {
+  if (!h.grounded && !airSlashesLeft(session)) {
     h.attackBuffer = 0;
   }
   if (h.swing) {
     const swing = h.swing;
     const strike = profile.strikes[swing.kind];
+    const next = strike.next ?? (h.grounded && swing.kind !== "air" ? "first" : null);
     const before = swing.age;
     swing.age += dt;
     if (before < strike.hit && swing.age >= strike.hit) {
@@ -100,15 +140,15 @@ export function fight(session: Session, dir: Direction, dt: number): void {
     if (swing.followUp && canInterrupt(profile, swing) && executeFollowUp(session, swing.followUp, dir)) {
       return;
     }
-    if (h.attackBuffer > 0 && strike.next && !swing.chain && swing.age >= strike.hit * 0.65) {
+    if (h.attackBuffer > 0 && next && !swing.chain && swing.age >= strike.hit * 0.65) {
       const pressedAt = swing.age - (session.motion.buffer - h.attackBuffer);
       swing.chain = true;
       swing.keenNext = swing.landed && pressedAt >= strike.hit && pressedAt <= strike.hit + KEEN_WINDOW;
       h.attackBuffer = 0;
     }
-    if (strike.next && swing.chain && swing.age >= strike.duration * 0.71) {
+    if (next && swing.chain && swing.age >= strike.duration * (strike.next ? STRIKE_CHAIN : STRIKE_RESTART)) {
       h.dashBuffer = 0;
-      beginSwing(session, strike.next, swing.keenNext);
+      beginSwing(session, next, dir, swing.keenNext);
     } else if (swing.age >= strike.duration) {
       h.swing = null;
     }
@@ -117,15 +157,15 @@ export function fight(session: Session, dir: Direction, dt: number): void {
   if (h.attackBuffer > 0 && h.dashTime <= session.motion.dashTime - DASH_ATTACK_DELAY) {
     h.attackBuffer = 0;
     if (h.parryAge !== null && profile.parryStrike) {
-      riposte(session, profile.parryStrike);
+      riposte(session, profile.parryStrike, dir);
     } else {
-      beginSwing(session, "first");
+      beginSwing(session, "first", dir);
     }
   }
 }
 
-function riposte(session: Session, strike: DrillStrikeId): void {
-  beginSwing(session, strike, true);
+function riposte(session: Session, strike: DrillStrikeId, dir: Direction): void {
+  beginSwing(session, strike, dir, true);
   const swing = session.fighter.swing;
   if (swing) {
     swing.age = Math.max(0, session.profile.strikes[swing.kind].hit - PARRY_STRIKE_LOAD);

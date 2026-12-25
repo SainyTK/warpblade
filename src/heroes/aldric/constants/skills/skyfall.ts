@@ -16,11 +16,11 @@ const NATIVE = levelRows([
 
 const LEVELS = onDrill(NATIVE, [
   { text: "One more air slash.", drill: { airSlashes: 1 } },
-  { text: "New: a wall kick strikes foes near the wall, 0.6 attack.", drill: { kick: 0.6 } },
   {
     text: "New: landing after a Sky cut slams the shield in a 30 px ring, 0.8 attack.",
     drill: { slam: 0.8, radius: 30 },
   },
+  { text: "New: a wall kick strikes foes near the wall, 0.6 attack.", drill: { kick: 0.6 } },
   { text: "Slam 0.8 to 1.4.", drill: { slam: 1.4 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "Slam 1.4 to 2.2, 40 px.", drill: { slam: 2.2, radius: 40 } },

@@ -16,9 +16,9 @@ const NATIVE: readonly NativeStep[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "+10 HP; you cannot be touched while dashing.", drill: { inv: 0.18 } },
+  { text: "New: a dash leaves a dusk shade that cuts for 0.6 AD.", drill: { shade: 0.6 } },
   { text: "New: one more air dash.", drill: { airDashes: 1 } },
   { text: "+20 HP and 10% faster; New: an air dash restores the air cuts.", drill: { refresh: 1 } },
-  { text: "New: a dash leaves a dusk shade that cuts for 0.6 AD.", drill: { shade: 0.6 } },
   { text: "+30 HP and +20 stamina; shade 1.1 AD.", drill: { shade: 1.1 } },
   { text: "Shade 1.8 AD.", drill: { shade: 1.8 } },
   { text: "New: two more air dashes.", drill: { airDashes: 2 } },

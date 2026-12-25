@@ -20,8 +20,8 @@ const NATIVE = levelRows([
 
 const LEVELS = onDrill(NATIVE, [
   { text: "Mending Light heals 1% more HP for each foe it strikes.", drill: { heal: 0.01 } },
-  { text: "New: the light pushes foes away.", drill: { knock: 110 } },
   { text: "New: it leaves burning dawn light for 2 s.", drill: { ground: 0.25, time: 2 } },
+  { text: "New: the light pushes foes away.", drill: { knock: 110 } },
   { text: "New: its blast strikes 0.8 ability power harder.", drill: { extra: 0.8 } },
   { text: "Heals 2.5% more per foe.", drill: { heal: 0.025 } },
   { text: "Blast 0.8 to 1.8 harder.", drill: { extra: 1.8 } },

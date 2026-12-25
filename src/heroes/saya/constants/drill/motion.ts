@@ -1,9 +1,9 @@
 import type { DrillMotion } from "../../../../types/drill";
 
 export const SAYA_MOTION: Partial<DrillMotion> = {
-  run: 118,
+  run: 126,
   groundAccel: 3600,
-  airAccel: 1500,
+  airAccel: 1800,
   rise: 338,
   riseGravity: 920,
   dash: 300,

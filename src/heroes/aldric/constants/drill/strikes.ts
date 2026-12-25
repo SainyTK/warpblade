@@ -50,6 +50,11 @@ export const ALDRIC_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 2.1,
     finisher: true,
+    behind: {
+      reach: 36,
+      share: 0.8,
+      arc: { cx: 0, cy: -7, sy: 0.22, rot: 0, a0: -2.4, a1: 0.7, W: 10, hold: 0.06, trail: 0.22, ramp: DAWN_RAMP },
+    },
     poses: posesOf(STRING_CLIPS.crestBreaker, 12, 0.72, 3),
     arc: { cx: 4, cy: -24, sy: 0.72, rot: 0.15, a0: -3.1, a1: 1.05, W: 15, hold: 0.06, ramp: DAWN_RAMP },
   },

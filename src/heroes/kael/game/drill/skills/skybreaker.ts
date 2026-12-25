@@ -8,6 +8,7 @@ import type { KaelDrillSkill } from "../../../types/drillSkill";
 import { foesNear, skillStrike } from "../strike";
 
 const ID = "k_skyward";
+const LAUNCH = -250;
 
 export const SKYBREAKER_DRILL: KaelDrillSkill = {
   id: ID,
@@ -20,7 +21,7 @@ export const SKYBREAKER_DRILL: KaelDrillSkill = {
     const h = drillFighter();
     const strike = h?.swing?.kind;
     if (strike === "third") {
-      skillStrike(foe, values.lift, ID, { launch: values.launch });
+      skillStrike(foe, values.lift, ID, { launch: values.launch ? LAUNCH : undefined });
       const floor = surfaceBelow(foe.x, foe.y - 2);
       skillFx(ID, "pillar", { x: foe.x, y: floor, reach: 34 }, { damage: progress.stats.ad * values.lift });
     }

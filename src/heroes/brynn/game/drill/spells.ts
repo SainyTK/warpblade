@@ -1,3 +1,4 @@
+import { launchEnemy } from "../../../../game/enemies/airborne";
 import { ignite } from "../../../../game/enemies/burn";
 import { addStacks } from "../../../../game/enemies/skillStatus";
 import { staggerFoe } from "../../../../game/enemies/stagger";
@@ -7,7 +8,7 @@ import type { Enemy } from "../../../../types/enemy";
 
 const BLEED = { stacks: 1, max: 4, damage: 0.12, every: 0.5, duration: 3 };
 const QUAKE_STAGGER = 0.55;
-const QUAKE_LIFT = -120;
+const QUAKE_LIFT = -170;
 const EMBER_BURN = 2.2;
 
 function bleed(foe: Enemy): void {
@@ -16,7 +17,7 @@ function bleed(foe: Enemy): void {
 
 function shake(foe: Enemy): void {
   staggerFoe(foe, QUAKE_STAGGER);
-  foe.vy = Math.min(foe.vy, QUAKE_LIFT);
+  launchEnemy(foe, QUAKE_LIFT);
 }
 
 function brand(foe: Enemy): void {

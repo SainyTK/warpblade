@@ -18,12 +18,12 @@ const LEVELS = drillLevels(
   ],
   [
     { text: "Charged skills +30%.", drill: { tier: 0.3 } },
+    { text: "New: an echo strike 0.4 s later at 40%.", drill: { echo: 0.4 } },
     { text: "New: J charges 15% faster.", drill: { charge: 0.15 } },
     { text: "New: each release pulls foes toward her.", drill: { pull: 120 } },
     { text: "Charged skills +30% to +70%.", drill: { tier: 0.7 } },
     { text: "New: charged skills reach 20% farther.", drill: { reach: 0.2 } },
     { text: "Charged skills +70% to +130%.", drill: { tier: 1.3 } },
-    { text: "New: an echo strike 0.4 s later at 40%.", drill: { echo: 0.4 } },
     { text: "Charged skills +130% to +250%.", drill: { tier: 2.5 } },
   ],
 );

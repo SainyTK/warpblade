@@ -13,7 +13,7 @@ Numbers here are starting values; balance changes them in the constants files an
 ## Words
 
 - **Skill**: one of a hero's 20 skills. Levels 1 to 8, taken in 3 ranks, then one evolution.
-- **Rank**: one skill card's step. Rank 1 is level 1, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS` in `src/constants/growth.ts`).
+- **Rank**: one skill card's step. Rank 1 is level 2, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS` in `src/constants/growth.ts`), so a new skill opens with its idea and its first visible effect.
 - **Role**: what a skill answers in a crystal defense (`SkillDef.roles`). Every skill has one or two, the main one first:
   - Crowd: packs of minions.
   - Boss: one big foe, or armored foes.
@@ -72,7 +72,7 @@ The rest are the designer's choice.
 - Level 1 to level 8 must feel almost completely different.
   At least four of a skill's seven level ups add a new property (another projectile, pierce, a status, a new shape, a second trigger, a follow-up hit); the others are large number steps.
 - The card says what the next level changes in one short line.
-  A rank card shows the lines of every level the rank passes: rank 2 shows levels 2 to 4 and rank 3 levels 5 to 8.
+  A rank card shows the lines of every level the rank passes: rank 1 shows levels 1 and 2, rank 2 levels 3 and 4, and rank 3 levels 5 to 8.
 - Level 8 is about 6 to 12 times level 1 on its intended target; `dot` and `summon` skills may go up to 25 times.
 - Ultimates are budgeted per cast against the base special, not per second: level 8 about 6 times the special, evolved about 15 times.
 - A skill's `values` may name the stat it scales with (attack damage or ability power), for example `power` as a multiple of `progress.stats.ad` or `spellPower` of `progress.stats.ap`.
@@ -148,7 +148,8 @@ The base kit is the drill with no skill: every spell of the set is known from th
 ### Levels and evolutions
 
 - Level 1 gives the skill's one idea on its mechanic.
-- Levels 2, 3, 5 and 7 each add a new property: a status (stagger, chill, freeze, burn, shock), a second trigger, another hit, or more of a count the engine owns (air slashes, air dashes, infusion hits).
+- Level 2 adds the skill's most visible property, since the first card opens it at level 2: a hit, a wave, a ring or a second strike a player sees at once.
+- Levels 3, 5 and 7 each add another property: a status (stagger, chill, freeze, burn, shock), a second trigger, another hit, or more of a count the engine owns (air slashes, air dashes, infusion hits).
 - Levels 4, 6 and 8 are number steps; level 8 is about 6 to 10 times level 1 on its intended target.
 - An evolution keeps the skill's mechanic and adds one strong new behaviour: a follow-up hit, a wider reach, a timer that makes every press count as the strong one, or a free recharge.
 - Partners stay inside the hero and pair a mechanic with a neighbour (a slash skill with another slash or movement skill, a spell with a summon or a damage over time skill).

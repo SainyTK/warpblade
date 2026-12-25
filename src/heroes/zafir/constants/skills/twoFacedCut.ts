@@ -15,8 +15,8 @@ const NATIVE: readonly Numbers[] = [
 
 const LEVELS = drillLevels(NATIVE, [
   { text: "The rising turn deals +35%; cuts behind you deal +20%.", drill: { second: 0.35 } },
-  { text: "Cuts behind you +20% to +35%." },
   { text: "New: a cut behind you opens an extra wound.", drill: { wounds: 1 } },
+  { text: "Cuts behind you +20% to +35%." },
   { text: "Rising turn +35% to +70%.", drill: { second: 0.7 } },
   { text: "New: the rising turn staggers; cuts behind +35% to +55%.", drill: { stagger: 0.4 } },
   { text: "Rising turn +70% to +150%.", drill: { second: 1.5 } },

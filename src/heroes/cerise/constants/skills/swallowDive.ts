@@ -18,8 +18,8 @@ const NATIVE = levelRows([
 
 const LEVELS = withDrill(NATIVE, [
   { text: "One more air thrust a jump.", drill: { airSlashes: 1, stomp: 0 } },
-  { text: "New: the wall kick cuts foes beside you for 1.2 AD.", drill: { kick: 1.2 } },
   { text: "New: landing after an air thrust stomps both sides for 1.2 AD.", drill: { stomp: 1.2 } },
+  { text: "New: the wall kick cuts foes beside you for 1.2 AD.", drill: { kick: 1.2 } },
   { text: "One more air dash.", drill: { airDashes: 1 } },
   { text: "Stomp 1.2 to 2.5 AD.", drill: { stomp: 2.5 } },
   { text: "New: the stomp pins for 0.6 s.", drill: { pin: 0.6 } },

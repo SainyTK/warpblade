@@ -161,11 +161,11 @@ export const ALDRIC_POSES: Partial<DrillPoses> = {
 };
 
 export const ALDRIC_MOTION: Readonly<Partial<DrillMotion>> = {
-  run: 100,
+  run: 109,
   rise: 318,
   dash: 262,
   dashJump: 205,
   wallKick: 168,
-  fallGravity: 1260,
+  fallGravity: 1420,
   landing: 1.25,
 };

@@ -2,7 +2,7 @@ import { frame } from "../../../../constants/hero";
 import type { DrillStrike, DrillStrikeId, DrillStrikePoses } from "../../../../types/drill";
 import type { ActionClip } from "../../../../types/pose";
 import { sampleKeys } from "../../../../utils/sampleKeys";
-import { DUSK_RAMP } from "../../look/colors";
+import { DUSK_RAMP, NIGHT_RAMP } from "../../look/colors";
 import { AIR_CLIPS } from "../clips/air";
 import { STRING_CLIPS } from "../clips/string";
 
@@ -55,6 +55,11 @@ export const VESPER_STRIKES: Readonly<Record<DrillStrikeId, DrillStrike>> = {
     next: null,
     damage: 1.7,
     finisher: true,
+    behind: {
+      reach: 32,
+      share: 0.8,
+      arc: { cx: 2, cy: -18, sy: 0.9, rot: -1.2, a0: 2.5, a1: -1.25, W: 11, hold: 0.05, trail: 0.2, ramp: NIGHT_RAMP },
+    },
     poses: posesOf(STRING_CLIPS.moonrise, { load: 3, cut: 8, finish: 10, settle: 0.72 }),
     arc: { cx: 2, cy: -18, sy: 0.92, rot: -1.2, a0: 2.5, a1: -1.25, W: 14, hold: 0.06, trail: 0.2, ramp: DUSK_RAMP },
   },

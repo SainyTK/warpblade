@@ -18,10 +18,10 @@ const NATIVE = levelRows([
 
 const LEVELS = withDrill(NATIVE, [
   { text: "Charged skills +30%.", drill: { tier: 0.3 } },
+  { text: "New: an echo streak follows each charged skill at 30%.", drill: { echo: 0.3 } },
   { text: "New: charged skills set the Rose mark on every foe in reach.", drill: { mark: 1 } },
   { text: "Charge 25% faster.", drill: { charge: 0.25 } },
   { text: "Charged skills +30% to +80%.", drill: { tier: 0.8 } },
-  { text: "New: an echo streak follows each charged skill at 30%.", drill: { echo: 0.3 } },
   { text: "New: charged skills draw foes 30 px in; reach +20%.", drill: { pull: 30, reach: 0.2 } },
   { text: "Charged skills +80% to +150%.", drill: { tier: 1.5 } },
   { text: "Charged skills +150% to +250%; echo 60%.", drill: { tier: 2.5, echo: 0.6 } },
