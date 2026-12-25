@@ -73,6 +73,13 @@ export function breakFoe(e: Enemy, amount: number, stagger = 0): boolean {
   return false;
 }
 
+export function spendBroken(e: Enemy): void {
+  if (isBroken(e)) {
+    Object.assign(e.duel, { broken: 0, breakLeft: e.duel.breakMax, mending: 0 });
+    e.stun = 0;
+  }
+}
+
 export function mendFoe(e: Enemy, dt: number): void {
   const duel = e.duel;
   if (duel.broken > 0) {

@@ -10,7 +10,7 @@ export const EXPECTED_HERO_DAMAGE: readonly (readonly [level: number, times: num
 
 export const HERO_DPS_AT_LEVEL_1 = 30;
 
-export const TIME_TO_KILL = { elite: 20, mini: 42, boss: 65 } as const;
+export const TIME_TO_KILL = { elite: 20, mini: 100, boss: 140 } as const;
 
 export const FOE_HIT = 9;
 

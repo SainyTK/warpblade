@@ -33,6 +33,7 @@ export interface PlayReport {
   crystal: number;
   bestRank: number;
   counts: Record<string, number>;
+  fights: { rank: string; seconds: number }[];
   moves: Record<string, number>;
   every: { at: number; hp: number; level: number; kills: number; foes: number; crystal: number }[];
 }
@@ -131,6 +132,8 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   const { pad, age } = makePad(game);
   const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0 };
   const attacksSeen = new WeakMap<object, number>();
+  const bigSince = new Map<object, { rank: string; from: number }>();
+  const fights: { rank: string; seconds: number }[] = [];
   const moves: Record<string, number> = {};
   const every: PlayReport["every"] = [];
   const words = new WeakSet<object>();
@@ -156,6 +159,17 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     ).length;
     counts.crowded += telling >= CROWDED ? 1 / STEPS_PER_SECOND : 0;
     counts.down += state.hero.state === "dead" ? 1 / STEPS_PER_SECOND : 0;
+    for (const foe of state.game.enemies) {
+      if (foe.rank !== "minion" && foe.title && !bigSince.has(foe)) {
+        bigSince.set(foe, { rank: foe.rank, from: state.game.t });
+      }
+    }
+    for (const [foe, since] of bigSince) {
+      if ((foe as { hp: number }).hp <= 0) {
+        fights.push({ rank: since.rank, seconds: Math.round(state.game.t - since.from) });
+        bigSince.delete(foe);
+      }
+    }
     for (const foe of state.game.enemies) {
       const before = attacksSeen.get(foe) ?? foe.duel.attacks;
       attacksSeen.set(foe, foe.duel.attacks);
@@ -212,6 +226,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     crystal: Math.round((watch?.share ?? 0) * 100) / 100,
     bestRank: Math.round(bestRank * 10) / 10,
     counts,
+    fights,
     moves,
     every,
   };
