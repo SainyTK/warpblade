@@ -2,7 +2,7 @@ import { FORMATION as F } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { clamp } from "../../utils/math";
 import { isRiftGate } from "../../utils/riftGate";
-import { bigFoeStands, clampStageX, crystalAlone, isAdventure, stageAreaShare } from "../adventure";
+import { bigFoeStands, clampStageX, crystalAlone, isAdventure, stageAreaShare, stageRunId } from "../adventure";
 import { heroSlot } from "../coopHooks";
 import { besiegingFoe } from "../foeTarget";
 import { game, hero, rng } from "../state";
@@ -25,6 +25,14 @@ interface Post {
 const posts = new WeakMap<Enemy, Post>();
 const grantAt = new Map<Target, number>();
 let beatAt = 0;
+let formedFor: number | null = null;
+
+function freshRun(): void {
+  if (stageRunId() === formedFor) return;
+  formedFor = stageRunId();
+  grantAt.clear();
+  beatAt = 0;
+}
 
 const inRanks = (e: Enemy): boolean => e.rank === "minion" && !isRiftGate(e);
 
@@ -153,6 +161,7 @@ function grantTurn(target: Target, foes: Enemy[]): void {
 }
 
 export function updateFormation(dt: number): void {
+  freshRun();
   const ranks = game.enemies.filter(inRanks);
   for (const e of ranks) ageTurn(e, postOf(e), dt);
   if (game.t < beatAt && beatAt - game.t <= F.beat) return;

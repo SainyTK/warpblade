@@ -27,7 +27,7 @@ const inRange = (e: Enemy): boolean => heroStands() && gapTo(e) <= huntRange(e);
 
 const provoked = (e: Enemy): number => provokedUntil.get(e) ?? 0;
 
-let chosenAt = Number.NaN;
+let chosenAt = "";
 let chosen = new Set<Enemy>();
 
 function claimOrder(a: Enemy, b: Enemy): number {
@@ -36,8 +36,9 @@ function claimOrder(a: Enemy, b: Enemy): number {
 }
 
 function chooseHunters(): Set<Enemy> {
-  if (chosenAt === game.t) return chosen;
-  chosenAt = game.t;
+  const now = `${defense?.id}:${game.t}`;
+  if (chosenAt === now) return chosen;
+  chosenAt = now;
   const minions = game.enemies.filter((e) => e.hp > 0 && e.rank === "minion" && !isRiftGate(e) && inRange(e));
   const angry = minions.filter((e) => provoked(e) > game.t);
   const rest = minions.filter((e) => provoked(e) <= game.t).sort(claimOrder);
