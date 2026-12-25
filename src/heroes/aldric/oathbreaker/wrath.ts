@@ -66,6 +66,6 @@ export const wrathGauge = (): GaugeView => {
     value: state.wrath,
     max: WRATH.full,
     lit: state.verdict > 0 || state.wrath >= WRATH.mark,
-    mark: WRATH.mark,
+    marks: [WRATH.mark],
   };
 };

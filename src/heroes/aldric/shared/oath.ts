@@ -52,5 +52,5 @@ export const oathGauge = (lit: boolean): GaugeView => ({
   value: oathHeld(),
   max: OATH.full,
   lit,
-  mark: OATH.mark,
+  marks: [OATH.mark],
 });
