@@ -1,6 +1,5 @@
-import { MATERIAL_SOUND, RESONANCE_PITCH, SPELL_SOUND } from "../../constants/audio";
-import type { HitMaterial, SoundId } from "../../types/audio";
-import type { ElementId } from "../../types/campaign";
+import { MATERIAL_SOUND, SPELL_SOUND } from "../../constants/audio";
+import type { HitMaterial, SoundId, SpellVoice } from "../../types/audio";
 import { audioGraph, startAudioGraph } from "./graph";
 import { playSample as play } from "./samples";
 import { noise, tone } from "./synth";
@@ -82,11 +81,8 @@ export const sfx = {
   cast(): void {
     if (!play("cast")) tone(300, 900, 0.25, "triangle", 0.04);
   },
-  spell(element: ElementId): void {
-    if (!play(SPELL_SOUND[element])) sfx.cast();
-  },
-  resonance(element: ElementId): void {
-    play("resonance", { pitch: RESONANCE_PITCH[element] });
+  spell(voice: SpellVoice): void {
+    if (!play(SPELL_SOUND[voice])) sfx.cast();
   },
   /** a heavy blow through steel or a wind-up */
   crush(): void {

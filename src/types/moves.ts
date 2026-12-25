@@ -79,6 +79,8 @@ export interface MoveDef {
   steer?: number;
   /** left out, the hero turns to the held direction as the move starts */
   turns?: boolean;
+  /** its own motion carries the hero through foes; left out, a foe right ahead stops a cut's step */
+  through?: boolean;
   safe?: Span;
   /** gold blows do not interrupt it, and it takes `ARMOR.taken` of them */
   armor?: Span;
@@ -147,7 +149,7 @@ export type BlowAnswer =
 
 export type GaugeView =
   | { kind: "pips"; label: string; value: number; max: number; lit?: boolean; hot?: number }
-  | { kind: "bar"; label: string; value: number; max: number; lit?: boolean; mark?: number }
+  | { kind: "bar"; label: string; value: number; max: number; lit?: boolean; marks?: readonly number[] }
   | { kind: "balance"; label: string; value: number; max: number; lit?: boolean };
 
 /** a class's look in effects */

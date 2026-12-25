@@ -1,8 +1,7 @@
 import type { RunReport } from "../../types/run";
 import { bySourceDamage, shortNumber } from "../../utils/runReport";
 import { el } from "../dom";
-import { iconUrl } from "../skills/icons/iconImage";
-import { sourceIcon, sourceName } from "./sourceLabel";
+import { sourceIconUrl, sourceName } from "./sourceLabel";
 
 const SHOWN = 6;
 
@@ -19,14 +18,13 @@ export function sourceList(report: RunReport): HTMLElement {
   list.append(
     ...sources.slice(0, SHOWN).map((source) => {
       const row = el("li", "source");
-      row.toggleAttribute("data-evolved", !!source.evolved);
       row.style.setProperty("--share", String(source.damage / most));
       const icon = el("img", "source-icon");
       icon.alt = "";
-      icon.src = iconUrl(sourceIcon(source, report));
+      icon.src = sourceIconUrl(source, report);
       row.append(
         icon,
-        el("span", "source-name", sourceName(source, report)),
+        el("span", "source-name", sourceName(source)),
         el("b", "source-damage", shortNumber(source.damage)),
         el("span", "source-share", shareText(source.damage / total)),
         el("i", "source-bar"),

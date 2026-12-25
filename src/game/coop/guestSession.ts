@@ -1,5 +1,4 @@
 import { HOST_AWAY_MS, PING_MS, QUIET_LIMIT_MS, WAITING_FILL } from "../../constants/coop";
-import { STAND } from "../../constants/hero";
 import { VOLUME_STEPS } from "../../constants/settings";
 import { GAME_VERSION } from "../../constants/sitePages";
 import { MAX_FRAME } from "../../constants/stage";
@@ -20,7 +19,7 @@ import { paintFill, paintImage } from "../../ui/gameCanvas";
 import { updateHud } from "../../ui/hud";
 import { leaveMenu } from "../../ui/menu/menuActions";
 import { isMenuOpen, openMenu } from "../../ui/menu/menuState";
-import { setPickSource, syncPickDialog } from "../../ui/skills/pickDialog";
+import { setPickSource, syncPickDialog } from "../../ui/pick/pickDialog";
 import { syncTouch } from "../../ui/touch/bindTouch";
 import { leftNote } from "../../utils/roomNotes";
 import { fromWire } from "../../utils/wire";
@@ -30,9 +29,9 @@ import { updateDanger } from "../lowHealth";
 import { answerPick } from "../progress";
 import { resetRun } from "../run";
 import { reportRun } from "../runEnd";
-import { recordStageResult } from "../runReport";
+import { recordStageResult, withGuestMastery } from "../runReport";
 import { seatMemories } from "../seatMemory";
-import { character, chooseCharacter, game, hero, progress } from "../state";
+import { character, game, hero, progress, setCharacter } from "../state";
 import { setGuestCrystal } from "./guestCrystal";
 import { writeAnswer } from "./readPick";
 
@@ -130,7 +129,7 @@ export class GuestSession {
           outcome: msg.outcome,
           stage: recordStageResult(msg.stage, msg.report),
           coins: msg.coins,
-          report: msg.report,
+          report: withGuestMastery(msg.report, msg.stage, msg.outcome),
         });
         updateRoom({ phase: "lobby" });
         break;
@@ -152,14 +151,14 @@ export class GuestSession {
       // the cards step aside while the pause menu is open, since the room plays on under it
       waiting: () =>
         game.mode === "pick" &&
-        progress.picks > 0 &&
+        progress.picks.length > 0 &&
         this.sentPicks < 0 &&
         roomView().choosing.includes(roomView().you) &&
         !isMenuOpen(),
       answer: (answer) => {
         // a take, skip or leave waits for the host; a reroll or banish is spent here too, so the cards are dealt again
         // at once with the right counts until the host's next HUD agrees
-        if (answer.t === "take" || answer.t === "skip" || answer.t === "leave") this.sentPicks = progress.picks;
+        if (answer.t === "take" || answer.t === "skip" || answer.t === "leave") this.sentPicks = progress.picks.length;
         else answerPick(answer);
         this.link?.send({ t: "pick", answer: writeAnswer(answer) });
       },
@@ -230,7 +229,7 @@ export class GuestSession {
     game.banner = hud.banner;
     game.enemies = hud.leader ? [hud.leader as Enemy] : [];
     setGuestCrystal(hud.crystal);
-    if (this.sentPicks >= 0 && (progress.picks !== this.sentPicks || game.mode !== "pick")) this.sentPicks = -1;
+    if (this.sentPicks >= 0 && (progress.picks.length !== this.sentPicks || game.mode !== "pick")) this.sentPicks = -1;
     const room = roomView();
     if (room.downed !== hud.down || room.choosing.join() !== hud.choosing.join() || room.status !== hud.status)
       updateRoom({ downed: hud.down, choosing: hud.choosing, status: hud.status });
@@ -256,8 +255,7 @@ export class GuestSession {
     game.coinDrops = [];
     game.enemies = [];
     hero.state = "idle";
-    hero.pose = STAND;
-    chooseCharacter(CHARACTERS.find((c) => c.id === loadHeroChoice() && heroUnlocked(c.id)) ?? character);
+    setCharacter(CHARACTERS.find((c) => c.id === loadHeroChoice() && heroUnlocked(c.id)) ?? character);
     resetRun("");
     hero.inv = 0;
     game.mode = "play";

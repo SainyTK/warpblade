@@ -1,12 +1,13 @@
-import { FH, FN, FW, MAX_FRAME } from "../constants/stage";
 import { heroViews } from "../combat";
+import { FH, FN, FW, MAX_FRAME } from "../constants/stage";
 import { shakeOffset } from "../engine/frame";
-import { renderScene } from "../scene/renderScene";
 import { eachHero } from "../game/coopHooks";
-import { character } from "../game/state";
+import { character, game } from "../game/state";
+import { renderScene } from "../scene/renderScene";
 import { scene } from "../scene/scenery";
 import type { SpriteView, VfxCue } from "../types/stageView";
 import { formsOf, sheetId } from "../utils/forms";
+import { clamp } from "../utils/math";
 import { takeVfx } from "../vfx";
 import { createStageView } from "../view";
 import { followScene } from "./backdropView";
@@ -35,12 +36,12 @@ if (!scratchCtx) {
   throw new Error("This browser cannot draw to a 2D canvas.");
 }
 
-let lastPaint = 0;
+let paintedAt = 0;
 
-function realDt(): number {
-  const now = performance.now();
-  const dt = lastPaint ? Math.min(MAX_FRAME, (now - lastPaint) / 1000) : 0;
-  lastPaint = now;
+/** seconds of play since the last picture: hit-stop counts, menus do not, so effects run and rest with the fight */
+function playedSince(): number {
+  const dt = clamp(game.clock - paintedAt, 0, MAX_FRAME * 2);
+  paintedAt = game.clock;
   return dt;
 }
 
@@ -64,7 +65,6 @@ function heroSprites(): SpriteView[] {
 
 function showStill(): void {
   overlay.fill(0);
-  lastPaint = 0;
   view.draw({ base, overlay, cameraX: 0, shakeX: 0, shakeY: 0, sprites: NO_SPRITES, cues: NO_CUES, dt: 0 });
 }
 
@@ -82,7 +82,7 @@ export function paintScene(cameraX: number): void {
     shakeY,
     sprites: heroSprites(),
     cues: takeVfx(),
-    dt: realDt(),
+    dt: playedSince(),
   });
 }
 

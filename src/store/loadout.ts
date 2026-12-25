@@ -1,10 +1,10 @@
 import type { Loadout } from "../types/coop";
+import { openSecrets } from "./mastery";
 import { loadout } from "./meta";
-import { foundArts, foundTools, openSkills } from "./unlocks";
+import { foundTools } from "./unlocks";
 
 export const ownLoadout = (): Loadout => ({
   items: { ...loadout() },
-  skills: openSkills(),
-  arts: foundArts(),
+  secrets: openSecrets(),
   tools: foundTools(),
 });

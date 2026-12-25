@@ -3,8 +3,9 @@ import { ENEMIES } from "../../constants/enemies";
 import { track } from "../../services/analytics";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
 import { ownLoadout } from "../../store/loadout";
+import { wearSecrets } from "../../store/mastery";
 import { addCoins, wearLevels } from "../../store/meta";
-import { startRunUnlocks, wearSkills } from "../../store/unlocks";
+import { startRunUnlocks } from "../../store/unlocks";
 import type { Feat } from "../../types/achievement";
 import type { Card } from "../../types/build";
 import type { StageChoice } from "../../types/campaign";
@@ -32,7 +33,7 @@ import { resetRun } from "../run";
 import { stageOutcome } from "../runEnd";
 import { recordStageResult, runReport, stageResult } from "../runReport";
 import { seatMemories } from "../seatMemory";
-import { grantUnlocks } from "../startRun";
+import { grantTools } from "../startRun";
 import { character, game, hero, progress, setCharacter } from "../state";
 import { drawMark } from "./drawMark";
 import { drawTag, stackTags, type TagSpot, tagSpot } from "./drawTag";
@@ -115,7 +116,7 @@ export class HostRun implements CoopHooks {
       startAdventureAt(1, START_OFFSETS[seat.slot] ?? 0);
       hero.face = 1;
       const loadout = seat.loadout ?? ownLoadout();
-      grantUnlocks(loadout.arts, loadout.tools);
+      grantTools(loadout.tools);
     }
     this.enter(this.home);
     startRunAchievements();
@@ -141,7 +142,7 @@ export class HostRun implements CoopHooks {
     });
     setCharacter(seat.character);
     wearLevels(seat.loadout?.items ?? null);
-    wearSkills(seat.loadout?.skills ?? null);
+    wearSecrets(seat.loadout?.secrets ?? null);
     this.current = seat;
   }
 
@@ -274,7 +275,7 @@ export class HostRun implements CoopHooks {
     const slots: number[] = [];
     for (const seat of this.seats) {
       this.enter(seat);
-      if (progress.picks > 0 && !seat.leftPicks) slots.push(seat.slot);
+      if (progress.picks.length > 0 && !seat.leftPicks) slots.push(seat.slot);
     }
     this.enter(from);
     return slots;
@@ -291,11 +292,11 @@ export class HostRun implements CoopHooks {
   answerFor(
     seat: Seat,
     wire: PickAnswer<PickWire>,
-    read: (c: CharacterDef, answer: PickAnswer<PickWire>) => PickAnswer<Card> | null,
+    read: (answer: PickAnswer<PickWire>) => PickAnswer<Card> | null,
   ): void {
     if (game.mode !== "pick") return;
     this.enter(seat);
-    const answer = progress.picks > 0 ? read(seat.character, wire) : null;
+    const answer = progress.picks.length > 0 ? read(wire) : null;
     if (answer?.t === "leave") seat.leftPicks = true;
     else if (answer) answerPick(answer);
     this.enter(this.home);
@@ -333,7 +334,7 @@ export class HostRun implements CoopHooks {
       feat({ kind: "stageCleared", stage: stage.id, hyper: stageProgress().hyper, hero: character.id });
     this.seats.forEach((seat, i) => {
       this.enter(seat);
-      const report = runReport();
+      const report = runReport(outcome, seat === this.home);
       const share = Math.floor(loose / this.seats.length) + (i < loose % this.seats.length ? 1 : 0);
       results.set(seat, { coins: game.coins + share, report, stage: stageResult(report, outcome) });
       game.coins = 0;
@@ -354,7 +355,7 @@ export class HostRun implements CoopHooks {
   close(): void {
     this.enter(this.home);
     wearLevels(null);
-    wearSkills(null);
+    wearSecrets(null);
     setCoopHooks(null);
   }
 

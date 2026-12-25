@@ -3,10 +3,9 @@ import "../armory/armory.css";
 import { ARMORY_ITEMS, ARMORY_SECTION_OF, ARMORY_SECTIONS } from "../../constants/armory";
 import { sfx } from "../../services/audio";
 import { bank, refundAll, refundValue } from "../../store/meta";
-import { forSale, itemShown } from "../../store/unlocks";
+import { itemShown } from "../../store/unlocks";
 import type { MenuView } from "../../types/menu";
 import { armoryRow } from "../armory/armoryRow";
-import { isSkillSale, skillSaleRow } from "../armory/skillSaleRow";
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
 import { backItem } from "./backItem";
@@ -47,13 +46,8 @@ export function armoryScreen(): MenuView {
     const items = shown.filter((item) => ARMORY_SECTION_OF[item.kind] === heading);
     if (items.length) scroll.append(section(heading, items.map(armoryRow)));
   }
-  const skills = forSale("skill")
-    .filter(isSkillSale)
-    .flatMap((def) => skillSaleRow(def) ?? []);
-  if (skills.length) scroll.append(section("Skills", skills));
   const hidden = ARMORY_ITEMS.length - shown.length;
-  if (!shown.length && !skills.length)
-    scroll.append(el("p", "armory-note", "Nothing yet. The Codex shows what opens each item."));
+  if (!shown.length) scroll.append(el("p", "armory-note", "Nothing yet. The Codex shows what opens each item."));
   else if (hidden) scroll.append(el("p", "armory-note", `${hidden} more in the Codex, each with what opens it.`));
   const content = el("div", "menu-sub");
   const actions = foot(shown.length);

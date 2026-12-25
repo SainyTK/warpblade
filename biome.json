@@ -29,7 +29,7 @@
       }
     },
     {
-      "includes": ["src/**", "!src/heroes/**"],
+      "includes": ["src/**", "!src/heroes/**", "!src/labs/**"],
       "linter": {
         "rules": {
           "style": {

@@ -32,6 +32,7 @@ A kit (`src/types/kit.ts`) answers the six buttons:
 - `began(run)` and `ended(run, cut)` frame a move. `ended` with `hero.ground` true is where a plunge bursts.
 - `views()` draws what is not the body: a planted sword, circling blades. `stands()` replaces the free body's frame for a stance.
 - `pace()` scales the walk and `haste()` scales how fast every move runs.
+- `alpha()` fades the body, and `hidden()` makes foes lose the hero.
 - `gauge()` is the hero's own meter on the HUD: `pips`, `bar` or `balance`.
 
 A kit's own state comes from `own()` in the kit and is read with `own<State>()` from `src/combat`.

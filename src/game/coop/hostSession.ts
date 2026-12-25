@@ -16,7 +16,7 @@ import { paintScene } from "../../ui/gameCanvas";
 import { updateHud } from "../../ui/hud";
 import { leaveMenu } from "../../ui/menu/menuActions";
 import { isMenuOpen, openMenu } from "../../ui/menu/menuState";
-import { setPickSource, syncPickDialog } from "../../ui/skills/pickDialog";
+import { setPickSource, syncPickDialog } from "../../ui/pick/pickDialog";
 import { syncTouch } from "../../ui/touch/bindTouch";
 import { makeRoomCode } from "../../utils/roomCode";
 import { leftNote } from "../../utils/roomNotes";
@@ -218,7 +218,8 @@ export class HostSession {
     }
     setPickSource({
       // the cards step aside while the pause menu is open, since the room plays on under it
-      waiting: () => game.mode === "pick" && progress.picks > 0 && !!this.run?.choosing().includes(0) && !isMenuOpen(),
+      waiting: () =>
+        game.mode === "pick" && progress.picks.length > 0 && !!this.run?.choosing().includes(0) && !isMenuOpen(),
       answer: (answer) => this.run?.answerHome(answer),
       stageRun: stageRunId,
     });
