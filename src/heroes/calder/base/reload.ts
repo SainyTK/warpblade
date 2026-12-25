@@ -1,4 +1,4 @@
-import { formRamp, own, strikeAround, tech } from "../../../combat";
+import { formRamp, own, pressLag, strikeAround, tech } from "../../../combat";
 import { hero, rng } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { RAMPS, vfx } from "../../../vfx";
@@ -85,7 +85,7 @@ export function judgeReload(): void {
   if (!reload || reload.missed) {
     return;
   }
-  if (Math.abs(reload.t - reload.spot) <= spotHalf()) {
+  if (Math.abs(reload.t - pressLag() - reload.spot) <= spotHalf()) {
     finish(true);
     return;
   }

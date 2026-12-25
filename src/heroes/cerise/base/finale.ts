@@ -1,4 +1,4 @@
-import { doAt, formRamp, heldDirection, own, strike } from "../../../combat";
+import { doAt, formRamp, heldDirection, own, pressLag, strike } from "../../../combat";
 import { hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
@@ -83,10 +83,10 @@ function close(): void {
   sfx.boom();
 }
 
-const dashOf = (run: MoveRun): number => Math.floor((run.t - FIRST) / EVERY);
+const dashOf = (run: MoveRun): number => Math.floor((run.t - pressLag() - FIRST) / EVERY);
 
 function onGlint(run: MoveRun, i: number): boolean {
-  const off = run.t - dashAt(i) - GLINT;
+  const off = run.t - pressLag() - dashAt(i) - GLINT;
   return i >= 0 && i < DASHES && off >= -BEAT.early && off <= BEAT.late;
 }
 

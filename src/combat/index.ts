@@ -11,6 +11,7 @@ export { duelMoments, tellMoments } from "./moments";
 export { addObject, clearObjects, type HeroObject, heroObjects, objectsTagged } from "./objects";
 export { own } from "./own";
 export { buttonHeld, downHeld, heldAhead, heldDirection, refuseCore } from "./presses";
+export { pressLag } from "./pressLag";
 export { freshRank, raiseRank, rankDamage, rankStep, rankXp } from "./rank";
 export { cutRun, freeFrom, mayAct, start } from "./run";
 export { heroHidden, heroSheltered } from "./shelter";

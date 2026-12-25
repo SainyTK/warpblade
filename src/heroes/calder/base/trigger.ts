@@ -1,4 +1,4 @@
-import { formRamp, own, start, strike, strikeFoe, tech } from "../../../combat";
+import { formRamp, own, pressLag, start, strike, strikeFoe, tech } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
 import { hero } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
@@ -31,7 +31,7 @@ const triggerWindow = (): number => (tech("ca_trigger") > 0 ? WIDE_WINDOW : WIND
 
 export function windowOpen(): boolean {
   const state = own<TriggerState>();
-  return state.cutAt >= 0 && state.clock - state.cutAt <= triggerWindow() && roundsLeft() > 0;
+  return state.cutAt >= 0 && state.clock - state.cutAt - pressLag() <= triggerWindow() && roundsLeft() > 0;
 }
 
 function behindBox(x: number, y: number): Box {

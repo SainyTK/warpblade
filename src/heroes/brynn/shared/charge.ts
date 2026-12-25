@@ -1,4 +1,4 @@
-import { buttonHeld, formRamp, heldDirection, own, start } from "../../../combat";
+import { buttonHeld, formRamp, heldDirection, own, pressLag, start } from "../../../combat";
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { vfx } from "../../../vfx";
@@ -150,7 +150,7 @@ export function letGo(plan: ChargePlan): boolean {
   }
   const state = own<ChargeState>();
   const window = plan.trueWindow();
-  const clean = state.tier > 0 && window > 0 && state.chargeT - state.pulseAt <= window;
+  const clean = state.tier > 0 && window > 0 && state.chargeT - state.pulseAt - pressLag() <= window;
   const tier = state.tier;
   state.chargeT = NONE;
   return start(plan.releases[tier], { n: clean ? TRUE_MARK : 0 });

@@ -1,4 +1,4 @@
-import { tech } from "../../../combat";
+import { pressLag, tech } from "../../../combat";
 import type { MoveDef, MoveRun } from "../../../types/moves";
 
 export type Beat = "on" | "off" | "late";
@@ -19,7 +19,7 @@ export function beatOf(run: MoveRun | null): Beat {
   if (!run || glint === undefined) {
     return "late";
   }
-  const off = run.t - glint;
+  const off = run.t - glint - pressLag();
   if (off < -BEAT.early) {
     return "off";
   }
