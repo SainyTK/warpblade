@@ -1,5 +1,14 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
-import { clearLight, composite, compositeSplit, holdBase, holdWorld, setCameraX, setShake, setViewX } from "../engine/frame";
+import {
+  clearLight,
+  composite,
+  compositeSplit,
+  holdBase,
+  holdWorld,
+  setCameraX,
+  setShake,
+  setViewX,
+} from "../engine/frame";
 import { type CrystalView, crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/chests";
