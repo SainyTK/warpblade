@@ -4,7 +4,7 @@ import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { type AegisState, freshAegis, meetDome } from "../shared/aegis";
 import { type CallState, freshCall, tickCall } from "../shared/call";
-import { carry, dropCarried } from "../shared/charge";
+import { type ChargeRules, carry, dropCarried } from "../shared/charge";
 import { meetCharge } from "../shared/chargeGuard";
 import {
   freshGuard,
@@ -62,8 +62,8 @@ const RULES: GuardRules = {
   },
 };
 
-const CHARGE_RULES = {
-  slammed(_: number, foes: readonly unknown[]): void {
+const CHARGE_RULES: ChargeRules = {
+  slammed(_, foes) {
     if (tech("al_charge") > 1) {
       gainOath(SLAM_OATH * foes.length);
     }
