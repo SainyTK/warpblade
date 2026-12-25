@@ -2,6 +2,7 @@ import type { Feat } from "../types/achievement";
 import type { HeroSpot } from "../types/coop";
 import type { EnemyRank, EnemyType } from "../types/enemy";
 import type { RunOutcome } from "../types/run";
+import { isFooled } from "./decoys";
 import { besiegingFoe } from "./foeTarget";
 
 /**
@@ -62,7 +63,7 @@ export function eachHero(run: () => void): void {
 
 /** a foe's blow or hazard: tested once in solo play, and against every standing hero in a co-op room */
 export function eachStanding(run: () => void): void {
-  if (hooks && !besiegingFoe()) hooks.eachStanding(run);
+  if (hooks && !besiegingFoe() && !isFooled()) hooks.eachStanding(run);
   else run();
 }
 
