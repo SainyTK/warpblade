@@ -59,13 +59,13 @@ export const BOSS_ARENA = {
   glow: 110,
 } as const;
 
-export const BOSS_HASTE = { calm: 1.3, enraged: 1.6, calmCombo: 0.5 } as const;
+export const BOSS_HASTE = { calm: 1, enraged: 1.2, calmCombo: 0.5 } as const;
 
 export const BOSS_TELEGRAPH = { ring: 34, light: 70 } as const;
 
 export const BOSS_PHASES = { second: 0.7, third: 0.35 } as const;
 
-export const BOSS_FRENZY = { haste: 1.9, enraged: 2.4, enragedPower: 1.5 } as const;
+export const BOSS_FRENZY = { haste: 1.4, enraged: 2.4, enragedPower: 1.5 } as const;
 
 export const ENRAGE_AFTER = { elite: null, mini: 90, boss: 240 } as const;
 
