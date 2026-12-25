@@ -3,6 +3,7 @@ import { KILL_BURST } from "../constants/kill";
 import { PAL } from "../constants/palette";
 import { FINALE, STAGE_WAVES } from "../constants/waves";
 import { sfx } from "../services/audio";
+import type { KillBlow } from "../types/body";
 import type { SourceId } from "../types/build";
 import type { Enemy } from "../types/enemy";
 import { PK } from "../types/particle";
@@ -11,12 +12,14 @@ import { TAU } from "../utils/math";
 import { eliteLeavesChest, isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
 import { dropChest } from "./build/chests";
 import { dropCoins } from "./coins";
+import { throwBody } from "./effects/body";
 import { createKillBurst } from "./effects/killBurst";
 import { endWaveOnLastKill } from "./endWave";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { feat } from "./feat";
 import { kit } from "./hero/kits";
+import { noteKill } from "./multiKill";
 import { resonateDeath } from "./resonance";
 import { dropShards } from "./shards";
 import { emitSkillEvent } from "./skills/events";
@@ -54,6 +57,8 @@ function lightShare(k: number): number {
   return given / k;
 }
 
+const LIMP_BLOW: KillBlow = { dir: 0, damage: 0, heavy: false, bodiesPassed: 0 };
+
 /** elites, mini bosses and the boss of any wave but the last leave a chest */
 const BOSS_CHEST_LEAST = 3;
 
@@ -66,23 +71,26 @@ const leavesChest = (e: Enemy): boolean =>
  * a dark burst of smoke and motes, orbs that fly back to Kael, experience orbs and coins to pick up, a chest from an
  * elite or a boss, and the wave's end when it was the last foe
  */
-export function killEnemy(e: Enemy, source?: SourceId): void {
+export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLOW): void {
+  if (e.rank === "minion") throwBody(e, blow, source);
   resonateDeath(e);
   const [x, y] = enemyCenter(e);
   const S = PAL.shadow;
   const big = e.rank !== "minion" || e.elite;
   // a crowd falling at once shares one burst's worth of light and particles
   const share = big ? 1 : burstShare();
-  const many = (n: number): number => Math.max(1, Math.round(n * share));
+  const many = (n: number): number => (n > 0 ? Math.max(1, Math.round(n * share)) : 0);
   game.kills++;
   recordStageKill(e);
   feat({ kind: "kill", rank: e.rank, foe: e.type, hero: character.id, source });
   if (source) emitSkillEvent({ type: "kill", foe: e, source });
   if (source) kit().onKill?.(e);
-  const glow = big ? 0.9 : 0.5;
+  if (source) noteKill();
+  const glow = big ? 0.9 : KILL_BURST.minionGlow;
   const shine = lightShare(glow);
-  if (shine > 0) lights.add(x, y, big ? 110 : 56 * Math.sqrt(share), S[4], glow * shine, big ? 0.9 : 0.5);
-  if (share === 1 && shine > 0) lights.add(x, y, 18, WHITE, 0.8 * shine, 0.1);
+  if (shine > 0)
+    lights.add(x, y, big ? 110 : KILL_BURST.minionReach * Math.sqrt(share), S[4], glow * shine, big ? 0.9 : 0.5);
+  if (big && shine > 0) lights.add(x, y, 18, WHITE, 0.8 * shine, 0.1);
   for (let i = 0; i < (big ? KILL_BURST.motes.big : many(KILL_BURST.motes.minion)); i++) {
     const a = fxRng.range(0, TAU);
     const sp = fxRng.range(40, big ? 260 : 160);

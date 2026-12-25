@@ -18,8 +18,7 @@ export function attackerAt(fromX: number): Enemy | null {
   return best;
 }
 
-export function bigFoeBlowing(fromX: number): Enemy | null {
+export function foeBlowing(fromX: number): Enemy | null {
   if (noFoeActing()) return null;
-  const foe = actingFoe() ?? attackerAt(fromX);
-  return foe && foe.rank !== "minion" ? foe : null;
+  return actingFoe() ?? attackerAt(fromX);
 }

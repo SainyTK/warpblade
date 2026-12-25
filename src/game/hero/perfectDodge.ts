@@ -42,6 +42,6 @@ export function perfectDodge(blower: Enemy | null): void {
     h.riposteBlows = mirror.ripBlows;
   }
   game.fx.push(createFloorRing(h.x, h.y, 28, skin.ramp, 0.4));
-  lights.add(h.x, h.y - 18, 50, skin.ramp[4], 0.7, 0.4);
+  lights.add(h.x, h.y - 18, 36, skin.ramp[4], 0.4, 0.3);
   sfx.perfect();
 }

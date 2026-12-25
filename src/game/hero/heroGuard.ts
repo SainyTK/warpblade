@@ -157,7 +157,7 @@ function parry(fromX: number, foe: Enemy | null, blower: Enemy | null): void {
   cue(h.x, h.y - 38, "parry");
   game.fx.push(createImpact(h.x + h.face * 10, h.y - 20, h.face, true, SPARKS.hot));
   game.fx.push(createFloorRing(h.x, h.y, 26, skin.ramp, 0.35));
-  lights.add(h.x + h.face * 8, h.y - 20, 44, skin.ramp[4], 0.8, 0.3);
+  lights.add(h.x + h.face * 8, h.y - 20, 34, skin.ramp[4], 0.45, 0.25);
   hitStop(0.09);
   shake(0.15, 2);
   sfx.parry();

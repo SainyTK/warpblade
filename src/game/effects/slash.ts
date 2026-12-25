@@ -14,7 +14,7 @@ const BREAK_FROM = 0.4;
 const HOT_HEAD = 0.1;
 const HOT_AGE = 0.4;
 /** the light riding the head of the swing */
-const HEAD_LIGHT = { radius: 24, strength: 0.4, life: 0.25 } as const;
+const HEAD_LIGHT = { radius: 16, strength: 0.24, life: 0.16 } as const;
 
 function onArc(s: Slash, r: number, a: number): [number, number] {
   const lx = Math.cos(a) * r;
@@ -64,7 +64,7 @@ function crescent(s: Slash, tailAngle: number, L: number, width: number, age: nu
   });
   for (let u = 0; u <= span; u += 0.3) {
     const [x, y] = onArc(s, s.R - width * 0.4, tailAngle + dir * u);
-    glow(x, y, 5 + width, R[n - 3], 0.22 * (1 - age) * (u / span));
+    glow(x, y, 5 + width, R[n - 3], 0.12 * (1 - age) * (u / span));
   }
 }
 

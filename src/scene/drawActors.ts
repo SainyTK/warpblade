@@ -1,7 +1,16 @@
 import { STAGGER } from "../constants/combat";
-import { HP_BAR, MOTE_COLORS, STUN_STAR, STUN_STAR_DIM } from "../constants/effectColors";
+import { FEEDBACK_EDGE, HP_BAR, MOTE_COLORS, STUN_STAR, STUN_STAR_DIM } from "../constants/effectColors";
 import { HERO_CANVAS } from "../constants/hero";
-import { BIG_FOE_HIT, FROZEN_TINT_BY_RANK, HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
+import {
+  BIG_FOE_HIT,
+  CONTACT_FLASH,
+  FROZEN_TINT_BY_RANK,
+  GHOST,
+  HERO_STRUCK,
+  HIT_WEIGHTS,
+  REDUCED_SQUASH,
+  SQUASH_BY_RANK,
+} from "../constants/hitFeel";
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { ULT_LEVELS } from "../constants/ultimate";
@@ -24,14 +33,13 @@ import type { SpriteImage } from "../types/sprite";
 import { hex, mix, WHITE } from "../utils/color";
 import { clamp, TAU } from "../utils/math";
 import { bladeAngle } from "../utils/poseFrame";
+import { keepBodyColors } from "./calmLayer";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
-import { foeAway, foeBlow, foeDrawX, foeWinding, HIT_FLASH } from "./foePlace";
+import { foeAway, foeBlow, foeDrawX, foeWinding } from "./foePlace";
 import { foeSprite } from "./foeSprites";
 import { drawHeroRim } from "./heroRim";
 
 const heroSprite = detailCanvas(HERO_CANVAS.w, HERO_CANVAS.h, HERO_CANVAS.ox, HERO_CANVAS.oy);
-/** how solid the hero shows on the off beats of the blink while a blow cannot land */
-const BLINK_TINT = 0.4;
 /** the minion HP bar: its width in art pixels, and how far the lit top row of the fill leans toward white */
 const BAR_WIDTH = 14;
 const BAR_SHINE = 0.4;
@@ -43,8 +51,8 @@ const STAR_ARMS = [
   [0, 0.75],
   [0, -0.75],
 ] as const;
-/** how far a struck hero flashes toward white, short of a flat white shape */
-const HERO_FLASH = 0.75;
+const STRUCK_COLOR = hex(HERO_STRUCK.color);
+let edgesLeft = 0;
 /** ring colors for ultimate levels 3 and 4; levels 1 and 2 take the hero's own light */
 const HIGH_LEVEL_COLORS = [hex("#ffe26b"), hex("#ff7ae0")];
 const levelColor = (i: number) => (i < 2 ? skin.ramp[3 + i] : HIGH_LEVEL_COLORS[i - 2]);
@@ -73,12 +81,29 @@ function drawMinionBar(e: Enemy): void {
   }
 }
 
+const contactSince = new WeakMap<Enemy, number>();
+
+function atContact(e: Enemy, blow: number): boolean {
+  if (blow <= CONTACT_FLASH.until) {
+    contactSince.delete(e);
+    return false;
+  }
+  const since = contactSince.get(e) ?? game.clock;
+  contactSince.set(e, since);
+  return game.clock - since < CONTACT_FLASH.seconds;
+}
+
 function struckFlash(e: Enemy, blow: number): number {
-  const feel = HIT_WEIGHTS[e.struck];
-  const amount = HIT_FLASH.rest + (feel.flash - HIT_FLASH.rest) * blow;
+  const cooling = Math.min(1, blow / CONTACT_FLASH.until);
+  const amount = atContact(e, blow) ? HIT_WEIGHTS[e.struck].flash : CONTACT_FLASH.after * cooling * cooling;
   if (e.rank === "minion") return amount;
   const loud = e.struck === "heavy" || e.struck === "crit";
   return Math.min(amount, loud ? BIG_FOE_HIT.heavyFlash : BIG_FOE_HIT.flash);
+}
+
+function drawContactEdge(e: Enemy, s: SpriteImage, x: number): void {
+  if (e.rank === "minion" && atContact(e, foeBlow(e)) && edgesLeft-- > 0)
+    blitRing(s, x, e.y, e.face < 0, 1, () => FEEDBACK_EDGE);
 }
 
 function drawFlashRim(e: Enemy, s: SpriteImage, x: number): void {
@@ -114,6 +139,7 @@ function drawStun(e: Enemy): void {
 }
 
 export function drawEnemies(): void {
+  edgesLeft = CONTACT_FLASH.rings;
   for (const e of game.enemies) {
     const kind = kindOf(e.type);
     const s = foeSprite(e);
@@ -157,6 +183,8 @@ export function drawEnemies(): void {
       squash,
     });
     drawFlashRim(e, s, at);
+    drawContactEdge(e, s, at);
+    keepBodyColors(s, at, e.y, e.face < 0);
     place();
     const [cx, cy] = enemyCenter(e);
     glow(
@@ -212,7 +240,7 @@ export function drawHeroLayer(): void {
   const h = hero;
   for (const g of game.ghosts) {
     const k = g.life / g.max;
-    blit(g.s, g.x, g.y, g.flip, { alpha: k * 0.6, tint: skin.glow, tintAmount: 0.65, soft: true });
+    blit(g.s, g.x, g.y, g.flip, { alpha: k * GHOST.alpha, tint: skin.ramp[3], tintAmount: GHOST.tint, soft: true });
     place();
     glow(g.x, g.y - 18, 14, skin.glow, 0.12 * k);
   }
@@ -237,9 +265,11 @@ export function drawHeroLayer(): void {
   if (shown > 0)
     blit(heroSprite, h.x, h.y, h.face < 0, {
       alpha: shown,
-      tint: struck || !blink ? WHITE : PAL.crystal[4],
-      tintAmount: struck ? HERO_FLASH : blink ? BLINK_TINT : 0,
+      tint: STRUCK_COLOR,
+      tintAmount: struck ? HERO_STRUCK.amount : 0,
     });
+  if (blink && shown > 0) blitRing(heroSprite, h.x, h.y, h.face < 0, 1, () => PAL.crystal[4]);
+  if (shown > 0) keepBodyColors(heroSprite, h.x, h.y, h.face < 0);
   // the blade gives off a faint light in the hero's colour, brighter mid-swing
   place(h.x, h.y, h.face < 0);
   if (h.hasSword) {

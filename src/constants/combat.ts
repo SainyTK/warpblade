@@ -68,7 +68,6 @@ export const COMBO = {
  *  Mini bosses and bosses never stagger. */
 export const FLINCH = {
   cooldownPace: 0.6,
-  reach: 56,
   lift: 84,
   hitStagger: 0.3,
   attackLock: 1.2,
@@ -87,7 +86,7 @@ export const STAGGER = {
   /** how fast a staggered foe slides to a stop */
   friction: 6,
   /** a struck foe is drawn knocked this many pixels away from the hero, easing back while its hit flash lasts */
-  kick: 2,
+  kick: 3.5,
   /** a staggered foe is drawn tipped away from the hero: image pixels per row of height, eased out over `leanEase` seconds */
   lean: 0.14,
   leanEase: 0.15,
@@ -203,6 +202,12 @@ export const REELING = {
   reel: 0.6,
   lockout: 3,
 } as const;
+
+/** a minion whose blow was dodged or parried just in time stands open this long, in seconds */
+export const OPENED = 1.1;
+
+/** kills inside `window` seconds of each other that count as one; the reward rests for `rest` seconds after it */
+export const MULTI_KILL = { from: 3, window: 0.7, rest: 7, slow: 0.2, show: 1.3, pitch: 0.62, volume: 0.9 } as const;
 
 /** the shared guard clip's segments, in seconds: the raise, the held loop, a block's jolt and a parry's snap */
 export const GUARD_TIMES = {

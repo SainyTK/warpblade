@@ -25,6 +25,7 @@ export const NUMBER_INK: Record<DamageTag | CueWord, number> = {
   reel: hex("#fff3a6"),
   maxHp: PAL.heart[4],
   maxMp: PAL.crystal[4],
+  kills: hex("#ff6a5a"),
 };
 /** numbers of a skill's own hits in duller inks of the same hues */
 export const NUMBER_INK_QUIET: Partial<Record<DamageTag | CueWord, number>> = {
