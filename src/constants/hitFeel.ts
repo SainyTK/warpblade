@@ -39,7 +39,7 @@ export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce:
 
 export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.17, least: 0.012, halfLife: 0.35 } as const;
 
-export const CONTACT_FLASH = { until: 0.7, after: 0.3, repeatGap: 0.16, repeat: 0.06, rings: 5 } as const;
+export const CONTACT_FLASH = { until: 0.7, after: 0.3, repeatGap: 0.16, repeat: 0.06, rings: 3 } as const;
 
 export const GHOST = { alpha: 0.42, tint: 0.85 } as const;
 

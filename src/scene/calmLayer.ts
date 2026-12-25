@@ -60,17 +60,17 @@ function veilTelegraphs(): void {
 }
 
 export function keepBodyColors(s: SpriteImage, x: number, y: number, flip: boolean): void {
-  const cx = projectX(x);
-  const cy = projectY(y);
   const box = s.box ?? { x0: 0, y0: 0, x1: s.w - 1, y1: s.h - 1 };
   const step = Math.max(1, Math.round(s.res));
-  for (let j = box.y0; j <= box.y1; j += step) {
-    const row = Math.floor(cy + (j - s.oy) / s.res);
-    if (row < 0 || row >= H) continue;
-    for (let i = box.x0; i <= box.x1; i += step) {
-      if (!s.d[j * s.w + i]) continue;
-      const col = Math.floor(cx + (flip ? s.ox - i : i - s.ox) / s.res);
-      if (col >= 0 && col < W) bodies[row * W + col] = 1;
+  const side = flip ? -1 : 1;
+  const firstCol = Math.floor(projectX(x) + (side * (box.x0 - s.ox)) / s.res);
+  const firstRow = Math.floor(projectY(y) + (box.y0 - s.oy) / s.res);
+  for (let j = box.y0, row = firstRow; j <= box.y1 && row < H; j += step, row++) {
+    if (row < 0) continue;
+    const from = j * s.w;
+    const into = row * W;
+    for (let i = box.x0, col = firstCol; i <= box.x1; i += step, col += side) {
+      if (col >= 0 && col < W && s.d[from + i]) bodies[into + col] = 1;
     }
   }
 }
