@@ -29,6 +29,6 @@ export const citadel: StageDef = {
     power: 1,
     adds: ["stalker", "eye"],
   },
-  twist: { name: "Black Sun", text: "Foes move and strike faster.", foePace: 1.2 },
+  twist: { name: "Black Sun", text: "Foes move and strike faster.", foePace: 1.45 },
   areas: [threshold, breach, depths, lastWatch],
 };

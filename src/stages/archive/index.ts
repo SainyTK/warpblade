@@ -28,7 +28,7 @@ export const archive: StageDef = {
     power: 1,
     adds: ["inkling", "pagewing"],
   },
-  twist: { name: "Gilded Pages", text: "Elites come twice as often.", eliteEvery: 9 },
+  twist: { name: "Gilded Pages", text: "Elites come four times as often.", eliteEvery: 4.5 },
   weakTo: "galecall",
   areas: [readingHalls, theStacks, sunkenRotunda],
   hazard: inkTides,

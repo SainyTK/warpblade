@@ -32,7 +32,7 @@ export const veil: StageDef = {
     moves: ["spikes", "pillars"],
     adds: ["golem", "sprite"],
   },
-  twist: { name: "Torn Veil", text: "Elites come three times as often.", eliteEvery: 6 },
+  twist: { name: "Torn Veil", text: "Elites come twice as often.", eliteEvery: 9 },
   weakTo: "gloamlantern",
   areas: AREAS,
   hazard: createVeilHazard(AREAS),
