@@ -4,7 +4,7 @@ import type { RunOutcome, RunReport, SourceResult, StageResult } from "../types/
 import { isHeroSource } from "../utils/sources";
 import { stageGrade } from "../utils/stageGrade";
 import { stageKey } from "../utils/trackedStats";
-import { stageProgress, stageWhere } from "./adventure";
+import { isAdventure, stageProgress, stageSeconds, stageWhere } from "./adventure";
 import { heldSources } from "./damageLedger";
 import { character, game, progress } from "./state";
 
@@ -16,7 +16,7 @@ function skillState(id: SourceId): Pick<SourceResult, "level" | "evolved"> {
 export function runReport(): RunReport {
   return {
     hero: character.id,
-    seconds: game.clock,
+    seconds: isAdventure() ? stageSeconds() : game.clock,
     cleared: game.cleared,
     level: progress.level,
     kills: game.kills,

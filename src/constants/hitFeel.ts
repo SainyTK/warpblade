@@ -37,7 +37,7 @@ export const HIT_WEIGHTS: Readonly<Record<HitWeight, HitWeightFeel>> = {
 
 export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce: 4 } as const;
 
-export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.17, least: 0.012, halfLife: 0.35 } as const;
+export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.095, least: 0.008, halfLife: 0.35 } as const;
 
 export const CONTACT_FLASH = {
   until: 0.7,
@@ -50,7 +50,7 @@ export const CONTACT_FLASH = {
 
 export const GHOST = { alpha: 0.42, tint: 0.85 } as const;
 
-export const HERO_STRUCK = { color: "#ff4058", amount: 0.55 } as const;
+export const HERO_STRUCK = { color: "#ff4058", amount: 0.36 } as const;
 
 export const STAGE_PULSE = { radius: 40, strength: 0.14, life: 0.12 } as const;
 

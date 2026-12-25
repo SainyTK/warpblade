@@ -144,7 +144,7 @@ The field is the middle of the stage's first area (`StageDef.areas[0]`), cropped
 The ledges that fit stay: a ledge that would cover the crystal or a Rift gate goes, one that only just reaches a gate moves inward, and a stage left with ledges on one side gets them mirrored on the other (`buildField`).
 The stage hazards move with the crop, and floor hazards keep clear of the crystal and the gates.
 Walls, spikes, the exit and the mentor are gone.
-The crystal stands at the center with 325 HP on every stage (`CRYSTAL`).
+The crystal stands at the center with 370 HP on every stage (`CRYSTAL`).
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (185 px for minions, 190 for mini bosses, 240 for bosses, `HERO_HUNT_RANGE`), and a foe that has started to hunt keeps on to 1.25 times that range (`HUNT`).
@@ -186,20 +186,21 @@ The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `THIN_FIELD_BY_SHARE`, `
 | --- | --- | --- | --- | --- | --- | --- |
 | 0% | 0:00 | 1 | 1.3 | 12 | 14 | 3 |
 | 7% | 0:21 | 5.3 | 1.7 | 13 | 15 | 3.1 |
-| 20% | 1:00 | 11.1 | 1.7 | 14 | 16 | 3.3 |
-| 33% | 1:39 | 15.3 | 1.8 | 16 | 18 | 3.5 |
-| 45% | 2:15 | 18.5 | 1.9 | 17 | 19 | 3.8 |
-| 70% | 3:30 | 23.8 | 2 | 18 | 21 | 4.4 |
-| 80% | 4:00 | 25.9 | 2.1 | 19 | 22 | 4.6 |
-| 100% | 5:00 | 30 | 2.3 | 20 | 23 | 5 |
+| 20% | 1:00 | 11.1 | 1.7 | 16 | 18 | 3.3 |
+| 33% | 1:39 | 15.3 | 1.8 | 18 | 21 | 3.5 |
+| 45% | 2:15 | 18.5 | 1.9 | 20 | 23 | 3.8 |
+| 70% | 3:30 | 23.8 | 2 | 23 | 26 | 4.4 |
+| 80% | 4:00 | 25.9 | 2.1 | 24 | 27 | 4.6 |
+| 100% | 5:00 | 30 | 2.3 | 26 | 30 | 5 |
 
 Values between the anchors are linear.
+A wide foe takes the room of up to three: one for every 22 px of its width (`FOE_ROOM` in `src/constants/formation.ts`), so a crowd of big foes still reads as single bodies.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
 While fewer foes stand than the thin field number, the wait for the next pack runs five times as fast (`THIN_FIELD_HASTE`), so a hero who clears fast is never left alone for long.
 Experience follows the clock, so more bodies do not raise the level.
 After the called elite or the mini boss falls there is a breather of at least 3 s (`BREATHER_SECONDS`).
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`) and only while fewer than 7 foes stand (`BIG_FIGHT_ALIVE_CAP`), so the field drains and the fight is about the big foe; an elite does neither.
+While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`) and only while fewer than 9 foes stand (`BIG_FIGHT_ALIVE_CAP`), so the field drains and the fight is about the big foe; an elite does neither.
 
 Fronts (`FRONTS`):
 
@@ -290,7 +291,7 @@ On 3 December 2026 the same method was used for the level cap, 12 picks, three r
 Late builds compound far less, since a stage now holds at most 6 skills of 3 ranks and about 5 chests.
 
 - Minion HP is fixed per foe type for the whole run (owner rule, 28 November 2026): each stage has a ladder of foe types (`StageDef.ladder`) on 8 steps (`LADDER_RUNGS`: levels 1, 5.1, 8.4, 12, 14.9, 16.4, 19 and 23.8).
-  A foe's HP = its step's hits x 0.5 (`PACK_HITS`) x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
+  A foe's HP = its step's hits x 0.62 (`PACK_HITS`) x 10 (`FOE_HIT`) x expected damage x crowd toughness at the step's level x the stage's HP multiplier; flyers take half (`FLYER_TOUGHNESS`).
   Pack foes take half their step's hits because a stage brings all its foes in 5 minutes.
   Step 1 foes always have 10 HP (5 for flyers), so one level-1 hit kills them on every stage and in co-op.
   Steps sit where crowd damage grows about 3 to 5 times, so a type falls from its step's hits to a few hits by the next step, when a tougher type takes over.
@@ -299,10 +300,11 @@ Late builds compound far less, since a stage now holds at most 6 skills of 3 ran
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
 - A pack elite has the HP of 36 hits at the clock's level whatever its type, 70% of that for a flyer (`PACK_ELITE`).
-- Called elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 340, boss 115) x the stage's HP multiplier.
+- Called elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 420, boss 300) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
-- Damage = `1 + 0.042 x (level - 1)` (x2.22 at 30) x the stage's damage multiplier; bosses and mini bosses x0.85 of that (`BIG_FOE_POWER`) and their own profile power.
+- A mini boss lasts at least about 30 s and a boss about 48 s (`FIGHT_PACE`, `src/game/bossFight/pace.ts`): one that loses HP faster than that pace takes less damage until the clock catches up, so a strong build still meets every phase.
+- Damage = `1 + 0.034 x (level - 1)` (x1.99 at 30) x the stage's damage multiplier; bosses and mini bosses x0.85 of that (`BIG_FOE_POWER`) and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 29`, which is the level band itself, through the existing aggression scaling.
 
 Every stage has the same foe HP and damage, the Sunlit Ruins' (owner decision, 3 December 2026): the stage tiers' x1.3 to x3 HP and x1.1 to x1.6 damage are gone, along with the crystal's 15% more HP per tier.

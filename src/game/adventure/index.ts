@@ -31,6 +31,7 @@ export {
   stageLookShare,
   stageProgress,
   stageRunId,
+  stageSeconds,
   stageSecondsLeft,
   stageStatus,
   stageViews,

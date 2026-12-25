@@ -172,6 +172,7 @@ export const stageCameraX = (slot: number): number => defense?.cameras.get(slot)
 export const heroCameraX = (): number => stageCameraX(heroSlot());
 export const stageViews = (): number[] => (defense?.cameras.size ? [...defense.cameras.values()] : [0]);
 export const inStageView = (x: number, margin: number): boolean => inAnyView(stageViews(), x, margin);
+export const stageSeconds = (): number => defense?.elapsed ?? 0;
 export const stageSecondsLeft = (): number => secondsLeft(defense?.elapsed ?? 0);
 export const stageWon = (): boolean => defense?.end === "held";
 export const crystalShattered = (): boolean => defense?.end === "shattered";
