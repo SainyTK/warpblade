@@ -4,6 +4,7 @@ import { hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { vfx } from "../../../vfx";
 import { chestY, muzzleX } from "../shared/aim";
+import { beamTrail } from "../shared/beamTrail";
 import { muzzleAt } from "../shared/shot";
 import { cannon } from "../shared/sounds";
 import { applyShell, shellRamp } from "./shells";
@@ -16,6 +17,7 @@ const LEVELS = [
 const REACH = 360;
 const AGAIN = 0.12;
 const AHEAD = 24;
+const BEAM_SECONDS = 0.14;
 
 export const FULL_LEVEL = LEVELS.length;
 
@@ -27,18 +29,7 @@ function blast(x: number, y: number, face: number, level: number): void {
   const end = face > 0 ? Math.min(right, x + REACH) : Math.max(left, x - REACH);
   const half = look.half * (tech("ca_si_beam") > 0 ? 2 : 1);
   const ramp = shellRamp();
-  vfx({ kind: "line", x, y, toX: end, toY: y, width: half * 2, ramp, life: 0.2 + level * 0.04 });
-  vfx({
-    kind: "book",
-    book: "beam",
-    x: (x + end) / 2,
-    y,
-    face,
-    ramp,
-    size: Math.abs(end - x),
-    stretch: (half * 2.4) / Math.abs(end - x || 1),
-    life: 0.24,
-  });
+  beamTrail(x, y, end, half * 2, ramp, BEAM_SECONDS + level * 0.05);
   vfx({ kind: "ring", x, y, ramp: formRamp(), radius: 14 + level * 8, life: 0.2, bend: 0.3 + level * 0.15 });
   muzzleAt(x, y, face, 0, 26 + level * 10);
   const hits = strike(

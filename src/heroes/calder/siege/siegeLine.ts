@@ -7,6 +7,7 @@ import type { MoveCue } from "../../../types/moves";
 import type { Box } from "../../../types/world";
 import { vfx } from "../../../vfx";
 import { chestY, muzzleX } from "../shared/aim";
+import { beamTrail } from "../shared/beamTrail";
 import { muzzleAt } from "../shared/shot";
 import { cannon } from "../shared/sounds";
 import { applyShell, everyShell, shellRamp } from "./shells";
@@ -37,7 +38,8 @@ function pulse(i: number): void {
   const shell = everyShell()[i % everyShell().length];
   const box = lineBox();
   const ramp = shellRamp(shell);
-  vfx({ kind: "line", x: box[0], y: chestY(), toX: box[2], toY: chestY(), width: HALF * 2, ramp, life: EVERY * 1.4 });
+  const [from, to] = hero.face > 0 ? [box[0], box[2]] : [box[2], box[0]];
+  beamTrail(from, chestY(), to, HALF * 2, ramp, EVERY);
   if (i === 0) {
     vfx({ kind: "speedLines", x: hero.x, y: chestY(), life: 0.3, color: formRamp()[1] });
     muzzleAt(muzzleX(20), chestY(), hero.face, 0, 60);
@@ -55,16 +57,8 @@ function pulse(i: number): void {
 function close(): void {
   const box = lineBox();
   vfx({ kind: "impactFrame", life: 0.06 });
-  vfx({
-    kind: "line",
-    x: box[0],
-    y: chestY(),
-    toX: box[2],
-    toY: chestY(),
-    width: HALF * 2.6,
-    ramp: formRamp(),
-    life: 0.3,
-  });
+  const [from, to] = hero.face > 0 ? [box[0], box[2]] : [box[2], box[0]];
+  beamTrail(from, chestY(), to, HALF * 2.6, formRamp(), 0.24);
   const hits = strike(box, { ...LAST, weight: "crush" }, { kind: "burst", move: "burst" });
   applyShell(
     hits.map((h) => h.foe),

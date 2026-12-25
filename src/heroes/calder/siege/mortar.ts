@@ -38,6 +38,7 @@ function burst(x: number, y: number): void {
 function dropShell(x: number, wait: number): void {
   let left = wait;
   let y = hero.y - HIGH;
+  const floor = surfaceBelow(x, hero.y - 2);
   addObject({
     step(dt) {
       left -= dt;
@@ -47,8 +48,8 @@ function dropShell(x: number, wait: number): void {
       y += FALL * dt;
       const box: [number, number, number, number] = [x - SIZE, y - SIZE, x + SIZE, y + SIZE];
       const struck = game.enemies.some((e) => e.hp > 0 && boxHit(box, enemyBox(e)));
-      if (struck || y >= surfaceBelow(x, y - FALL * dt)) {
-        burst(x, Math.min(y, surfaceBelow(x, y - FALL * dt) - 6));
+      if (struck || y >= floor) {
+        burst(x, Math.min(y, floor - 6));
         return false;
       }
       return true;
