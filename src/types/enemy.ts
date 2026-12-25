@@ -87,8 +87,6 @@ export interface Enemy {
   frozen: number;
   burn: number;
   burnTick: number;
-  /** in a co-op room, a mark for the hero who set it burning; null in solo play */
-  burner: object | null;
   shock: number;
   /** knocked down or tripped: cannot act */
   stun: number;
@@ -105,16 +103,10 @@ export interface Enemy {
   elite: boolean;
   /** seconds left slowed by a skill's cold */
   chill: number;
-  /** stacking damage over time from skills (poison, bleed, burn, lodged bolts), one entry per skill id */
-  stacks: SkillStacks[];
-  /** skill marks, one per source: each adds its share of extra damage from every source while it lasts */
-  marks: FoeMark[];
   /** boss phase: 1, or 2 once it is enraged */
   phase: number;
   /** hits taken while airborne: each holds it up less */
   airHits: number;
-  /** time before a wisp can slip away from a swing again */
-  evadeCd: number;
   /** staggered by a hero's blow for this long: its action is cut and it cannot act (game/enemies/stagger.ts) */
   stagger: number;
   /** its feet are held for this long (burning ground, a brand): a walker stops walking and does not hurt by touch */
@@ -137,28 +129,4 @@ export interface FoeScale {
   hp: number;
   damage: number;
   xp: number;
-}
-
-/** one skill's stacks on a foe: each stack deals `damage` every `every` seconds until `left` runs out */
-/** one skill's mark on a foe: seconds left, and the share of extra damage it adds (0.2 is +20%) */
-export interface FoeMark {
-  source: string;
-  left: number;
-  bonus: number;
-}
-
-export interface SkillStacks {
-  /** the skill's id: the ticks' damage source */
-  source: string;
-  stacks: number;
-  max: number;
-  /** damage of one stack's tick, before Might, Flow and a mark */
-  damage: number;
-  every: number;
-  /** seconds until the next tick */
-  next: number;
-  /** seconds left; each new stack refreshes it */
-  left: number;
-  /** in a co-op room, a mark for the hero who laid the stacks; null in solo play */
-  owner: object | null;
 }

@@ -17,14 +17,12 @@ import { launchEnemy } from "./enemies/airborne";
 import { foeSees } from "./enemies/awareness";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
-import { markBonus } from "./enemies/skillStatus";
 import { staggerFoe } from "./enemies/stagger";
 import { noteHit } from "./heavyShake";
 import { killEnemy } from "./kill";
 import { popNumber } from "./numbers";
 import { game } from "./state";
 
-const MOST_MARKED = 1;
 const FLASH_SECONDS = 0.1;
 
 export interface HitOptions {
@@ -156,8 +154,7 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     e.stun = Math.max(e.stun, GUARD.breakStun);
   }
   const loud = !o.dot;
-  const marked = base * (1 + Math.min(MOST_MARKED, markBonus(e)));
-  const taken = kindOf(e.type).takes?.(e, marked, loud) ?? marked;
+  const taken = kindOf(e.type).takes?.(e, base, loud) ?? base;
   const value = Math.max(1, Math.round(openTaken(e, taken, loud) * (isAdventure() ? pacedTaken(e) : 1)));
   recordStageDamage(e, value);
   e.hp -= value;
