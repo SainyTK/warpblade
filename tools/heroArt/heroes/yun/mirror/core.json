@@ -1,0 +1,15 @@
+{
+  "intro": "turning enemy blows aside with a white sword and a black sword in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["redirect", "a still receiving stance: feet planted, the white sword in the right hand raised upright before his face and the black sword in the left hand held flat across his waist, eyes calm, robe hanging still"],
+    ["turnBlow", "turning a blow around: body spun side-on, the white and black swords swung together in a wide circle from front to back, one high one low, robe and hair whipped around him in a spiral"],
+    ["halfStep", "a light half-circle step through the air: body leaning into a curve, one knee raised, both swords held out low to the sides, white right and black left, robe streaming behind"],
+    ["stillWater", "kneeling on one knee perfectly calm, both swords laid flat on the floor in front of him, white on the right and black on the left, both palms resting on his knee, robe spread on the floor, eyes closed"],
+    ["burstA", "floating just above the floor, both arms spread wide, the white sword pointing up to the right and the black sword pointing down to the left, head raised, robe and hair rising in a great wind"],
+    ["burstB", "both swords thrust out to both sides at full reach, white to the right and black to the left, body upright and centred, robe flung outward in every direction"],
+    ["executeA", "leaping up high with both swords raised overhead crossed, white in the right hand and black in the left, body arched like a bow, robe flowing down"],
+    ["executeB", "the finishing cut: sliding past low to the floor, both swords swept through ahead in an X, one leg stretched far behind, robe and hair a long streak"]
+  ],
+  "refs": ["yun/mirror/key"],
+  "grounded": ["redirect", "turnBlow", "stillWater", "burstB", "executeB"]
+}

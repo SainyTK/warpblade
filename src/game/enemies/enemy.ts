@@ -58,6 +58,7 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     frozen: 0,
     burn: 0,
     burnTick: 0,
+    burner: null,
     shock: 0,
     stun: 0,
     air: false,

@@ -1,0 +1,15 @@
+{
+  "intro": "pulling with a black sword in the left hand and a white sword in the right hand in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["blackA", "reaching out to hook: wide stance, the black sword in the left hand thrust far ahead with the blade turned like a hook, the white sword in the right hand held back at the hip, leaning forward"],
+    ["blackB", "hauling in: body thrown back onto the rear leg, the black sword in the left hand dragged back past his hip as if pulling a heavy rope, the white sword raised high behind, robe swept forward"],
+    ["gatherA", "both arms flung wide to both sides, the white sword far out to the right and the black sword far out to the left, chest open, knees bent, robe spread wide"],
+    ["gatherB", "both arms swept in together, the white and black swords crossed in front of his chest, body hunched and coiled, robe wrapping around him"],
+    ["sunderA", "leaping a little off the floor, both swords raised high overhead and crossed, white in the right hand and black in the left, back arched, robe rising"],
+    ["sunderB", "smashing down: very deep crouch, both swords driven down in front of him side by side into the floor, white in the right hand and black in the left, robe and hair thrown straight up"],
+    ["airBlack", "in the air, the black sword in the left hand swept from far below up toward his chest as if hooking something up, the white sword back, legs tucked, robe swirling"],
+    ["glide", "gliding high in the air, body almost level, both arms spread wide like wings with the white sword in the right hand and the black sword in the left hand, robe floating out behind and below"]
+  ],
+  "refs": ["yun/mirror/key"],
+  "grounded": ["blackA", "blackB", "gatherA", "gatherB", "sunderB"]
+}

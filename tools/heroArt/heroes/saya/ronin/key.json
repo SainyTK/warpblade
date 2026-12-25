@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "relaxed ronin stance, hand resting on the hilt, wild hair blowing"
+    ],
+    [
+      "windup",
+      "deep crouched draw stance, coiled, the straw hat on her back"
+    ],
+    [
+      "blow",
+      "the draw at full extension, long low lunge, the lightning-blue katana swept out in front"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the katana held out to the side, the torn haori and straw hat on her back clearly shown"
+    ],
+    [
+      "throw",
+      "flicking the blood off the blade with a sharp downward swing"
+    ],
+    [
+      "air",
+      "leaping cut, blade raised above her, wild hair streaming"
+    ],
+    [
+      "low",
+      "sliding low dash step, hand on the hilt, haori streaming"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the katana resting on her shoulder, free hand on her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "saya/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

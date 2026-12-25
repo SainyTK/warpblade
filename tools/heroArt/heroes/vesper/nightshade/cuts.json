@@ -1,0 +1,49 @@
+{
+  "intro": "a four-blow string of a hooded assassin with two poisoned blades, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "nsCut1a",
+      "a hunter's wind-up: low and coiled, hood forward, right poisoned blade drawn back past her hip, left blade held reversed by her chest"
+    ],
+    [
+      "nsCut1b",
+      "a fast low slash: stepping in, right blade swept flat across to the right at knee height, cloak whipping behind"
+    ],
+    [
+      "nsCut2a",
+      "a reversed grip raised: left blade lifted high beside her hooded head, right blade held low, weight shifting forward"
+    ],
+    [
+      "nsCut2b",
+      "a downward stab: left blade driven down and forward in a reversed grip, body leaning in close, cloak swinging forward"
+    ],
+    [
+      "nsCut3a",
+      "a crouch before a lunge: sunk very low, both blades held back along her arms, eyes up from under the hood"
+    ],
+    [
+      "nsCut3b",
+      "a springing lunge: body stretched low to the right, both poisoned blades thrust ahead together, cloak flying"
+    ],
+    [
+      "nsCut4a",
+      "a hook from behind: body turned away in back three-quarter view, right blade cocked behind her head, cloak wrapped"
+    ],
+    [
+      "nsCut4b",
+      "a vicious turning slash: whipping round to face right, right blade ripping across at throat height, cloak spread wide"
+    ]
+  ],
+  "refs": [
+    "vesper/nightshade/key"
+  ],
+  "grounded": [
+    "nsCut1a",
+    "nsCut1b",
+    "nsCut2a",
+    "nsCut2b",
+    "nsCut3a",
+    "nsCut4a",
+    "nsCut4b"
+  ]
+}

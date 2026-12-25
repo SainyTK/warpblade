@@ -282,7 +282,7 @@ export function bindPickDialog(): void {
 
 export function syncPickDialog(): void {
   finishChoice();
-  if (dialog.open && source !== SOLO && !source.waiting()) {
+  if (dialog.open && !chosen && !source.waiting()) {
     close();
   }
   if (dialog.open) {

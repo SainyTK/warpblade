@@ -1,7 +1,7 @@
 import { loadIcons } from "./icons";
 import { loadSprites } from "./sprites";
 
-export { hasSkillArt, skillArtUrl } from "./icons";
+export { skillArtUrl } from "./icons";
 export { spriteArt, spriteArtUrl } from "./sprites";
 export type { ArtSprite } from "./types";
 

@@ -1,0 +1,49 @@
+{
+  "intro": "fast savage saw-sword cuts and a blood charge in a hand-drawn arcade fighting game, the jagged blood-red saw-tooth greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "gash1a",
+      "wind-up for a fast cut: shoulders hunched, the saw-tooth greatsword pulled back over her right shoulder in both hands, snarling, weight forward"
+    ],
+    [
+      "gash1b",
+      "the fast downward cut finished: lunging forward, the saw-tooth greatsword swept down in front of her, blade pointing down and ahead, fur mantle flapping"
+    ],
+    [
+      "gash2a",
+      "wind-up for a backhand cut: torso twisted, the saw-tooth greatsword low behind her left hip, crouched like a wolf"
+    ],
+    [
+      "gash2b",
+      "the rising backhand cut finished: body uncoiled upward, both arms swung up and forward, the saw-tooth greatsword pointing up and ahead"
+    ],
+    [
+      "crouchA",
+      "a feral crouch gathering blood power: very low, one hand on the floor, the saw-tooth greatsword held back in the other hand, glowing red eyes, red mist around her"
+    ],
+    [
+      "crouchB",
+      "coiled to strike: lower still, both hands on the saw-tooth greatsword held far back behind her, back arched, teeth bared, red war paint glowing, fur mantle bristling"
+    ],
+    [
+      "ripB",
+      "a rising rip at its top: springing up off both feet, both arms straight up, the saw-tooth greatsword pointing at the sky, hair and fur streaming upward"
+    ],
+    [
+      "lungeA",
+      "about to lunge: dropped low on all fours like a wolf, the saw-tooth greatsword held low along her side, eyes on the target"
+    ]
+  ],
+  "refs": [
+    "brynn/berserker/key"
+  ],
+  "grounded": [
+    "gash1a",
+    "gash1b",
+    "gash2a",
+    "gash2b",
+    "crouchA",
+    "crouchB",
+    "lungeA"
+  ]
+}

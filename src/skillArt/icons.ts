@@ -27,5 +27,3 @@ export async function loadIcons(): Promise<void> {
 }
 
 export const skillArtUrl = (id: string): string | undefined => urls.get(id);
-
-export const hasSkillArt = (id: string): boolean => urls.has(id);

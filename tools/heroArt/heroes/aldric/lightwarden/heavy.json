@@ -1,0 +1,49 @@
+{
+  "intro": "heavy blows of the golden tower shield and the wall of light, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "bashA",
+      "wind-up for a tower shield bash: tower shield pulled back against his left side, shoulder turned away, sword of light low behind him, weight on the back foot"
+    ],
+    [
+      "bashB",
+      "the tower shield bash: the tall shield rammed forward with full body weight, front knee bent deep, back leg straight, robes streaming behind"
+    ],
+    [
+      "judgeA",
+      "gathering for judgement: deep crouch, sword of light held upright before his face in both hands, tower shield set beside him, light rising around his feet, halo blazing"
+    ],
+    [
+      "judgeB",
+      "high leap: in the air at the top of the jump, sword of light raised far above his head in both hands, tower shield on his arm, knees tucked, robes flying straight up"
+    ],
+    [
+      "judgeC",
+      "judgement has landed: very low wide crouch, sword of light driven down into the floor in front of him with both hands, tower shield braced beside it, robes thrown up"
+    ],
+    [
+      "slam",
+      "shoulder slam at the end of a charge: driving into something ahead behind the tower shield, shoulder dropped into it, legs bent and pushing hard, robes whipped forward"
+    ],
+    [
+      "bulwarkA",
+      "raising the tower shield high over his head in both hands, about to drive it down, back arched, robes lifting, halo blazing"
+    ],
+    [
+      "bulwarkB",
+      "the tower shield driven down edge first into the floor ahead of him, kneeling behind it with both hands on its top, light flaring up from where it struck"
+    ]
+  ],
+  "refs": [
+    "aldric/lightwarden/key"
+  ],
+  "grounded": [
+    "bashA",
+    "bashB",
+    "judgeA",
+    "judgeC",
+    "slam",
+    "bulwarkA",
+    "bulwarkB"
+  ]
+}

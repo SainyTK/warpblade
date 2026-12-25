@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "champion's en garde, long ruby rapier forward, parrying dagger held up near her chest"
+    ],
+    [
+      "windup",
+      "coiled to lunge, rapier drawn back beside her cheek, dagger forward"
+    ],
+    [
+      "blow",
+      "full lunge, front knee bent deep, ruby rapier extended far forward, dagger held back"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, both weapons held low, the back of the armour and the red half cape clearly shown"
+    ],
+    [
+      "throw",
+      "parrying with the dagger held high and crosswise, the rapier drawn back ready to riposte"
+    ],
+    [
+      "air",
+      "leaping thrust in the air, rapier pointed down and forward, cape flying"
+    ],
+    [
+      "low",
+      "low crouching riposte, one knee near the floor, rapier thrust upward"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the rapier raised in a salute, the dagger held at her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "cerise/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

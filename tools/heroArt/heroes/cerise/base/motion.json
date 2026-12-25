@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, side-on en garde, rapier held forward at chest height, free hand raised behind her"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, rapier swept down and back, hair trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, rapier held out to the side, hair blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, free hand touching the floor, rapier held out forward"
+    ],
+    [
+      "evade",
+      "a quick light backstep, leaning back on her rear foot, front foot lifted, rapier still pointed forward en garde, hair swinging forward"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, rapier flung out to the side"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on her back on the floor, head toward the left side of the cell and feet toward the right, rapier lying beside her, hair spread on the floor"
+    ]
+  ],
+  "refs": [
+    "cerise/base/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

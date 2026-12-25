@@ -1,0 +1,46 @@
+{
+  "intro": "her air dive, her execution and her ultimate, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "airDawn",
+      "diving down from the air: body angled steeply down and to the right, gold blade driven down ahead of her, skirts streaming up"
+    ],
+    [
+      "executeA",
+      "leaping up for a finishing blow: high in the air, back arched, both blades raised above her head in a cross, skirts streaming down"
+    ],
+    [
+      "executeB",
+      "the finishing blow landed: dropped to one knee, both blades driven down and forward in a cross, hair thrown forward"
+    ],
+    [
+      "burstA",
+      "calling a total eclipse: standing tall, both blades crossed high above her head, face turned up, the glowing ring at her back huge"
+    ],
+    [
+      "burstB",
+      "the light going out: arms flung wide to both sides with a blade in each hand, head bowed, skirts spread like wings"
+    ],
+    [
+      "finSlam",
+      "landing from a leap with both blades slammed down into the floor ahead of her, deep crouch, skirts crashing forward"
+    ],
+    [
+      "flourish",
+      "both blades joined end to end above her head into one long double blade, held in both hands, standing on one toe, the glowing ring blazing"
+    ],
+    [
+      "twinAir",
+      "in the air, both blades swept down and forward together in one cut, knees tucked, skirts flying up"
+    ]
+  ],
+  "refs": [
+    "vesper/eclipse/key"
+  ],
+  "grounded": [
+    "executeB",
+    "burstA",
+    "burstB",
+    "finSlam"
+  ]
+}

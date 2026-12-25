@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, the golden tower shield held up in front of his body, sword of light ready beside it"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, shield and sword swept down at his sides, robes trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, shield held out to the side, robes blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, the tower shield planted on the floor in front to brace"
+    ],
+    [
+      "evade",
+      "a forward shield charge, leaning hard forward behind the golden tower shield, robes streaming behind"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, shield arm flung out wide"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on his back on the floor, head toward the left side of the cell and feet toward the right, the tower shield and sword lying beside him"
+    ]
+  ],
+  "refs": [
+    "aldric/lightwarden/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

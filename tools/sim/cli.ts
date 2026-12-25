@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { BOTS } from "./bots/index.ts";
+import { findBot } from "./bots/index.ts";
 import { loadGame } from "./load.ts";
 import { play } from "./play.ts";
 
@@ -15,10 +15,7 @@ const { values } = parseArgs({
   },
 });
 
-const bot = BOTS[values.bot];
-if (!bot) {
-  throw new Error(`no bot ${values.bot}: ${Object.keys(BOTS).join(", ")}`);
-}
+const bot = await findBot(values.bot);
 const { game, server } = await loadGame(`?stage=${values.stage}`);
 const started = performance.now();
 const report = play(game, {

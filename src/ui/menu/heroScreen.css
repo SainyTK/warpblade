@@ -310,6 +310,12 @@
   color: var(--night);
   background: var(--class);
 }
+.class-node[data-mastered] {
+  border-color: var(--gold);
+}
+.class-node[data-mastered] .class-name {
+  color: var(--gold);
+}
 .class-node[data-start] .class-start {
   visibility: visible;
 }
@@ -323,6 +329,70 @@
 }
 .class-node.deny {
   animation: row-deny 240ms steps(1) both;
+}
+.hero-jobs {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.hero-job-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  outline: none;
+}
+.hero-job-row:focus {
+  border-color: var(--accent);
+}
+.hero-job-label {
+  width: 60px;
+  font-size: 15px;
+  line-height: 1;
+}
+.hero-job-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.hero-job {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--job);
+  background: transparent;
+  border: 2px solid var(--job);
+  cursor: pointer;
+}
+.hero-job[aria-checked="true"] {
+  color: var(--night);
+  background: var(--job);
+}
+.hero-job[data-locked] {
+  color: var(--muted);
+  border-color: var(--key);
+  cursor: not-allowed;
+}
+.hero-job .lock-icon {
+  width: 7px;
+  height: 8px;
+  image-rendering: pixelated;
+}
+.hero-job.deny,
+.hero-lock.deny {
+  animation: row-deny 240ms steps(1) both;
+}
+.hero-job-hint {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--mist);
 }
 .hero-lock {
   display: inline-flex;
@@ -372,48 +442,81 @@
   }
 }
 @media (max-width: 600px) and (min-height: 521px) {
+  .hero-screen {
+    gap: 10px;
+  }
   .hero-tile {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
   }
   .hero-page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
   .hero-art {
-    min-height: 156px;
+    min-height: 124px;
     border-right: 0;
     border-bottom: 2px solid var(--line);
   }
   .hero-bust {
-    width: 224px;
-    height: 224px;
+    top: -6px;
+    bottom: auto;
+    width: 180px;
+    height: 180px;
   }
   .hero-figure {
-    right: -4px;
-    bottom: -8px;
-    width: 128px;
-    height: 112px;
+    right: 0;
+    width: 124px;
+    height: 120px;
   }
-  .hero-info {
-    align-content: start;
-    padding: 12px 14px;
+  .hero-page .hero-info {
+    gap: 3px;
+    padding: 8px 12px;
   }
   .hero-name {
-    font-size: 26px;
+    font-size: 24px;
+  }
+  .form-buttons dd {
+    font-size: 12px;
+  }
+  .class-tree {
+    grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1fr) 6px minmax(0, 1fr);
+  }
+  .class-node {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: center;
+    gap: 4px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .class-face {
+    grid-row: auto;
+    width: 36px;
+    height: 36px;
+  }
+  .class-blurb {
+    display: none;
+  }
+  .class-name {
+    font-size: 13px;
+  }
+  .class-foot {
+    flex-direction: column;
+    gap: 4px;
   }
 }
 @media (max-height: 520px) {
   .hero-screen,
   .stage-screen {
-    gap: 8px;
+    gap: 6px;
   }
   .hero-roster {
     gap: 6px;
   }
   .hero-tile {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
   .hero-screen .menu-back,
   .stage-screen .menu-back {
@@ -422,55 +525,80 @@
     padding-block: 0;
   }
   .hero-page {
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
   }
   .hero-art {
-    min-height: 196px;
+    min-height: 150px;
   }
   .hero-bust {
-    left: -10px;
-    width: 224px;
-    height: 224px;
-    bottom: -28px;
+    top: -4px;
+    bottom: auto;
+    left: -8px;
+    width: 160px;
+    height: 160px;
   }
-  .hero-figure {
-    right: -14px;
-    bottom: -8px;
-    width: 128px;
-    height: 112px;
+  .hero-figure,
+  .hero-form {
+    display: none;
   }
-  .hero-info {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 18px;
+  .hero-page .hero-info {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 3px 10px;
+    padding: 6px 12px;
+  }
+  .hero-page .hero-info > :not(.hero-head, .hero-title) {
+    grid-column: 1 / -1;
+  }
+  .stage-info {
     gap: 4px 18px;
     padding: 6px 14px;
   }
-  .hero-info > .hero-name,
-  .hero-info > .hero-title,
-  .hero-info > .hero-blurb {
-    grid-column: 1;
-  }
-  .hero-info > .hero-stats {
-    grid-row: 1 / span 3;
-    grid-column: 2;
-    align-content: center;
-    margin: 0;
-  }
-  .hero-info > .hero-jobs,
-  .hero-info > .hero-traits,
-  .hero-info > .hero-lock {
-    grid-column: 1 / -1;
-  }
   .hero-name {
-    font-size: 22px;
+    font-size: 20px;
   }
   .hero-title,
-  .hero-blurb,
-  .hero-traits,
-  .hero-stats dt,
+  .hero-core,
   .hero-job-label {
     font-size: 13px;
     line-height: 1.15;
+  }
+  .hero-form {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .form-buttons {
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 2px 8px;
+  }
+  .form-buttons dd {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.15;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .form-buttons .cap {
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .class-node {
+    grid-template-columns: 30px minmax(0, 1fr);
+    min-height: 0;
+    padding: 5px 6px;
+  }
+  .class-face {
+    width: 30px;
+    height: 30px;
+  }
+  .class-blurb {
+    display: none;
+  }
+  .class-name {
+    font-size: 14px;
   }
   .hero-job {
     padding: 3px 8px;

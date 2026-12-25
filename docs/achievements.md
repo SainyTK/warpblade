@@ -29,7 +29,7 @@ A press the bank cannot pay for shakes the price.
 A locked hero never starts a run.
 In a co-op lobby, Left and Right step only through the heroes this player has unlocked.
 
-Charms, charm slots and evolution recipes found across runs are a separate system with no coins; see `docs/unlocks.md`.
+Unlocks and Class Mastery are separate systems with no coins; see `docs/unlocks.md` and `docs/growth-design.md`.
 
 ## Tracking
 
@@ -39,14 +39,16 @@ The game reports what happens through `feat()` in `src/game/feat.ts`, called whe
 | Event | Where |
 | --- | --- |
 | A foe slain, with its rank and type | `killEnemy` in `src/game/kill.ts` |
-| A wave reached | `startWave` in `src/game/waves.ts` |
-| A wave cleared, with the hero | `endWave` in `src/game/endWave.ts` |
+| A stage section reached | `src/game/adventure/advance.ts` |
+| A big foe felled, with the hero | `src/game/adventure/bigFoes.ts` |
 | A run ended, cleared or fallen | `endRun` in `src/game/runEnd.ts` |
-| A blow landed, with the moves in the combo so far | `meleeHit` in `src/game/meleeHit.ts` |
-| A perfect dodge or a parry | `rewardPerfectDodge` in `src/game/hero/perfectDodge.ts` and the shared guard's parry in `src/game/hero/heroGuard.ts` |
-| A mini boss or boss made to reel | `reelFoe` in `src/game/enemies/reel.ts` |
+| A perfect evade, a counter | `src/combat/evade.ts` |
+| An execution, with the foe's rank | `src/combat/execute.ts` |
+| A foe broken, with its rank | `src/combat/duel/break.ts` |
+| A new rank step | `src/combat/rank.ts` |
 | The Cinder Smith gone spent | `startSpent` in `src/stages/foundry/foes/cindersmith/spent.ts` |
-| An ultimate skill taken, a skill's new level, a skill evolved | `raiseSkill` and `evolveSkill` in `src/game/build/raise.ts` |
+| A class taken, an ascension taken | `answerPick` in `src/game/progress.ts` |
+| A chest opened | `src/game/chests.ts` |
 | Coins banked | `bankCoins` in `src/game/coins.ts`, and the co-op host and guest at run end |
 | A hero's own stat counted | the hero's kit, through the `heroCount` and `heroBest` feats |
 
@@ -62,11 +64,11 @@ The studio's playtest bots set `warpblade-playtest` in local storage, and the de
 
 ## Saving
 
-Earned achievements and the tracked stats are optional fields of the `warpblade-meta-v2` save: `achievements` and `tracked`.
+Earned achievements and the tracked stats are optional fields of the `warpblade-meta-v3` save: `achievements` and `tracked`.
 The kills per foe type are the optional `tracked.foes` record; a save from before 0.12.0 has none and counts from zero, and a foe type the game no longer has is dropped on load.
 A save from before them loads with its coins and Armory levels and nothing earned.
 `parseMeta` in `src/utils/metaSave.ts` keeps only the ids the game still has.
-A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats and bought heroes over (`docs/meta-progress.md`, Saving).
+A 1.x save under `warpblade-meta-v2` and a 0.14.2 save under `warpblade-meta-v1` carry their achievements, tracked stats and heroes over (`docs/meta-progress.md`, Saving).
 
 ## Where the player sees them
 
@@ -95,6 +97,9 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 | Heroes | Brynn's Trial | Clear wave 10 with Brynn | 40 | |
 | Heroes | Zafir's Trial | Clear wave 10 with Zafir | 40 | |
 | Heroes | Calder's Trial | Clear wave 10 with Calder | 40 | |
+| Heroes | Second Path | Advance into a class | 30 | |
+| Heroes | Ascended | Ascend a class | 50 | |
+| Heroes | Master | Raise a class to Mastery 5 | 150 | |
 | Foes | Culling | Slay 100 foes | 20 | |
 | Foes | Thinning the Night | Slay 3,000 foes | 80 | |
 | Foes | Endless Blade | Slay 15,000 foes | 200 | Thinning the Night |
@@ -106,23 +111,12 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 | Foes | Quenched | Catch the Cinder Smith spent 10 times | 40 | |
 | Foes | Warden's End | Slay the Rift Warden | 100 | Deep Rift |
 | Foes | Lights Out | Defeat The Unblinking | 500 | Warpblade |
-| Skill | Flowing Steel | Land the fifth move of a combo | 40 | |
-| Skill | Untouchable | Make 25 perfect dodges or parries | 40 | |
-| Skill | Off Balance | Make a mini boss or boss reel 10 times | 40 | |
-| Skill | Final Art | Take an ultimate skill | 30 | |
-| Skill | Evolved | Evolve a skill | 50 | |
-| Skill | Unbroken Line | As Cerise, land 6 ripostes in one chain | 50 | |
-| Skill | Hundred Answers | As Cerise, land 100 ripostes | 60 | |
-| Skill | Bulwark | As Aldric, block 500 blows with your guard | 60 | |
-| Skill | Dawnbringer | As Aldric, kindle Radiance 50 times | 60 | |
-| Skill | Never Miss a Beat | As Vesper, reach the top of Tempo 40 times | 60 | |
-| Skill | One Stroke | As Saya, release stored cuts on 6 foes with one sheathe | 60 | |
-| Skill | A Thousand Blades | As Yun, send out 300 spirit swords with Sword Stream and Sword Lotus | 60 | |
-| Skill | Groundbreaker | As Brynn, split the floor with 50 fissures | 60 | |
-| Skill | Clean Sweep | As Brynn, strike 6 foes with one Wide Sweep | 40 | |
-| Skill | Eye of the Storm | As Zafir, let the sand ring cut foes 500 times | 80 | |
-| Skill | Hot Hands | As Calder, make 40 quick reloads | 60 | |
-| Skill | Six for Six | As Calder, land 6 Triggers in a row | 80 | |
+| Skill | Shattered Guard | Break 25 foes | 40 | |
+| Skill | Untouchable | Make 25 perfect evades | 40 | |
+| Skill | Off Balance | Break a mini boss or boss 10 times | 40 | |
+| Skill | Executioner | Execute 50 foes | 40 | |
+| Skill | Turned Aside | Counter 25 blows | 40 | |
+| Skill | Stylish | Reach rank S | 50 | |
 | Coins | Coin Purse | Bank 500 coins from runs | 25 | |
 | Coins | Treasury | Bank 3,000 coins from runs | 100 | Coin Purse |
 | Coins | Outfitted | Buy 10 levels in the Armory | 30 | |
@@ -131,7 +125,7 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 The trials are built from the roster: `src/constants/achievements.ts` adds one for every hero in `CHARACTERS`, with the id `trial-<id>` and the same reward.
 Since waves stream their quota of foes (`docs/growth-design.md`), a full clear slays about 620 foes where it slew about 190, so the two larger kill goals went up from 1,000 and 5,000 to 3,000 and 15,000 to stay about as far off in runs.
 They keep their ids, `kills-1000` and `kills-5000`, so saves that earned them keep them.
-The 25 shared achievements pay 2,080 coins, each hero's trial 40 and the heroes' own 12 achievements 730, so the page lists 46 achievements that together pay 3,170 coins.
+The 29 shared achievements pay 2,360 coins and each hero's trial 40, so the page lists 38 achievements that together pay 2,720 coins.
 
 ## A hero's own achievements
 
@@ -150,7 +144,7 @@ The hero's kit counts the stat with `feat`:
 
 Every achievement id starts with `<id>-` and every hero stat with `<id>.`, so two heroes never share one.
 The stats are saved with the player's other tracked stats, under `tracked.hero`.
-Kael's list is empty; every other hero has one or two, listed in the table above.
+Every hero's list is empty in 2.0; the 1.x heroes' own achievements went with their kits.
 
 ## Adding a hero
 

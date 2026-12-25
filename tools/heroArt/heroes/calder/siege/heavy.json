@@ -1,0 +1,50 @@
+{
+  "intro": "bracing and firing a huge cannon gun sword in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cannonA",
+      "wind-up for a point-blank cannon shot: crouched, the cannon gun sword pulled back at his hip in both hands, barrel aimed ahead, weight on the back foot"
+    ],
+    [
+      "cannonB",
+      "the point-blank cannon shot: lunging forward with the cannon gun sword thrust ahead level, then rocked back by a huge recoil, both arms straight, heels sliding"
+    ],
+    [
+      "bashA",
+      "turning the cannon gun sword around so its heavy butt faces ahead, elbows back, shoulders hunched"
+    ],
+    [
+      "bash",
+      "a hard butt smash: ramming the heavy butt of the cannon gun sword straight ahead with both hands, shoulder down, front foot stamping"
+    ],
+    [
+      "brace",
+      "bracing to fire: feet planted very wide, knees bent, the cannon gun sword held level at chest height in both hands pointing ahead, leaning into it, armour plates locked"
+    ],
+    [
+      "braceHot",
+      "bracing at full charge: very wide low stance, the cannon gun sword level ahead, teeth gritted, body straining forward, cap and goggles tight"
+    ],
+    [
+      "beam",
+      "firing the cannon gun sword: shoved backward by the recoil, both arms straight ahead holding it level, heels dragging along the floor, ammo drums swinging forward"
+    ],
+    [
+      "mortarA",
+      "planting the butt of the cannon gun sword on the floor beside him with the barrel pointing straight up at the sky, kneeling on one knee"
+    ]
+  ],
+  "refs": [
+    "calder/siege/key"
+  ],
+  "grounded": [
+    "cannonA",
+    "cannonB",
+    "bashA",
+    "bash",
+    "brace",
+    "braceHot",
+    "beam",
+    "mortarA"
+  ]
+}

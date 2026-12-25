@@ -1,0 +1,15 @@
+{
+  "intro": "one continuous string of four fast rapier thrusts in a hand-drawn arcade fighting game, a fencer's footwork, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["thrust1a", "wind-up for a chest-high thrust: side-on fencing stance, rapier pulled back with the hand beside her right cheek and the point aimed ahead, free hand raised high behind her head, weight on the back leg"],
+    ["thrust1b", "the chest-high thrust at full extension: short quick lunge, rapier arm and blade in one straight level line far ahead, free hand flung back, jacket tails swinging back"],
+    ["thrust2a", "recovering into the second thrust: front foot drawn back under her, rapier hand low at her hip with the point up and forward, shoulders turned, hair swinging forward"],
+    ["thrust2b", "a second thrust from the hip: stepping forward hard, rapier arm straight and level at chest height, body square to the front, jacket tails flying back"],
+    ["thrust3a", "wind-up for a low thrust: crouched low, front knee deeply bent, rapier held low beside her back knee with the point aimed at the floor ahead"],
+    ["thrust3b", "the low thrust: very low long lunge with the back leg straight along the floor, rapier aimed forward and slightly down at knee height, free hand on the floor behind her"],
+    ["thrust4a", "wind-up for a rising thrust: rising from a crouch, rapier hand drawn down at her hip with the point aimed up and forward, chin up, looking up ahead"],
+    ["thrust4b", "the rising thrust: up on the toes of her front foot, whole body stretched upward and forward, rapier arm reaching up ahead at a steep angle, point high above her head level, hair flying up behind"]
+  ],
+  "refs": ["cerise/base/key"],
+  "grounded": ["thrust1a", "thrust1b", "thrust2a", "thrust2b", "thrust3a", "thrust3b", "thrust4a", "thrust4b"]
+}

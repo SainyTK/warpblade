@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, broadsword held low and forward, the spiked gauntlet raised like a guard"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, broadsword swept down and back, cape trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, gauntlet raised, cape blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, the spiked gauntlet slammed on the floor, broadsword held out"
+    ],
+    [
+      "evade",
+      "a heavy forward shoulder charge behind the raised spiked gauntlet, broadsword held back"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, broadsword flung out to the side"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on his back on the floor, head toward the left side of the cell and feet toward the right, the broadsword lying beside him, cape spread on the floor"
+    ]
+  ],
+  "refs": [
+    "aldric/oathbreaker/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

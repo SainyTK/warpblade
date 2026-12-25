@@ -1,0 +1,32 @@
+import type { MasterDye } from "../types/masterDye";
+
+/** the master colours of every class, by "<hero>/<class>" */
+export const MASTER_DYES: Readonly<Record<string, MasterDye>> = {
+  "kael/base": { turn: 60 },
+  "kael/riftdancer": { turn: 180 },
+  "kael/prism": { turn: 120 },
+  "cerise/base": { turn: 240 },
+  "cerise/rosemaestra": { turn: 240 },
+  "cerise/champion": { turn: 300 },
+  "aldric/base": { turn: 120 },
+  "aldric/lightwarden": { turn: 180, gold: true },
+  "aldric/oathbreaker": { turn: 240 },
+  "vesper/base": { turn: 240 },
+  "vesper/eclipse": { turn: 240, gold: true },
+  "vesper/nightshade": { turn: 300 },
+  "saya/base": { turn: 120 },
+  "saya/petalblade": { turn: 240 },
+  "saya/ronin": { turn: 120 },
+  "yun/base": { turn: 120 },
+  "yun/immortal": { turn: 60 },
+  "yun/mirror": { turn: 320, gold: true, white: 0xc8a0ff },
+  "brynn/base": { turn: 240, gold: true },
+  "brynn/earthshaker": { turn: 180, gold: true },
+  "brynn/berserker": { turn: 300, gold: true },
+  "zafir/base": { turn: 180, gold: true },
+  "zafir/sandcaller": { turn: 325, gold: true },
+  "zafir/mirage": { turn: 240, gold: true },
+  "calder/base": { turn: 180, leather: true },
+  "calder/siege": { turn: 180, gold: true },
+  "calder/deadeye": { turn: 290, leather: true },
+};

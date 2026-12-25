@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { BOTS } from "../bots/index.ts";
+import { findBot } from "../bots/index.ts";
 import { loadGame } from "../load.ts";
 import { play } from "../play.ts";
 
@@ -47,13 +47,14 @@ const wrapLanded = (): void => {
   };
 };
 const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;
+const player = await findBot(values.bot);
 play(game, {
   hero: "kael",
   form: values.form,
   stage: values.stage,
   seconds: 420,
   seed: Number(values.seed),
-  bot: { ...BOTS[values.bot], think: (g, pad, seen) => { wrapLanded(); watch(); BOTS[values.bot].think(g, pad, seen); } },
+  bot: { ...player, think: (g, pad, seen) => { wrapLanded(); watch(); player.think(g, pad, seen); } },
 });
 const rows: string[] = [];
 for (const band of [...blows.keys()].map(Number).sort((a, b) => a - b)) {

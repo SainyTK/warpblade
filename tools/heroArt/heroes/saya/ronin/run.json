@@ -1,0 +1,50 @@
+{
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 20 degrees, her left hand holding the scabbard at her hip, right arm swinging, wild hair and torn haori streaming back. The NEAR leg is the one closer to the viewer, drawn fully in front; the FAR leg is the one farther away, drawn partly hidden and one shade darker. The second row is the other half of the stride, so in every column the legs have swapped: where the top pose has the near leg in front of the body, the pose below it has the near leg behind the body",
+  "poses": [
+    [
+      "run1",
+      "the NEAR leg reaches far forward in front of the body with the heel touching the floor; the FAR leg is behind the body, stretched back"
+    ],
+    [
+      "run2",
+      "the NEAR leg is bent under the body taking the weight; the FAR leg is behind the body, folded up with the heel high, body lowest"
+    ],
+    [
+      "run3",
+      "the NEAR leg is straight under the body; the FAR knee swings forward past it in front of the body"
+    ],
+    [
+      "run4",
+      "the NEAR leg pushes off behind the body; the FAR knee is raised high in front, both feet off the floor, body highest"
+    ],
+    [
+      "run5",
+      "the FAR leg reaches far forward in front of the body with the heel touching the floor; the NEAR leg is behind the body, stretched back"
+    ],
+    [
+      "run6",
+      "the FAR leg is bent under the body taking the weight; the NEAR leg is behind the body, folded up with the heel high, body lowest"
+    ],
+    [
+      "run7",
+      "the FAR leg is straight under the body; the NEAR knee swings forward past it in front of the body"
+    ],
+    [
+      "run8",
+      "the FAR leg pushes off behind the body; the NEAR knee is raised high in front, both feet off the floor, body highest"
+    ]
+  ],
+  "refs": [
+    "saya/ronin/key"
+  ],
+  "grounded": [
+    "run1",
+    "run2",
+    "run3",
+    "run4",
+    "run5",
+    "run6",
+    "run7",
+    "run8"
+  ]
+}

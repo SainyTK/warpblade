@@ -1,0 +1,108 @@
+{
+  "sheets": {
+    "sheet1": [
+      [
+        "ve_hook",
+        "a long dark blade hooking forward, curving like a reaper's hook"
+      ],
+      [
+        "ve_steady",
+        "two blades balanced on a fine set of scales"
+      ],
+      [
+        "ve_eclipse",
+        "a black moon covering a pale sun, a thin bright ring around it"
+      ],
+      [
+        "ve_shadow",
+        "a dark shadow copy of a twin blade fighter stretching long across the floor"
+      ],
+      [
+        "ve_finish",
+        "a long dark blade and a short pale blade crossing in a finishing X"
+      ],
+      [
+        "ve_flip",
+        "a fighter silhouette flipping head over heels over a foe, blades out"
+      ],
+      [
+        "ve_ed_halo",
+        "a glowing gold eclipse ring halo"
+      ],
+      [
+        "ve_ed_turn",
+        "a gold blade and a black blade swept around in a full turning circle"
+      ],
+      [
+        "ve_ed_step",
+        "a spinning dancer silhouette whirling into a disc of gold and black cuts"
+      ],
+      [
+        "ve_ed_corona",
+        "the flaring corona of a black sun, gold light streaming out"
+      ],
+      [
+        "ve_ed_dance",
+        "a dancing shadow silhouette with gold blades, five ghost poses behind it"
+      ],
+      [
+        "ve_ed_sun",
+        "a black sun with a thin gold ring, lasting and steady"
+      ],
+      [
+        "ve_ns_cut",
+        "a hooked dagger catching a foe's leg, poison yellow-green edge"
+      ],
+      [
+        "ve_ns_dagger",
+        "two barbed throwing daggers dripping yellow-green poison"
+      ],
+      [
+        "ve_ns_veil",
+        "a hooded figure fading into dark smoke, only the eyes showing"
+      ],
+      [
+        "ve_ns_roll",
+        "a hooded figure rolling, a trail of yellow-green poison mist behind"
+      ],
+      [
+        "ve_ns_venom",
+        "a single fat drop of glowing yellow-green venom"
+      ],
+      [
+        "ve_ns_hundred",
+        "a storm of small knives flying outward, all tipped with yellow-green poison"
+      ],
+      [
+        "ve_totality",
+        "a total eclipse, a black disc with a blazing gold corona exploding outward"
+      ],
+      [
+        "ve_twin_suns",
+        "two eclipsed suns side by side, a gold and a black, blazing"
+      ],
+      [
+        "ve_nightfall",
+        "a crescent moon over a hooded silhouette vanishing in a burst of shadow"
+      ],
+      [
+        "ve_venom",
+        "a blindfolded foe silhouette wrapped in glowing yellow-green venom mist"
+      ]
+    ],
+    "fix1": [
+      [
+        "ve_ed_halo",
+        "a dancer's head and shoulders seen from behind, a glowing gold halo ring floating above"
+      ],
+      [
+        "ve_ed_corona",
+        "a gold blade and a black blade crossed, long gold rays streaming out from where they cross"
+      ],
+      [
+        "ve_ed_sun",
+        "a black sun hanging over a dark horizon, a gold hourglass in front of it"
+      ]
+    ]
+  }
+}

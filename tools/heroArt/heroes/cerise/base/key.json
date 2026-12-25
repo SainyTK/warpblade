@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "fencing en garde, side-on, rapier arm extended forward, free hand raised behind her head, knees bent"
+    ],
+    [
+      "windup",
+      "coiled to lunge, weight on the back leg, rapier drawn back beside her cheek, point aimed forward"
+    ],
+    [
+      "blow",
+      "full fencing lunge, front knee bent deep, back leg straight, rapier arm and blade in one straight line far forward"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the rapier held point down at her side, the back of the white jacket and her long hair clearly shown"
+    ],
+    [
+      "throw",
+      "a flourish: rapier swept up in a wide arc overhead, free hand flung out wide"
+    ],
+    [
+      "air",
+      "leaping forward thrust in the air, body stretched, rapier pointed down and forward"
+    ],
+    [
+      "low",
+      "low crouching parry, one knee near the floor, rapier held crosswise above her head"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the rapier raised upright before her face in a fencer's salute, free hand on her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

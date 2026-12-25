@@ -55,7 +55,7 @@ export const JUMP: IconArt = {
 
 export const SKILL: IconArt = {
   rows: ["....W....", "...WCW...", "..WCCCW..", "WWCCWCCWW", "..WCCCW..", "...WCW...", "....W....", "........."],
-  colors: { W: WHITE, C: 0x7fe3ff },
+  colors: { W: WHITE, C: 0x7af0b0 },
 };
 
 export const BURST: IconArt = {
@@ -77,3 +77,8 @@ export const coreArt = (accent: Color): IconArt => ({
   rows: ["...WWW...", "..WAAAW..", ".WAAWAAW.", "WAAWWWAAW", ".WAAWAAW.", "..WAAAW..", "...WWW..."],
   colors: { W: WHITE, A: accent },
 });
+
+export const REST: IconArt = {
+  rows: [".RR.RR.", "RWRRRRR", "RRRRRRR", "RRRRRRR", ".RRRRR.", "..RRR..", "...R..."],
+  colors: { W: WHITE, R: 0x5ee08a },
+};

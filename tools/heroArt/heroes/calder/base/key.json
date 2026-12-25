@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "ready stance, the gun sword held forward in his right hand, finger near the trigger, coat hanging"
+    ],
+    [
+      "windup",
+      "wind-up, gun sword drawn back behind his shoulder, body coiled"
+    ],
+    [
+      "blow",
+      "slash finished forward with a shot, the gun sword fully extended, the muzzle at the tip pointed ahead"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the gun sword resting on his shoulder, the back of the brown coat clearly shown"
+    ],
+    [
+      "throw",
+      "aiming the gun sword straight ahead with both hands like a rifle, braced"
+    ],
+    [
+      "air",
+      "flying upward from the recoil of a downward shot, gun sword pointed at the floor, coat flaring"
+    ],
+    [
+      "low",
+      "kneeling and reloading, the cylinder swung open, a brass round in his fingers"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the gun sword resting on his shoulder, free hand in his coat pocket, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

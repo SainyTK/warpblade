@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "guard stance, kite shield raised in front of his chest, sword held ready above the shield rim, feet planted"
+    ],
+    [
+      "windup",
+      "wind-up for a shield bash, shield pulled back on his left arm, sword low behind him, body twisted"
+    ],
+    [
+      "blow",
+      "powerful shield bash, shield thrust forward with full body weight, front knee bent, sword drawn back"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the shield on his back, sword held low, the navy cape clearly shown"
+    ],
+    [
+      "throw",
+      "throwing the kite shield forward like a disc, throwing arm fully extended, the shield just leaving his hand, sword held back"
+    ],
+    [
+      "air",
+      "leaping overhead strike, sword raised high in both hands above his head, shield on his arm, cape flying up"
+    ],
+    [
+      "low",
+      "kneeling behind the planted kite shield, braced, sword ready beside it"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the sword held upright before his chest in a knight's salute, shield resting at his side, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

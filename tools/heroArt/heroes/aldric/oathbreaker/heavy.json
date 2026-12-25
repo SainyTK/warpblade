@@ -1,0 +1,50 @@
+{
+  "intro": "the gauntlet, the quake, bearing blows and chains, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cleaveA",
+      "wind-up for an overhead cleave: broadsword lifted high over his head in the right hand, spiked gauntlet thrust forward, weight on the back foot, cape lifting"
+    ],
+    [
+      "cleaveB",
+      "the overhead cleave at full extension: broadsword brought down hard in front of him at knee height, deep lunge, ember sparks along the blade"
+    ],
+    [
+      "quakeA",
+      "gathering a quake: spiked gauntlet raised high above his head as a fist, broadsword held back, knees coiled, ember cracks blazing all over the armour"
+    ],
+    [
+      "quakeB",
+      "the quake: dropped to one knee, spiked gauntlet punched down into the floor, broadsword held out behind, cape and hair blown straight up"
+    ],
+    [
+      "bear",
+      "bearing the blows: standing firm with chest thrust forward and arms spread wide open inviting a strike, broadsword low in the right hand, gauntlet open, chin up, feet planted"
+    ],
+    [
+      "defy",
+      "defiance: a roaring shove forward with the spiked gauntlet open, the whole body lunging, embers bursting from the armour cracks, cape snapping back"
+    ],
+    [
+      "chainA",
+      "throwing chains: spiked gauntlet thrust out ahead with the fist open, black iron chains with ember links flying from it, broadsword held back"
+    ],
+    [
+      "chainB",
+      "dragging in the chains: leaning far back, spiked gauntlet pulled back to his chest gripping black iron chains, heels dug in, cape swinging forward"
+    ]
+  ],
+  "refs": [
+    "aldric/oathbreaker/key"
+  ],
+  "grounded": [
+    "cleaveA",
+    "cleaveB",
+    "quakeA",
+    "quakeB",
+    "bear",
+    "defy",
+    "chainA",
+    "chainB"
+  ]
+}

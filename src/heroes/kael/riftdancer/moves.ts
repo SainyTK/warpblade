@@ -7,10 +7,7 @@ const cross = (at: number, radius: number, width: number) => [
   slashAt(at + 0.03, { radius: radius * 0.92, from: -60, to: 105, width: width * 0.85 }),
 ];
 
-/** the same six buttons with two swords: every string is quicker, wider and lighter on its feet */
-export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
-  ...KAEL_AIR,
-  ...KAEL_CORE,
+const RIFT_STRINGS: Readonly<Record<string, MoveDef>> = {
   cut1: {
     name: "Double cut",
     button: "light",
@@ -108,6 +105,13 @@ export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.3, until: 0.35, box: [-14, -52, 52, 6], power: 4, breaks: 3, push: 150, weight: "crush" }],
     cues: [...cross(0.25, 50, 22), ...ghostAt(0.12, 0.2), dustAt(0.3, 9, 24)],
   },
+};
+
+/** the same six buttons with two swords: every string is quicker, wider and lighter on its feet */
+export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
+  ...RIFT_STRINGS,
+  ...KAEL_AIR,
+  ...KAEL_CORE,
   execute: {
     ...KAEL_CORE.execute,
     cues: [

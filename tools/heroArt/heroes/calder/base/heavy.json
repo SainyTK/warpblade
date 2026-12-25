@@ -1,0 +1,48 @@
+{
+  "intro": "stabbing and firing with a gun sword in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "stabA",
+      "wind-up for a stab: body coiled back, the gun sword pulled back beside his hip with the point aimed ahead, left hand reaching forward, weight on the back foot"
+    ],
+    [
+      "stabB",
+      "a long lunging stab: body stretched forward, front knee deeply bent, back leg straight, sword arm fully extended with the gun sword level at chest height, free arm thrown back"
+    ],
+    [
+      "pommelA",
+      "turning the gun sword around in his grip so the pommel faces ahead, elbow drawn back for a short strike, crouched, eyes narrowed"
+    ],
+    [
+      "pommel",
+      "a short hard pommel strike: punching the pommel of the gun sword straight ahead at face height, shoulder driven forward, coat swinging"
+    ],
+    [
+      "diveA",
+      "in the air, flipping the gun sword point down in both hands above his head, knees drawn up, coat flying up"
+    ],
+    [
+      "diveB",
+      "dropping straight down feet first, both hands driving the gun sword point down below his feet, body straight and tense, coat streaming upward"
+    ],
+    [
+      "executeA",
+      "driving the gun sword forward at chest height with both hands, leaning in hard, front foot planted, coat swinging forward"
+    ],
+    [
+      "executeB",
+      "firing with the blade still thrust forward: body thrown back by a huge recoil, both arms straight ahead holding the gun sword level, heels digging into the floor, hair and coat blown back"
+    ]
+  ],
+  "refs": [
+    "calder/base/key"
+  ],
+  "grounded": [
+    "stabA",
+    "stabB",
+    "pommelA",
+    "pommel",
+    "executeA",
+    "executeB"
+  ]
+}

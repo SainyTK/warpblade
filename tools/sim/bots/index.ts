@@ -1,8 +1,11 @@
-import { casual } from "./casual.ts";
-import { flee } from "./flee.ts";
-import { idle } from "./idle.ts";
-import { mash } from "./mash.ts";
-import { thinker } from "./thinker.ts";
 import type { Bot } from "./types.ts";
 
-export const BOTS: Readonly<Record<string, Bot>> = { idle, flee, mash, casual, thinker };
+/** a bot lives in bots/<name>.ts and exports itself under its own name */
+export async function findBot(name: string): Promise<Bot> {
+  const file: Record<string, Bot> = await import(`./${name}.ts`);
+  const bot = file[name];
+  if (!bot) {
+    throw new Error(`bots/${name}.ts does not export ${name}`);
+  }
+  return bot;
+}

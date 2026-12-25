@@ -1,0 +1,50 @@
+{
+  "intro": "a quick four-cut string with a slim gun sword in the right hand and a revolver in the left hand, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a quick slash: the slim gun sword raised beside his right shoulder, the revolver aimed ahead in his left hand, weight on the back leg, duster swinging back"
+    ],
+    [
+      "cut1b",
+      "the quick slash finished: lunging forward, the slim gun sword swept down across in front of him, the revolver held out ahead, duster flying"
+    ],
+    [
+      "cut2a",
+      "wind-up for a back slash: crouched, the slim gun sword low behind his left hip, the revolver raised beside his head, hat brim low"
+    ],
+    [
+      "cut2b",
+      "the back slash finished: body rising on the front foot, the slim gun sword swung up and forward, the revolver pointed ahead at chest height"
+    ],
+    [
+      "cut3a",
+      "wind-up for a low slash: dropping into a crouch, the slim gun sword held high behind him, the revolver pointed down ahead"
+    ],
+    [
+      "cut3b",
+      "the low slash finished: very low lunge, the slim gun sword swept along near the floor ahead, the revolver held out level, duster spread on the floor"
+    ],
+    [
+      "cut4a",
+      "wind-up for a spin: turning away in back three-quarter view, both weapons held out wide to the sides, duster flaring, hat tilted"
+    ],
+    [
+      "cut4b",
+      "the spin finished facing right: both arms flung out, the slim gun sword level ahead and the revolver level behind, duster whirling around him"
+    ]
+  ],
+  "refs": [
+    "calder/deadeye/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "cut4a",
+    "cut4b"
+  ]
+}

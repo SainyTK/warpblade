@@ -52,7 +52,7 @@ export function createStageView(canvas: HTMLCanvasElement): StageView {
       }
       post.render(renderer, camera, screen);
     },
-    loadSheet: (id) => sheets.load(id),
+    loadSheet: (id, dye) => sheets.load(id, dye ?? null),
     sheetReady: (id) => sheets.ready(id),
     reset() {
       effects.clear();

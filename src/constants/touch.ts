@@ -21,7 +21,7 @@ export const TOUCH_ACCENT: Readonly<Record<TouchButtonAction, number>> = {
   jump: 0xe8e6f6,
   evade: 0xb4a8ff,
   heavy: 0xffc86a,
-  skill: 0x7fe3ff,
+  skill: 0x7af0b0,
   core: 0xffffff,
   burst: 0xff7ae0,
 };

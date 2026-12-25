@@ -1,4 +1,4 @@
-from constants import ASK, KEY_LINE, KEY_SHEET, PORTRAIT_STYLE, SHEET_LAYOUT, SHEET_STYLE
+from constants import ASK, KEY_LINE, KEY_SHEET, PORTRAIT_KEY_LINE, PORTRAIT_STYLE, SHEET_LAYOUT, SHEET_STYLE
 from models import Design, Sheet
 
 
@@ -35,7 +35,7 @@ def portrait_prompt(design: Design, sheet: Sheet) -> str:
     look = " ".join(p.pose for p in sheet.poses)
     lines = [
         f"Prompt: {identity(design)}",
-        KEY_LINE if attaches_key(sheet, design) else "",
+        PORTRAIT_KEY_LINE if attaches_key(sheet, design) else "",
         look,
         PORTRAIT_STYLE.format(colour=design.colour),
     ]

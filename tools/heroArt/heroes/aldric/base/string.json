@@ -1,0 +1,50 @@
+{
+  "intro": "short sword cuts thrown from behind a raised kite shield, and the shield guard, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a chop over the shield: kite shield held up in front of his chest, sword arm cocked high above the shield rim with the blade pointing back over his shoulder, weight on the back foot, cape still"
+    ],
+    [
+      "cut1b",
+      "the chop at full extension: shield still up in front, sword swung down and forward over the shield rim, blade level ahead at chest height, front knee bent, cape flicking back"
+    ],
+    [
+      "cut2a",
+      "wind-up for a low thrust past the shield: crouched behind the shield, sword drawn back beside his right hip with the point forward, shoulders turned, cape hanging low"
+    ],
+    [
+      "cut2b",
+      "the low thrust: long lunge, shield held forward, sword arm stabbing straight ahead under the shield's lower tip, blade level at knee height, back leg straight, cape thrown back"
+    ],
+    [
+      "cut3a",
+      "wind-up for a big rising cut: body twisted far to the back, shield pulled in against his chest, sword low behind him with the tip near the floor, knees deep"
+    ],
+    [
+      "cut3b",
+      "the big rising cut at its top: shield arm flung wide behind him, sword swept up and forward high over his head, chest open, rising on the front toes, cape swirling up"
+    ],
+    [
+      "shieldUp",
+      "braced guard: kite shield thrust forward and held high at face level with both feet planted wide, shoulder behind the shield, sword held back and low ready, head down behind the rim"
+    ],
+    [
+      "counter",
+      "perfect guard: shield punched forward at full arm's length with a burst of force, front knee bent, back leg straight, sword held back, cape snapping back, hair blown back"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "shieldUp",
+    "counter"
+  ]
+}

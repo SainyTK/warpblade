@@ -1,0 +1,46 @@
+{
+  "intro": "the dawn dome, air blows, plunges and executions in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "aegisA",
+      "raising the tower shield to the sky: standing tall, tower shield lifted high over his head, sword of light pointed down at his side, robes lifting, halo blazing"
+    ],
+    [
+      "aegisB",
+      "a great release of dawn light: feet apart, tower shield planted in the floor, sword arm thrown out wide, back arched, head raised, hair and robes blown straight up"
+    ],
+    [
+      "airA",
+      "in the air: wind-up for an air cut, sword of light raised behind his head, tower shield held under him, knees tucked, robes flying up"
+    ],
+    [
+      "airB",
+      "in the air: the air cut swung forward and down across his body, sword of light low ahead, tower shield arm back, legs trailing"
+    ],
+    [
+      "plungeA",
+      "in the air: gathering for a plunge, tower shield drawn up under his chin, sword of light held back, knees pulled to his chest, robes billowing"
+    ],
+    [
+      "plungeB",
+      "in the air: dropping straight down feet first standing on top of the tower shield held flat beneath him like a falling slab, sword of light raised, robes streaming straight up"
+    ],
+    [
+      "executeA",
+      "standing over a fallen foe: sword of light reversed in both hands raised high above his head with the point down, tower shield slung on his back, chin up, halo blazing"
+    ],
+    [
+      "executeB",
+      "the finishing blow: kneeling on one knee, sword of light driven straight down into the floor in front of him with both hands, head bowed, a column of light rising from the blade"
+    ]
+  ],
+  "refs": [
+    "aldric/lightwarden/key"
+  ],
+  "grounded": [
+    "aegisA",
+    "aegisB",
+    "executeA",
+    "executeB"
+  ]
+}

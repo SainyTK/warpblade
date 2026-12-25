@@ -1,0 +1,15 @@
+{
+  "intro": "a champion's riposte with rapier and parrying dagger, a disarm and a finishing thrust in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["riposte", "the riposte stance: low side-on guard, gold parrying dagger held up and forward catching the air, ruby rapier held back and ready, eyes narrowed"],
+    ["riposteMiss", "caught off guard after a missed parry: dagger and rapier swung out wide to both sides, body twisted open, off balance on her back foot, startled face"],
+    ["parried", "the instant of a perfect parry: gold dagger swept hard to the outside at head height catching a blow, ruby rapier drawn back ready to answer, a sharp smile"],
+    ["disarm", "a disarming twist: ruby rapier point whipped sharply upward from low to high in a small circle, wrist snapped up, dagger held across her chest"],
+    ["runThrough", "running past an enemy after a thrust: low dashing stride, body almost horizontal, ruby rapier held straight back behind her along her arm, cape streaming behind"],
+    ["executeA", "a champion's salute before the kill: standing tall, ruby rapier raised upright before her face, gold dagger held down at her side, eyes closed, cape settling"],
+    ["executeB", "the finishing thrust: an enormous deep lunge, back knee almost touching the floor, ruby rapier driven straight ahead at chest height with full force, dagger flung back"],
+    ["pass", "a passing dash forward: body low and turned side-on, sliding forward, ruby rapier held close along her body pointing back, cape streaming behind"]
+  ],
+  "refs": ["cerise/champion/key"],
+  "grounded": ["riposte", "riposteMiss", "parried", "disarm", "executeA", "executeB", "pass"]
+}

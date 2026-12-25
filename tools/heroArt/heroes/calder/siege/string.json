@@ -1,0 +1,46 @@
+{
+  "intro": "heavy cannon gun sword blows in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a heavy cut: the huge cannon gun sword hoisted over his right shoulder in both hands, body leaning back, front foot lifting"
+    ],
+    [
+      "cut1b",
+      "the heavy cut landed: deep forward crouch, the cannon gun sword swept down in front of him, blade near the floor, ammo drums swinging"
+    ],
+    [
+      "cut2a",
+      "wind-up for a cleaving sweep: body twisted far back, the cannon gun sword held level behind him at waist height in both hands, knees bent"
+    ],
+    [
+      "cut2b",
+      "the cleaving sweep finished: wide low stance, the cannon gun sword swung flat all the way out ahead at waist height, armour plates shifting, feet planted"
+    ],
+    [
+      "air1a",
+      "in the air, the cannon gun sword raised high above his head in both hands, knees tucked, ready to chop down"
+    ],
+    [
+      "air1b",
+      "in the air, the chop finished, the cannon gun sword swung down in front, body curled over it"
+    ],
+    [
+      "crashA",
+      "in the air, turning the cannon gun sword barrel down in both hands, body upright, legs drawn up"
+    ],
+    [
+      "crashB",
+      "falling hard feet first, the cannon gun sword pointed straight down below him like a pile driver, body straight, ammo drums lifting"
+    ]
+  ],
+  "refs": [
+    "calder/siege/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b"
+  ]
+}

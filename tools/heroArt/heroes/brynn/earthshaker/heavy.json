@@ -1,0 +1,50 @@
+{
+  "intro": "heavy stone greatsword blows in a hand-drawn arcade fighting game, the enormous stone-slab greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "rendA",
+      "wind-up for a rising drag: crouched very low, the stone greatsword dug into the floor behind her with both hands, looking forward, about to tear it up"
+    ],
+    [
+      "rendB",
+      "the rising drag at full height: body stretched up, both arms swung high forward, the stone greatsword pointing up and forward, chunks of earth thrown up with it"
+    ],
+    [
+      "rendC",
+      "recovering from the rising drag: stepping forward, the stone greatsword coming back down to rest on her right shoulder, breathing out"
+    ],
+    [
+      "faultA",
+      "the top of a colossal overhead blow: up on her toes, back arched, the stone greatsword raised high behind her head in both hands, mouth open in a roar"
+    ],
+    [
+      "faultB",
+      "the colossal blow has landed: very deep crouch, the stone greatsword buried edge first in the floor in front of her, both arms locked straight down, hair and sash thrown straight up"
+    ],
+    [
+      "faultC",
+      "hauling the stone greatsword back up out of the floor: legs wide, leaning back, both hands pulling the blade up, its tip still in the ground"
+    ],
+    [
+      "tackleA",
+      "bracing for a shoulder charge: body crouched and turned side-on, her stone shoulder plate pointed ahead, the stone greatsword held low behind her in the right hand"
+    ],
+    [
+      "tackleB",
+      "a shoulder tackle at full drive: body thrown forward almost level, stone shoulder plate leading, back leg straight and pushing, the stone greatsword dragged behind her, hair streaming back"
+    ]
+  ],
+  "refs": [
+    "brynn/earthshaker/key"
+  ],
+  "grounded": [
+    "rendA",
+    "rendB",
+    "rendC",
+    "faultA",
+    "faultB",
+    "faultC",
+    "tackleA",
+    "tackleB"
+  ]
+}
