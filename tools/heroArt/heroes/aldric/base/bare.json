@@ -1,0 +1,49 @@
+{
+  "intro": "the basic moves of the character while his shield is thrown away. All poses WITHOUT the shield: the kite shield is NOT in the picture at all, no shield on his arm or back. He holds the steel arming sword in his right hand and his left hand is empty and open",
+  "poses": [
+    [
+      "bareIdle1",
+      "calm ready stance, knees bent, weight low, sword held forward and low in the right hand, empty left hand raised open in front, cape hanging"
+    ],
+    [
+      "bareIdle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cape drifting up"
+    ],
+    [
+      "bareRise",
+      "jumping upward, body stretched tall, one knee raised, sword swept down and back, empty left arm reaching up, cape trailing down"
+    ],
+    [
+      "bareFall",
+      "falling, legs reaching down for the floor, arms raised out for balance, sword out to the side, cape blown upward"
+    ],
+    [
+      "bareLand",
+      "deep landing crouch, both knees bent hard, empty left hand touching the floor, sword held out behind"
+    ],
+    [
+      "bareHurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out wide, sword still in the right hand"
+    ],
+    [
+      "bareSkid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched ahead with the heel down, arms out for balance, cape swinging forward past him"
+    ],
+    [
+      "bareTurn",
+      "turning around quickly, body side-on, cape wrapping around him, sword held close to the chest, empty left hand pulled in"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key",
+    "aldric/base/motion"
+  ],
+  "grounded": [
+    "bareIdle1",
+    "bareIdle2",
+    "bareLand",
+    "bareHurt",
+    "bareSkid",
+    "bareTurn"
+  ]
+}
