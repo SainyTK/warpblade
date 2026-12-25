@@ -13,6 +13,7 @@ import { ENEMIES } from "../constants/enemies";
 import { FLOW } from "../constants/growth";
 import { SPARKS } from "../constants/palette";
 import { sfx } from "../services/audio";
+import type { KillBlow } from "../types/body";
 import type { SourceId } from "../types/build";
 import type { Enemy } from "../types/enemy";
 import type { DamageTag } from "../types/game";
@@ -123,7 +124,7 @@ function block(e: Enemy, base: number, source: SourceId): HitResult {
   game.fx.push(createImpact(cx + e.face * 6, cy - 4, -e.face, false, SPARKS.hot));
   sfx.block();
   e.guardHits++;
-  if (e.hp <= 0) killEnemy(e, source);
+  if (e.hp <= 0) killEnemy(e, source, { dir: -e.face, damage: value, heavy: false, bodiesPassed: 0 });
   return "blocked";
 }
 
@@ -149,6 +150,11 @@ function ignition(e: Enemy, source: SourceId): void {
   e.burn = 0;
   const [cx, cy] = enemyCenter(e);
   explode(cx, cy, { radius: IGNITION_RADIUS, damage: progress.stats.ap * power, burn: 2, brands: 0, source });
+}
+
+function killBlow(e: Enemy, damage: number, o: HitOptions): KillBlow {
+  const dir = o.dot ? 0 : Math.sign(o.fromX === undefined ? (o.kx ?? 0) : e.x - o.fromX);
+  return { dir, damage, heavy: !!o.heavy || !!o.finisher, bodiesPassed: 0 };
 }
 
 /** Apply a hit: back attacks deal 1.5x, airborne foes take 2x, crits 1.75x, all stacking. Guards stop light sword blows. */
@@ -249,6 +255,6 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     });
   }
   if (!o.dot) resonate({ foe: e, damage: value, source, depth: o.proc ?? 0 });
-  if (e.hp <= 0) killEnemy(e, source);
+  if (e.hp <= 0) killEnemy(e, source, killBlow(e, value, o));
   return "hit";
 }
