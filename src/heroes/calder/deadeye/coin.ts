@@ -6,6 +6,7 @@ import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { SpriteView } from "../../../types/stageView";
 import { vfx } from "../../../vfx";
+import { chestY } from "../shared/aim";
 import { SHOOTABLE, type Shootable } from "../shared/shot";
 import { markedFoes, takeMarks } from "./marks";
 
@@ -18,6 +19,8 @@ const EVERY = 0.05;
 const BOUNCE = { power: 1.4, perMark: 1.1, breaks: 0.8, least: 0.5 } as const;
 const SPIN = 14;
 const MOST_COINS = 3;
+const GUN_LINE = 15;
+const GLINT_EVERY = 0.06;
 
 const inSight =
   (x: number) =>
@@ -96,6 +99,8 @@ export function tossCoin(): void {
   let vy: number = TOSS.vy;
   let age = 0;
   let done = false;
+  const floor = surfaceBelow(hero.x, hero.y - 2);
+  let glint = 0;
   const coin: Shootable = {
     tag: SHOOTABLE,
     x: hero.x + face * TOSS.ahead,
@@ -115,7 +120,22 @@ export function tossCoin(): void {
       vy += gravity * dt;
       coin.x += face * TOSS.vx * dt;
       coin.y += vy * dt;
-      const landed = vy > 0 && coin.y >= surfaceBelow(coin.x, coin.y - 4);
+      const landed = vy > 0 && coin.y >= floor;
+      glint -= dt;
+      if (vy > 0 && Math.abs(coin.y - chestY()) <= GUN_LINE && glint <= 0) {
+        glint = GLINT_EVERY;
+        vfx({
+          kind: "sparks",
+          x: coin.x,
+          y: coin.y,
+          ramp: formRamp(),
+          count: 3,
+          spread: 360,
+          speed: 40,
+          life: 0.1,
+          length: 2,
+        });
+      }
       return !done && !landed && age < MOST_SECONDS;
     },
     views: (): SpriteView[] => [
