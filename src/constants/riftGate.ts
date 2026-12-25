@@ -2,6 +2,7 @@ export const RIFT_GATE = {
   type: "riftgate",
   inset: 108,
   half: 13,
+  floorClear: 26,
   height: 53,
   barWidth: 26,
   hits: 45,

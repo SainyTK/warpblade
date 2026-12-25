@@ -130,14 +130,14 @@ export const STAGE_CHEST = { eliteEvery: 16 } as const;
 
 export const COOP_ALIVE_CAP_SCALE = 1.5;
 
-export const HERO_HUNT_RANGE = { minion: 150, mini: 190, boss: 240 } as const;
+export const HERO_HUNT_RANGE = { minion: 185, mini: 190, boss: 240 } as const;
 
 export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as const;
 
-export const MARCH = { from: 34, ease: 20, closing: 85, speed: 165, fullAt: 180, slowest: 18, most: 8 } as const;
+export const MARCH = { from: 34, ease: 20, closing: 95, speed: 200, fullAt: 180, slowest: 18, most: 8 } as const;
 
 export const CRYSTAL = {
-  hp: 280,
+  hp: 300,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.15,
   strikeMost: 4,
