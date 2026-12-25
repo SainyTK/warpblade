@@ -16,8 +16,8 @@ import {
   WAVE_JITTER,
 } from "../../constants/defense";
 import { FOE_ROOM } from "../../constants/formation";
-import { SWARM_TOUGHNESS } from "../../constants/stageArc";
 import { RIFT_GATE } from "../../constants/riftGate";
+import { SWARM_TOUGHNESS } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
 import type { Enemy, EnemyType } from "../../types/enemy";
