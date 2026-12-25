@@ -12,12 +12,53 @@
       body {
         background: #0c0a18;
       }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        background: #0c0a18;
+      }
+      .boot svg {
+        width: 56px;
+        height: 72px;
+        shape-rendering: crispEdges;
+        animation: boot-glow 900ms steps(4) infinite alternate;
+      }
+      .boot i {
+        width: 120px;
+        height: 8px;
+        border: 2px solid #3a3560;
+        background: linear-gradient(#7fe3ff, #7fe3ff) no-repeat 0 / 24px 100%;
+        animation: boot-run 1100ms steps(12) infinite alternate;
+      }
+      @keyframes boot-glow {
+        to {
+          opacity: 0.55;
+        }
+      }
+      @keyframes boot-run {
+        to {
+          background-position: 100% 0;
+        }
+      }
     </style>
     <link rel="preload" href="/node_modules/@fontsource/tiny5/files/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body data-menu="title">
+    <div class="boot" id="boot" role="status" aria-label="Loading Warpblade">
+      <svg viewBox="0 0 7 9" aria-hidden="true">
+        <path fill="#2f6fb0" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
+        <path fill="#7fe3ff" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
+        <path fill="#e8fbff" d="M3 2h1v2h-1v1h-1v-2h1z" />
+      </svg>
+      <i></i>
+    </div>
     <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
     <div class="safe-area" id="safeArea" aria-hidden="true"></div>
 

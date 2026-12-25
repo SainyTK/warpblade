@@ -19,6 +19,7 @@ import { bindAchievementToasts } from "./ui/achievements/achievementToast";
 import { bindKeyboard } from "./ui/bindKeyboard";
 import { bindPauseButton } from "./ui/bindPauseButton";
 import { drawDangerGlow } from "./ui/dangerGlow";
+import { byId } from "./ui/dom";
 import { fitStage } from "./ui/fitStage";
 import { paintScene } from "./ui/gameCanvas";
 import { updateHud } from "./ui/hud";
@@ -52,6 +53,7 @@ if (trainingHero) {
   openMenu("title");
 }
 joinFromInvite();
+byId("boot").remove();
 
 const painting = paintsStage();
 
