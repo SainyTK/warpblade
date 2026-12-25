@@ -223,7 +223,7 @@ function ended(run: MoveRun, cut: boolean): void {
 }
 
 export const BLOOD_BERSERKER: HeroKit = {
-  moves: { ...BRYNN_SHARED, ...BLOOD_SWINGS, ...BLOOD_STANCES, ...BLOOD_RELEASES, ...BLOOD_TOOLS },
+  moves: { ...BLOOD_SWINGS, ...BRYNN_SHARED, ...BLOOD_STANCES, ...BLOOD_RELEASES, ...BLOOD_TOOLS },
   own: (): BerserkerState => ({ ...freshCharge(), ...freshBlood() }),
   press,
   release(button) {

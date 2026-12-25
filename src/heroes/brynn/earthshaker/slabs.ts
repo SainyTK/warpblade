@@ -64,6 +64,10 @@ function holdBack(slab: Slab, e: Enemy): void {
   if (Math.abs(gap) >= HALF + half) {
     return;
   }
+  if (e.rank !== "minion") {
+    crumble(slab);
+    return;
+  }
   const side = Math.sign(gap) || -hero.face;
   e.x = slab.x + side * (HALF + half);
   if (Math.sign(e.vx) === -side) {
@@ -110,7 +114,9 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
     step(dt) {
       age += dt;
       for (const e of game.enemies) {
-        holdBack(slab, e);
+        if (!slab.gone) {
+          holdBack(slab, e);
+        }
       }
       const over = slab.gone || age >= slabLife();
       if (over) {

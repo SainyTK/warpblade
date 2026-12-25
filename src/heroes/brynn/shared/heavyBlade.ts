@@ -17,7 +17,6 @@ import {
   tickCharge,
 } from "./charge";
 import { FURY, type FuryState, freshFury, furyFull, furyGauge, giveFury, soakedGold, spendFury } from "./fury";
-import { BRYNN_SHARED } from "./moves";
 import { plungeShock } from "./plunge";
 import { swingReach } from "./swingReach";
 import { tackleCounter, tackleMove } from "./tackle";
@@ -153,7 +152,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
   }
 
   return {
-    moves: { ...BRYNN_SHARED, ...spec.moves },
+    moves: spec.moves,
     own: () => ({ ...freshCharge(), ...freshFury(), ...spec.own?.() }) satisfies ChargeState & FuryState,
     press,
     release(button) {
