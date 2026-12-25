@@ -1,3 +1,4 @@
+import { preloadEffectArt } from "../../effectArt";
 import { place } from "../../engine/frame";
 import type { DrillProfile, Session, SkillCast } from "../../types/drill";
 import type { Pose } from "../../types/pose";
@@ -24,6 +25,9 @@ const shownCast = ({ fighter, fadingCast }: Session): SkillCast | null => fighte
 
 export function createDrillView(profile: DrillProfile) {
   const portrait = loadPortrait(profile);
+  if (profile.art) {
+    void preloadEffectArt([profile.art]);
+  }
   const motion = createFighterMotion(drillClips(profile, drillMotion(profile)));
   const slashes = createSlashView();
   const trail = createDashTrail();
