@@ -53,11 +53,6 @@
   translate: -50% -50%;
 }
 
-html.touch-play .pause {
-  width: 44px;
-  height: 44px;
-}
-
 /* the Controls screen shows the same faces, drawn small */
 .touch-face {
   display: inline-flex;

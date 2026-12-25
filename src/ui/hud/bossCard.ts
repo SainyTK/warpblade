@@ -1,5 +1,5 @@
-import { bossCardView } from "../game/bossFight";
-import { byId } from "./dom";
+import { bossCardView } from "../../game/bossFight";
+import { byId } from "../dom";
 
 const card = byId("bossCard");
 const label = byId("bossCardLabel");

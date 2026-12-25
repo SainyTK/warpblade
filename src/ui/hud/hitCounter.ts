@@ -1,6 +1,6 @@
-import { HIT_COUNT } from "../constants/combat";
-import { hero } from "../game/state";
-import { byId } from "./dom";
+import { HIT_COUNT } from "../../constants/combat";
+import { hero } from "../../game/state";
+import { byId } from "../dom";
 
 /** The hit counter beside the stage: the hero's hits in a row, popping on every new hit and warmer at each tier. */
 const box = byId("hitCount");

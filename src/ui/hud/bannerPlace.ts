@@ -1,7 +1,7 @@
-import { BANNER_ABOVE_CRYSTAL, BANNER_BELOW_HUD, BANNER_FONT } from "../constants/banner";
-import { CRYSTAL } from "../constants/defense";
-import { GROUND, H } from "../constants/stage";
-import { byId } from "./dom";
+import { BANNER_ABOVE_CRYSTAL, BANNER_BELOW_HUD, BANNER_FONT } from "../../constants/banner";
+import { CRYSTAL } from "../../constants/defense";
+import { GROUND, H } from "../../constants/stage";
+import { byId } from "../dom";
 
 const stage = byId("stage");
 const hud = stage.querySelector<HTMLElement>(".hud");

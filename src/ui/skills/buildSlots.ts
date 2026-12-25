@@ -1,6 +1,6 @@
 import "./buildSlots.css";
 import { ELEMENT_ORDER, ELEMENTS } from "../../constants/elements";
-import { MASTERY, SKILL_SLOTS } from "../../constants/growth";
+import { MASTERY } from "../../constants/growth";
 import { MASTERY_KIND } from "../../constants/skillLabels";
 import { character, progress } from "../../game/state";
 import { ARTS } from "../../stages/arts";
@@ -14,8 +14,6 @@ import { iconUrl, skillIcon } from "./icons/iconImage";
 import { levelPips } from "./levelPips";
 
 type SlotKind = "skill" | "art" | "element";
-
-const ART_SLOTS = 8;
 
 /** one held skill or charm: its icon and its mark, a level, Mastery pips or none; an evolved skill is framed in gold */
 function slot(kind: SlotKind, icon: string, label: string, mark: HTMLElement | null, evolved: boolean): HTMLElement {
@@ -87,20 +85,7 @@ export function buildSlots(build: Build): HTMLElement[] {
   );
 }
 
-/** only the skills and charms held, a row each, for the HUD */
-export function heldSlots(build: Build): HTMLElement[] {
-  const { skills, arts, elements } = held(build);
-  return [row("skill", skills, 0), row("element", elements, 0), row("art", arts, 0)].filter(
-    (line) => line.childElementCount,
-  );
-}
-
-/** every slot a run can fill, all free, for the HUD to keep room for its fullest strip */
-export const allSlots = (): HTMLElement[] => [
-  row("skill", [], SKILL_SLOTS),
-  row("element", [], ELEMENT_ORDER.length),
-  row("art", [], ART_SLOTS),
-];
+export const heldSkillSlots = (build: Build): HTMLElement[] => held(build).skills;
 
 /** a key that changes whenever the slots would show something else */
 export const buildKey = (build: Build): string =>

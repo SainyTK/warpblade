@@ -64,9 +64,8 @@
 .ach-toast {
   position: fixed;
   z-index: 20;
-  top: max(46px, calc(env(safe-area-inset-top, 0px) + 46px));
-  left: 50%;
-  translate: -50% 0;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 52px);
+  right: max(12px, env(safe-area-inset-right, 0px));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -114,7 +113,6 @@ body[data-screen="result"] .ach-toast {
   font-size: 14px;
   color: var(--gold);
 }
-/* a phone on its side: small enough to sit between the bars and the wave count */
 @media (max-height: 520px) {
   .ach-toast {
     gap: 6px;
