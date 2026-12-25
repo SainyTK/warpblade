@@ -43,8 +43,7 @@
     "recoverHigh",
     "turn",
     "guard",
-    "power",
-    "win"
+    "power"
   ],
   "items": [
     "blade"
