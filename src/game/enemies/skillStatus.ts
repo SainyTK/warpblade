@@ -1,7 +1,8 @@
-import { FIRST_STACK_TICK } from "../../constants/growth";
 import type { Enemy, SkillStacks } from "../../types/enemy";
 import { coop } from "../coopHooks";
 import { dealDamage } from "../damage";
+
+const FIRST_STACK_TICK = 0.15;
 
 /** how a skill lays stacks: how many at once, the most a foe can carry, a tick's damage per stack, seconds between
  *  ticks and how long the stacks last after the last one was laid */

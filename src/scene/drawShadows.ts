@@ -1,7 +1,6 @@
 import { castShadow } from "../engine/frame";
 import { eachHero } from "../game/coopHooks";
 import { enemyBox } from "../game/enemies/enemy";
-import { shownKit } from "../game/hero/kits";
 import { game, hero } from "../game/state";
 import { surfaceBelow } from "../game/world";
 import { clamp } from "../utils/math";
@@ -29,5 +28,5 @@ export function drawShadows(): void {
     const [x0, , x1, y1] = enemyBox(e);
     shadowUnder((x0 + x1) / 2, y1, ((x1 - x0) / 2) * SPAN + 2);
   }
-  eachHero(() => shadowUnder(hero.x, hero.y, HERO_HALF_WIDTH, shownKit().heroAlpha?.() ?? 1));
+  eachHero(() => shadowUnder(hero.x, hero.y, HERO_HALF_WIDTH));
 }

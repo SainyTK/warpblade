@@ -4,9 +4,8 @@ import { preloadFoeArt } from "./foeArt";
 import { heroCameraX } from "./game/adventure";
 import { frameDriver } from "./game/frameDriver";
 import { musicTrack } from "./game/musicTrack";
-import { chooseCharacter, game } from "./game/state";
+import { game, setCharacter } from "./game/state";
 import { stepGame } from "./game/step";
-import { preloadGeneratedRoster } from "./generatedHeroArt";
 import { CHARACTERS } from "./heroes/roster";
 import { preloadMentorArt } from "./mentorArt";
 import { startAnalytics } from "./services/analytics";
@@ -14,7 +13,6 @@ import { playMusic } from "./services/audio";
 import { loadHeroChoice } from "./services/heroChoice";
 import { paintsStage, readTrainingHero } from "./services/playtestStart";
 import { preloadSkillArt } from "./skillArt";
-import { chosenJob } from "./store/jobs";
 import { heroUnlocked } from "./store/unlocks";
 import { bindAchievementToasts } from "./ui/achievements/achievementToast";
 import { bindKeyboard } from "./ui/bindKeyboard";
@@ -33,12 +31,12 @@ import { bindPickDialog, syncPickDialog } from "./ui/skills/pickDialog";
 import { bindTouch, syncTouch } from "./ui/touch/bindTouch";
 import { bindDiscoveryToasts } from "./ui/unlocks/discoveryToast";
 
-await Promise.all([preloadGeneratedRoster(CHARACTERS), preloadFoeArt(), preloadMentorArt(), preloadSkillArt()]);
+await Promise.all([preloadFoeArt(), preloadMentorArt(), preloadSkillArt()]);
 startAnalytics();
 const trainingHero = CHARACTERS.find((c) => c.id === readTrainingHero());
 const firstHero =
   trainingHero ?? CHARACTERS.find((c) => c.id === loadHeroChoice() && heroUnlocked(c.id)) ?? CHARACTERS[0];
-chooseCharacter(firstHero, trainingHero ? null : chosenJob(firstHero.id));
+setCharacter(firstHero);
 preventZoom();
 fitStage();
 bindKeyboard();
@@ -49,15 +47,19 @@ bindRoomLook();
 bindMenu();
 bindAchievementToasts();
 bindDiscoveryToasts();
-if (trainingHero) startGame();
-else openMenu("title");
+if (trainingHero) {
+  startGame();
+} else {
+  openMenu("title");
+}
 joinFromInvite();
 
 const painting = paintsStage();
 
-// the pause menu stops time and the picture outright, so nothing piles up to catch up on when the game resumes
 let last = performance.now();
 let acc = 0;
+
+/** the pause menu stops time and the picture outright, so nothing piles up to catch up on when the game resumes */
 function soloFrame(now: number): void {
   acc = menuContext() === "pause" ? 0 : acc + Math.min(MAX_FRAME, (now - last) / 1000);
   last = now;
@@ -82,7 +84,9 @@ function frame(now: number): void {
     driver(now);
     last = now;
     acc = 0;
-  } else soloFrame(now);
+  } else {
+    soloFrame(now);
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

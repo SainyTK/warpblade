@@ -29,7 +29,6 @@ export const foundry: StageDef = {
     adds: ["slagling", "emberbat"],
   },
   twist: { name: "Hot Forge", text: "Foes hit harder and break sooner.", foeHp: 0.8, foeDamage: 1.2 },
-  grantsArt: "forgeflare",
   weakTo: "mirespit",
   areas: [catwalks, furnaceHalls, smithy],
   hazard: foundryVents,

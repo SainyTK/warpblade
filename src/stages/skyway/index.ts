@@ -28,7 +28,6 @@ export const skyway: StageDef = {
     adds: ["galehawk", "sparkjelly"],
   },
   twist: { name: "Storm Front", text: "Foes move and strike faster.", foePace: 1.15 },
-  grantsArt: "galecall",
   weakTo: "rimefang",
   areas: [brokenBridges, floatingIslands, roost],
   hazard: skywayHazard,

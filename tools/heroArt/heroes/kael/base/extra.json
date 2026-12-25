@@ -1,0 +1,52 @@
+{
+  "intro": "in-between poses and loose items for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "blade",
+      "ONLY the crystal sword by itself, no character, no hand: the sword lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "skid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, sword held back, scarf and coat swinging forward past him"
+    ],
+    [
+      "recoverLow",
+      "coming back up from a low cut: knees half bent, sword returning to his side, eyes ahead"
+    ],
+    [
+      "recoverHigh",
+      "bringing the sword back down from a high cut: standing light on his feet, elbow bent, blade angled up"
+    ],
+    [
+      "turn",
+      "turning around quickly, body side-on, scarf wrapping around him, sword held close"
+    ],
+    [
+      "guard",
+      "bracing: sword held upright across his body in both hands, knees bent, chin low"
+    ],
+    [
+      "power",
+      "a great surge of power: feet apart, back arched, both arms thrown out and down, head raised, hair, scarf and coat blown straight up"
+    ],
+    [
+      "win",
+      "standing tall and relaxed, sword resting on his shoulder, small confident smile, scarf in the wind"
+    ]
+  ],
+  "refs": [
+    "kael/base/key"
+  ],
+  "grounded": [
+    "skid",
+    "recoverLow",
+    "recoverHigh",
+    "turn",
+    "guard",
+    "power",
+    "win"
+  ],
+  "items": [
+    "blade"
+  ]
+}

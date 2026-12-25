@@ -1,76 +1,37 @@
-import type { ArtId, ElementId } from "./campaign";
-/** the hero's own presses: their blows, their abilities and their ultimate */
-export type HeroSource = "attacks" | "abilities" | "ultimate";
-/** what dealt a hit, for the end of run screen: one of the hero's own presses, or a skill's id for a hit it dealt on its own */
+import type { FormId } from "./heroSheet";
+
+/** the hero's own presses, and the blows that count for them */
+export type HeroSource = "attacks" | "heavies" | "core" | "skill" | "burst" | "executions";
+/** what dealt a hit, for the end of run screen */
 export type SourceId = HeroSource | (string & {});
 
-/** the multipliers the build gives every source; 1 (or 0 for counts) is no change */
-export interface BuildStats {
-  /** damage on every hit */
-  might: number;
-  /** cooldowns: 0.6 is 40% shorter */
-  cooldown: number;
-  /** extra projectiles, summons, strikes */
-  amount: number;
-  area: number;
-  duration: number;
-  /** skill projectile speed */
-  speed: number;
-  /** 1 is no luck bonus */
-  luck: number;
-  /** experience gained */
-  growth: number;
-  /** max HP */
-  vigor: number;
-  /** added to crit chance */
-  crit: number;
-  /** move speed */
-  move: number;
-  /** Flow's stack cap */
-  flowCap: number;
-}
-
-/** the pick tools a run counts: what is left of each */
 export type PickToolKey = "rerolls" | "skips" | "banishes";
 
-/** one hero's skills and charms in a run */
+/** what a level up gives to choose: a technique, the class at its level, or the ascension at its own */
+export type PickKind = "technique" | "class" | "ascension";
+
 export interface Build {
-  /** held skills by id, at levels 1 to 8 */
-  skills: Record<string, number>;
-  arts: Partial<Record<ArtId, number>>;
-  /** skills in their evolved form */
-  evolved: string[];
-  mastery: Record<string, number>;
-  chargeRank: number;
-  attunement: Partial<Record<ElementId, number>>;
-  /** banished card keys (`skill:<id>`, `charm:might`), never dealt again this run */
-  banished: string[];
+  /** held techniques by id, at rank 1 or 2 */
+  techniques: Readonly<Record<string, number>>;
+  ascension: string | null;
+  /** banished technique ids, never dealt again this run */
+  banished: readonly string[];
   rerolls: number;
   skips: number;
   banishes: number;
-  /** Flow stacks and seconds since the hero's last hit */
-  flow: number;
-  flowIdle: number;
   chest: OpenedChest | null;
 }
 
-/** one card of a pick: a skill or charm at the level it reaches, or a boon */
 export type Card =
-  | { type: "skill"; id: string; level: number }
-  | { type: "art"; id: ArtId; level: number }
-  | { type: "charge"; id: "rank"; level: number }
-  | { type: "attunement"; id: ElementId; level: number }
-  | { type: "boon"; id: string };
+  | { type: "technique"; id: string; rank: number }
+  | { type: "class"; id: FormId }
+  | { type: "ascension"; id: string }
+  /** a rest, when too few techniques are left to fill the cards */
+  | { type: "rest"; id: "rest" };
 
-/** what one chest gave */
-export type ChestReward =
-  | { type: "evolve"; id: string }
-  | { type: "skill"; id: string; level: number }
-  | { type: "art"; id: ArtId; level: number }
-  | { type: "mastery"; id: string; level: number }
-  | { type: "heal" };
+export type ChestReward = { type: "technique"; id: string; rank: number } | { type: "rest" };
 
 export interface OpenedChest {
   at: number;
-  rewards: ChestReward[];
+  rewards: readonly ChestReward[];
 }

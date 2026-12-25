@@ -1,6 +1,5 @@
 import type { Effect } from "./effect";
 import type { Enemy } from "./enemy";
-import type { SpriteImage } from "./sprite";
 import type { WaveStream } from "./wave";
 
 export interface Pickup {
@@ -9,7 +8,7 @@ export interface Pickup {
   vx: number;
   vy: number;
   t: number;
-  kind: "mp" | "hp";
+  kind: "energy" | "hp";
   done?: boolean;
 }
 /** a coin dropped by a foe: it falls and bounces, then flies to Kael */
@@ -47,15 +46,6 @@ export interface Shard {
   rest: boolean;
   done?: boolean;
 }
-/** an afterimage left by a warp or a dash */
-export interface Ghost {
-  s: SpriteImage;
-  x: number;
-  y: number;
-  flip: boolean;
-  life: number;
-  max: number;
-}
 /** a small fire left on the floor */
 export interface Blaze {
   x: number;
@@ -64,19 +54,9 @@ export interface Blaze {
   max: number;
   tick: number;
 }
-export type DamageTag = "normal" | "crit" | "back" | "air" | "burn" | "block" | "break" | "shatter";
+export type DamageTag = "normal" | "crit" | "back" | "air" | "burn" | "block" | "steel";
 /** a word that pops without a number */
-export type CueWord =
-  | "evade"
-  | "perfect"
-  | "keen"
-  | "parry"
-  | "broken"
-  | "noMp"
-  | "notReady"
-  | "reel"
-  | "maxHp"
-  | "maxMp";
+export type CueWord = "perfect" | "parry" | "broken" | "crush" | "execute" | "maxHp" | "maxEnergy";
 /** a number that pops out of a struck foe */
 export interface DamageNumber {
   x: number;
@@ -134,11 +114,8 @@ export interface GameState {
   finale: "none" | "quiet" | "beyond";
   enemies: Enemy[];
   fx: Effect[];
-  ghosts: Ghost[];
   pickups: Pickup[];
   blazes: Blaze[];
   numbers: DamageNumber[];
-  /** the last swing number handed out, to any hero */
-  swing: number;
   banner: { text: string; time: number };
 }

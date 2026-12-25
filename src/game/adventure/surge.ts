@@ -1,14 +1,13 @@
+import { giveBurst } from "../../combat";
 import { SURGE } from "../../constants/crystalSurge";
 import { CRYSTAL } from "../../constants/defense";
 import { PAL } from "../../constants/palette";
 import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
 import { showBanner } from "../banners";
-import { addFlow } from "../build/flow";
-import { currentBuildStats } from "../build/stats";
 import { createFloorRing } from "../effects/floorRing";
 import { createSurgeWave } from "../effects/surgeWave";
-import { pressAge, take } from "../input";
+import { peek, take } from "../input";
 import { game, hero, lights } from "../state";
 import { shake } from "../world";
 import { mendCrystal } from "./crystal";
@@ -28,7 +27,7 @@ export function chargeCrystal(run: Defense, share: number): void {
 function releaseSurge(run: Defense): void {
   run.crystal.charge = 0;
   mendCrystal(run, SURGE.mendShare);
-  addFlow(currentBuildStats().flowCap);
+  giveBurst(SURGE.burst);
   const { x } = run.crystal;
   game.fx.push(createSurgeWave(x), createFloorRing(x, GROUND, SURGE.front.reach, PAL.crystal, 0.8));
   lights.add(x, CENTER_Y, 90, PAL.crystal[4], 0.7, 0.35);
@@ -39,7 +38,7 @@ function releaseSurge(run: Defense): void {
 
 export function claimSurge(): void {
   const run = defense;
-  if (!run || run.end || !surgeReady(run) || pressAge("down") < 0) return;
+  if (!run || run.end || !surgeReady(run) || !peek("down")) return;
   if (hero.state === "dead" || !hero.ground || hero.y < GROUND - 1) return;
   if (Math.abs(hero.x - run.crystal.x) > SURGE.reach) return;
   take("down");

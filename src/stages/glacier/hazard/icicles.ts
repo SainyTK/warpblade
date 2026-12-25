@@ -1,6 +1,6 @@
+import { heroSheltered } from "../../../combat";
 import { GROUND, W } from "../../../constants/stage";
 import { stageExitX } from "../../../game/adventure";
-import { heroGuarded } from "../../../game/hero/guard";
 import { hurtHero } from "../../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../../game/state";
 import { boxHit, heroBox, surfaceBelow } from "../../../game/world";
@@ -48,7 +48,7 @@ function fall(c: Icicle, dt: number): void {
   c.vy += ICICLE.gravity * dt;
   c.y += c.vy * dt;
   const tip = c.y + ICICLE.length;
-  if (!c.struck && game.mode === "play" && !heroGuarded()) {
+  if (!c.struck && game.mode === "play" && !heroSheltered()) {
     const box = [c.x - ICICLE.hitHalf, c.y + 4, c.x + ICICLE.hitHalf, tip] as const;
     if (boxHit(box, heroBox())) {
       c.struck = true;

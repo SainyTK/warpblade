@@ -13,14 +13,13 @@ import { armoryRates, armoryStats, armoryTools, type Levels, levelsBought, nextP
 import { jobUnlockIds } from "../utils/jobs";
 import { upgradeLegacyMeta } from "../utils/legacyMeta";
 import { parseMeta } from "../utils/metaSave";
-import { ALL_SKILLS } from "../utils/skills";
 
 const saved = loadMeta();
 const legacy = saved === null ? upgradeLegacyMeta(loadLegacyMeta(), ARMORY_ITEMS, itemUnlockId) : null;
 const meta: MetaSave = parseMeta(saved ?? legacy, ARMORY_ITEMS, {
   achievements: ACHIEVEMENTS.map((a) => a.id),
-  unlocks: [...jobUnlockIds(CHARACTERS), ...UNLOCKS.map((u) => u.id)],
-  recipes: [...ALL_SKILLS.map((s) => s.id), ...FUSIONS.map((f) => fusionRecipeId(f.id))],
+  unlocks: [...UNLOCKS.map((u) => u.id)],
+  recipes: [...FUSIONS.map((f) => fusionRecipeId(f.id))],
   heroUnlockId,
 });
 if (legacy) saveMeta(meta);

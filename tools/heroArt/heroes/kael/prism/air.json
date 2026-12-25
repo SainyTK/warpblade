@@ -1,0 +1,43 @@
+{
+  "intro": "air attacks and finishing moves with ONE broad crystal greatblade, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "air1a",
+      "in the air, knees tucked, greatblade behind his shoulder"
+    ],
+    [
+      "air1b",
+      "in the air, greatblade cut down and forward, legs kicked back"
+    ],
+    [
+      "air2b",
+      "in the air, turning sideways, greatblade level around him"
+    ],
+    [
+      "plungeA",
+      "at the top of a jump, body curled, greatblade held point down above his head"
+    ],
+    [
+      "plungeB",
+      "plunging straight down, body vertical, greatblade point down below his feet, cape streaming up"
+    ],
+    [
+      "burstA",
+      "floating just above the floor, arms spread wide, greatblade upright in the air in front of him, prism light rising"
+    ],
+    [
+      "executeA",
+      "leaping up with the greatblade raised overhead in both hands, body arched"
+    ],
+    [
+      "executeB",
+      "the finishing cut: low and wide, greatblade swept through and held far behind him, cape a long streak"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "executeB"
+  ]
+}

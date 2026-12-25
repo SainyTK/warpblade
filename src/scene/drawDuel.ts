@@ -1,0 +1,94 @@
+import { executable } from "../combat";
+import { BREAK_BAR_LOOK, DUEL_INK, EXECUTE_PROMPT, STEEL_LOOK, TELL_LOOK } from "../constants/duelLook";
+import { HP_BAR } from "../constants/effectColors";
+import { fleck, glow, place, px, sparkle } from "../engine/frame";
+import { blitRing } from "../engine/sprite";
+import { enemyBox, enemyCenter } from "../game/enemies/enemy";
+import { game } from "../game/state";
+import type { Color } from "../types/color";
+import type { Enemy } from "../types/enemy";
+import type { SpriteImage } from "../types/sprite";
+import { drawFineText } from "./numberText";
+
+const KEY = { half: 5, tall: 9 } as const;
+
+function ringColor(e: Enemy): { color: Color; width: number } | null {
+  const { duel } = e;
+  if (duel.broken > 0) {
+    return { color: DUEL_INK.broken, width: 1 };
+  }
+  if (duel.tell) {
+    const hot = Math.sin(duel.tellFor * TELL_LOOK.beat * Math.PI * 2) > 0;
+    const color = duel.tell === "red" ? (hot ? DUEL_INK.redHot : DUEL_INK.red) : hot ? DUEL_INK.goldHot : DUEL_INK.gold;
+    return { color, width: TELL_LOOK.ring };
+  }
+  return duel.steel > 0 ? { color: DUEL_INK.steel, width: STEEL_LOOK.ring } : null;
+}
+
+/** the line around a foe that says what it is about to do, or that it is steeled or broken */
+export function drawDuelRing(e: Enemy, s: SpriteImage, x: number): void {
+  if (e.fodder) {
+    return;
+  }
+  const ring = ringColor(e);
+  if (!ring) {
+    return;
+  }
+  const shine = Math.floor(game.t * STEEL_LOOK.shine);
+  const steel = e.duel.steel > 0 && !e.duel.tell;
+  blitRing(s, x, e.y, e.face < 0, ring.width * s.res, (ix, iy) =>
+    steel && (ix + iy + shine) % 9 < 2 ? DUEL_INK.goldHot : ring.color,
+  );
+}
+
+/** the star that flashes over a foe as its attack begins */
+export function drawTellGlint(e: Enemy): void {
+  const { tell, tellFor } = e.duel;
+  if (e.fodder || !tell || tellFor > TELL_LOOK.glint) {
+    return;
+  }
+  const [cx] = enemyCenter(e);
+  const top = enemyBox(e)[1];
+  const left = 1 - tellFor / TELL_LOOK.glint;
+  const [core, tip] = tell === "red" ? [DUEL_INK.redHot, DUEL_INK.red] : [DUEL_INK.goldHot, DUEL_INK.gold];
+  place();
+  sparkle(Math.round(cx + e.face * 3), Math.round(top + 3), Math.round(TELL_LOOK.arm * left), core, tip, 0.7);
+}
+
+export function drawBreakBar(e: Enemy): void {
+  const { breakMax, breakLeft, broken } = e.duel;
+  if (e.rank !== "minion" || breakMax <= 0 || (breakLeft >= breakMax && broken <= 0)) {
+    return;
+  }
+  const [cx] = enemyCenter(e);
+  const left = Math.round(cx - BREAK_BAR_LOOK.width / 2);
+  const y = Math.round(enemyBox(e)[1] - 4) + BREAK_BAR_LOOK.gap;
+  const cells = BREAK_BAR_LOOK.width * 2;
+  const filled = broken > 0 ? 0 : Math.ceil((breakLeft / breakMax) * cells);
+  place();
+  for (let i = 0; i < cells; i++) {
+    fleck(left + i / 2, y, i < filled ? DUEL_INK.bar : DUEL_INK.barEmpty);
+    fleck(left + i / 2, y + 0.5, HP_BAR.edge);
+  }
+}
+
+/** a K over the broken foe the next heavy would execute */
+export function drawExecutePrompt(): void {
+  const foe = executable();
+  if (!foe) {
+    return;
+  }
+  const [cx] = enemyCenter(foe);
+  const top = enemyBox(foe)[1] - EXECUTE_PROMPT.lift + Math.sin(game.t * EXECUTE_PROMPT.pace) * EXECUTE_PROMPT.bob;
+  const x = Math.round(cx);
+  const y = Math.round(top);
+  place();
+  for (let v = 0; v < KEY.tall; v++) {
+    for (let u = -KEY.half; u <= KEY.half; u++) {
+      const edge = v === 0 || v === KEY.tall - 1 || Math.abs(u) === KEY.half;
+      px(x + u, y - KEY.tall + v, edge ? DUEL_INK.keyEdge : DUEL_INK.keyFace);
+    }
+  }
+  glow(x, y - KEY.tall / 2, 14, DUEL_INK.gold, 0.4);
+  drawFineText("K", x, y - KEY.tall + 2, DUEL_INK.key, DUEL_INK.goldHot, DUEL_INK.keyFace, 1);
+}

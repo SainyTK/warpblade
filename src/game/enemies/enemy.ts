@@ -1,3 +1,4 @@
+import { freshDuel } from "../../combat/duel/state";
 import { ENEMIES } from "../../constants/enemies";
 import { GROUND } from "../../constants/stage";
 import { RANK_HP } from "../../constants/waves";
@@ -63,7 +64,6 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     air: false,
     airTime: 0,
     seed: rng.range(0, 9),
-    swings: [],
     side: rng.chance(0.5) ? 1 : -1,
     power: stats.damage,
     xp: stats.xp,
@@ -72,19 +72,15 @@ export function makeFoe(type: EnemyType, x: number, y: number, stats: FoeScale):
     chill: 0,
     stacks: [],
     marks: [],
-    guardHits: 0,
     airHits: 0,
     evadeCd: 0,
     stagger: 0,
-    staggerHits: 0,
-    staggerIdle: 0,
-    brace: 0,
     armored: def.rank !== "minion",
     halt: 0,
     pinned: 0,
     blind: 0,
-    reel: 0,
-    reelLock: 0,
+    duel: freshDuel(Math.floor(rng.range(0, 6))),
+    fodder: false,
     ax: 0,
     ay: 0,
     n: 0,

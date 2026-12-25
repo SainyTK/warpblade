@@ -33,7 +33,6 @@ export const veil: StageDef = {
     adds: ["golem", "sprite"],
   },
   twist: { name: "Torn Veil", text: "Elites come three times as often.", eliteEvery: 6 },
-  grantsArt: "riftlance",
   weakTo: "gloamlantern",
   areas: AREAS,
   hazard: createVeilHazard(AREAS),

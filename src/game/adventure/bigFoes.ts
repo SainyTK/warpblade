@@ -7,7 +7,6 @@ import {
 } from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
 import { sfx } from "../../services/audio";
-import { ARTS } from "../../stages/arts";
 import type { BossCard } from "../../types/bossFight";
 import type { EnemyType } from "../../types/enemy";
 import { levelAtSecond, secondsAt, shareAt } from "../../utils/defenseClock";
@@ -37,16 +36,12 @@ function bigFoeName(run: Defense, call: BigFoeCall, type: EnemyType): string {
   return call.kind === "mini" ? run.stage.mini.name : ENEMIES[type].name;
 }
 
-function finaleCard(run: Defense, call: BigFoeCall, name: string): BossCard {
-  const art = run.stage.grantsArt;
-  if (call.kind === "boss" && art) return { label: "Rift Art", name: ARTS[art].name, sub: "", tone: "art" };
-  return { label: "", name, sub: "Vanquished", tone: "fallen" };
-}
+const finaleCard = (name: string): BossCard => ({ label: "", name, sub: "Vanquished", tone: "fallen" });
 
 function openFight(run: Defense, call: BigFoeCall, type: EnemyType, name: string): boolean {
   if (call.kind === "elite") return false;
   const profile = call.kind === "mini" ? miniProfile(run.stage.mini) : bossProfile(type);
-  return openBossFight(profile, call.kind, finaleCard(run, call, name));
+  return openBossFight(profile, call.kind, finaleCard(name));
 }
 
 function callBigFoe(run: Defense, call: BigFoeCall): void {

@@ -1,9 +1,9 @@
+import { heroSheltered } from "../../combat";
 import { ENEMY_COLORS as EC } from "../../constants/palette";
 import { GROUND, W } from "../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, line, place, polygon, px } from "../../engine/frame";
 import { eachStanding } from "../../game/coopHooks";
 import { INNER_FIRE } from "../../game/enemies/night/colors";
-import { heroGuarded } from "../../game/hero/guard";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { Approach, StageHazard } from "../../types/campaign";
@@ -50,7 +50,7 @@ function stepGrave(g: Grave, dt: number): void {
   }
   if (g.phase === "grasp") {
     eachStanding(() => {
-      if (g.struck || !feetNear(g.x, GRAVE.reach) || heroGuarded()) return;
+      if (g.struck || !feetNear(g.x, GRAVE.reach) || heroSheltered()) return;
       g.struck = true;
       hurtHero(HIT.base + HIT.extra * (g.x / span), g.x);
     });
