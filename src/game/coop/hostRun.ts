@@ -1,5 +1,6 @@
 import { duelMoments, kit } from "../../combat";
 import { ENEMIES } from "../../constants/enemies";
+import { W } from "../../constants/stage";
 import { track } from "../../services/analytics";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
 import { ownLoadout } from "../../store/loadout";
@@ -10,7 +11,7 @@ import type { Feat } from "../../types/achievement";
 import type { Card } from "../../types/build";
 import type { StageChoice } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
-import type { GuestHud, HeroSpot, Loadout, PickWire } from "../../types/coop";
+import type { GuestHud, HeroSpot, Loadout, PickWire, StageAround } from "../../types/coop";
 import type { EnemyRank, EnemyType } from "../../types/enemy";
 import type { PickAnswer } from "../../types/pick";
 import type { RunOutcome, RunReport, StageResult } from "../../types/run";
@@ -20,7 +21,11 @@ import {
   beginAdventure,
   crystalWatch,
   currentStage,
+  stageAreaShare,
+  stageCameraX,
+  stageLookShare,
   stageProgress,
+  stageRight,
   stageRunId,
   stageStatus,
   startAdventureAt,
@@ -57,6 +62,17 @@ const SHARED_FEATS: ReadonlySet<Feat["kind"]> = new Set([
 ]);
 
 const asHero = (feat: Feat, hero: string): Feat => ("hero" in feat ? { ...feat, hero } : feat);
+
+function stageAround(slot: number): StageAround | null {
+  const stage = currentStage();
+  if (!stage) return null;
+  return {
+    scene: { era: stage.era, share: stageLookShare() },
+    cameraX: stageCameraX(slot),
+    travel: stageRight() - W,
+    areaShare: stageAreaShare(),
+  };
+}
 
 export interface SeatResult {
   coins: number;
@@ -387,6 +403,7 @@ export class HostRun implements CoopHooks {
       status: stageStatus(),
       runId: stageRunId(),
       crystal: crystalWatch(game.t),
+      around: stageAround(seat.slot),
       gauge,
       moments,
     };

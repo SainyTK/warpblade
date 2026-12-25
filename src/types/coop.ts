@@ -6,7 +6,7 @@ import type { GameMode } from "./game";
 import type { InputAction } from "./input";
 import type { GaugeView } from "./moves";
 import type { PickAnswer } from "./pick";
-import type { RunOutcome, RunReport, StageResult } from "./run";
+import type { RunOutcome, RunReport, RunScene, StageResult } from "./run";
 
 export type CoopRole = "host" | "guest";
 
@@ -33,6 +33,13 @@ export interface PickWire {
   id: string;
 }
 
+export interface StageAround {
+  scene: RunScene;
+  cameraX: number;
+  travel: number;
+  areaShare: number;
+}
+
 /** what a guest's HUD needs from the host, sent several times a second */
 export interface GuestHud {
   /** the per-player memories the HUD reads, in the order both sides registered them */
@@ -53,6 +60,7 @@ export interface GuestHud {
   /** the stage run, so a mentor's cards stay dealt between visits */
   runId: number | null;
   crystal: CrystalWatch | null;
+  around: StageAround | null;
   gauge: GaugeView;
   moments: DuelHintId[];
 }

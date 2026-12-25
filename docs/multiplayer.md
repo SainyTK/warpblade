@@ -60,6 +60,7 @@ The video opens at 2 Mbit/s (`STREAM.startKbps` in `src/constants/coop.ts`), so 
 WebRTC would otherwise start near 300 kbit/s and ramp up.
 Only Chromium-based browsers read that start hint; in Safari and Firefox a guest's first seconds can still look soft.
 Fifteen times a second the host also sends each guest the per-player memory of their own hero, and the guest loads it into its own game state, so its HUD, touch controller and cards run on the game's own code.
+The same message names the stage, its look and where the guest's camera stands (`StageAround` in `src/types/coop.ts`), and the guest paints the scene around the video from that, so it carries on past the picture's edges.
 
 This differs from the reference, which sends the whole race state and interpolates it on every client.
 Warpblade has more than a hundred effect types written as closures that move and draw themselves, plus particles and lights, and none of that can be sent as data without a rewrite of the renderer.
@@ -108,7 +109,8 @@ A guest who leaves, or whose tab closes, disappears from the field; the others r
 Each side sends a heartbeat every 1.5 seconds and counts the other gone after six quiet seconds.
 A guest who leaves or closes the tab also says goodbye, so the others read the note at once.
 A host whose tab is hidden draws no frames but keeps the heartbeat going, and its guests read "Waiting for the host" until it comes back.
-A player who leaves mid-run from the pause menu banks their coins and sees the run's result under the title "Left the room".
+A guest who leaves mid-run from the pause menu banks their coins, goes back to the Co-op screen and reads "Coins you picked up are in your bank."
+A host who leaves mid-run sees the run's result under the title "Left the room".
 When the host leaves from the pause menu or closes the tab, the run ends for everyone, every guest banks their coins and reads "The host left, so the room has closed. Coins you picked up are in your bank."
 In the lobby the same message has no line about coins.
 A guest whose host goes quiet for six seconds reads "Lost the connection to the host." instead.

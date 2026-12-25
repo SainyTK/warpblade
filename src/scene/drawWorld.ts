@@ -7,11 +7,16 @@ import { composeFront, composeStrip, holdWorld, placeAt, scrollPixels, scrollWor
 
 const FAR_TO_NEAR = [DEPTH.sky, DEPTH.far, DEPTH.mid, DEPTH.near, DEPTH.floor] as const;
 
+export function moveWorld(cameraX: number, travel: number, areaShare: number): void {
+  const { def, arena } = scene();
+  if (arena) holdWorld();
+  else scrollWorld(cameraX, travel, (def.skyTravel ?? 0) * areaShare);
+}
+
 export function drawWorld(cameraX: number, t: number): void {
   const { def, k, arena } = scene();
   const { world, leaving, fade } = shownWorld();
-  if (arena) holdWorld();
-  else scrollWorld(cameraX, stageRight() - W, (def.skyTravel ?? 0) * stageAreaShare());
+  moveWorld(cameraX, stageRight() - W, stageAreaShare());
   for (const depth of FAR_TO_NEAR) {
     const strip = world.strips[depth];
     const old = leaving?.strips[depth];

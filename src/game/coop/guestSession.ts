@@ -4,6 +4,8 @@ import { VOLUME_STEPS } from "../../constants/settings";
 import { GAME_VERSION } from "../../constants/sitePages";
 import { MAX_FRAME } from "../../constants/stage";
 import { CHARACTERS } from "../../heroes/roster";
+import { moveWorld } from "../../scene/drawWorld";
+import { prepareScenery, turnLook } from "../../scene/scenery";
 import { type GuestLink, joinRoom } from "../../services/coop/guestLink";
 import { loadHeroChoice } from "../../services/heroChoice";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
@@ -14,6 +16,7 @@ import { settings } from "../../store/settings";
 import { heroUnlocked, startRunUnlocks } from "../../store/unlocks";
 import type { GuestHud, HostMessage } from "../../types/coop";
 import type { Enemy } from "../../types/enemy";
+import { followScene } from "../../ui/backdropView";
 import { syncCoopStatus } from "../../ui/coop/coopStatus";
 import { drawDangerGlow } from "../../ui/dangerGlow";
 import { paintFill, paintImage } from "../../ui/gameCanvas";
@@ -34,6 +37,7 @@ import { recordStageResult, withGuestMastery } from "../runReport";
 import { seatMemories } from "../seatMemory";
 import { character, game, hero, progress, setCharacter } from "../state";
 import { setGuestCrystal } from "./guestCrystal";
+import { setGuestStage } from "./guestStage";
 import { writeAnswer } from "./readPick";
 
 const HOST_LEFT = "The host left, so the room has closed.";
@@ -206,6 +210,7 @@ export class GuestSession {
     // until the host's picture arrives the canvas would still hold this browser's own solo scene, with one hero in it
     else paintFill(WAITING_FILL);
     if (this.hud) this.applyHud(this.hud);
+    this.moveAround(dt);
     const hostAway = !pictured || now - this.hudAt > HOST_AWAY_MS;
     if (roomView().hostAway !== hostAway) updateRoom({ hostAway });
     updateDanger(dt);
@@ -215,6 +220,16 @@ export class GuestSession {
     syncTouch(!isMenuOpen() && game.mode === "play" && !this.hud?.down);
     // the line sits where the pause menu opens, so it waits under the menu
     syncCoopStatus(!isMenuOpen());
+  }
+
+  private moveAround(dt: number): void {
+    const around = this.hud?.around;
+    if (!around) return;
+    setGuestStage(around);
+    if (game.mode === "pick") prepareScenery();
+    turnLook(dt);
+    moveWorld(around.cameraX, around.travel, around.areaShare);
+    followScene();
   }
 
   /** this player's hero and the shared game as the host last told it, for the HUD and the cards */
@@ -248,6 +263,7 @@ export class GuestSession {
     syncCoopStatus(false);
     updateRoom({ downed: false, choosing: [], hostAway: false, status: "" });
     setGuestCrystal(null);
+    setGuestStage(null);
     tellGauge(null);
     tellMoments(null);
     setPickSource(null);
@@ -279,7 +295,7 @@ export class GuestSession {
     // say goodbye so the host lets this place go at once, and give it a moment to leave before the link closes
     link?.send({ t: "bye" });
     window.setTimeout(() => link?.close(), 300);
-    resetRoom(reason && banked ? `${reason} ${COINS_KEPT}` : reason);
+    resetRoom(banked ? `${reason} ${COINS_KEPT}`.trim() : reason);
     if (reason || playing) openMenu("title", "coop");
   }
 }

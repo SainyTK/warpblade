@@ -1,6 +1,7 @@
 import { LOOKS } from "../constants/depth";
 import { STAGE_WAVES } from "../constants/waves";
 import { currentStage, isAdventure, stageLookShare } from "../game/adventure";
+import { guestStage } from "../game/coop/guestStage";
 import { lastRun } from "../game/runEnd";
 import { game } from "../game/state";
 import type { MenuScreen } from "../types/menu";
@@ -37,11 +38,13 @@ const RUN_END_SCREENS: ReadonlySet<MenuScreen> = new Set<MenuScreen>(["result", 
 const endedScene = (): RunScene | null =>
   menuContext() === "title" && RUN_END_SCREENS.has(menuScreen()) ? (lastRun()?.scene ?? null) : null;
 
-const usesArena = (): boolean => !endedScene() && (menuContext() === "title" || !isAdventure());
+const usesArena = (): boolean => !endedScene() && !guestStage() && (menuContext() === "title" || !isAdventure());
 
 function stageLook(): RunScene | null {
   const ended = endedScene();
   if (ended) return ended;
+  const told = guestStage();
+  if (told) return told.scene;
   const stage = currentStage();
   return stage ? { era: stage.era, share: stageLookShare() } : null;
 }
@@ -166,11 +169,16 @@ export function shownWorld(): ShownWorld {
   return view;
 }
 
-/** one step of the scenery: change the look when the wave asks for it, run the dissolve and the era's own motion */
-export function updateScenery(dt: number): void {
+/** change the look when the wave asks for it, and run the dissolve */
+export function turnLook(dt: number): void {
   refresh(usesArena());
   fade = Math.min(1, fade + dt / LOOKS.dissolve);
   if (fade >= 1) previous = null;
+}
+
+/** one step of the scenery: its look, then the era's own motion */
+export function updateScenery(dt: number): void {
+  turnLook(dt);
   const c = shown();
   c.def.update?.(dt, c.k, c.arena);
 }
