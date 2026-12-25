@@ -1,4 +1,5 @@
-import { FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import type { Rng } from "../../../utils/rng";
@@ -36,15 +37,15 @@ const HOLE = { perTower: 3, floor: 0.86, shadow: 0.72, lit: 1.06 };
 const CHIP_CHANCE = 0.035;
 
 export const isTower = (paint: PlatePaint, ix: number, iy: number): boolean =>
-  paint.layerAt(ix, iy) === LAYER.tower && !openSky[iy * FW + ix];
+  paint.layerAt(ix, iy) === LAYER.tower && !openSky[iy * PLATE_FW + ix];
 
 /** the towers as runs of image columns that hold any tower pixel */
 export function towerSpans(paint: PlatePaint): TowerSpan[] {
   const spans: TowerSpan[] = [];
   let open: TowerSpan | null = null;
-  for (let x = 0; x <= W; x++) {
+  for (let x = 0; x <= PLATE_W; x++) {
     let has = false;
-    for (let y = 0; x < W && y < GROUND && !has; y++) has = paint.layerAt(x * RES, y * RES) === LAYER.tower;
+    for (let y = 0; x < PLATE_W && y < GROUND && !has; y++) has = paint.layerAt(x * RES, y * RES) === LAYER.tower;
     if (has && !open) {
       open = { x0: x * RES, x1: x * RES };
       spans.push(open);
@@ -131,9 +132,9 @@ function chips(paint: PlatePaint, r: Rng, span: TowerSpan, sky: Uint32Array): vo
       for (let v = 0; v < tall; v++)
         for (let u = 0; u < deep; u++) {
           const ix = edge - out * u;
-          const beside = (iy + v) * FW + ix + out;
+          const beside = (iy + v) * PLATE_FW + ix + out;
           if (!isTower(paint, ix, iy + v) || !openSky[beside]) continue;
-          const i = (iy + v) * FW + ix;
+          const i = (iy + v) * PLATE_FW + ix;
           paint.plate[i] = sky[i];
           openSky[i] = 1;
         }

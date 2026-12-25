@@ -1,4 +1,5 @@
-import { FW, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { scale } from "../../../utils/color";
@@ -30,7 +31,7 @@ export function stepBlend(
 export function putSolid(paint: PlatePaint, ix: number, iy: number, c: Color, only?: readonly Layer[]): void {
   if (!paint.on(ix, iy, only)) return;
   paint.put(ix, iy, c);
-  openSky[iy * FW + ix] = 0;
+  openSky[iy * PLATE_FW + ix] = 0;
 }
 
 /** the columns to look in for what lies behind an art pixel, nearest first */
@@ -43,11 +44,11 @@ const BESIDE = [1, -1, 2, -2, 3, -3];
 export function uncover(paint: PlatePaint, x: number, y: number, layer: Layer): void {
   for (const dx of BESIDE) {
     const sx = x + dx;
-    if (sx < 0 || sx >= W || paint.layerAt(sx * RES, y * RES) === layer) continue;
+    if (sx < 0 || sx >= PLATE_W || paint.layerAt(sx * RES, y * RES) === layer) continue;
     for (let v = 0; v < RES; v++)
       for (let u = 0; u < RES; u++) {
-        const to = (y * RES + v) * FW + x * RES + u;
-        const from = (y * RES + v) * FW + sx * RES + u;
+        const to = (y * RES + v) * PLATE_FW + x * RES + u;
+        const from = (y * RES + v) * PLATE_FW + sx * RES + u;
         paint.plate[to] = paint.plate[from];
         openSky[to] = openSky[from];
       }

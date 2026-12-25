@@ -1,8 +1,9 @@
+import { PLATE_W } from "../constants/depth";
 import { GROUND } from "../constants/stage";
 import { bayerAt } from "../engine/frame";
 import type { Color } from "../types/color";
 import { scale } from "../utils/color";
-import { clamp } from "../utils/math";
+import { clamp, TAU } from "../utils/math";
 import type { ScenePalette } from "./eras/sceneDef";
 
 /** The parts of the night scene that go on forever, as functions of any art pixel, inside the stage or beyond it. */
@@ -18,9 +19,11 @@ export function skyBandAt(y: number, threshold: number, P: ScenePalette): Color 
 /** the sky darkens upward in dithered bands */
 export const skyAt = (x: number, y: number, P: ScenePalette): Color => skyBandAt(y, bayerAt(x, y), P);
 
+const turns = (x: number, count: number, phase = 0): number => Math.sin((x / PLATE_W) * TAU * count + phase);
+
 /** the top row of the far ridge in column x */
 export const ridgeTopAt = (x: number): number =>
-  Math.floor(112 + Math.sin(x * 0.021) * 8 + Math.sin(x * 0.057 + 1.3) * 5 + Math.sin(x * 0.13) * 2);
+  Math.floor(112 + turns(x, 2) * 8 + turns(x, 6, 1.3) * 5 + turns(x, 13) * 2);
 
 export function ridgeAt(x: number, y: number, P: ScenePalette): Color {
   return y === ridgeTopAt(x) ? P.ridgeTop : P.ridge;

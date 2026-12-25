@@ -1,30 +1,32 @@
-import { FH, FN, FW } from "../constants/stage";
+import { LOOKS } from "../constants/depth";
 import { STAGE_WAVES } from "../constants/waves";
-import { bayerAt } from "../engine/frame";
 import { currentStage, isAdventure, stageLookShare } from "../game/adventure";
 import { lastRun } from "../game/runEnd";
 import { game } from "../game/state";
 import type { MenuScreen } from "../types/menu";
 import type { RunScene } from "../types/run";
+import type { WorldLayers } from "../types/worldLayers";
 import { menuContext, menuScreen } from "../ui/menu/menuState";
 import { eraOf, eraProgress } from "../utils/eras";
 import { clamp } from "../utils/math";
-import { buildBackground } from "./background";
 import { SCENES } from "./eras";
 import type { SceneDef } from "./eras/sceneDef";
+import { buildWorld } from "./world";
 
-/** seconds for one scene to dissolve into the next */
-const DISSOLVE = 2.4;
-
-interface Look {
+interface Mood {
   key: string;
   def: SceneDef;
   k: number;
   arena: boolean;
-  bg: Uint32Array;
-  /** the layer of each art pixel of bg */
-  layers: Uint8Array;
-  bodiless: Uint32Array | null;
+}
+
+interface Look extends Mood {
+  world: WorldLayers;
+}
+
+interface Building extends Mood {
+  steps: Generator<void, WorldLayers>;
+  wait: number;
 }
 
 /** the wave whose look the stage wears: the one being fought, or during the lull the one about to come */
@@ -47,10 +49,13 @@ function stageLook(): RunScene | null {
   return stage ? { era: stage.era, share: stageLookShare() } : null;
 }
 
-function lookFor(wave: number, arena: boolean): Omit<Look, "bg" | "layers" | "bodiless"> {
+const lookStep = (share: number): number =>
+  (LOOKS.from.filter((from) => share >= from).length - 1) / (LOOKS.from.length - 1);
+
+function moodFor(wave: number, arena: boolean): Mood {
   const look = arena ? null : stageLook();
   if (look) {
-    const k = look.share;
+    const k = lookStep(look.share);
     return { key: `${look.era}:${k}:${arena}`, def: SCENES[look.era], k, arena };
   }
   const era = eraOf(wave);
@@ -59,9 +64,9 @@ function lookFor(wave: number, arena: boolean): Omit<Look, "bg" | "layers" | "bo
 }
 
 let current: Look | null = null;
-let previous: Uint32Array | null = null;
+let previous: Look | null = null;
+let building: Building | null = null;
 let fade = 1;
-const mixed = new Uint32Array(FN);
 const listeners: (() => void)[] = [];
 
 /** call back when the look changes, to repaint whatever is drawn from it outside the game, such as the backdrop */
@@ -69,52 +74,82 @@ export function onSceneChange(fn: () => void): void {
   listeners.push(fn);
 }
 
-/** the scene being shown now */
-export function scene(): Pick<Look, "def" | "k" | "arena"> {
-  const { def, k, arena } = layout();
-  return { def, k, arena };
-}
+const sameScene = (a: Mood, b: Mood): boolean => a.def === b.def && a.arena === b.arena;
 
-/** the finished static picture of the scene being shown, at full detail, with the layer of each art pixel */
-export function scenePlate(): { plate: Uint32Array; layers: Uint8Array; bodiless: Uint32Array } {
-  const c = layout();
-  c.bodiless ??= buildBackground(c.def, c.k, c.arena, false).plate;
-  return { plate: c.bg, layers: c.layers, bodiless: c.bodiless };
-}
-
-/** rebuild the background when the wave's look differs from the one shown, and start the dissolve */
-function refresh(arena: boolean): void {
-  const next = lookFor(sceneWave(), arena);
-  if (current && current.key === next.key) return;
-  previous = current?.arena === arena ? dissolved(current).slice() : null;
-  const built = buildBackground(next.def, next.k, arena);
-  current = { ...next, bg: built.plate, layers: built.layers, bodiless: null };
+function show(mood: Mood, world: WorldLayers): void {
+  previous = current && sameScene(current, mood) ? current : null;
+  current = { ...mood, world };
+  building = null;
   fade = previous ? 0 : 1;
   for (const fn of listeners) fn();
 }
 
-/** one step of the scenery: change the look when the wave asks for it, run the dissolve and the era's own motion */
-export function updateScenery(dt: number): void {
-  refresh(usesArena());
-  fade = Math.min(1, fade + dt / DISSOLVE);
-  const c = current as Look;
-  c.def.update?.(dt, c.k, c.arena);
+function finish(steps: Generator<void, WorldLayers>): WorldLayers {
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
 }
 
-/** the static picture this frame: during a dissolve, the old one breaks up into the new in a Bayer pattern */
-export function sceneBackground(): Uint32Array {
-  return dissolved(layout());
+function build(from: Building): void {
+  from.wait--;
+  if (from.wait > 0) return;
+  from.wait = LOOKS.stepEvery;
+  const step = from.steps.next();
+  if (step.done) show(from, step.value);
 }
 
-function layout(): Look {
+function refresh(arena: boolean): void {
+  const next = moodFor(sceneWave(), arena);
+  if (current?.key === next.key) {
+    building = null;
+    return;
+  }
+  if (building?.key === next.key) {
+    build(building);
+    return;
+  }
+  const steps = buildWorld(next.def, next.k, arena);
+  if (current && sameScene(current, next)) building = { ...next, steps, wait: LOOKS.stepEvery };
+  else show(next, finish(steps));
+}
+
+function shown(): Look {
   const arena = usesArena();
   if (current?.arena !== arena) refresh(arena);
   return current as Look;
 }
 
-function dissolved(c: Look): Uint32Array {
-  if (fade >= 1 || !previous) return c.bg;
-  for (let y = 0, i = 0; y < FH; y++)
-    for (let x = 0; x < FW; x++, i++) mixed[i] = fade > bayerAt(x, y) ? c.bg[i] : previous[i];
-  return mixed;
+/** the scene being shown now */
+export function scene(): Mood {
+  return shown();
+}
+
+export interface ShownWorld {
+  world: WorldLayers;
+  /** the look dissolving away, or none */
+  leaving: WorldLayers | null;
+  fade: number;
+}
+
+const view: ShownWorld = {
+  world: { strips: [], front: null, plate: new Uint32Array(), layers: new Uint8Array() },
+  leaving: null,
+  fade: 1,
+};
+
+/** the layers this frame: during a dissolve, the old look breaks up into the new in a Bayer pattern */
+export function shownWorld(): ShownWorld {
+  view.world = shown().world;
+  view.leaving = fade < 1 && previous ? previous.world : null;
+  view.fade = fade;
+  return view;
+}
+
+/** one step of the scenery: change the look when the wave asks for it, run the dissolve and the era's own motion */
+export function updateScenery(dt: number): void {
+  refresh(usesArena());
+  fade = Math.min(1, fade + dt / LOOKS.dissolve);
+  if (fade >= 1) previous = null;
+  const c = shown();
+  c.def.update?.(dt, c.k, c.arena);
 }

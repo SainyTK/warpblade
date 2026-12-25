@@ -1,4 +1,5 @@
-import { GROUND, RES, W } from "../../../constants/stage";
+import { DEPTH, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import type { Rng } from "../../../utils/rng";
 import { LAYER } from "../../plate";
 import type { PlatePaint } from "../../platePaint";
@@ -66,8 +67,9 @@ export function paintThorns(p: PlatePaint, r: Rng, k: number): void {
     const tall = (GROUND - top) * RES;
     briar(p, r, side * RES, tall * (r.range(0.25, 0.4) + k * 0.2));
   });
+  if (p.upTo < DEPTH.floor) return;
   const sprouts = 7 + Math.round(k * 8);
   for (let i = 0; i < sprouts; i++) {
-    sprout(p, r, Math.round(r.range(6, W - 6) * RES));
+    sprout(p, r, Math.round(r.range(6, PLATE_W - 6) * RES));
   }
 }

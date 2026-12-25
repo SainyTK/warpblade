@@ -1,6 +1,7 @@
-import { FH, FW, GROUND, RES } from "../../../constants/stage";
-import { color, shakeOffset } from "../../../engine/frame";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import type { ScenePalette } from "../../../scene/eras/sceneDef";
+import type { PlatePaint } from "../../../scene/platePaint";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -8,17 +9,11 @@ import { TAU } from "../../../utils/math";
 import { GLACIER as G } from "../colors";
 import { dithered } from "./tone";
 
-const SPAN = 640;
-const STRIP = SPAN * RES;
-const MID = { top: 92, parallax: 0.34 } as const;
-const NEAR = { rows: 22, parallax: 0.72 } as const;
-const MID_ROWS = (GROUND - MID.top) * RES;
-const NEAR_ROWS = NEAR.rows * RES;
+const MID = { top: 92 } as const;
+const NEAR = { rows: 22 } as const;
 const BANK_RAMP = [G.ice[1], G.ice[2], G.ice[3], G.snow[0]];
-const mid = new Uint32Array(MID_ROWS * STRIP);
-const near = new Uint32Array(NEAR_ROWS * STRIP);
 
-const wave = (x: number, n: number, phase = 0): number => Math.sin((x / SPAN) * TAU * n + phase);
+const wave = (x: number, n: number, phase = 0): number => Math.sin((x / PLATE_W) * TAU * n + phase);
 
 const PILLARS = [34, 118, 196, 262, 342, 418, 488, 566, 612].map((x, i) => ({
   x,
@@ -28,7 +23,7 @@ const PILLARS = [34, 118, 196, 262, 342, 418, 488, 566, 612].map((x, i) => ({
 }));
 
 const ICICLES = Array.from({ length: 30 }, (_, i) => ({
-  x: i * (SPAN / 30) + grain(i, 9) * 12,
+  x: i * (PLATE_W / 30) + grain(i, 9) * 12,
   len: 5 + grain(i, 11) ** 1.6 * 15,
   half: 1.6 + grain(i, 13) * 2.4,
 }));
@@ -85,52 +80,19 @@ function nearAt(x: number, y: number): Color {
   return 0;
 }
 
-let builtFor: ScenePalette | null = null;
-
-export function buildStrata(P: ScenePalette): void {
-  if (builtFor === P) return;
-  builtFor = P;
+export function paintStrata(sheet: PlatePaint, P: ScenePalette): void {
   const haze = P.sky[5];
-  for (let iy = 0; iy < MID_ROWS; iy++)
-    for (let ix = 0; ix < STRIP; ix++)
-      mid[iy * STRIP + ix] = midAt((ix + 0.5) / RES, MID.top + (iy + 0.5) / RES, ix, iy + MID.top * RES, haze);
-  for (let iy = 0; iy < NEAR_ROWS; iy++)
-    for (let ix = 0; ix < STRIP; ix++) near[iy * STRIP + ix] = nearAt((ix + 0.5) / RES, (iy + 0.5) / RES);
-}
-
-function layer(
-  strip: Uint32Array,
-  rows: number,
-  top: number,
-  shift: number,
-  backing: Uint32Array | null,
-  sx: number,
-  sy: number,
-): void {
-  for (let r = 0; r < rows; r++) {
-    const iy = top + r;
-    const dy = iy + sy;
-    if (dy < 0 || dy >= FH) continue;
-    const from = r * STRIP;
-    for (let ix = 0, s = shift; ix < FW; ix++) {
-      const dx = ix + sx;
-      const c = strip[from + s];
-      s++;
-      if (s === STRIP) s = 0;
-      if (dx < 0 || dx >= FW) continue;
-      if (c) color[dy * FW + dx] = c;
-      else if (backing) color[dy * FW + dx] = backing[iy * FW + ix];
+  for (let iy = MID.top * RES; iy < GROUND * RES; iy++)
+    for (let ix = 0; ix < PLATE_FW; ix++) {
+      const c = midAt((ix + 0.5) / RES, (iy + 0.5) / RES, ix, iy, haze);
+      if (c) sheet.put(ix, iy, c);
     }
-  }
 }
 
-const wrapShift = (cameraX: number, parallax: number): number =>
-  ((Math.round(cameraX * RES * parallax) % STRIP) + STRIP) % STRIP;
-
-export function drawStrata(cameraX: number, plate: Uint32Array): void {
-  const [ax, ay] = shakeOffset();
-  const sx = ax * RES;
-  const sy = ay * RES;
-  layer(mid, MID_ROWS, MID.top * RES, wrapShift(cameraX, MID.parallax), plate, sx, sy);
-  layer(near, NEAR_ROWS, 0, wrapShift(cameraX, NEAR.parallax), null, sx, sy);
+export function paintIcicleFront(sheet: PlatePaint): void {
+  for (let iy = 0; iy < NEAR.rows * RES; iy++)
+    for (let ix = 0; ix < PLATE_FW; ix++) {
+      const c = nearAt((ix + 0.5) / RES, (iy + 0.5) / RES);
+      if (c) sheet.put(ix, iy, c);
+    }
 }

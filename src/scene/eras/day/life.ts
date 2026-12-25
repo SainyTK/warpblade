@@ -1,21 +1,22 @@
-import { FH, FW, GROUND, RES, W } from "../../../constants/stage";
-import { fleck, glow, putImage, px, shakeOffset } from "../../../engine/frame";
+import { DEPTH } from "../../../constants/depth";
+import { FW, GROUND, RES, W } from "../../../constants/stage";
+import { fleck, glow, place, putImage, px, shakeOffset } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { hex } from "../../../utils/color";
+import { wrapPlatePixel } from "../../../utils/plateWrap";
 import { Rng } from "../../../utils/rng";
+import { scrollPixels } from "../../world";
 import { type CloudShape, cloudShape, paintCloud } from "./clouds";
 import type { SkyColors } from "./colors";
 import type { Stalk } from "./flora";
-import { openSky } from "./openSky";
 
 /**
  * The day's moving life: slow high clouds and far birds behind the towers, butterflies by the slabs, tall grass
  * swaying on the lips, seeds, falling leaves and motes.
  */
 
-/** one image pixel of something far off in the sky, hidden where the towers and the ridge stand in front */
+/** one image pixel of something far off in the sky, drawn before the ridge and the towers cover it */
 function skyPixel(ix: number, iy: number, c: Color): void {
-  if (ix < 0 || iy < 0 || ix >= FW || iy >= FH || !openSky[iy * FW + ix]) return;
   const [shx, shy] = shakeOffset();
   putImage(ix + Math.round(shx * RES), iy + Math.round(shy * RES), c);
 }
@@ -108,6 +109,7 @@ const HALF = 1 / RES;
 
 /** a few butterflies flitting about the slabs and the floor, their wings opening and folding */
 export function drawButterflies(t: number): void {
+  place();
   BUTTERFLIES.forEach((b, i) => {
     const x = b.x + Math.sin(t * 0.43 + b.p) * 26 + Math.sin(t * 1.7 + b.p * 2) * 4;
     const y = b.y + Math.sin(t * 0.61 + b.p * 3) * 9 + Math.abs(Math.sin(t * 6 + b.p)) * -2;
@@ -158,14 +160,17 @@ export function setStalks(grown: readonly Stalk[], colors: StalkColors): void {
 export function drawStalks(t: number): void {
   if (!stalkColors) return;
   const [shx, shy] = shakeOffset();
-  const ox = Math.round(shx * RES);
+  const scrolled = scrollPixels(DEPTH.floor);
   const oy = Math.round(shy * RES);
   for (const s of stalks) {
+    const foot = wrapPlatePixel(s.ix - scrolled);
+    if (foot >= FW) continue;
+    const at = foot + Math.round(shx * RES);
     const wind = Math.sin(t * SWAY.wave - s.ix * SWAY.along) * 0.7 + Math.sin(t * SWAY.shiver + s.phase) * 0.3;
-    let x = s.ix + ox;
+    let x = at;
     for (let j = 0; j < s.height; j++) {
       const u = j / s.height;
-      x = s.ix + ox + Math.round(wind * u * u * SWAY.reach);
+      x = at + Math.round(wind * u * u * SWAY.reach);
       putImage(x, s.iy + oy - j, u < 0.3 ? stalkColors.foot : u < 0.75 ? stalkColors.stem : stalkColors.tip);
     }
     if (!s.flower) continue;

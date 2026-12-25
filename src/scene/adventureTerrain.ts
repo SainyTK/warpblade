@@ -1,56 +1,30 @@
-import { GROUND, RES, W } from "../constants/stage";
-import { place, shade } from "../engine/frame";
-import { crystalView, stagePlatforms, stageWalls } from "../game/adventure";
-import type { Platform } from "../types/world";
-import { mix, scale } from "../utils/color";
-import { grain } from "../utils/grain";
+import { GROUND, W } from "../constants/stage";
+import { glow, hairline, place, px } from "../engine/frame";
+import { crystalView, stagePlatforms } from "../game/adventure";
+import { hex, mix } from "../utils/color";
 import { drawCrystal } from "./drawCrystal";
-import type { ScenePalette } from "./eras/sceneDef";
+import { paletteAt, type SceneDef, type ScenePalette } from "./eras/sceneDef";
+import { drawLedge } from "./ledge";
 
-const SLAB_DEPTH = 9;
-const CRYSTAL_REACH = 40;
+const HOME = { reach: 48, stud: 8, light: hex("#7fe4ff"), glow: 0.1 } as const;
+const LEDGE_REACH = 12;
 
-function stone(p: Platform, bottom: number, palette: ScenePalette, solid: boolean): void {
-  shade(p.x0, p.y, p.x1, bottom, (x, y, out) => {
-    const u = x - p.x0;
-    const v = y - p.y;
-    const width = p.x1 - p.x0;
-    if (u < 0 || u >= width || v < 0 || y >= bottom) return;
-    if (v < 1) {
-      out.c = palette.slabLip;
-      return;
-    }
-    if (v < 2) {
-      out.c = palette.slabEdge;
-      return;
-    }
-    if (u < 1 || u >= width - 1 || y >= bottom - 1) {
-      out.c = palette.slabUnder;
-      return;
-    }
-    const course = Math.floor((v - 2) / 7);
-    const brickX = u + (solid && course % 2 ? 6 : 0);
-    const block = Math.floor(brickX / 12);
-    if (brickX % 12 < 0.5 || (solid && (v - 2) % 7 >= 6.5)) {
-      out.c = palette.mortar;
-      return;
-    }
-    const base = solid ? mix(palette.slab, palette.stone, 0.42) : palette.slab;
-    const tone =
-      0.88 + grain(block + p.x0, course + p.y) * 0.17 + grain(Math.floor(x * RES), Math.floor(y * RES)) * 0.08;
-    out.c = scale(base, (solid && u >= width - 3 ? 0.72 : 1) * tone);
-  });
+function drawHomeGround(x: number, P: ScenePalette): void {
+  place();
+  const lip = mix(P.groundLip, HOME.light, 0.6);
+  const fade = (u: number): number => Math.min(1, (0.5 - Math.abs(u - 0.5)) * 5);
+  for (const row of [0, 0.5]) hairline(x - HOME.reach, GROUND + row, x + HOME.reach, GROUND + row, lip, fade);
+  for (let at = HOME.stud - HOME.reach; at < HOME.reach; at += HOME.stud) px(x + at, GROUND + 2, lip);
+  glow(x, GROUND + 3, HOME.reach, HOME.light, HOME.glow);
 }
 
-export function drawAdventureTerrain(cameraX: number, t: number, palette: ScenePalette): void {
-  place();
-  const visible = (x0: number, x1: number): boolean => x1 >= cameraX - 12 && x0 <= cameraX + W + 12;
-  for (const p of stagePlatforms()) {
-    if (visible(p.x0, p.x1)) stone(p, p.y + SLAB_DEPTH, palette, false);
-  }
-  for (const p of stageWalls()) {
-    if (visible(p.x0, p.x1)) stone(p, GROUND, palette, true);
-  }
+export function drawAdventureTerrain(cameraX: number, t: number, def: SceneDef, k: number): void {
+  const visible = (x0: number, x1: number, reach: number): boolean =>
+    x1 >= cameraX - reach && x0 <= cameraX + W + reach;
+  for (const p of stagePlatforms()) if (visible(p.x0, p.x1, LEDGE_REACH)) drawLedge(p, def, k);
   const crystal = crystalView();
-  if (crystal && visible(crystal.x - CRYSTAL_REACH, crystal.x + CRYSTAL_REACH)) drawCrystal(crystal, t, palette);
+  if (!crystal || !visible(crystal.x, crystal.x, HOME.reach)) return;
+  const palette = paletteAt(def, k);
+  drawHomeGround(crystal.x, palette);
+  drawCrystal(crystal, t, palette);
 }

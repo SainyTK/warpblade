@@ -1,4 +1,5 @@
-import { FW, GROUND, PLATFORMS, RES, W } from "../../../constants/stage";
+import { DEPTH, PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, PLATFORMS, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { mix, scale, WHITE } from "../../../utils/color";
 import type { Rng } from "../../../utils/rng";
@@ -191,7 +192,7 @@ function ivy(paint: PlatePaint, r: Rng, spans: readonly TowerSpan[], G: Greens):
 
 /** take away the shared stage's blocky tufts over the floor and vines under the slabs, so fine ones can grow there */
 function clearSharedPlants(paint: PlatePaint): void {
-  for (let x = 0; x < W; x++)
+  for (let x = 0; x < PLATE_W; x++)
     for (let y = GROUND - SHARED_TUFT_ROWS; y < GROUND; y++)
       if (paint.layerAt(x * RES, y * RES) === LAYER.ground) uncover(paint, x, y, LAYER.ground);
   for (const p of PLATFORMS)
@@ -206,9 +207,10 @@ export function paintFlora(paint: PlatePaint, r: Rng, P: ScenePalette, spans: re
   const stalks: Stalk[] = [];
   clearSharedPlants(paint);
   ivy(paint, r, spans, G);
+  if (paint.upTo < DEPTH.floor) return stalks;
   if (paint.arena) hangingVines(paint, r, G);
-  const floor: Lip = { x0: 0, x1: FW - 1, iy: GROUND * RES };
-  for (let n = 0; n < PEBBLES; n++) pebble(paint, r, r.int(4, FW - 10), floor.iy - 1, P);
+  const floor: Lip = { x0: 0, x1: PLATE_FW - 1, iy: GROUND * RES };
+  for (let n = 0; n < PEBBLES; n++) pebble(paint, r, r.int(4, PLATE_FW - 10), floor.iy - 1, P);
   meadow(paint, r, floor, G, stalks);
   if (paint.arena) {
     for (const p of PLATFORMS) {

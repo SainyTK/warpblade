@@ -1,4 +1,5 @@
-import { FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { mix, scale } from "../../../utils/color";
 import type { Rng } from "../../../utils/rng";
@@ -28,8 +29,8 @@ const TREE = { dark: 0.8, mid: 0.9, lit: 0.5 };
 function shapeHills(paint: PlatePaint, P: ScenePalette): void {
   const nearTone = scale(P.ridge, NEAR.tone);
   for (let iy = 0; iy < GROUND * RES; iy++)
-    for (let ix = 0; ix < FW; ix++) {
-      if (paint.layerAt(ix, iy) !== LAYER.ridge || openSky[iy * FW + ix]) continue;
+    for (let ix = 0; ix < PLATE_FW; ix++) {
+      if (paint.layerAt(ix, iy) !== LAYER.ridge || openSky[iy * PLATE_FW + ix]) continue;
       const x = (ix + 0.5) / RES;
       const y = (iy + 0.5) / RES;
       const column = Math.floor(x);
@@ -69,7 +70,7 @@ function tree(paint: PlatePaint, cx: number, cy: number, radius: number, base: C
 
 function woods(paint: PlatePaint, r: Rng, P: ScenePalette, crest: (x: number) => number, size: number): void {
   // from the right, so each crown's sunlit side stays in front of the one behind it
-  for (let x = W - 1; x >= 0; x--) {
+  for (let x = PLATE_W - 1; x >= 0; x--) {
     const share = smoothNoise(x + size * 100, 0, WOODS.patch);
     if (share < WOODS.share || !r.chance((share - WOODS.share) * 1.7)) continue;
     const radius = r.range(WOODS.small, WOODS.large) * size;

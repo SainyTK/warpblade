@@ -1,11 +1,16 @@
-import { GROUND, N, W } from "../../constants/stage";
-import { glow, place } from "../../engine/frame";
+import { DEPTH, PLATE_N, PLATE_W } from "../../constants/depth";
+import { GROUND } from "../../constants/stage";
+import { glow } from "../../engine/frame";
 import type { Color } from "../../types/color";
 import { hex, mix, ramp } from "../../utils/color";
 import type { Rng } from "../../utils/rng";
+import { drawFogBank, drawShafts, type FogBank, type Shaft } from "../fog";
+import { scrollOf } from "../world";
 import { type SkyColors, skyColors } from "./day/colors";
 import { paintDayDetail } from "./day/detail";
+import { gardenLedge } from "./day/ledge";
 import { drawBirds, drawButterflies, drawDriftingClouds, drawSeedsAndMotes, drawStalks, setStalks } from "./day/life";
+import { paintDayFront, paintDayNear } from "./day/near";
 import { sunAt } from "./day/sky";
 import type { SceneDef, ScenePalette } from "./sceneDef";
 
@@ -43,12 +48,12 @@ const NOON: Record<keyof ScenePalette, string | readonly string[]> = {
 /** the same scene in the low gold light of late afternoon */
 const DUSK: typeof NOON = {
   ...NOON,
-  sky: ["#5a82c8", "#6c92cc", "#86a6d0", "#a8bcd2", "#d2cdc8", "#f2dcb8"],
-  ridgeTop: "#c8cc8a",
-  ridge: "#8ea47c",
-  towerRim: "#f4dcc0",
-  towerTop: "#d0c4c4",
-  tower: "#9a9cb4",
+  sky: ["#46508e", "#6a62a2", "#9a78ac", "#d0929c", "#f2b284", "#ffd694"],
+  ridgeTop: "#e2b87a",
+  ridge: "#8e8a72",
+  towerRim: "#ffd0a0",
+  towerTop: "#d8b0b0",
+  tower: "#8e84a4",
   groundLip: "#f8dcb0",
   groundEdge: "#d4b48a",
   stone: "#a88e70",
@@ -68,7 +73,7 @@ const memo = new Map<number, ScenePalette>();
 export function dayPalette(k: number): ScenePalette {
   const hit = memo.get(k);
   if (hit) return hit;
-  const u = k * 0.85;
+  const u = k;
   const out = {} as Record<string, Color | readonly Color[]>;
   for (const key of Object.keys(NOON) as (keyof ScenePalette)[]) {
     const a = asColors(BASE.noon[key]);
@@ -79,6 +84,13 @@ export function dayPalette(k: number): ScenePalette {
   memo.set(k, p);
   return p;
 }
+
+const SUN_SHAFTS: readonly Shaft[] = [
+  { x: 226, y: 52, lean: -0.8, reach: 104, wide: 13 },
+  { x: 262, y: 56, lean: -0.35, reach: 100, wide: 10 },
+  { x: 300, y: 50, lean: 0.4, reach: 106, wide: 12 },
+];
+const VALLEY_MIST: FogBank = { y: 150, deep: 9, count: 5, strength: 0.2, drift: 2 };
 
 const RIFT = hex("#b673e8");
 const RIFT_HOT = hex("#ecc8ff");
@@ -94,7 +106,7 @@ function riftCracks(bg: Uint32Array, r: Rng): void {
     let x = cx;
     let y = cy;
     for (let k = 0; k < 9; k++) {
-      bg[y * W + x] = k < 3 ? RIFT_HOT : RIFT;
+      bg[y * PLATE_W + x] = k < 3 ? RIFT_HOT : RIFT;
       x += r.pick([-1, 1, 1]);
       y += r.pick([0, 0, 1, -1]);
     }
@@ -105,13 +117,14 @@ function riftCracks(bg: Uint32Array, r: Rng): void {
 function findWindows(bg: Uint32Array, window: Color): [number, number][] {
   const found: [number, number][] = [];
   for (let y = 1; y < GROUND; y++)
-    for (let x = 0; x < W; x++) if (bg[y * W + x] === window && bg[(y - 1) * W + x] !== window) found.push([x, y]);
+    for (let x = 0; x < PLATE_W; x++)
+      if (bg[y * PLATE_W + x] === window && bg[(y - 1) * PLATE_W + x] !== window) found.push([x, y]);
   return found;
 }
 
 let colors: SkyColors = skyColors(0);
 /** the art pixel picture as the last static step left it, kept for the detail pass that follows */
-const artPicture = new Uint32Array(N);
+const artPicture = new Uint32Array(PLATE_N);
 let windows: [number, number][] = [];
 
 export const day: SceneDef = {
@@ -125,24 +138,32 @@ export const day: SceneDef = {
     riftCracks(bg, r);
     artPicture.set(bg);
   },
-  detail(paint, r, k) {
+  detail(paint, stream, k) {
     const P = dayPalette(k);
     colors = skyColors(k);
-    const stalks = paintDayDetail(paint, r, k, colors, P, { picture: artPicture, windows });
+    const stalks = paintDayDetail(paint, stream, k, colors, P, { picture: artPicture, windows });
     setStalks(stalks, { foot: P.vine, stem: P.moss, tip: P.mossTip });
   },
-  ambient(t, k, arena) {
-    place();
-    const sun = sunAt(k);
-    glow(sun.x, sun.y, 64, colors.halo, 0.22 + k * 0.06);
-    glow(sun.x, sun.y, 22, colors.core, 0.3);
-    drawDriftingClouds(t, colors);
-    drawBirds(t);
-    drawButterflies(t);
-    if (arena) {
+  danger: { color: hex("#ff9a78"), most: 0.3 },
+  ledge: gardenLedge,
+  near: (sheet, k) => paintDayNear(sheet, dayPalette(k)),
+  front: (sheet, k) => paintDayFront(sheet, dayPalette(k)),
+  live(depth, t, k) {
+    if (depth === DEPTH.sky) {
+      const sun = sunAt(k);
+      glow(sun.x, sun.y, 64, colors.halo, 0.22 + k * 0.06);
+      glow(sun.x, sun.y, 22, colors.core, 0.3);
+      drawDriftingClouds(t, colors);
+      drawShafts(SUN_SHAFTS, colors.halo, 0.1 + k * 0.08, t);
+    } else if (depth === DEPTH.mid) {
+      drawFogBank(VALLEY_MIST, dayPalette(k).mist, scrollOf(DEPTH.mid), t);
+    } else if (depth === DEPTH.far) {
+      drawBirds(t);
+    } else if (depth === DEPTH.floor) {
       drawStalks(t);
       for (const [cx, cy] of CRACKS) glow(cx + 3, cy, 9, RIFT, 0.18 + Math.sin(t * 1.4 + cx) * 0.06);
     }
   },
+  ambient: drawButterflies,
   weather: drawSeedsAndMotes,
 };

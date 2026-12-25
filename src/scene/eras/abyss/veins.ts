@@ -1,5 +1,6 @@
-import { GROUND, PLATFORMS, RES, W } from "../../../constants/stage";
-import { glow, place } from "../../../engine/frame";
+import { PLATE_W } from "../../../constants/depth";
+import { GROUND, PLATFORMS, RES } from "../../../constants/stage";
+import { glow } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import type { Rng } from "../../../utils/rng";
 import { LAYER } from "../../plate";
@@ -122,7 +123,7 @@ const hueAt = (i: number): RiftHue => (i % 3 === 1 ? VIOLET : CRIMSON);
 function paintCracks(p: PlatePaint, r: Rng, k: number): void {
   const n = 6 + Math.round(k * 7);
   for (let i = 0; i < n; i++) {
-    const x = Math.round(((i + r.range(0.1, 0.9)) / n) * W);
+    const x = Math.round(((i + r.range(0.1, 0.9)) / n) * PLATE_W);
     const hue = hueAt(i);
     vein(p, r, x * RES, (GROUND + 2) * RES, Math.PI / 2, (r.range(7, 13) + k * 9) * RES, hue, CRACK, FLOOR);
     if (p.arena) pulses.push({ x, y: GROUND + 4, c: hue.glow, phase: r.range(0, 6) });
@@ -164,7 +165,6 @@ const PULSE_RADIUS = 7;
 
 /** each frame: the veins breathe a slow glow where they rise */
 export function drawVeinLight(t: number, k: number): void {
-  place();
   const strength = 0.8 + k * 0.4;
   for (const g of pulses) {
     glow(g.x, g.y, PULSE_RADIUS, g.c, (0.1 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.1 + g.phase))) * strength);

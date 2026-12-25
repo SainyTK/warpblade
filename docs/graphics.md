@@ -14,21 +14,46 @@ The light buffer holds additive light per art pixel.
 Light alone never turns a dark pixel white, so outlines under a burst stay readable, and stacking more glow on one spot adds little.
 Put the brightest part of an effect in the color buffer as pixels, and use light for the bloom around it.
 
-Drawing order is in `src/scene/renderScene.ts`: static scene, ambient light, hero effects behind, foe effects behind, shadows, foes, the crystal's outline when a foe stands over it, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
+Drawing order is in `src/scene/renderScene.ts`: the world's layers from far to near, ambient light, hero effects behind, foe effects behind, shadows, foes, the crystal's outline when a foe stands over it, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, the foreground shapes, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
 Foe effects are every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
 They draw last, so no hero effect, particle or number ever covers them.
 
-## The static scene
+## The world's layers
 
-`src/scene/background.ts` paints the scene part by part in art pixels and notes each pixel's layer (`LAYER` in `src/scene/plate.ts`): sky, celestial, ridge, tower, ground, slab, prop.
+A stage's picture is five layers that scroll at their own speeds (`DEPTH` and `SCROLL_SHARE` in `src/constants/depth.ts`): sky, far, mid, near and floor, with a sixth, the foreground, that passes in front of the fight.
+Each layer is a strip `PLATE_W` (640) art pixels wide, twice the screen, so the picture never mirrors itself.
+The sky, far and mid layers never wrap: `scrollWorld` in `src/scene/world/scroll.ts` slows them on a wide field so the camera always runs out before the strip does.
+The near, floor and foreground layers wrap every 640 art pixels, so whatever is painted across their edge must meet itself there.
+Layers move by whole image pixels, so nothing shimmers.
+
+`buildWorld` in `src/scene/world/build.ts` paints the depths one after another, each over the ones behind it, and cuts each strip out as the pixels that changed.
+So behind every tower the ridge and the sky are really painted, and no layer has holes.
+It yields between steps, and `src/scene/scenery.ts` runs one step every few simulation steps, so a change of look never stops the game.
+A strip keeps the runs of its opaque pixels for each row, and `src/scene/world/compose.ts` copies only those, long runs as whole rows.
+
+`src/scene/background.ts` paints the shared scene part by part in art pixels and notes each pixel's layer (`LAYER` in `src/scene/plate.ts`): sky, celestial, ridge, tower, ground, slab, prop.
 `developPlate` turns that picture into the full detail plate: Scale2x half steps on slopes and curves, sky bands dithered on the image grid, haze on the ridge and towers toward the horizon color, and weathering on stone.
-The world beyond the stage (`src/scene/backdrop.ts`) mirrors this plate outward without its slabs and braziers, so whatever an era paints continues past the edge.
-A little way out it turns into a second plate built without bodies (`buildBackground(def, k, arena, false)`), so the sun or moon shows only once, on the stage.
-An era leaves its sun, moons, rings and their light out of its `sky` hook and its detail when `PlatePaint.bodies` is false.
+An era then paints fine detail on the plate through `SceneDef.detail`, with a `PlatePaint` that can hold a write to chosen layers and says how near the pass goes (`paint.upTo`).
+Each part of the detail draws from its own `stream`, so a part looks the same in every pass.
+A scene with `solid: true` (the foundry, the glacier, the skyway, the blight and the archive) paints every pixel itself: its detail is called once for each depth and paints only what stands there.
+
+What a scene adds to its layers (`src/scene/eras/sceneDef.ts`):
+
+- `towers`: the silhouettes of the mid layer, from `src/scene/towerPlaces.ts` (broken, worn, spire, battlement or shell roofs).
+- `near`: the layer right behind the fight, painted alone on a clear sheet. Keep it low in contrast so foes stand out against it.
+- `front`: dark shapes along the top and bottom edges. Rows between `FOREGROUND.bandTop` and `bandBottom` are cleared when the strip is built, so a foreground shape can never cover a fighter or a foe's warning.
+- `ledge` and `ground`: the stage's own material for its ledges (`src/scene/ledge`, painted once to a sprite) and its floor (`src/scene/grounds.ts`).
+- `live`: called right after a layer is drawn, already placed to scroll with it. Lightning, waterfalls, fog and light shafts drawn there pass behind every nearer layer.
+- `danger`: the hue the whole picture leans toward as the boss comes near.
+
+`src/scene/cutout` is the kit for near and front shapes: boxes, curves, trees, reeds, crystals, chains, gears and mushrooms, with one light from the upper right and haze at the foot.
+`src/scene/fog.ts` draws drifting fog banks and light shafts.
+
+A stage has four looks over its five minutes (`LOOKS` in `src/constants/depth.ts`), from its calm start to full danger a little before the boss.
+A new look dissolves in over the old one in a Bayer pattern.
+The world beyond the stage (`src/scene/backdrop.ts`) carries the same wide plate on past both edges without its slabs and braziers, so the sun or moon shows only once.
 Above the stage the sky rises out of the stage's top rows and fades into the era's top sky band.
-An era then paints fine detail on the plate through `SceneDef.detail`, with a `PlatePaint` that can hold a write to chosen layers.
-The plate is built once when the wave's look changes, so anything static costs nothing per frame.
-Prefer the plate for anything that does not move.
+Anything that does not move belongs in a layer, where it costs nothing more per frame.
 
 ## Sprites
 
@@ -68,11 +93,12 @@ So adding, removing or repainting an effect never changes a fight, and the scree
 The simulation steps at 120 Hz and costs little; drawing is the cost.
 Measure with a 60 Hz equivalent loop (two steps and one `renderScene` a frame) in a busy fight.
 On an M-series Mac the busiest abyss fight (20 foes) takes about 2.5 ms a frame; a phone is four to five times slower, so a frame there has to stay under about 12 ms.
+With 18 foes on screen every stage takes 3.3 to 4.4 ms on a Mac that is busy with other work, and the layers, their fog and their light shafts are 0.3 to 0.7 ms of that.
 
 - Per frame cost scales with the image pixels touched. A full-screen `shade` or a glow of radius 100 each frame is expensive; a dozen small glows are cheap.
 - Light is per art pixel and costs a quarter of the same area in color.
 - Allocate nothing per frame in hot paths: reuse arrays, avoid closures per pixel.
-- Static detail belongs on the plate.
+- Static detail belongs in a layer.
 
 ## Skill effects
 

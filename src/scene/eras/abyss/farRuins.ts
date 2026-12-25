@@ -1,4 +1,5 @@
-import { GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -21,7 +22,7 @@ function farTones(P: ScenePalette): FarTones {
 
 /** a thin broken spire: a ragged, sloped top with a bite out of its sunward shoulder */
 function spire(p: PlatePaint, r: Rng, T: FarTones, index: number): void {
-  const x0 = Math.round(r.range(14, W - 22) * RES);
+  const x0 = Math.round(r.range(14, PLATE_W - 22) * RES);
   const wide = Math.round(r.range(3, 8) * RES);
   const top = r.range(70, 100) * RES;
   const slope = r.range(0.4, 1.8);
@@ -40,7 +41,7 @@ function spire(p: PlatePaint, r: Rng, T: FarTones, index: number): void {
 
 /** an island of rock torn loose: a ragged flat top over an underside that tapers to hanging points */
 function island(p: PlatePaint, r: Rng, T: FarTones, index: number): void {
-  const cx = r.range(30, W - 40) * RES;
+  const cx = r.range(30, PLATE_W - 40) * RES;
   const cy = r.range(48, 82) * RES;
   const half = r.range(5, 10) * RES;
   const deep = half * r.range(0.6, 1);
@@ -79,6 +80,6 @@ export function paintFarRuins(p: PlatePaint, r: Rng, P: ScenePalette, k: number)
   for (let i = 0; i < shards; i++) {
     // the shards thin out with height, as if drawn up toward the rift
     const y = 100 - r.range(0, 1) ** 1.6 * 84;
-    shard(p, Math.round(r.range(10, W - 10) * RES), Math.round(y * RES), r.int(1, 3), r.int(1, 2), T);
+    shard(p, Math.round(r.range(10, PLATE_W - 10) * RES), Math.round(y * RES), r.int(1, 3), r.int(1, 2), T);
   }
 }

@@ -1,11 +1,13 @@
-import { FW, H, RES, W } from "../constants/stage";
+import { PLATE_FW, PLATE_W } from "../constants/depth";
+import { H, RES, W } from "../constants/stage";
 import { bayerAt } from "../engine/frame";
 import type { Color } from "../types/color";
 import { cb, cg, cr, mix, rgb, scale } from "../utils/color";
 import { clamp, smooth } from "../utils/math";
+import { wrapPlateX } from "../utils/plateWrap";
 import { paletteAt } from "./eras/sceneDef";
 import { LAYER, LAYER_MASK } from "./plate";
-import { scene, scenePlate } from "./scenery";
+import { scene, shownWorld } from "./scenery";
 import { floorToneAt } from "./stoneTone";
 import { groundAt } from "./terrain";
 
@@ -19,16 +21,8 @@ const JOIN_ROWS = 4;
 const RISE = 24;
 const SKY_RISE = 72;
 const TOP_BLUR = 48;
-const BODIES_FADE = 32;
-/** a slab or brazier mirrored beyond the stage would look like somewhere to stand, so what is this far above it shows in its place */
+/** a slab or brazier past the edge of the stage would look like somewhere to stand, so what is this far above it shows in its place */
 const SLAB_SKIP = 14;
-
-/** x mirrored back and forth across the stage, so the picture repeats outward without a break */
-function mirrored(x: number): number {
-  const period = 2 * W;
-  const m = ((x % period) + period) % period;
-  return m < W ? m : period - 1 - m;
-}
 
 function meanOfTopRows(plate: Uint32Array, x0: number, x1: number, rows: number): Color {
   let r = 0;
@@ -37,7 +31,7 @@ function meanOfTopRows(plate: Uint32Array, x0: number, x1: number, rows: number)
   let n = 0;
   for (let y = 0; y < rows * RES; y++)
     for (let x = x0; x <= x1; x++) {
-      const c = plate[y * FW + clamp(x, 0, W - 1) * RES];
+      const c = plate[y * PLATE_FW + wrapPlateX(x) * RES];
       r += cr(c);
       g += cg(c);
       b += cb(c);
@@ -47,43 +41,38 @@ function meanOfTopRows(plate: Uint32Array, x0: number, x1: number, rows: number)
 }
 
 function topRowsPerColumn(plate: Uint32Array, span: number, rows: number): Color[] {
-  return Array.from({ length: W }, (_, x) => meanOfTopRows(plate, x - span, x + span, rows));
+  return Array.from({ length: PLATE_W }, (_, x) => meanOfTopRows(plate, x - span, x + span, rows));
 }
 
 /**
- * The current era's scene continued past the stage on every side, as RGBA bytes: the stage's own picture mirrored to
+ * The current era's scene continued past the stage on every side, as RGBA bytes: the wide plate carried on to
  * the left and right without its slabs and braziers, its top row carried upward, and the floor carried down into the dark.
  * The stage's top left corner sits at (left, top) of the backdrop; the stage area itself is left dark, the game covers it.
  */
 export function paintBackdrop(out: ImageData, left: number, top: number): void {
   const { width, height, data } = out;
   const { def, k } = scene();
-  const { plate, layers, bodiless } = scenePlate();
+  const { plate, layers } = shownWorld().world;
   const P = paletteAt(def, k);
-  const join = {
-    lit: topRowsPerColumn(plate, JOIN_SPAN, JOIN_ROWS),
-    bare: topRowsPerColumn(bodiless, JOIN_SPAN, JOIN_ROWS),
-  };
-  const above = topRowsPerColumn(bodiless, TOP_BLUR, 1);
+  const join = topRowsPerColumn(plate, JOIN_SPAN, JOIN_ROWS);
+  const above = topRowsPerColumn(plate, TOP_BLUR, 1);
   const standing = (x: number, y: number): boolean => {
-    const layer = layers[y * W + x] & LAYER_MASK;
+    const layer = layers[y * PLATE_W + x] & LAYER_MASK;
     return layer === LAYER.slab || layer === LAYER.prop;
   };
   const worldAt = (wx: number, wy: number): Color => {
-    const x = mirrored(wx);
-    const bare = smooth(0, BODIES_FADE, Math.max(0, -wx, wx - W + 1));
+    const x = wrapPlateX(wx);
     if (wy < 0) {
       const sky = mix(above[x], P.sky[0], smooth(0, SKY_RISE, -wy));
-      return mix(mix(join.lit[x], join.bare[x], bare), sky, smooth(0, RISE, -wy));
+      return mix(join[x], sky, smooth(0, RISE, -wy));
     }
     if (wy >= H) {
       const fade = clamp((wy - H) / DEPTH_FADE);
-      return fade > bayerAt(wx, wy) ? P.sky[0] : scale(groundAt(wx, wy, P), floorToneAt(wx, wy));
+      return fade > bayerAt(wx, wy) ? P.sky[0] : scale((def.ground ?? groundAt)(wx, wy, P), floorToneAt(wx, wy));
     }
     let y = wy;
     while (y >= SLAB_SKIP && standing(x, y)) y -= SLAB_SKIP;
-    const i = y * RES * FW + x * RES;
-    return bare > 0 ? mix(plate[i], bodiless[i], bare) : plate[i];
+    return plate[y * RES * PLATE_FW + x * RES];
   };
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {

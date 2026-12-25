@@ -1,4 +1,5 @@
-import { FW, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import { grain } from "../../../utils/grain";
 import { lerp, smooth } from "../../../utils/math";
 
@@ -46,10 +47,10 @@ export interface RibbonColumns {
 /** each ribbon's shape for every image column, so the sky is painted without a sine per pixel */
 export function ribbonColumns(veil: number): RibbonColumns[] {
   return RIBBONS.map((ribbon, b) => {
-    const top = new Float32Array(FW);
-    const length = new Float32Array(FW);
-    const bright = new Float32Array(FW);
-    for (let ix = 0; ix < FW; ix++) {
+    const top = new Float32Array(PLATE_FW);
+    const length = new Float32Array(PLATE_FW);
+    const bright = new Float32Array(PLATE_FW);
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const x = (ix + 0.5) / RES;
       const ray = noise(ix / RAY.width, 7 + b * 13);
       const thread = 1 - RAY.threadDepth * noise(ix / RAY.thread, 3 + b * 17);

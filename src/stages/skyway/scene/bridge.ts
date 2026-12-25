@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -75,6 +76,6 @@ export function bridgeColor(ix: number, iy: number): Color {
   return row > 20 ? scale(c, 0.92) : c;
 }
 
-export function paintBridge(put: (i: number, c: Color) => void): void {
-  for (let iy = TOP; iy < FH; iy++) for (let ix = 0; ix < FW; ix++) put(iy * FW + ix, bridgeColor(ix, iy));
+export function paintBridge(pic: Uint32Array): void {
+  for (let iy = TOP; iy < FH; iy++) for (let ix = 0; ix < PLATE_FW; ix++) pic[iy * PLATE_FW + ix] = bridgeColor(ix, iy);
 }

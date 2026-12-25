@@ -1,4 +1,5 @@
-import { FW, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { mix } from "../../../utils/color";
 import { smooth } from "../../../utils/math";
@@ -31,15 +32,15 @@ function billows(r: Rng): Billow[] {
 
 export function paintThunderhead(pic: Uint32Array, r: Rng): void {
   const all = billows(r);
-  const inside = new Uint8Array(FW * SKY_ROWS);
+  const inside = new Uint8Array(PLATE_FW * SKY_ROWS);
   for (let iy = THUNDERHEAD.anvilTop * RES; iy < THUNDERHEAD.base * RES + 30; iy++) {
     const y = iy / RES;
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const x = ix / RES;
       const texture = fbm(x * 0.08, y * 0.08);
       const h = fieldAt(all, x, y);
       if (h.f < 0.42 + (texture - 0.5) * 0.25 || y < THUNDERHEAD.anvilTop + (fbm(x * 0.05, 3) - 0.5) * 3) continue;
-      inside[iy * FW + ix] = 1;
+      inside[iy * PLATE_FW + ix] = 1;
       const low = smooth(THUNDERHEAD.anvilBase, THUNDERHEAD.base, y);
       const shade = (cloudLight(h, 14) * 0.8 + (texture - 0.5) * 0.25 + 0.08) * (1 - 0.4 * low);
       let c = rampDither(S.thunder, shade, ix, iy);
@@ -49,13 +50,13 @@ export function paintThunderhead(pic: Uint32Array, r: Rng): void {
         const k = (1 - d) * (1 - d) * 0.5;
         if (k > bayerAt(ix, iy) * 0.6) c = mix(c, d < 0.35 ? S.boltEdge : S.stormGlow, k);
       }
-      pic[iy * FW + ix] = c;
+      pic[iy * PLATE_FW + ix] = c;
     }
   }
   for (let iy = 1; iy < SKY_ROWS; iy++)
-    for (let ix = 0; ix < FW - 2; ix++) {
-      const i = iy * FW + ix;
-      if (!inside[i] || inside[i - FW + 2]) continue;
+    for (let ix = 0; ix < PLATE_FW - 2; ix++) {
+      const i = iy * PLATE_FW + ix;
+      if (!inside[i] || inside[i - PLATE_FW + 2]) continue;
       pic[i] = mix(pic[i], S.thunder[6], 0.6);
     }
 }

@@ -1,4 +1,5 @@
-import { FH, FW, MOON, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, MOON, RES } from "../../../constants/stage";
 import type { Color, Ramp } from "../../../types/color";
 import { cb, cg, cr, mix, rgb } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -33,7 +34,7 @@ const luma = (c: Color): number => (cr(c) * 3 + cg(c) * 6 + cb(c)) / 10;
 function collectStars(paint: PlatePaint, tones: Set<Color>): Star[] {
   const stars: Star[] = [];
   for (let iy = 0; iy < FH; iy += RES)
-    for (let ix = 0; ix < FW; ix += RES) {
+    for (let ix = 0; ix < PLATE_FW; ix += RES) {
       if (paint.layerAt(ix, iy) !== LAYER.sky) continue;
       for (let j = 0; j < RES * RES; j++) {
         const c = paint.get(ix + (j % RES), iy + ((j / RES) | 0));
@@ -78,7 +79,7 @@ export function paintSky(paint: PlatePaint, P: ScenePalette, veil: number, haloC
   for (let iy = 0; iy < FH; iy++) {
     const y = (iy + 0.5) / RES;
     const base = skyTone(P.sky, y);
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const layer = paint.layerAt(ix, iy);
       if (layer !== LAYER.sky && layer !== LAYER.celestial) continue;
       const x = (ix + 0.5) / RES;
@@ -99,7 +100,7 @@ export function paintSky(paint: PlatePaint, P: ScenePalette, veil: number, haloC
         g += cg(c) * a;
         b += cb(c) * a;
       }
-      if (paint.bodies && fromMoon < HALO.reach) {
+      if (fromMoon < HALO.reach) {
         const h = (1 - Math.max(0, fromMoon) / HALO.reach) ** 2 * HALO.strength;
         r += (cr(haloColor) - r) * h;
         g += (cg(haloColor) - g) * h;

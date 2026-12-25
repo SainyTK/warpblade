@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, PLATFORMS, RES } from "../../../constants/stage";
+import { DEPTH, PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, PLATFORMS, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import type { Platform } from "../../../types/world";
 import { mix } from "../../../utils/color";
@@ -77,7 +78,7 @@ function chipLip(paint: PlatePaint, r: Rng, x0: number, x1: number, iy: number, 
 function paintFloor(paint: PlatePaint, r: Rng, P: ScenePalette): void {
   const mossTone = mix(P.moss, P.stone, 0.25);
   for (let iy = FLOOR_ROW; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (paint.decoratedAt(ix, iy)) continue;
       const row = Math.floor(iy / RES) - GROUND;
       const v = iy % RES;
@@ -95,8 +96,9 @@ function paintFloor(paint: PlatePaint, r: Rng, P: ScenePalette): void {
       if (k !== 1) tone(paint, ix, iy, k);
       moss(paint, ix, iy, row, joint, mossTone);
     }
-  chipLip(paint, r, 0, FW - 1, FLOOR_ROW, 16);
-  for (let n = 0; n < 9; n++) crack(paint, r, r.int(8, FW - 8), FLOOR_ROW + r.int(0, 14), r.int(8, 22), LAYER.ground);
+  chipLip(paint, r, 0, PLATE_FW - 1, FLOOR_ROW, 16);
+  for (let n = 0; n < 9; n++)
+    crack(paint, r, r.int(8, PLATE_FW - 8), FLOOR_ROW + r.int(0, 14), r.int(8, 22), LAYER.ground);
 }
 
 function paintSlab(paint: PlatePaint, r: Rng, p: Platform, P: ScenePalette): void {
@@ -129,6 +131,8 @@ function paintSlab(paint: PlatePaint, r: Rng, p: Platform, P: ScenePalette): voi
 }
 
 export function paintMasonry(paint: PlatePaint, r: Rng, P: ScenePalette): void {
+  if (paint.upTo < DEPTH.floor) return;
   paintFloor(paint, r, P);
+  if (!paint.arena) return;
   for (const p of PLATFORMS) paintSlab(paint, r, p, P);
 }

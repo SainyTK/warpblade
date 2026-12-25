@@ -1,4 +1,5 @@
-import { FW, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import { mix } from "../../../utils/color";
 import { clamp } from "../../../utils/math";
 import { fbm } from "./noise";
@@ -16,20 +17,30 @@ interface Isle {
   nest?: boolean;
 }
 
-export const ISLANDS: readonly Isle[] = [
-  { x: 62, y: 70, half: 26, depth: 30, haze: 0.25, ruin: true, from: 0 },
-  { x: 140, y: 96, half: 14, depth: 16, haze: 0.45, ruin: false, from: 0 },
+export const FAR_ISLANDS: readonly Isle[] = [
+  { x: 140, y: 92, half: 14, depth: 16, haze: 0.45, ruin: false, from: 0 },
   { x: 168, y: 46, half: 11, depth: 14, haze: 0.5, ruin: false, from: 0 },
-  { x: 22, y: 36, half: 12, depth: 15, haze: 0.5, ruin: false, from: 0.5 },
-  { x: 112, y: 30, half: 9, depth: 10, haze: 0.6, ruin: false, from: 0.5 },
-  { x: 214, y: 108, half: 20, depth: 20, haze: 0.3, ruin: true, from: 0.5 },
-  { x: 296, y: 64, half: 18, depth: 64, haze: 0.2, ruin: false, from: 1, nest: true },
+  { x: 22, y: 36, half: 12, depth: 15, haze: 0.5, ruin: false, from: 0.3 },
+  { x: 112, y: 30, half: 9, depth: 10, haze: 0.6, ruin: false, from: 0.3 },
+  { x: 352, y: 72, half: 16, depth: 18, haze: 0.5, ruin: true, from: 0 },
+  { x: 420, y: 40, half: 10, depth: 12, haze: 0.6, ruin: false, from: 0 },
+  { x: 500, y: 88, half: 13, depth: 15, haze: 0.5, ruin: false, from: 0 },
+  { x: 584, y: 52, half: 15, depth: 20, haze: 0.45, ruin: true, from: 0 },
+];
+
+export const NEAR_ISLANDS: readonly Isle[] = [
+  { x: 62, y: 70, half: 26, depth: 30, haze: 0.2, ruin: true, from: 0 },
+  { x: 214, y: 100, half: 20, depth: 22, haze: 0.22, ruin: true, from: 0 },
+  { x: 312, y: 64, half: 18, depth: 64, haze: 0.18, ruin: false, from: 0.6, nest: true },
+  { x: 398, y: 86, half: 24, depth: 28, haze: 0.2, ruin: true, from: 0 },
+  { x: 488, y: 60, half: 17, depth: 24, haze: 0.24, ruin: false, from: 0 },
+  { x: 586, y: 92, half: 25, depth: 30, haze: 0.2, ruin: true, from: 0 },
 ];
 
 function put(pic: Uint32Array, ix: number, iy: number, c: number, haze: number): void {
-  if (ix < 0 || iy < 0 || ix >= FW || iy >= SKY_ROWS) return;
+  if (ix < 0 || iy < 0 || ix >= PLATE_FW || iy >= SKY_ROWS) return;
   const sky = P.sky[Math.min(P.sky.length - 1, Math.floor((iy / RES / 150) * P.sky.length))];
-  pic[iy * FW + ix] = mix(c, sky, haze);
+  pic[iy * PLATE_FW + ix] = mix(c, sky, haze);
 }
 
 function rock(pic: Uint32Array, isle: Isle): void {
@@ -100,8 +111,8 @@ function nest(pic: Uint32Array, isle: Isle): void {
   }
 }
 
-export function paintIslands(pic: Uint32Array, k: number): void {
-  for (const isle of ISLANDS) {
+export function paintIslands(pic: Uint32Array, isles: readonly Isle[], k: number): void {
+  for (const isle of isles) {
     if (k < isle.from) continue;
     rock(pic, isle);
     if (isle.ruin) ruin(pic, isle);

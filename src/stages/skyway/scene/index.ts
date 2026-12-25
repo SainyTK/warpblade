@@ -1,19 +1,15 @@
-import { FW } from "../../../constants/stage";
-import { place } from "../../../engine/frame";
+import { DEPTH } from "../../../constants/depth";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
-import { LAYER } from "../../../scene/plate";
+import { hex } from "../../../utils/color";
 import { paintBridge } from "./bridge";
-import { paintCloudSea } from "./cloudSea";
-import { paintIslands } from "./islands";
+import { paintCloudSea, paintFarBank } from "./cloudSea";
+import { paintSkywayFront } from "./front";
+import { FAR_ISLANDS, NEAR_ISLANDS, paintIslands } from "./islands";
 import { SKYWAY_PALETTE } from "./palette";
-import { newPicture, SKY_ROWS } from "./picture";
 import { paintSky } from "./sky";
 import { headLightning, seaLightning, stormFlash } from "./storm";
 import { paintThunderhead } from "./thunderhead";
 import { drawWind } from "./weather";
-
-const BEHIND = [LAYER.sky, LAYER.celestial, LAYER.ridge, LAYER.tower] as const;
-const FLOOR = [LAYER.ground] as const;
 
 export const skywayScene: SceneDef = {
   palette: SKYWAY_PALETTE,
@@ -21,22 +17,25 @@ export const skywayScene: SceneDef = {
   windows: 0,
   braziers: 0,
   mist: 0.45,
-  detail(paint, r, k) {
-    const pic = newPicture();
-    paintSky(pic, r, k);
-    paintCloudSea(pic, r);
-    if (paint.bodies) paintThunderhead(pic, r);
-    paintIslands(pic, k);
-    for (let iy = 0; iy < SKY_ROWS; iy++) for (let ix = 0; ix < FW; ix++) paint.put(ix, iy, pic[iy * FW + ix], BEHIND);
-    paintBridge((i, c) => {
-      const ix = i % FW;
-      paint.put(ix, (i - ix) / FW, c, FLOOR);
-    });
+  detail(paint, stream, k) {
+    const pic = paint.plate;
+    if (paint.upTo === DEPTH.sky) {
+      paintSky(pic, stream(0), k);
+      paintThunderhead(pic, stream(1));
+    } else if (paint.upTo === DEPTH.far) {
+      paintFarBank(pic);
+      paintIslands(pic, FAR_ISLANDS, k);
+    } else if (paint.upTo === DEPTH.mid) paintIslands(pic, NEAR_ISLANDS, k);
+    else paintBridge(pic);
   },
-  ambient(t) {
-    place();
-    seaLightning(t);
-    headLightning(t);
+  skyTravel: 70,
+  near: paintCloudSea,
+  front: paintSkywayFront,
+  solid: true,
+  danger: { color: hex("#b07ae8"), most: 0.5 },
+  live(depth, t) {
+    if (depth === DEPTH.sky) headLightning(t);
+    if (depth === DEPTH.near) seaLightning(t);
   },
   weather(t) {
     drawWind(t);

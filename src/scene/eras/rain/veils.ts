@@ -1,4 +1,5 @@
-import { FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { mix } from "../../../utils/color";
 import { clamp, lerp, smooth } from "../../../utils/math";
 import type { Rng } from "../../../utils/rng";
@@ -24,7 +25,7 @@ export function paintVeils(paint: PlatePaint, r: Rng, k: number, P: ScenePalette
   const tint = mix(P.sky[P.sky.length - 1], RC.dropFar, 0.6);
   const count = Math.round(lerp(VEIL.count[0], VEIL.count[1], k));
   for (let n = 0; n < count; n++) {
-    const cx = r.range(0, W);
+    const cx = r.range(0, PLATE_W);
     const half = r.range(VEIL.width[0], VEIL.width[1]) / 2;
     const top = r.range(VEIL.top[0], VEIL.top[1]);
     const seed = r.range(0, 90);
@@ -32,7 +33,7 @@ export function paintVeils(paint: PlatePaint, r: Rng, k: number, P: ScenePalette
       const y = (iy + 0.5) / RES;
       const mid = cx - (y - top) * SLANT;
       const start = clamp((y - top) / VEIL.fadeIn);
-      for (let ix = Math.max(0, Math.floor((mid - half) * RES)); ix < Math.min(FW, (mid + half) * RES); ix++) {
+      for (let ix = Math.max(0, Math.floor((mid - half) * RES)); ix < Math.min(PLATE_FW, (mid + half) * RES); ix++) {
         const x = (ix + 0.5) / RES;
         const u = (x - mid) / half;
         // streaks run along the fall, so the noise is read in the slanted frame
@@ -49,7 +50,7 @@ export function paintMist(paint: PlatePaint, P: ScenePalette): void {
   for (let iy = MIST.top * RES; iy < GROUND * RES; iy++) {
     const y = (iy + 0.5) / RES;
     const depth = smooth(MIST.top, GROUND, y);
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const layer = paint.layerAt(ix, iy);
       if (layer !== LAYER.ridge && layer !== LAYER.tower) continue;
       const x = (ix + 0.5) / RES;

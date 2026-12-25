@@ -1,4 +1,5 @@
-import { FN, FW, GROUND, H, PLATFORMS, RES, W } from "../constants/stage";
+import { PLATE_FN, PLATE_FW, PLATE_W } from "../constants/depth";
+import { GROUND, H, PLATFORMS, RES } from "../constants/stage";
 import { bayerAt } from "../engine/frame";
 import type { Color } from "../types/color";
 import { mix, scale } from "../utils/color";
@@ -46,17 +47,17 @@ function slabBlockTone(x: number, y: number): number {
  * half steps, the open sky is dithered at the finer grid, the far layers fade toward the horizon, and stone gets
  * weathering, grain and block by block variation.
  */
-export function developPlate(art: Uint32Array, layers: Uint8Array, P: ScenePalette): Uint32Array {
-  const plate = scale2x(art, W, H);
+export function developPlate(art: Uint32Array, layers: Uint8Array, P: ScenePalette, coursed: boolean): Uint32Array {
+  const plate = scale2x(art, PLATE_W, H);
   const skyTones = new Set<Color>(P.sky);
   const keepsLight = new Set<Color>([P.windowLit, P.windowLow]);
   const horizon = P.sky[P.sky.length - 1];
-  for (let i = 0; i < FN; i++) {
-    const ix = i % FW;
-    const iy = (i - ix) / FW;
+  for (let i = 0; i < PLATE_FN; i++) {
+    const ix = i % PLATE_FW;
+    const iy = (i - ix) / PLATE_FW;
     const x = (ix / RES) | 0;
     const y = (iy / RES) | 0;
-    const a = y * W + x;
+    const a = y * PLATE_W + x;
     const layer = layers[a] & LAYER_MASK;
     const decorated = (layers[a] & DECORATED) !== 0;
     if (layer === LAYER.sky) {
@@ -71,7 +72,7 @@ export function developPlate(art: Uint32Array, layers: Uint8Array, P: ScenePalet
       continue;
     }
     if (decorated) continue;
-    if (layer === LAYER.ground) plate[i] = scale(plate[i], stoneTone(ix, iy) * floorBlockTone(x, y));
+    if (layer === LAYER.ground) plate[i] = scale(plate[i], stoneTone(ix, iy) * (coursed ? floorBlockTone(x, y) : 1));
     else if (layer === LAYER.slab) plate[i] = scale(plate[i], stoneTone(ix, iy) * slabBlockTone(x, y));
   }
   return plate;

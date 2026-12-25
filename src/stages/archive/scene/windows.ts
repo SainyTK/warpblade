@@ -4,6 +4,10 @@ export const WINDOWS: readonly Window[] = [
   { x: 240, half: 6, top: 8, bottom: 52 },
   { x: 263, half: 7, top: 4, bottom: 52 },
   { x: 286, half: 6, top: 8, bottom: 52 },
+  { x: 412, half: 6, top: 8, bottom: 52 },
+  { x: 435, half: 7, top: 4, bottom: 52 },
+  { x: 458, half: 6, top: 8, bottom: 52 },
+  { x: 590, half: 7, top: 4, bottom: 52 },
 ];
 
 const APEX = Math.sqrt(3);

@@ -1,4 +1,5 @@
-import { GROUND, H, PLATFORMS, RES, W } from "../../../constants/stage";
+import { DEPTH, PLATE_W } from "../../../constants/depth";
+import { GROUND, H, PLATFORMS, RES } from "../../../constants/stage";
 import type { Color, Ramp } from "../../../types/color";
 import { mix } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -54,6 +55,12 @@ const ROOFS: readonly Growth[] = [
   { x: 201, size: 10, from: 0.75, teal: true },
   { x: 238, size: 14, from: 0.25 },
   { x: 303, size: 12, from: 1 },
+  { x: 390, size: 15, from: 0 },
+  { x: 436, size: 11, from: 0.5, teal: true },
+  { x: 470, size: 13, from: 0.25 },
+  { x: 528, size: 17, from: 0, teal: true },
+  { x: 572, size: 11, from: 0.75 },
+  { x: 612, size: 14, from: 0.25, teal: true },
 ];
 /** spires along the far ridge */
 const RIDGE: readonly Growth[] = [
@@ -63,6 +70,11 @@ const RIDGE: readonly Growth[] = [
   { x: 184, size: 12, from: 0.5 },
   { x: 222, size: 18, from: 0.25, teal: true },
   { x: 270, size: 13, from: 1 },
+  { x: 326, size: 17, from: 0 },
+  { x: 360, size: 12, from: 0.5, teal: true },
+  { x: 448, size: 19, from: 0.25 },
+  { x: 500, size: 13, from: 0, teal: true },
+  { x: 556, size: 16, from: 0.5 },
 ];
 const FAR: readonly Layer[] = [LAYER.sky, LAYER.celestial, LAYER.ridge];
 const GROUND_ONLY: readonly Layer[] = [LAYER.ground];
@@ -84,7 +96,7 @@ function roofAt(paint: PlatePaint, x: number): number {
 function seep(paint: PlatePaint, P: ScenePalette, x: number, tint: Color, size: number): void {
   const reach = SEEP.reach * size;
   for (let y = GROUND + 2; y < H; y++)
-    for (let ax = Math.max(0, Math.floor(x - reach)); ax <= Math.min(W - 1, x + reach); ax++) {
+    for (let ax = Math.max(0, Math.floor(x - reach)); ax <= Math.min(PLATE_W - 1, x + reach); ax++) {
       if (groundAt(ax, y, P) !== P.mortar) continue;
       if (grain(ax >> 3, y) > SEEP.joints) continue;
       const d = Math.hypot(ax - x, (y - GROUND) * 1.6) / reach;
@@ -100,12 +112,14 @@ function seep(paint: PlatePaint, P: ScenePalette, x: number, tint: Color, size: 
 export function paintGrowths(paint: PlatePaint, P: ScenePalette, k: number): CrystalLight[] {
   const lights: CrystalLight[] = [];
   const horizon = P.sky[P.sky.length - 1];
+  if (paint.upTo < DEPTH.far) return lights;
   for (const g of RIDGE) {
     const size = sizeAt(k, g.from);
     if (size <= 0) continue;
     const style = { tones: tonesOf(g), tint: (c: Color) => mix(c, horizon, HAZE.ridge), only: FAR };
     paintCluster(paint, g.x * RES, (ridgeTopAt(g.x) + 1) * RES, g.size * size, g.x, style);
   }
+  if (paint.upTo < DEPTH.mid) return lights;
   for (const g of ROOFS) {
     const size = sizeAt(k, g.from);
     if (size <= 0) continue;
@@ -114,7 +128,7 @@ export function paintGrowths(paint: PlatePaint, P: ScenePalette, k: number): Cry
     paintCluster(paint, g.x * RES, (y + 1) * RES, g.size * size, g.x, style);
     lights.push({ x: g.x, y: y - 2, radius: LIGHT_RADIUS.roof, color: tonesOf(g)[2] });
   }
-  if (!paint.arena) return lights;
+  if (!paint.arena || paint.upTo < DEPTH.floor) return lights;
   for (const g of HANGING) {
     const size = sizeAt(k, g.from);
     if (size <= 0) continue;

@@ -1,5 +1,5 @@
 import { RES } from "../../../constants/stage";
-import { glow, place } from "../../../engine/frame";
+import { glow } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
 import { clamp, TAU } from "../../../utils/math";
@@ -168,7 +168,6 @@ const BREATH = { reach: 19, low: 0.2, swell: 0.08 };
 
 /** each frame: the corona breathes and its brightest lobes drift around the limb */
 export function drawEclipseLight(t: number, k: number): void {
-  place();
   const R = SUN_AT.r + k * SWELL;
   const breathe = 0.5 + 0.5 * Math.sin(t * 0.8);
   glow(SUN_AT.x, SUN_AT.y, R + BREATH.reach, SUN.glow, BREATH.low + breathe * BREATH.swell);

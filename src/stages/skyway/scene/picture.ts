@@ -1,4 +1,4 @@
-import { FW, GROUND, RES } from "../../../constants/stage";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color, Ramp } from "../../../types/color";
 import { clamp } from "../../../utils/math";
@@ -10,8 +10,6 @@ export interface Billow {
   y: number;
   r: number;
 }
-
-export const newPicture = (): Uint32Array => new Uint32Array(FW * SKY_ROWS);
 
 export function rampDither(ramp: Ramp, k: number, ix: number, iy: number): Color {
   const v = clamp(k) * (ramp.length - 1);

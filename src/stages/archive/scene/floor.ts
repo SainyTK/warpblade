@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { PlatePaint } from "../../../scene/platePaint";
 import { mix, scale } from "../../../utils/color";
@@ -12,12 +13,12 @@ const POOL = { rows: 14, squash: 4, mirror: 0.42 } as const;
 const STEP_ROW = TOP + POOL.rows + 1;
 const BLOCK = { width: 40, height: 9 } as const;
 const FRIEZE = { from: 7, to: 11, every: 10 } as const;
-const PERIOD = FW;
+const PERIOD = PLATE_FW;
 
 const wrap = (ix: number): number => ((ix % PERIOD) + PERIOD) % PERIOD;
 
 function lip(paint: PlatePaint): void {
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     const broken = noise(ix / 5, 3.1) < 0.36;
     paint.put(ix, TOP, broken ? SCENE.waterLit : SCENE.floorLip);
   }
@@ -28,7 +29,7 @@ function flooded(paint: PlatePaint): void {
     const iy = TOP + d;
     const fade = 1 - d / (POOL.rows + 1);
     const ripple = Math.round(Math.sin(d * 1.7) * 2);
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const seam = wrap(ix + d * 3) % (BLOCK.width * RES) < 2;
       let c = mix(SCENE.stone[1], SCENE.water, 0.55);
       if (seam) c = scale(c, 0.75);
@@ -46,7 +47,7 @@ function face(paint: PlatePaint): void {
     const row = iy - STEP_ROW;
     const ay = Math.floor(row / RES);
     const depth = clamp(row / (FH - STEP_ROW));
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const course = Math.floor(ay / BLOCK.height);
       const ax = Math.floor(ix / RES) + (course % 2 ? BLOCK.width / 2 : 0);
       const inBlock = ay % BLOCK.height;
@@ -80,5 +81,5 @@ export function paintFloor(paint: PlatePaint): void {
   face(paint);
   flooded(paint);
   lip(paint);
-  for (let ix = 0; ix < FW; ix++) paint.put(ix, STEP_ROW - 1, SCENE.stone[0]);
+  for (let ix = 0; ix < PLATE_FW; ix++) paint.put(ix, STEP_ROW - 1, SCENE.stone[0]);
 }

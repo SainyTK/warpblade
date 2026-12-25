@@ -94,6 +94,12 @@ export function drawVeilLight(t: number, k: number): void {
   }
 }
 
+/** the crystals on the floating rocks pulse */
+export function drawIslandLight(t: number, k: number): void {
+  for (const [ix, iy, , from] of ISLANDS)
+    if (grownBy(k, from)) glow(ix - 1, iy - 3, 8, CRYSTAL[3], 0.2 + Math.sin(t * 2 + ix) * 0.07);
+}
+
 /** crystals and runes pulse slowly, and now and then a crystal's tip catches the light */
 export function drawGrowthLight(t: number, k: number, lights: readonly CrystalLight[]): void {
   lights.forEach((c, i) => {
@@ -104,8 +110,6 @@ export function drawGrowthLight(t: number, k: number, lights: readonly CrystalLi
     if (phase < 0.12 && grain(i, Math.floor(beat)) < 0.5)
       sparkle(c.x, c.y - c.radius * 0.35, 2 + phase * 10, WHITE, c.color, 0.25);
   });
-  for (const [ix, iy, , from] of ISLANDS)
-    if (grownBy(k, from)) glow(ix - 1, iy - 3, 8, CRYSTAL[3], 0.2 + Math.sin(t * 2 + ix) * 0.07);
   const veil = veilAt(k);
   for (const u of RUNES)
     if (runeLit(u, k)) glow(u.x + 1.5, u.y + 2, 6, RUNE_HUES[u.hue], (0.2 + Math.sin(t * 1.9 + u.x) * 0.1) * veil);

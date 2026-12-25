@@ -1,10 +1,10 @@
-import { FN, FW, GROUND, H, RES, W } from "../../../constants/stage";
+import { PLATE_FN, PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, H, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
-import type { Rng } from "../../../utils/rng";
 import { scale2x } from "../../../utils/scale2x";
 import { LAYER } from "../../plate";
 import type { PlatePaint } from "../../platePaint";
-import type { ScenePalette } from "../sceneDef";
+import type { ScenePalette, Stream } from "../sceneDef";
 import type { SkyColors } from "./colors";
 import { paintFlora, type Stalk } from "./flora";
 import { paintHills } from "./hills";
@@ -28,11 +28,11 @@ export interface DayArt {
  */
 function showSky(paint: PlatePaint, sky: Uint32Array, art: Uint32Array, P: ScenePalette): void {
   const skyTones = new Set<Color>(P.sky);
-  const stepped = scale2x(art, W, H);
+  const stepped = scale2x(art, PLATE_W, H);
   openSky.fill(0);
-  for (let i = 0; i < FN; i++) {
-    const ix = i % FW;
-    const iy = (i - ix) / FW;
+  for (let i = 0; i < PLATE_FN; i++) {
+    const ix = i % PLATE_FW;
+    const iy = (i - ix) / PLATE_FW;
     if (iy >= GROUND * RES) break;
     if (paint.layerAt(ix, iy) !== LAYER.sky && !skyTones.has(stepped[i])) continue;
     paint.plate[i] = sky[i];
@@ -43,16 +43,16 @@ function showSky(paint: PlatePaint, sky: Uint32Array, art: Uint32Array, P: Scene
 /** paint the whole scene's detail and return the stalks left to sway each frame */
 export function paintDayDetail(
   paint: PlatePaint,
-  r: Rng,
+  stream: Stream,
   k: number,
   C: SkyColors,
   P: ScenePalette,
   art: DayArt,
 ): Stalk[] {
-  const sky = paintSkyPicture(r, k, C, P, paint.bodies);
+  const sky = paintSkyPicture(stream(0), k, C, P);
   showSky(paint, sky, art.picture, P);
-  paintHills(paint, r, P);
-  paintTowers(paint, r, P, sky, art.windows);
-  paintMasonry(paint, r, P);
-  return paintFlora(paint, r, P, towerSpans(paint));
+  paintHills(paint, stream(1), P);
+  paintTowers(paint, stream(2), P, sky, art.windows);
+  paintMasonry(paint, stream(3), P);
+  return paintFlora(paint, stream(4), P, towerSpans(paint));
 }

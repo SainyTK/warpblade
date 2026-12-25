@@ -1,4 +1,5 @@
-import { FW, GROUND, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
@@ -41,14 +42,14 @@ const SNOW_DEPTH = 0.55;
 const ROCK = { grain: 7, depth: 0.5 };
 
 function paintRange(sky: Uint32Array, range: Range, snow: Color, snowShade: Color): void {
-  const tops = new Float32Array(FW + MARGIN * 2);
+  const tops = new Float32Array(PLATE_FW + MARGIN * 2);
   for (let j = 0; j < tops.length; j++) tops[j] = range.top((j - MARGIN + 0.5) / RES);
   const slopeAt = (j: number): number => {
     const at = clamp(Math.round(j) + MARGIN, 3, tops.length - 4);
     return tops[at + 3] - tops[at - 3];
   };
   const lastRow = Math.min(GROUND, range.hazeTo) * RES;
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     const top = tops[ix + MARGIN];
     const snowDepth =
       range.snowLine > top
@@ -68,7 +69,7 @@ function paintRange(sky: Uint32Array, range: Range, snow: Color, snowShade: Colo
       }
       const fade = clamp((y - range.hazeFrom) / (range.hazeTo - range.hazeFrom));
       const haze = Math.floor((range.haze + (1 - range.haze) * fade) * HAZE_STEPS + b) / HAZE_STEPS;
-      const i = iy * FW + ix;
+      const i = iy * PLATE_FW + ix;
       sky[i] = mix(c, sky[i], Math.min(1, haze));
     }
   }
