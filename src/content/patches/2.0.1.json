@@ -1,0 +1,80 @@
+{
+  "version": "2.0.1",
+  "kind": "small",
+  "date": "2026-12-26",
+  "title": "Fixes after a long test",
+  "tagline": "Phones show the touch buttons by their own symbols, Yun can no longer fly off the top of the screen, and the picture no longer stutters when the sky changes.",
+  "intro": "Test bots played all 36 ascensions to the end of a stage. We also filled a room with four players, checked phone screens both ways round and tried slow connections. This patch fixes what that found. Damage, HP and every class number are the same as in 2.0.0.",
+  "highlights": [],
+  "sections": [
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Heroes stay on the screen",
+          "tag": "fix",
+          "summary": "No hero can rise above the top of the picture any more.",
+          "context": "Yun's Sword Immortal gets the air jump back on each Evade with Wind Step, and could climb far above every foe and out of sight.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A hero who reaches the top of the picture stops rising there and falls as usual."
+            }
+          ]
+        },
+        {
+          "name": "A stutter at 1:00, 2:06 and 3:30",
+          "tag": "fix",
+          "summary": "The fight runs on smoothly when a stage's sky changes.",
+          "context": "The new sky was painted in the middle of the fight, and each part held the game still for a moment.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The next sky is now painted while you choose a card, when nothing on the field moves."
+            }
+          ]
+        },
+        {
+          "name": "Phones and tablets",
+          "tag": "fix",
+          "summary": "Every screen names the buttons you can see on a touch screen.",
+          "context": "The hero screen and the class cards listed keyboard keys on phones that have no keyboard.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The hero screen and class cards show the symbols of the touch buttons."
+            },
+            {
+              "kind": "note",
+              "text": "In portrait, the rank, hits and kills sit beside the pause button and no longer cover the coin count."
+            },
+            {
+              "kind": "note",
+              "text": "The pause menu on small phones shows technique names in full."
+            }
+          ]
+        },
+        {
+          "name": "Co-op",
+          "tag": "fix",
+          "summary": "A guest's whole window now shows the stage the room is playing.",
+          "context": "The scene around a guest's picture was always the Sunlit Ruins, whatever stage the host chose.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A guest who leaves during a run reads that their coins are in the bank."
+            }
+          ]
+        },
+        {
+          "name": "Loading",
+          "tag": "fix",
+          "summary": "A loading screen shows while the game downloads.",
+          "context": "On a slow phone connection the page stayed black for more than 20 seconds before the menu opened.",
+          "changes": []
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

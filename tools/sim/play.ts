@@ -129,6 +129,8 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   state.setCharacter(character);
   game.menu.closeMenu?.();
   run.resetRun("");
+  game.input.releaseAll();
+  game.input.clearPresses();
   seedCrypto(options.seed);
   state.rng.s = Math.imul(options.seed, 2654435761) >>> 0 || 1;
   state.fxRng.s = (Math.imul(options.seed, 40503) + 1) >>> 0;
