@@ -438,6 +438,13 @@ function litPixel(c: number, lr: number, lg: number, lb: number): number {
 }
 /** the colour buffer as it stood when the base of a split frame was finished */
 const baseColor = new Uint32Array(FN);
+/** the colour buffer before the figures (foes, heroes and their effects) of a split frame were drawn */
+const worldColor = new Uint32Array(FN);
+/** keep the world drawn so far: pixels of the base that change after this are figures, opaque in the base's alpha */
+export function holdWorld(): void {
+  worldColor.set(color);
+}
+const WORLD_ALPHA = 0x00ffffff;
 /** keep the colour drawn so far as the base; what is drawn after it becomes the overlay of `compositeSplit` */
 export function holdBase(): void {
   baseColor.set(color);
@@ -490,7 +497,8 @@ export function composite(out: Uint8ClampedArray, flash: number): void {
 }
 /**
  * One pass that writes two pictures: `base`, the colour held by `holdBase` under this frame's light, and `overlay`,
- * the pixels drawn since then, lit the same way, with every other pixel left fully transparent.
+ * the pixels drawn since then, lit the same way, with every other pixel left fully transparent. The base's alpha is
+ * opaque on figures (what changed after `holdWorld`) and zero on the world.
  */
 export function compositeSplit(base: Uint8ClampedArray, overlay: Uint8ClampedArray, flash: number): void {
   const base32 = new Uint32Array(base.buffer, base.byteOffset, FN);
@@ -501,7 +509,7 @@ export function compositeSplit(base: Uint8ClampedArray, overlay: Uint8ClampedArr
       for (let i = ly * RES * FW, last = i + RES * FW; i < last; i++) {
         const now = color[i];
         const held = baseColor[i];
-        base32[i] = opaque(held);
+        base32[i] = held === worldColor[i] ? opaque(held) & WORLD_ALPHA : opaque(held);
         over32[i] = now === held ? 0 : opaque(now);
       }
       continue;
@@ -514,7 +522,8 @@ export function compositeSplit(base: Uint8ClampedArray, overlay: Uint8ClampedArr
         for (let u = i; u < i + RES; u++) {
           const now = color[u];
           const held = baseColor[u];
-          base32[u] = lit ? litPixel(held, r, g, b) : opaque(held);
+          const litHeld = lit ? litPixel(held, r, g, b) : opaque(held);
+          base32[u] = held === worldColor[u] ? litHeld & WORLD_ALPHA : litHeld;
           over32[u] = now === held ? 0 : lit ? litPixel(now, r, g, b) : opaque(now);
         }
     }
