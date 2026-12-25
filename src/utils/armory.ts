@@ -45,7 +45,7 @@ export function armoryRates(items: readonly ArmoryItem[], levels: Levels): Armor
   const rates = { ...NO_ARMORY_RATES };
   for (const item of items) {
     const level = levels[item.id] ?? 0;
-    if (item.kind !== "fortune" || !level) continue;
+    if ((item.kind !== "fortune" && item.kind !== "rate") || !level) continue;
     for (const key of Object.keys(item.perLevel) as (keyof ArmoryRates)[])
       rates[key] += (item.perLevel[key] ?? 0) * level;
   }
