@@ -46,26 +46,38 @@ export function drawGout(x: number, h: number, seed: number, look: StrikeLook): 
   glow(x, GROUND - h * 0.7, 9, look.ramp[5], 0.22);
 }
 
-/** a tongue of burning light, wide at the foot and torn at the tip */
+/** each layer of a flame: how wide and tall it is beside the whole, and its shade; its heart sits low */
+const FLAME_LAYERS = [
+  { wide: 1.7, tall: 1, shade: 1 },
+  { wide: 1.35, tall: 0.86, shade: 2 },
+  { wide: 0.95, tall: 0.62, shade: 3 },
+  { wide: 0.5, tall: 0.36, shade: 5 },
+] as const;
+
+/** a wild tongue of burning light: it runs into its neighbours at the foot, bends as it climbs and sheds sparks */
 export function drawFlame(x: number, h: number, seed: number, t: number, look: StrikeLook): void {
-  const sway = Math.sin(t * 24 + seed) * 2 + (grain(seed, 3) - 0.5) * 4;
-  const tongue = (w: number, tall: number, c: number): void =>
+  const reach = h * (0.6 + 0.6 * grain(seed, 4));
+  const bend = Math.sin(t * 17 + seed * 1.7) * 3 + (grain(seed, 3) - 0.5) * 7;
+  for (const { wide, tall, shade } of FLAME_LAYERS) {
+    const w = FOOT * wide;
+    const top = reach * tall;
     polygon(
       [
         [x - w, GROUND + 1],
-        [x - w * 0.9, GROUND - tall * 0.3],
-        [x - w * 0.35 + sway * 0.4, GROUND - tall * 0.62],
-        [x + sway, GROUND - tall],
-        [x + w * 0.5 + sway * 0.4, GROUND - tall * 0.55],
-        [x + w * 0.95, GROUND - tall * 0.24],
+        [x - w * 0.72, GROUND - top * 0.22],
+        [x - w * 0.5 - bend * 0.35, GROUND - top * 0.5],
+        [x + bend * 0.2, GROUND - top * 0.72],
+        [x + bend * tall, GROUND - top],
+        [x + w * 0.42 + bend * 0.25, GROUND - top * 0.58],
+        [x + w * 0.5 - bend * 0.3, GROUND - top * 0.34],
         [x + w, GROUND + 1],
       ],
-      c,
+      look.ramp[shade],
     );
-  tongue(FOOT + 1, h, look.ramp[2]);
-  tongue(FOOT * 0.8, h * 0.82, look.ramp[3]);
-  tongue(FOOT * 0.45, h * 0.58, look.ramp[5]);
-  const lick = GROUND - h * (0.9 + 0.3 * grain(seed, 8));
-  hairline(x + sway * 1.4, lick, x + sway, lick + 5, look.ramp[4], (u) => u);
-  glow(x, GROUND - h * 0.4, 14, look.ramp[3], 0.4);
+  }
+  for (let i = 0; i < 2; i++) {
+    const lift = (t * 3 + grain(seed, i + 9)) % 1;
+    px(x + bend + (grain(i, seed) - 0.5) * 9, GROUND - reach * (0.8 + 0.5 * lift), look.ramp[4], 1 - lift);
+  }
+  glow(x, GROUND - reach * 0.35, 13, look.ramp[3], 0.28);
 }
