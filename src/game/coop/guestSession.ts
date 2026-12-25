@@ -1,3 +1,4 @@
+import { tellGauge, tellMoments } from "../../combat";
 import { HOST_AWAY_MS, PING_MS, QUIET_LIMIT_MS, WAITING_FILL } from "../../constants/coop";
 import { VOLUME_STEPS } from "../../constants/settings";
 import { GAME_VERSION } from "../../constants/sitePages";
@@ -229,6 +230,8 @@ export class GuestSession {
     game.banner = hud.banner;
     game.enemies = hud.leader ? [hud.leader as Enemy] : [];
     setGuestCrystal(hud.crystal);
+    tellGauge(hud.gauge);
+    tellMoments(hud.moments);
     if (this.sentPicks >= 0 && (progress.picks.length !== this.sentPicks || game.mode !== "pick")) this.sentPicks = -1;
     const room = roomView();
     if (room.downed !== hud.down || room.choosing.join() !== hud.choosing.join() || room.status !== hud.status)
@@ -245,6 +248,8 @@ export class GuestSession {
     syncCoopStatus(false);
     updateRoom({ downed: false, choosing: [], hostAway: false, status: "" });
     setGuestCrystal(null);
+    tellGauge(null);
+    tellMoments(null);
     setPickSource(null);
     watchInput(null);
     releaseAll();

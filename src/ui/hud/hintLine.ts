@@ -1,4 +1,4 @@
-import { form } from "../../combat";
+import { duelMoments, form } from "../../combat";
 import { DEFENSE_SECONDS } from "../../constants/defense";
 import {
   CORE_HINT_AT,
@@ -20,7 +20,6 @@ import { buttonGlyphUrl } from "../buttonGlyph";
 import { byId, el } from "../dom";
 import { isTouchMode } from "../touch/touchMode";
 import { crystalView } from "./crystalPiece";
-import { duelMoments } from "./duelMoments";
 
 const line = byId("hintLine");
 const seen: Record<string, number> = loadHintsSeen();

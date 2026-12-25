@@ -3,7 +3,8 @@ import { FH, FW } from "../../constants/stage";
 
 export interface GameStream {
   media: MediaStream;
-  paint(draw: (out: Uint8ClampedArray) => void): void;
+  /** send this picture as the next frame */
+  paint(picture: CanvasImageSource): void;
   stop(): void;
 }
 
@@ -13,15 +14,13 @@ export function captureGame(sound: MediaStream | null): GameStream {
   canvas.height = FH;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("This browser cannot stream the game.");
-  const image = ctx.createImageData(FW, FH);
   const media = canvas.captureStream(STREAM.fps);
   for (const track of media.getVideoTracks()) track.contentHint = "detail";
   for (const track of sound?.getAudioTracks() ?? []) media.addTrack(track);
   return {
     media,
-    paint(draw) {
-      draw(image.data);
-      ctx.putImageData(image, 0, 0);
+    paint(picture) {
+      ctx.drawImage(picture, 0, 0, FW, FH);
     },
     stop() {
       for (const track of media.getVideoTracks()) track.stop();

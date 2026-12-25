@@ -2,7 +2,6 @@ import { HUD_RATE, MAX_PLAYERS, PING_MS, QUIET_LIMIT_MS, RTT_SMOOTHING, STREAM }
 import { GAME_VERSION } from "../../constants/sitePages";
 import { MAX_FRAME, STEP } from "../../constants/stage";
 import { CHARACTERS } from "../../heroes/roster";
-import { renderScene } from "../../scene/renderScene";
 import { sfx } from "../../services/audio";
 import { captureGame, type GameStream, tuneVideoSender } from "../../services/coop/gameStream";
 import { type HostLink, openRoom, RoomTaken } from "../../services/coop/hostLink";
@@ -12,7 +11,7 @@ import type { GuestMessage, Loadout, SeatInfo } from "../../types/coop";
 import type { RunOutcome } from "../../types/run";
 import { syncCoopStatus } from "../../ui/coop/coopStatus";
 import { drawDangerGlow } from "../../ui/dangerGlow";
-import { paintScene } from "../../ui/gameCanvas";
+import { paintFor, paintScene } from "../../ui/gameCanvas";
 import { updateHud } from "../../ui/hud";
 import { leaveMenu } from "../../ui/menu/menuActions";
 import { isMenuOpen, openMenu } from "../../ui/menu/menuState";
@@ -242,8 +241,8 @@ export class HostSession {
       stepGame();
     }
     if (!this.run) return;
-    paintScene(heroCameraX());
     this.paintGuestView(run, now);
+    paintScene(heroCameraX());
     drawDangerGlow(true);
     updateHud();
     syncPickDialog();
@@ -273,7 +272,7 @@ export class HostSession {
     if (!next) return;
     const { seat, view } = next;
     view.dueAt = Math.max(view.dueAt + GUEST_FRAME_MS, now);
-    view.stream.paint((out) => renderScene(out, stageCameraX(seat.slot)));
+    run.as(seat, () => view.stream.paint(paintFor(stageCameraX(seat.slot))));
   }
 
   private sendHud(run: HostRun, seat: Seat): void {

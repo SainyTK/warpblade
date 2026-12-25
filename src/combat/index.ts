@@ -4,8 +4,10 @@ export { breakFoe, freshDuel, isBroken, steeled, steelFoe, tickDuel, tickTell, w
 export { evade, perfectEvade } from "./evade";
 export { executable, finishExecution, victimOf } from "./execute";
 export { ascended, form, formRamp, kit, resetForm, tech } from "./form";
+export { heroGauge, tellGauge } from "./gauge";
 export { type BlowOutcome, meetBlow, sufferBlow } from "./meet";
 export { burstReady, deny, giveBurst, giveEnergy, spendBurst } from "./meters";
+export { duelMoments, tellMoments } from "./moments";
 export { addObject, clearObjects, type HeroObject, heroObjects, objectsTagged } from "./objects";
 export { own } from "./own";
 export { buttonHeld, downHeld, heldAhead, heldDirection, refuseCore } from "./presses";

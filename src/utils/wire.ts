@@ -1,5 +1,5 @@
-/** fields that point at foes, effects or methods-bearing objects: a guest's HUD never reads them */
-const SKIPPED = new Set(["lastHit", "warpTarget", "carried", "sword", "move", "anchor"]);
+/** the move under way holds its whole drawing and hit list, which a guest's HUD never reads */
+const SKIPPED = new Set(["run"]);
 const DEPTH = 5;
 
 /** a copy of game state that survives JSON: sets, maps and endless numbers tagged, functions and foe links left out */

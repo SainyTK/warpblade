@@ -1,3 +1,4 @@
+import { duelMoments, kit } from "../../combat";
 import { ENEMIES } from "../../constants/enemies";
 import { track } from "../../services/analytics";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
@@ -190,11 +191,21 @@ export class HostRun implements CoopHooks {
   }
 
   eachHero(run: () => void): void {
+    const from = this.current;
     for (const seat of this.seats) {
       this.enter(seat);
       run();
     }
-    this.enter(this.home);
+    this.enter(from);
+  }
+
+  /** draw or read something as one player sees it, with their hero in play */
+  as<T>(seat: Seat, look: () => T): T {
+    const from = this.current;
+    this.enter(seat);
+    const seen = look();
+    this.enter(from);
+    return seen;
   }
 
   eachStanding(run: () => void): void {
@@ -359,6 +370,8 @@ export class HostRun implements CoopHooks {
     const memories = seatMemories();
     const bags = memories.map((m) => (m.hostOnly ? null : toWire(m.save())));
     const down = hero.state === "dead";
+    const gauge = kit().gauge();
+    const moments = [...duelMoments()];
     this.enter(this.home);
     const leader = game.enemies.find((e) => e.rank !== "minion");
     return {
@@ -374,6 +387,8 @@ export class HostRun implements CoopHooks {
       status: stageStatus(),
       runId: stageRunId(),
       crystal: crystalWatch(game.t),
+      gauge,
+      moments,
     };
   }
 

@@ -1,4 +1,4 @@
-import { kit } from "../../combat";
+import { heroGauge } from "../../combat";
 import type { GaugeView } from "../../types/moves";
 import { changeGate } from "../changeGate";
 import { byId, el } from "../dom";
@@ -49,7 +49,7 @@ function showBar(view: Extract<GaugeView, { kind: "bar" | "balance" }>): void {
 }
 
 export function updateGauge(): void {
-  const view = kit().gauge();
+  const view = heroGauge();
   const hot = view.kind === "pips" ? view.hot : view.kind === "bar" ? view.marks?.join() : 0;
   if (!changed(view.kind, view.label, Math.round(view.value * 20), view.max, view.lit, hot)) {
     return;

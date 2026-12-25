@@ -59,10 +59,8 @@ function showStill(): void {
   view.draw({ base, overlay, cameraX: 0, shakeX: 0, shakeY: 0, sprites: NO_SPRITES, cues: NO_CUES, dt: 0 });
 }
 
-/** draw the scene as it stands now */
-export function paintScene(cameraX: number): void {
+function drawView(cameraX: number, cues: readonly VfxCue[], dt: number): void {
   renderScene(base, cameraX, overlay);
-  followScene();
   const [shakeX, shakeY] = shakeOffset();
   view.draw({
     base,
@@ -71,9 +69,24 @@ export function paintScene(cameraX: number): void {
     shakeX,
     shakeY,
     sprites: heroSprites(),
-    cues: takeVfx(),
-    dt: playedSince(),
+    cues,
+    dt,
   });
+}
+
+/** draw the scene as it stands now */
+export function paintScene(cameraX: number): void {
+  drawView(cameraX, takeVfx(), playedSince());
+  followScene();
+}
+
+/**
+ * the scene as another player's camera sees it, with every hero and effect where the last picture left them. The canvas
+ * holds it until the next `paintScene`, so copy it at once.
+ */
+export function paintFor(cameraX: number): HTMLCanvasElement {
+  drawView(cameraX, NO_CUES, 0);
+  return gameCanvas;
 }
 
 /** cover the whole canvas in one colour */

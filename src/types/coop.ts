@@ -1,8 +1,10 @@
+import type { DuelHintId } from "../constants/hints";
 import type { Feat } from "./achievement";
 import type { Card, PickToolKey } from "./build";
 import type { CrystalWatch } from "./defense";
 import type { GameMode } from "./game";
 import type { InputAction } from "./input";
+import type { GaugeView } from "./moves";
 import type { PickAnswer } from "./pick";
 import type { RunOutcome, RunReport, StageResult } from "./run";
 
@@ -51,6 +53,10 @@ export interface GuestHud {
   /** the stage run, so a mentor's cards stay dealt between visits */
   runId: number | null;
   crystal: CrystalWatch | null;
+  /** the hero's own gauge, worked out by the host */
+  gauge: GaugeView;
+  /** what the fight asks of the hero, for the hints */
+  moments: DuelHintId[];
 }
 
 export interface Loadout {
