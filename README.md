@@ -323,7 +323,6 @@ The README images are captured from the game in a 1280 by 720 window, at four ti
 
 ```text
 src/
-  start.ts         checks that the browser can draw, then loads main.ts
   main.ts          wires everything and runs the 120 Hz loop
   types/           shared types
   constants/       tuning, palettes, key map, touch layout, the growth and duel numbers, the Armory items and the unlock table

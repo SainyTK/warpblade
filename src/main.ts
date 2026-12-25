@@ -1,3 +1,4 @@
+import "./ui/notice";
 import "./heroes";
 import { MAX_FRAME, STEP } from "./constants/stage";
 import { preloadFoeArt } from "./foeArt";
