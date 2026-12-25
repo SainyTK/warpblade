@@ -22,7 +22,7 @@
       "no shield on his arm: ready stance with an empty left hand raised open in front, sword held forward and low in the right hand, knees bent"
     ],
     [
-      "turn",
+      "shieldTurn",
       "turning around behind the shield: seen in back three-quarter view mid-turn, shield swung across his body, feet stepping round, cape swinging wide"
     ],
     [
@@ -42,7 +42,7 @@
     "throwB",
     "catch",
     "bare",
-    "turn",
+    "shieldTurn",
     "aegisA",
     "aegisB"
   ],

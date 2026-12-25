@@ -1,0 +1,46 @@
+{
+  "intro": "the black verdict, air blows, plunges and executions in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "verdictA",
+      "gathering wrath: hunched forward, both fists clenched at his sides, broadsword held down, ember cracks blazing bright, head bowed"
+    ],
+    [
+      "verdictB",
+      "a roar of black wrath: standing tall, head thrown back roaring, arms thrown out wide, broadsword in the right hand, black and ember flames bursting up around him, cape blown straight up"
+    ],
+    [
+      "airA",
+      "in the air: wind-up for an air cut, broadsword raised behind his head, gauntlet forward, knees tucked, cape flying up"
+    ],
+    [
+      "airB",
+      "in the air: the air cut swung forward and down across his body, broadsword low ahead, gauntlet arm back, legs trailing"
+    ],
+    [
+      "plungeA",
+      "in the air: gathering for a plunge, spiked gauntlet drawn back as a fist, broadsword held back, knees pulled to his chest, cape billowing"
+    ],
+    [
+      "plungeB",
+      "in the air: diving straight down fist first, spiked gauntlet punched at the floor beneath him, body straight above it, broadsword held up behind, cape streaming straight up"
+    ],
+    [
+      "executeA",
+      "standing over a fallen foe: broadsword reversed in both hands raised high above his head with the point down, back arched, ember cracks blazing"
+    ],
+    [
+      "executeB",
+      "the finishing blow: kneeling on one knee, broadsword driven straight down into the floor with both hands, embers bursting from the blade, head bowed"
+    ]
+  ],
+  "refs": [
+    "aldric/oathbreaker/key"
+  ],
+  "grounded": [
+    "verdictA",
+    "verdictB",
+    "executeA",
+    "executeB"
+  ]
+}

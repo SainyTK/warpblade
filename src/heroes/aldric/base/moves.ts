@@ -3,7 +3,7 @@ import { hero } from "../../../game/state";
 import type { MoveDef } from "../../../types/moves";
 import { aegisMove } from "../shared/aegis";
 import { judgementMove } from "../shared/judgement";
-import { AIR_MOVES, CHARGE_MOVES, executeMove, GUARD_MOVES, JUDGEMENT_GATHER } from "../shared/moves";
+import { airMoves, CHARGE_MOVES, executeMove, guardMoves, JUDGEMENT_GATHER } from "../shared/moves";
 import { throwShield } from "./shieldThrow";
 
 const STRING: Readonly<Record<string, MoveDef>> = {
@@ -134,8 +134,8 @@ export const SHIELD_KNIGHT_MOVES: Readonly<Record<string, MoveDef>> = {
   ...BARE,
   ...HEAVY,
   ...SKILL,
-  ...GUARD_MOVES,
+  ...guardMoves("shieldTurn"),
   ...CHARGE_MOVES,
-  ...AIR_MOVES,
+  ...airMoves("judgeB"),
   execute: executeMove,
 };

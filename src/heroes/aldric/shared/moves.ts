@@ -5,7 +5,7 @@ import { gatherMove } from "./judgement";
 
 const HELD = 60;
 
-export const GUARD_MOVES: Readonly<Record<string, MoveDef>> = {
+export const guardMoves = (turnFrame: string): Readonly<Record<string, MoveDef>> => ({
   [GUARD]: {
     name: "Shield",
     button: "core",
@@ -15,7 +15,7 @@ export const GUARD_MOVES: Readonly<Record<string, MoveDef>> = {
     steer: 1,
     turns: false,
     always: true,
-    frames: [{ at: 0, frame: "guard", squash: [1.1, 0.92] }],
+    frames: [{ at: 0, frame: "shieldUp", squash: [1.1, 0.92] }],
   },
   turn: {
     name: "Shield",
@@ -24,7 +24,7 @@ export const GUARD_MOVES: Readonly<Record<string, MoveDef>> = {
     cancel: 0.14,
     turns: false,
     always: true,
-    frames: [{ at: 0, frame: "turn", squash: [0.94, 1.04] }],
+    frames: [{ at: 0, frame: turnFrame, squash: [0.94, 1.04] }],
     cues: [dustAt(0, 3)],
   },
   counter: {
@@ -40,7 +40,7 @@ export const GUARD_MOVES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.02, until: 0.08, box: [0, -42, 30, 2], power: 1.2, breaks: 0, push: 200 }],
     cues: [bookAt(0.01, { book: "burstHeavy", ahead: 16, size: 40, life: 0.14 }), dustAt(0.02, 5)],
   },
-};
+});
 
 export const CHARGE_MOVES: Readonly<Record<string, MoveDef>> = {
   charge: {
@@ -77,7 +77,8 @@ export const CHARGE_MOVES: Readonly<Record<string, MoveDef>> = {
   },
 };
 
-export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
+/** the air string; `rise` is the wind-up of the second air blow */
+export const airMoves = (rise: string): Readonly<Record<string, MoveDef>> => ({
   air1: {
     name: "Air cut",
     button: "light",
@@ -103,7 +104,7 @@ export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
     steer: 0.6,
     lands: true,
     frames: [
-      { at: 0, frame: "judgeB", squash: [0.92, 1.08] },
+      { at: 0, frame: rise, squash: [0.92, 1.08] },
       { at: 0.07, frame: "airB", squash: [1.14, 0.9] },
     ],
     motion: [{ at: 0, until: 0.08, vy: -90 }],
@@ -129,7 +130,7 @@ export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.12, until: 1.4, box: [-14, -22, 20, 14], power: 1.6, breaks: 1, spike: true }],
     cues: ghostAt(0.14, 0.2, 0.26),
   },
-};
+});
 
 export const executeMove: MoveDef = {
   name: "Execution",

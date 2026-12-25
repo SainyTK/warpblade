@@ -2,7 +2,7 @@ import { bookAt, doAt, dustAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { aegisMove } from "../shared/aegis";
 import { judgementMove } from "../shared/judgement";
-import { AIR_MOVES, CHARGE_MOVES, executeMove, GUARD_MOVES, JUDGEMENT_GATHER } from "../shared/moves";
+import { airMoves, CHARGE_MOVES, executeMove, guardMoves, JUDGEMENT_GATHER } from "../shared/moves";
 import { plantBulwark } from "./bulwark";
 import { dawnWave } from "./dawnWave";
 
@@ -89,8 +89,8 @@ export const lightwardenMoves = (calls: LightwardenCalls): Readonly<Record<strin
     cues: [doAt(0.17, plantBulwark), dustAt(0.17, 8, 20)],
   },
   aegis: aegisMove(true, calls.dawnFell),
-  ...GUARD_MOVES,
+  ...guardMoves("turn"),
   ...CHARGE_MOVES,
-  ...AIR_MOVES,
+  ...airMoves("judgeB"),
   execute: executeMove,
 });

@@ -1,0 +1,50 @@
+{
+  "intro": "short cuts of light thrown beside a planted golden tower shield, and the tower guard, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a short cut: tall golden tower shield held upright in front, sword of white-gold light raised over the shield's top edge, weight on the back foot, robes hanging"
+    ],
+    [
+      "cut1b",
+      "the short cut: sword of light swung down past the right side of the tower shield, blade level ahead at chest height, front knee bent, robes flicking back"
+    ],
+    [
+      "cut2a",
+      "wind-up for a thrust beside the shield: crouched behind the tower shield, sword of light drawn back at his right hip with the point forward"
+    ],
+    [
+      "cut2b",
+      "the thrust: sword arm stabbing straight ahead past the side of the tower shield, blade level at waist height, long lunge, back leg straight, robes thrown back"
+    ],
+    [
+      "cut3a",
+      "wind-up for a rising sunrise cut: body turned to the back, tower shield pulled in against his shoulder, sword of light low behind him with the tip near the floor"
+    ],
+    [
+      "cut3b",
+      "the rising sunrise cut at its top: sword of light swept up high over his head trailing a bright arc, tower shield held wide, rising on the front toes, robes swirling up, halo blazing"
+    ],
+    [
+      "shieldUp",
+      "planted tower guard: the tall golden tower shield set down firmly on the floor in front of him, his shoulder pressed against it, knees bent, sword of light held back and low, halo bright"
+    ],
+    [
+      "counter",
+      "perfect guard: the tower shield shoved forward off the floor with a burst of light, front knee bent, back leg straight, robes and hair blown back"
+    ]
+  ],
+  "refs": [
+    "aldric/lightwarden/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "shieldUp",
+    "counter"
+  ]
+}

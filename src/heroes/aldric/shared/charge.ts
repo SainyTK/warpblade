@@ -54,8 +54,7 @@ function slam(carried: readonly Enemy[], anvil: Enemy | null, x: number, rules: 
     );
   }
   const ramp = formRamp();
-  vfx({ kind: "ring", x, y: hero.y - CHEST, ramp, radius: 30, life: 0.24, bend: 0.8 });
-  vfx({ kind: "book", book: "smash", x, y: hero.y - CHEST, ramp, face: hero.face, size: 48, life: 0.2 });
+  vfx({ kind: "ring", x, y: hero.y - CHEST, ramp, radius: 24, life: 0.2, bend: 0.8 });
   shake(0.16, carried.length > 0 ? 3 : 2);
   sfx.crush();
   rules.slammed?.(x, carried);

@@ -1,6 +1,6 @@
 import { bookAt, doAt, dustAt, ghostAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
-import { AIR_MOVES, executeMove } from "../shared/moves";
+import { airMoves, executeMove } from "../shared/moves";
 import { castChains } from "./chains";
 import { quake } from "./quake";
 import { savageSlashAt } from "./savage";
@@ -179,6 +179,6 @@ export const OATHBREAKER_MOVES: Readonly<Record<string, MoveDef>> = {
   ...STRING,
   ...HEAVY,
   ...CORE,
-  ...AIR_MOVES,
+  ...airMoves("cleaveA"),
   execute: executeMove,
 };
