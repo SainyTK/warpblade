@@ -14,7 +14,6 @@ const clock = byId("crystalClock");
 const fill = byId("crystalFill");
 const trail = byId("crystalTrail");
 const meter = byId("crystalMeter");
-const surge = byId("surge");
 const surgeFill = byId("surgeFill");
 const changed = changeGate();
 
@@ -27,7 +26,7 @@ export const crystalView = (): CrystalWatch | null => (isAdventure() ? crystalWa
 export function updateCrystalPiece(): void {
   const view = crystalView();
   const left = Math.ceil(view?.secondsLeft ?? 0);
-  const charge = view?.charge === undefined ? -1 : Math.round(view.charge * 100);
+  const charge = Math.round((view?.charge ?? 0) * 100);
   const share = Math.round((view?.share ?? 0) * 400) / 400;
   if (!changed(!!view, left, share, view?.low, view?.struck, charge, view?.ready)) return;
   const toggled = watch.hidden !== !view;
@@ -40,7 +39,6 @@ export function updateCrystalPiece(): void {
   meter.setAttribute("aria-valuenow", String(Math.round(share * 100)));
   watch.classList.toggle("low", view.low);
   watch.classList.toggle("struck", view.struck);
-  watch.classList.toggle("surge-ready", !!view.ready);
-  surge.hidden = charge < 0;
-  surgeFill.style.width = `${Math.max(0, charge)}%`;
+  watch.classList.toggle("surge-ready", view.ready);
+  surgeFill.style.width = `${charge}%`;
 }
