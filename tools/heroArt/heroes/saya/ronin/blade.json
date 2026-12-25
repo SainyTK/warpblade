@@ -1,0 +1,15 @@
+{
+  "intro": "quick spark cuts, a thunder chop and calling lightning down, with a bare lightning-blue katana and NO scabbard anywhere, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["tap1a", "a quick cut wind-up: the bare blue katana pulled back past her right hip in one hand, shoulder dropped, weight forward, sparks on the edge"],
+    ["tap1b", "a fast flat cut: the blue katana snapped out level ahead at full reach, body twisted into it, haori snapping forward"],
+    ["tap2a", "the blue katana held high over her left shoulder, body turned away, ready for a backhand cut"],
+    ["tap2b", "a backhand cut: the blue katana swept down and across ahead in one hand, body spinning back, hair whipping around"],
+    ["chopA", "leaping slightly, the blue katana raised straight above her head in both hands, a small lightning bolt touching the tip, body arched back"],
+    ["chopB", "a thunder chop landed: deep crouch, both arms down, the blue katana driven down ahead near the floor, sparks bursting from the edge"],
+    ["callA", "calling the storm: standing tall, the blue katana held straight up at the sky in one hand, the other hand pointing ahead, hair rising, eyes glowing"],
+    ["click", "a sharp flick of the blade to the side to shake it clean: standing still, the blue katana held down and out at her right side, head turned, haori settling"]
+  ],
+  "refs": ["saya/ronin/key"],
+  "grounded": ["tap1a", "tap1b", "tap2a", "tap2b", "chopB", "callA", "click"]
+}

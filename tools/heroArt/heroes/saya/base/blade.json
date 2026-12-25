@@ -1,0 +1,15 @@
+{
+  "intro": "close blows with the sheathed sword, a quick overhead cut and sheathing the blade, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["tap1a", "wind-up for a jab with the SHEATHED katana: the whole sword in its black scabbard pulled back to her right hip in both hands, pommel pointing ahead, weight on the back foot"],
+    ["tap1b", "a hard jab ahead with the pommel of the SHEATHED katana: both arms straight out ahead, scabbard level, front knee bent, sleeves snapping forward"],
+    ["tap2a", "wind-up for a swing with the SHEATHED katana: the sword in its scabbard held low behind her right hip in one hand, body turned away"],
+    ["tap2b", "a rising swing with the SHEATHED katana: the black scabbard swept up and ahead in an arc at head height, body uncoiled, back foot lifting"],
+    ["chopA", "the katana drawn and raised straight above her head in both hands for a quick downward cut, up on her toes, empty scabbard at her hip"],
+    ["chopB", "the quick downward cut has landed: deep crouch, both arms down, the katana pointing down and ahead near the floor"],
+    ["sheathe", "sheathing the blade slowly: standing tall and still, eyes closed, the katana sliding back into the scabbard at her left hip, only the last part of the blade still showing"],
+    ["click", "the blade fully home in the scabbard: head bowed, eyes closed, right hand resting on the hilt, perfectly still, ponytail settling"]
+  ],
+  "refs": ["saya/base/key"],
+  "grounded": ["tap1a", "tap1b", "tap2a", "tap2b", "chopA", "chopB", "sheathe", "click"]
+}
