@@ -1,6 +1,8 @@
 import type { EraId } from "../constants/eras";
 import type { SourceId } from "./build";
 import type { StageId } from "./campaign";
+import type { FormId } from "./heroSheet";
+import type { MasteryGain } from "./mastery";
 import type { StageRecordKey } from "./records";
 
 /**
@@ -15,9 +17,6 @@ export interface SourceResult {
   damage: number;
   /** seconds the hero held the source */
   seconds: number;
-  /** a skill's level at the end of the run; the hero's own sources have none */
-  level?: number;
-  evolved?: boolean;
 }
 
 /** what one hero did in a run, for the end of run screen */
@@ -30,8 +29,13 @@ export interface RunReport {
   cleared: number;
   level: number;
   kills: number;
-  ultimate: string;
+  /** the class the run ended in */
+  form: FormId;
+  /** the best rank reached, 0 for D to 4 for S */
+  bestRank: number;
   sources: SourceResult[];
+  /** the Class Mastery the run earned; none for runs that earn none */
+  mastery: MasteryGain | null;
 }
 
 export type StageGrade = "E" | "D" | "C" | "B" | "A" | "S";

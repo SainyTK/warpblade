@@ -3,12 +3,13 @@ import type { ArmoryItem, ArmoryRates, ArmorySection } from "../types/armory";
 export const PRICE_RISE_PER_PURCHASE = 0.05;
 export const PRICE_ROUND = 5;
 
-export const NO_ARMORY_RATES: ArmoryRates = { gold: 1, xp: 1, foeHp: 1, foeDamage: 1 };
+export const NO_ARMORY_RATES: ArmoryRates = { gold: 1, xp: 1, foeHp: 1, foeDamage: 1, heavy: 1, evade: 1 };
 
 export const ARMORY_SECTIONS: readonly ArmorySection[] = ["Stats", "Picks", "Gear", "Fortune"];
 
 export const ARMORY_SECTION_OF: Readonly<Record<ArmoryItem["kind"], ArmorySection>> = {
   stat: "Stats",
+  rate: "Stats",
   tool: "Picks",
   gear: "Gear",
   fortune: "Fortune",
@@ -36,12 +37,11 @@ export const ARMORY_ITEMS: readonly ArmoryItem[] = [
     firstPrice: 90,
   },
   {
-    kind: "stat",
+    kind: "rate",
     id: "arcana",
-    name: "Arcana",
-    levelText: "Ability power +1.",
-    stat: "ap",
-    perLevel: 1,
+    name: "Breaker",
+    levelText: "Heavies deal 6% more.",
+    perLevel: { heavy: 0.06 },
     levels: 3,
     firstPrice: 90,
   },
@@ -49,8 +49,8 @@ export const ARMORY_ITEMS: readonly ArmoryItem[] = [
     kind: "stat",
     id: "wellspring",
     name: "Wellspring",
-    levelText: "Max MP +10.",
-    stat: "mp",
+    levelText: "Max Energy +10.",
+    stat: "energy",
     perLevel: 10,
     levels: 3,
     firstPrice: 50,
@@ -76,12 +76,11 @@ export const ARMORY_ITEMS: readonly ArmoryItem[] = [
     firstPrice: 50,
   },
   {
-    kind: "stat",
+    kind: "rate",
     id: "lungs",
     name: "Endurance",
-    levelText: "Max stamina +10.",
-    stat: "stamina",
-    perLevel: 10,
+    levelText: "Evades come back 10% faster.",
+    perLevel: { evade: 0.1 },
     levels: 3,
     firstPrice: 50,
   },
@@ -124,7 +123,7 @@ export const ARMORY_ITEMS: readonly ArmoryItem[] = [
     kind: "gear",
     id: "warpShock",
     name: "Aftershock",
-    levelText: "Each dash or leap your hero lands sends a shockwave that hits and briefly stuns foes close by.",
+    levelText: "Each evade sends a shockwave that hits and briefly stuns foes close by.",
     levels: 1,
     firstPrice: 250,
   },

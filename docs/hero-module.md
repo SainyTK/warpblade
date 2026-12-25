@@ -31,6 +31,8 @@ A kit (`src/types/kit.ts`) answers the six buttons:
 - `meets(blow)` answers a foe's blow: `evade`, `stop`, `counter`, `soak`, or null to let it land. A red blow comes here too; only a kit whose text says so may answer it.
 - `began(run)` and `ended(run, cut)` frame a move. `ended` with `hero.ground` true is where a plunge bursts.
 - `views()` draws what is not the body: a planted sword, circling blades. `stands()` replaces the free body's frame for a stance.
+- `pace()` scales the walk and `haste()` scales how fast every move runs.
+- `alpha()` fades the body, and `hidden()` makes foes lose the hero.
 - `gauge()` is the hero's own meter on the HUD: `pips`, `bar` or `balance`.
 
 A kit's own state comes from `own()` in the kit and is read with `own<State>()` from `src/combat`.
@@ -87,7 +89,7 @@ uv run cli.py contact <hero> <form>          # a contact sheet at game size to l
 
 Every form has a key sheet (the design reference every other sheet attaches), a motion sheet and a run sheet.
 Attack sheets are the hero's own: a wind-up frame and a strike frame for each blow at least.
-Loose items (a thrown sword, a shard) are poses that say "ONLY the ... by itself, no character".
+Loose items (a thrown sword, a shard) are poses that say "ONLY the ... by itself, no character", and are named in the `items` list of the sheet so they are anchored at their centre.
 
 ## Checking a kit
 

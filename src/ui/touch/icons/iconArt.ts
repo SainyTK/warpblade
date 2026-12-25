@@ -1,7 +1,6 @@
 import { SpriteCanvas } from "../../../engine/sprite";
-import type { Color } from "../../../types/color";
-import type { IconArt } from "../../../types/heroModule";
 import type { SpriteImage } from "../../../types/sprite";
+import type { IconArt } from "../../../types/touch";
 import { hex } from "../../../utils/color";
 
 const OUTLINE = hex("#0a0612");
@@ -22,17 +21,4 @@ export function iconFrom(key: string, art: IconArt): SpriteImage {
   const icon = canvas.snapshot();
   cache.set(key, icon);
   return icon;
-}
-
-/** a ring of three marks, one per choice, with a white core on the selected one */
-export function ringArt(selected: number, colors: readonly [Color, Color, Color]): IconArt {
-  const rows = ["...A...", "..AAA..", "...A...", ".......", ".B...C.", "BBB.CCC", ".B...C."];
-  const cores: [number, number][] = [
-    [3, 1],
-    [1, 5],
-    [5, 5],
-  ];
-  const [cx, cy] = cores[selected] ?? cores[0];
-  const marked = rows.map((row, y) => (y === cy ? `${row.slice(0, cx)}W${row.slice(cx + 1)}` : row));
-  return { rows: marked, colors: { A: colors[0], B: colors[1], C: colors[2], W: ICON_WHITE } };
 }

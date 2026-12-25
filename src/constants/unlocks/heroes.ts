@@ -16,7 +16,7 @@ const HERO_GOALS: Readonly<Record<string, { goal: Goal; secret?: boolean }>> = {
   aldric: { goal: { kind: "stageClears", stage: "prologue", need: 1 } },
   vesper: { goal: { kind: "count", stat: "kills", need: 2500 } },
   saya: { goal: { kind: "count", stat: "miniKills", need: 3 } },
-  yun: { goal: { kind: "skillsFound", need: 30 } },
+  yun: { goal: { kind: "best", stat: "rank", need: 4 } },
   brynn: { goal: { kind: "stageClears", stage: "foundry", need: 1 } },
   zafir: { goal: { kind: "count", stat: "bossKills", need: 6 } },
   calder: { goal: anyHyperClear, secret: true },

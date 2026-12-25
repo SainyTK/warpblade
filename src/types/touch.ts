@@ -1,10 +1,8 @@
+import type { Color } from "./color";
 import type { InputAction } from "./input";
 
 /** The actions that have a button on the touch controller. */
-export type TouchButtonAction = Extract<
-  InputAction,
-  "attack" | "up" | "dash" | "guard" | "cast" | "cycle" | "ultimate"
->;
+export type TouchButtonAction = Extract<InputAction, "light" | "jump" | "evade" | "heavy" | "skill" | "core" | "burst">;
 
 /** One action button: what it does and where it sits around the attack button. */
 export interface TouchButtonSpec {
@@ -19,18 +17,9 @@ export interface TouchButtonSpec {
   reach: number;
 }
 
-/** How one hero's button is named and drawn. */
-export interface TouchButtonText {
-  label: string;
-  /** what the button does on a touch screen, for the Controls screen */
-  hint: string;
-  /** rim color, or null for the color of the selected ability */
-  accent: string | null;
-}
-
 /** One way to push the stick, for the Controls screen. */
 export interface StickDirectionSpec {
-  direction: "side" | "far side" | "up" | "down";
+  direction: "side" | "up" | "down";
   label: string;
 }
 
@@ -38,7 +27,6 @@ export interface StickDirectionSpec {
 export interface StickInput {
   /** -1 left, 1 right, 0 neither */
   dir: number;
-  run: boolean;
   up: boolean;
   down: boolean;
 }
@@ -46,14 +34,15 @@ export interface StickInput {
 /** How a button looks in one frame; the face is redrawn only when this changes. */
 export interface ButtonLook {
   pressed: boolean;
-  /** false when the action cannot happen now, for example without enough MP */
+  /** false when the action cannot happen now, for example without enough Energy */
   ready: boolean;
-  /** part of a cooldown still to wait, 0 to 1 */
-  cooldown: number;
+  /** the Burst button glows once the meter is full */
+  lit: boolean;
   /** rim color as 0xRRGGBB */
   accent: number;
-  /** ultimate only: levels the MP bar pays for, 0 to 4 */
-  affordable: number;
-  /** ultimate only: charge progress across the four levels, 0 to 4, or -1 when not charging */
-  charge: number;
+}
+
+export interface IconArt {
+  rows: readonly string[];
+  colors: Readonly<Record<string, Color>>;
 }

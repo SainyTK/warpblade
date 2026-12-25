@@ -3,6 +3,7 @@ import {
   LEGACY_PRICE_ROUND,
   LEGACY_REMOVED_HERO_PRICES,
   LEGACY_SHOP_PRICES,
+  LEGACY_SKILL_PRICES,
 } from "../constants/legacyShop";
 import type { ArmoryItem, LegacyShopPrice } from "../types/armory";
 import { count, isRecord } from "./saveFields";
@@ -58,4 +59,16 @@ export function upgradeLegacyMeta(
     spentOnOwned,
     unlocks: [...unlocks, ...Object.keys(owned).map(itemUnlockId)],
   };
+}
+
+const skillRefund = (unlocks: unknown): number =>
+  Array.isArray(unlocks)
+    ? Object.entries(LEGACY_SKILL_PRICES).reduce((sum, [id, price]) => sum + (unlocks.includes(id) ? price : 0), 0)
+    : 0;
+
+export function upgradeMetaV2(raw: unknown): Record<string, unknown> | null {
+  if (!isRecord(raw)) {
+    return null;
+  }
+  return { ...raw, coins: count(raw.coins) + skillRefund(raw.unlocks) };
 }

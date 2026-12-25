@@ -43,7 +43,9 @@
     "plant",
     "arrive",
     "cross",
-    "blade",
     "power"
+  ],
+  "items": [
+    "blade"
   ]
 }
