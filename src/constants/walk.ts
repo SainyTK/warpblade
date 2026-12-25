@@ -2,7 +2,7 @@
 export const WALK = {
   run: 118,
   groundAccel: 3200,
-  groundBrake: 3800,
+  groundBrake: 1500,
   airAccel: 1700,
   airBrake: 1200,
   riseGravity: 940,
