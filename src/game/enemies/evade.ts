@@ -3,7 +3,6 @@ import { PAL } from "../../constants/palette";
 import { sfx } from "../../services/audio";
 import { PK } from "../../types/particle";
 import { TAU } from "../../utils/math";
-import { cue } from "../cue";
 import { fxRng, game, hero, particles, rng } from "../state";
 import { kindOf } from "./kinds";
 
@@ -20,7 +19,6 @@ export function wispsEvade(): void {
     if (!rng.chance(chance)) continue;
     e.vx = hero.face * EVADE.speed;
     e.vy = -50;
-    cue(e.x, e.y - 12, "evade");
     for (let i = 0; i < 8; i++) {
       const a = fxRng.range(0, TAU);
       particles.spawn(PK.MOTE, e.x, e.y, Math.cos(a) * 60, Math.sin(a) * 60, fxRng.range(0.2, 0.4), {

@@ -43,18 +43,15 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   air: "AIR",
   burn: "",
   block: "BLOCK",
-  break: "BREAK",
-  shatter: "SHATTER",
-  evade: "EVADE",
+  steel: "STEEL",
+  broken: "BROKEN",
+  crush: "CRUSH",
+  execute: "EXECUTE",
   perfect: "PERFECT",
-  keen: "KEEN",
   parry: "PARRY",
   broken: "GUARD BROKEN",
-  noMp: "NO MP",
-  notReady: "NOT READY",
-  reel: "REELING",
   maxHp: `+${SHARD_GAIN.heart} MAX HP`,
-  maxMp: `+${SHARD_GAIN.mana} MAX MP`,
+  maxEnergy: `+${SHARD_GAIN.mana} MAX ENERGY`,
 };
 /** how far above a number its word sits */
 export const WORD_LIFT = 7;

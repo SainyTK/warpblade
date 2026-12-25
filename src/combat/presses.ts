@@ -22,7 +22,7 @@ export const buttonHeld = (button: Button): boolean => isHeld(button);
 
 export function refuseCore(): void {
   deny("core");
-  sfx.deny();
+  sfx.denied();
 }
 
 export function readPresses(): void {

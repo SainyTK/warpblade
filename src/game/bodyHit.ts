@@ -6,7 +6,7 @@ import type { SourceId } from "../types/build";
 import type { Enemy } from "../types/enemy";
 import { recordStageDamage } from "./adventure";
 import { recordDamage } from "./damageLedger";
-import { flinch } from "./enemies/stagger";
+import { staggerFoe } from "./enemies/stagger";
 import { killEnemy } from "./kill";
 import { popNumber } from "./numbers";
 
@@ -20,7 +20,7 @@ export function bodyHit(e: Enemy, source: SourceId, blow: KillBlow): void {
   e.flash = Math.max(e.flash, CONTACT_FLASH.repeat);
   e.struck = "light";
   e.vx += blow.dir * BODY_KNOCK.push * (1 - ENEMIES[e.type].weight);
-  flinch(e, BODY_KNOCK.stun);
+  staggerFoe(e, BODY_KNOCK.stun);
   if (ENEMIES[e.type].launchable && !e.air) e.stun = Math.max(e.stun, BODY_KNOCK.stun);
   if (e.hp <= 0) killEnemy(e, source, { ...blow, heavy: false });
 }

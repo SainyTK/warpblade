@@ -205,100 +205,15 @@ export function drawEnemies(): void {
   }
 }
 
-/** the ultimate gathering: a floor ring per level reached, motes drawn in, and pips for the levels the MP can pay for */
-function drawChargeRing(): void {
-  place();
-  const level = hero.chargeLevel;
-  for (let i = 0; i < level; i++) {
-    const r = 10 + i * 6 + Math.sin(game.t * 8 + i) * 0.8;
-    // the far side of each ring is a thin line, the near side a full one with a white seam inside it
-    fineRing(hero.x, hero.y, r, r * 0.28, levelColor(i), 0.8, -1);
-    ellipseRing(hero.x, hero.y, r, r * 0.28, levelColor(i), 0.9, 1);
-    fineRing(hero.x, hero.y, r - 1, (r - 1) * 0.28, WHITE, 0.5, 1);
-  }
-  const c = levelColor(level - 1);
-  glow(hero.x, hero.y - 18, 18 + level * 8, c, 0.25 + level * 0.08);
-  for (let i = 0; i < 8; i++) {
-    const g = game.t * 3 + (i * TAU) / 8;
-    const d = 22 - ((game.t * 40 + i * 5) % 18);
-    const mx = Math.cos(g);
-    const my = Math.sin(g) * 0.7;
-    // each mote is a point of light with a tail trailing outward as it is drawn in
-    hairline(hero.x + mx * (d + 4), hero.y - 18 + my * (d + 4), hero.x + mx * d, hero.y - 18 + my * d, c, (u) => u);
-    fleck(hero.x + mx * d, hero.y - 18 + my * d, WHITE);
-  }
-  for (let i = 0; i < ULT_LEVELS.length; i++) {
-    const x = hero.x - 6 + i * 4;
-    const y = hero.y - 40;
-    const lit = i < level;
-    const open = canAffordUlt(i + 1);
-    px(x, y, lit ? levelColor(i) : open ? PAL.shadow[3] : HP_BAR.edge);
-    px(x + 1, y, lit ? levelColor(i) : open ? PAL.shadow[3] : HP_BAR.edge);
-    px(x, y + 1, lit ? WHITE : open ? PAL.shadow[2] : HP_BAR.edge);
-    px(x + 1, y + 1, lit ? WHITE : open ? PAL.shadow[2] : HP_BAR.edge);
-  }
-}
-
-export function drawHeroLayer(): void {
-  const h = hero;
-  for (const g of game.ghosts) {
-    const k = g.life / g.max;
-    blit(g.s, g.x, g.y, g.flip, { alpha: k * GHOST.alpha, tint: skin.ramp[3], tintAmount: GHOST.tint, soft: true });
-    place();
-    glow(g.x, g.y - 18, 14, skin.glow, 0.12 * k);
-  }
-  if (h.state === "charge") drawChargeRing();
-  const drill = usesDrill() ? drillView() : undefined;
-  if (drill) {
-    drill.drawBack(viewX());
-  } else {
-    shownKit().drawBack?.();
-  }
-  const flare = clamp((Math.abs(h.vx) / 115) * 3, 0, 3) + (h.ground ? 0 : 1.5);
-  h.hand = drawHeroSprite(heroSprite, h.pose, flare);
-  const blink =
-    h.inv > 0 &&
-    h.state !== "warpStrike" &&
-    h.state !== "ultimate" &&
-    h.state !== "dead" &&
-    Math.floor(game.t * 20) % 2 === 0;
-  const struck = h.state === "hurt" && h.st < 0.06;
-  const shown = shownKit().heroAlpha?.() ?? 1;
-  drawHeroRim(heroSprite, shown, struck);
-  if (shown > 0)
-    blit(heroSprite, h.x, h.y, h.face < 0, {
-      alpha: shown,
-      tint: STRUCK_COLOR,
-      tintAmount: struck ? HERO_STRUCK.amount : 0,
-    });
-  if (blink && shown > 0) blitRing(heroSprite, h.x, h.y, h.face < 0, 1, () => PAL.crystal[4]);
-  if (shown > 0) keepBodyColors(heroSprite, h.x, h.y, h.face < 0);
-  // the blade gives off a faint light in the hero's colour, brighter mid-swing
-  place(h.x, h.y, h.face < 0);
-  if (h.hasSword) {
-    const [hx, hy] = h.hand;
-    const angle = bladeAngle(h.pose);
-    const ca = Math.cos(angle);
-    const sn = Math.sin(angle);
-    const reach = skin.blade.reach;
-    const k = h.state === "move" || h.state === "warpStrike" || h.state === "charge" ? 0.3 : 0.12;
-    glowLine(hx + ca * 3, hy + sn * 3, hx + ca * (reach - 1), hy + sn * (reach - 1), 6, skin.glow, k);
-  }
-  if (drill) {
-    drill.drawFront(heroSprite, h.pose, h.hand, skin.blade.reach, viewX());
-  }
-  shownKit().draw?.();
-}
-
 export function drawPickups(): void {
   place();
   for (const o of game.pickups) {
-    const rp = o.kind === "mp" ? PAL.crystal : PAL.heal;
+    const rp = o.kind === "energy" ? PAL.crystal : PAL.heal;
     const twinkle = Math.sin(game.t * 20 + o.x) > 0;
     const x = o.x + MOTE_DRAW_SHIFT;
     const y = o.y + MOTE_DRAW_SHIFT;
     hairline(x - o.vx * 0.05, y - o.vy * 0.05, x, y, rp[2], (u) => u);
-    stampArt(`mote_${o.kind}${twinkle ? "_lit" : ""}`, MOTE_PIXELS, x, y, MOTE_COLORS[o.kind][twinkle ? 1 : 0]);
+    stampArt(`mote_${o.kind === "energy" ? "mp" : "hp"}${twinkle ? "_lit" : ""}`, MOTE_PIXELS, x, y, MOTE_COLORS[o.kind][twinkle ? 1 : 0]);
     glow(x, y, 8, rp[3], 0.45);
   }
 }

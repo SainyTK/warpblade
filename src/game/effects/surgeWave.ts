@@ -25,7 +25,6 @@ function strike(e: Enemy, x: number): void {
     kx: away * SURGE.push,
     launch: SURGE.launch,
     heavy: true,
-    noFlow: true,
     proc: PAST_PROCS,
     source: "abilities",
   });

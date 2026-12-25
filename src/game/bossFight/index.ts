@@ -1,12 +1,12 @@
 export { drawBossArenaBack, drawBossArenaFront } from "./arena";
 export {
   bossArrived,
+  bossBroken,
   bossCharging,
   bossDeflects,
   bossFalling,
   bossFightSettled,
   bossHeld,
-  bossTook,
   openBossFight,
   openTaken,
   playsScript,

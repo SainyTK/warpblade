@@ -43,6 +43,9 @@ export const RED_EVERY = { fighter: 5, brute: 3, elite: 3, big: 2 } as const;
 /** an evade that began this short before a blow is perfect */
 export const PERFECT_EVADE = { window: 0.18, slow: 0.55, opening: 1.4, energy: 12, refund: 1 } as const;
 
+/** the share of time that passes for the world while it is slowed; heroes keep their own */
+export const WORLD_SLOW = 0.3;
+
 export const COUNTER = { slow: 0.3, stagger: 1, energy: 14, safe: 0.45 } as const;
 
 export const ARMOR_TAKEN = 0.5;

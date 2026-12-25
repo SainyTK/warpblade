@@ -9,7 +9,7 @@ import { spriteTouchesHero } from "./world";
 
 const HOMING_DELAY = 0.3;
 const MOTE_PULL = { pullStart: 60, pullAccel: 820, pullSpeed: 600, steer: 14 } as const;
-const RESTORE = { mp: 7, hp: 8 } as const;
+const RESTORE = { energy: 5, hp: 8 } as const;
 const HOMED_REACH = 8;
 
 /** orbs burst out, slow down, then home in on Kael's chest */
@@ -32,10 +32,10 @@ export function updatePickups(dt: number): void {
     const touched = spriteTouchesHero(o.x + MOTE_DRAW_SHIFT, o.y + MOTE_DRAW_SHIFT, MOTE_PIXELS);
     if ((touched || d < HOMED_REACH) && hero.state !== "dead") {
       o.done = true;
-      if (o.kind === "mp") hero.mp = Math.min(progress.stats.mp, hero.mp + RESTORE.mp);
+      if (o.kind === "energy") hero.energy = Math.min(progress.stats.energy, hero.energy + RESTORE.energy);
       else hero.hp = Math.min(progress.stats.hp, hero.hp + RESTORE.hp);
       particles.spawn(PK.STAR, o.x, o.y, 0, -10, 0.3, {
-        col: o.kind === "mp" ? PAL.crystal[4] : PAL.heal[3],
+        col: o.kind === "energy" ? PAL.crystal[4] : PAL.heal[3],
         size: 2.5,
       });
       sfx.pickup();

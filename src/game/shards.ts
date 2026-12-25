@@ -12,7 +12,7 @@ import { coop } from "./coopHooks";
 import { cue } from "./cue";
 import { createFloorRing } from "./effects/floorRing";
 import { fightOver } from "./endWave";
-import { refreshGrowing } from "./progress";
+import { refreshProgress } from "./progress";
 import { fxRng, game, hero, lights, particles, progress, rng } from "./state";
 import { spriteTouchesHero } from "./world";
 
@@ -39,14 +39,14 @@ export function dropShards(e: Enemy, x: number, y: number): void {
   });
 }
 
-const SHARD_CUE = { heart: "maxHp", mana: "maxMp" } as const;
+const SHARD_CUE = { heart: "maxHp", mana: "maxEnergy" } as const;
 
 function announceShard(kind: ShardKind): void {
   if (bigFoeStands()) {
     cue(hero.x, hero.y - SHARD_CUE_LIFT, SHARD_CUE[kind]);
     return;
   }
-  const label = kind === "heart" ? "HP" : "MP";
+  const label = kind === "heart" ? "HP" : "Energy";
   const room = coop();
   const who = room ? `P${room.slot() + 1} ` : "";
   showBanner(`${who}${SHARD_NAME[kind]} +${SHARD_GAIN[kind]} max ${label}`, 1.6, "build");
@@ -55,7 +55,7 @@ function announceShard(kind: ShardKind): void {
 function gainShard(s: Shard): void {
   if (s.kind === "heart") progress.heartShards++;
   else progress.manaShards++;
-  refreshGrowing();
+  refreshProgress();
   const rp = SHARD_RAMP[s.kind];
   announceShard(s.kind);
   game.fx.push(createFloorRing(hero.x, hero.y, 26, rp, 0.5));

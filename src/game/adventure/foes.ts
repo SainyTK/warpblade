@@ -34,6 +34,7 @@ export function stageFoe(type: EnemyType, x: number, y: number, level: number, x
   const hp = stageFoeHp(type, level, elite, run.mods);
   const enemy = makeFoe(type, x, y, { hp, damage: bandDamage(level, run.mods), xp });
   enemy.elite = elite;
+  enemy.fodder = !elite && enemy.rank === "minion" && entry.hits <= 1;
   enemy.armored ||= entry.level >= FLINCH.armoredFrom;
   const room = coop();
   if (room && entry.hits > 1) enemy.hp = enemy.max = room.scaleFoeHp(enemy.rank, enemy.max);

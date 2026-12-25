@@ -1,7 +1,7 @@
 import { GROUND, W } from "../../constants/stage";
 import { fleck, glow, glowLine, hairline, line, place, sparkle } from "../../engine/frame";
 import { eachStanding } from "../../game/coopHooks";
-import { heroGuarded } from "../../game/hero/guard";
+import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import { boxHit, heroBox } from "../../game/world";
@@ -30,7 +30,7 @@ function cycle(i: number): { charge: number; zap: number } {
 function zapHero(x: number): void {
   eachStanding(() => {
     const zone = [x - TEAR.half, GROUND - TEAR.height, x + TEAR.half, GROUND] as const;
-    if (!boxHit(zone, heroBox()) || heroGuarded()) return;
+    if (!boxHit(zone, heroBox()) || heroSheltered()) return;
     hurtHero(HIT.base + HIT.extra * (x / span), x);
   });
 }

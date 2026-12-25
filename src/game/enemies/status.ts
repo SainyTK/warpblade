@@ -45,7 +45,7 @@ export function updateStatus(e: Enemy, dt: number): number {
     if (e.burnTick <= 0) {
       e.burnTick = 0.4;
       actAsBurner(e);
-      dealDamage(e, progress.stats.ap * BURN_POWER, { dot: true, source: "abilities" });
+      dealDamage(e, progress.stats.ad * BURN_POWER, { dot: true, source: "skill" });
     }
   }
   if (e.shock > 0 && fxRng.chance(STATUS_PARTICLES.shock))

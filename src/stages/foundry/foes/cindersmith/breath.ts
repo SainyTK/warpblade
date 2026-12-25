@@ -1,3 +1,4 @@
+import { evading } from "../../../../combat";
 import { GROUND } from "../../../../constants/stage";
 import { ellipseRing, fleck, glow, place, polygon, px } from "../../../../engine/frame";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
@@ -136,7 +137,7 @@ export function createBreath(owner: Enemy, b: BreathSpec): Effect {
         const h = halfAt(d);
         eachStanding(() => {
           if (struck.has(heroSlot()) || !boxHit([x - 4, cy - h, x + 4, cy + h], heroBox())) return;
-          if (hero.inv > 0 && hero.state !== "dash") {
+          if (hero.inv > 0 && !evading()) {
             memory.caught = true;
             return;
           }

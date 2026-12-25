@@ -1,5 +1,5 @@
 import { eachStanding, heroSlot } from "../../../game/coopHooks";
-import { heroGuarded } from "../../../game/hero/guard";
+import { heroSheltered } from "../../../combat";
 import { hurtHero } from "../../../game/hurtHero";
 import { game, hero } from "../../../game/state";
 import { boxHit, heroBox } from "../../../game/world";
@@ -28,7 +28,7 @@ export function linger(state: Exposure, dt: number, touches: () => boolean, dama
     }
     const held = (state.inside.get(slot) ?? 0) + dt;
     state.inside.set(slot, held);
-    if (held < state.grace || hero.inv > 0 || heroGuarded()) return;
+    if (held < state.grace || hero.inv > 0 || heroSheltered()) return;
     state.inside.set(slot, 0);
     hurtHero(damage, fromX);
   });

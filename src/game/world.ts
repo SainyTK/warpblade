@@ -1,11 +1,9 @@
 import { HIT_STOP } from "../constants/hitFeel";
 import { WORLD_COLORS } from "../constants/palette";
 import { GROUND, RES } from "../constants/stage";
-import type { Enemy } from "../types/enemy";
 import { PK } from "../types/particle";
 import type { Box } from "../types/world";
 import { stagePlatforms, stageWalls } from "./adventure";
-import { heroSlot } from "./coopHooks";
 import { requestShake } from "./heavyShake";
 import { fxRng, game, hero, particles } from "./state";
 
@@ -47,17 +45,6 @@ export function boxBehind(x0: number, y0: number, x1: number, y1: number): Box {
 export function shake(time: number, amp: number): void {
   if (REDUCED_MOTION) return;
   requestShake(time, amp);
-}
-/** the hero starts a new swing: foes it already struck can be struck again */
-export function newSwing(): number {
-  hero.swing = ++game.swing;
-  return hero.swing;
-}
-/** the swing of the hero in play has already struck this foe; each hero of a co-op room keeps their own */
-export const struckThisSwing = (e: Enemy): boolean => (e.swings[heroSlot()] ?? -1) === hero.swing;
-/** the swing of the hero in play has struck this foe */
-export function markStruck(e: Enemy): void {
-  e.swings[heroSlot()] = hero.swing;
 }
 let stopped = 0;
 let stoppedAt = 0;

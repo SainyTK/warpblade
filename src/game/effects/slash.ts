@@ -4,7 +4,6 @@ import { fleck, glow, place, shade } from "../../engine/frame";
 import type { Effect, SlashShape } from "../../types/effect";
 import { grain } from "../../utils/grain";
 import { clamp, ease, smooth, TAU } from "../../utils/math";
-import { skin } from "../hero/skin";
 
 type Slash = Required<SlashShape>;
 
@@ -69,8 +68,8 @@ function crescent(s: Slash, tailAngle: number, L: number, width: number, age: nu
 }
 
 /** the edge whips out over `sweep`, holds, then the tail follows over `trail`, leaving a dotted trace */
-export function createSlash(x: number, y: number, face: number, shape: SlashShape): Effect {
-  const s: Slash = { t0: 0, sweep: 0.05, hold: 0.05, trail: 0.2, ramp: skin.ramp, ...shape };
+export function createSlash(x: number, y: number, face: number, shape: SlashShape & { ramp: Ramp }): Effect {
+  const s: Slash = { t0: 0, sweep: 0.05, hold: 0.05, trail: 0.2, ...shape };
   const life = s.t0 + s.sweep + s.hold + s.trail + 0.25;
   let t = 0;
   return {

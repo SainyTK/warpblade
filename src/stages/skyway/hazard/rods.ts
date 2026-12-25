@@ -1,7 +1,7 @@
 import { circle, ellipseRing, fleck, glow, glowLine, hairline, line, px, viewX } from "../../../engine/frame";
 import { inStageView, stageWalls } from "../../../game/adventure";
 import { eachStanding, heroSlot } from "../../../game/coopHooks";
-import { heroGuarded } from "../../../game/hero/guard";
+import { heroSheltered } from "../../../combat";
 import { hurtHero } from "../../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../../game/state";
 import { boxHit, heroBox, shake } from "../../../game/world";
@@ -53,7 +53,7 @@ export function updateRods(dt: number): void {
     if (age >= ROD.live) continue;
     eachStanding(() => {
       const key = `${x}:${heroSlot()}`;
-      if (struck.get(key) === n || hero.inv > 0 || heroGuarded() || hero.y > wall.y + 2) return;
+      if (struck.get(key) === n || hero.inv > 0 || heroSheltered() || hero.y > wall.y + 2) return;
       if (!boxHit(strikeBox(wall), heroBox())) return;
       struck.set(key, n);
       hurtHero(ROD.damage, x);

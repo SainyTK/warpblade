@@ -1,6 +1,5 @@
-import { drillFighter } from "../../drill";
-import { heroGuarded } from "../../game/hero/guard";
-import { moveHeroX } from "../../game/hero/terrain";
+import { heroSheltered } from "../../combat";
+import { moveHeroX } from "../../game/terrain";
 import { game, hero } from "../../game/state";
 import { clamp } from "../../utils/math";
 
@@ -9,17 +8,14 @@ const BRACED = 0.35;
 
 export function pushHero(air: number, ground: number, dt: number): void {
   if (hero.state === "dead") return;
-  const brace = heroGuarded() ? BRACED : 1;
-  const fighter = drillFighter();
+  const brace = heroSheltered() ? BRACED : 1;
   if (!hero.ground) {
     const kick = air * brace * dt;
     hero.vx = clamp(hero.vx + kick, -AIR_MOST, AIR_MOST);
-    if (fighter) fighter.vx = clamp(fighter.vx + kick, -AIR_MOST, AIR_MOST);
     return;
   }
   if (ground === 0) return;
   hero.x = moveHeroX(hero.x, hero.y, hero.x + ground * brace * dt);
-  if (fighter) fighter.x = hero.x;
 }
 
 const BREEZE_HOLD = 0.1;

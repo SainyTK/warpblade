@@ -13,18 +13,15 @@ export const NUMBER_INK: Record<DamageTag | CueWord, number> = {
   air: hex("#7fe3ff"),
   burn: hex("#c98a3a"),
   block: hex("#8a84a8"),
-  break: hex("#ff6a5a"),
-  shatter: hex("#cbf1ff"),
-  evade: hex("#b673e8"),
+  steel: hex("#ffd45a"),
+  broken: hex("#ff6a5a"),
+  crush: hex("#ffe48a"),
+  execute: hex("#ff7a5a"),
   perfect: hex("#a8ecff"),
-  keen: hex("#ffd76b"),
   parry: hex("#ffd27a"),
   broken: hex("#ff6a5a"),
-  noMp: hex("#7fb8ff"),
-  notReady: hex("#b8b2d8"),
-  reel: hex("#fff3a6"),
   maxHp: PAL.heart[4],
-  maxMp: PAL.crystal[4],
+  maxEnergy: PAL.crystal[4],
 };
 /** numbers of a skill's own hits in duller inks of the same hues */
 export const NUMBER_INK_QUIET: Partial<Record<DamageTag | CueWord, number>> = {

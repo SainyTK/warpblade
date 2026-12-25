@@ -1,5 +1,7 @@
-export { breakFoe, freshDuel, isBroken, steeled, tickDuel, winding } from "./duel";
+export { book, bookAt, doAt, dustAt, ghost, ghostAt, shakeAt, slam, slash, slashAt, soundAt } from "./cues";
+export { breakFoe, freshDuel, isBroken, steeled, steelFoe, tickDuel, winding } from "./duel";
 export { evade, perfectEvade } from "./evade";
+export { heroSheltered } from "./shelter";
 export { executable, finishExecution, victimOf } from "./execute";
 export { ascended, form, formRamp, kit, resetForm, takeForm, tech } from "./form";
 export { type BlowOutcome, meetBlow, sufferBlow } from "./meet";

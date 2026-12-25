@@ -1,58 +1,65 @@
+import { meetBlow, sufferBlow } from "../combat";
 import { HURT_INVULN } from "../constants/combat";
-import { SPARKS } from "../constants/palette";
-import { dodgeWithDrill, hurtDrill, usesDrill } from "../drill";
 import { sfx } from "../services/audio";
+import type { Enemy } from "../types/enemy";
+import type { FoeBlow } from "../types/moves";
+import { RAMPS, vfx } from "../vfx";
 import { strikeCrystal } from "./adventure";
 import { showBanner } from "./banners";
 import { foeBlowing } from "./blower";
-import { hurtFlow } from "./build/flow";
 import { coop, heroSlot } from "./coopHooks";
-import { createImpact } from "./effects/impact";
+import { kindOf } from "./enemies/kinds";
+import { actingBody } from "./foeFx";
 import { noteHurt } from "./heavyShake";
-import { heroGuarded } from "./hero/guard";
-import { guardTakes } from "./hero/heroGuard";
-import { kit } from "./hero/kits";
-import { perfectDodge } from "./hero/perfectDodge";
 import { loseHitCount } from "./hitCount";
-import { emitSkillEvent } from "./skills/events";
 import { character, game, hero, progress } from "./state";
 import { hitStop, shake } from "./world";
 
-export function hurtHero(dmg: number, fromX: number): void {
-  const blower = foeBlowing(fromX);
-  if (strikeCrystal(dmg)) return;
-  if (guardTakes(dmg, fromX, blower)) return;
-  if (kit().absorbHurt(dmg, fromX)) return;
-  if (heroGuarded()) {
-    if (!usesDrill() || !dodgeWithDrill(blower)) {
-      perfectDodge(blower);
-    }
+const KNOCK = { x: 150, y: -170 } as const;
+const HURT_STOP = 0.07;
+const CHEST = 17;
+
+/** a foe at rest that only brushes the hero does no harm: its attacks do */
+const brushes = (foe: Enemy | null): boolean => foe !== null && foe === actingBody() && foe.state === kindOf(foe.type).rest;
+
+function readBlow(damage: number, fromX: number, foe: Enemy | null): FoeBlow {
+  const shot = foe === null || foe !== actingBody();
+  return { damage, fromX, foe, shot, red: !shot && foe?.duel.tell === "red" };
+}
+
+function fall(): void {
+  hero.hp = 0;
+  Object.assign(hero, { state: "dead", st: 0, run: null });
+  sfx.defeat();
+  showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2, "alarm");
+}
+
+export function hurtHero(damage: number, fromX: number): void {
+  const foe = foeBlowing(fromX);
+  if (strikeCrystal(damage) || hero.state === "dead" || brushes(foe)) {
     return;
   }
-  const taken = Math.round(dmg * kit().hurtScale());
+  const outcome = meetBlow(readBlow(damage, fromX, foe));
+  if (outcome.share === 0) {
+    return;
+  }
+  const taken = Math.max(1, Math.round(damage * outcome.share));
   hero.hp = Math.max(0, hero.hp - taken);
   noteHurt(taken, progress.stats.hp);
-  if (taken > 0) {
-    hurtFlow();
-    loseHitCount();
-    emitSkillEvent({ type: "hurt", damage: taken, fromX });
-  }
+  loseHitCount();
+  const knocks = "knocks" in outcome && outcome.knocks;
+  sufferBlow(taken, knocks);
   hero.inv = HURT_INVULN;
-  // armour the kit wears takes the blow: the HP is gone, but no knockback, no hurt state and no lost combo
-  if (hero.hp > 0 && kit().steadfast?.()) return;
-  const dir = Math.sign(hero.x - fromX) || -hero.face;
-  Object.assign(hero, { vx: dir * 150, vy: -160, ground: false, hasSword: true, sword: null });
-  Object.assign(hero, { move: null, queued: null, chain: 0, link: 0, charge: 0, chargeLevel: 0 });
-  hero.state = hero.hp > 0 ? "hurt" : "dead";
-  hero.st = 0;
-  if (usesDrill()) {
-    hurtDrill(fromX);
+  const away = Math.sign(hero.x - fromX) || -hero.face;
+  if (knocks || hero.hp <= 0) {
+    Object.assign(hero, { vx: away * KNOCK.x, vy: KNOCK.y, ground: false, state: "hurt", st: 0 });
   }
-  game.fx.push(createImpact(hero.x, hero.y - 18, dir, false, SPARKS.blood));
-  hitStop(0.08);
+  vfx({ kind: "book", book: "burstHeavy", x: hero.x, y: hero.y - CHEST, ramp: RAMPS.danger, size: 34, life: 0.16 });
+  hitStop(HURT_STOP);
   shake(0.25, 2.5);
   sfx.hurt();
-  if (hero.hp <= 0) sfx.defeat();
-  // in a room two players can play the same hero, so the banner names the player
-  if (hero.hp <= 0) showBanner(`${coop() ? `P${heroSlot() + 1}` : character.name} has fallen`, 2, "alarm");
+  if (hero.hp <= 0) {
+    game.freeze = Math.max(game.freeze, 0.12);
+    fall();
+  }
 }

@@ -4,20 +4,20 @@ import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
 import { bossHeld, playsScript } from "../bossFight";
 import { coop } from "../coopHooks";
-import { asFoe } from "../foeFx";
+import { asBody } from "../foeFx";
 import { game, hero } from "../state";
 import { fieldPace } from "../timeFields";
 import { updateAirborne } from "./airborne";
 import { enemyCenter } from "./enemy";
 import { coolDown, foeTempo, holdPost, takePost, updateFormation } from "./formation";
 import { kindOf } from "./kinds";
-import { tickReel } from "./reel";
+import { tickDuel } from "../../combat";
 import { separateFoes } from "./separate";
 import { updateStagger } from "./stagger";
 import { updateStatus } from "./status";
 
 function attackPace(e: Enemy): number {
-  if (e.armored) return 1;
+  if (e.armored || e.duel.steel > 0) return 1;
   const [cx, cy] = enemyCenter(e);
   const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FLINCH.lift;
   return near ? FLINCH.cooldownPace : 0;
@@ -40,7 +40,7 @@ function updateStunned(e: Enemy, dt: number): boolean {
 function updateEnemy(e: Enemy, dt: number): void {
   const room = coop();
   room?.nearest(e.x, e.y);
-  tickReel(e, dt);
+  tickDuel(e, dt);
   const status = updateStatus(e, dt);
   if (e.hp <= 0 || bossHeld(e) || playsScript(e, dt)) return;
   room?.nearest(e.x, e.y);
@@ -54,7 +54,7 @@ function updateEnemy(e: Enemy, dt: number): void {
   actOnFoe(e, () => {
     takePost(e);
     coolDown(e, sdt * attackPace(e));
-    asFoe(() => kindOf(e.type).update(e, sdt, ts), e);
+    asBody(() => kindOf(e.type).update(e, sdt, ts), e);
     holdPost(e, heldAt, sdt);
   });
   if (e.pinned > 0) {

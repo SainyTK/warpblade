@@ -1,7 +1,7 @@
 import { GROUND, W } from "../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, place, px } from "../../engine/frame";
 import { eachStanding } from "../../game/coopHooks";
-import { heroGuarded } from "../../game/hero/guard";
+import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { Approach, StageHazard } from "../../types/campaign";
@@ -68,7 +68,7 @@ function popVent(x: number, since: number, dt: number): void {
   }
   if (since < 0 || since > 0.12) return;
   eachStanding(() => {
-    if (!onVent(x) || heroGuarded()) return;
+    if (!onVent(x) || heroSheltered()) return;
     hurtHero(VENT.hit + VENT.extra * (x / span), x);
   });
 }

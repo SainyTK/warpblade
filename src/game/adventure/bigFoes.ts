@@ -7,7 +7,6 @@ import {
 } from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
 import { sfx } from "../../services/audio";
-import { ARTS } from "../../stages/arts";
 import type { BossCard } from "../../types/bossFight";
 import type { EnemyType } from "../../types/enemy";
 import { levelAtSecond, secondsAt, shareAt } from "../../utils/defenseClock";
@@ -38,8 +37,6 @@ function bigFoeName(run: Defense, call: BigFoeCall, type: EnemyType): string {
 }
 
 function finaleCard(run: Defense, call: BigFoeCall, name: string): BossCard {
-  const art = run.stage.grantsArt;
-  if (call.kind === "boss" && art) return { label: "Rift Art", name: ARTS[art].name, sub: "", tone: "art" };
   return { label: "", name, sub: "Vanquished", tone: "fallen" };
 }
 

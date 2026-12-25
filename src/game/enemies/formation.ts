@@ -168,3 +168,13 @@ export function updateFormation(dt: number): void {
     grantTurn(target, foes);
   }
 }
+
+/** this foe attacks next, whoever's turn it was: it was pressed too far */
+export function giveTurn(e: Enemy): void {
+  if (!inRanks(e)) {
+    return;
+  }
+  const post = postOf(e);
+  post.turn = F.turnSeconds;
+  post.restsUntil = 0;
+}

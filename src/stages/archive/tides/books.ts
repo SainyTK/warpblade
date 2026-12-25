@@ -1,6 +1,6 @@
 import { GROUND, W } from "../../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, polygon, px } from "../../../engine/frame";
-import { heroGuarded } from "../../../game/hero/guard";
+import { heroSheltered } from "../../../combat";
 import { hurtHero } from "../../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../../game/state";
 import { boxHit, heroBox, shake } from "../../../game/world";
@@ -80,7 +80,7 @@ export function updateBooks(): void {
     }
     if (m.stage !== "fall" && m.stage !== "lie") continue;
     if (m.stage === "lie" && m.k > 0.15) continue;
-    if (struck.get(x) === m.cycle || heroGuarded()) continue;
+    if (struck.get(x) === m.cycle || heroSheltered()) continue;
     const y = m.stage === "fall" ? bookY(m.k) : GROUND;
     if (!boxHit([x - DROP.half, y - DROP.height, x + DROP.half, y], heroBox())) continue;
     struck.set(x, m.cycle);

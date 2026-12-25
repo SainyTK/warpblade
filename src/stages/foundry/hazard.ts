@@ -2,7 +2,7 @@ import { GROUND } from "../../constants/stage";
 import { place } from "../../engine/frame";
 import { inStageView, stageExitX } from "../../game/adventure";
 import { eachStanding, heroSlot } from "../../game/coopHooks";
-import { heroGuarded } from "../../game/hero/guard";
+import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { StageHazard } from "../../types/campaign";
@@ -24,7 +24,7 @@ function scald(x: number, eruption: number, height: number): void {
   const key = `${x}:${heroSlot()}`;
   if (struck.get(key) === eruption) return;
   if (Math.abs(hero.x - x) >= JET_HALF || hero.y <= GROUND - height || hero.y - HERO_HEIGHT >= GROUND) return;
-  if (hero.inv > 0 || heroGuarded()) return;
+  if (hero.inv > 0 || heroSheltered()) return;
   struck.set(key, eruption);
   hurtHero(DAMAGE.first + DAMAGE.extra * (x / stageExitX()), x);
 }
