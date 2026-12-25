@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { ScenePalette } from "../../../scene/eras/sceneDef";
 import type { PlatePaint } from "../../../scene/platePaint";
@@ -10,7 +11,7 @@ import { BLIGHT } from "../colors";
 import type { SceneTones } from "./tones";
 
 const FLOOR = GROUND * RES;
-const wave = (ix: number, cycles: number, phase: number): number => Math.sin((ix / FW) * TAU * cycles + phase);
+const wave = (ix: number, cycles: number, phase: number): number => Math.sin((ix / PLATE_FW) * TAU * cycles + phase);
 
 const ROOTS: readonly (readonly [number, number, number, number])[] = [
   [5, 3, 0.4, 2.2],
@@ -27,7 +28,7 @@ const BONES: readonly (readonly [number, number, "skull" | "bone"])[] = [
   [600, 21, "bone"],
 ];
 
-const wrap = (ix: number): number => ((ix % FW) + FW) % FW;
+const wrap = (ix: number): number => ((ix % PLATE_FW) + PLATE_FW) % PLATE_FW;
 
 function soil(ix: number, iy: number, P: ScenePalette, T: SceneTones): Color {
   const row = (iy - FLOOR) / RES;
@@ -78,7 +79,7 @@ function boneAt(paint: PlatePaint, x: number, row: number, kind: "skull" | "bone
 
 function fungusSpecks(paint: PlatePaint, T: SceneTones): void {
   for (let i = 0; i < 14; i++) {
-    const ix = Math.floor(grain(i, 21) * FW);
+    const ix = Math.floor(grain(i, 21) * PLATE_FW);
     const iy = FLOOR + 6 + Math.floor(grain(i, 23) * 36);
     const c = i % 3 ? T.glowA : BLIGHT.sap[2];
     paint.put(ix, iy, c);
@@ -87,7 +88,7 @@ function fungusSpecks(paint: PlatePaint, T: SceneTones): void {
 }
 
 export function paintFloor(paint: PlatePaint, P: ScenePalette, T: SceneTones): void {
-  for (let iy = FLOOR; iy < FH; iy++) for (let ix = 0; ix < FW; ix++) paint.put(ix, iy, soil(ix, iy, P, T));
+  for (let iy = FLOOR; iy < FH; iy++) for (let ix = 0; ix < PLATE_FW; ix++) paint.put(ix, iy, soil(ix, iy, P, T));
   for (const [x, row, kind] of BONES) boneAt(paint, x, row, kind);
   fungusSpecks(paint, T);
 }

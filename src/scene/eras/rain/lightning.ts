@@ -1,8 +1,10 @@
+import { DEPTH } from "../../../constants/depth";
 import { GROUND, PLATFORMS, W } from "../../../constants/stage";
 import { fleck, glow, glowLine, hairline, line } from "../../../engine/frame";
 import { lerp } from "../../../utils/math";
 import { Rng } from "../../../utils/rng";
 import { ridgeTopAt } from "../../terrain";
+import { scrollOf } from "../../world";
 import { RAIN_COLORS as RC } from "./palette";
 import { TOWER_EDGES } from "./towers";
 
@@ -114,38 +116,52 @@ function fork(p: Path, a: number): void {
   }
 }
 
-/** the strike's light on the scene: the bellies of the clouds around it, the tower edges and the wet lips that face it */
-function lightScene(x: number, y: number, pulse: number, flash: number, arena: boolean): void {
-  glow(x, y, 56, RC.boltGlow, flash * 1.1);
-  for (const [dx, dy, r] of CLOUD_LIGHTS) glow(x + dx, y + dy, r, RC.boltGlow, flash * 0.7);
-  if (pulse < RIM_FROM) return;
-  const a = (pulse - RIM_FROM) / (1 - RIM_FROM);
+function rimStrength(flash: number, k: number): number {
+  const pulse = flash / peak(k);
+  return pulse < RIM_FROM ? 0 : (pulse - RIM_FROM) / (1 - RIM_FROM);
+}
+
+/** a fine line of light down the tower edges on the side that faces the strike at x */
+function rim(edges: readonly number[], x: number, side: number, inset: number, a: number): void {
+  const scrolled = scrollOf(DEPTH.mid);
+  for (let i = 0; i < edges.length; i += 2) {
+    const ex = edges[i] - scrolled;
+    if (ex < 0 || ex > W || (x - ex) * side <= 0) continue;
+    const near = a * (1 - Math.min(1, Math.abs(x - ex) / RIM_REACH) * 0.6);
+    fleck(edges[i] + inset, edges[i + 1] + 0.25, RC.boltEdge, near);
+    fleck(edges[i] + inset, edges[i + 1] + 0.75, RC.boltEdge, near);
+  }
+}
+
+/** the strike lights the tower edges that face it */
+export function drawTowerRims(t: number, k: number): void {
+  const s = strike(t, k);
+  if (!s || s.slot !== cached) return;
+  const a = rimStrength(lightningFlash(t, k), k);
+  if (a <= 0) return;
+  const x = bolt[0][0] - scrollOf(DEPTH.sky);
   rim(TOWER_EDGES.left, x, -1, 0.25, a);
   rim(TOWER_EDGES.right, x, 1, 0.75, a);
+}
+
+/** the wet lips shine for the length of the strike */
+export function drawWetFlash(t: number, k: number, arena: boolean): void {
+  const a = strike(t, k) ? rimStrength(lightningFlash(t, k), k) : 0;
+  if (a <= 0) return;
   hairline(0, GROUND + 0.25, W, GROUND + 0.25, RC.boltCore, a * 0.6);
   if (!arena) return;
   for (const p of PLATFORMS) hairline(p.x0, p.y + 0.25, p.x1 + 1, p.y + 0.25, RC.boltCore, a * 0.6);
 }
 
-/** a fine line of light down the tower edges on the side that faces the strike at x */
-function rim(edges: readonly number[], x: number, side: number, inset: number, a: number): void {
-  for (let i = 0; i < edges.length; i += 2) {
-    const ex = edges[i];
-    if ((x - ex) * side <= 0) continue;
-    const near = a * (1 - Math.min(1, Math.abs(x - ex) / RIM_REACH) * 0.6);
-    fleck(ex + inset, edges[i + 1] + 0.25, RC.boltEdge, near);
-    fleck(ex + inset, edges[i + 1] + 0.75, RC.boltEdge, near);
-  }
-}
-
-/** the forked bolt in the far sky for a few frames, and the light it throws on the clouds, the towers and the wet stone */
-export function drawLightning(t: number, k: number, arena: boolean): void {
+/** the forked bolt in the far sky for a few frames, and its light on the bellies of the clouds around it */
+export function drawBolt(t: number, k: number): void {
   const s = strike(t, k);
   if (!s) return;
   if (s.slot !== cached) build(s.slot);
   const [x0, y0] = bolt[0];
   const flash = lightningFlash(t, k);
-  lightScene(x0, y0, flash / peak(k), flash, arena);
+  glow(x0, y0, 56, RC.boltGlow, flash * 1.1);
+  for (const [dx, dy, r] of CLOUD_LIGHTS) glow(x0 + dx, y0 + dy, r, RC.boltGlow, flash * 0.7);
   const a = s.age;
   if (a > BOLT_LIFE || (a > 0.07 && a < 0.12)) return;
   const f = 1 - a / BOLT_LIFE;

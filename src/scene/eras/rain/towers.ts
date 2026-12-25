@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -31,7 +32,7 @@ function findEdges(paint: PlatePaint): void {
   TOWER_EDGES.left.length = 0;
   TOWER_EDGES.right.length = 0;
   for (let y = 0; y < GROUND; y++)
-    for (let x = 0; x < W; x++) {
+    for (let x = 0; x < PLATE_W; x++) {
       if (!isTower(paint, x, y)) continue;
       if (isFar(paint, x - 1, y)) TOWER_EDGES.left.push(x, y);
       if (isFar(paint, x + 1, y)) TOWER_EDGES.right.push(x, y);
@@ -40,14 +41,14 @@ function findEdges(paint: PlatePaint): void {
 
 /** for each image column, how far across its tower it lies from 0 at the left edge to 1 at the right, or -1 off a tower */
 function acrossTowers(paint: PlatePaint): Float32Array {
-  const has = new Uint8Array(FW);
+  const has = new Uint8Array(PLATE_FW);
   for (let iy = 0; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) if (paint.layerAt(ix, iy) === LAYER.tower) has[ix] = 1;
-  const across = new Float32Array(FW).fill(-1);
-  for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) if (paint.layerAt(ix, iy) === LAYER.tower) has[ix] = 1;
+  const across = new Float32Array(PLATE_FW).fill(-1);
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     if (!has[ix]) continue;
     let end = ix;
-    while (end + 1 < FW && has[end + 1]) end++;
+    while (end + 1 < PLATE_FW && has[end + 1]) end++;
     for (let i = ix; i <= end; i++) across[i] = (i - ix + 0.5) / (end - ix + 1);
     ix = end;
   }
@@ -60,7 +61,7 @@ export function paintTowers(paint: PlatePaint, r: Rng, P: ScenePalette): void {
   const across = acrossTowers(paint);
   const lit = new Set([P.windowLit, P.windowLow]);
   for (let iy = 0; iy < GROUND * RES; iy++)
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (across[ix] < 0 || !paint.on(ix, iy, TOWER)) continue;
       const c = paint.get(ix, iy);
       if (lit.has(c)) continue;
@@ -71,7 +72,7 @@ export function paintTowers(paint: PlatePaint, r: Rng, P: ScenePalette): void {
       if (iy % COURSE.height === 0 || (ix + shift) % COURSE.block === 0) tone *= COURSE.joint;
       paint.put(ix, iy, scale(c, tone));
     }
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     if (across[ix] < 0 || !r.chance(STREAK.chance)) continue;
     let top = 0;
     while (top < GROUND * RES && !paint.on(ix, top, TOWER)) top++;

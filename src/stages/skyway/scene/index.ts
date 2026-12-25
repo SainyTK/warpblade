@@ -1,10 +1,9 @@
-import { FW } from "../../../constants/stage";
-import { place } from "../../../engine/frame";
+import { DEPTH, PLATE_FW } from "../../../constants/depth";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
 import { LAYER } from "../../../scene/plate";
 import { paintBridge } from "./bridge";
-import { paintCloudSea } from "./cloudSea";
-import { paintIslands } from "./islands";
+import { paintCloudSea, paintFarBank } from "./cloudSea";
+import { FAR_ISLANDS, NEAR_ISLANDS, paintIslands } from "./islands";
 import { SKYWAY_PALETTE } from "./palette";
 import { newPicture, SKY_ROWS } from "./picture";
 import { paintSky } from "./sky";
@@ -21,22 +20,27 @@ export const skywayScene: SceneDef = {
   windows: 0,
   braziers: 0,
   mist: 0.45,
-  detail(paint, r, k) {
+  detail(paint, stream, k) {
     const pic = newPicture();
-    paintSky(pic, r, k);
-    paintCloudSea(pic, r);
-    if (paint.bodies) paintThunderhead(pic, r);
-    paintIslands(pic, k);
-    for (let iy = 0; iy < SKY_ROWS; iy++) for (let ix = 0; ix < FW; ix++) paint.put(ix, iy, pic[iy * FW + ix], BEHIND);
+    paintSky(pic, stream(0), k);
+    paintThunderhead(pic, stream(1));
+    if (paint.upTo >= DEPTH.far) {
+      paintFarBank(pic);
+      paintIslands(pic, FAR_ISLANDS, k);
+    }
+    if (paint.upTo >= DEPTH.mid) paintIslands(pic, NEAR_ISLANDS, k);
+    for (let iy = 0; iy < SKY_ROWS; iy++)
+      for (let ix = 0; ix < PLATE_FW; ix++) paint.put(ix, iy, pic[iy * PLATE_FW + ix], BEHIND);
+    if (paint.upTo < DEPTH.floor) return;
     paintBridge((i, c) => {
-      const ix = i % FW;
-      paint.put(ix, (i - ix) / FW, c, FLOOR);
+      const ix = i % PLATE_FW;
+      paint.put(ix, (i - ix) / PLATE_FW, c, FLOOR);
     });
   },
-  ambient(t) {
-    place();
-    seaLightning(t);
-    headLightning(t);
+  near: paintCloudSea,
+  live(depth, t) {
+    if (depth === DEPTH.sky) headLightning(t);
+    if (depth === DEPTH.near) seaLightning(t);
   },
   weather(t) {
     drawWind(t);

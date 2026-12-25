@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { smoothNoise } from "../../../scene/eras/day/noise";
 import type { PlatePaint } from "../../../scene/platePaint";
@@ -30,7 +31,7 @@ function band(x: number, v: number, threshold: number): Color {
 function blocks(x: number, v: number, threshold: number): Color {
   const course = Math.floor((v - BAND.bottom - 1) / BLOCK.height);
   const shifted = x + (course % 2 ? BLOCK.width / 2 : 0);
-  const column = Math.floor(shifted / BLOCK.width) % (FW / RES / BLOCK.width);
+  const column = Math.floor(shifted / BLOCK.width) % (PLATE_FW / RES / BLOCK.width);
   const u = shifted % BLOCK.width;
   const w = (v - BAND.bottom - 1) % BLOCK.height;
   const hot = grain(column, course + 11) < HOT_SEAM;
@@ -54,6 +55,6 @@ function floorAt(x: number, v: number, threshold: number): Color {
 
 export function paintFloor(paint: PlatePaint): void {
   for (let iy = GROUND * RES; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++)
-      paint.plate[iy * FW + ix] = floorAt((ix + 0.5) / RES, (iy + 0.5) / RES - GROUND, bayerAt(ix, iy));
+    for (let ix = 0; ix < PLATE_FW; ix++)
+      paint.plate[iy * PLATE_FW + ix] = floorAt((ix + 0.5) / RES, (iy + 0.5) / RES - GROUND, bayerAt(ix, iy));
 }

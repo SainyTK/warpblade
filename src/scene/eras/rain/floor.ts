@@ -1,5 +1,6 @@
+import { PLATE_FW } from "../../../constants/depth";
 import { WORLD_COLORS as WC } from "../../../constants/palette";
-import { BRAZIERS, FH, FW, GROUND, RES } from "../../../constants/stage";
+import { BRAZIERS, FH, GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -31,7 +32,7 @@ const SHEEN = { cell: 5, share: 0.42, most: 0.75 };
 
 /** the broken wet sheen along the lip: runs of pale glints with gaps between */
 function sheen(paint: PlatePaint): void {
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     const run = grain(Math.floor(ix / SHEEN.cell), 71);
     if (run > SHEEN.share) continue;
     paint.blend(ix, TOP, RC.sheen, SHEEN.most * (0.5 + grain(ix, 5) * 0.5), FLOOR);
@@ -44,7 +45,7 @@ function mirror(paint: PlatePaint): void {
     const iy = TOP + d;
     const fade = (1 - d / (MIRROR.depth + 1)) ** 1.6;
     const ripple = Math.round(Math.sin(d * 1.9) * 1.5);
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       // ripples break the mirror into dashes, more of them deeper down
       if (noise(ix / 7 + d * 3.3, d * 0.9) < 0.15 + (1 - fade) * 0.35) continue;
       const seen = paint.get(ix + ripple, TOP - 1 - d * MIRROR.squash);
@@ -94,8 +95,8 @@ function puddles(paint: PlatePaint): void {
 /** the face under the lip: damp and dark, with thin runnels of water catching the light */
 function face(paint: PlatePaint, r: Rng): void {
   for (let iy = TOP + MIRROR.depth + 1; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) paint.put(ix, iy, scale(paint.get(ix, iy), FACE.damp), FLOOR);
-  for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) paint.put(ix, iy, scale(paint.get(ix, iy), FACE.damp), FLOOR);
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     if (!r.chance(FACE.chance)) continue;
     const from = TOP + r.int(2, 60);
     const length = r.int(FACE.length[0], FACE.length[1]);

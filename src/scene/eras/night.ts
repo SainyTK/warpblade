@@ -1,7 +1,9 @@
+import { DEPTH, PLATE_W } from "../../constants/depth";
 import { WORLD_COLORS as WC } from "../../constants/palette";
 import { MOON, W } from "../../constants/stage";
 import { bayerAt, fleck, glow, place, px } from "../../engine/frame";
 import { mix, ramp, scale } from "../../utils/color";
+import { scrollOf } from "../world";
 import { paintFloor } from "./night/floor";
 import { drawMeteor, drawTwinkles } from "./night/life";
 import { paintMoon } from "./night/moon";
@@ -53,9 +55,9 @@ export function drawMoon(bg: Uint32Array, halo = WC.moonHalo): void {
   const { x: mx, y: my, r: mr } = MOON;
   for (let y = my - 30; y <= my + 30; y++)
     for (let x = mx - 30; x <= mx + 30; x++) {
-      if (x < 0 || y < 0 || x >= W) continue;
+      if (x < 0 || y < 0 || x >= PLATE_W) continue;
       const d = Math.hypot(x + 0.5 - mx, y + 0.5 - my);
-      const i = y * W + x;
+      const i = y * PLATE_W + x;
       if (d <= mr) {
         const lit = (x - mx + 6) / mr;
         let c = lit > -0.2 ? WC.moonLit : lit > -0.55 ? WC.moonMid : WC.moonDark;
@@ -73,12 +75,14 @@ const FIREFLY = { glow: 8, dim: 0.12, hot: 0.72 };
 
 /** fireflies wandering low over the floor */
 export function drawFireflies(t: number, count = FIREFLIES.length): void {
+  place();
+  const scrolled = scrollOf(DEPTH.near);
   for (let i = 0; i < Math.min(count, FIREFLIES.length); i++) {
     const f = FIREFLIES[i];
     const pulse = Math.sin(t * 1.8 + f.p * 3);
     if (pulse <= FIREFLY.dim) continue;
     const b = pulse * pulse;
-    const x = f.x + Math.sin(t * 0.6 + f.p) * 14 + Math.sin(t * 2.3 + f.p * 5) * 2;
+    const x = ((((f.x - scrolled) % W) + W) % W) + Math.sin(t * 0.6 + f.p) * 14 + Math.sin(t * 2.3 + f.p * 5) * 2;
     const y = f.y + Math.sin(t * 0.9 + f.p * 2) * 6 + Math.cos(t * 2.9 + f.p * 4) * 1.5;
     if (b > FIREFLY.hot) {
       px(x, y, WC.fireflyHot);
@@ -101,17 +105,19 @@ export const night: SceneDef = {
   braziers: 1,
   mist: 1,
   sky: (bg) => drawMoon(bg),
-  detail(paint, r) {
-    sky.stars = paintSky(paint, r, NIGHT_PALETTE);
-    if (paint.bodies) paintMoon(paint);
-    paintTowers(paint, r, NIGHT_PALETTE);
-    paintFloor(paint);
+  detail(paint, stream) {
+    sky.stars = paintSky(paint, stream(0), NIGHT_PALETTE);
+    paintMoon(paint);
+    paintTowers(paint, stream(1), NIGHT_PALETTE);
+    if (paint.upTo >= DEPTH.floor) paintFloor(paint);
   },
-  ambient(t) {
-    place();
+  live(depth, t) {
+    if (depth !== DEPTH.sky) return;
     glow(MOON.x, MOON.y, MOON_GLOW.radius, WC.moonGlow, MOON_GLOW.strength + Math.sin(t * 0.7) * MOON_GLOW.swell);
     drawTwinkles(t, sky.stars);
     drawMeteor(t);
+  },
+  ambient(t) {
     drawFireflies(t);
   },
 };

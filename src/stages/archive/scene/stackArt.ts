@@ -7,7 +7,6 @@ import { paintBay } from "./shelfArt";
 
 export const STACKS = {
   width: 640,
-  parallax: 0.3,
   haze: 0.3,
   shade: 0.62,
   seed: 77,

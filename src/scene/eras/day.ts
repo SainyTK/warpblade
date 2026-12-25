@@ -1,5 +1,6 @@
-import { GROUND, N, W } from "../../constants/stage";
-import { glow, place } from "../../engine/frame";
+import { DEPTH, PLATE_N, PLATE_W } from "../../constants/depth";
+import { GROUND } from "../../constants/stage";
+import { glow } from "../../engine/frame";
 import type { Color } from "../../types/color";
 import { hex, mix, ramp } from "../../utils/color";
 import type { Rng } from "../../utils/rng";
@@ -94,7 +95,7 @@ function riftCracks(bg: Uint32Array, r: Rng): void {
     let x = cx;
     let y = cy;
     for (let k = 0; k < 9; k++) {
-      bg[y * W + x] = k < 3 ? RIFT_HOT : RIFT;
+      bg[y * PLATE_W + x] = k < 3 ? RIFT_HOT : RIFT;
       x += r.pick([-1, 1, 1]);
       y += r.pick([0, 0, 1, -1]);
     }
@@ -105,13 +106,14 @@ function riftCracks(bg: Uint32Array, r: Rng): void {
 function findWindows(bg: Uint32Array, window: Color): [number, number][] {
   const found: [number, number][] = [];
   for (let y = 1; y < GROUND; y++)
-    for (let x = 0; x < W; x++) if (bg[y * W + x] === window && bg[(y - 1) * W + x] !== window) found.push([x, y]);
+    for (let x = 0; x < PLATE_W; x++)
+      if (bg[y * PLATE_W + x] === window && bg[(y - 1) * PLATE_W + x] !== window) found.push([x, y]);
   return found;
 }
 
 let colors: SkyColors = skyColors(0);
 /** the art pixel picture as the last static step left it, kept for the detail pass that follows */
-const artPicture = new Uint32Array(N);
+const artPicture = new Uint32Array(PLATE_N);
 let windows: [number, number][] = [];
 
 export const day: SceneDef = {
@@ -125,24 +127,24 @@ export const day: SceneDef = {
     riftCracks(bg, r);
     artPicture.set(bg);
   },
-  detail(paint, r, k) {
+  detail(paint, stream, k) {
     const P = dayPalette(k);
     colors = skyColors(k);
-    const stalks = paintDayDetail(paint, r, k, colors, P, { picture: artPicture, windows });
+    const stalks = paintDayDetail(paint, stream, k, colors, P, { picture: artPicture, windows });
     setStalks(stalks, { foot: P.vine, stem: P.moss, tip: P.mossTip });
   },
-  ambient(t, k, arena) {
-    place();
-    const sun = sunAt(k);
-    glow(sun.x, sun.y, 64, colors.halo, 0.22 + k * 0.06);
-    glow(sun.x, sun.y, 22, colors.core, 0.3);
-    drawDriftingClouds(t, colors);
-    drawBirds(t);
-    drawButterflies(t);
-    if (arena) {
+  live(depth, t, k) {
+    if (depth === DEPTH.sky) {
+      const sun = sunAt(k);
+      glow(sun.x, sun.y, 64, colors.halo, 0.22 + k * 0.06);
+      glow(sun.x, sun.y, 22, colors.core, 0.3);
+      drawDriftingClouds(t, colors);
+      drawBirds(t);
+    } else if (depth === DEPTH.floor) {
       drawStalks(t);
       for (const [cx, cy] of CRACKS) glow(cx + 3, cy, 9, RIFT, 0.18 + Math.sin(t * 1.4 + cx) * 0.06);
     }
   },
+  ambient: drawButterflies,
   weather: drawSeedsAndMotes,
 };

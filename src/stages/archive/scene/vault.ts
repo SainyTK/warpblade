@@ -1,4 +1,5 @@
-import { GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { PlatePaint } from "../../../scene/platePaint";
 import { skyBandAt } from "../../../scene/terrain";
@@ -20,7 +21,7 @@ function caustic(x: number, y: number): number {
   const b = Math.sin(x * 0.11 - y * 0.31 + Math.sin(x * 0.07) * 1.7);
   const line = clamp(1 - Math.abs(a + b) * 2.4);
   const fade = clamp(1 - y / CAUSTIC.depth) ** 2;
-  return line ** 5 * fade * (0.35 + (0.65 * x) / W) * CAUSTIC.most;
+  return line ** 5 * fade * (0.35 + (0.65 * x) / PLATE_W) * CAUSTIC.most;
 }
 
 function windowAt(x: number, y: number): Color {
@@ -50,21 +51,19 @@ export function paintVault(paint: PlatePaint, k: number): void {
   for (let iy = 0; iy < GROUND * RES; iy++) {
     const y = (iy + 0.5) / RES;
     const ay = Math.floor(y);
-    for (let ix = 0; ix < W * RES; ix++) {
+    for (let ix = 0; ix < PLATE_W * RES; ix++) {
       const x = (ix + 0.5) / RES;
       const th = bayerAt(ix, iy);
       let c = skyBandAt(y, th, ARCHIVE_PALETTE);
-      const stone = wall[ay * W + Math.floor(x)];
+      const stone = wall[ay * PLATE_W + Math.floor(x)];
       if (stone) {
         const haze = (ay < FAR_WALL.balcony + 3 ? HAZE.upper : HAZE.lower) + flood;
         c = mix(stone, SCENE.haze, haze);
       }
       const glass = windowAt(x, y);
       if (glass) c = glass;
-      if (paint.bodies) {
-        const face = Math.hypot(x - CLOCK.x, y - CLOCK.y) <= CLOCK.r ? clockAt(x, y) : 0;
-        if (face) c = mix(face, SCENE.haze, HAZE.clock + flood);
-      }
+      const face = Math.hypot(x - CLOCK.x, y - CLOCK.y) <= CLOCK.r ? clockAt(x, y) : 0;
+      if (face) c = mix(face, SCENE.haze, HAZE.clock + flood);
       const cloud = inkCloud(x, y, k);
       if (cloud > th * 0.9) c = mix(c, SCENE.ink[1], cloud);
       const ripple = caustic(x, y) * (1 + k * 0.5);

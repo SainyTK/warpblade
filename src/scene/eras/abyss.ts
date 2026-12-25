@@ -1,3 +1,4 @@
+import { DEPTH } from "../../constants/depth";
 import { hex, mix } from "../../utils/color";
 import { drawAsh } from "./abyss/ash";
 import { drawChunks } from "./abyss/chunks";
@@ -64,11 +65,16 @@ export const abyss: SceneDef = {
   braziers: 0,
   mist: 0.7,
   detail: (paint, _r, k) => paintAbyss(paint, paletteAt(k), k),
-  ambient(t, k, arena) {
-    drawEclipseLight(t, k);
-    drawTearLight(t, k);
-    drawChunks(t);
-    drawVeinLight(t, k);
+  live(depth, t, k) {
+    if (depth === DEPTH.sky) {
+      drawEclipseLight(t, k);
+      drawTearLight(t, k);
+    } else if (depth === DEPTH.mid) {
+      drawChunks(t);
+      drawVeinLight(t, k);
+    }
+  },
+  ambient(t, _k, arena) {
     if (arena) drawVoidFlames(t);
   },
   weather: drawAsh,

@@ -1,4 +1,5 @@
-import { FH, FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { FH, GROUND, RES } from "../../../constants/stage";
 import type { PlatePaint } from "../../../scene/platePaint";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
@@ -11,7 +12,7 @@ const BAND = 6.5;
 const ICE_RAMP = G.ice.slice(1, 6);
 
 export const snowDepth = (x: number): number =>
-  2.6 + 1.1 * Math.sin((x / W) * TAU * 5) + 0.6 * Math.sin((x / W) * TAU * 13 + 1.7);
+  2.6 + 1.1 * Math.sin((x / PLATE_W) * TAU * 5) + 0.6 * Math.sin((x / PLATE_W) * TAU * 13 + 1.7);
 
 function floorAt(x: number, v: number, ix: number, iy: number): Color {
   const snow = snowDepth(x);
@@ -20,7 +21,7 @@ function floorAt(x: number, v: number, ix: number, iy: number): Color {
   if (v < snow) return G.snow[2];
   if (v < snow + 0.5) return G.snow[0];
   const depth = (v - snow) / (24 - snow);
-  const sway = Math.sin((x / W) * TAU * 6 + v * 0.2) * 0.6;
+  const sway = Math.sin((x / PLATE_W) * TAU * 6 + v * 0.2) * 0.6;
   const layer = (v - snow + sway) / BAND;
   const band = Math.floor(layer);
   const within = layer - band;
@@ -37,6 +38,6 @@ function floorAt(x: number, v: number, ix: number, iy: number): Color {
 export function paintFloor(paint: PlatePaint): void {
   for (let iy = GROUND * RES; iy < FH; iy++) {
     const v = (iy + 0.5) / RES - GROUND;
-    for (let ix = 0; ix < FW; ix++) paint.plate[iy * FW + ix] = floorAt((ix + 0.5) / RES, v, ix, iy);
+    for (let ix = 0; ix < PLATE_FW; ix++) paint.plate[iy * PLATE_FW + ix] = floorAt((ix + 0.5) / RES, v, ix, iy);
   }
 }

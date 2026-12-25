@@ -3,6 +3,8 @@ import { noise } from "../../../scene/eras/rain/noise";
 export const FALLS: readonly { x: number; w: number }[] = [
   { x: 124, w: 7 },
   { x: 306, w: 5 },
+  { x: 428, w: 8 },
+  { x: 532, w: 4 },
 ];
 
 export function fallAt(x: number, y: number): number {

@@ -1,4 +1,5 @@
-import { FW, GROUND, PLATFORMS, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { GROUND, PLATFORMS, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
@@ -37,7 +38,7 @@ export function paintTowerStone(paint: PlatePaint, P: ScenePalette, veil: number
   for (let iy = 0; iy < GROUND * RES; iy++) {
     const light = lightAt(iy);
     const course = Math.floor(iy / COURSE.height);
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (paint.layerAt(ix, iy) !== LAYER.tower) continue;
       const under = paint.get(ix, iy);
       if (lit.has(under)) continue;

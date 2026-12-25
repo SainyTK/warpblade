@@ -1,4 +1,5 @@
-import { FW, GROUND, RES } from "../../../constants/stage";
+import { DEPTH, type Depth, PLATE_FW } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { smoothNoise } from "../../../scene/eras/day/noise";
 import type { ScenePalette } from "../../../scene/eras/sceneDef";
@@ -96,22 +97,23 @@ function bridge(x: number, y: number): Color {
   return 0;
 }
 
-export function cavernAt(x: number, y: number, k: number, threshold: number, P: ScenePalette): Color {
+function nearCavernAt(x: number, y: number, k: number, threshold: number): Color {
   const ceiling = ceilingAt(x);
   if (y < ceiling) return rock(x, y, ceiling, threshold);
-  const near = hallsAt(NEAR_HALLS, x, y, true, threshold);
+  return hallsAt(NEAR_HALLS, x, y, true, threshold) || bridge(x, y) || fall(x, y, k, threshold);
+}
+
+function cavernAt(x: number, y: number, k: number, threshold: number, P: ScenePalette, upTo: Depth): Color {
+  const near = upTo >= DEPTH.mid ? nearCavernAt(x, y, k, threshold) : 0;
   if (near) return near;
-  const span = bridge(x, y);
-  if (span) return span;
-  const lava = fall(x, y, k, threshold);
-  if (lava) return lava;
   const sky = skyColor(y, threshold, P);
+  if (upTo < DEPTH.far) return sky;
   const far = hallsAt(FAR_HALLS, x, y, false, threshold);
   return far ? mix(far, sky, FAR_HAZE) : sky;
 }
 
 export function paintCavern(paint: PlatePaint, k: number, P: ScenePalette): void {
   for (let iy = 0; iy < GROUND * RES; iy++)
-    for (let ix = 0; ix < FW; ix++)
-      paint.plate[iy * FW + ix] = cavernAt((ix + 0.5) / RES, (iy + 0.5) / RES, k, bayerAt(ix, iy), P);
+    for (let ix = 0; ix < PLATE_FW; ix++)
+      paint.plate[iy * PLATE_FW + ix] = cavernAt((ix + 0.5) / RES, (iy + 0.5) / RES, k, bayerAt(ix, iy), P, paint.upTo);
 }

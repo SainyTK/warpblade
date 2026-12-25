@@ -1,4 +1,5 @@
-import { FH, FN, FW, GROUND, MOON, RES } from "../../../constants/stage";
+import { PLATE_FN, PLATE_FW } from "../../../constants/depth";
+import { FH, GROUND, MOON, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
@@ -42,12 +43,12 @@ function paintSun(sky: Uint32Array, k: number, C: SkyColors): void {
   const reach = r + SUN.bloom;
   const y1 = Math.min(GROUND * RES, Math.ceil((sy + reach) * RES));
   for (let iy = Math.max(0, Math.floor((sy - reach) * RES)); iy < y1; iy++)
-    for (let ix = Math.max(0, Math.floor((sx - reach) * RES)); ix < FW; ix++) {
+    for (let ix = Math.max(0, Math.floor((sx - reach) * RES)); ix < PLATE_FW; ix++) {
       const dx = (ix + 0.5) / RES - sx;
       const dy = (iy + 0.5) / RES - sy;
       const d = Math.hypot(dx, dy);
       if (d >= reach) continue;
-      const i = iy * FW + ix;
+      const i = iy * PLATE_FW + ix;
       const b = bayerAt(ix, iy);
       if (d <= r) {
         const edge = d + (b - 0.5) * 1.6;
@@ -81,7 +82,7 @@ const SUN_CLEARING = { x: 22, y: 26 };
 function paintClouds(sky: Uint32Array, r: Rng, k: number, C: SkyColors): void {
   const sun = sunAt(k);
   const put = (ix: number, iy: number, c: Color): void => {
-    if (ix >= 0 && iy >= 0 && ix < FW && iy < FH) sky[iy * FW + ix] = c;
+    if (ix >= 0 && iy >= 0 && ix < PLATE_FW && iy < FH) sky[iy * PLATE_FW + ix] = c;
   };
   for (const [x, y, w, h] of CLOUD_SPOTS) {
     if (Math.abs(x + w / 2 - sun.x) < w / 2 + SUN_CLEARING.x && Math.abs(y - sun.y) < SUN_CLEARING.y) continue;
@@ -90,12 +91,12 @@ function paintClouds(sky: Uint32Array, r: Rng, k: number, C: SkyColors): void {
 }
 
 /** the whole sky as it would look with nothing in front of it, one color per image pixel */
-export function paintSkyPicture(r: Rng, k: number, C: SkyColors, P: ScenePalette, bodies: boolean): Uint32Array {
-  const sky = new Uint32Array(FN);
+export function paintSkyPicture(r: Rng, k: number, C: SkyColors, P: ScenePalette): Uint32Array {
+  const sky = new Uint32Array(PLATE_FN);
   for (let iy = 0; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) sky[iy * FW + ix] = skyBandAt((iy + 0.5) / RES, bayerAt(ix, iy), P);
+    for (let ix = 0; ix < PLATE_FW; ix++) sky[iy * PLATE_FW + ix] = skyBandAt((iy + 0.5) / RES, bayerAt(ix, iy), P);
   paintMountains(sky, C);
-  if (bodies) paintSun(sky, k, C);
+  paintSun(sky, k, C);
   paintClouds(sky, r, k, C);
   return sky;
 }

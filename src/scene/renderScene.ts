@@ -1,6 +1,6 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
 import { drawDrillOver, drawDrillOverEffects } from "../drill";
-import { beginFrame, composite, setCameraX, setShake, setViewX } from "../engine/frame";
+import { clearLight, composite, setCameraX, setShake, setViewX } from "../engine/frame";
 import { type CrystalView, crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/build/chests";
@@ -13,7 +13,6 @@ import { fxRng, game, hero, lights, particles } from "../game/state";
 import { boxHit } from "../game/world";
 import { settings } from "../store/settings";
 import type { Effect } from "../types/effect";
-import { adventureBackdrop } from "./adventureBackdrop";
 import { drawAdventureTerrain } from "./adventureTerrain";
 import { beginHeroLayer, drawFoeLayer, endHeroLayer } from "./calmLayer";
 import { drawEnemies, drawHeroLayer, drawPickups } from "./drawActors";
@@ -26,9 +25,10 @@ import { drawNumbers } from "./drawNumbers";
 import { drawReels } from "./drawReels";
 import { drawShadows } from "./drawShadows";
 import { drawShards } from "./drawShards";
+import { drawForeground, drawWorld } from "./drawWorld";
 import { drawXpOrbs } from "./drawXpOrbs";
 import { paletteAt } from "./eras/sceneDef";
-import { scene, sceneBackground } from "./scenery";
+import { scene } from "./scenery";
 
 const SHAKE_FULL = 0.25;
 const FLASH_STRENGTH = 70;
@@ -47,8 +47,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   const cameraX = arena ? 0 : stageX;
   setViewX(cameraX);
   const palette = paletteAt(def, k);
-  const background = sceneBackground();
-  beginFrame(arena ? background : adventureBackdrop(background, cameraX, palette));
+  clearLight();
+  drawWorld(cameraX, game.t);
   drawAmbientLight();
   setCameraX(cameraX);
   if (!arena) {
@@ -95,6 +95,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   setCameraX(0);
   drawWeather();
   drawMist();
+  drawForeground(cameraX);
   setCameraX(cameraX);
   if (!arena) drawBossArenaFront();
   drawDrillOverEffects();

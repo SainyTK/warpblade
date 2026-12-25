@@ -1,4 +1,5 @@
-import { GROUND, W } from "../../../constants/stage";
+import { PLATE_W } from "../../../constants/depth";
+import { GROUND } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import { Rng } from "../../../utils/rng";
 import { SCENE } from "./palette";
@@ -21,12 +22,12 @@ function canvas(art: Uint32Array): Put {
   return (x, y, c) => {
     const ax = Math.round(x);
     const ay = Math.round(y);
-    if (ax >= 0 && ax < W && ay >= 0 && ay < GROUND) art[ay * W + ax] = c;
+    if (ax >= 0 && ax < PLATE_W && ay >= 0 && ay < GROUND) art[ay * PLATE_W + ax] = c;
   };
 }
 
 function balcony(put: Put, y: number): void {
-  for (let x = 0; x < W; x++) {
+  for (let x = 0; x < PLATE_W; x++) {
     put(x, y - 1, S[3]);
     put(x, y, S[2]);
     put(x, y + 1, S[1]);
@@ -46,8 +47,8 @@ function tier(
   arch: number,
   shift: number,
 ): void {
-  for (let x0 = -shift; x0 < W; x0 += bay)
-    paintBay({ width: W, put }, r, { x0, x1: x0 + bay - 3, top, bottom, shelf, arch });
+  for (let x0 = -shift; x0 < PLATE_W; x0 += bay)
+    paintBay({ width: PLATE_W, put }, r, { x0, x1: x0 + bay - 3, top, bottom, shelf, arch });
 }
 
 function column(put: Put, x: number, top: number): void {
@@ -76,15 +77,15 @@ function archBetween(put: Put, x0: number, x1: number, spring: number): void {
 
 function dome(put: Put): void {
   for (let i = 0; i < DOME.ribs; i++) {
-    const foot = (i / (DOME.ribs - 1)) * W;
+    const foot = (i / (DOME.ribs - 1)) * PLATE_W;
     for (let y = 0; y < COLONNADE.top; y++) {
       const v = y / COLONNADE.top;
-      const x = W / 2 + (foot - W / 2) * Math.sqrt(v) + (i - 3) * 2;
+      const x = PLATE_W / 2 + (foot - PLATE_W / 2) * Math.sqrt(v) + (i - 3) * 2;
       put(x, y, S[2]);
       put(x + 1, y, S[3]);
     }
   }
-  for (let x = 0; x < W; x++) {
+  for (let x = 0; x < PLATE_W; x++) {
     put(x, COLONNADE.top - 2, S[3]);
     put(x, COLONNADE.top - 1, S[1]);
   }
@@ -94,7 +95,7 @@ function rotunda(put: Put, r: Rng): void {
   dome(put);
   const { every, width, top, spring } = COLONNADE;
   tier(put, r, 104, GROUND, 23, 11, 4, 4);
-  for (let x = -4; x < W; x += every) {
+  for (let x = -4; x < PLATE_W; x += every) {
     column(put, x, top);
     archBetween(put, x + width, x + every, spring);
   }
@@ -102,7 +103,7 @@ function rotunda(put: Put, r: Rng): void {
 }
 
 function paint(hall: Hall): Uint32Array {
-  const art = new Uint32Array(W * GROUND);
+  const art = new Uint32Array(PLATE_W * GROUND);
   const put = canvas(art);
   const r = new Rng(FAR_WALL.seed + hall.length);
   if (hall === "reading") {

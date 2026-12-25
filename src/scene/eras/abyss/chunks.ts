@@ -1,5 +1,6 @@
+import { DEPTH } from "../../../constants/depth";
 import { GROUND, RES } from "../../../constants/stage";
-import { glow, place } from "../../../engine/frame";
+import { glow } from "../../../engine/frame";
 import { blit } from "../../../engine/sprite";
 import type { SpriteBox, SpriteImage } from "../../../types/sprite";
 import { mix } from "../../../utils/color";
@@ -8,6 +9,7 @@ import type { Rng } from "../../../utils/rng";
 import { LAYER } from "../../plate";
 import type { PlatePaint } from "../../platePaint";
 import { ridgeTopAt } from "../../terrain";
+import { placeAt, scrollOf } from "../../world";
 import { CHUNK } from "./colors";
 import { cloud } from "./noise";
 import { TOWERS } from "./towers";
@@ -154,8 +156,8 @@ export function liftChunks(p: PlatePaint, sky: PlatePaint, r: Rng, k: number): v
 export function drawChunks(t: number): void {
   for (const c of chunks) {
     const dy = -c.lift + Math.sin(t * 0.7 + c.phase) * 1.5;
-    blit(c.image, c.x, c.y + dy, false);
-    place();
+    blit(c.image, c.x - scrollOf(DEPTH.mid), c.y + dy, false);
+    placeAt(DEPTH.mid);
     glow(c.cx, c.bottom + dy + 3, 10, CHUNK.glow, 0.12 + 0.05 * Math.sin(t * 1.3 + c.phase));
   }
 }

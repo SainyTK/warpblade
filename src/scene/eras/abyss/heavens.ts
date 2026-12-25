@@ -1,4 +1,5 @@
-import { FW, GROUND, RES, W } from "../../../constants/stage";
+import { PLATE_FW, PLATE_W } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import { mix } from "../../../utils/color";
 import { clamp, smooth } from "../../../utils/math";
@@ -27,7 +28,7 @@ const STARS = { fine: 46, clearOfSun: 34 };
 /** static: the sky's bands on every row above the floor, as the plate's own sky has them */
 export function paintSkyBands(p: PlatePaint, P: ScenePalette): void {
   for (let iy = 0, i = 0; iy < SKY_ROWS; iy++) {
-    for (let ix = 0; ix < FW; ix++, i++) {
+    for (let ix = 0; ix < PLATE_FW; ix++, i++) {
       p.plate[i] = skyBandAt((iy + 0.5) / RES, bayerAt(ix, iy), P);
     }
   }
@@ -38,9 +39,9 @@ export function paintNebula(p: PlatePaint): void {
   // the clouds are soft, so one sample every few image pixels is enough; only their banding is on the image grid
   for (let iy = 0; iy < SKY_ROWS; iy += SAMPLE) {
     const y = iy / RES;
-    for (let ix = 0; ix < FW; ix += SAMPLE) {
+    for (let ix = 0; ix < PLATE_FW; ix += SAMPLE) {
       const x = ix / RES;
-      const edge = clamp(Math.min(ix, FW - 1 - ix) / EDGE.side) * clamp(iy / EDGE.top);
+      const edge = clamp(Math.min(ix, PLATE_FW - 1 - ix) / EDGE.side) * clamp(iy / EDGE.top);
       if (edge <= 0) {
         continue;
       }
@@ -65,7 +66,7 @@ export function paintNebula(p: PlatePaint): void {
 /** static: a few cold stars a single image pixel wide, none near the sun */
 export function paintStars(p: PlatePaint, r: Rng, P: ScenePalette): void {
   for (let i = 0; i < STARS.fine; i++) {
-    const x = r.range(2, W - 2);
+    const x = r.range(2, PLATE_W - 2);
     const y = r.range(2, 104);
     const bright = r.range(0.25, 1) * (1 - y / 140);
     if (Math.hypot(x - SUN_AT.x, y - SUN_AT.y) < STARS.clearOfSun) {

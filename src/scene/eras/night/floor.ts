@@ -1,4 +1,5 @@
-import { BRAZIERS, FW, GROUND, PLATFORMS, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { BRAZIERS, GROUND, PLATFORMS, RES } from "../../../constants/stage";
 import { cb, cg, cr } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { LAYER, type Layer } from "../../plate";
@@ -26,7 +27,7 @@ const isGreen = (c: number): boolean => cg(c) > cr(c) + 12 && cg(c) > cb(c) + 4;
 /** a broken bright line along the top of the floor and of each slab, and a blue wash under the floor's lip */
 function paintLips(paint: PlatePaint): void {
   const top = GROUND * RES;
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     const worn = valueNoise(ix / 9, 3.5);
     paint.blend(ix, top, FLOOR_LIP_LIGHT, LIP.edge * (0.45 + 0.55 * worn), STONE);
     for (let d = 1; d < LIP.depth; d++) paint.blend(ix, top + d, FLOOR_WASH, LIP.wash * (1 - d / LIP.depth), STONE);
@@ -80,7 +81,7 @@ function blade(paint: PlatePaint, ix: number, base: number, tall: number, lean: 
 /** fine grass in tufts along the floor, and a few short blades on the slabs */
 function paintGrass(paint: PlatePaint): void {
   const floor = GROUND * RES;
-  for (let ix = 0; ix < FW; ix++) {
+  for (let ix = 0; ix < PLATE_FW; ix++) {
     const tuft = valueNoise(ix / 22, 8.2);
     if (grain(ix, 71) > BLADES.share * (0.3 + 1.4 * tuft)) continue;
     const tall = Math.round(BLADES.low + grain(ix, 13) * (BLADES.high - BLADES.low) * (0.35 + 0.65 * tuft));
@@ -108,7 +109,7 @@ function paintVines(paint: PlatePaint): void {
   }
   const floor = GROUND * RES;
   for (let iy = floor - 4 * RES; iy < floor; iy++)
-    for (let ix = 0; ix < FW; ix++)
+    for (let ix = 0; ix < PLATE_FW; ix++)
       if (isGreen(paint.get(ix, iy)) && !isGreen(paint.get(ix + 1, iy)) && !isGreen(paint.get(ix, iy - 1)))
         paint.blend(ix, iy, VINE_LIGHT, 0.45);
 }

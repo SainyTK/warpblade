@@ -1,4 +1,5 @@
-import { RES, W } from "../../../constants/stage";
+import { PLATE_W } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import type { Rng } from "../../../utils/rng";
 import type { PlatePaint } from "../../platePaint";
 import { ridgeTopAt } from "../../terrain";
@@ -11,7 +12,7 @@ import { TENDRIL } from "./colors";
 const THORN_EVERY = 9;
 
 function tendril(p: PlatePaint, r: Rng, k: number): void {
-  const bx = r.range(10, W - 10);
+  const bx = r.range(10, PLATE_W - 10);
   const top = (r.range(78, 98) - k * 12) * RES;
   const base = (ridgeTopAt(Math.round(bx)) + 2) * RES;
   const phase = r.range(0, 6);

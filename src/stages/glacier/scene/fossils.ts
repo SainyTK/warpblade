@@ -52,9 +52,12 @@ function beast(x: number, y: number): FossilPart {
   return FOSSIL.none;
 }
 
+const SECOND_BEAST = { mirror: 652, rise: 6 } as const;
+const creature = (x: number, y: number): FossilPart =>
+  x < 336 ? leviathan(x, y) || beast(x, y) : leviathan(SECOND_BEAST.mirror - x, y + SECOND_BEAST.rise);
+
 const solid = (x: number, y: number): boolean => {
-  const part = leviathan(x, y) || beast(x, y);
-  return part === FOSSIL.body;
+  return creature(x, y) === FOSSIL.body;
 };
 
 export function fossilAt(x: number, y: number): FossilPart {

@@ -1,4 +1,5 @@
-import { FW, GROUND, RES } from "../../../constants/stage";
+import { DEPTH, type Depth, PLATE_FW } from "../../../constants/depth";
+import { GROUND, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { ScenePalette } from "../../../scene/eras/sceneDef";
 import type { PlatePaint } from "../../../scene/platePaint";
@@ -24,12 +25,26 @@ const TRUNKS: readonly Trunk[] = [
   { x: 56, w: 26, haze: 0.38 },
   { x: 186, w: 30, haze: 0.34 },
   { x: 312, w: 22, haze: 0.4 },
+  { x: 346, w: 13, haze: 0.64 },
+  { x: 402, w: 17, haze: 0.6 },
+  { x: 468, w: 10, haze: 0.66 },
+  { x: 536, w: 15, haze: 0.62 },
+  { x: 606, w: 12, haze: 0.64 },
+  { x: 372, w: 28, haze: 0.36 },
+  { x: 452, w: 22, haze: 0.4 },
+  { x: 510, w: 32, haze: 0.33 },
+  { x: 580, w: 24, haze: 0.38 },
 ];
+const FAR_TRUNK = 0.5;
 
 const SHAFTS: readonly (readonly [number, number, number])[] = [
   [118, 9, 0.14],
   [204, 14, 0.18],
   [262, 7, 0.12],
+  [350, 12, 0.16],
+  [446, 8, 0.12],
+  [540, 15, 0.18],
+  [632, 9, 0.14],
 ];
 
 export const FAR_GLOWS: readonly (readonly [number, number, number])[] = [
@@ -41,6 +56,12 @@ export const FAR_GLOWS: readonly (readonly [number, number, number])[] = [
   [314, 82, 1],
   [146, 70, 0],
   [28, 64, 1],
+  [366, 78, 0],
+  [378, 98, 1],
+  [448, 66, 1],
+  [506, 90, 0],
+  [518, 60, 1],
+  [576, 84, 0],
 ];
 
 const FLOOR = GROUND * RES;
@@ -61,10 +82,11 @@ function shaftLight(x: number, y: number): number {
   return k;
 }
 
-function trunkAt(x: number, y: number, threshold: number, P: ScenePalette, T: SceneTones): Color | 0 {
+function trunkAt(x: number, y: number, threshold: number, P: ScenePalette, T: SceneTones, upTo: Depth): Color | 0 {
   const horizon = P.sky[P.sky.length - 1];
   for (let i = TRUNKS.length - 1; i >= 0; i--) {
     const t = TRUNKS[i];
+    if (upTo < (t.haze > FAR_TRUNK ? DEPTH.far : DEPTH.mid)) continue;
     const half = trunkHalf(t, y);
     const u = x - trunkCenter(t, y);
     if (Math.abs(u) > half) continue;
@@ -103,7 +125,7 @@ function canopyAt(x: number, y: number, T: SceneTones): Color | 0 {
 }
 
 function strands(paint: PlatePaint, T: SceneTones): void {
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 92; i++) {
     const x = 3 + i * 7 + grain(i, 3) * 5;
     const top = canopyEdge(x);
     const len = 6 + grain(i, 9) * 48;
@@ -141,21 +163,22 @@ function farGlows(paint: PlatePaint, T: SceneTones): void {
 
 export function paintBackdrop(paint: PlatePaint, P: ScenePalette, T: SceneTones): void {
   for (let iy = 0; iy < FLOOR; iy++)
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const x = (ix + 0.5) / RES;
       const y = (iy + 0.5) / RES;
       const threshold = bayerAt(ix, iy);
       let c = paint.get(ix, iy);
-      const trunk = trunkAt(x, y, threshold, P, T);
+      const trunk = trunkAt(x, y, threshold, P, T, paint.upTo);
       if (trunk) c = trunk;
       const shaft = shaftLight(x, y);
       if (shaft > 0) c = mix(c, T.shaft, clamp(shaft + (threshold - 0.5) * 0.04));
-      const canopy = canopyAt(x, y, T);
+      const canopy = paint.upTo >= DEPTH.mid ? canopyAt(x, y, T) : 0;
       if (canopy) c = canopy;
       paint.put(ix, iy, c);
     }
+  if (paint.upTo < DEPTH.mid) return;
   strands(paint, T);
   farGlows(paint, T);
   for (let iy = FLOOR - 2 * RES; iy < FLOOR; iy++)
-    for (let ix = 0; ix < FW; ix++) paint.blend(ix, iy, BLIGHT.rot[0], 0.25);
+    for (let ix = 0; ix < PLATE_FW; ix++) paint.blend(ix, iy, BLIGHT.rot[0], 0.25);
 }

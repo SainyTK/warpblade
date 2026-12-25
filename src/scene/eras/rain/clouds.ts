@@ -1,4 +1,5 @@
-import { FW, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { mix } from "../../../utils/color";
@@ -76,7 +77,7 @@ export function paintClouds(paint: PlatePaint, k: number): void {
   const ramps: Color[][] = BANKS.map((_, b) => CLOUD_LIGHT[b].map((c, i) => mix(c, CLOUD_DARK[b][i], k)));
   for (let iy = 0; iy < CLOUD_FLOOR * RES; iy++) {
     const y = (iy + 0.5) / RES;
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (!paint.on(ix, iy, SKY_LAYERS)) continue;
       const x = (ix + 0.5) / RES;
       const th = bayerAt(ix, iy);
@@ -92,7 +93,7 @@ export function paintClouds(paint: PlatePaint, k: number): void {
         const seam = (step - whole - 0.5) * SEAM + 0.5;
         let c = ramp[Math.min(ramp.length - 1, seam > th ? whole + 1 : whole)];
         const sun = clamp(1 - Math.hypot(x - SUN.x, (y - SUN.y) * 1.3) / SUN.r) * (1 - k);
-        if (sun > 0 && paint.bodies) c = mix(c, RC.sunHaze, sun * sun * SUN_HAZE);
+        if (sun > 0) c = mix(c, RC.sunHaze, sun * sun * SUN_HAZE);
         paint.put(ix, iy, c);
         break;
       }

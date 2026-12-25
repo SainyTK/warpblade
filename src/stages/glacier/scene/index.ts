@@ -1,13 +1,11 @@
-import { viewX } from "../../../engine/frame";
+import { DEPTH } from "../../../constants/depth";
 import type { SceneDef } from "../../../scene/eras/sceneDef";
 import { paintCave } from "./cave";
 import { paintFloor } from "./floor";
 import { drawCaveLight } from "./light";
 import { glacierPalette } from "./palette";
 import { drawSnow } from "./snow";
-import { buildStrata, drawStrata } from "./strata";
-
-let plate: Uint32Array | null = null;
+import { paintIcicleFront, paintStrata } from "./strata";
 
 export const glacierScene: SceneDef = {
   palette: glacierPalette,
@@ -18,13 +16,12 @@ export const glacierScene: SceneDef = {
   detail(paint, _r, k) {
     const P = glacierPalette(k);
     paintCave(paint, k, P);
-    paintFloor(paint);
-    if (paint.bodies) plate = paint.plate;
-    buildStrata(P);
+    if (paint.upTo >= DEPTH.floor) paintFloor(paint);
   },
-  ambient(t, k, arena) {
-    if (!arena && plate) drawStrata(viewX(), plate);
-    drawCaveLight(t, k);
+  near(sheet, k) {
+    paintStrata(sheet, glacierPalette(k));
   },
+  front: paintIcicleFront,
+  live: drawCaveLight,
   weather: drawSnow,
 };

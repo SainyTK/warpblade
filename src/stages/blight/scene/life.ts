@@ -14,7 +14,8 @@ const SPORE_SPAN = 360;
 
 const wrapIn = (v: number, span: number): number => ((v % span) + span) % span;
 
-function hangingRoots(t: number, T: SceneTones): void {
+export function drawHangingRoots(t: number, T: SceneTones): void {
+  place();
   const shift = viewX() * ROOT_PARALLAX;
   for (let i = 0; i < HANGING; i++) {
     const x = wrapIn(i * (ROOT_SPAN / HANGING) + grain(i, 41) * 20 - shift, ROOT_SPAN) - 40;
@@ -42,15 +43,13 @@ function hangingRoots(t: number, T: SceneTones): void {
   }
 }
 
-export function drawBlightAmbient(t: number, k: number, T: SceneTones): void {
-  place();
+export function drawFarGlows(t: number, k: number, T: SceneTones): void {
   for (const [x, y, kind] of FAR_GLOWS) {
     const c = kind ? T.glowB : T.glowA;
     glow(x, y, 9, c, 0.18 + Math.sin(t * 1.3 + x) * 0.06);
   }
   if (k > 0.75)
     glow(W / 2, 10, 70, BLIGHT.flesh[3], (0.1 + Math.max(0, Math.sin(t * 3.2)) ** 3 * 0.1) * (k - 0.75) * 4);
-  hangingRoots(t, T);
 }
 
 export function drawBlightWeather(t: number, T: SceneTones): void {

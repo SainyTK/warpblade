@@ -56,7 +56,7 @@ export function putImage(ix: number, iy: number, c: Color, a = 1): void {
   color[iy * FW + ix] = c;
 }
 /** c over the pixel at buffer index i by k, from 0 to 256, in whole numbers */
-function blendAt(i: number, c: Color, k: number): void {
+export function blendAt(i: number, c: Color, k: number): void {
   const under = color[i];
   const r = (under >> 16) & 255;
   const g = (under >> 8) & 255;
@@ -386,24 +386,8 @@ export function sparkle(x: number, y: number, arm: number, c: Color, tip: Color,
   glow(x, y, arm * 2 + 3, c, k);
 }
 
-/** start a frame from the background, an image the size of the frame, shifted by the shake */
-export function beginFrame(background: Uint32Array): void {
-  const [sx, sy] = shakeOffset();
-  if (sx === 0 && sy === 0) color.set(background);
-  else {
-    const dx = sx * RES;
-    const lead = Math.max(0, dx);
-    const from = Math.max(0, -dx);
-    const span = FW - Math.abs(dx);
-    for (let iy = 0; iy < FH; iy++) {
-      const row = clamp(iy - sy * RES, 0, FH - 1) * FW;
-      const first = iy * FW;
-      color.set(background.subarray(row + from, row + from + span), first + lead);
-      // the strip the shake uncovers repeats the picture's edge
-      if (dx > 0) color.fill(background[row], first, first + lead);
-      else if (dx < 0) color.fill(background[row + FW - 1], first + span, first + FW);
-    }
-  }
+/** start a frame in the dark; the scene then paints every pixel of the color buffer */
+export function clearLight(): void {
   if (litRows.bottom >= 0) {
     const from = litRows.top * W;
     const to = (litRows.bottom + 1) * W;

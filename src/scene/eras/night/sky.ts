@@ -1,4 +1,5 @@
-import { FH, FW, MOON, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, MOON, RES } from "../../../constants/stage";
 import { bayerAt } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { mix, WHITE } from "../../../utils/color";
@@ -37,7 +38,7 @@ function bandAt(ix: number, iy: number): number {
 /** the open sky again, without the art pixel stars and halo, with the milky band's glow */
 function paintBase(paint: PlatePaint, P: ScenePalette): void {
   for (let iy = 0; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (!paint.on(ix, iy, SKY)) continue;
       paint.put(ix, iy, skyBandAt((iy + 0.5) / RES, bayerAt(ix, iy), P));
       const band = bandAt(ix, iy);
@@ -47,7 +48,7 @@ function paintBase(paint: PlatePaint, P: ScenePalette): void {
 
 /** a random place in the sky that suits a star, or undefined when the try lands on the moon, a tower or the low haze */
 function starPlace(paint: PlatePaint, r: Rng, crowd: number): [number, number] | undefined {
-  const ix = r.int(1, FW - 2);
+  const ix = r.int(1, PLATE_FW - 2);
   const iy = r.int(1, HORIZON);
   const keep = (1 - iy / HORIZON) * (1 - crowd + crowd * bandAt(ix, iy) * 2.2);
   if (r.next() > keep) return undefined;

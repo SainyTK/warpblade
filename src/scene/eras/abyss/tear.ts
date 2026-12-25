@@ -1,5 +1,5 @@
 import { RES } from "../../../constants/stage";
-import { glowLine, place } from "../../../engine/frame";
+import { glowLine } from "../../../engine/frame";
 import { clamp } from "../../../utils/math";
 import type { Rng } from "../../../utils/rng";
 import type { PlatePaint } from "../../platePaint";
@@ -119,7 +119,6 @@ export function paintTear(p: PlatePaint, path: TearPath, r: Rng, k: number): voi
 
 /** each frame: the rift glows, and now and then swells a soft red */
 export function drawTearLight(t: number, k: number, path: TearPath): void {
-  place();
   // two slow waves multiplied: a soft swell every several seconds, never a strobe
   const surge = Math.max(0, Math.sin(t * 0.55) * Math.sin(t * 1.7 + 1)) ** 3;
   const lit = 0.16 + 0.05 * Math.sin(t * 2.1) + surge * (0.22 + k * 0.08);

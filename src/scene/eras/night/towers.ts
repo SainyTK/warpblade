@@ -1,4 +1,5 @@
-import { FH, FW, RES } from "../../../constants/stage";
+import { PLATE_FW } from "../../../constants/depth";
+import { FH, RES } from "../../../constants/stage";
 import { scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import type { Rng } from "../../../utils/rng";
@@ -44,7 +45,7 @@ function toRightEdge(paint: PlatePaint, ix: number, iy: number): number {
 /** moonlight on the right of each tower and along its top, shadow on its left, and the ridge's lit crest */
 function paintMoonlight(paint: PlatePaint): void {
   for (let iy = 0; iy < FH; iy++)
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       const layer = paint.layerAt(ix, iy);
       if (layer === LAYER.ridge) {
         const above = paint.layerAt(ix, iy - 1);
@@ -74,7 +75,7 @@ function paintMasonry(paint: PlatePaint): void {
   for (let iy = 0; iy < FH; iy++) {
     const course = Math.floor(iy / COURSE.tall);
     const shift = course % 2 ? COURSE.wide / 2 : 0;
-    for (let ix = 0; ix < FW; ix++) {
+    for (let ix = 0; ix < PLATE_FW; ix++) {
       if (!paint.on(ix, iy, TOWER)) continue;
       const block = Math.floor((ix + shift) / COURSE.wide);
       const kept = valueNoise(ix / 36 + 3, iy / 36 + 11) > COURSE.worn;
@@ -88,7 +89,7 @@ function paintMasonry(paint: PlatePaint): void {
 /** thin cracks wandering down the stone */
 function paintCracks(paint: PlatePaint, r: Rng): void {
   for (let i = 0; i < CRACKS.count; i++) {
-    let ix = r.int(0, FW - 1);
+    let ix = r.int(0, PLATE_FW - 1);
     let iy = r.int(90, FH - 80);
     const steps = r.int(CRACKS.steps[0], CRACKS.steps[1]);
     const lean = r.chance(0.5) ? 1 : -1;
@@ -112,7 +113,7 @@ function paintOpenings(paint: PlatePaint, r: Rng): void {
   const w = OPENING_SHAPE[0].length;
   const h = OPENING_SHAPE.length;
   for (let made = 0, tries = 0; made < OPENINGS.count && tries < OPENINGS.tries; tries++) {
-    const x0 = r.int(0, FW - w);
+    const x0 = r.int(0, PLATE_FW - w);
     const y0 = r.int(100, FH - 110);
     if (!fits(paint, x0, y0, w, h)) continue;
     made++;
@@ -130,7 +131,7 @@ function paintOpenings(paint: PlatePaint, r: Rng): void {
 function litWindows(paint: PlatePaint, P: ScenePalette): [number, number][] {
   const lit: [number, number][] = [];
   for (let iy = RES; iy < FH; iy += RES)
-    for (let ix = 0; ix < FW; ix += RES)
+    for (let ix = 0; ix < PLATE_FW; ix += RES)
       if (paint.get(ix, iy) === P.windowLit && paint.get(ix, iy - RES) !== P.windowLit) lit.push([ix, iy]);
   return lit;
 }
