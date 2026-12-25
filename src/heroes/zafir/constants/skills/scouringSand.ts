@@ -3,25 +3,25 @@ import { evolvedRow } from "../../../../utils/skillRows";
 import { drillLevels, drillValues, type Numbers } from "./drillLevels";
 
 const NATIVE: readonly Numbers[] = [
-  { grit: 0.1, gritMost: 4 },
-  { grit: 0.15 },
+  { grit: 0.3, gritMost: 4 },
+  { grit: 0.4 },
   { gritHalt: 0.5 },
   { gritTaken: 0.25 },
   { cyclone: 2, gritMost: 6 },
-  { grit: 0.25 },
+  { grit: 0.5 },
   { fuse: 1.5 },
   { grit: 1, fuse: 6 },
 ];
 
 const LEVELS = drillLevels(NATIVE, [
-  { text: "The sand ring grinds grit into foes, 0.1 a second each." },
-  { text: "Grit 0.1 to 0.15." },
+  { text: "The sand ring grinds grit into foes, 0.3 a second each." },
+  { text: "Grit 0.3 to 0.4." },
   { text: "New: a foe full of grit stands held for 0.5 s." },
   { text: "New: the ring cuts gritted foes 25% harder." },
   { text: "New: the twin turn grinds in two grit; up to 6 grit.", drill: { third: 2 } },
-  { text: "Grit 0.15 to 0.25." },
+  { text: "Grit 0.4 to 0.5." },
   { text: "New: a foe full of grit fuses to glass and shatters, 1.5 a grit." },
-  { text: "Grit 0.25 to 1; shatter 1.5 to 6 a grit." },
+  { text: "Grit 0.5 to 1; shatter 1.5 to 6 a grit." },
 ]);
 
 export const SCOURING_SAND: SkillDef = {

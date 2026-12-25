@@ -7,15 +7,15 @@ import { evolvedRow, levelRows } from "../../../../utils/skillRows";
 const LEVELS = levelRows([
   {
     text: "Sword blows lodge crystal splinters that bleed the foe.",
-    values: { per: 0.05, max: 3, life: 3, finisher: 1, crit: 1 },
+    values: { per: 0.15, max: 3, life: 3, finisher: 1, crit: 1 },
   },
   { text: "A foe holds 3 to 5 splinters.", values: { max: 5 } },
-  { text: "Splinters bleed twice as fast.", values: { per: 0.1 } },
+  { text: "Splinters bleed harder.", values: { per: 0.25 } },
   { text: "New: the last hit of the chain lodges 3 at once.", values: { finisher: 3 } },
   { text: "New: a foe full of splinters passes them to foes beside it.", values: { spread: 1 } },
   { text: "New: a crit lodges 2; a foe holds 8.", values: { crit: 2, max: 8 } },
   { text: "New: a foe that dies fires its splinters at foes near it.", values: { burst: 0.5 } },
-  { text: "Splinters bleed harder and last 5 s.", values: { per: 0.22, life: 5 } },
+  { text: "Splinters bleed harder and last 5 s.", values: { per: 0.4, life: 5 } },
 ]);
 
 export const CRYSTAL_SPLINTERS: SkillDef = {

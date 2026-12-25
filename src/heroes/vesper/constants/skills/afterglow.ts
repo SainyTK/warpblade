@@ -14,13 +14,13 @@ const NATIVE: readonly NativeStep[] = [
 ];
 
 const LEVELS = drillLevels(NATIVE, [
-  { text: "A dash lays afterglow on foes it passes: 0.08 AD each 0.5 s, up to 3.", drill: { damage: 0.08, max: 3 } },
+  { text: "A dash lays afterglow on foes it passes: 0.16 AD each 0.5 s, up to 3.", drill: { damage: 0.16, max: 3 } },
   { text: "New: a warp arrival lays 2 on foes within 40 px.", drill: { warp: 2 } },
-  { text: "Afterglow 0.13 AD; up to 4.", drill: { damage: 0.13, max: 4 } },
+  { text: "Afterglow 0.2 AD; up to 4.", drill: { damage: 0.2, max: 4 } },
   { text: "New: a glowing foe that falls bursts for 0.8 AD within 36 px.", drill: { burst: 0.8 } },
-  { text: "Afterglow 0.2 AD.", drill: { damage: 0.2 } },
+  { text: "Afterglow 0.26 AD.", drill: { damage: 0.26 } },
   { text: "New: spell hits lay afterglow too.", drill: { spells: 1 } },
-  { text: "Afterglow 0.3 AD; up to 6; burst 1.6 AD.", drill: { damage: 0.3, max: 6, burst: 1.6 } },
+  { text: "Afterglow 0.34 AD; up to 6; burst 1.6 AD.", drill: { damage: 0.34, max: 6, burst: 1.6 } },
   { text: "Afterglow 0.5 AD; burst 3 AD.", drill: { damage: 0.5, burst: 3 } },
 ]);
 

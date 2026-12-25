@@ -6,14 +6,14 @@ import { SKILL } from "./ids";
  *  stored cut grows each second; `linger` s the stain keeps ticking after a release; `stagger` s each tick staggers;
  *  `keep` share of each cut left stored after a release */
 const LEVELS = levelRows([
-  { text: "Foes holding stored cuts take 5% of them each second.", values: { share: 0.05 } },
+  { text: "Foes holding stored cuts take 12% of them each second.", values: { share: 0.12 } },
   { text: "New: a release takes +20% from the stain.", values: { consume: 0.2 } },
-  { text: "Stain 5% to 9% a second.", values: { share: 0.09 } },
+  { text: "Stain 12% to 16% a second.", values: { share: 0.16 } },
   { text: "New: stored cuts grow 5% each second they wait.", values: { grow: 0.05 } },
-  { text: "Stain 9% to 14% a second.", values: { share: 0.14 } },
+  { text: "Stain 16% to 20% a second.", values: { share: 0.2 } },
   { text: "New: the stain keeps ticking 2 s after the release.", values: { linger: 2 } },
   { text: "New: each tick staggers the foe.", values: { stagger: 0.12 } },
-  { text: "Stain 14% to 30% a second; cuts grow 10%.", values: { share: 0.3, grow: 0.1 } },
+  { text: "Stain 20% to 30% a second; cuts grow 10%.", values: { share: 0.3, grow: 0.1 } },
 ]);
 
 export const INK_STAIN: SkillDef = {
