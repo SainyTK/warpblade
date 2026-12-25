@@ -91,7 +91,7 @@ function land(y: number): void {
   if (run?.def.lands) {
     cutRun();
   }
-  if (!hero.run && hero.state !== "hurt") {
+  if (!hero.run && hero.state !== "hurt" && hero.state !== "dead") {
     Object.assign(hero, { state: hard ? "land" : "idle", st: 0 });
   }
   kit().landedOnFloor?.();
