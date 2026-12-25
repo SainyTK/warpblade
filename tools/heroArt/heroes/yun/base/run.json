@@ -1,0 +1,50 @@
+{
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 20 degrees, the jian held reversed along his right forearm, sleeves and robe streaming back",
+  "poses": [
+    [
+      "run1",
+      "right foot contact far ahead, left leg stretched behind"
+    ],
+    [
+      "run2",
+      "right leg loaded and bent under the body, body lowest"
+    ],
+    [
+      "run3",
+      "right leg passing under, left knee swinging forward"
+    ],
+    [
+      "run4",
+      "right leg pushing off behind, left knee high in front, body highest, airborne"
+    ],
+    [
+      "run5",
+      "left foot contact far ahead, right leg stretched behind"
+    ],
+    [
+      "run6",
+      "left leg loaded and bent, body lowest"
+    ],
+    [
+      "run7",
+      "left leg passing, right knee swinging forward"
+    ],
+    [
+      "run8",
+      "left leg pushing off, right knee high in front, airborne"
+    ]
+  ],
+  "refs": [
+    "yun/base/key"
+  ],
+  "grounded": [
+    "run1",
+    "run2",
+    "run3",
+    "run4",
+    "run5",
+    "run6",
+    "run7",
+    "run8"
+  ]
+}

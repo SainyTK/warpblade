@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "dancer's stance on one toe, gold blade raised high, black blade low, skirts flowing"
+    ],
+    [
+      "windup",
+      "wind-up turning away, both blades drawn back, the eclipse ring behind her"
+    ],
+    [
+      "blow",
+      "wide twin slash, both blades swept forward together, skirts flaring"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, both blades held low, the split dress and the eclipse ring at her back clearly shown"
+    ],
+    [
+      "throw",
+      "a twirling pirouette with both blades held out wide like a spinning wheel"
+    ],
+    [
+      "air",
+      "leaping in a split jump in the air, blades spread wide"
+    ],
+    [
+      "low",
+      "a low kneeling bow, blades crossed behind her"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, both blades held crossed in front of her chest, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "vesper/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

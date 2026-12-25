@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "feral stance, crouched forward, the jagged blood-red greatsword held low in one hand, eyes glowing"
+    ],
+    [
+      "windup",
+      "wind-up, the greatsword hoisted back, roaring"
+    ],
+    [
+      "blow",
+      "wild diagonal swing finished low, body fully twisted"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the greatsword on her shoulder, the wolf fur mantle clearly shown"
+    ],
+    [
+      "throw",
+      "roaring with head thrown back, arms spread, the greatsword in one hand"
+    ],
+    [
+      "air",
+      "leaping high with the greatsword overhead in both hands"
+    ],
+    [
+      "low",
+      "crouched on all fours like a wolf, the greatsword dragged beside her"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the greatsword planted point down, both hands on the hilt, grinning, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "brynn/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

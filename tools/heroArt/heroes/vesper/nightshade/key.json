@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "low assassin stance, crouched, both poison blades held reversed"
+    ],
+    [
+      "windup",
+      "wind-up for a lunge, both blades drawn back, cloak gathered"
+    ],
+    [
+      "blow",
+      "a lunging double stab, both blades thrust forward, cloak flaring"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the hood up, both blades low, the back of the hooded cloak clearly shown"
+    ],
+    [
+      "throw",
+      "throwing a dark dagger forward, throwing arm extended, the other blade held back"
+    ],
+    [
+      "air",
+      "dropping from above, both blades pointed down, cloak spread like wings"
+    ],
+    [
+      "low",
+      "crouched very low in the shadows, cloak wrapped around her, eyes visible"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, both blades held reversed at her sides, cloak hanging, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "vesper/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

@@ -6,6 +6,7 @@ from draw import draw
 from models import load_design, load_sheet
 from pack import pack
 from prompts import prompt_for
+from scaffold import new_sheet
 from services import accept, drafts
 
 
@@ -18,6 +19,12 @@ def main() -> None:
     draw_cmd.add_argument("form")
     draw_cmd.add_argument("sheets", nargs="+")
     draw_cmd.add_argument("--times", type=int, default=1, help="drafts of each sheet")
+
+    new_cmd = commands.add_parser("new", help="write a new sheet file to fill in")
+    new_cmd.add_argument("hero")
+    new_cmd.add_argument("form")
+    new_cmd.add_argument("sheet")
+    new_cmd.add_argument("frames", nargs="*", help="the 8 frame names in reading order")
 
     prompt_cmd = commands.add_parser("prompt", help="print the prompt of a sheet")
     prompt_cmd.add_argument("hero")
@@ -46,6 +53,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "draw":
         draw(args.hero, args.form, args.sheets, args.times)
+    if args.command == "new":
+        print(new_sheet(args.hero, args.form, args.sheet, args.frames))
     if args.command == "prompt":
         print(prompt_for(load_design(args.hero, args.form), load_sheet(args.hero, args.form, args.sheet)))
     if args.command == "drafts":

@@ -1,0 +1,12 @@
+{
+  "poses": [
+    [
+      "bust",
+      "Show the Siege Gunner costume clearly on the shoulders and chest, with the class weapon held up near the face, a determined look."
+    ]
+  ],
+  "refs": [
+    "calder/siege/key",
+    "ref/calder-portrait.png"
+  ]
+}
