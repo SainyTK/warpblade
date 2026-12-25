@@ -8,6 +8,7 @@ import type { MoonlitFoe } from "../stages/moonlit/foes/ids";
 import type { PrologueFoe } from "../stages/prologue/foes/ids";
 import type { SkywayFoe } from "../stages/skyway/foes/ids";
 import type { VeilFoe } from "../stages/veil/foes/ids";
+import type { Duel } from "./duel";
 import type { HitWeight } from "./hit";
 /** night foes, the bosses, and the foes of each era: day, rain, twilight and abyss */
 export type EnemyType =
@@ -95,9 +96,6 @@ export interface Enemy {
   air: boolean;
   airTime: number;
   seed: number;
-  /** the last sword swing of each hero that hit it, by place in a co-op room (0 in solo play), so one swing hits once
-   *  and two heroes swinging at once do not undo each other */
-  swings: number[];
   /** which side of the hero a wisp circles to */
   side: number;
   /** scales its damage with the wave */
@@ -133,8 +131,9 @@ export interface Enemy {
   pinned: number;
   /** blinded for this long: it neither turns nor starts a wind-up at a hero (game/enemies/awareness.ts) */
   blind: number;
-  reel: number;
-  reelLock: number;
+  duel: Duel;
+  /** falls in a blow or two and never answers back */
+  fodder: boolean;
   /** free scratch values for a foe's own behavior: a target, a timer, a charge count */
   ax: number;
   ay: number;
