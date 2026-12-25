@@ -11,8 +11,9 @@ import { fitPixelImage } from "./fitPixelImage";
 import { foePortrait } from "./foePortrait";
 import { lockIcon } from "./lockIcon";
 import { shakeNode } from "./shakeNode";
+import { showStagePicture } from "./stagePicture";
 
-const PORTRAIT = { width: 190, height: 150, most: 3 } as const;
+const BOSS = { width: 230, height: 170, most: 2 } as const;
 
 export interface StagePage {
   root: HTMLElement;
@@ -28,31 +29,43 @@ function bestText(best: StageBest | null): string {
 }
 
 function fact(label: string, value: string): HTMLElement {
-  const row = el("div", "stage-info-row");
+  const row = el("div", "stage-fact");
   row.append(el("dt", "", label), el("dd", "", value));
   return row;
+}
+
+function stageArt(id: StageId): HTMLElement {
+  const { boss } = STAGES[id];
+  const art = el("div", "stage-art");
+  const picture = el("img", "stage-picture");
+  picture.alt = "";
+  showStagePicture(picture, id);
+  const foe = el("img", "stage-boss");
+  foe.src = foePortrait(boss);
+  foe.alt = ENEMIES[boss].name;
+  fitPixelImage(foe, BOSS.width, BOSS.height, BOSS.most);
+  art.append(picture, foe);
+  return art;
 }
 
 export function stagePage(id: StageId): StagePage {
   const stage = STAGES[id];
   const root = el("div", "stage-page");
-  const portrait = el("img", "stage-portrait");
-  portrait.src = foePortrait(stage.boss);
-  portrait.alt = ENEMIES[stage.boss].name;
-  fitPixelImage(portrait, PORTRAIT.width, PORTRAIT.height, PORTRAIT.most);
-  const facts = el("dl", "stage-info");
+  const info = el("div", "stage-info");
+  const facts = el("dl", "stage-facts-list");
   facts.append(fact("Boss", ENEMIES[stage.boss].name), fact("Mini boss", stage.mini.name));
   facts.append(fact("Best", bestText(stageBest(id))));
   const hyperBest = stageBest(id, true);
   if (hyperBest) facts.append(fact("Hyper best", bestText(hyperBest)));
   const twist = el("p", "stage-twist");
   twist.append(el("b", "", stage.twist.name), ` ${stage.twist.text}`);
-  root.append(portrait, el("span", "stage-name", stage.name), el("span", "stage-blurb", stage.mapBlurb), facts, twist);
-  const lock = el("span", "stage-lock");
+  info.append(el("strong", "hero-name", stage.name), el("span", "hero-title", stage.mapBlurb), facts, twist);
+  root.append(stageArt(id), info);
+  const lock = el("span", "hero-lock");
   if (!isStageOpen(id)) {
     root.dataset.locked = "";
     lock.append(lockIcon(), stageLockText(id));
-    root.append(lock);
+    info.append(lock);
   }
   return { root, deny: () => shakeNode(lock) };
 }

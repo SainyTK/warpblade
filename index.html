@@ -24,55 +24,58 @@
     <main class="stage" id="stage">
       <canvas id="game" width="320" height="180" tabindex="0" aria-label="Warpblade game. Open the menu with Escape or P, or the pause button, to see the controls."></canvas>
       <canvas class="danger-glow" id="dangerGlow" aria-hidden="true" hidden></canvas>
-      <div class="hud">
-        <div class="bars" id="bars">
-          <div class="bar hp" id="hpBar"><span>HP</span><div class="lane"><div class="track"><div class="fill" id="hpFill"></div></div><b id="hpRate" hidden></b></div></div>
-          <div class="bar mp" id="mpBar"><span>MP</span><div class="lane"><div class="track"><div class="fill" id="mpFill"></div></div></div></div>
-          <div class="bar st" id="stBar"><span>DASH</span><div class="track"><div class="fill" id="stFill"></div></div></div>
-          <div class="bar kit" id="kitBar" hidden><span id="kitLabel"></span><div class="track"><div class="fill" id="kitFill"></div></div><b id="kitText"></b></div>
-          <div class="bar fl" id="flowBar"><span>FLOW</span><div class="track"><div class="fill" id="flowFill"></div></div><b id="flowMult">x1.0</b></div>
-          <div class="bar xp"><span id="level">LV 1</span><div class="track"><div class="fill" id="xpFill"></div></div></div>
-          <div class="tray">
-            <div class="chain-row"><span class="label">COMBO</span><span class="pips" id="chain"></span></div>
-            <div class="build-box">
-              <div class="build-strip" id="buildStrip" aria-label="Relics and charms"></div>
-              <div class="build-strip build-reserve" id="buildReserve" aria-hidden="true"></div>
+      <div class="hud" id="hud">
+        <div class="hud-left">
+          <div class="hero-plate" id="heroPlate" role="group" aria-label="Hero">
+            <div class="hero-frame">
+              <img id="heroFace" alt="" width="32" height="32" />
+              <b id="level" aria-label="Level"></b>
             </div>
+            <div class="vitals">
+              <div class="vital hp" id="hpBar"><i class="trail" id="hpTrail"></i><i class="fill" id="hpFill"></i><b id="hpText"></b></div>
+              <div class="vital mp" id="mpBar"><i class="fill" id="mpFill"></i></div>
+              <div class="dash-pips" id="dashPips"></div>
+            </div>
+            <div class="flow" id="flow" data-tier="0"><small>FLOW</small><b id="flowMult"></b></div>
+            <div class="xp"><i class="fill" id="xpFill"></i></div>
           </div>
+          <div class="build-strip" id="buildStrip" aria-label="Skills held" hidden></div>
           <div class="chest-notice" id="chestNotice" role="status"></div>
         </div>
-        <div class="right">
+        <div class="hud-top" id="hudTop">
+          <div class="crystal-watch" id="crystalWatch" role="group" aria-label="Warp crystal" hidden>
+            <b id="crystalClock"></b>
+            <div class="crystal-row">
+              <svg class="gem" viewBox="0 0 7 9" width="14" height="18" aria-hidden="true">
+                <path class="edge" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
+                <path class="core" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
+                <path class="shade" d="M4 2h1v1h1v3h-1v1h-1z" />
+                <path class="glint" d="M2 3h1v2h-1z" />
+              </svg>
+              <div class="gem-bar" id="crystalMeter" role="meter" aria-label="Warp crystal HP" aria-valuemin="0" aria-valuemax="100"><div class="gem-lane"><i class="trail" id="crystalTrail"></i><i class="fill" id="crystalFill"></i></div></div>
+            </div>
+            <div class="surge" id="surge" hidden><small>SURGE</small><div class="surge-lane"><i class="fill" id="surgeFill"></i></div><kbd aria-label="Down"><svg viewBox="0 0 5 5" aria-hidden="true"><path d="M2 0h1v2h2v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h2z" /></svg></kbd></div>
+          </div>
+          <div class="boss" id="boss" hidden>
+            <div class="boss-head"><span id="bossName"></span><span class="boss-enrage" id="bossEnrage"></span></div>
+            <div class="boss-lane"><i class="trail" id="bossTrail"></i><i class="fill" id="bossFill"></i><div class="marks" id="bossMarks"></div></div>
+            <div class="poise" id="bossPoise" hidden><i class="fill" id="bossPoiseFill"></i></div>
+          </div>
+          <p class="hint-line" id="hintLine" role="status" hidden></p>
+        </div>
+        <div class="hud-right">
+          <span class="tally coin-count" id="coinCount"><span id="coinText">0</span></span>
+          <span class="tally" id="score"><img id="killIcon" class="kill-icon" alt="Foes defeated" width="16" height="16" /><span id="downCount">0</span></span>
+          <span class="tally" id="wave" hidden></span>
+        </div>
+        <div class="skill-bar" id="skillBar" role="group" aria-label="Skills">
+          <span class="skill-name" id="skillName" aria-live="polite"></span>
           <div class="elements" id="hudTabs">
-            <span class="el warp" id="warpTab">WARP</span>
+            <span class="el slot warp" id="warpTab"></span>
             <span class="ability-tabs" id="abilityTabs"></span>
           </div>
-          <div class="tab-reserve" aria-hidden="true">
-            <span class="el warp">WARP</span>
-            <span class="ability-tabs" id="abilityReserve"></span>
-          </div>
-          <div class="score" id="wave">STAGE 0%</div>
-          <div class="score coin-count" id="coinCount"></div>
-          <div class="score" id="score"><span id="downCount">0 DOWN</span></div>
-          <div class="ult"><span id="ultName"></span><span class="pips" id="ultPips"></span></div>
+          <div class="slot ult" id="ultSlot"><span class="pips" id="ultPips"></span></div>
         </div>
-      </div>
-      <div class="crystal-watch" id="crystalWatch" role="group" aria-label="Crystal" hidden>
-        <b id="crystalClock"></b>
-        <span class="crystal-name">CRYSTAL</span>
-        <svg class="gem" viewBox="0 0 7 9" width="14" height="18" aria-hidden="true">
-          <path class="edge" d="M3 0h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z" />
-          <path class="core" d="M3 1h1v1h1v1h1v3h-1v1h-1v1h-1v-1h-1v-1h-1v-3h1v-1h1z" />
-          <path class="shade" d="M4 2h1v1h1v3h-1v1h-1z" />
-          <path class="glint" d="M2 3h1v2h-1z" />
-        </svg>
-        <div class="track" id="crystalMeter" role="meter" aria-label="Crystal HP" aria-valuemin="0" aria-valuemax="100">
-          <div class="fill" id="crystalFill"></div>
-        </div>
-      </div>
-      <div class="boss" id="boss" hidden>
-        <span class="boss-head"><span id="bossName"></span><span class="boss-enrage" id="bossEnrage"></span></span>
-        <div class="track"><div class="fill" id="bossFill"></div><div class="marks" id="bossMarks"></div></div>
-        <div class="poise" id="bossPoise" hidden><div class="fill" id="bossPoiseFill"></div></div>
       </div>
       <div class="boss-card" id="bossCard" aria-live="polite">
         <small id="bossCardLabel"></small>

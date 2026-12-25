@@ -40,7 +40,12 @@ export function buildController(root: HTMLElement): TouchController {
     el.style.setProperty("--d", String(spec.size));
     const face = new PixelCanvas(spec.size);
     el.append(face.el);
-    return { spec, el, face };
+    const art = document.createElement("img");
+    art.className = "touch-art";
+    art.alt = "";
+    art.hidden = true;
+    el.append(art);
+    return { spec, el, face, art };
   });
   return { root, stickZone, buttonZone, stick, knob, buttons };
 }

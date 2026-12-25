@@ -47,10 +47,6 @@ body {
 .stage {
   position: fixed;
 }
-/* the stage is the size container of the crystal watch, so the watch's track keeps its share of the stage */
-.stage {
-  container-type: inline-size;
-}
 .backdrop,
 #game {
   display: block;
@@ -71,691 +67,6 @@ body {
   display: none;
 }
 
-/* the HUD's sizes, shared by the HUD and the crystal watch: these, and the layouts below that make it smaller, set them */
-.stage {
-  --hud-text: 12px;
-  --hud-note: 11px;
-  --hud-track: 8px;
-  --hud-pip: 6px;
-  --hud-label: calc(var(--hud-text) * 3.75);
-  --hud-figure: 30px;
-  --hud-tab-pad: 1px 7px;
-}
-.hud {
-  position: absolute;
-  inset: 10px 12px auto 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  pointer-events: none;
-  font-family: var(--ui);
-  text-shadow:
-    1px 0 0 var(--night),
-    -1px 0 0 var(--night),
-    0 1px 0 var(--night),
-    0 -1px 0 var(--night);
-}
-/* the bars keep to their column: no bar's own content may push its track past the column's right edge, where the
-   right column's tabs begin */
-.bars {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 5px;
-  min-width: 0;
-  width: min(40%, 220px);
-}
-.bar {
-  display: grid;
-  grid-template-columns: var(--hud-label) 1fr;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--hud-text);
-  letter-spacing: 0.08em;
-}
-.bar .track {
-  height: var(--hud-track);
-  background: var(--hud-bg);
-  border: 1px solid var(--line);
-  position: relative;
-}
-.bar .fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 100%;
-  transition: width 120ms linear;
-}
-.bar .lane {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-.bar .lane .track {
-  flex: 0 1 calc(var(--span, 1) * 100%);
-  min-width: 0;
-  transition: flex-basis 300ms ease-out;
-}
-.bar .lane b {
-  flex: none;
-  font-weight: 400;
-}
-.bar .lane b.drain {
-  color: var(--rust);
-}
-.bar .lane b.regen {
-  color: var(--heal);
-}
-.bar.grew .track {
-  animation: bar-grew 600ms ease-out;
-}
-@keyframes bar-grew {
-  0% {
-    border-color: var(--text);
-    box-shadow: 0 0 8px var(--text);
-  }
-}
-.bar.hp span {
-  color: var(--hp);
-}
-.bar.hp .fill {
-  background: var(--hp);
-  box-shadow: 0 0 6px var(--hp);
-}
-.bar.mp span {
-  color: var(--crystal);
-}
-.bar.mp .fill {
-  background: var(--crystal);
-  box-shadow: 0 0 6px var(--crystal);
-}
-.bar.st span {
-  color: var(--heal);
-}
-.bar.st .fill {
-  background: var(--stamina);
-  box-shadow: 0 0 6px var(--stamina);
-}
-/* a notch at every dash's share of the bar, set as --dash-share by the HUD */
-.bar.st .track::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to right,
-    transparent 0 calc(var(--dash-share, 50%) - 1px),
-    var(--night) calc(var(--dash-share, 50%) - 1px) var(--dash-share, 50%)
-  );
-}
-/* a dash the bar could not pay for: the empty track blinks red */
-/* a bar too empty for what was pressed blinks its border */
-.bar.empty .track {
-  animation: bar-empty 120ms steps(1) infinite;
-}
-@keyframes bar-empty {
-  50% {
-    border-color: var(--hp);
-  }
-}
-/* a hero's own meter (HeroMeter): the fill and label in the meter's own colour (--meter), notches between its cells
-   (--cell), a glow while lit, and a short figure after the bar */
-.bar.kit {
-  grid-template-columns: var(--hud-label) 1fr auto;
-}
-.bar.kit span,
-.bar.kit b {
-  color: var(--meter);
-}
-.bar.kit b {
-  font-weight: 400;
-  text-align: right;
-}
-.bar.kit .fill {
-  background: var(--meter);
-  box-shadow: 0 0 6px var(--meter);
-}
-.bar.kit.cells .track::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to right,
-    transparent 0 calc(var(--cell) - 1px),
-    var(--night) calc(var(--cell) - 1px) var(--cell)
-  );
-}
-.bar.kit.lit .fill {
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 10px var(--meter);
-}
-/* Flow: gold stacks with the damage multiplier after the bar; the bar glows when full */
-.bar.fl {
-  grid-template-columns: var(--hud-label) 1fr var(--hud-figure);
-}
-.bar.fl span,
-.bar.fl b {
-  color: var(--gold);
-}
-.bar.fl b {
-  font-weight: 400;
-  text-align: right;
-}
-.bar.fl.idle b {
-  color: var(--muted);
-}
-.bar.fl .fill {
-  background: var(--gold);
-  box-shadow: 0 0 6px var(--gold);
-}
-.bar.fl.full .fill {
-  background: var(--gold-glint);
-  box-shadow: 0 0 10px var(--gold);
-}
-/* the skills and charms held: small slots under the bars */
-.build-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-top: 2px;
-}
-.build-strip .build-row {
-  gap: 2px;
-}
-.build-strip .build-slot {
-  width: 18px;
-  height: 18px;
-  border-width: 1px;
-  box-shadow: none;
-}
-.build-strip .build-slot img {
-  width: 16px;
-  height: 16px;
-}
-.build-strip .build-slot b {
-  right: -3px;
-  bottom: -3px;
-  min-width: 8px;
-  padding: 0 1px;
-  font-size: 7px;
-  line-height: 8px;
-  text-shadow: none;
-}
-.build-strip .build-mastery {
-  right: -3px;
-  bottom: -3px;
-  padding: 1px;
-}
-.build-strip .build-mastery .level-pips {
-  --pip: 2px;
-}
-/* the chain row and the strip: two rows of the bars column, or one line in the compact HUD */
-.tray {
-  display: contents;
-}
-/* the strip lies over an unseen one with every slot a run can fill, so the HUD keeps the room of a full build and a
-   pick never moves it */
-.build-box {
-  display: grid;
-  min-width: 0;
-}
-.build-box > .build-strip {
-  grid-area: 1 / 1;
-}
-.build-reserve {
-  visibility: hidden;
-}
-.bar.xp span {
-  color: var(--brass);
-  white-space: nowrap;
-}
-.bar.xp .track {
-  height: 4px;
-}
-.bar.xp .fill {
-  background: var(--brass);
-}
-.chain-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--hud-note);
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-.chain-row .label {
-  flex: none;
-  width: var(--hud-label);
-}
-.pips {
-  display: inline-flex;
-  gap: 3px;
-}
-.pips i {
-  width: var(--hud-pip);
-  height: var(--hud-pip);
-  border: 1px solid var(--line);
-  background: var(--hud-bg);
-}
-.pips i.on {
-  background: var(--crystal);
-  border-color: var(--crystal);
-  box-shadow: 0 0 4px var(--crystal);
-}
-.ult {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--hud-note);
-  letter-spacing: 0.06em;
-  color: var(--mist);
-}
-.ult {
-  position: relative;
-}
-/* the ultimate recharges for longer than anything else: the row dims with a bar filling under it */
-.ult.wait {
-  color: var(--muted);
-}
-.ult.wait::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  height: 2px;
-  width: calc(var(--charged, 0) * 100%);
-  background: var(--pink);
-}
-.ult.ready {
-  animation: el-ready 360ms steps(1) both;
-}
-.ult.deny {
-  animation: el-deny 240ms steps(1) both;
-}
-.ult .pips i.on {
-  background: var(--pink);
-  border-color: var(--pink);
-  box-shadow: 0 0 4px var(--pink);
-}
-.crystal-watch {
-  position: absolute;
-  left: 50%;
-  top: 46px;
-  transform: translate(calc(-50% + var(--watch-x, 0px)), var(--watch-y, 0px));
-  width: max-content;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 3px;
-  align-items: center;
-  font-family: var(--display);
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  color: var(--crystal);
-  text-shadow:
-    1px 0 0 var(--night),
-    -1px 0 0 var(--night),
-    0 1px 0 var(--night),
-    0 -1px 0 var(--night);
-  pointer-events: none;
-}
-.crystal-watch[hidden] {
-  display: none;
-}
-.crystal-watch b {
-  grid-area: 1 / 3;
-  justify-self: center;
-  font-weight: 400;
-}
-body[data-hud="outside"] .crystal-watch {
-  top: 6px;
-}
-.crystal-watch .crystal-name {
-  grid-area: 2 / 1;
-  margin-right: 2px;
-  font-family: var(--ui);
-  font-size: var(--hud-note);
-}
-.crystal-watch .gem {
-  grid-area: 2 / 2;
-  shape-rendering: crispEdges;
-}
-.crystal-watch .gem .edge {
-  fill: var(--line);
-}
-.crystal-watch .gem .core {
-  fill: var(--crystal);
-}
-.crystal-watch .gem .shade {
-  fill: var(--crystal-shade);
-}
-.crystal-watch .gem .glint {
-  fill: var(--text);
-}
-.crystal-watch .track {
-  grid-area: 2 / 3;
-  width: min(24cqi, 150px);
-  height: 6px;
-  background: var(--hud-bg);
-  border: 1px solid var(--line);
-  position: relative;
-}
-.crystal-watch .fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--crystal);
-  box-shadow: 0 0 6px var(--crystal);
-}
-.crystal-watch.low .fill {
-  background: var(--danger);
-  box-shadow: 0 0 6px var(--danger);
-  animation: crystal-low 600ms steps(2) infinite;
-}
-.crystal-watch.low .gem .core {
-  fill: var(--hp);
-}
-.crystal-watch.low .gem .shade {
-  fill: var(--danger);
-}
-.crystal-watch.low .gem {
-  animation: crystal-low 600ms steps(2) infinite;
-}
-.crystal-watch.struck .track {
-  border-color: var(--text);
-}
-.crystal-watch.struck .gem .edge {
-  fill: var(--text);
-}
-@keyframes crystal-low {
-  50% {
-    opacity: 0.45;
-  }
-}
-.boss {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  width: min(60%, 420px);
-  display: grid;
-  gap: 3px;
-  font-family: var(--ui);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-align: center;
-  color: var(--volt);
-  pointer-events: none;
-}
-.boss .track {
-  height: 6px;
-  background: var(--hud-bg);
-  border: 1px solid var(--line);
-  position: relative;
-}
-.boss .fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--volt);
-  box-shadow: 0 0 6px var(--volt);
-  transition: background 300ms;
-}
-.boss .marks {
-  position: absolute;
-  inset: 0;
-}
-.boss .marks i {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--text);
-  box-shadow: 0 0 4px var(--volt);
-}
-.boss.enraged {
-  color: var(--rust);
-}
-.boss.enraged .fill {
-  background: var(--rust);
-  box-shadow: 0 0 8px var(--rust);
-}
-.boss.enraged .marks i {
-  opacity: 0.35;
-}
-.boss.shielded .fill {
-  background: var(--text);
-  animation: boss-shield 200ms steps(2) infinite;
-}
-.boss-head {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-.boss-enrage {
-  color: var(--hp);
-}
-.boss.frenzied .fill {
-  background: var(--hp);
-  box-shadow: 0 0 8px var(--hp);
-}
-.boss .poise {
-  justify-self: center;
-  width: 60%;
-  height: 3px;
-  background: var(--hud-bg);
-  border: 1px solid var(--line);
-  position: relative;
-}
-.boss .poise .fill {
-  background: var(--gold);
-  box-shadow: none;
-  transition: none;
-}
-.boss .poise.reeling {
-  border-color: var(--reel);
-  box-shadow: 0 0 6px var(--reel);
-}
-.boss .poise.reeling .fill {
-  background: var(--reel);
-  box-shadow: inset 0 1px 0 var(--reel-glint);
-}
-.boss .poise.broken .fill {
-  background: var(--text);
-  animation: boss-shield 200ms steps(2) infinite;
-}
-@keyframes boss-shield {
-  50% {
-    opacity: 0.45;
-  }
-}
-.boss-card {
-  position: absolute;
-  inset: 14% 0 auto 0;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(1.35);
-  transition:
-    opacity 300ms,
-    transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.boss-card.show {
-  opacity: 1;
-  transform: none;
-}
-.boss-card::before,
-.boss-card::after {
-  content: "";
-  width: min(56%, 380px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--volt), transparent);
-}
-.boss-card small {
-  font-family: var(--ui);
-  font-size: clamp(10px, 1.8vw, 13px);
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.boss-card b {
-  font-family: var(--display);
-  font-size: clamp(22px, 6vw, 46px);
-  font-weight: normal;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-  text-shadow:
-    0 0 16px rgba(180, 168, 255, 0.7),
-    0 3px 0 #000;
-}
-.boss-card span {
-  font-family: var(--ui);
-  font-size: clamp(11px, 2.2vw, 16px);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--mist);
-}
-.boss-card[data-tone="art"]::before,
-.boss-card[data-tone="art"]::after {
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.boss-card[data-tone="art"] b {
-  color: var(--gold);
-  text-shadow:
-    0 0 18px rgba(255, 216, 106, 0.7),
-    0 3px 0 #000;
-}
-/* the right column takes the room the bars leave and no more, so its tabs wrap onto a second row rather than run
-   over the bars */
-.right {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
-  flex: 1;
-  min-width: 0;
-  max-width: calc(50% - 32px);
-}
-/* the tabs lie over an unseen row of every tab the hero can learn, so the HUD keeps their room before a pick shows them */
-.elements,
-.tab-reserve {
-  grid-area: 1 / 1;
-  align-self: start;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.tab-reserve {
-  visibility: hidden;
-}
-/* over the stage the HUD's place never depends on its height, so it keeps no room and lays out as it always has */
-body[data-hud="inside"] .tab-reserve,
-body[data-hud="inside"] .build-reserve {
-  display: none;
-}
-.el {
-  font-size: var(--hud-text);
-  padding: var(--hud-tab-pad);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  background: var(--hud-bg);
-  letter-spacing: 0.06em;
-}
-/* an evolved spell: a gold top edge, selected or not; the tab text is unchanged */
-.el.evolved,
-.el.on.evolved {
-  border-top-color: var(--gold);
-}
-/* a hero's tab group adds its tabs to the one row of tabs, so they wrap together and a lone tab never takes a row */
-.ability-tabs {
-  display: contents;
-}
-.ability-tabs[hidden] {
-  display: none;
-}
-/* a tab keeps to one line, so a longer label (a selected tab with its cost) never doubles the row's height */
-.ability-tabs .el {
-  white-space: nowrap;
-}
-/* every hero's ability tabs; each one's colour comes in as --tint */
-.el.on.ability {
-  color: var(--tint);
-  border-color: var(--tint);
-}
-/* Spell and warp cooldowns: a recharging tab dims and a pixel bar along its bottom fills as it recharges (--charged, 0 to 1).
-   The tab blinks when it is ready again, and jolts when a press is refused while it recharges. */
-.el {
-  position: relative;
-  --tint: var(--mist);
-}
-/* the warp is lit whenever it is ready; it and each spell tab stay hidden until a pick teaches them */
-.el.warp {
-  --tint: var(--crystal);
-  margin-right: 6px;
-  color: var(--crystal);
-  border-color: var(--crystal);
-}
-.el.warp.wait {
-  color: var(--muted);
-  border-color: var(--line);
-}
-.el.wait {
-  color: var(--line);
-}
-.el.on.wait {
-  color: var(--muted);
-}
-/* an ability or the warp the hero cannot pay for right now: struck through in red */
-.el.poor {
-  text-decoration: line-through var(--hp) 1px;
-  opacity: 0.5;
-}
-.el.wait::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: calc(var(--charged, 0) * 100%);
-  background: var(--tint);
-}
-.el.ready {
-  animation: el-ready 360ms steps(1) both;
-}
-.el.deny {
-  animation: el-deny 240ms steps(1) both;
-}
-@keyframes el-ready {
-  0%,
-  50% {
-    color: var(--text);
-    border-color: var(--tint);
-  }
-}
-@keyframes el-deny {
-  0% {
-    transform: translateX(2px);
-    border-color: var(--hp);
-  }
-  33% {
-    transform: translateX(-2px);
-    border-color: var(--hp);
-  }
-  66% {
-    transform: translateX(1px);
-  }
-}
-.score {
-  white-space: pre;
-  font-size: var(--hud-text);
-  color: var(--mist);
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-/* Coins: a 6 by 6 pixel coin at twice its size beside every amount. */
 .coin-icon {
   width: 12px;
   height: 12px;
@@ -773,286 +84,6 @@ body[data-hud="inside"] .build-reserve {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.score.coin-count {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--brass);
-}
-.banner {
-  position: absolute;
-  top: max(38%, var(--below-hud, 0px));
-  left: 50%;
-  translate: -50% 0;
-  box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100% - var(--art) * 16);
-  padding: calc(var(--art) * 2) calc(var(--art) * 6);
-  border-block: var(--art) solid color-mix(in srgb, var(--crystal) 60%, transparent);
-  background: color-mix(in srgb, var(--night) 80%, transparent);
-  text-align: center;
-  text-wrap: balance;
-  font-family: var(--display);
-  font-size: var(--banner-font, clamp(16px, 4vw, 30px));
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(180, 168, 255, 0.6);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 250ms;
-}
-.banner.show {
-  opacity: 1;
-}
-/* The hit counter: the hero's hits in a row at the right edge of the stage, popping on each hit, warmer at each tier. */
-.hit-count {
-  position: absolute;
-  right: calc(var(--art) * 8);
-  top: 40%;
-  display: flex;
-  align-items: baseline;
-  gap: calc(var(--art) * 2);
-  font-family: var(--display);
-  color: var(--crystal);
-  text-shadow:
-    1px 0 0 var(--night),
-    -1px 0 0 var(--night),
-    0 1px 0 var(--night),
-    0 -1px 0 var(--night),
-    0 0 10px currentColor;
-  pointer-events: none;
-  opacity: 0;
-  transform-origin: right center;
-  transition: opacity 300ms;
-}
-/* with the touch controller up, the thumb buttons own the right side, so the counter sits under the pause button */
-.touch-play .hit-count {
-  right: auto;
-  left: 50%;
-  top: 16%;
-  translate: -50% 0;
-  transform-origin: center;
-}
-.hit-count.show {
-  opacity: 1;
-  transition: none;
-}
-.hit-count b {
-  font-weight: 400;
-  font-size: clamp(18px, calc(var(--art) * 14), 64px);
-  line-height: 1;
-}
-.hit-count span {
-  font-size: clamp(9px, calc(var(--art) * 5), 22px);
-  letter-spacing: 0.08em;
-}
-.hit-count[data-tier="1"] {
-  color: var(--gold);
-}
-.hit-count[data-tier="2"] {
-  color: var(--ember);
-}
-.hit-count[data-tier="3"] {
-  color: var(--pink);
-}
-.hit-count.pop {
-  animation: hit-pop 160ms ease-out;
-}
-@keyframes hit-pop {
-  from {
-    scale: 1.35;
-  }
-  to {
-    scale: 1;
-  }
-}
-.pause {
-  position: fixed;
-  z-index: 5;
-  top: max(8px, env(safe-area-inset-top, 0px));
-  left: 50%;
-  translate: -50% 0;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  padding: 0;
-  background: var(--hud-bg);
-  border: 2px solid var(--line);
-  cursor: pointer;
-  opacity: 0.7;
-}
-.pause i {
-  width: 4px;
-  height: 12px;
-  background: var(--mist);
-}
-.pause:hover,
-.pause:focus-visible {
-  opacity: 1;
-  border-color: var(--crystal);
-  outline: none;
-}
-body:not([data-menu="none"]) .pause,
-body[data-menu="title"] .hud,
-body[data-menu="title"] .crystal-watch,
-body[data-menu="title"] .boss,
-body[data-menu="title"] .boss-card,
-body[data-menu="title"] .hit-count,
-body[data-menu="title"] .banner {
-  visibility: hidden;
-}
-
-/* When the HUD fits in the room above the stage, as on a phone held upright, it and the boss bar move out of the stage (fitStage). */
-body[data-hud="outside"] .hud {
-  inset: auto 4px calc(100% + 16px) 4px;
-}
-body[data-hud="outside"] .boss,
-body[data-hud="compact"] .boss {
-  top: calc(100% + 16px);
-  bottom: auto;
-}
-/* In a small desktop window the full HUD does not fit above the stage but a compact one does (fitStage): the bars in
-   two columns on the left, the tabs and counts on the right, with the middle of the window kept for the pause button. */
-body[data-hud="compact"] .stage {
-  --hud-text: 10px;
-  --hud-note: 10px;
-  --hud-track: 5px;
-  --hud-pip: 4px;
-  --hud-figure: 24px;
-  --hud-tab-pad: 0 3px;
-  --hud-half: calc(50vw - 31px);
-}
-body[data-hud="compact"] .hud {
-  position: fixed;
-  inset: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) auto
-    max(12px, env(safe-area-inset-left, 0px));
-  gap: 0;
-  line-height: 12px;
-}
-body[data-hud="compact"] .bars {
-  grid-template-columns: repeat(2, minmax(0, 150px));
-  grid-template-rows: repeat(3, auto);
-  grid-auto-flow: column;
-  gap: 3px 10px;
-  width: calc(var(--hud-half) - max(12px, env(safe-area-inset-left, 0px)));
-}
-body[data-hud="compact"] .tray {
-  grid-area: 4 / 1 / 5 / -1;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 1px;
-}
-body[data-hud="compact"] .chain-row {
-  height: 18px;
-}
-body[data-hud="compact"] .chain-row .label {
-  display: none;
-}
-body[data-hud="compact"] .tray {
-  container-type: inline-size;
-}
-body[data-hud="compact"] .build-strip {
-  flex-wrap: nowrap;
-  gap: 6px;
-  margin-top: 0;
-}
-@container (width < 295px) {
-  body[data-hud="compact"] .build-strip .build-row {
-    gap: 0;
-  }
-  body[data-hud="compact"] .build-strip .build-slot b,
-  body[data-hud="compact"] .build-strip .build-mastery {
-    right: 0;
-    bottom: 0;
-  }
-}
-@container (width < 273px) {
-  body[data-hud="compact"] .build-strip {
-    gap: 3px;
-  }
-  body[data-hud="compact"] .build-strip .build-slot {
-    width: 14px;
-    height: 14px;
-  }
-  body[data-hud="compact"] .build-strip .build-slot img {
-    width: 12px;
-    height: 12px;
-  }
-  body[data-hud="compact"] .build-strip .build-slot b {
-    width: 6px;
-    min-width: 6px;
-    padding: 0;
-    text-align: right;
-    font-size: 8px;
-    line-height: 6px;
-  }
-  body[data-hud="compact"] .build-strip .build-mastery {
-    padding: 0;
-    border-width: 0;
-  }
-}
-body[data-hud="compact"] .right {
-  flex: none;
-  grid-template-columns: auto auto;
-  justify-content: end;
-  gap: 4px 10px;
-  width: calc(var(--hud-half) - max(12px, env(safe-area-inset-right, 0px)));
-  max-width: none;
-}
-body[data-hud="compact"] .elements,
-body[data-hud="compact"] .tab-reserve {
-  grid-column: 1 / -1;
-  flex-wrap: nowrap;
-  gap: 2px;
-}
-body[data-hud="compact"] .el.warp {
-  margin-right: 4px;
-}
-body[data-hud="compact"] #score {
-  display: block;
-}
-@media (orientation: portrait) {
-  body[data-hud="outside"] .hud {
-    position: fixed;
-    inset: auto max(12px, env(safe-area-inset-right, 0px)) calc(100% - var(--stage-top) + 16px)
-      max(12px, env(safe-area-inset-left, 0px));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: repeat(4, auto) 1fr auto;
-    gap: 6px 12px;
-  }
-  body[data-hud="outside"] .bars {
-    position: static;
-    grid-area: 1 / 1 / 6 / 2;
-    width: auto;
-  }
-  body[data-hud="outside"] .chain-row .label {
-    display: block;
-  }
-  body[data-hud="outside"] .chest-notice {
-    top: 0;
-    z-index: 1;
-    width: min(300px, 100%);
-  }
-  body[data-hud="outside"] .right {
-    display: contents;
-  }
-  body[data-hud="outside"] .right > .score,
-  body[data-hud="outside"] .ult {
-    grid-column: 2;
-    justify-self: end;
-  }
-  body[data-hud="outside"] .elements,
-  body[data-hud="outside"] .tab-reserve {
-    grid-area: 6 / 1 / 7 / -1;
-    justify-content: flex-start;
-  }
-}
-
 /* Menu: a pixel panel over the frozen game, or the title over the living scene before a run. */
 .menu {
   position: fixed;
@@ -1067,12 +98,7 @@ body[data-hud="compact"] #score {
   font-family: var(--ui);
 }
 .menu[data-context="title"][data-screen="main"] {
-  background: radial-gradient(
-    ellipse 46rem 30rem at 50% 45%,
-    rgba(6, 4, 14, 0.82),
-    rgba(6, 4, 14, 0.55) 55%,
-    rgba(6, 4, 14, 0.15)
-  );
+  background: linear-gradient(rgba(6, 4, 14, 0.5), rgba(6, 4, 14, 0.05) 45%, rgba(6, 4, 14, 0.6));
 }
 .menu-panel {
   width: min(460px, 100%);
@@ -1106,7 +132,12 @@ body[data-hud="compact"] #score {
   width: min(620px, 100%);
 }
 .menu[data-context="title"][data-screen="main"] .menu-panel {
-  width: min(560px, 100%);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: space-between;
+  width: min(720px, 100%);
+  padding: 0;
+  height: min(620px, 100%);
   background: none;
   border: 0;
   box-shadow: none;
@@ -1129,22 +160,25 @@ body[data-hud="compact"] #score {
     0 0 18px rgba(127, 227, 255, 0.35);
 }
 .menu[data-context="title"][data-screen="main"] .menu-head h1 {
-  font-size: clamp(40px, 11vw, 72px);
+  font-size: clamp(56px, 15vw, 112px);
+  letter-spacing: 0.04em;
   text-shadow:
     0 var(--u) 0 #2f86c4,
     0 calc(var(--u) * 2) 0 #16224a,
-    0 0 28px rgba(127, 227, 255, 0.45);
+    0 calc(var(--u) * 3) 0 var(--night);
 }
 .menu-head p {
   margin: 6px 0 0;
+  text-wrap: balance;
   font-size: 15px;
   color: var(--mist);
 }
 .menu[data-context="title"][data-screen="main"] .menu-head p {
-  margin-top: 12px;
-  font-size: 17px;
-  color: var(--brass);
-  letter-spacing: 0.04em;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text);
+  text-shadow: var(--outline);
 }
 .menu-body {
   display: grid;
@@ -1216,23 +250,87 @@ body[data-hud="compact"] #score {
 .menu-item[data-armed] {
   color: var(--hp);
 }
-.menu[data-context="title"][data-screen="main"] .menu-list {
-  box-sizing: border-box;
-  width: min(320px, 100%);
-  padding: 10px;
+.menu[data-context="title"][data-screen="main"] .title-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(600px, 100%);
+  padding: 14px;
 }
-.menu[data-context="title"][data-screen="main"] .menu-item {
-  font-size: 24px;
-  min-height: 52px;
+.title-list .menu-item {
+  min-height: 44px;
+  padding: 0 8px;
+}
+.title-list .menu-item::before,
+.title-list .menu-item::after {
+  content: none;
+}
+.title-list .title-start {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 20px 0 0;
+  color: var(--text);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 50%, var(--night)), rgba(12, 10, 24, 0.6) 60%);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.title-list .menu-item:focus {
+  box-shadow: inset 0 0 0 2px var(--crystal);
+}
+.title-face {
+  width: 96px;
+  height: 96px;
+  padding: 2px 0 2px 2px;
+  image-rendering: pixelated;
+}
+.title-start-text {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.title-start-text b {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 0.9;
+}
+.title-start-text small,
+.title-cleared {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mist);
+}
+.title-cleared {
+  align-self: flex-end;
+  margin: 0 0 16px auto;
+  color: var(--gold);
+}
+.menu[data-context="pause"][data-screen="main"] .menu-panel {
+  width: min(860px, 100%);
+}
+.pause-main {
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  min-height: 0;
+}
+.pause-main:has(.held-list[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pause-main .menu-list {
+  align-content: start;
+}
+.pause-main .held-list {
+  align-self: stretch;
+  width: 100%;
+  padding-left: 24px;
+  border-left: 2px solid var(--line);
 }
 .menu-back {
   justify-self: center;
   width: min(300px, 100%);
   margin-top: 4px;
 }
-/* the footer and the note sit over the scene: a dark edge keeps them readable on the floor */
-.menu-foot,
-.menu-note {
+.menu-foot {
   margin: 0;
   font-size: 14px;
   text-align: center;
@@ -1241,48 +339,20 @@ body[data-hud="compact"] #score {
     0 0 4px var(--night),
     0 0 8px var(--night);
 }
-.menu-foot {
-  color: var(--mist);
-}
-/* a one-time note on the start menu, such as a refund */
-.menu-note {
-  color: var(--gold);
-}
 .menu-foot-links {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 2px 16px;
 }
+.menu-foot,
 .menu-foot a {
-  color: var(--mist);
+  color: var(--text);
 }
 .menu-foot a:hover {
   color: var(--crystal);
 }
 
-/* Result of a run: what it earned and the bank, above Continue and Armory. */
-.result {
-  display: grid;
-  gap: 8px;
-  width: min(300px, 100%);
-  margin: 0;
-}
-.result div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.result dt {
-  font-size: 15px;
-  color: var(--mist);
-}
-.result dd {
-  margin: 0;
-}
-.result .coins {
-  font-size: 16px;
-}
 .menu-head .bank {
   justify-content: center;
   font-size: 16px;
@@ -1392,29 +462,6 @@ body[data-hud="compact"] #score {
   fill: currentColor;
 }
 @media (max-height: 520px) {
-  /* on a landscape phone the pause button sits at the top middle; the right column stays clear of it */
-  .right {
-    max-width: calc(50% - 32px);
-  }
-  body[data-hud="inside"] .stage {
-    --hud-text: 10px;
-    --hud-note: 10px;
-    --hud-tab-pad: 0 4px;
-  }
-  body[data-hud="inside"] .hud {
-    position: fixed;
-    inset: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) auto
-      max(12px, env(safe-area-inset-left, 0px));
-  }
-  body[data-hud="inside"] .elements {
-    gap: 2px;
-  }
-  body[data-hud="inside"] .el {
-    letter-spacing: 0.02em;
-  }
-  body[data-hud="inside"] .el.warp {
-    margin-right: 3px;
-  }
   .menu {
     padding-block: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-bottom, 0px));
   }
@@ -1430,33 +477,77 @@ body[data-hud="compact"] #score {
     font-size: 13px;
   }
   .menu[data-context="title"][data-screen="main"] .menu-head h1 {
-    font-size: 40px;
+    font-size: 64px;
   }
   .menu[data-context="title"][data-screen="main"] .menu-head p {
-    margin-top: 4px;
-    font-size: 15px;
+    margin-top: 10px;
+    font-size: 16px;
   }
-  .menu[data-context="title"][data-screen="main"] .menu-list {
-    gap: 2px;
-    padding: 6px;
+  .menu[data-context="title"][data-screen="main"] .title-list {
+    gap: 4px;
+    padding: 8px;
+  }
+  .title-face {
+    width: 64px;
+    height: 64px;
+  }
+  .title-start-text {
+    gap: 5px;
+  }
+  .title-start-text b {
+    font-size: 26px;
+  }
+  .title-start-text small,
+  .title-cleared {
+    font-size: 13px;
+  }
+  .title-cleared {
+    margin-bottom: 12px;
+  }
+  .pause-main {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pause-main .held-list {
+    padding-left: 16px;
   }
   .menu-main {
     gap: 10px;
   }
-  .menu-item,
-  .menu[data-context="title"][data-screen="main"] .menu-item {
-    min-height: 38px;
-    font-size: 16px;
+  .menu-item {
+    min-height: 34px;
+    font-size: 15px;
   }
-  /* six entries and the footer fit a phone on its side */
-  .menu[data-context="title"][data-screen="main"] .menu-item {
-    min-height: 30px;
-    font-size: 20px;
+  .title-list .menu-item {
+    min-height: 34px;
+  }
+}
+@media (max-width: 600px) {
+  .menu[data-context="title"][data-screen="main"] .title-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+  }
+  .title-start-text b {
+    font-size: 32px;
+  }
+  .title-cleared {
+    display: none;
+  }
+  .pause-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pause-main .held-list {
+    padding: 12px 0 0;
+    border-top: 2px solid var(--line);
+    border-left: 0;
   }
 }
 @media (max-width: 480px) {
   .menu-panel {
     padding: 18px 12px 14px;
+  }
+  .menu-head h1 {
+    font-size: 28px;
   }
   .controls dd {
     font-size: 13px;
@@ -1476,46 +567,5 @@ body[data-hud="compact"] #score {
   }
   .meter i {
     width: 6px;
-  }
-}
-
-@media (max-width: 600px) {
-  .stage {
-    --hud-text: 10px;
-    --hud-note: 10px;
-    --hud-track: 5px;
-    --hud-pip: 4px;
-    --hud-figure: 24px;
-    --hud-tab-pad: 0 4px;
-  }
-  .hud {
-    inset: 6px 8px auto 8px;
-  }
-  #score,
-  .chain-row .label {
-    display: none;
-  }
-  .boss {
-    bottom: 6px;
-    font-size: 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar .fill,
-  .banner,
-  .boss-card {
-    transition: none;
-  }
-  .boss.shielded .fill {
-    animation: none;
-  }
-  .hit-count.pop,
-  .el.deny {
-    animation: none;
-    border-color: var(--hp);
-  }
-  .bar.empty .track {
-    animation: none;
-    border-color: var(--hp);
   }
 }

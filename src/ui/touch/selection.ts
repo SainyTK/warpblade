@@ -15,8 +15,9 @@ export function touchSelection(
   profile: DrillProfile | undefined = usesDrill() ? drillSession()?.profile : undefined,
 ): TouchSelection {
   if (profile) {
-    const selected = (usesDrill() ? drillSession()?.fighter.spellBook.selected : undefined) ?? profile.spells[0];
-    return { hero: character.id, ability: selected.id };
+    const selected = usesDrill() ? drillSession()?.fighter.spellBook.selected.id : undefined;
+    const own = profile.spells.find(({ id }) => id === selected) ?? profile.spells[0];
+    return { hero: character.id, ability: own.id };
   }
   return { hero: character.id, ability: selectedSlot()?.id ?? "" };
 }

@@ -1,31 +1,24 @@
-/* A room's line under the pause button: this player's tag, and why they wait when they do. It follows the button, which sits at the top of the window even when the stage does not, as in a tall window. Beside the HUD bars it keeps narrow; coopStatus.ts widens it when the HUD sits lower. */
 .coop-status {
   position: fixed;
   z-index: 5;
-  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 36px);
-  left: 50%;
-  translate: -50% 0;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 50px);
+  right: max(12px, env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
   gap: 8px;
   width: max-content;
-  max-width: 34vw;
-  text-align: center;
+  max-width: calc(100vw - 24px);
   pointer-events: none;
   font-family: var(--ui);
-  font-size: 14px;
+  font-size: calc(var(--p) * 8);
+  line-height: 1;
   color: var(--text);
-  text-shadow:
-    1px 0 0 var(--night),
-    -1px 0 0 var(--night),
-    0 1px 0 var(--night),
-    0 -1px 0 var(--night);
+  text-shadow: var(--outline);
 }
 .coop-status b {
-  padding: 1px 6px;
+  padding: var(--p) calc(var(--p) * 3);
   font-family: var(--display);
   font-weight: 400;
-  font-size: 13px;
   color: var(--night);
   text-shadow: none;
   background: var(--seat);
@@ -33,26 +26,10 @@
 .coop-status span:empty {
   display: none;
 }
-@media (max-height: 520px) {
+@media (orientation: portrait) and (max-width: 700px) {
   .coop-status {
-    top: calc(max(8px, env(safe-area-inset-top, 0px)) + 32px);
-    flex-direction: column;
-    gap: 2px;
-    max-width: 22vw;
-    font-size: 12px;
-    line-height: 1.2;
+    top: calc(var(--stage-top) + 8px);
+    right: 50%;
+    translate: 50% 0;
   }
-}
-/* a phone held upright: the HUD sits above the stage, so the line takes one row across the window */
-.coop-status.wide {
-  flex-direction: row;
-  gap: 8px;
-  max-width: calc(100vw - 16px);
-}
-/* the compact HUD takes the room on either side of the pause button, so the line moves to the top of the stage */
-body[data-hud="compact"] .coop-status {
-  top: calc(var(--stage-top) + 8px);
-  flex-direction: row;
-  gap: 8px;
-  max-width: calc(100vw - 16px);
 }

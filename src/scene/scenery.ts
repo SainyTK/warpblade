@@ -4,6 +4,7 @@ import { bayerAt } from "../engine/frame";
 import { currentStage, isAdventure, stageLookShare } from "../game/adventure";
 import { lastRun } from "../game/runEnd";
 import { game } from "../game/state";
+import type { MenuScreen } from "../types/menu";
 import type { RunScene } from "../types/run";
 import { menuContext, menuScreen } from "../ui/menu/menuState";
 import { eraOf, eraProgress } from "../utils/eras";
@@ -32,8 +33,10 @@ export function sceneWave(): number {
   return clamp(wave, 1, STAGE_WAVES);
 }
 
+const RUN_END_SCREENS: ReadonlySet<MenuScreen> = new Set<MenuScreen>(["result", "ending"]);
+
 const endedScene = (): RunScene | null =>
-  menuContext() === "title" && menuScreen() === "result" ? (lastRun().scene ?? null) : null;
+  menuContext() === "title" && RUN_END_SCREENS.has(menuScreen()) ? (lastRun().scene ?? null) : null;
 
 const usesArena = (): boolean => !endedScene() && (menuContext() === "title" || !isAdventure());
 

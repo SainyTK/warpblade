@@ -25,7 +25,7 @@ async function walk(session: Session, key: string): Promise<number> {
 async function checkWaveHud(session: Session, add: Add): Promise<void> {
   const state = await session.waitFor((s) => s.wave >= 1, WAVE_TIMEOUT_MS, "wave 1");
   const waveOk = state.hud.waveText.includes(`WAVE ${state.wave}/`);
-  const levelOk = state.hud.levelText === `LV ${state.level}`;
+  const levelOk = state.hud.levelText === String(state.level);
   add("HUD shows the wave and level", waveOk && levelOk, `"${state.hud.waveText}", "${state.hud.levelText}"`);
 }
 

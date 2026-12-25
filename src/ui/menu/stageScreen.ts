@@ -85,7 +85,7 @@ export function stageScreen(): MenuView {
   show(firstShown());
   const keys = matchMedia("(any-pointer: fine)").matches
     ? "A D or arrows to look, J or Enter to begin"
-    : "Tap a stage to look, tap the panel to begin";
+    : "Tap the panel to begin";
   return {
     title: "Choose a stage",
     subtitle: `${stagesCleared()} of ${STAGE_ORDER.length} cleared. ${keys}`,

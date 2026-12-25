@@ -45,8 +45,47 @@
   --ui: "Tiny5", ui-monospace, monospace;
   --body: "IBM Plex Mono", ui-monospace, monospace;
   --menu-bg: rgba(21, 18, 42, 0.94);
+  --hud-plate: rgba(12, 10, 24, 0.86);
   --u: clamp(2px, var(--art, 2px), 4px);
+  --p: 2px;
+  --outline: 1px 0 0 var(--night), -1px 0 0 var(--night), 0 1px 0 var(--night), 0 -1px 0 var(--night);
   color-scheme: dark;
+}
+@media (max-width: 900px), (max-height: 560px) {
+  :root {
+    --p: 1.5px;
+  }
+}
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root {
+    --p: 3px;
+  }
+}
+:root {
+  --notch: polygon(
+    var(--p) 0,
+    calc(100% - var(--p)) 0,
+    calc(100% - var(--p)) var(--p),
+    100% var(--p),
+    100% calc(100% - var(--p)),
+    calc(100% - var(--p)) calc(100% - var(--p)),
+    calc(100% - var(--p)) 100%,
+    var(--p) 100%,
+    var(--p) calc(100% - var(--p)),
+    0 calc(100% - var(--p)),
+    0 var(--p),
+    var(--p) var(--p)
+  );
+  --notch-right: polygon(
+    0 0,
+    calc(100% - var(--p)) 0,
+    calc(100% - var(--p)) var(--p),
+    100% var(--p),
+    100% calc(100% - var(--p)),
+    calc(100% - var(--p)) calc(100% - var(--p)),
+    calc(100% - var(--p)) 100%,
+    0 100%
+  );
 }
 /* pixel faces draw ligatures as stray glyphs, so no text uses them */
 * {

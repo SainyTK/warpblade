@@ -70,8 +70,8 @@ A 0.14.2 save under `warpblade-meta-v1` carries its achievements, tracked stats 
 
 ## Where the player sees them
 
-- A small banner slides down at the top of the screen when one is earned, in play or in the menu, and play goes on under it.
-- The result screen names up to three earned in the run, with their coins.
+- A small banner slides down at the top right of the screen when one is earned, in play or in the menu, and play goes on under it.
+- The result screen names those earned in the run with their gold, among what the run gained, up to five in all.
 - Achievements on the start menu lists them all by group, with the count earned under the title.
   An earned one has a gold trophy and its coins lit.
   One still to earn shows its goal, a progress bar when it counts up, and its coins dimmed.

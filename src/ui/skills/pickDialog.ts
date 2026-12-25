@@ -13,13 +13,14 @@ import type { PickAnswer } from "../../types/pick";
 
 import { cardCount, cardKey, dealCards } from "../../utils/cards";
 import { el } from "../dom";
-import { buildKey, buildSlots } from "./buildSlots";
+import { buildKey, pickSlots } from "./buildSlots";
 import { cardFace } from "./cardFace";
 import { pickCard } from "./pickCard";
 import { createPickTools, type PickTool } from "./pickTools";
 
 /** input this soon after the cards appear is ignored, so a J or a tap mashed mid-fight picks nothing by accident */
-const INPUT_LOCK_MS = 450;
+const INPUT_LOCK_MS = 280;
+const CONFIRM_MS = 220;
 
 const dialog = el("dialog", "level-up");
 dialog.setAttribute("aria-labelledby", "levelUpTitle");
@@ -35,7 +36,7 @@ dialog.innerHTML = `
   <div class="level-up-cards" role="group" aria-label="Cards to choose from"></div>
   <p class="level-up-hint keys"><kbd>A</kbd> <kbd>D</kbd> to choose, <kbd>J</kbd> to take</p>
   <p class="level-up-hint touch-hint">Tap a card to take it</p>
-  <p class="level-up-hint banish-hint">Choose a card to banish for this run. <kbd class="keys">B</kbd><span class="keys"> to cancel</span></p>`;
+  <p class="level-up-hint banish-hint">Choose a card to banish for this run</p>`;
 const title = dialog.querySelector("h2") as HTMLElement;
 const sub = dialog.querySelector(".level-up-sub") as HTMLElement;
 const mentorFace = dialog.querySelector(".level-up-mentor") as HTMLElement;
@@ -76,6 +77,7 @@ let banishing = false;
 let dealtFor = "";
 /** what the tools and slots last showed */
 let shownBuild = "";
+let chosen: { card: Card; at: number; banish: boolean } | null = null;
 
 const mentorRunId = (): number | null => source.stageRun();
 
@@ -88,16 +90,17 @@ function describePick(): void {
   const mentor = mentorRunId() !== null;
   title.textContent = mentor ? "Upgrade skills" : `Wave ${game.wave} clear`;
   const more = progress.picks - 1;
-  sub.textContent = more > 0 ? `Choose one. ${more} more pick${more === 1 ? "" : "s"} after this.` : "Choose one.";
+  sub.textContent = more > 0 ? `Choose one, ${more} more after this` : "Choose one";
   leave.hidden = !mentor;
   const face = mentor ? mentorPortraitUrl() : null;
   mentorFace.hidden = !face;
   if (face) mentorFace.style.backgroundImage = `url("${face}")`;
 }
 
-const locked = (): boolean => performance.now() - shownAt < INPUT_LOCK_MS;
+const locked = (): boolean => chosen !== null || performance.now() - shownAt < INPUT_LOCK_MS;
 
 function select(index: number): void {
+  if (chosen) return;
   selected = (index + dealt.length) % dealt.length;
   cards.querySelectorAll<HTMLButtonElement>(".pick").forEach((card, i) => {
     card.classList.toggle("selected", i === selected);
@@ -111,7 +114,7 @@ function showBuild(): void {
   const key = `${buildKey(b)}${b.rerolls}${b.skips}${b.banishes}${banishing}`;
   if (key === shownBuild) return;
   shownBuild = key;
-  build.replaceChildren(...buildSlots(b));
+  build.replaceChildren(...pickSlots(b));
   tools.update(b, banishing);
   dialog.classList.toggle("banishing", banishing);
 }
@@ -131,12 +134,14 @@ function deal(without: readonly string[] = []): void {
 }
 
 function close(): void {
+  chosen = null;
+  dialog.classList.remove("confirming");
   dialog.close();
   releaseAll();
   clearPresses();
 }
 
-const canLeave = (): boolean => mentorRunId() !== null && game.mode === "pick";
+const canLeave = (): boolean => !chosen && mentorRunId() !== null && game.mode === "pick";
 
 function leaveMentor(): void {
   if (!canLeave()) return;
@@ -158,15 +163,22 @@ function answer(a: PickAnswer<Card>, without: readonly string[] = []): void {
 function take(index: number): void {
   const card = dealt[index];
   if (!card || locked()) return;
-  if (banishing) return banish(card);
-  sfx.learn();
-  answer({ t: "take", card });
+  if (banishing && card.type === "boon") return;
+  select(index);
+  chosen = { card, at: performance.now(), banish: banishing };
+  dialog.classList.add("confirming");
+  cards.querySelectorAll(".pick")[index]?.classList.add("chosen");
+  if (banishing) sfx.denied();
+  else sfx.learn();
 }
 
-function banish(card: Card): void {
-  if (card.type === "boon") return;
-  sfx.learn();
-  answer({ t: "banish", card }, [cardKey(card)]);
+function finishChoice(): void {
+  if (!chosen || performance.now() - chosen.at < CONFIRM_MS) return;
+  const { card, banish } = chosen;
+  chosen = null;
+  dialog.classList.remove("confirming");
+  if (banish) answer({ t: "banish", card }, [cardKey(card)]);
+  else answer({ t: "take", card });
 }
 
 function useTool(tool: PickTool): void {
@@ -230,6 +242,7 @@ export function bindPickDialog(): void {
 
 /** open the pick when a cleared wave finds skill points waiting */
 export function syncPickDialog(): void {
+  finishChoice();
   if (dialog.open && source !== SOLO && !source.waiting()) close();
   if (dialog.open) return showBuild();
   if (!source.waiting()) return;

@@ -1,4 +1,5 @@
 import { REPO_URL } from "../../constants/feedback";
+import { FACE_PIXELS } from "../../constants/portrait";
 import { GAME_VERSION, SITE_PAGES } from "../../constants/sitePages";
 import { STAGE_ORDER } from "../../constants/stageGraph";
 import { STAGE_WAVES } from "../../constants/waves";
@@ -8,6 +9,10 @@ import { inRoom, roomView } from "../../store/coop";
 import { chosenJob } from "../../store/jobs";
 import { stagesCleared } from "../../store/stageRecords";
 import type { MenuContext, MenuScreen, MenuView } from "../../types/menu";
+import { jobTitle } from "../../utils/jobs";
+import { el } from "../dom";
+import { showPortrait } from "../portrait";
+import { heldList } from "../skills/heldList";
 import { leaveRoom } from "./coopActions";
 import { leaveMenu, quitRun, restartRun } from "./menuActions";
 import { menuItem } from "./menuItem";
@@ -31,15 +36,6 @@ function footLink(href: string, label: string): HTMLAnchorElement {
   return link;
 }
 
-function clearedNote(): HTMLElement | null {
-  const cleared = stagesCleared();
-  if (cleared === 0) return null;
-  const note = document.createElement("p");
-  note.className = "menu-note";
-  note.textContent = `Stages cleared ${cleared} of ${STAGE_ORDER.length}`;
-  return note;
-}
-
 function titleFooter(): HTMLElement {
   const footer = document.createElement("p");
   footer.className = "menu-foot";
@@ -53,45 +49,54 @@ function titleFooter(): HTMLElement {
   return footer;
 }
 
-/** Start, Co-op, Armory, Achievements, Codex, Controls and Options before a run; on pause, Resume, Restart run, Controls, Options and Quit run */
-export function mainScreen(context: MenuContext): MenuView {
-  const list = document.createElement("nav");
-  list.className = "menu-list";
-  list.setAttribute("aria-label", context === "title" ? "Start menu" : "Pause menu");
-  if (context === "title") {
-    // a hero only looked at on the hero screen goes back to the one chosen, in the job chosen for them; a room plays
-    // every hero's own job
-    chooseCharacter(character, inRoom() ? null : chosenJob(character.id));
-    // while in a room, its lobby takes the place of a solo start
-    if (inRoom()) list.append(screenItem(`Room ${roomView().code}`, "coop"));
-    else list.append(screenItem("Start", "hero"), screenItem("Co-op", "coop"));
-    list.append(
-      screenItem("Armory", "armory"),
-      screenItem("Achievements", "achievements"),
-      screenItem("Codex", "codex"),
-      screenItem("Controls", "controls"),
-      screenItem("Options", "options"),
-    );
-    const content = document.createElement("div");
-    content.className = "menu-main";
-    content.append(list);
-    const cleared = clearedNote();
-    if (cleared) content.append(cleared);
-    content.append(titleFooter());
-    return { title: "Warpblade", subtitle: "Clear a stage to open the next.", content };
-  }
+function startItem(): HTMLButtonElement {
+  const item = screenItem("", "hero");
+  item.classList.add("title-start");
+  item.style.setProperty("--accent", character.accent);
+  const face = el("img", "title-face");
+  face.alt = "";
+  const job = chosenJob(character.id);
+  showPortrait(face, character.id, job, "face", FACE_PIXELS);
+  const text = el("span", "title-start-text");
+  text.append(el("b", "", "Start"), el("small", "", `${character.name}, ${jobTitle(character, job).toLowerCase()}`));
+  item.append(face, text, el("span", "title-cleared", `${stagesCleared()} / ${STAGE_ORDER.length} stages`));
+  return item;
+}
+
+function titleScreen(): MenuView {
+  chooseCharacter(character, inRoom() ? null : chosenJob(character.id));
+  const list = el("nav", "menu-list title-list");
+  list.setAttribute("aria-label", "Start menu");
+  if (inRoom()) list.append(screenItem(`Room ${roomView().code}`, "coop"));
+  else list.append(startItem(), screenItem("Co-op", "coop"));
+  list.append(
+    screenItem("Armory", "armory"),
+    screenItem("Achievements", "achievements"),
+    screenItem("Codex", "codex"),
+    screenItem("Controls", "controls"),
+    screenItem("Options", "options"),
+  );
+  const content = el("div", "menu-main");
+  content.append(list, titleFooter());
+  return { title: "Warpblade", subtitle: "Throw the sword. Become the sword.", content };
+}
+
+function pauseScreen(): MenuView {
+  const list = el("nav", "menu-list");
+  list.setAttribute("aria-label", "Pause menu");
+  const content = el("div", "menu-main pause-main");
   if (inRoom()) {
-    // a room plays on under this menu
     list.append(
       menuItem("Resume", leaveMenu),
       screenItem("Controls", "controls"),
       screenItem("Options", "options"),
       menuItem("Leave room", leaveRoom, "Leave? Press again"),
     );
+    content.append(list, heldList(progress.build));
     return {
       title: `Room ${roomView().code}`,
       subtitle: `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
-      content: list,
+      content,
     };
   }
   list.append(
@@ -101,11 +106,14 @@ export function mainScreen(context: MenuContext): MenuView {
     screenItem("Options", "options"),
     menuItem("Quit run", quitRun, "Quit? Press again"),
   );
+  content.append(list, heldList(progress.build));
   return {
     title: "Paused",
     subtitle: isAdventure()
       ? `${stageStatus()}, level ${progress.level}`
       : `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
-    content: list,
+    content,
   };
 }
+
+export const mainScreen = (context: MenuContext): MenuView => (context === "title" ? titleScreen() : pauseScreen());

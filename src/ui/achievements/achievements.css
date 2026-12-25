@@ -64,9 +64,8 @@
 .ach-toast {
   position: fixed;
   z-index: 20;
-  top: max(46px, calc(env(safe-area-inset-top, 0px) + 46px));
-  left: 50%;
-  translate: -50% 0;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 78px);
+  right: max(12px, env(safe-area-inset-right, 0px));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -114,7 +113,6 @@ body[data-screen="result"] .ach-toast {
   font-size: 14px;
   color: var(--gold);
 }
-/* a phone on its side: small enough to sit between the bars and the wave count */
 @media (max-height: 520px) {
   .ach-toast {
     gap: 6px;
@@ -163,41 +161,4 @@ body[data-screen="result"] .ach-toast {
   .ach-toast {
     animation: none;
   }
-}
-
-/* Result of a run: the achievements it earned, under the coins. */
-.result-ach {
-  display: grid;
-  gap: 4px;
-  width: min(300px, 100%);
-  margin: 0;
-  padding: 8px 0 0;
-  list-style: none;
-  border-top: 2px solid var(--line);
-}
-.result-ach li {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--ui);
-  font-size: 14px;
-  color: var(--text);
-}
-.result-ach .medal {
-  width: 18px;
-  height: 18px;
-  image-rendering: pixelated;
-}
-.result-ach .coins {
-  font-size: 14px;
-  color: var(--gold);
-}
-.result-ach li.result-ach-more {
-  display: block;
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: 12px;
-  color: var(--mist);
-  text-align: center;
 }

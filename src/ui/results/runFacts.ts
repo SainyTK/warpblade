@@ -1,35 +1,59 @@
+import type { StageBest, StageRecordKey } from "../../types/records";
 import type { RunReport, StageResult } from "../../types/run";
 import { minutesSeconds, shortNumber } from "../../utils/runReport";
+import { el } from "../dom";
 
-type Fact = readonly [label: string, value: string];
+interface Fact {
+  label: string;
+  value: string;
+  best?: string;
+  record?: boolean;
+}
 
-function runStats(report: RunReport, coins: number, stage?: StageResult): readonly Fact[] {
-  const clock = minutesSeconds(report.seconds);
-  const level: Fact = ["Level", String(report.level)];
-  const foes: Fact = ["Foes defeated", String(report.kills)];
-  if (!stage) return [["Time", clock], ["Waves cleared", String(report.cleared)], level, foes];
+function stageFacts(report: RunReport, stage: StageResult, best: StageBest | null): Fact[] {
+  const beaten = (key: StageRecordKey): boolean => stage.beaten.includes(key);
+  const fastest = best?.fastestClear;
   return [
-    ["Grade", stage.grade],
-    [stage.cleared ? "Cleared in" : "Held for", clock],
-    level,
-    foes,
-    ["Damage dealt", shortNumber(stage.damage)],
-    ["Gold", String(coins)],
+    {
+      label: stage.cleared ? "Cleared in" : "Held for",
+      value: minutesSeconds(report.seconds),
+      best: fastest ? `Best ${minutesSeconds(fastest)}` : undefined,
+      record: beaten("fastestClear"),
+    },
+    {
+      label: "Level",
+      value: String(report.level),
+      best: best ? `Best ${best.highestLevel}` : undefined,
+      record: beaten("highestLevel"),
+    },
+    { label: "Foes defeated", value: String(report.kills) },
+    {
+      label: "Damage",
+      value: shortNumber(stage.damage),
+      best: best ? `Best ${shortNumber(best.mostDamage)}` : undefined,
+      record: beaten("mostDamage"),
+    },
   ];
 }
 
-export function runFacts(report: RunReport, coins: number, stage?: StageResult): HTMLElement {
-  const box = document.createElement("dl");
-  box.className = "run-facts";
-  if (stage) box.classList.add("stage-facts");
-  for (const [label, value] of runStats(report, coins, stage)) {
-    const fact = document.createElement("div");
-    const dt = document.createElement("dt");
-    dt.textContent = label;
-    const dd = document.createElement("dd");
-    dd.textContent = value;
-    fact.append(dt, dd);
-    box.append(fact);
-  }
+const waveFacts = (report: RunReport): Fact[] => [
+  { label: "Time", value: minutesSeconds(report.seconds) },
+  { label: "Waves cleared", value: String(report.cleared) },
+  { label: "Level", value: String(report.level) },
+  { label: "Foes defeated", value: String(report.kills) },
+];
+
+export function runFacts(report: RunReport, stage: StageResult | undefined, best: StageBest | null): HTMLElement {
+  const box = el("dl", "run-facts");
+  const facts = stage ? stageFacts(report, stage, best) : waveFacts(report);
+  box.append(
+    ...facts.map(({ label, value, best: held, record }) => {
+      const fact = el("div", "");
+      fact.append(el("dt", "", label), el("dd", "", value));
+      if (record) fact.append(el("dd", "run-record", "New best"));
+      else if (held) fact.append(el("dd", "run-best", held));
+      return fact;
+    }),
+  );
   return box;
 }
