@@ -3,6 +3,7 @@ import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { RAIN_FOES } from "../../../../game/enemies/rain/colors";
 import { rng } from "../../../../game/state";
 import { updateMossback } from "./behavior";
+import { SNAP_MOVE } from "./constants";
 import { drawMossback } from "./draw";
 import { airborne, mossbackBox, mossbackCenter } from "./moves";
 
@@ -11,6 +12,11 @@ export const mossback: EnemyKind = {
   box: mossbackBox,
   center: mossbackCenter,
   rest: "walk",
+  duel: {
+    role: "guard",
+    attacks: {},
+    pick: (e) => (e.state !== "wind" ? null : e.n === SNAP_MOVE.slam ? "red" : "gold"),
+  },
   firstCooldown: () => rng.range(1, 1.6),
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 12 },
   update: updateMossback,

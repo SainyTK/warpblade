@@ -1,0 +1,49 @@
+{
+  "intro": "a hooded assassin's roll, vanish, smoke, execution and ultimate, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "roll",
+      "a low forward roll: curled tight on the floor mid-tumble, hood down over her face, cloak wrapped around her"
+    ],
+    [
+      "vanish",
+      "melting into shadow: crouched low, cloak drawn across her whole body so only her eyes show over the edge"
+    ],
+    [
+      "veilA",
+      "throwing down a smoke bomb: crouched, one arm slamming a small dark orb at her feet"
+    ],
+    [
+      "veilB",
+      "rising inside smoke: standing tall with both blades crossed low, cloak spread wide like a curtain"
+    ],
+    [
+      "executeA",
+      "leaping onto a fallen foe from above: in the air, both blades raised reversed above her head, cloak streaming"
+    ],
+    [
+      "executeB",
+      "the finishing blow: kneeling, both blades driven straight down into the floor in front of her, cloak settling"
+    ],
+    [
+      "burstA",
+      "drawing many daggers: standing still, both hands fanned out holding several small daggers between her fingers, cloak lifting"
+    ],
+    [
+      "burstB",
+      "after a flurry of throws: crouched low, both arms flung out to the sides with EMPTY hands, cloak spread on the floor"
+    ]
+  ],
+  "refs": [
+    "vesper/nightshade/key"
+  ],
+  "grounded": [
+    "roll",
+    "vanish",
+    "veilA",
+    "veilB",
+    "executeB",
+    "burstA",
+    "burstB"
+  ]
+}

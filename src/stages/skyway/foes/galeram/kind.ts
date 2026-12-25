@@ -10,6 +10,7 @@ export const galeram: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 13, e.y - 21, e.x + 19, e.y] : [e.x - 19, e.y - 21, e.x + 13, e.y]),
   center: (e) => [e.x, e.y - 11],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 12 },
   update: updateGaleram,

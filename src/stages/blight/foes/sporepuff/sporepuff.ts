@@ -12,7 +12,7 @@ import { createPoisonCloud } from "../../spores";
 
 export const PUFF_HITS = { cloud: 6 } as const;
 export const PUFF = { swell: 0.65, provoked: 0.55, spent: 2.2, near: 34, drift: 34 } as const;
-const CLOUD = { radius: 15, life: 2.6 } as const;
+const CLOUD = { radius: 18, life: 2.6 } as const;
 const DEATH_CLOUD = { radius: 12, life: 1.8 } as const;
 
 function release(x: number, y: number, radius: number, life: number, damage: number): void {
@@ -53,8 +53,8 @@ export function updateSporepuff(e: Enemy, dt: number, ts: number): void {
   if (e.state === "drift") {
     e.face = Math.sign(dx) || e.face;
     const bob = Math.sin(game.t * 2.2 + e.seed) * 5;
-    const tx = hx - e.side * 16 + Math.sin(game.t * 0.9 + e.seed) * 8;
-    const ty = hy - 16 + bob;
+    const tx = hx - e.side * 10 + Math.sin(game.t * 0.9 + e.seed) * 6;
+    const ty = hy - 10 + bob;
     e.vx = approach(e.vx, clamp((tx - e.x) * 1.1, -PUFF.drift, PUFF.drift), 90 * dt);
     e.vy = approach(e.vy, clamp((ty - e.y) * 1.2, -PUFF.drift, PUFF.drift), 110 * dt);
     const struck = e.flash > 0;

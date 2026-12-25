@@ -9,6 +9,7 @@ export const forgeguardKind: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 28, e.x + 8, e.y],
   center: (e) => [e.x, e.y - 14],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.4,
   rift: { height: 18, y: () => GROUND, riftY: () => GROUND - 15 },
   update: updateForgeguard,

@@ -26,6 +26,7 @@ export const pagewyrm: EnemyKind = {
     return [e.x + e.face * hx, e.y + hy];
   },
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", charge: "gold" } },
   firstCooldown: () => 1.6,
   rift: { height: 30, y: () => GROUND, riftY: () => GROUND - 26 },
   update: updatePagewyrm,

@@ -11,6 +11,7 @@ export const thornback: EnemyKind = {
   box: (e) => [e.x - 12, e.y - 18, e.x + 12, e.y],
   center: (e) => [e.x, e.y - 9],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 13, y: () => GROUND, riftY: () => GROUND - 11 },
   update: updateThornback,

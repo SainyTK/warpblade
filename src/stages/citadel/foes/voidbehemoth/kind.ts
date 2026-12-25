@@ -10,6 +10,7 @@ export const voidbehemoth: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 28, e.y - 40, e.x + 34, e.y] : [e.x - 34, e.y - 40, e.x + 28, e.y]),
   center: (e) => [e.x, e.y - 22],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red" } },
   firstCooldown: () => 1.5,
   rift: { height: 30, y: () => GROUND, riftY: () => GROUND - 24 },
   update: updateVoidbehemoth,

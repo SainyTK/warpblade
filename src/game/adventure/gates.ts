@@ -2,12 +2,11 @@ import { SIDE_STYLE } from "../../constants/defense";
 import { PAL } from "../../constants/palette";
 import { RIFT_GATE } from "../../constants/riftGate";
 import { GROUND } from "../../constants/stage";
-import { FOE_HIT } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
 import type { Enemy } from "../../types/enemy";
 import { levelAtSecond, secondsAt } from "../../utils/defenseClock";
-import { bandXp, crowdDamage } from "../../utils/stageArc";
+import { bandXp, hitsHp } from "../../utils/stageArc";
 import { showBanner } from "../banners";
 import { coop } from "../coopHooks";
 import { createFloorRing } from "../effects/floorRing";
@@ -36,7 +35,7 @@ function gateOpens(run: Defense, side: GateSide): boolean {
 
 function raiseGate(run: Defense, side: GateSide): void {
   const level = levelAtSecond(run.elapsed);
-  const soloHp = Math.max(1, Math.round(RIFT_GATE.hits * FOE_HIT * crowdDamage(level) * run.mods.hp));
+  const soloHp = hitsHp(RIFT_GATE.hits, level, run.mods);
   const x = side === "west" ? RIFT_GATE.inset : run.field.width - RIFT_GATE.inset;
   const gate = makeFoe(RIFT_GATE.type, x, GROUND, {
     hp: coop()?.scaleFoeHp("minion", soloHp) ?? soloHp,
@@ -45,7 +44,6 @@ function raiseGate(run: Defense, side: GateSide): void {
   });
   gate.ax = x;
   gate.face = side === "west" ? 1 : -1;
-  gate.armored = true;
   gate.pinned = Number.POSITIVE_INFINITY;
   run.gates.set(side, gate);
   game.enemies.unshift(gate);

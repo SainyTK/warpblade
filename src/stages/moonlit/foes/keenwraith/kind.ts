@@ -9,6 +9,7 @@ export const keenwraith: EnemyKind = {
   box: (e) => [e.x - 7, e.y - 12, e.x + 7, e.y + 10],
   center: (e) => [e.x, e.y - 2],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.4, 2),
   rift: { height: 16, y: () => rng.range(40, 80), riftY: (y) => y },
   update: updateKeenwraith,

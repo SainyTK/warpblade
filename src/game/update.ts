@@ -10,7 +10,7 @@ import { updateChests } from "./chests";
 import { updateCoins } from "./coins";
 import { coop, eachHero } from "./coopHooks";
 import { updateEnemies } from "./enemies/updateEnemies";
-import { asFoe, asNoFoe, fxOwner, isFoeFx } from "./foeFx";
+import { asFoe, asNoFoe, fxOwner, fxTell, isFoeFx } from "./foeFx";
 import { updateHitCount } from "./hitCount";
 import { agePresses } from "./input";
 import { updateDanger } from "./lowHealth";
@@ -64,7 +64,7 @@ function updateEffects(dt: number): void {
     room?.owner(f);
     if (!isFoeFx(f)) return asNoFoe(() => f.update(dt));
     const by = fxOwner(f);
-    return asFoe(() => actOnShot(by, () => f.update(dt)), by);
+    return asFoe(() => actOnShot(by, () => f.update(dt)), by, fxTell(f));
   });
   game.fx = kept.concat(game.fx);
 }

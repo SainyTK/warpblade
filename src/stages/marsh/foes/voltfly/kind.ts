@@ -9,6 +9,7 @@ export const voltfly: EnemyKind = {
   box: (e) => [e.x - 13, e.y - 7, e.x + 13, e.y + 6],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.8),
   rift: { height: 12, y: () => rng.range(60, 110), riftY: (y) => y },
   update: updateVoltfly,

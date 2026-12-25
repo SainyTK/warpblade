@@ -1,0 +1,48 @@
+{
+  "intro": "plunges, the ultimate and the finishing blow of a saw-sword berserker in a hand-drawn arcade fighting game, the jagged blood-red saw-tooth greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "plungeA",
+      "at the top of a jump, body curled, the saw-tooth greatsword held point down in both hands above her head"
+    ],
+    [
+      "plungeB",
+      "plunging straight down, body long and vertical, the saw-tooth greatsword point down in both hands below her feet, hair and fur streaming straight up"
+    ],
+    [
+      "redB",
+      "a world-cutting slash finished: wide low stance, the saw-tooth greatsword swept level all the way across and behind her, body twisted, hair and fur whipping forward"
+    ],
+    [
+      "ripC",
+      "landing back down after a rising rip: knees bent, the saw-tooth greatsword coming down over her shoulder, eyes up"
+    ],
+    [
+      "lungeC",
+      "recovering from a lunge: sliding to a crouch, one hand on the floor, the saw-tooth greatsword held out to the side, looking back over her shoulder"
+    ],
+    [
+      "executeA",
+      "a finishing blow wind-up: the saw-tooth greatsword lifted high over her right shoulder in both hands, front foot raised to stamp, savage grin"
+    ],
+    [
+      "executeB",
+      "the finishing blow: a huge diagonal chop carried all the way through and down to her left, body bent low, the saw-tooth greatsword low behind her left side, back leg stretched long"
+    ],
+    [
+      "executeC",
+      "after the finishing blow: straightening up, licking her lips, the saw-tooth greatsword resting across her shoulders behind her neck"
+    ]
+  ],
+  "refs": [
+    "brynn/berserker/key"
+  ],
+  "grounded": [
+    "redB",
+    "ripC",
+    "lungeC",
+    "executeA",
+    "executeB",
+    "executeC"
+  ]
+}

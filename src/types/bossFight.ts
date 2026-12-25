@@ -11,6 +11,7 @@ export interface BossSignature {
   every: readonly [calm: number, enraged: number];
   telegraph: number;
   cast(e: Enemy, count: number): void;
+  strikes(count: number): boolean;
 }
 
 /** low strikes are jumped, tall ones are left, high ones pass over a hero who stays on the floor */

@@ -11,6 +11,7 @@ export const rimetusk: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 21, e.y - 30, e.x + 26, e.y] : [e.x - 26, e.y - 30, e.x + 21, e.y]),
   center: (e) => [e.x + e.face * 3, e.y - 17],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red", hop: "red" } },
   firstCooldown: () => 1.4,
   rift: { height: 24, y: () => GROUND, riftY: () => GROUND - 18 },
   update: updateRimetusk,

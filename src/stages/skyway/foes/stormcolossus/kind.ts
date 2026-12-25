@@ -13,6 +13,7 @@ export const stormcolossus: EnemyKind = {
   box: (e) => [e.x - 12, e.y - 44, e.x + 13, e.y],
   center: (e) => [e.x, e.y - 24],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red" } },
   firstCooldown: () => 1.4,
   rift: { height: 26, y: () => GROUND, riftY: () => GROUND - 22 },
   update: updateStormcolossus,

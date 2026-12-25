@@ -9,6 +9,7 @@ export const amberwasp: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 7, e.x + 9, e.y + 7],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.8),
   rift: { height: 14, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateAmberwasp,

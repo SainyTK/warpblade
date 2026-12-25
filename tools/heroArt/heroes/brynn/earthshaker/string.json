@@ -1,0 +1,50 @@
+{
+  "intro": "crushing stone greatsword blows and a held charge in a hand-drawn arcade fighting game, the enormous stone-slab greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "pound1a",
+      "wind-up for a hammer blow: rising on the back foot, the stone greatsword lifted high over her right shoulder in both hands, blade pointing back, chest open"
+    ],
+    [
+      "pound1b",
+      "the hammer blow has landed: deep lunge, both arms driven down, the flat of the stone greatsword slammed onto the floor ahead of her, moss and pebbles bouncing up"
+    ],
+    [
+      "pound2a",
+      "wind-up for a low raking drag: crouched, the stone greatsword held low behind her left hip with its tip on the floor, shoulders turned away"
+    ],
+    [
+      "pound2b",
+      "the low raking drag finished: body twisted forward, the stone greatsword dragged level along the floor in front of her at ankle height, front knee bent deep, sash flying"
+    ],
+    [
+      "braceA",
+      "charging power from the earth: feet planted very wide, the stone greatsword planted point down in the floor in front of her, both hands on the hilt, head bowed, amber cracks glowing"
+    ],
+    [
+      "braceB",
+      "charging harder: an even deeper crouch, the stone greatsword hauled back low behind her with its tip still gouging the floor, both fists tight on the grip, teeth gritted, hair and sash lifted by power"
+    ],
+    [
+      "stompA",
+      "lifting her front knee high to stamp, the stone greatsword held low across her body, leaning back, about to drive her boot into the ground"
+    ],
+    [
+      "stompB",
+      "stamping the floor: front boot driven down hard, the stone greatsword swung down beside the boot onto the floor, body low, rocks cracking up around her feet"
+    ]
+  ],
+  "refs": [
+    "brynn/earthshaker/key"
+  ],
+  "grounded": [
+    "pound1a",
+    "pound1b",
+    "pound2a",
+    "pound2b",
+    "braceA",
+    "braceB",
+    "stompA",
+    "stompB"
+  ]
+}

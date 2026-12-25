@@ -10,6 +10,7 @@ export const rimehound: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 11, e.y - 17, e.x + 13, e.y] : [e.x - 13, e.y - 17, e.x + 11, e.y]),
   center: (e) => [e.x + e.face * 2, e.y - 10],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold" } },
   firstCooldown: () => 1,
   rift: { height: 13, y: () => GROUND, riftY: () => GROUND - 11 },
   update: updateRimehound,

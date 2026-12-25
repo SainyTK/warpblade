@@ -16,6 +16,7 @@ export const stormgator: EnemyKind = {
   },
   center: (e) => [e.x + e.face * 6, e.y - 13],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red", charge: "red" } },
   firstCooldown: () => rng.range(1.2, 1.8),
   rift: { height: 22, y: () => GROUND, riftY: () => GROUND - 14 },
   update: updateStormgator,

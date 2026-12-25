@@ -19,6 +19,7 @@ export const quillshrike: EnemyKind = {
   box,
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.8),
   rift: { height: 14, y: () => rng.range(70, 100), riftY: (y) => y },
   update: updateQuillshrike,

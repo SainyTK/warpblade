@@ -21,9 +21,32 @@ function huntRange(e: Enemy): number {
   return HERO_HUNT_RANGE[e.rank] * (hunters.has(e) ? HUNT.keep : 1);
 }
 
+const gapTo = (e: Enemy): number => Math.abs(hero.x - e.x) + Math.abs(hero.y - e.y) * HERO_HEIGHT_WEIGHT;
+
+const inRange = (e: Enemy): boolean => heroStands() && gapTo(e) <= huntRange(e);
+
+const provoked = (e: Enemy): number => provokedUntil.get(e) ?? 0;
+
+let chosenAt = Number.NaN;
+let chosen = new Set<Enemy>();
+
+function claimOrder(a: Enemy, b: Enemy): number {
+  const byProvoked = provoked(b) - provoked(a);
+  if (byProvoked !== 0) return byProvoked;
+  const byKept = Number(hunters.has(b)) - Number(hunters.has(a));
+  return byKept !== 0 ? byKept : gapTo(a) - gapTo(b);
+}
+
+function chooseHunters(): Set<Enemy> {
+  if (chosenAt === game.t) return chosen;
+  chosenAt = game.t;
+  const minions = game.enemies.filter((e) => e.hp > 0 && e.rank === "minion" && !isRiftGate(e) && inRange(e));
+  chosen = new Set(minions.sort(claimOrder).slice(0, HUNT.most));
+  return chosen;
+}
+
 export function huntsHero(e: Enemy): boolean {
-  const gap = Math.abs(hero.x - e.x) + Math.abs(hero.y - e.y) * HERO_HEIGHT_WEIGHT;
-  const hunts = heroStands() && gap <= huntRange(e);
+  const hunts = e.rank === "minion" ? chooseHunters().has(e) : inRange(e);
   if (hunts) hunters.add(e);
   else hunters.delete(e);
   return hunts;

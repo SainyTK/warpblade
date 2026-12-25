@@ -1,0 +1,15 @@
+{
+  "intro": "a quickdraw sword stance and the draw cut out of it, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, the katana drawn only where a pose says so",
+  "poses": [
+    ["stance", "deep crouched draw stance facing right: knees bent low, weight on the back leg, body coiled forward, right hand gripping the hilt of the SHEATHED katana at her left hip, left hand holding the scabbard, eyes narrowed ahead, hair falling forward"],
+    ["glint", "exactly the same crouched draw stance, left thumb pushing the guard so a finger's width of bright blade shows at the mouth of the scabbard, eyes wide open, ponytail lifting"],
+    ["draw", "the perfect draw at full extension: a very long low lunge to the right, back leg straight, right arm swept all the way out ahead with the katana level at chest height, empty scabbard held back in the left hand, hair and sleeves streaming behind"],
+    ["hasty", "a hasty early draw: standing half upright and off balance, the katana only half swung out at arm length pointing up and ahead, left hand still on the scabbard, surprised face"],
+    ["tired", "a heavy late draw: body overreaching forward, the katana swept down low to the floor ahead of her, shoulders sagging, ponytail falling over her face"],
+    ["airStance", "in the air with knees tucked up, body curled, right hand gripping the hilt of the SHEATHED katana at her hip, eyes fixed ahead, ponytail floating up"],
+    ["airDraw", "a draw cut in the air: body stretched out level, legs trailing behind, right arm and katana swept straight out ahead at full reach, hair flying behind"],
+    ["recover", "after the cut: standing low and still, the drawn katana held out to the side and down behind her, eyes calm"]
+  ],
+  "refs": ["saya/base/key"],
+  "grounded": ["stance", "glint", "draw", "hasty", "tired", "recover"]
+}

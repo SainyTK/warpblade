@@ -9,6 +9,7 @@ export const coalmiteKind: EnemyKind = {
   box: (e) => [e.x - 7, e.y - e.ay - 9, e.x + 7, e.y - e.ay],
   center: (e) => [e.x, e.y - e.ay - 5],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => 0.9,
   rift: { height: 10, y: () => GROUND, riftY: () => GROUND - 8 },
   update: updateCoalmite,

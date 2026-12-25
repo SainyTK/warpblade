@@ -9,6 +9,7 @@ export const tollbell: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 11, e.x + 9, e.y + 9],
   center: (e) => [e.x, e.y - 1],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1.6, 2.2),
   rift: { height: 16, y: () => rng.range(36, 70), riftY: (y) => y },
   update: updateTollbell,

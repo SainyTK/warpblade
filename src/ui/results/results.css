@@ -330,3 +330,27 @@
     font-size: 20px;
   }
 }
+.run-mastery {
+  display: grid;
+  gap: 6px;
+}
+.run-mastery-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.1;
+}
+.run-mastery-head b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--accent);
+}
+.run-mastery-head span {
+  color: var(--gold);
+}
+.run-mastery-head .run-mastery-up {
+  color: var(--heal);
+}

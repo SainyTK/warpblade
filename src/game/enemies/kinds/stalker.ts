@@ -10,6 +10,7 @@ export const stalker: EnemyKind = {
   box: (e) => (sunk(e) ? [e.x - 9, e.y - 5, e.x + 9, e.y] : [e.x - 9, e.y - 20, e.x + 9, e.y]),
   center: (e) => (sunk(e) ? [e.x, e.y - 3] : [e.x, e.y - 11]),
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold", charge: "red" } },
   firstCooldown: () => 1,
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 12 },
   update: updateStalker,

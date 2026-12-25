@@ -10,6 +10,7 @@ export const spitbloom: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 27, e.x + 9, e.y],
   center: (e) => [e.x + e.face * 2, e.y - 16],
   rest: "walk",
+  duel: { role: "caster", attacks: { wind: "gold", charge: "gold" } },
   firstCooldown: () => rng.range(0.8, 1.6),
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 14 },
   update: updateSpitbloom,

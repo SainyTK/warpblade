@@ -22,6 +22,11 @@ def icon_images(hero: str) -> dict[str, Image.Image]:
     return images
 
 
+def rows_of(rects: dict[str, list[int]]) -> str:
+    rows = [f"  {json.dumps(ident)}: {json.dumps(rect)}" for ident, rect in rects.items()]
+    return "{\n" + ",\n".join(rows) + "\n}\n"
+
+
 def pack_icons(hero: str) -> None:
     images = icon_images(hero)
     ids = list(images)
@@ -34,7 +39,7 @@ def pack_icons(hero: str) -> None:
         rects[ident] = [x, y, ICON_SIZE, ICON_SIZE]
     folder = art_dir(hero)
     size = write_within(atlas, folder / "icons.webp", MAX_ICON_BYTES)
-    (folder / "icons.json").write_text(json.dumps(rects, indent=2) + "\n")
+    (folder / "icons.json").write_text(rows_of(rects))
     lacking = missing(hero)
     print(
         f"{hero}/icons from {technique_source(hero)}: {len(ids)} icons, {size} bytes"

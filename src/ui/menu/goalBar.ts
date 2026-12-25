@@ -3,7 +3,7 @@ import { el } from "../dom";
 
 export function goalBar(have: number, need: number, gained = 0): HTMLSpanElement {
   const box = el("span", "ach-progress");
-  const bar = el("span", "hero-bar");
+  const bar = el("span", "goal-bar");
   const fill = el("span", "");
   fill.style.width = `${Math.round((Math.min(have, need) / need) * 100)}%`;
   bar.append(fill);

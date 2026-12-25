@@ -1,0 +1,46 @@
+{
+  "intro": "air blows, plunges, executions and bare cuts in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "airA",
+      "in the air: wind-up for an air cut, sword raised behind his head, shield held under him, knees tucked, cape flying up"
+    ],
+    [
+      "airB",
+      "in the air: the air cut swung forward and down across his body, sword low ahead, shield arm back, legs trailing, cape whipping"
+    ],
+    [
+      "plungeA",
+      "in the air: gathering for a plunge, shield drawn up under his chin, sword held back, knees pulled to his chest, cape billowing"
+    ],
+    [
+      "plungeB",
+      "in the air: diving straight down shield first, kite shield pointed at the floor beneath him, body straight above it, sword held up behind, cape streaming straight up"
+    ],
+    [
+      "executeA",
+      "standing over a fallen foe: sword reversed in both hands raised high above his head with the point down, shield slung on his back, back arched, chin up"
+    ],
+    [
+      "executeB",
+      "the finishing blow: kneeling on one knee, sword driven straight down into the floor in front of him with both hands, head bowed, cape settling over his back"
+    ],
+    [
+      "bareCutA",
+      "no shield on his arm: wind-up for a sword cut, sword raised high behind his right shoulder, empty left hand thrust forward for balance, weight back"
+    ],
+    [
+      "bareCutB",
+      "no shield on his arm: the sword cut at full extension, sword swept down and forward at chest height, empty left hand flung back, deep front knee"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "executeA",
+    "executeB",
+    "bareCutA",
+    "bareCutB"
+  ]
+}

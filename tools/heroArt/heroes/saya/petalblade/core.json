@@ -1,0 +1,15 @@
+{
+  "intro": "a flowing step, a storm of petals and a finishing draw, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["flow", "a flowing sideways slide to the right: body low and turned side-on, feet skimming the floor, hand on the hilt of the SHEATHED pink katana, ribbon obi and sleeves flowing back like a stream of petals"],
+    ["stormA", "calling a storm of petals: standing with the pink katana raised flat above her head in one hand, the other hand open, ribbons rising, eyes closed"],
+    ["stormB", "turning in a slow circle with the pink katana held out level at full reach, layered kimono flaring, ribbon obi making a wide circle around her"],
+    ["stillA", "perfect stillness: standing upright, eyes closed, right hand on the hilt of the SHEATHED pink katana, ribbons and petals frozen in mid air"],
+    ["stillCut", "a lightning cut in frozen time: body low and stretched forward as if appearing from a streak, pink katana out ahead, ribbon trailing behind in a long line"],
+    ["executeA", "about to finish: crouched very low, right hand on the hilt of the SHEATHED pink katana, eyes shut, body leaning far forward, ribbon lifting"],
+    ["executeB", "past the foe after the finishing cut: standing tall facing right, the pink katana held out low behind her to the left, ribbon and sleeves whipping forward"],
+    ["powerAlt", "a great surge of power: feet apart, back arched, arms thrown out and down, eyes glowing pink, ribbons and hair blown straight up in a whirl of petals"]
+  ],
+  "refs": ["saya/petalblade/key"],
+  "grounded": ["flow", "stormA", "stormB", "stillA", "stillCut", "executeA", "executeB", "powerAlt"]
+}

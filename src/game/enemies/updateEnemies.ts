@@ -1,5 +1,4 @@
-import { tickDuel } from "../../combat";
-import { FLINCH } from "../../constants/combat";
+import { tickDuel, tickTell } from "../../combat";
 import { FORMATION } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
@@ -17,10 +16,9 @@ import { updateStagger } from "./stagger";
 import { updateStatus } from "./status";
 
 function attackPace(e: Enemy): number {
-  if (e.armored || e.duel.steel > 0) return 1;
   const [cx, cy] = enemyCenter(e);
-  const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FLINCH.lift;
-  return near ? FLINCH.cooldownPace : 0;
+  const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FORMATION.lift;
+  return near || e.duel.steel > 0 || e.rank !== "minion" ? FORMATION.coolPace : 0;
 }
 
 /** a tripped or landed foe lies still and slides to a stop */
@@ -37,10 +35,9 @@ function updateStunned(e: Enemy, dt: number): boolean {
   return true;
 }
 
-function updateEnemy(e: Enemy, dt: number): void {
+function actFoe(e: Enemy, dt: number): void {
   const room = coop();
   room?.nearest(e.x, e.y);
-  tickDuel(e, dt);
   const status = updateStatus(e, dt);
   if (e.hp <= 0 || bossHeld(e) || playsScript(e, dt)) return;
   room?.nearest(e.x, e.y);
@@ -61,6 +58,12 @@ function updateEnemy(e: Enemy, dt: number): void {
     e.x = heldAt;
     e.vx = 0;
   }
+}
+
+function updateEnemy(e: Enemy, dt: number): void {
+  tickDuel(e, dt);
+  actFoe(e, dt);
+  tickTell(e, dt);
 }
 
 export function updateEnemies(dt: number): void {

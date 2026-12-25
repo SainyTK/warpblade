@@ -10,6 +10,7 @@ export const moldmite: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 9, e.x + 7, e.y],
   center: (e) => [e.x, e.y - 5],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.8, 1.4),
   rift: { height: 9, y: () => GROUND, riftY: () => GROUND - 7 },
   update: updateMoldmite,
