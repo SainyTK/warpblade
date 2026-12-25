@@ -20,7 +20,7 @@ export interface ThrustStep {
 type Kind = "plain" | "on" | "off";
 
 const BLOW: Readonly<Record<Kind, number>> = { plain: 0.06, on: 0.045, off: 0.085 };
-const REACH: Readonly<Record<Kind, number>> = { plain: 1, on: 1.5, off: 0.6 };
+const REACH: Readonly<Record<Kind, number>> = { plain: 1, on: 1.5, off: 0.35 };
 const POWER: Readonly<Record<Kind, number>> = { plain: 1, on: 1.3, off: 0.4 };
 const STEP_SPEED: Readonly<Record<Kind, number>> = { plain: 110, on: 180, off: 30 };
 const SQUASH: Readonly<Record<Kind, readonly [number, number]>> = {
