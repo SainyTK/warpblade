@@ -3,7 +3,7 @@ import type { Platform, Point } from "../types/world";
 import { clamp } from "../utils/math";
 import { stageBounds, stagePlatforms, stageWalls } from "./adventure";
 
-const EDGE = 8;
+const EDGE = 20;
 const BODY_RADIUS = 5;
 const PLATFORM_REACH = 3;
 const FLOOR_TOLERANCE = 0.01;

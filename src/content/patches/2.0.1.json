@@ -19,6 +19,10 @@
             {
               "kind": "note",
               "text": "A hero who reaches the top of the picture stops rising there and falls as usual."
+            },
+            {
+              "kind": "note",
+              "text": "At both ends of the field a hero stops a step earlier, so the picture's edge no longer cuts them in half."
             }
           ]
         },
