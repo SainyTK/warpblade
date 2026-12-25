@@ -1,4 +1,5 @@
-import type { ElementId } from "./campaign";
+/** the voice of a burst of power */
+export type SpellVoice = "blaze" | "frost" | "storm" | "venom" | "void";
 
 export type SoundId =
   | "swing"
@@ -67,4 +68,4 @@ export type MusicTrack = "map" | "stage1" | "stage2" | "stage3" | "stage4" | "bo
 
 export type SpellSound = Extract<SoundId, `spell${string}`>;
 
-export type ElementSounds = Record<ElementId, SpellSound>;
+export type ElementSounds = Record<SpellVoice, SpellSound>;
