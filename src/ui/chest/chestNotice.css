@@ -52,20 +52,9 @@
   animation: chest-rise 220ms steps(4) both;
   animation-delay: var(--delay, 0ms);
 }
-.chest-reward[data-kind="art"] {
-  --accent: var(--crystal);
-  --accent-dark: #0e3424;
-}
-.chest-reward[data-kind="heal"] {
+.chest-reward[data-kind="rest"] {
   --accent: var(--heal);
   --accent-dark: #123a2a;
-}
-.chest-reward[data-kind="evolve"] {
-  --accent: var(--gold);
-  --accent-dark: var(--gold-dark);
-}
-.chest-reward[data-kind="evolve"] .chest-icon {
-  animation: chest-shimmer 800ms steps(1) infinite;
 }
 .chest-icon {
   display: grid;
@@ -76,10 +65,10 @@
   background: var(--night);
   border: 2px solid var(--accent);
 }
-.chest-icon img {
-  width: 32px;
-  height: 32px;
-  image-rendering: pixelated;
+.chest-icon .technique-badge {
+  --size: 28px;
+  border: 0;
+  box-shadow: none;
 }
 .chest-body {
   display: grid;
@@ -120,9 +109,8 @@
     height: 26px;
     border-width: 1px;
   }
-  .chest-icon img {
-    width: 24px;
-    height: 24px;
+  .chest-icon .technique-badge {
+    --size: 22px;
   }
   .chest-name {
     font-size: 13px;
@@ -152,17 +140,10 @@
     transform: translateY(6px);
   }
 }
-@keyframes chest-shimmer {
-  50% {
-    border-color: var(--gold-glint);
-    box-shadow: inset 0 0 0 1px var(--brass);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .chest-notice,
   .chest-title,
-  .chest-reward,
-  .chest-reward[data-kind="evolve"] .chest-icon {
+  .chest-reward {
     transition: none;
     animation: none;
   }

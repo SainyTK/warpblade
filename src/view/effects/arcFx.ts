@@ -1,5 +1,5 @@
 import type { Scene } from "three";
-import { VIEW } from "../constants";
+import { CROWD, VIEW } from "../constants";
 import { setRamp } from "../gpu/color";
 import { place } from "../gpu/placedMaterial";
 import type { Projection } from "../projection";
@@ -20,6 +20,7 @@ const makeMaterial = () =>
     uExtent: { value: 0 },
     uFace: { value: 1 },
     uSeed: { value: 0 },
+    uThin: { value: 0 },
   });
 
 export function arcFx(scene: Scene) {
@@ -36,7 +37,8 @@ export function arcFx(scene: Scene) {
       const extent = radius + HAIRLINE;
       const squash = cue.squash ?? 1;
       u.uRadius.value = radius;
-      u.uWidth.value = cue.width * VIEW.res;
+      u.uWidth.value = cue.width * VIEW.res * (live.thin ? CROWD.width : 1);
+      u.uThin.value = live.thin ? 1 : 0;
       u.uFrom.value = cue.from;
       u.uSweep.value = Math.min(360, Math.abs(cue.to - cue.from));
       u.uDir.value = cue.to < cue.from ? -1 : 1;

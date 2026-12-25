@@ -1,5 +1,7 @@
+import type { FormId } from "./heroSheet";
+
 export interface EndingRecord {
   hero: string;
-  job: string | null;
+  form: FormId;
   seconds: number;
 }

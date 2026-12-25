@@ -1,22 +1,23 @@
-import { form, rankXp, takeForm } from "../combat";
+import { ascend, form, rankXp, takeForm } from "../combat";
 import { MAX_LEVEL, REST } from "../constants/growth";
 import { PAL } from "../constants/palette";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
 import { sfx } from "../services/audio";
+import { secretOpen } from "../store/mastery";
 import { armoryBonus, runRates } from "../store/meta";
 import { noteSeen } from "../store/seen";
 import type { Card, PickKind } from "../types/build";
 import { PK } from "../types/particle";
 import type { PickAnswer } from "../types/pick";
 import { withTechnique } from "../utils/build";
-import { pickKindOf } from "../utils/cards";
 import { picksBetween } from "../utils/cardSupply";
+import { type CardView, pickKindOf } from "../utils/cards";
 import { formOf } from "../utils/forms";
 import { xpToNext } from "../utils/progression";
 import { ascensionSeenId, formSeenId, techniqueSeenId } from "../utils/seen";
 import { withShards } from "../utils/shards";
 import { computeStats } from "../utils/stats";
-import { isAdventure, notePicksDue } from "./adventure";
+import { notePicksDue } from "./adventure";
 import { showBanner } from "./banners";
 import { coop } from "./coopHooks";
 import { createFloorRing } from "./effects/floorRing";
@@ -64,9 +65,8 @@ export function gainXp(amount: number): void {
   }
   progress.xp += amount;
   const from = progress.level;
-  const arena = !isAdventure();
-  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level, arena)) {
-    progress.xp -= xpToNext(progress.level, arena);
+  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level)) {
+    progress.xp -= xpToNext(progress.level);
     progress.level++;
   }
   if (progress.level >= MAX_LEVEL) {
@@ -106,6 +106,13 @@ export function leavePicks(): void {
   }
 }
 
+export const cardView = (): CardView => ({
+  hero: character,
+  form: hero.form,
+  build: progress.build,
+  secretOpen: (formId) => secretOpen(character.id, formId),
+});
+
 export const nextPick = (): PickKind | null => {
   const kind = progress.picks[0];
   return kind === undefined ? null : pickKindOf(kind, { form: hero.form, build: progress.build });
@@ -136,6 +143,7 @@ function takeClass(id: string): void {
 
 function takeAscension(id: string): void {
   progress.build = { ...progress.build, ascension: id };
+  ascend();
   const name = character.forms.ascensions.find((a) => a.id === id)?.name ?? id;
   showBanner(name, 2.4, "build");
   noteSeen(ascensionSeenId(id));

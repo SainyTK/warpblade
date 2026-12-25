@@ -38,7 +38,7 @@ export function sceneWave(): number {
 const RUN_END_SCREENS: ReadonlySet<MenuScreen> = new Set<MenuScreen>(["result", "ending"]);
 
 const endedScene = (): RunScene | null =>
-  menuContext() === "title" && RUN_END_SCREENS.has(menuScreen()) ? (lastRun().scene ?? null) : null;
+  menuContext() === "title" && RUN_END_SCREENS.has(menuScreen()) ? (lastRun()?.scene ?? null) : null;
 
 const usesArena = (): boolean => !endedScene() && (menuContext() === "title" || !isAdventure());
 

@@ -32,6 +32,20 @@ float unbleached(vec3 c, vec3 l) {
   );
   return max(max(k.r, max(k.g, k.b)), 0.0);
 }
+vec4 sceneAt(vec2 s) {
+  vec2 p = clamp(floor(s), vec2(0.0), SIZE - 1.0);
+  return texelFetch(uScene, ivec2(int(p.x), int(SIZE.y - 1.0 - p.y)), 0);
+}
+float lumOf(vec3 c) {
+  return dot(c, vec3(0.299, 0.587, 0.114));
+}
+vec3 impactTone(vec3 c, bool figure) {
+  bool bright = lumOf(c) > 0.45;
+  if (uImpact == 1) {
+    return figure ? uInk : bright ? uImpactLight : mix(uImpactLight, uInk, 0.22);
+  }
+  return figure ? uImpactLight : bright ? uInk : mix(uInk, uImpactLight, 0.16);
+}
 vec2 bend(vec2 s) {
   for (int i = 0; i < ${RINGS.most}; i++) {
     if (i >= uRingCount) {
@@ -58,7 +72,7 @@ bool speedLine(vec2 q) {
   float ray = floor(turn * ${SPEED_LINES.rays}.0);
   float tick = floor(uSpeed.w * ${SPEED_LINES.rate}.0);
   float pick = hash11(ray * 7.13 + tick * 1.7);
-  if (pick < 1.0 - 0.45 * uSpeed.z) {
+  if (pick < 1.0 - 0.8 * uSpeed.z) {
     return false;
   }
   float start = ${SPEED_LINES.inner} + hash11(ray * 3.7 + tick) * 0.22;
@@ -72,7 +86,8 @@ void main() {
   vec2 q = vec2(gl_FragCoord.x, SIZE.y - gl_FragCoord.y);
   vec2 cam = uPunch.xy + (q - uPunch.xy) / (1.0 + uPunch.z);
   vec2 s = clamp(floor(bend(cam)), vec2(0.0), SIZE - 1.0);
-  vec3 c = texelFetch(uScene, ivec2(int(s.x), int(SIZE.y - 1.0 - s.y)), 0).rgb;
+  vec4 picture = sceneAt(s);
+  vec3 c = picture.rgb;
   vec2 art = (floor(s / ${VIEW.res}.0) * ${VIEW.res}.0 + ${VIEW.res / 2}.0) / SIZE;
   vec3 light = texture(uBloom, vec2(art.x, 1.0 - art.y)).rgb * uBloomStrength;
   c += light * unbleached(c, light);
@@ -80,8 +95,7 @@ void main() {
     c = uSpeedColor;
   }
   if (uImpact > 0) {
-    bool bright = dot(c, vec3(0.299, 0.587, 0.114)) > 0.4;
-    c = (bright == (uImpact == 1)) ? uImpactLight : uInk;
+    c = impactTone(c, picture.a > 0.5);
   }
   vec2 o = clamp(floor(cam), vec2(0.0), SIZE - 1.0);
   vec4 over = texelFetch(uOverlay, ivec2(int(o.x), int(o.y)), 0);

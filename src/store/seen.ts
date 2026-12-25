@@ -1,5 +1,5 @@
 import { isPlaytestSession } from "../services/playtestStart";
-import { saveSeen, savedSeen } from "./meta";
+import { savedSeen, saveSeen } from "./meta";
 
 export const hasSeen = (id: string): boolean => isPlaytestSession() || savedSeen().includes(id);
 

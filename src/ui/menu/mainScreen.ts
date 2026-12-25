@@ -2,17 +2,16 @@ import { REPO_URL } from "../../constants/feedback";
 import { FACE_PIXELS } from "../../constants/portrait";
 import { GAME_VERSION, SITE_PAGES } from "../../constants/sitePages";
 import { STAGE_ORDER } from "../../constants/stageGraph";
-import { STAGE_WAVES } from "../../constants/waves";
-import { isAdventure, stageStatus } from "../../game/adventure";
-import { character, chooseCharacter, game, progress } from "../../game/state";
+import { stageStatus } from "../../game/adventure";
+import { character, progress } from "../../game/state";
 import { inRoom, roomView } from "../../store/coop";
-import { chosenJob } from "../../store/jobs";
+import { startForm } from "../../store/mastery";
 import { stagesCleared } from "../../store/stageRecords";
 import type { MenuContext, MenuScreen, MenuView } from "../../types/menu";
-import { jobTitle } from "../../utils/jobs";
+import { formOf } from "../../utils/forms";
 import { el } from "../dom";
 import { showPortrait } from "../portrait";
-import { heldList } from "../skills/heldList";
+import { heldList } from "../run/heldList";
 import { leaveRoom } from "./coopActions";
 import { leaveMenu, quitRun, restartRun } from "./menuActions";
 import { menuItem } from "./menuItem";
@@ -52,19 +51,18 @@ function titleFooter(): HTMLElement {
 function startItem(): HTMLButtonElement {
   const item = screenItem("", "hero");
   item.classList.add("title-start");
-  item.style.setProperty("--accent", character.accent);
+  const formDef = formOf(character, startForm(character.id));
+  item.style.setProperty("--accent", formDef.look.accent);
   const face = el("img", "title-face");
   face.alt = "";
-  const job = chosenJob(character.id);
-  showPortrait(face, character.id, job, "face", FACE_PIXELS);
+  showPortrait(face, character.id, formDef.id, "face", FACE_PIXELS);
   const text = el("span", "title-start-text");
-  text.append(el("b", "", "Start"), el("small", "", `${character.name}, ${jobTitle(character, job).toLowerCase()}`));
+  text.append(el("b", "", "Start"), el("small", "", `${character.name}, ${formDef.name}`));
   item.append(face, text, el("span", "title-cleared", `${stagesCleared()} / ${STAGE_ORDER.length} stages`));
   return item;
 }
 
 function titleScreen(): MenuView {
-  chooseCharacter(character, inRoom() ? null : chosenJob(character.id));
   const list = el("nav", "menu-list title-list");
   list.setAttribute("aria-label", "Start menu");
   if (inRoom()) list.append(screenItem(`Room ${roomView().code}`, "coop"));
@@ -92,10 +90,10 @@ function pauseScreen(): MenuView {
       screenItem("Options", "options"),
       menuItem("Leave room", leaveRoom, "Leave? Press again"),
     );
-    content.append(list, heldList(progress.build));
+    content.append(list, heldList());
     return {
       title: `Room ${roomView().code}`,
-      subtitle: `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
+      subtitle: `${stageStatus()}, level ${progress.level}`,
       content,
     };
   }
@@ -106,12 +104,10 @@ function pauseScreen(): MenuView {
     screenItem("Options", "options"),
     menuItem("Quit run", quitRun, "Quit? Press again"),
   );
-  content.append(list, heldList(progress.build));
+  content.append(list, heldList());
   return {
     title: "Paused",
-    subtitle: isAdventure()
-      ? `${stageStatus()}, level ${progress.level}`
-      : `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
+    subtitle: `${stageStatus()}, level ${progress.level}`,
     content,
   };
 }

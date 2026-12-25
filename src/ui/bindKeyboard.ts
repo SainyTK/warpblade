@@ -1,5 +1,4 @@
 import { KEYMAP, MENU_KEYMAP } from "../constants/input";
-import { DRILL_KEYMAP, usesDrill } from "../drill";
 import { showBanner } from "../game/banners";
 import { press, release, releaseAll } from "../game/input";
 import { game } from "../game/state";
@@ -21,7 +20,7 @@ export function bindKeyboard(): void {
     sfx.start();
     // typing in a box, such as a room code, types; only Enter, Escape and the arrows still move through the menu
     if (ev.target instanceof HTMLInputElement && !TYPING_EXITS.includes(ev.code)) return;
-    const action = (usesDrill() ? DRILL_KEYMAP : KEYMAP)[ev.code];
+    const action = KEYMAP[ev.code];
     if (action === "mute" || action === "fullscreen") {
       ev.preventDefault();
       if (ev.repeat) return;

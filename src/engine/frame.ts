@@ -436,39 +436,96 @@ function litPixel(c: number, lr: number, lg: number, lb: number): number {
   const b = (cb0 + lb * k + flashed.b) | 0;
   return 0xff000000 | ((b > 255 ? 255 : b) << 16) | ((g > 255 ? 255 : g) << 8) | (r > 255 ? 255 : r);
 }
-function copyDarkRows(out32: Uint32Array, ly: number): void {
-  for (let i = ly * RES * FW, end = i + RES * FW; i < end; i++) out32[i] = opaque(color[i]);
+/** the colour buffer as it stood when the base of a split frame was finished */
+const baseColor = new Uint32Array(FN);
+/** the colour buffer before the figures (foes, heroes and their effects) of a split frame were drawn */
+const worldColor = new Uint32Array(FN);
+/** keep the world drawn so far: pixels of the base that change after this are figures, opaque in the base's alpha */
+export function holdWorld(): void {
+  worldColor.set(color);
 }
+const WORLD_ALPHA = 0x00ffffff;
+/** keep the colour drawn so far as the base; what is drawn after it becomes the overlay of `compositeSplit` */
+export function holdBase(): void {
+  baseColor.set(color);
+}
+/** the toned light of one art pixel, and whether it lights anything */
+const toning = { r: 0, g: 0, b: 0, lit: false };
+function toneAt(li: number, flash: number): void {
+  let lr = lightR[li];
+  let lg = lightG[li];
+  let lb = lightB[li];
+  toning.lit = lr + lg + lb + flash >= 1;
+  if (toning.lit) {
+    const most = lr > lg ? (lr > lb ? lr : lb) : lg > lb ? lg : lb;
+    if (most > TONE_KNEE) {
+      // toned by the brightest channel, so stacked coloured light keeps its hue instead of clipping to white
+      const share = toned(most) / most;
+      lr *= share;
+      lg *= share;
+      lb *= share;
+    }
+  }
+  toning.r = lr;
+  toning.g = lg;
+  toning.b = lb;
+}
+function setFlash(flash: number): void {
+  flashed.r = toned(flash * 0.7);
+  flashed.g = toned(flash * 0.75);
+  flashed.b = toned(flash);
+}
+const darkRow = (ly: number, flash: number): boolean => flash <= 0 && (ly < litRows.top || ly > litRows.bottom);
 /** color plus light into RGBA bytes, with an optional flat cold flash; rows and pixels without light skip the sums */
 export function composite(out: Uint8ClampedArray, flash: number): void {
   // little endian RGBA bytes read as one word are ABGR
   const out32 = new Uint32Array(out.buffer, out.byteOffset, FN);
-  flashed.r = toned(flash * 0.7);
-  flashed.g = toned(flash * 0.75);
-  flashed.b = toned(flash);
+  setFlash(flash);
   for (let ly = 0; ly < H; ly++) {
-    if (flash <= 0 && (ly < litRows.top || ly > litRows.bottom)) {
-      copyDarkRows(out32, ly);
+    if (darkRow(ly, flash)) {
+      for (let i = ly * RES * FW, last = i + RES * FW; i < last; i++) out32[i] = opaque(color[i]);
       continue;
     }
     const first = ly * RES * FW;
     for (let lx = 0, li = ly * W; lx < W; lx++, li++) {
-      let lr = lightR[li];
-      let lg = lightG[li];
-      let lb = lightB[li];
-      const lit = lr + lg + lb + flash >= 1;
-      if (lit) {
-        const most = lr > lg ? (lr > lb ? lr : lb) : lg > lb ? lg : lb;
-        if (most > TONE_KNEE) {
-          // toned by the brightest channel, so stacked coloured light keeps its hue instead of clipping to white
-          const share = toned(most) / most;
-          lr *= share;
-          lg *= share;
-          lb *= share;
-        }
-      }
+      toneAt(li, flash);
+      const { r, g, b, lit } = toning;
       for (let v = 0, i = first + lx * RES; v < RES; v++, i += FW)
-        for (let u = i; u < i + RES; u++) out32[u] = lit ? litPixel(color[u], lr, lg, lb) : opaque(color[u]);
+        for (let u = i; u < i + RES; u++) out32[u] = lit ? litPixel(color[u], r, g, b) : opaque(color[u]);
+    }
+  }
+}
+/**
+ * One pass that writes two pictures: `base`, the colour held by `holdBase` under this frame's light, and `overlay`,
+ * the pixels drawn since then, lit the same way, with every other pixel left fully transparent. The base's alpha is
+ * opaque on figures (what changed after `holdWorld`) and zero on the world.
+ */
+export function compositeSplit(base: Uint8ClampedArray, overlay: Uint8ClampedArray, flash: number): void {
+  const base32 = new Uint32Array(base.buffer, base.byteOffset, FN);
+  const over32 = new Uint32Array(overlay.buffer, overlay.byteOffset, FN);
+  setFlash(flash);
+  for (let ly = 0; ly < H; ly++) {
+    if (darkRow(ly, flash)) {
+      for (let i = ly * RES * FW, last = i + RES * FW; i < last; i++) {
+        const now = color[i];
+        const held = baseColor[i];
+        base32[i] = held === worldColor[i] ? opaque(held) & WORLD_ALPHA : opaque(held);
+        over32[i] = now === held ? 0 : opaque(now);
+      }
+      continue;
+    }
+    const first = ly * RES * FW;
+    for (let lx = 0, li = ly * W; lx < W; lx++, li++) {
+      toneAt(li, flash);
+      const { r, g, b, lit } = toning;
+      for (let v = 0, i = first + lx * RES; v < RES; v++, i += FW)
+        for (let u = i; u < i + RES; u++) {
+          const now = color[u];
+          const held = baseColor[u];
+          const litHeld = lit ? litPixel(held, r, g, b) : opaque(held);
+          base32[u] = held === worldColor[u] ? litHeld & WORLD_ALPHA : litHeld;
+          over32[u] = now === held ? 0 : lit ? litPixel(now, r, g, b) : opaque(now);
+        }
     }
   }
 }

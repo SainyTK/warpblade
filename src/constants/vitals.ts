@@ -1,5 +1,4 @@
 import type { ShardKind } from "../types/game";
-import type { SkillPact } from "../types/skill";
 
 export const SHARD_GAIN: Readonly<Record<ShardKind, number>> = { heart: 3, mana: 2 };
 
@@ -22,14 +21,6 @@ export const SHARD_MOTION = {
 /** in a big foe fight a shard shows as a word this high over the hero, with no plate across the stage */
 export const SHARD_CUE_LIFT = 38;
 
-export const SHARD_NAME: Readonly<Record<ShardKind, string>> = { heart: "Heart Shard", mana: "Mana Shard" };
-
-export const PACT = {
-  blood: { hp: -0.4, power: 0.06 },
-  mending: { hp: 0.3, mp: -0.25 },
-  focus: { mp: 0.35, power: -0.03 },
-} as const satisfies Record<string, SkillPact>;
-
-export const DRAIN_FLOOR = 1;
+export const SHARD_NAME: Readonly<Record<ShardKind, string>> = { heart: "Heart Shard", mana: "Energy Shard" };
 
 export const VITAL_BAR = { start: 0.6, fullShards: { heart: 36, mana: 21 } } as const;

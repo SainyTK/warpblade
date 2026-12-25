@@ -1,6 +1,5 @@
 import type { Feat } from "./achievement";
 import type { Card, PickToolKey } from "./build";
-import type { ArtId } from "./campaign";
 import type { CrystalWatch } from "./defense";
 import type { GameMode } from "./game";
 import type { InputAction } from "./input";
@@ -56,8 +55,8 @@ export interface GuestHud {
 
 export interface Loadout {
   items: Record<string, number>;
-  skills: string[];
-  arts: ArtId[];
+  /** Class Mastery keys whose secret technique is open */
+  secrets: string[];
   tools: Partial<Record<PickToolKey, number>>;
 }
 

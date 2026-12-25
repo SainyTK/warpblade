@@ -18,8 +18,8 @@ export const tech = (id: string): number => progress.build.techniques[id] ?? 0;
 
 export const ascended = (id: string): boolean => progress.build.ascension === id;
 
-/** take up a class: its kit's own state is added to what the hero already carries */
-export function takeForm(id: FormId): void {
+/** the hero carries this class from now on: its kit's own state is added to what they already have */
+export function wearForm(id: FormId): void {
   const carried = own();
   hero.form = id;
   hero.run = null;

@@ -1,12 +1,10 @@
-import { STAGE_WAVES } from "../../constants/waves";
-import { isAdventure } from "../../game/adventure";
 import { game } from "../../game/state";
 import { isTraining } from "../../game/training";
+import { skillArtUrl } from "../../skillArt";
 import { inRoom, roomView } from "../../store/coop";
 import { changeGate } from "../changeGate";
 import { coinIcon } from "../coinIcon";
 import { byId } from "../dom";
-import { iconUrl } from "../skills/icons/iconImage";
 
 const coins = byId("coinText");
 const kills = byId("downCount");
@@ -20,14 +18,12 @@ function showIcons(): void {
   if (iconsShown) return;
   iconsShown = true;
   coinCount.prepend(coinIcon());
-  killIcon.src = iconUrl("curse");
+  killIcon.src = skillArtUrl("curse") ?? "";
 }
 
 function statusText(): string {
-  if (isAdventure()) return "";
   if (isTraining()) return "TRAINING GROUND";
-  if (inRoom()) return roomView().status.toUpperCase();
-  return game.wave > 0 ? `WAVE ${game.wave}/${STAGE_WAVES}` : "";
+  return inRoom() ? roomView().status.toUpperCase() : "";
 }
 
 export function updateTally(): void {

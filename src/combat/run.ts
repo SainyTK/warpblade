@@ -2,6 +2,7 @@ import { isHeld } from "../game/input";
 import { hero } from "../game/state";
 import { sfx } from "../services/audio";
 import type { Button, HitSpec, MoveDef, MoveRun } from "../types/moves";
+import { aftershock } from "./aftershock";
 import { kit } from "./form";
 import { deny, giveEnergy } from "./meters";
 import { heldDirection } from "./presses";
@@ -47,6 +48,7 @@ export function cutRun(): void {
   const run = hero.run;
   hero.run = null;
   if (run) {
+    aftershock(run);
     kit().ended?.(run, run.t < run.def.time);
   }
 }
@@ -56,7 +58,12 @@ const fits = (def: MoveDef): boolean => !def.needs || (def.needs === "floor") ==
 /** begin a move of the kit's; false when it cannot be paid for or needs other footing */
 export function start(id: string, options: StartOptions = {}): boolean {
   const def = kit().moves[id];
-  if (!def || !fits(def)) {
+  return def !== undefined && startMove(id, def, options);
+}
+
+/** begin a move every hero shares */
+export function startMove(id: string, def: MoveDef, options: StartOptions = {}): boolean {
+  if (!fits(def)) {
     return false;
   }
   if (def.energy && hero.energy < def.energy) {
@@ -188,6 +195,7 @@ export function stepRun(dt: number): void {
   if (hero.run === run && run.t >= run.def.time) {
     hero.run = null;
     hero.state = hero.ground ? "idle" : "air";
+    aftershock(run);
     kit().ended?.(run, false);
   }
 }
