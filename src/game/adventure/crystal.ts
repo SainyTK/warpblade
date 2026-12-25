@@ -12,7 +12,7 @@ import { kindOf } from "../enemies/kinds";
 import { besiegingFoe, setBesiegingFoe } from "../foeTarget";
 import { fxRng, game, hero, lights, particles } from "../state";
 import { shake } from "../world";
-import { bigFoeStands, type Defense, defense } from "./defense";
+import { type Defense, defense } from "./defense";
 import { huntsHero } from "./hunt";
 
 const CENTER_Y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
@@ -117,7 +117,7 @@ export function strikeCrystal(amount: number): boolean {
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
   const side = Math.sign(foe.x - crystal.x) || 1;
-  if (bigFoeStands(run) && !harming.has(foe)) {
+  if (!harming.has(foe)) {
     crystal.glance = CRYSTAL_WARD.seconds;
     crystal.glanceSide = side;
     return true;
@@ -140,5 +140,5 @@ export function updateSiege(dt: number): void {
   for (const e of pressers)
     if (kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
-  harming = new Set(pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.bigFightSiegeFoes));
+  harming = new Set(pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.siegeFoes));
 }

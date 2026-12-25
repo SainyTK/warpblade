@@ -1,4 +1,10 @@
-import { BIG_FOE_CALLS, BIG_FOE_XP_SHARE, type BigFoeCall } from "../../constants/defense";
+import {
+  BIG_FOE_CALLS,
+  BIG_FOE_XP_SHARE,
+  type BigFoeCall,
+  BREATHER_SECONDS,
+  THIN_FIELD_HASTE,
+} from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
 import { sfx } from "../../services/audio";
 import { ARTS } from "../../stages/arts";
@@ -75,6 +81,7 @@ function callBigFoe(run: Defense, call: BigFoeCall): void {
 function bigFoeDown(run: Defense, fallen: BigFoeOnField): void {
   run.bigFoes = run.bigFoes.filter((entry) => entry !== fallen);
   run.bigFoesDefeated++;
+  run.packIn = BREATHER_SECONDS * THIN_FIELD_HASTE;
   if (fallen.kind === "mini") run.miniDefeated = true;
   if (fallen.kind === "boss") run.bossDefeated = true;
   game.cleared++;

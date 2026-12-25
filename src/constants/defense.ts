@@ -5,7 +5,7 @@ type Anchors = readonly (readonly [share: number, value: number])[];
 
 export const DEFENSE_SECONDS = 300;
 
-export const FIELD = { half: 440, edgeClear: 80, crystalClear: 60, edgeInset: 24 } as const;
+export const FIELD = { half: 440, edgeClear: 134, ledgeNudge: 60, crystalClear: 60, edgeInset: 24 } as const;
 
 /** the level band: fast early, slower toward the top, since each level costs more experience */
 export const LEVEL_BY_SHARE: Anchors = [
@@ -18,27 +18,36 @@ export const LEVEL_BY_SHARE: Anchors = [
   [1, 30],
 ];
 
-/** foes that come through the rifts per hundredth of the stage, so a shorter stage brings the same foes faster; the
- *  dip is where the ladder's second step, at 20 hits, takes over */
 export const FOES_PER_HUNDREDTH: Anchors = [
-  [0, 3.3],
-  [0.06, 4.5],
-  [0.07, 1.8],
-  [0.45, 2.52],
-  [0.8, 3.3],
-  [1, 4.2],
+  [0, 4],
+  [0.07, 5],
+  [0.2, 5],
+  [0.45, 5.6],
+  [0.8, 6.2],
+  [1, 7],
 ];
 
 export const ALIVE_CAP_BY_SHARE: Anchors = [
-  [0, 17],
-  [0.45, 25],
-  [1, 36],
+  [0, 12],
+  [0.45, 20],
+  [1, 28],
 ];
 
+export const THIN_FIELD_BY_SHARE: Anchors = [
+  [0, 9],
+  [0.2, 12],
+  [0.45, 14],
+  [1, 18],
+];
+
+export const THIN_FIELD_HASTE = 4;
+
+export const BREATHER_SECONDS = 3;
+
 export const PACK_SIZE_BY_SHARE: Anchors = [
-  [0, 2],
-  [0.33, 3],
-  [0.75, 4],
+  [0, 3],
+  [0.33, 3.5],
+  [0.75, 4.5],
   [1, 5],
 ];
 
@@ -91,7 +100,7 @@ export interface SideStyle {
 
 export const SIDE_STYLE: Readonly<Record<DefenseSide, SideStyle>> = {
   west: { flies: false, packScale: 1.5, eliteEvery: 0, rungsBack: 1, label: "West" },
-  east: { flies: false, packScale: 0.67, eliteEvery: 3, rungsBack: 0, label: "East" },
+  east: { flies: false, packScale: 0.67, eliteEvery: 6, rungsBack: 0, label: "East" },
   sky: { flies: true, packScale: 1, eliteEvery: 0, rungsBack: 0, label: "Sky" },
   below: { flies: false, packScale: 0.75, eliteEvery: 0, rungsBack: 0, label: "Below" },
 };
@@ -117,7 +126,7 @@ export const BIG_FOE_CALLS: readonly BigFoeCall[] = [
 export const BIG_FOE_XP_SHARE = { elite: 0.02, mini: 0.042, boss: 0.067 } as const;
 
 /** in a stage a called elite and the mini boss always leave a chest; any other elite only every `eliteEvery` elites */
-export const STAGE_CHEST = { eliteEvery: 15 } as const;
+export const STAGE_CHEST = { eliteEvery: 30 } as const;
 
 export const COOP_ALIVE_CAP_SCALE = 1.5;
 
@@ -125,15 +134,15 @@ export const HERO_HUNT_RANGE = { minion: 150, mini: 190, boss: 240 } as const;
 
 export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as const;
 
-export const MARCH = { near: 120, ease: 40, speed: 120, slowest: 18, most: 6 } as const;
+export const MARCH = { from: 34, ease: 20, closing: 85, speed: 165, fullAt: 180, slowest: 18, most: 8 } as const;
 
 export const CRYSTAL = {
   hp: 233,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.3,
+  strikeShare: 0.15,
   siegeReach: 60,
   shotReach: 90,
-  bigFightSiegeFoes: 3,
+  siegeFoes: 3,
   strikeSoundGap: 0.18,
   recoil: 2,
   strikeFlecks: 6,

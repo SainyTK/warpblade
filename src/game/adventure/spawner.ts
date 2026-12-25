@@ -11,6 +11,7 @@ import {
   SKY_RIFT_DISTANCE,
   SURGING_SIDE_SHARE,
   SWARM,
+  THIN_FIELD_HASTE,
   WAVE_JITTER,
 } from "../../constants/defense";
 import { RIFT_GATE } from "../../constants/riftGate";
@@ -26,6 +27,7 @@ import {
   packSize,
   secondsAt,
   shareAt,
+  thinField,
 } from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
 import { isRiftGate } from "../../utils/riftGate";
@@ -270,7 +272,8 @@ export function updateSpawns(run: Defense, dt: number): void {
     pourSwarm(run, run.swarm, dt);
     return;
   }
-  run.packIn -= dt;
+  const thin = !bigFoeStands(run) && alive() < roomCap(thinField(run.elapsed));
+  run.packIn -= dt * (thin ? THIN_FIELD_HASTE : 1);
   if (run.packIn > 0) return;
   const side = packSide(run);
   if (side) sendTimedPack(run, side);

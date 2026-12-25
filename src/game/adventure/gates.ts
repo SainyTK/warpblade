@@ -1,4 +1,4 @@
-import { SIDE_STYLE, SIDE_WARNING_SECONDS } from "../../constants/defense";
+import { SIDE_STYLE } from "../../constants/defense";
 import { PAL } from "../../constants/palette";
 import { RIFT_GATE } from "../../constants/riftGate";
 import { GROUND } from "../../constants/stage";
@@ -69,8 +69,7 @@ export function updateGates(run: Defense): void {
 
 function hastenNextWave(run: Defense): void {
   if (openLiveSides(run).length) return;
-  const soonest = run.elapsed + SIDE_WARNING_SECONDS + RIFT_GATE.quietSeconds;
-  run.fronts.turnAt = Math.min(run.fronts.turnAt, soonest);
+  run.fronts.turnAt = Math.min(run.fronts.turnAt, run.elapsed + RIFT_GATE.quietSeconds);
 }
 
 export function breakGate(run: Defense, gate: Enemy): void {

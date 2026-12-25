@@ -1,6 +1,6 @@
 import { HERO_HUNT_RANGE, HUNT, MARCH } from "../../constants/defense";
 import type { Enemy } from "../../types/enemy";
-import { clamp } from "../../utils/math";
+import { clamp, lerp } from "../../utils/math";
 import { isRiftGate } from "../../utils/riftGate";
 import { kindOf } from "../enemies/kinds";
 import { game, hero } from "../state";
@@ -43,8 +43,9 @@ function marchPace(e: Enemy): number {
   if (!run || run.end || !marches(e)) return 1;
   const toCrystal = Math.abs(e.x - run.crystal.x);
   const gap = heroStands() ? Math.min(toCrystal, Math.abs(e.x - hero.x)) : toCrystal;
-  const full = clamp(MARCH.speed / Math.max(MARCH.slowest, Math.abs(e.vx)), 1, MARCH.most);
-  return 1 + (full - 1) * clamp((gap - MARCH.near) / MARCH.ease);
+  const speed = lerp(MARCH.closing, MARCH.speed, clamp((gap - MARCH.from) / (MARCH.fullAt - MARCH.from)));
+  const full = clamp(speed / Math.max(MARCH.slowest, Math.abs(e.vx)), 1, MARCH.most);
+  return 1 + (full - 1) * clamp((gap - MARCH.from) / MARCH.ease);
 }
 
 export const stageFoePace = (e: Enemy): number => stagePace() * marchPace(e);

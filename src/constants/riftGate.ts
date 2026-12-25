@@ -1,9 +1,9 @@
 export const RIFT_GATE = {
   type: "riftgate",
-  inset: 62,
+  inset: 108,
   half: 13,
   height: 46,
-  hits: 14,
+  hits: 45,
   xpShare: 0.012,
   mendShare: 0.08,
   charge: 0.2,
@@ -13,7 +13,7 @@ export const RIFT_GATE = {
   heatFade: 1.1,
   packSpread: 8,
   packLead: 0.3,
-  quietSeconds: 1.5,
+  quietSeconds: 2.5,
   shake: { time: 0.35, amp: 3.5 },
   bannerSeconds: 2,
 } as const;

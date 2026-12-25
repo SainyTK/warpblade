@@ -10,7 +10,7 @@ export const EXPECTED_HERO_DAMAGE: readonly (readonly [level: number, times: num
 export const CROWD_TOUGHNESS: readonly (readonly [level: number, times: number])[] = [
   [1, 1],
   [14, 1],
-  [17, 5.8],
+  [17, 3.2],
   [24.4, 0.97],
   [30, 0.36],
 ];

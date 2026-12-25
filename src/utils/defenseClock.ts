@@ -7,6 +7,7 @@ import {
   LEVEL_BY_SHARE,
   PACK_SIZE_BY_SHARE,
   REVIVE,
+  THIN_FIELD_BY_SHARE,
 } from "../constants/defense";
 import { MAX_LEVEL } from "../constants/growth";
 import { clamp } from "./math";
@@ -40,6 +41,8 @@ export const foesPerSecond = (seconds: number): number =>
   (alongAnchors(FOES_PER_HUNDREDTH, shareAt(seconds)) * 100) / DEFENSE_SECONDS;
 
 export const aliveCap = (seconds: number): number => Math.round(alongAnchors(ALIVE_CAP_BY_SHARE, shareAt(seconds)));
+
+export const thinField = (seconds: number): number => alongAnchors(THIN_FIELD_BY_SHARE, shareAt(seconds));
 
 export const packSize = (seconds: number): number => alongAnchors(PACK_SIZE_BY_SHARE, shareAt(seconds));
 
