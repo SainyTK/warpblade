@@ -18,6 +18,7 @@ const DIM = 0.55;
 const FADE = 48;
 /** below the stage the stone fades into the night over this many art pixels */
 const DEPTH_FADE = 96;
+const DEEP = rgb(14, 12, 26);
 const JOIN_SPAN = 2;
 const JOIN_ROWS = 4;
 const RISE = 24;
@@ -70,7 +71,7 @@ export function paintBackdrop(out: ImageData, left: number, top: number): void {
     }
     if (wy >= H) {
       const fade = clamp((wy - H) / DEPTH_FADE);
-      return fade > bayerAt(wx, wy) ? P.sky[0] : scale((def.ground ?? groundAt)(wx, wy, P), floorToneAt(wx, wy));
+      return fade > bayerAt(wx, wy) ? DEEP : scale((def.ground ?? groundAt)(wx, wy, P), floorToneAt(wx, wy));
     }
     let y = wy;
     while (y >= SLAB_SKIP && standing(x, y)) y -= SLAB_SKIP;
@@ -157,7 +158,7 @@ function lightAround(width: number, height: number, left: number, top: number): 
   return light;
 }
 
-function groundBelow(rows: number, sky: Color): Uint32Array {
+function groundBelow(rows: number): Uint32Array {
   const { def, k } = scene();
   const P = paletteAt(def, k);
   const ground = def.ground ?? groundAt;
@@ -165,12 +166,12 @@ function groundBelow(rows: number, sky: Color): Uint32Array {
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < PLATE_W; x++) {
       const buried = clamp(y / DEPTH_FADE) > bayerAt(x, H + y);
-      below[y * PLATE_W + x] = buried ? sky : scale(ground(x, H + y, P), floorToneAt(x, H + y));
+      below[y * PLATE_W + x] = buried ? DEEP : scale(ground(x, H + y, P), floorToneAt(x, H + y));
     }
   return below;
 }
 
-function surroundings(width: number, height: number, left: number, top: number, sky: Color): Surroundings {
+function surroundings(width: number, height: number, left: number, top: number): Surroundings {
   const { world } = shownWorld();
   if (around?.world === world && around.width === width && around.height === height) return around;
   const rows = Math.min(DEPTH_FADE, Math.max(0, height - top - H));
@@ -179,7 +180,7 @@ function surroundings(width: number, height: number, left: number, top: number, 
     width,
     height,
     above: topRowsPerColumn(world.plate, TOP_BLUR, 1),
-    below: groundBelow(rows, sky),
+    below: groundBelow(rows),
     light: lightAround(width, height, left, top),
   };
   return around;
@@ -202,7 +203,7 @@ export function scrollBackdrop(out: ImageData, left: number, top: number): void 
   const { width, height, data } = out;
   const { def, k } = scene();
   const sky = paletteAt(def, k).sky[0];
-  const { world, above, below, light } = surroundings(width, height, left, top, sky);
+  const { world, above, below, light } = surroundings(width, height, left, top);
   const from = sheets(world);
   const put = (i: number, c: Color): void => {
     const lit = light[i];
