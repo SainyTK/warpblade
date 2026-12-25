@@ -167,13 +167,17 @@ function siege(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crowd: n
 
 const COIN_BAND = 14;
 
+const coinSeen = new WeakMap<object, number>();
+
 function coinInBand(game: Game): boolean {
   const { hero } = game.state;
   const coins = game.combat.objectsTagged("calder-shootable");
-  return coins.some(
-    (c: { x: number; y: number }) =>
-      Math.sign(c.x - hero.x) === hero.face && Math.abs(c.y - (hero.y - 20)) < COIN_BAND,
-  );
+  return coins.some((c: { x: number; y: number }) => {
+    const before = coinSeen.get(c) ?? c.y;
+    coinSeen.set(c, c.y);
+    const falling = c.y > before;
+    return falling && Math.sign(c.x - hero.x) === hero.face && Math.abs(c.y - (hero.y - 20)) < COIN_BAND;
+  });
 }
 
 function marked(own: Own): number {

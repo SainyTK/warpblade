@@ -31,9 +31,9 @@ const cut = (name: string, a: string, b: string, from: number, to: number, power
 });
 
 export const DEADEYE_MOVES: Readonly<Record<string, MoveDef>> = {
-  cut1: cut("Slash", "cut1a", "cut1b", 115, -45, 0.7),
-  cut2: cut("Back slash", "cut2a", "cut2b", -40, 120, 0.72),
-  cut3: cut("Low slash", "cut3a", "cut3b", 20, -80, 0.76),
+  cut1: cut("Slash", "cut1a", "cut1b", 115, -45, 0.6),
+  cut2: cut("Back slash", "cut2a", "cut2b", -40, 120, 0.62),
+  cut3: cut("Low slash", "cut3a", "cut3b", 20, -80, 0.66),
   cut4: {
     name: "Gun spin",
     button: "light",
@@ -44,11 +44,11 @@ export const DEADEYE_MOVES: Readonly<Record<string, MoveDef>> = {
       { at: 0.06, frame: "cut4b", squash: [1.14, 0.92] },
     ],
     motion: [{ at: 0.02, until: 0.14, vx: 150, settle: true }],
-    hits: [{ at: 0.08, until: 0.14, box: [-30, -34, 38, 2], power: 0.95, push: 60, around: true }],
+    hits: [{ at: 0.08, until: 0.14, box: [-30, -34, 38, 2], power: 0.82, push: 60, around: true }],
     cues: [slashAt(0.06, { radius: 32, from: 210, to: -150, width: 9, squash: 0.45, life: 0.12 }), gunCut],
   },
-  air1: { ...cut("Air slash", "air1a", "air1b", 120, -70, 0.72), gravity: 0.25, steer: 0.6, lands: true },
-  air2: { ...cut("Air back slash", "air1a", "air2b", -60, 130, 0.76), gravity: 0.25, steer: 0.6, lands: true },
+  air1: { ...cut("Air slash", "air1a", "air1b", 120, -70, 0.62), gravity: 0.25, steer: 0.6, lands: true },
+  air2: { ...cut("Air back slash", "air1a", "air2b", -60, 130, 0.66), gravity: 0.25, steer: 0.6, lands: true },
   crossed: {
     name: "Crossed Guns",
     button: "heavy",
@@ -66,6 +66,20 @@ export const DEADEYE_MOVES: Readonly<Record<string, MoveDef>> = {
       doAt(0.13, crossBehind),
       dustAt(0.13, 4, 8),
     ],
+  },
+  whip: {
+    name: "Pistol Whip",
+    button: "heavy",
+    time: 0.44,
+    cancel: 0.28,
+    gravity: 0.4,
+    frames: [
+      { at: 0, frame: "crossA", squash: [0.93, 1.06] },
+      { at: 0.12, frame: "whip", squash: [1.14, 0.9] },
+    ],
+    motion: [{ at: 0.08, until: 0.16, vx: 140, settle: true }],
+    hits: [{ at: 0.13, until: 0.17, box: [-4, -38, 30, 2], power: 1.1, breaks: 1, push: 80 }],
+    cues: [bookAt(0.13, { book: "burst", ahead: 22, size: 20, life: 0.1 })],
   },
   draw: {
     name: "Quick Draw",

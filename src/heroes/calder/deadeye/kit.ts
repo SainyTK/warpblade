@@ -18,7 +18,7 @@ import { game, hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
-import { freshRounds, loadRounds, type RoundState, roundCap, roundsLeft } from "../shared/rounds";
+import { freshRounds, loadRounds, type RoundState, roundCap, roundsLeft, takeRound } from "../shared/rounds";
 import { bounce, coinsUp, tossCoin } from "./coin";
 import { crossMarks } from "./crossfire";
 import { freshMarks, type MarkState, markedFoes, markFoe, markViews, tickMarks } from "./marks";
@@ -27,12 +27,9 @@ import { type DrawState, freshDraw, sinceShot } from "./pistol";
 
 interface DeadeyeState extends RoundState, MarkState, DrawState {}
 
-const STRING: StringSpec = {
-  lights: ["cut1", "cut2", "cut3", "cut4"],
-  enders: ["crossed"],
-  heavy: "crossed",
-  airLights: ["air1", "air2"],
-  airHeavy: "crossed",
+const spec = (): StringSpec => {
+  const heavy = roundsLeft() > 0 ? "crossed" : "whip";
+  return { lights: ["cut1", "cut2", "cut3", "cut4"], enders: [heavy], heavy, airLights: ["air1", "air2"], airHeavy: heavy };
 };
 
 const SLIDE_ROUNDS = 2;
@@ -53,9 +50,9 @@ function pressCore(): boolean {
 function press(button: Button): boolean {
   switch (button) {
     case "light":
-      return pressLight(STRING);
+      return pressLight(spec());
     case "heavy":
-      return pressHeavy(STRING);
+      return pressHeavy(spec());
     case "evade":
       return evade(heldAhead() > 0 ? "evade" : "slideBack");
     case "core":
@@ -70,6 +67,9 @@ function press(button: Button): boolean {
 function began(run: MoveRun): void {
   if (run.def.button === "evade") {
     loadRounds(tech("ca_de_slide") > 0 ? LONG_SLIDE : SLIDE_ROUNDS);
+  }
+  if (run.id === "crossed") {
+    takeRound();
   }
 }
 

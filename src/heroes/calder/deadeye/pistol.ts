@@ -11,7 +11,7 @@ export interface DrawState {
   shotAt: number;
 }
 
-const AHEAD = { reach: 220, half: 6, power: 0.9, push: 30 } as const;
+const AHEAD = { reach: 220, half: 6, power: 1, push: 30 } as const;
 const DOWN = { reach: 130, half: 9 } as const;
 
 export const freshDraw = (): DrawState => ({ clock: 0, shotAt: -1 });

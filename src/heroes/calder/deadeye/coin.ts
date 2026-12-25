@@ -9,9 +9,9 @@ import { vfx } from "../../../vfx";
 import { SHOOTABLE, type Shootable } from "../shared/shot";
 import { markedFoes, takeMarks } from "./marks";
 
-const TOSS = { ahead: 22, up: 24, vx: 30, vy: -90 } as const;
-const GRAVITY = 300;
-const FLOATY = 180;
+const TOSS = { ahead: 22, up: 24, vx: 30, vy: -150 } as const;
+const GRAVITY = 380;
+const FLOATY = 220;
 const MOST_SECONDS = 2;
 const SIGHT = 220;
 const EVERY = 0.05;
