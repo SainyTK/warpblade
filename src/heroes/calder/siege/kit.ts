@@ -1,6 +1,7 @@
 import {
   downHeld,
   evade,
+  own,
   pressHeavy,
   pressLight,
   refuseCore,
@@ -18,6 +19,7 @@ import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { Button, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { riteRounds } from "../shared/rites";
 import { freshRounds, type RoundState, roundCap, roundsLeft, takeRound } from "../shared/rounds";
 import { fireBeam } from "./beam";
 import { BRACE_FULL, beginBrace, bracedPace, braceMeets, bracing, tickBrace } from "./brace";
@@ -81,6 +83,9 @@ function began(run: MoveRun): void {
   }
   if (run.id === "beamFire") {
     fireBeam(run.n);
+  }
+  if (run.id === "execute" && riteRounds()) {
+    own<LoadingState>().loading = null;
   }
   if (run.id === "cannon" || run.id === "crash") {
     run.n = takeRound() ? 1 : 0;

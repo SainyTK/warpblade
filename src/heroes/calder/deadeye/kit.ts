@@ -18,6 +18,7 @@ import { game, hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { riteRounds } from "../shared/rites";
 import { freshRounds, loadRounds, type RoundState, roundCap, roundsLeft, takeRound } from "../shared/rounds";
 import { bounce, coinsUp, tossCoin } from "./coin";
 import { crossMarks } from "./crossfire";
@@ -29,7 +30,13 @@ interface DeadeyeState extends RoundState, MarkState, DrawState {}
 
 const spec = (): StringSpec => {
   const heavy = roundsLeft() > 0 ? "crossed" : "whip";
-  return { lights: ["cut1", "cut2", "cut3", "cut4"], enders: [heavy], heavy, airLights: ["air1", "air2"], airHeavy: heavy };
+  return {
+    lights: ["cut1", "cut2", "cut3", "cut4"],
+    enders: [heavy],
+    heavy,
+    airLights: ["air1", "air2"],
+    airHeavy: heavy,
+  };
 };
 
 const SLIDE_ROUNDS = 2;
@@ -67,6 +74,9 @@ function press(button: Button): boolean {
 function began(run: MoveRun): void {
   if (run.def.button === "evade") {
     loadRounds(tech("ca_de_slide") > 0 ? LONG_SLIDE : SLIDE_ROUNDS);
+  }
+  if (run.id === "execute") {
+    riteRounds();
   }
   if (run.id === "crossed") {
     takeRound();

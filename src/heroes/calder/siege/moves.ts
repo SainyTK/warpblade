@@ -120,6 +120,7 @@ export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
     cancel: 0.06,
     link: HELD,
     gravity: 0.15,
+    steer: 1,
     always: true,
     frames: [{ at: 0, frame: "brace", squash: [1.12, 0.9] }],
   },

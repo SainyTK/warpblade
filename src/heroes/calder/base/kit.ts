@@ -15,6 +15,7 @@ import {
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { Button, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import { riteRounds } from "../shared/rites";
 import { freshRounds, hotLeft, type RoundState, roundCap, roundPower, roundsLeft } from "../shared/rounds";
 import { setOffIn } from "../shared/shot";
 import { CALDER_CUTS, CALDER_GUN } from "./moves";
@@ -117,7 +118,7 @@ function began(run: MoveRun): void {
   if (run.id === "stab" || run.id === "dive") {
     spendStabRound(run);
   }
-  if (run.id === "burst") {
+  if (run.id === "burst" || (run.id === "execute" && riteRounds())) {
     own<ReloadState>().reload = null;
   }
 }

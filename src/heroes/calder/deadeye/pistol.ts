@@ -50,7 +50,5 @@ function pistol(dx: number, dy: number, x: number, y: number, reach: number, hal
 export const pistolAhead = (): boolean => pistol(hero.face, 0, muzzleX(14), chestY() - 2, AHEAD.reach, AHEAD.half);
 
 export function pistolDown(): void {
-  if (pistol(0, 1, hero.x, hero.y - 4, DOWN.reach, DOWN.half) && tech("ca_recoil") > 1) {
-    hero.jumps = 0;
-  }
+  pistol(0, 1, hero.x, hero.y - 4, DOWN.reach, DOWN.half);
 }
