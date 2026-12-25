@@ -1,0 +1,12 @@
+{
+  "poses": [
+    [
+      "bust",
+      "Show the Rose Maestra costume clearly on the shoulders and chest, with the class weapon held up near the face, a determined look."
+    ]
+  ],
+  "refs": [
+    "cerise/rosemaestra/key",
+    "ref/cerise-portrait.png"
+  ]
+}

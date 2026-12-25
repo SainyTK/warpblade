@@ -1,0 +1,15 @@
+{
+  "intro": "a conductor duelist's riposte, disarm and finishing thrust in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["riposte", "the riposte stance: low side-on guard, rapier held up and slightly forward with the blade angled up across her face, free hand behind her back, eyes narrowed"],
+    ["riposteMiss", "caught off guard after a missed parry: rapier swung out wide to the side, body twisted open, off balance on her back foot, startled face"],
+    ["parried", "the instant of a perfect parry: rapier blade swept hard to the outside at head height, body steady and leaning in, a confident smile, a few rose petals flying"],
+    ["disarm", "a disarming flick: rapier point whipped sharply upward from low to high in a small circle like a conductor's cut-off, wrist snapped up, body rising on the front foot"],
+    ["runThrough", "running past an enemy after a thrust: low dashing stride, body almost horizontal, rapier held straight back behind her along her arm, hair and tailcoat petals streaming behind"],
+    ["executeA", "a bow before the kill: one foot drawn behind the other, bowing low like a conductor to an audience, rapier held out to the side, free hand on her chest"],
+    ["executeB", "the finishing thrust: an enormous deep lunge, back knee almost touching the floor, rapier driven straight ahead at chest height with full force, free arm flung back"],
+    ["pass", "a passing dash forward: body low and turned side-on, sliding forward, rapier held close along her body pointing back, red rose petals scattering behind her"]
+  ],
+  "refs": ["cerise/rosemaestra/key"],
+  "grounded": ["riposte", "riposteMiss", "parried", "disarm", "executeA", "executeB", "pass"]
+}

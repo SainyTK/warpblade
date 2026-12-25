@@ -1,0 +1,50 @@
+{
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 20 degrees, the jagged greatsword dragged low behind her in one hand, wolf fur mantle streaming back. IMPORTANT: the second row is NOT a copy of the first row. The first row is the step on the near leg and the second row is the step on the far leg, so in every column the legs are in opposite positions between the two rows: where the top pose has the near leg forward, the pose below it has the near leg back",
+  "poses": [
+    [
+      "run1",
+      "contact: the NEAR leg (closest to the viewer, drawn in front and fully visible) reaches far ahead with the heel touching the floor, the FAR leg (behind it, partly hidden and slightly darker) stretched out behind"
+    ],
+    [
+      "run2",
+      "down: the near leg bent under the body taking the weight, the far leg folding up behind, body lowest"
+    ],
+    [
+      "run3",
+      "passing: the near leg straight under the body, the far knee swinging forward past it"
+    ],
+    [
+      "run4",
+      "push off: the near leg pushing off behind, the far knee raised high in front, body highest, both feet off the floor"
+    ],
+    [
+      "run5",
+      "contact with the legs swapped: the FAR leg reaches far ahead with the heel touching the floor, the NEAR leg stretched out behind"
+    ],
+    [
+      "run6",
+      "down: the far leg bent under the body taking the weight, the near leg folding up behind, body lowest"
+    ],
+    [
+      "run7",
+      "passing: the far leg straight under the body, the near knee swinging forward past it"
+    ],
+    [
+      "run8",
+      "push off: the far leg pushing off behind, the near knee raised high in front, body highest, both feet off the floor"
+    ]
+  ],
+  "refs": [
+    "brynn/berserker/key"
+  ],
+  "grounded": [
+    "run1",
+    "run2",
+    "run3",
+    "run4",
+    "run5",
+    "run6",
+    "run7",
+    "run8"
+  ]
+}

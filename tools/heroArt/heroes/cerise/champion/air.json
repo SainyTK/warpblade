@@ -1,0 +1,15 @@
+{
+  "intro": "aerial thrusts, a challenge and a duel to the end in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["air1a", "in mid-air, wind-up for an air thrust: knees tucked, ruby rapier drawn back beside her cheek, gold dagger forward"],
+    ["air1b", "in mid-air, an air thrust: body stretched out flat, ruby rapier fully extended level ahead, legs trailing behind, cape flying back"],
+    ["swoopA", "in mid-air at the top of a jump, about to dive: body curled, ruby rapier raised above her head with the point aimed down and forward"],
+    ["swoopB", "diving down at a steep angle in mid-air, ruby rapier thrust straight ahead and down at the floor in front, body in one straight line behind it, cape streaming up"],
+    ["airLunge", "in mid-air, a flying lunge straight ahead: body perfectly horizontal, ruby rapier extended far ahead, dagger tucked at her side, legs together behind, cape streaming flat"],
+    ["challengeB", "pulling an enemy toward her: leaning back hard on her heels, left fist clenched and yanked back to her shoulder as if hauling a rope, rapier aimed ahead"],
+    ["lastDuelA", "declaring a duel to the end: black mask pulled down over her eyes, ruby rapier and gold dagger crossed above her head, feet planted wide, cape billowing"],
+    ["lastDuelB", "en garde for the last duel: deep low duelling stance, ruby rapier aimed straight ahead, dagger held high behind her head, masked face fierce, cape spread wide"]
+  ],
+  "refs": ["cerise/champion/key"],
+  "grounded": ["challengeB", "lastDuelA", "lastDuelB"]
+}

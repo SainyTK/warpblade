@@ -1,0 +1,16 @@
+{
+  "intro": "aerial thrusts, the last bow of a grand finale and a single red rose in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["air1a", "in mid-air, wind-up for an air thrust: knees tucked, rapier drawn back beside her cheek, free hand forward"],
+    ["air1b", "in mid-air, an air thrust: body stretched out flat, rapier arm and blade fully extended level ahead, legs trailing behind, tailcoat petals flying back"],
+    ["swoopA", "in mid-air at the top of a jump, about to dive: body curled, rapier raised above her head with the point aimed down and forward"],
+    ["swoopB", "diving down at a steep angle in mid-air, rapier thrust straight ahead and down at the floor in front, body in one straight line behind it, hair streaming up"],
+    ["airLungeA", "in mid-air, gathering for a flying lunge: body curled tight, rapier held level at her hip pointing ahead, tailcoat petals wrapped around her"],
+    ["airLungeB", "in mid-air, a flying lunge straight ahead: body perfectly horizontal, rapier extended far ahead, legs together behind, tailcoat petals streaming flat"],
+    ["grandC", "the final bow of the grand finale: one knee bent deep, sweeping a low theatrical bow, rapier held out wide to the side, free hand on her heart, red rose petals settling"],
+    ["rose", "ONLY a single small red rose bloom with two green leaves by itself, no character, no hand, no stem longer than the leaves, centred in the cell"]
+  ],
+  "refs": ["cerise/rosemaestra/key"],
+  "grounded": ["grandC"],
+  "items": ["rose"]
+}

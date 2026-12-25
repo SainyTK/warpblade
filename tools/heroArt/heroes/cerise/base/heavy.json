@@ -1,0 +1,15 @@
+{
+  "intro": "a long fencing lunge, a flurry of stabs and missteps in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["thrust5a", "wind-up for her longest thrust: body coiled far back on a deeply bent back leg, rapier drawn all the way back past her shoulder with the blade level, free hand pointing straight ahead"],
+    ["thrust5b", "her longest thrust: an explosive full fencing lunge, front knee bent deep, back leg straight, body, arm and rapier in one long flat line far ahead, hair streaming straight back"],
+    ["lungeA", "about to launch a dashing lunge: crouched very low like a sprinter, back heel raised, rapier held level at her hip pointing ahead, free arm back, jacket tails lifting"],
+    ["lungeB", "a flying dash lunge: both feet off the ground, body horizontal and stretched along a straight line, rapier fully extended far ahead, hair and jacket tails streaming flat behind"],
+    ["stabA", "a rapid stab in a flurry: planted lunge stance, rapier arm extended at shoulder height, blade slightly raised, free hand on her hip"],
+    ["stabB", "the next rapid stab in a flurry: same planted lunge stance, rapier arm extended lower at waist height, elbow just bent, shoulders turned the other way"],
+    ["flail", "a clumsy off-balance thrust: stumbling forward on one foot, arms out of line, rapier wobbling and pointing at the floor, mouth open in surprise, hair falling over her face"],
+    ["stepBack", "a quick hop back away from danger: both feet just off the ground, body leaning back, rapier held up in front of her in guard, front foot lifted, jacket tails swinging forward"]
+  ],
+  "refs": ["cerise/base/key"],
+  "grounded": ["thrust5a", "thrust5b", "lungeA", "stabA", "stabB", "flail"]
+}
