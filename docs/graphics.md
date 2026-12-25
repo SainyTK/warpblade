@@ -7,16 +7,22 @@ Read this before changing how anything looks.
 
 The stage is 320 x 180 art pixels and the frame is 640 x 360 image pixels (`RES = 2` in `src/constants/stage.ts`).
 Game positions, hitboxes and effect coordinates are in art pixels.
-Everything is drawn in software into two buffers in `src/engine/frame.ts`.
+A picture is made in three steps, all in `paintScene` (`src/ui/gameCanvas.ts`):
+
+1. `renderScene` (`src/scene/renderScene.ts`) draws the world and the foes in software and writes two pictures: the base, which lies under the heroes, and the overlay, which lies over them.
+2. The stage view (`src/view/`, three.js) lays the hero sprites and the painted effects over the base on the GPU, at the same 640 x 360, with bloom, shock rings and the camera punch.
+3. The overlay goes on top: foe effects, foe warnings, damage numbers and prompts.
+
+So nothing a hero does can ever cover a warning, and there is no setting to get that wrong.
+
+The software part draws into two buffers in `src/engine/frame.ts`.
 The color buffer holds one opaque color per image pixel.
 The light buffer holds additive light per art pixel.
-`composite` adds the light to the color through a curve: dim light adds one for one, and stacked light eases toward a cap well short of white (`TONE_MOST`).
+`compositeSplit` adds the light to the color through a curve: dim light adds one for one, and stacked light eases toward a cap well short of white (`TONE_MOST`).
 Light alone never turns a dark pixel white, so outlines under a burst stay readable, and stacking more glow on one spot adds little.
-Put the brightest part of an effect in the color buffer as pixels, and use light for the bloom around it.
+The base's alpha marks figures, so the hush of a finisher can take the colour out of the world and leave the foes theirs.
 
-Drawing order is in `src/scene/renderScene.ts`: the world's layers from far to near, ambient light, hero effects behind, foe effects behind, shadows, foes, the crystal's outline when a foe stands over it, heroes, the hero layer (hero effects in front, skills, particles and flaring lights), the thrown sword, pickups, the crystal ward, weather, mist, the foreground shapes, numbers, foe effects in front, and the STAGGERED and REELING callouts over big foes.
-Foe effects are every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
-They draw last, so no hero effect, particle or number ever covers them.
+A foe effect is every effect a foe's own update or a foe effect spawns (`src/game/foeFx.ts`): telegraphs, floor rings, pillars, spikes and projectiles.
 
 ## The world's layers
 
@@ -57,8 +63,11 @@ Anything that does not move belongs in a layer, where it costs nothing more per 
 
 ## Sprites
 
-Heroes and foes are built from parts each time they are drawn, on a `detailCanvas` at image pixel detail (`src/engine/sprite.ts`).
-Every hero is drawn on the shared rig (`src/rig/`) from a pose and the hero's skin (`docs/hero-module.md`, "The look").
+Every hero class is one sheet of drawings, `src/heroes/<hero>/art/<class>.webp`, with the place and the anchor of each frame in the `.json` beside it.
+`tools/heroArt` draws, cuts, scales and packs them.
+Which frame shows is decided in `src/combat/view.ts` from the move under way, and `src/view/sprites` draws it.
+A class at Mastery 5 wears its master colours: `src/utils/dyePixels.ts` turns the sheet's colours once, when it loads, by the dye in `src/constants/masterDyes.ts`, and leaves skin alone.
+Foes are built from parts each time they are drawn, on a `detailCanvas` at image pixel detail (`src/engine/sprite.ts`).
 A foe keeps its picture for about a thirtieth of a second of game time (`src/scene/foeSprites.ts`), and redraws at once when its state changes.
 A foe's draw function must not change game state, spawn particles or read the play generator `rng`.
 The game keeps two seeded generators in `src/game/state.ts`.
@@ -91,84 +100,51 @@ So adding, removing or repainting an effect never changes a fight, and the scree
 ## Frame cost
 
 The simulation steps at 120 Hz and costs little; drawing is the cost.
-Measure with a 60 Hz equivalent loop (two steps and one `renderScene` a frame) in a busy fight.
-On an M-series Mac the busiest abyss fight (20 foes) takes about 2.5 ms a frame; a phone is four to five times slower, so a frame there has to stay under about 12 ms.
-With 18 foes on screen every stage takes 3.3 to 4.4 ms on a Mac that is busy with other work, and the layers, their fog and their light shafts are 0.3 to 0.7 ms of that.
+Measure in a real fight at 60 pictures a second, since a quiet scene costs half as much.
+In December 2026, on a busy M-series Mac with 10 to 16 foes on screen, a picture took about 4.5 to 7.5 ms of processor time and 7 to 10 ms with the GPU's part.
+Version 1.0, measured the same way on the same machine, took 6 to 6.5 and 7 to 7.5 ms.
+A phone is several times slower, so treat every millisecond as four.
 
 - Per frame cost scales with the image pixels touched. A full-screen `shade` or a glow of radius 100 each frame is expensive; a dozen small glows are cheap.
 - Light is per art pixel and costs a quarter of the same area in color.
 - Allocate nothing per frame in hot paths: reuse arrays, avoid closures per pixel.
+- The GPU's part is mostly fixed. Effects past the crowd limits in `src/view/constants.ts` get thinner and drop sparks, so a full screen costs about what a busy one does.
 - Static detail belongs in a layer.
 
-## Skill effects
+## Hero effects
 
-Every skill's in-game effect goes through one module, `src/game/skillFx`, so an early skill reads clean and small and a late or evolved one reads extreme, the same way on every hero.
-Kael is the worked example: every one of his 20 skills calls it (`src/heroes/kael/game/drill/skills/` and `src/heroes/kael/game/skills/`).
+A move asks for its effects by data, in the `cues` of its `MoveDef` or with `vfx(...)` from `src/vfx`.
+The queue is emptied once a picture, and `src/view/effects` draws what is alive.
+Every cue is a type in `src/types/stageView.ts`:
 
-### The call
+| Cue | What it is |
+| --- | --- |
+| `book` | a painted flipbook of four frames, played once: crescents, thrusts, bursts, pillars, waves, petals, smoke |
+| `arc` | a blade's sweep as a ribbon from one angle to another |
+| `line` | a straight streak: a warp, a draw, a shot |
+| `ring` | a shock ring that bends the picture as it grows |
+| `sparks` | short streaks that fly and fall |
+| `trail` | a tapering ribbon behind something thrown |
+| `ghost` | a fading copy of the hero |
+| `punch` | the camera leans in for a moment |
+| `impactFrame` | one or two drawings of stark light and dark |
+| `speedLines`, `hush` | for class changes, executions and Bursts |
 
-```ts
-import { skillFx } from "../../../../../game/skillFx";
+Painted books are grey.
+They take their colours from a ramp of four, core to edge, which is the class's own (`FormLook.ramp`), so one crescent serves 27 classes.
+`lab/duel.html` shows a class in a bare room, and `lab/index.html` every effect by itself.
 
-skillFx("k_flame", "burst", { x, y, reach: 12 }, { damage });
-```
+Rules every kit follows:
 
-- `id` is the skill id. Its level, mastery and evolution are read from the build, and its element from the skill's `element`.
-- `shape` is one of `burst`, `slash`, `pillar`, `wave`, `trail`, `bolt`, `nova`, `spikes`, `mark`.
-- `at` is where it draws, in world art pixels: `x`, `y`, `face`, `reach` (the shape's base size before the tier grows it), and `toX`, `toY` for a trail or a bolt that runs between two points.
-  Grounded shapes (`pillar`, `wave`, `nova`, `spikes`) take the floor as `y`: use `surfaceBelow(x, y)`.
-- `damage` is the hit the effect stands for. Pass the real number the skill deals.
-- `quiet: true` marks a secondary part (a tick, a repeat, a splash on the second foe). It draws one step smaller, with no shake, hit stop, flash, sound or light, and is the first thing the budget drops.
-- `delay` waits before it shows, for follow-up hits.
-- `element` overrides the skill's element for one cast, and `signature` draws a hero's own shape over the shared one with the same arguments as a shape (`FxShapeDraw`).
-
-`playSkillFx(shape, cast, at, options)` takes a cast you built with `castFrom(id, element, input)`, for previews and tests.
-
-### Tiers
-
-The intensity of a cast is the skill level (0 at level 1, 1 at level 8), plus 0.1 per mastery level, plus 1 when evolved, plus the damage punch: a third for each doubling of the hit over the hero's expected hit at this hero level (base attack damage times the level power), from -0.3 to +0.6.
-A quiet cast takes 0.5 off.
-
-| Tier | Intensity | What it adds |
-| --- | --- | --- |
-| early | under 0.35 | the bare shape, thin and small, a little light, one quiet sound layer |
-| mid | 0.35 to 0.8 | element motifs along the shape, a ground ring or rays, an arrival core, a branch, one afterimage, embers, a light shake |
-| late | 0.8 and up | a crossing or flanking second shape (cross cut, side pillars, side bolts, flank streaks), ground cracks, debris, hit stop, two sound layers |
-| evolved | evolved and 1.8 and up | the shape at twice the size, a field or wall of it, satellites and arcs to nearby foes, a scorch on the floor, bloom, three sound layers |
-
-An evolved cast of 2.4 and up also fills the screen: a column to the sky, a cut across the stage or a ring to the stage edge.
-Mastery moves a cast up inside its tier (`gradeInTier`), and each shape grows by up to a third with it, so mastery 4 reads larger than level 8.
-Every mastered cast also shows its mastery marks (`src/game/skillFx/mastery.ts`, numbers in `FX_MASTERY`): one element star per mastery level on an arc above the cast, clear of the hero, the same count as the Mastery pips on the skill card.
-Each shape sizes itself from tables by tier rank (for example `RADIUS_BY_RANK` in `slash.ts`, `TALL_BY_RANK` in `spikes.ts` and `pillar.ts`), so the order is the same for every skill whatever its base `reach`.
-Numbers live in `src/constants/skillFx.ts` (`FX_TIERS`, `FX_INTENSITY`).
-
-### Element kits
-
-Each element has a kit in `src/game/skillFx/kits/` with its ramp, particles and sounds and four building blocks every shape uses: `motif` (a flame tongue, an ice shard, a lightning fork, a venom tendril with a bubble, a void tear), `core`, `spray` and `linger`.
-Shapes never pick colours themselves, so the same shape is a fire scythe for Blaze and a crescent tear for Void.
-A hero-specific picture goes in `signature`; it may call `ELEMENT_KITS[element].motif` to stay in the element's style.
-
-### Settings, readability and budget
-
-- Screen shake goes through `shake()`, which the Options toggle and reduced motion already silence.
-  A shake only plays with a heavy hit: a hit from one of the hero's five biggest sources at 60% or more of that source's biggest hit, or a blow taking 20% of the hero's max HP (`src/game/heavyShake.ts`).
-  With reduced motion (`src/services/reducedMotion.ts`) there is no afterimage, and hit stop is halved.
-- Skill effects draw no damage numbers, so the Options toggle for numbers is untouched.
-- Every skill effect goes through the calm hero layer (below), so wind-ups and telegraphs stay readable.
-- Light is capped so silhouettes survive a bright stage: tier light strength 0.16 to 0.22, bloom only on evolved casts, core glows 0.12, and quiet casts add no light.
-- No light washes a body to white, whatever the tier or how much is stacked.
-  The frame tones a pixel's summed light by its brightest channel, so stacked colour keeps its hue, and light may never lift a pixel's darkest channel past 180 (`BLEACH_FLOOR` in `src/engine/frame.ts`), so a glow tints a hero or a foe in its element colour and stops short of white.
-  Shared shapes and kits draw no pure white: their hottest stroke is the element ramp's top colour, and hits landing close together share one impact light.
-  A charged skill's heart is a ring around the hero (`drawStrikeHeart` from `src/drill`), never a disc over the body, and tier art that surrounds the hero draws behind the hero.
-- The budget (`FX_BUDGET`): each live effect costs 1, 2, 3 or 5 by tier; past 9 quiet casts are dropped and the rest shed particles, past 16 new casts are dropped.
-  At most 90 particles a step, 5 live lights, glow radius 56, shake amplitude 5, one shake per 0.12 s and one hit stop per 0.3 s, and glows only on strokes drawn at half alpha or more.
-- Skill effects never flash the sky or dim the screen.
-- Measured in Chromium on an M-series Mac with 20 foes on screen and four evolved casts spawned every frame (far past real play): 4.8 ms a frame without skill effects, 7.7 ms with them, the budget holding the screen at five evolved effects.
-  One evolved slash costs about 1.5 ms to draw, an evolved burst 0.8 ms, a late one 0.2 to 0.5 ms.
+- `impactFrame` and `hush` belong to the heaviest moments only: a class change, an execution, a Burst.
+- Screen shake belongs to the heaviest hits. It goes through `shake()`, which the Options toggle and reduced motion silence.
+- An effect lives a quarter of a second or less, unless it is a thing in the world, such as a tornado or hallowed ground.
+- No light washes a body to white. Bloom leaves dark pixels alone past `BLOOM.bleachFloor`.
+- Effects run on the run's clock, so hit-stop and slow motion hold them too.
 
 ### The calm hero layer
 
-Everything the heroes add in front of the characters is one layer (`src/scene/calmLayer.ts`, numbers in `FX_CALM` in `src/constants/calm.ts`): hero effects, skills, particles and flaring lights.
+What the software frame still draws for heroes, which is particles, flaring lights and pickups' glints, is one layer (`src/scene/calmLayer.ts`, numbers in `FX_CALM` in `src/constants/calm.ts`).
 After it is drawn, it is faded back toward the picture under it, one art pixel at a time (`src/engine/layer.ts`), so the foes under it show through.
 
 - The whole layer draws at full strength, so effects keep their colour; they stay calm by being small and short.
@@ -180,10 +156,10 @@ After it is drawn, it is faded back toward the picture under it, one art pixel a
 - On the pixels of a hero or a foe those lights draw at 0.22 (`bodyLight`, marked by `keepBodyColors`), so a burst lights the scene and never pales a body.
 
 The heroes, the thrown sword, pickups and damage numbers sit outside the layer and stay crisp.
-A flash from a lightning strike, the top level ultimate or a boss phase lifts the screen by at most 24 (`SKY_FLASH_LIGHT`), under a third of the scene's own lightning.
+A flash from a lightning strike or a boss phase lifts the screen by at most 24 (`SKY_FLASH_LIGHT`), under a third of the scene's own lightning.
 At most 9 damage numbers show at once, at most 3 of them a skill's quiet numbers and at most 2 over one foe (`DAMAGE_NUMBERS`).
 Quiet numbers on one foe join into one, and every number starts above the foe's HP bar.
-Storm arcs and void echoes from Resonance are short and dim (`PROC_LOOK`), burning, shocked and chilled foes shed few particles (`STATUS_PARTICLES`), at most 4 hit sparks show from hits landing at once (`HIT_CROWD`), and kill bursts thin out from the third kill at once (`KILL_BURST`).
+Burning, shocked and chilled foes shed few particles (`STATUS_PARTICLES`), at most 4 hit sparks show from hits landing at once (`HIT_CROWD`), and kill bursts thin out from the third kill at once (`KILL_BURST`).
 
 ### Contact, bodies and defence
 
@@ -196,33 +172,5 @@ Storm arcs and void echoes from Resonance are short and dim (`PROC_LOOK`), burni
   The blow throws it, it bounces, lies and dissolves; elites and minions of weight 0.75 or more fall slowly and land with a thud.
   A flying body knocks down up to 2 minions for 30% of the killing blow, at most 40% of their max HP, credited to the same source, and a chain passes through at most 2 bodies.
   At most 12 bodies lie at once, and mini bosses and bosses leave none.
-- A perfect dodge or a parry rings the hero's edge in white, then in the word's colour (`DEFENCE_FLARE`).
+- A perfect evade or a counter rings the hero's edge in white, then in the word's colour (`DEFENCE_FLARE`).
 - Three kills within 0.7 s of each other slow the world for 0.2 s, play one deep sound and show the count over the hero, at most once every 7 s (`MULTI_KILL`, `src/game/multiKill.ts`).
-
-### Matching the icon
-
-Open the hero's contact sheet of skill icons and, for each skill, name the icon's subject and colour, then pick the shape that draws that subject:
-
-| Icon subject | Shape |
-| --- | --- |
-| a crescent or blade sweep | `slash` |
-| an explosion, a shatter, a flask | `burst` |
-| a column, a launch, a plunged sword, a fountain | `pillar` |
-| crystals or spikes rising from the ground | `spikes` |
-| a ground-running crest | `wave` |
-| a dash, a streak, a phase | `trail` |
-| lightning from above | `bolt` |
-| a ring on the floor, a vortex, a stomp | `nova` |
-| a stack, a curse, a sigil on a foe | `mark` |
-
-The colour comes from the skill's `element`; if the icon's colour and the element disagree, fix the element in the skill data, never the kit.
-Kael's Rift Wound is Venom in its icon, so its wound and collapse now draw in the Venom ramp.
-
-### Per-skill checklist
-
-1. Find where the skill's hit happens (drill hook, skill behaviour or kit move) and call `skillFx` there with the real damage.
-2. One main cast per press; secondary hits, ticks and splashes are `quiet`.
-3. Place it on the hero for presses (`hero.x`, `hero.y - 16`, `face`) and on the foe for what lands on it (`enemyCenter(foe)`, or the floor under it for grounded shapes).
-4. Keep the skill's own existing effect; the tiered effect sits on top of it.
-5. Check it in the Training room (`?training=<hero>`) at level 1, level 8, mastery 4 and evolved, at game scale: no blur, no halo washing out the hero, aligned to the hero and the foe.
-6. Check a busy fight with a boss wind-up: the wind-up stays readable.
