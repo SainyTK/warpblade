@@ -93,7 +93,7 @@ export function createSurgeWave(x: number): Effect {
       ellipseRing(x, GROUND, reach, 4, C[5], fade, 1);
       crest(x, -1, reach, fade);
       crest(x, 1, reach, fade);
-      glow(x, GROUND - 24, 40 + reach * 0.5, C[4], 0.55 * fade);
+      for (const way of [-1, 1]) glow(x + way * reach, GROUND - 14, 30, C[4], 0.45 * fade);
     },
   };
 }

@@ -39,6 +39,8 @@ export const LADDER_RUNGS = [
 
 export const FLYER_TOUGHNESS = 0.5;
 
+export const PACK_ELITE = { hits: 36, flyer: 0.7, spacing: 1.7 } as const;
+
 export const FOE_BAND = {
   damagePerLevel: 0.05,
   goldShare: 0.4,

@@ -31,7 +31,7 @@ function releaseSurge(run: Defense): void {
   addFlow(currentBuildStats().flowCap);
   const { x } = run.crystal;
   game.fx.push(createSurgeWave(x), createFloorRing(x, GROUND, SURGE.front.reach, PAL.crystal, 0.8));
-  lights.add(x, CENTER_Y, 200, PAL.crystal[4], 1, 0.6);
+  lights.add(x, CENTER_Y, 90, PAL.crystal[4], 0.7, 0.35);
   shake(SURGE.shake.time, SURGE.shake.amp);
   sfx.ultimate(3);
   showBanner("Crystal Surge", SURGE.bannerSeconds, "threat");

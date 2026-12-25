@@ -4,6 +4,7 @@ import { HERO_CANVAS } from "../constants/hero";
 import { BIG_FOE_HIT, FROZEN_TINT_BY_RANK, HIT_WEIGHTS, REDUCED_SQUASH, SQUASH_BY_RANK } from "../constants/hitFeel";
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
+import { RIFT_GATE } from "../constants/riftGate";
 import { ULT_LEVELS } from "../constants/ultimate";
 import { drillView, usesDrill } from "../drill";
 import { ellipseRing, fleck, glow, glowLine, hairline, place, px, viewX } from "../engine/frame";
@@ -24,6 +25,7 @@ import type { SpriteImage } from "../types/sprite";
 import { hex, mix, WHITE } from "../utils/color";
 import { clamp, TAU } from "../utils/math";
 import { bladeAngle } from "../utils/poseFrame";
+import { isRiftGate } from "../utils/riftGate";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
 import { foeAway, foeBlow, foeDrawX, foeWinding, HIT_FLASH } from "./foePlace";
 import { foeSprite } from "./foeSprites";
@@ -53,12 +55,13 @@ const levelColor = (i: number) => (i < 2 ? skin.ramp[3 + i] : HIGH_LEVEL_COLORS[
 function drawMinionBar(e: Enemy): void {
   if (e.rank !== "minion" || e.hp >= e.max) return;
   const [cx] = enemyCenter(e);
-  const bx = Math.round(cx - BAR_WIDTH / 2);
+  const width = isRiftGate(e) ? RIFT_GATE.barWidth : BAR_WIDTH;
+  const bx = Math.round(cx - width / 2);
   const by = Math.round(enemyBox(e)[1] - 4);
   const fill = e.elite ? COIN_GOLD[3] : PAL.shadow[4];
   const shine = mix(fill, WHITE, BAR_SHINE);
   // two image pixel rows of fill, lit along the top, with a bright notch where the HP ends and a dark line under it
-  const cells = BAR_WIDTH * 2;
+  const cells = width * 2;
   const filled = Math.max(1, Math.round(cells * (e.hp / e.max)));
   for (let i = 0; i < cells; i++) {
     const x = bx + i / 2;
@@ -67,7 +70,7 @@ function drawMinionBar(e: Enemy): void {
     fleck(x, by + 0.5, tip ? shine : i < filled ? fill : HP_BAR.empty);
     fleck(x, by + 1, HP_BAR.edge);
   }
-  for (const x of [bx - 0.5, bx + BAR_WIDTH]) {
+  for (const x of [bx - 0.5, bx + width]) {
     fleck(x, by, HP_BAR.edge);
     fleck(x, by + 0.5, HP_BAR.edge);
   }

@@ -100,7 +100,7 @@ export interface SideStyle {
 
 export const SIDE_STYLE: Readonly<Record<DefenseSide, SideStyle>> = {
   west: { flies: false, packScale: 1.5, eliteEvery: 0, rungsBack: 1, label: "West" },
-  east: { flies: false, packScale: 0.67, eliteEvery: 6, rungsBack: 0, label: "East" },
+  east: { flies: false, packScale: 0.67, eliteEvery: 10, rungsBack: 0, label: "East" },
   sky: { flies: true, packScale: 1, eliteEvery: 0, rungsBack: 0, label: "Sky" },
   below: { flies: false, packScale: 0.75, eliteEvery: 0, rungsBack: 0, label: "Below" },
 };
@@ -126,7 +126,7 @@ export const BIG_FOE_CALLS: readonly BigFoeCall[] = [
 export const BIG_FOE_XP_SHARE = { elite: 0.02, mini: 0.042, boss: 0.067 } as const;
 
 /** in a stage a called elite and the mini boss always leave a chest; any other elite only every `eliteEvery` elites */
-export const STAGE_CHEST = { eliteEvery: 30 } as const;
+export const STAGE_CHEST = { eliteEvery: 16 } as const;
 
 export const COOP_ALIVE_CAP_SCALE = 1.5;
 
@@ -140,10 +140,10 @@ export const CRYSTAL = {
   hp: 233,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.15,
-  strikeMost: 5,
+  strikeMost: 4,
   siegeReach: 60,
   shotReach: 90,
-  siegeFoes: 3,
+  siegeFoes: 5,
   strikeSoundGap: 0.18,
   recoil: 2,
   strikeFlecks: 6,
