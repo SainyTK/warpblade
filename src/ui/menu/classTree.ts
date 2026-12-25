@@ -9,6 +9,8 @@ import { el } from "../dom";
 import { showPortrait } from "../portrait";
 import { shakeNode } from "./shakeNode";
 
+const HINT_MS = 1600;
+
 export interface ClassTree {
   root: HTMLElement;
   nodes: HTMLElement[];
@@ -54,6 +56,7 @@ function node(c: CharacterDef, f: FormDef, focus: (f: FormDef) => void, locked: 
       sfx.denied();
       shakeNode(box);
       box.dataset.hint = `Mastery ${MASTERY_START} to start here`;
+      setTimeout(() => delete box.dataset.hint, HINT_MS);
       return;
     }
     chooseStartForm(c.id, base || startForm(c.id) === f.id ? null : f.id);
