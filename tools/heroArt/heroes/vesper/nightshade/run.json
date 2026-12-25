@@ -1,37 +1,37 @@
 {
-  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 20 degrees, both poison blades held reversed along her forearms behind her, cloak streaming back",
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 20 degrees, both poison blades held reversed along her forearms behind her, cloak streaming back. IMPORTANT: the second row is NOT a copy of the first row. The first row is the step on the near leg and the second row is the step on the far leg, so in every column the legs are in opposite positions between the two rows: where the top pose has the near leg forward, the pose below it has the near leg back",
   "poses": [
     [
       "run1",
-      "right foot contact far ahead, left leg stretched behind"
+      "contact: the NEAR leg (closest to the viewer, drawn in front and fully visible) reaches far ahead with the heel touching the floor, the FAR leg (behind it, partly hidden and slightly darker) stretched out behind"
     ],
     [
       "run2",
-      "right leg loaded and bent under the body, body lowest"
+      "down: the near leg bent under the body taking the weight, the far leg folding up behind, body lowest"
     ],
     [
       "run3",
-      "right leg passing under, left knee swinging forward"
+      "passing: the near leg straight under the body, the far knee swinging forward past it"
     ],
     [
       "run4",
-      "right leg pushing off behind, left knee high in front, body highest, airborne"
+      "push off: the near leg pushing off behind, the far knee raised high in front, body highest, both feet off the floor"
     ],
     [
       "run5",
-      "left foot contact far ahead, right leg stretched behind"
+      "contact with the legs swapped: the FAR leg reaches far ahead with the heel touching the floor, the NEAR leg stretched out behind"
     ],
     [
       "run6",
-      "left leg loaded and bent, body lowest"
+      "down: the far leg bent under the body taking the weight, the near leg folding up behind, body lowest"
     ],
     [
       "run7",
-      "left leg passing, right knee swinging forward"
+      "passing: the far leg straight under the body, the near knee swinging forward past it"
     ],
     [
       "run8",
-      "left leg pushing off, right knee high in front, airborne"
+      "push off: the far leg pushing off behind, the near knee raised high in front, body highest, both feet off the floor"
     ]
   ],
   "refs": [
