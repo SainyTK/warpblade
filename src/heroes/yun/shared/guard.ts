@@ -71,13 +71,13 @@ export function ringMeets(blow: FoeBlow, ring: Ring): BlowAnswer {
   return null;
 }
 
-export function ringViews(ring: Ring, frame = "sword"): SpriteView[] {
+export function ringViews(ring: Ring): SpriteView[] {
   return Array.from({ length: ring.swords }, (_, i): SpriteView => {
     const turn = game.t * TURN_SPEED + (i / ring.swords) * Math.PI * 2;
     const sin = Math.sin(turn);
     return {
       sheet: sheetId(character, hero.form),
-      frame,
+      frame: "sword",
       x: hero.x + Math.cos(turn) * ring.radius,
       y: hero.y - CHEST + sin * ring.radius * FLAT,
       face: 1,
