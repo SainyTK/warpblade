@@ -22,7 +22,7 @@ import {
 import { pressChallenge } from "./challenge";
 import { freshLastDuel, inLastDuel, type LastDuelState, lastDuelReady, tickLastDuel } from "./lastDuel";
 import { CHAMPION_MOVES, CHAMPION_TEMPO, MEASURE } from "./moves";
-import { foeAhead, freshRival, nameRival, type RivalState, rivalOf, score, tickRival } from "./rival";
+import { againstRival, foeAhead, freshRival, nameRival, type RivalState, rivalOf, score, tickRival } from "./rival";
 
 interface ChampionState extends TempoState, RiposteState, RivalState, LastDuelState, DanceState {}
 
@@ -151,6 +151,7 @@ export const CRIMSON_CHAMPION: HeroKit = {
   began: passBegan,
   ended,
   shape,
+  against: againstRival,
   landed,
   meets,
   hurt: tempoHurt,

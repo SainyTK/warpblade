@@ -1,3 +1,4 @@
+import type { Enemy } from "./enemy";
 import type { BlowAnswer, Button, FoeBlow, GaugeView, HitSpec, Landed, MoveDef, MoveRun } from "./moves";
 import type { SpriteView } from "./stageView";
 
@@ -26,6 +27,8 @@ export interface HeroKit {
   ended?(run: MoveRun, cut: boolean): void;
   /** changes a blow as it is thrown: a technique's reach, a charge's power */
   shape?(spec: HitSpec, run: MoveRun | null): HitSpec;
+  /** a multiplier on what a blow deals to this foe: a named rival takes more; left out, 1 */
+  against?(foe: Enemy): number;
   landed?(hit: Landed): void;
   felled?(hit: Landed): void;
   /** a foe's blow reaches the hero; red blows come here too, and only a kit that says so may answer them */
