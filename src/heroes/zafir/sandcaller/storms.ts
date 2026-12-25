@@ -33,7 +33,7 @@ const GREAT = {
   endPower: 3.2,
   endBreaks: 2,
 } as const;
-const STORM = { brake: 260, merge: 0.8, puffEvery: 0.18, height: 26, toss: -170, follow: 30, edge: 16 } as const;
+const STORM = { brake: 260, merge: 1.1, puffEvery: 0.18, height: 26, toss: -170, follow: 30, edge: 16 } as const;
 
 export interface Storm extends HeroObject {
   x: number;
