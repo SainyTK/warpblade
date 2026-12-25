@@ -9,6 +9,8 @@ export interface SpriteView {
   /** "<hero>/<form>", the sheet the frame is cut from */
   sheet: string;
   frame: string;
+  /** the drawing to use when the sheet has no `frame` */
+  instead?: string;
   /** art pixels, where the frame's anchor stands */
   x: number;
   y: number;
