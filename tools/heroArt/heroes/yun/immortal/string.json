@@ -1,0 +1,15 @@
+{
+  "intro": "sending flying swords two at a time and fighting with open palms in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["twinA", "wind-up to send two flying swords: body coiled back on the rear leg, both hands drawn back to the chest in two-finger sword gestures, two small swords hovering level beside his hands, silk ribbons swirling back"],
+    ["twinB", "two swords sent: deep forward lunge, both arms thrust forward one high and one low with two fingers pointing ahead, EMPTY hands, ribbons and sleeves whipping forward"],
+    ["twinAir", "in the air, knees tucked, both arms thrust forward and down with two fingers pointing at the floor ahead, EMPTY hands, ribbons floating up"],
+    ["plant", "crouching low on one knee, right arm pointing straight down at the floor in front of his feet with two fingers, EMPTY hand, robe and ribbons pooling on the floor"],
+    ["palm1", "EMPTY hands, no sword in hand: a fast open right palm strike straight ahead, front stance, left hand at the hip, ribbons snapping forward"],
+    ["palm2", "EMPTY hands, no sword in hand: a fast open left palm strike straight ahead, body turned the other way, right hand at the chest, robe swinging"],
+    ["palmBurstA", "EMPTY hands, no sword in hand: sinking into a very low horse stance, both palms pulled back to the hips, ribbons and hair rising"],
+    ["palmBurstB", "EMPTY hands, no sword in hand: both palms driven forward together at full reach, body leaning hard into it, ribbons and sleeves blown back"]
+  ],
+  "refs": ["yun/immortal/key"],
+  "grounded": ["twinA", "twinB", "plant", "palm1", "palm2", "palmBurstA", "palmBurstB"]
+}
