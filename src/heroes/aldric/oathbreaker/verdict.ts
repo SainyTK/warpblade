@@ -25,7 +25,6 @@ export function roar(): void {
     { power: ROAR.power, breaks: ROAR.breaks, push: ROAR.push, weight: "crush" },
     { kind: "burst", move: "verdict" },
   );
-  vfx({ kind: "impactFrame", life: 0.07 });
   vfx({ kind: "punch", x: hero.x, y: hero.y - CHEST, zoom: 0.1, life: 0.45 });
   vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp, radius: ROAR.radius * 1.2, life: 0.45, bend: 1 });
   vfx({ kind: "book", book: "flame", x: hero.x, y: hero.y - 24, ramp, size: 110, life: 0.4 });

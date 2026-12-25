@@ -2,7 +2,7 @@ import { slash } from "../../../combat";
 import type { MoveCue } from "../../../types/moves";
 import { wrathShare } from "./wrath";
 
-const GROWTH = { reach: 0.7, power: 0.95, base: 0.85, width: 0.8 } as const;
+const GROWTH = { reach: 0.7, power: 0.95, base: 0.85, width: 0.45 } as const;
 
 interface Arc {
   radius: number;

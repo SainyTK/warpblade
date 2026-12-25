@@ -1,4 +1,14 @@
-import { ascended, evade, pressHeavy, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
+import {
+  ascended,
+  book,
+  evade,
+  pressHeavy,
+  pressLight,
+  type StringSpec,
+  spendBurst,
+  start,
+  tech,
+} from "../../../combat";
 import { hero } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
 import type { HeroKit } from "../../../types/kit";
@@ -131,6 +141,13 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   return { ...shaped, box: [x0, y0, x1 + HALLOWED_CUT.reach, y1], power: shaped.power * HALLOWED_CUT.power };
 }
 
+/** on hallowed ground the blade of light runs longer */
+function began(run: MoveRun): void {
+  if (CUTS.has(run.id) && heroHallowed()) {
+    book({ book: "beam", ahead: 40, up: 20, size: 44, stretch: 0.18, life: 0.16 });
+  }
+}
+
 function landed(hit: Landed): void {
   landedShared(hit);
   if (hit.kind === "execute" && hit.spec.weight === "crush" && tech("al_lw_halo") > 1) {
@@ -144,6 +161,7 @@ export const LIGHTWARDEN: HeroKit = {
   press,
   tick,
   meets,
+  began,
   ended,
   shape,
   landed,
