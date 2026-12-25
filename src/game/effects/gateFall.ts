@@ -60,7 +60,7 @@ export function createGateFall(x: number, face: number): Effect {
       };
       blit(gateSprite(look), x, GROUND, face < 0);
       place();
-      glow(x, MIDDLE, 30 + 60 * (1 - flare), S[5], 0.7 * clamp(1 - u * 1.8));
+      glow(x, MIDDLE, 26 + 24 * (1 - flare), S[5], 0.5 * clamp(1 - u * 1.8));
     },
   };
 }

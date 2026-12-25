@@ -81,7 +81,7 @@ export function breakGate(run: Defense, gate: Enemy): void {
   chargeCrystal(run, RIFT_GATE.charge);
   hastenNextWave(run);
   game.fx.push(createGateFall(gate.x, gate.face), createFloorRing(gate.x, GROUND, 80, PAL.shadow, 0.7));
-  lights.add(gate.x, MIDDLE, 110, PAL.shadow[4], 1, 0.6);
+  lights.add(gate.x, MIDDLE, 64, PAL.shadow[4], 0.7, 0.45);
   shake(RIFT_GATE.shake.time, RIFT_GATE.shake.amp);
   sfx.shatter(0.7);
   sfx.gate();

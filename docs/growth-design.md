@@ -511,6 +511,22 @@ Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on th
 Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
 The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
 
+### Tuning record (close field, 25 December 2026)
+
+Measured in Orca's browser on the dev build with full runs from 0:00, one run for each hero and stage, after the ranks and turns of `formation.ts` were merged.
+The planned bot is the skilled bot that also breaks gates and spends the Surge.
+Its runs had 300 crystal HP; the other two rows had 325.
+
+| Bot | Runs | Cleared | A foe within 60 px | A foe within 160 px | Falls a run |
+| --- | --- | --- | --- | --- | --- |
+| Skilled | 6 | 5 | 49% | 83% | 2.7 |
+| Mash | 6 | 2 | 83% | 93% | 6.8 |
+| Planned | 6 | 4 | 67% | 88% | 4.2 |
+
+With 300 crystal HP the skilled bot cleared 4 of 6 and the mash bot 0 of 4.
+On 0.22.0 the same script gave the skilled bot 14% and 4% within 60 px on two stages, and both runs lost the crystal, at 2:36 and 0:56.
+The levers, in the order they moved the result: the thin field floor (presses heroes who clear fast), the alive cap (relieves heroes who do not), the crystal's damage per blow and its HP.
+
 ## Experience and picks
 
 - In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
