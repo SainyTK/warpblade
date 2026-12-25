@@ -89,6 +89,20 @@
         "ve_venom",
         "a blindfolded foe silhouette wrapped in glowing yellow-green venom mist"
       ]
+    ],
+    "fix1": [
+      [
+        "ve_ed_halo",
+        "a dancer's head and shoulders seen from behind, a glowing gold halo ring floating above"
+      ],
+      [
+        "ve_ed_corona",
+        "a gold blade and a black blade crossed, long gold rays streaming out from where they cross"
+      ],
+      [
+        "ve_ed_sun",
+        "a black sun hanging over a dark horizon, a gold hourglass in front of it"
+      ]
     ]
   }
 }
