@@ -14,7 +14,6 @@ import { freshBuild } from "../utils/build";
 import { BASE_FORM, formOf } from "../utils/forms";
 import { Rng } from "../utils/rng";
 import { computeStats } from "../utils/stats";
-import { emptyStream } from "../utils/waves";
 import { objectMemory, rememberPerSeat } from "./seatMemory";
 
 /** The one owner of everything that changes while playing. */
@@ -40,18 +39,12 @@ export const game: GameState = {
   slow: 0,
   stage: 1,
   wave: 0,
-  lull: "toNext",
-  waveTimer: 2,
-  stream: emptyStream(),
   kills: 0,
   clock: 0,
-  cleared: 0,
-  clearedAt: 0,
   coins: 0,
   coinDrops: [],
   xpOrbs: [],
   shards: [],
-  finale: "none",
   enemies: [],
   fx: [],
   pickups: [],

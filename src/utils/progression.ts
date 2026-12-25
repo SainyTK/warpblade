@@ -1,18 +1,17 @@
-import { ARENA_XP_CURVE, MAX_LEVEL, XP_CURVE } from "../constants/growth";
+import { MAX_LEVEL, XP_CURVE } from "../constants/growth";
 import { AGGRESSION, STAGE_WAVES, WAVE_SCALE } from "../constants/waves";
 import type { FoeScale } from "../types/enemy";
 
 /** experience needed to go from this level to the next; 0 at the cap */
-export function xpToNext(level: number, arena = false): number {
+export function xpToNext(level: number): number {
   if (level >= MAX_LEVEL) return 0;
-  if (arena) return ARENA_XP_CURVE.base + ARENA_XP_CURVE.step * (level - 1);
   return Math.round(XP_CURVE.base * XP_CURVE.growth ** (level - 1));
 }
 
 /** experience from level 1 up to the start of a level */
-export function xpToReach(level: number, arena = false): number {
+export function xpToReach(level: number): number {
   let total = 0;
-  for (let l = 1; l < Math.min(level, MAX_LEVEL); l++) total += xpToNext(l, arena);
+  for (let l = 1; l < Math.min(level, MAX_LEVEL); l++) total += xpToNext(l);
   return total;
 }
 

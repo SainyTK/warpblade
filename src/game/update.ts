@@ -19,7 +19,6 @@ import { updatePickups } from "./pickups";
 import { updateShards } from "./shards";
 import { fxRng, game, lights, particles } from "./state";
 import { isTraining, updateTraining } from "./training";
-import { updateWaves } from "./waves";
 import { updateXpOrbs } from "./xpOrbs";
 
 function feedBraziers(): void {
@@ -95,8 +94,6 @@ export function update(dt: number): void {
     updateAdventure(dt);
   } else if (isTraining()) {
     updateTraining();
-  } else {
-    updateWaves(dt);
   }
   updateEffects(world);
   updateBlazes(world);

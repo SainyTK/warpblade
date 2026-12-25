@@ -29,11 +29,7 @@ interface Building extends Mood {
   wait: number;
 }
 
-/** the wave whose look the stage wears: the one being fought, or during the lull the one about to come */
-export function sceneWave(): number {
-  const wave = game.lull === "fight" ? game.wave : game.wave + 1;
-  return clamp(wave, 1, STAGE_WAVES);
-}
+const sceneWave = (): number => clamp(game.wave, 1, STAGE_WAVES);
 
 const RUN_END_SCREENS: ReadonlySet<MenuScreen> = new Set<MenuScreen>(["result", "ending"]);
 

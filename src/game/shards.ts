@@ -5,28 +5,23 @@ import { sfx } from "../services/audio";
 import type { Enemy } from "../types/enemy";
 import type { Shard, ShardKind } from "../types/game";
 import { PK } from "../types/particle";
-import { bigFoeStands, isAdventure } from "./adventure";
+import { bigFoeStands } from "./adventure";
 import { showBanner } from "./banners";
 import { fall, home } from "./coins";
 import { coop } from "./coopHooks";
 import { cue } from "./cue";
 import { createFloorRing } from "./effects/floorRing";
-import { fightOver } from "./endWave";
 import { refreshProgress } from "./progress";
 import { fxRng, game, hero, lights, particles, progress, rng } from "./state";
 import { spriteTouchesHero } from "./world";
 
 const SHARD_RAMP = { heart: PAL.heart, mana: PAL.crystal } as const;
 
-function endsRoom(): boolean {
-  return !isAdventure() && fightOver();
-}
-
 function shardsFor(e: Enemy): ShardKind[] {
   if (e.rank !== "minion" && !e.elite) return ["heart", "mana"];
-  const kinds: ShardKind[] = endsRoom() ? ["heart"] : [];
+  const kinds: ShardKind[] = [];
   const chance = e.elite ? SHARD_DROP.eliteChance : SHARD_DROP.minionChance;
-  if (!kinds.includes("heart") && rng.chance(chance)) kinds.push("heart");
+  if (rng.chance(chance)) kinds.push("heart");
   if (rng.chance(chance)) kinds.push("mana");
   return kinds;
 }

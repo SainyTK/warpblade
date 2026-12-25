@@ -79,8 +79,6 @@ function bigFoeDown(run: Defense, fallen: BigFoeOnField): void {
   run.packIn = BREATHER_SECONDS * THIN_FIELD_HASTE;
   if (fallen.kind === "mini") run.miniDefeated = true;
   if (fallen.kind === "boss") run.bossDefeated = true;
-  game.cleared++;
-  game.clearedAt = game.clock;
   feat({ kind: "waveCleared", wave: game.wave, hero: character.id });
   sfx.gate();
   if (!run.bossDefeated) openPicks();

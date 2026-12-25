@@ -25,8 +25,6 @@ export interface RunReport {
   hero: string;
   /** the run clock at the end */
   seconds: number;
-  /** waves cleared */
-  cleared: number;
   level: number;
   kills: number;
   /** the class the run ended in */

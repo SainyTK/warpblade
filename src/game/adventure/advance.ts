@@ -39,7 +39,6 @@ export function startAdventureAt(section: number, offset = 0): void {
   run.cameras.set(heroSlot(), cameraOn(run, hero.x));
   run.band = levelAtSecond(run.elapsed);
   game.wave = waveFor(run.band);
-  game.lull = "fight";
   resetFalls();
   resetBossFight();
   resetStageHazard();

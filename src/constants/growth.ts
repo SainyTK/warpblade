@@ -3,8 +3,6 @@ import type { PickKind } from "../types/build";
 export const MAX_LEVEL = 30;
 /** experience for the next level in a stage: base x growth^(level - 1) */
 export const XP_CURVE = { base: 15, growth: 1.3 } as const;
-/** the wave arena pays fixed experience a foe, growing by wave: base + step x (level - 1) */
-export const ARENA_XP_CURVE = { base: 120, step: 80 } as const;
 /** attack damage and HP multiply by these every level */
 export const LEVEL_GROWTH = { attack: 1.085, hp: 1.022 } as const;
 

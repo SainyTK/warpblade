@@ -39,8 +39,3 @@ export const COOP_SCALING = {
   count: 0.4,
   hp: { minion: 0.25, mini: 0.5, boss: 0.6 },
 } as const;
-
-/** a downed hero rises with this share of HP when the wave is cleared */
-export const RISE_HP = 0.5;
-/** seconds a fallen hero lies before the room counts them down */
-export const DOWN_DELAY = 2.4;

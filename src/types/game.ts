@@ -1,6 +1,5 @@
 import type { Effect } from "./effect";
 import type { Enemy } from "./enemy";
-import type { WaveStream } from "./wave";
 
 export interface Pickup {
   x: number;
@@ -77,8 +76,7 @@ export interface DamageNumber {
   kick: number;
   punch: number;
 }
-/** play runs the simulation; pick pauses it while Kael chooses a skill when a wave is cleared with skill points waiting;
- *  clear is the end of the stage */
+/** play runs the simulation; pick pauses it while a choice is open; clear is the end of the stage */
 export type GameMode = "play" | "pick" | "clear";
 
 export interface GameState {
@@ -93,25 +91,16 @@ export interface GameState {
   /** slow motion after a perfect dodge: the world runs slow while Kael does not */
   slow: number;
   stage: number;
+  /** how strong and how quick foes are now, 1 to 30, set by the stage's clock */
   wave: number;
-  /** fight while a wave is on; once it is clear, count down to the next wave */
-  /** a wave in play, the beat after its last foe falls before the picks open, or the rest of the pause to the next wave */
-  lull: "fight" | "cleared" | "toNext";
-  waveTimer: number;
-  stream: WaveStream;
   kills: number;
   /** real seconds of play this run: menus and skill picks stop it */
   clock: number;
-  /** waves cleared this run, and the run clock when the last of them was cleared */
-  cleared: number;
-  clearedAt: number;
   /** coins picked up this run, banked when it ends */
   coins: number;
   coinDrops: Coin[];
   xpOrbs: XpOrb[];
   shards: Shard[];
-  /** the stage's end: its last boss still to fall, the quiet after it fell, or the fight with what came after */
-  finale: "none" | "quiet" | "beyond";
   enemies: Enemy[];
   fx: Effect[];
   pickups: Pickup[];

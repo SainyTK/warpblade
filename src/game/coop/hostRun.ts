@@ -1,4 +1,3 @@
-import { DOWN_DELAY, RISE_HP } from "../../constants/coop";
 import { ENEMIES } from "../../constants/enemies";
 import { track } from "../../services/analytics";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
@@ -18,7 +17,6 @@ import { scaleFoeHealth, scaleFoeList } from "../../utils/coopScaling";
 import { toWire } from "../../utils/wire";
 import {
   beginAdventure,
-  crystalShattered,
   crystalWatch,
   currentStage,
   stageProgress,
@@ -96,7 +94,6 @@ export class HostRun implements CoopHooks {
     this.seats = starts.map((s) => ({
       ...s,
       saved: [],
-      down: false,
       leftPicks: false,
       at: { x: 0, y: 0, standing: true },
     }));
@@ -236,23 +233,6 @@ export class HostRun implements CoopHooks {
     this.enter(from);
   }
 
-  waveCleared(): void {
-    const from = this.current;
-    for (const seat of this.seats) {
-      this.enter(seat);
-      if (seat.down || hero.state === "dead") this.rise(seat);
-    }
-    this.enter(from);
-    this.refreshPicks();
-  }
-
-  /** a downed hero stands up with part of their HP */
-  private rise(seat: Seat): void {
-    seat.down = false;
-    Object.assign(hero, { hp: Math.round(progress.stats.hp * RISE_HP), vx: 0, vy: 0, inv: 1.5, st: 0 });
-    hero.state = "idle";
-  }
-
   /** skill cards open for every player with points, at a mentor or between a stage's beats */
   openPicks(): void {
     if (game.mode !== "play") return;
@@ -304,21 +284,15 @@ export class HostRun implements CoopHooks {
   }
 
   endRun(outcome: RunOutcome): void {
-    if (this.over) return;
-    if (outcome === "fallen" && !crystalShattered()) {
-      if (hero.st >= DOWN_DELAY) this.current.down = true;
-      if (!this.seats.every((s) => s.down)) return;
-    }
     this.finish(outcome);
   }
 
-  /** a player left: their hero leaves the field, and the run ends if no one is left standing */
+  /** a player left: their hero leaves the field */
   removeSeat(seat: Seat): void {
     if (seat === this.home) return;
     this.enter(this.home);
     this.seats.splice(this.seats.indexOf(seat), 1);
-    if (this.seats.every((s) => s.down)) this.finish("fallen");
-    else this.refreshPicks();
+    this.refreshPicks();
   }
 
   /** bank every player's coins, clear the field and hand the result to the room */
@@ -384,7 +358,7 @@ export class HostRun implements CoopHooks {
     this.enter(seat);
     const memories = seatMemories();
     const bags = memories.map((m) => (m.hostOnly ? null : toWire(m.save())));
-    const down = seat.down || hero.state === "dead";
+    const down = hero.state === "dead";
     this.enter(this.home);
     const leader = game.enemies.find((e) => e.rank !== "minion");
     return {
