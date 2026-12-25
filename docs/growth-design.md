@@ -278,7 +278,7 @@ Late builds compound far less, since a stage now holds at most 6 skills of 3 ran
 - Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 340, boss 85) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
-- Damage = `1 + 0.05 x (level - 1)` (x2.45 at 30) x the stage's damage multiplier; bosses and mini bosses x0.85 of that (`BIG_FOE_POWER`) and their own profile power.
+- Damage = `1 + 0.05 x (level - 1)` (x2.45 at 30) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 29`, which is the level band itself, through the existing aggression scaling.
 
 Every stage has the same foe HP and damage, the Sunlit Ruins' (owner decision, 3 December 2026): the stage tiers' x1.3 to x3 HP and x1.1 to x1.6 damage are gone, along with the crystal's 15% more HP per tier.
@@ -317,6 +317,7 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 - The finish (`bodyBreak.ts`): the world slows for 0.85 s while light runs through the seams of the body, then the body comes apart in its own pixels.
   A stage boss's fall also clears the other foes, and no cards open and no new foes come until it is over.
 - Big foes never hurt by touch and are never launched.
+- `BIG_FOE_POWER` (0.85) scales every blow of a mini boss or boss on top of the stage's damage, so three to four blows fell a hero.
 - A stagger bar under the HP bar fills with damage taken: 8% of max HP the first time, x1.4 more each break; it drains after 2 s without a hit. When full, the boss is stunned for 2.6 s.
 - Crowd control shortens on repeat: each new stun, freeze, hold or pin lasts x0.6 per earlier one, and one is forgotten every 8 s (`CONTROL_RESIST`). Stagger breaks count.
 - Enrage timer: a mini boss enrages after 90 s and a boss after 240 s: x2.4 haste and x1.5 damage. The HUD shows the time left in the last 30 s.
