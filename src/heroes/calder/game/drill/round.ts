@@ -9,7 +9,8 @@ import { createMuzzleFlash } from "../effects/muzzleFlash";
 import { createTracerLine } from "../effects/tracerLine";
 
 const CHAMBER = 6;
-const ROUND_REACH = 26;
+const ROUND_REACH = 28;
+const SPLASH_SHARE = 0.65;
 const chamber = { fired: 0 };
 rememberPerSeat(hostMemory(chamber));
 
@@ -34,7 +35,7 @@ export function fireRound(foe: Enemy | null, round: DrillRound, at?: readonly [n
   const ad = progress.stats.ad;
   const struck = blastAt(foe, x, y, {
     damage: ad * round.power,
-    splash: ad * round.power * 0.4,
+    splash: ad * round.power * SPLASH_SHARE,
     reach: ROUND_REACH,
     kx: 50,
     hot: round.hot ?? false,

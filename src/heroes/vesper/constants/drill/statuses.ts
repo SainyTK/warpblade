@@ -8,6 +8,7 @@ export const DRILL_STATUS = {
   infusedEcho: { power: 0.3, delay: 0.09 },
   finisherLaunch: -240,
   finisherLeap: 195,
+  leapShelter: 0.45,
   airJuggle: -150,
 } as const;
 

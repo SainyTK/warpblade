@@ -81,6 +81,7 @@ Her drill skills are in `docs/skills/vesper.md`, "Drill set".
 - Movement (`constants/drill/motion.ts`): a little quicker on the ground (run 126 to the shared 118), a higher and floatier jump (rise 344, lighter gravity, more air control), a faster dash and air dash, a stronger wall kick and a slower wall slide.
 - Poses (`constants/drill/poses.ts`, `game/drill/locomotion/run.ts`): her own stance, breath, brake, landing, dash (sampled from her dodge clip), air dash, rise, leap, wall kick, fall, wall slide and spell pose, and her own run on the shared fitted feet, with the long blade trailing low behind her and the short blade reverse-gripped in the pumping far hand.
 - Cuts (`constants/drill/strikes.ts`, sampled from her clips): the dusk cross, the rising pair and the moonrise, which throws foes up and lifts her after them when it lands.
+  Nothing can hurt her for 0.45 seconds as the moonrise lifts her.
   Her answer to being surrounded is the moonrise, which turns through both sides and throws up what stands behind her too.
   The air cut is the swallow cut, and an air cut on a foe in the air keeps it up.
 - Warp strike: the shared throw with her own long blade and a dusk cross as she lands; the enhanced parry window is 0.26 s.
