@@ -50,7 +50,7 @@ export const EXECUTE = {
   bigPower: 16,
   shock: 60,
   shockPower: 1.4,
-  heal: 0.05,
+  heal: 0.035,
   burst: 14,
   slow: 0.25,
 } as const;

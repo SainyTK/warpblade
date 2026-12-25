@@ -141,9 +141,9 @@ export const MARCH = { from: 34, ease: 20, closing: 110, speed: 230, fullAt: 180
 export const CRYSTAL = {
   hp: 370,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.4,
+  strikeShare: 0.32,
   strikeMost: 10,
-  alone: { farFrom: 200, strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
+  alone: { farFrom: 300, strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
   siegeReach: 60,
   shotReach: 90,
   blowsPerSecond: 6,
