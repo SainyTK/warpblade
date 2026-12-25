@@ -783,8 +783,8 @@
 
 .hit-count {
   position: absolute;
-  right: calc(var(--art) * 8);
-  top: 36%;
+  right: calc(var(--art) * 3);
+  top: calc(var(--p) * 32);
   display: flex;
   align-items: baseline;
   gap: calc(var(--art) * 2);
@@ -807,8 +807,8 @@
 }
 .kill-count {
   position: absolute;
-  right: calc(var(--art) * 8);
-  top: calc(36% + var(--p) * 28);
+  right: calc(var(--art) * 3);
+  top: calc(var(--p) * 60);
   display: flex;
   align-items: baseline;
   gap: calc(var(--art) * 2);

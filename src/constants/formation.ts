@@ -16,11 +16,11 @@ export const FORMATION = {
   reach: { hero: 32, crystal: 16 },
   frontRank: 2,
   rankGap: 8,
-  shoulder: 1,
+  shoulder: 1.25,
   between: { walker: 3, flyer: 18 },
   lanes: [0, -15, 9, -7],
   lanePull: 3,
-  farthest: 165,
+  farthest: 225,
   sway: 4,
   swayPace: 1.4,
   backstep: 30,
@@ -28,4 +28,7 @@ export const FORMATION = {
   tempo: 0.13,
 } as const;
 
-export const SEPARATION = { least: 16, share: 1.05, widest: 60, speed: 90, wall: 8 } as const;
+export const SEPARATION = { least: 16, share: 1.3, widest: 84, speed: 90, wall: 8 } as const;
+
+/** a foe takes the room of one for every `share` px of its width, up to `most` */
+export const FOE_ROOM = { share: 22, most: 3 } as const;

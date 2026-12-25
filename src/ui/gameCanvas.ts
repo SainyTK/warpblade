@@ -1,6 +1,7 @@
 import { FH, FW } from "../constants/stage";
 import { drillView, usesDrill } from "../drill";
 import { renderScene } from "../scene/renderScene";
+import { followScene } from "./backdropView";
 import { byId } from "./dom";
 
 /** The canvas the game is drawn on, at the frame size; CSS scales it to the screen. */
@@ -14,6 +15,7 @@ const image = ctx.createImageData(FW, FH);
 /** draw the scene as it stands now */
 export function paintScene(cameraX: number): void {
   renderScene(image.data, cameraX);
+  followScene();
   if (!ctx) return;
   ctx.putImageData(image, 0, 0);
   if (usesDrill()) {

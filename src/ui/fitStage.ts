@@ -1,17 +1,17 @@
 import { H, W } from "../constants/stage";
-import { paintBackdrop } from "../scene/backdrop";
 import { setHudReach } from "../scene/hudReach";
 import { onSceneChange } from "../scene/scenery";
 import type { HudPlace, Insets, StageLayout } from "../types/layout";
 import { hudPlace, outsideHudRoom } from "../utils/hudPlace";
 import { stageLayout } from "../utils/stageLayout";
 import { touchHeight } from "../utils/touchReach";
+import { layBackdrop } from "./backdropView";
 import { sizeDangerGlow } from "./dangerGlow";
 import { byId } from "./dom";
 import { measureCrystalWatch } from "./hud";
 
 const stage = byId("stage");
-const backdrop = byId<HTMLCanvasElement>("backdrop");
+const backdrop = byId("backdrop");
 /** an empty box padded by the safe area insets, measured to read them in pixels */
 const safeProbe = byId("safeArea");
 const hud = stage.querySelector<HTMLElement>(".hud");
@@ -76,7 +76,6 @@ function placeStage(layout: StageLayout, dpr: number): void {
  * and the night scene continued around it on the same pixel grid out to every edge.
  */
 export function fitStage(): void {
-  const ctx = backdrop.getContext("2d");
   let painted = "";
   const fit = () => {
     const dpr = window.devicePixelRatio || 1;
@@ -99,13 +98,9 @@ export function fitStage(): void {
     measureCrystalWatch();
     const { cols, rows } = layout;
     const key = [cols, rows, layout.artLeft, layout.artTop].join();
-    if (!ctx || key === painted) return;
+    if (key === painted) return;
     painted = key;
-    backdrop.width = cols;
-    backdrop.height = rows;
-    const image = ctx.createImageData(cols, rows);
-    paintBackdrop(image, layout.artLeft, layout.artTop);
-    ctx.putImageData(image, 0, 0);
+    layBackdrop(layout);
   };
   // moving the window to a screen with another pixel density changes the scale without always firing resize
   const watchDensity = () =>

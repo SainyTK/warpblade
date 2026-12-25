@@ -15,10 +15,11 @@ import {
   THIN_FIELD_HASTE,
   WAVE_JITTER,
 } from "../../constants/defense";
+import { FOE_ROOM } from "../../constants/formation";
 import { RIFT_GATE } from "../../constants/riftGate";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
-import type { EnemyType } from "../../types/enemy";
+import type { Enemy, EnemyType } from "../../types/enemy";
 import {
   aliveCap,
   foesPerSecond,
@@ -31,6 +32,7 @@ import {
   thinField,
 } from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
+import { clamp } from "../../utils/math";
 import { isRiftGate } from "../../utils/riftGate";
 import { sidesText } from "../../utils/sidesText";
 import { bandXp, foeStrength, xpBudget } from "../../utils/stageArc";
@@ -38,6 +40,7 @@ import { showBanner } from "../banners";
 import { coop } from "../coopHooks";
 import { createGateArrival } from "../effects/gateArrival";
 import { createRift } from "../effects/rift";
+import { enemyHalfWidth } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { game } from "../state";
 import { shake } from "../world";
@@ -65,8 +68,11 @@ export function ladderFoeFor(run: Defense, level: number, flies: boolean, back =
   return pickLadderFoe(choices, run.random.next());
 }
 
+const roomOf = (e: Enemy): number => clamp((2 * enemyHalfWidth(e)) / FOE_ROOM.share, 1, FOE_ROOM.most);
+
 const alive = (): number =>
-  game.enemies.filter((e) => e.hp > 0 && !isRiftGate(e)).length + game.fx.filter((f) => f.rift).length;
+  game.enemies.filter((e) => e.hp > 0 && !isRiftGate(e)).reduce((room, e) => room + roomOf(e), 0) +
+  game.fx.filter((f) => f.rift).length;
 
 const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
 
