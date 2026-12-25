@@ -1,6 +1,6 @@
 import { DEPTH, FOREGROUND, PLATE_FW } from "../constants/depth";
 import { RES, W } from "../constants/stage";
-import { stageRight } from "../game/adventure";
+import { stageAreaShare, stageRight } from "../game/adventure";
 import { scene, shownWorld } from "./scenery";
 import { composeFront, composeStrip, holdWorld, placeAt, scrollPixels, scrollWorld } from "./world";
 
@@ -10,7 +10,7 @@ export function drawWorld(cameraX: number, t: number): void {
   const { def, k, arena } = scene();
   const { world, leaving, fade } = shownWorld();
   if (arena) holdWorld();
-  else scrollWorld(cameraX, stageRight() - W);
+  else scrollWorld(cameraX, stageRight() - W, (def.skyTravel ?? 0) * stageAreaShare());
   for (const depth of FAR_TO_NEAR) {
     const strip = world.strips[depth];
     const old = leaving?.strips[depth];

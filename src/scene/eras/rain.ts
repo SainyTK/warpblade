@@ -14,7 +14,7 @@ import { paintClouds, SUN } from "./rain/clouds";
 import { paintFloor } from "./rain/floor";
 import { plankLedge } from "./rain/ledge";
 import { drawBolt, drawTowerRims, drawWetFlash, lightningFlash } from "./rain/lightning";
-import { paintMarshFront, paintMarshNear } from "./rain/near";
+import { drawMarshGlints, paintMarshFront, paintMarshNear } from "./rain/near";
 import { RAIN_COLORS as RC, rainPalette } from "./rain/palette";
 import { MARSH_TOWERS } from "./rain/ruins";
 import { drawRunoff } from "./rain/runoff";
@@ -48,6 +48,7 @@ export const rain: SceneDef = {
     paintFloor(paint, stream(2), paint.arena ? BRAZIER_FIRE : 0);
     if (paint.arena) paintSlabs(paint, stream(3), P, BRAZIER_FIRE);
   },
+  skyTravel: 250,
   towers: MARSH_TOWERS,
   danger: { color: hex("#8ab4a0"), most: 0.45 },
   ledge: plankLedge,
@@ -59,6 +60,7 @@ export const rain: SceneDef = {
       drawTowerRims(t, k);
       drawFogBank(MARSH_FOG, rainPalette(k).mist, scrollOf(DEPTH.mid), t);
     }
+    if (depth === DEPTH.near) drawMarshGlints(t);
     if (depth !== DEPTH.sky) return;
     if (k < 1) glow(SUN.x, SUN.y, 70, RC.sunGlow, 0.1 * (1 - k));
     drawBolt(t, k);

@@ -24,8 +24,6 @@ function vaultDepth(x: number): number {
 
 export const VAULT = Float32Array.from({ length: PLATE_FW }, (_, ix) => vaultDepth((ix + 0.5) / RES));
 
-export const vaultAt = (x: number): number => VAULT[Math.max(0, Math.min(PLATE_FW - 1, Math.floor(x * RES)))];
-
 export const crackX = (cx: number, y: number): number => cx + 2.4 * Math.sin(y * 0.45 + cx) + 0.8 * Math.sin(y * 1.7);
 
 export const crackHalf = (cx: number, y: number): number => 0.7 + 2.8 * Math.max(0, 1 - y / roof(cx));

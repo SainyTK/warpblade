@@ -3,6 +3,7 @@ import { FH, GROUND, RES } from "../../constants/stage";
 import type { Color } from "../../types/color";
 import { mix } from "../../utils/color";
 import { smooth } from "../../utils/math";
+import { wrapPlatePixel } from "../../utils/plateWrap";
 import type { PlatePaint } from "../platePaint";
 
 export type Ink = Color | ((x: number, y: number) => Color);
@@ -11,15 +12,13 @@ export type Spot = readonly [x: number, y: number];
 const LIT = { edge: 0.6, inner: 0.26 } as const;
 const SHADED = 0.45;
 
-const wrap = (ix: number): number => ((ix % PLATE_FW) + PLATE_FW) % PLATE_FW;
-
 export class Cutout {
   constructor(private readonly sheet: PlatePaint) {}
 
   private pixel(ix: number, iy: number, ink: Ink): void {
     if (iy < 0 || iy >= FH) return;
     const c = typeof ink === "function" ? ink((ix + 0.5) / RES, (iy + 0.5) / RES) : ink;
-    if (c) this.sheet.plate[iy * PLATE_FW + wrap(ix)] = c;
+    if (c) this.sheet.plate[iy * PLATE_FW + wrapPlatePixel(ix)] = c;
   }
 
   dot(x: number, y: number, ink: Ink): void {
@@ -98,7 +97,7 @@ export class Cutout {
 
   light(lit: Color, shade: Color): void {
     const from = this.sheet.plate.slice();
-    const empty = (ix: number, iy: number): boolean => iy >= 0 && from[iy * PLATE_FW + wrap(ix)] === 0;
+    const empty = (ix: number, iy: number): boolean => iy >= 0 && from[iy * PLATE_FW + wrapPlatePixel(ix)] === 0;
     for (let iy = 0; iy < FH; iy++)
       for (let ix = 0; ix < PLATE_FW; ix++) {
         const i = iy * PLATE_FW + ix;

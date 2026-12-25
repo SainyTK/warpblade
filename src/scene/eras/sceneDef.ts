@@ -63,6 +63,8 @@ export interface SceneDef {
    * The paint knows which layer each pixel belongs to, so detail can go only on the sky, the towers or the floor.
    */
   detail?(paint: PlatePaint, stream: Stream, k: number): void;
+  /** how far the sky layer drifts over a whole stage, in art pixels, at most 260 so its strip never runs out */
+  skyTravel?: number;
   /** the hue the whole picture leans toward as the boss comes near */
   danger?: DangerTint;
   /** how a ledge is painted, plain stone when left out */

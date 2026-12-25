@@ -1,18 +1,16 @@
-import { PLATE_W } from "../constants/depth";
 import { GROUND } from "../constants/stage";
 import type { Color } from "../types/color";
 import { mix, scale } from "../utils/color";
 import { grain } from "../utils/grain";
+import { wrapPlateX } from "../utils/plateWrap";
 import type { ScenePalette } from "./eras/sceneDef";
 
 export type GroundPaint = (x: number, y: number, P: ScenePalette) => Color;
 
-const wrapped = (x: number): number => ((x % PLATE_W) + PLATE_W) % PLATE_W;
-
 const PLANK = { wide: 16, deep: 7, posts: 64, post: 7 } as const;
 
 export const boardwalk: GroundPaint = (wx, y, P) => {
-  const x = wrapped(wx);
+  const x = wrapPlateX(wx);
   const row = y - GROUND;
   if (row === 0) return P.groundLip;
   if (row === 1) return P.groundEdge;
@@ -33,7 +31,7 @@ export const boardwalk: GroundPaint = (wx, y, P) => {
 const EARTH = { turf: 4, stones: 9 } as const;
 
 export const graveEarth: GroundPaint = (wx, y, P) => {
-  const x = wrapped(wx);
+  const x = wrapPlateX(wx);
   const row = y - GROUND;
   if (row === 0) return P.groundLip;
   if (row === 1) return P.groundEdge;
@@ -51,7 +49,7 @@ export const graveEarth: GroundPaint = (wx, y, P) => {
 const RUNE_SLAB = { wide: 32, tall: 11, carved: 0.55, lit: 0.84 } as const;
 
 export const runeSlabs: GroundPaint = (wx, y, P) => {
-  const x = wrapped(wx);
+  const x = wrapPlateX(wx);
   const row = y - GROUND;
   if (row === 0) return P.groundLip;
   if (row === 1) return P.groundEdge;
@@ -72,7 +70,7 @@ export const runeSlabs: GroundPaint = (wx, y, P) => {
 const BASTION = { wide: 40, tall: 11, trim: 5 } as const;
 
 export const bastion: GroundPaint = (wx, y, P) => {
-  const x = wrapped(wx);
+  const x = wrapPlateX(wx);
   const row = y - GROUND;
   if (row === 0) return P.groundLip;
   if (row === 1) return P.groundEdge;

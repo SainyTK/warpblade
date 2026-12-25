@@ -1,11 +1,14 @@
-import { PLATE_W } from "../../../constants/depth";
-import { GROUND } from "../../../constants/stage";
+import { DEPTH, PLATE_W } from "../../../constants/depth";
+import { GROUND, W } from "../../../constants/stage";
+import { hairline } from "../../../engine/frame";
 import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { TAU } from "../../../utils/math";
+import { wrapPlateX } from "../../../utils/plateWrap";
 import { Rng } from "../../../utils/rng";
 import { Cutout, deadTree, hangingBranch, reeds, tuft } from "../../cutout";
 import type { PlatePaint } from "../../platePaint";
+import { scrollOf } from "../../world";
 import type { ScenePalette } from "../sceneDef";
 import { RAIN_COLORS as RC } from "./palette";
 
@@ -37,6 +40,24 @@ export function paintMarshNear(sheet: PlatePaint, P: ScenePalette): void {
   }
   c.light(mix(P.towerRim, P.mist, 0.35), scale(bark, 0.7));
   c.haze(P.mist, 128, 0.16);
+}
+
+const GLINTS = Array.from({ length: 34 }, (_, i) => ({
+  x: grain(i, 31) * PLATE_W,
+  y: WATER_TOP + 0.5 + grain(i, 33) * (GROUND - WATER_TOP - 1),
+  long: 5 + grain(i, 35) * 13,
+  pace: 1.5 + grain(i, 37) * 3,
+  phase: grain(i, 39) * TAU,
+}));
+
+export function drawMarshGlints(t: number): void {
+  const scrolled = scrollOf(DEPTH.near);
+  for (const g of GLINTS) {
+    const x = wrapPlateX(g.x + t * g.pace - scrolled);
+    if (x > W) continue;
+    const shine = Math.sin(t * 1.4 + g.phase);
+    if (shine > 0) hairline(x + scrolled, g.y, x + scrolled + g.long * shine, g.y, RC.sheen, 0.25 + shine * 0.6);
+  }
 }
 
 export function paintMarshFront(sheet: PlatePaint, P: ScenePalette): void {

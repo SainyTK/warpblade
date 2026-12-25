@@ -4,12 +4,12 @@ import { bayerAt } from "../engine/frame";
 import type { Color } from "../types/color";
 import { cb, cg, cr, mix, rgb, scale } from "../utils/color";
 import { clamp, smooth } from "../utils/math";
+import { wrapPlateX } from "../utils/plateWrap";
 import { paletteAt } from "./eras/sceneDef";
 import { LAYER, LAYER_MASK } from "./plate";
 import { scene, shownWorld } from "./scenery";
 import { floorToneAt } from "./stoneTone";
 import { groundAt } from "./terrain";
-import { wrapped } from "./world";
 
 /** the world beyond the stage darkens to this much of its light over FADE art pixels, so the edge of play reads without a frame */
 const DIM = 0.55;
@@ -31,7 +31,7 @@ function meanOfTopRows(plate: Uint32Array, x0: number, x1: number, rows: number)
   let n = 0;
   for (let y = 0; y < rows * RES; y++)
     for (let x = x0; x <= x1; x++) {
-      const c = plate[y * PLATE_FW + wrapped(x) * RES];
+      const c = plate[y * PLATE_FW + wrapPlateX(x) * RES];
       r += cr(c);
       g += cg(c);
       b += cb(c);
@@ -61,7 +61,7 @@ export function paintBackdrop(out: ImageData, left: number, top: number): void {
     return layer === LAYER.slab || layer === LAYER.prop;
   };
   const worldAt = (wx: number, wy: number): Color => {
-    const x = wrapped(wx);
+    const x = wrapPlateX(wx);
     if (wy < 0) {
       const sky = mix(above[x], P.sky[0], smooth(0, SKY_RISE, -wy));
       return mix(join[x], sky, smooth(0, RISE, -wy));

@@ -1,8 +1,9 @@
-import { DEPTH, PLATE_FW } from "../../../constants/depth";
+import { DEPTH } from "../../../constants/depth";
 import { FW, GROUND, RES, W } from "../../../constants/stage";
 import { fleck, glow, place, putImage, px, shakeOffset } from "../../../engine/frame";
 import type { Color } from "../../../types/color";
 import { hex } from "../../../utils/color";
+import { wrapPlatePixel } from "../../../utils/plateWrap";
 import { Rng } from "../../../utils/rng";
 import { scrollPixels } from "../../world";
 import { type CloudShape, cloudShape, paintCloud } from "./clouds";
@@ -162,7 +163,7 @@ export function drawStalks(t: number): void {
   const scrolled = scrollPixels(DEPTH.floor);
   const oy = Math.round(shy * RES);
   for (const s of stalks) {
-    const foot = (((s.ix - scrolled) % PLATE_FW) + PLATE_FW) % PLATE_FW;
+    const foot = wrapPlatePixel(s.ix - scrolled);
     if (foot >= FW) continue;
     const at = foot + Math.round(shx * RES);
     const wind = Math.sin(t * SWAY.wave - s.ix * SWAY.along) * 0.7 + Math.sin(t * SWAY.shiver + s.phase) * 0.3;

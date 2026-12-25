@@ -28,6 +28,7 @@ export const skywayScene: SceneDef = {
     } else if (paint.upTo === DEPTH.mid) paintIslands(pic, NEAR_ISLANDS, k);
     else paintBridge(pic);
   },
+  skyTravel: 70,
   near: paintCloudSea,
   front: paintSkywayFront,
   solid: true,

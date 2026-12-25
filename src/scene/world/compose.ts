@@ -3,6 +3,7 @@ import { FH, FW, RES } from "../../constants/stage";
 import { BAYER, blendAt, color, shakeOffset } from "../../engine/frame";
 import type { FrontStrip, Strip } from "../../types/worldLayers";
 import { clamp } from "../../utils/math";
+import { wrapPlatePixel } from "../../utils/plateWrap";
 
 export type Mask = "all" | "arriving" | "leaving";
 
@@ -36,11 +37,9 @@ function copyWindow(strip: Strip, row: number, first: number, count: number, to:
   }
 }
 
-const wrap = (ix: number): number => ((ix % PLATE_FW) + PLATE_FW) % PLATE_FW;
-
 export function composeStrip(strip: Strip, scroll: number, fade: number, mask: Mask): void {
   const [sx, sy] = shakeOffset();
-  const first = wrap(scroll - sx * RES);
+  const first = wrapPlatePixel(scroll - sx * RES);
   const before = Math.min(FW, PLATE_FW - first);
   for (let iy = 0; iy < FH; iy++) {
     const row = clamp(iy - sy * RES, 0, FH - 1);
@@ -71,7 +70,7 @@ function blendWindow(front: FrontStrip, row: number, first: number, count: numbe
 
 export function composeFront(front: FrontStrip, scroll: number): void {
   const [sx, sy] = shakeOffset();
-  const first = wrap(scroll - sx * RES);
+  const first = wrapPlatePixel(scroll - sx * RES);
   const before = Math.min(FW, PLATE_FW - first);
   for (let iy = 0; iy < FH; iy++) {
     const row = clamp(iy - sy * RES, 0, FH - 1);

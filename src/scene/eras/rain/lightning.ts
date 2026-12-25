@@ -81,7 +81,7 @@ function jag(R: Rng, x0: number, y0: number, x1: number, y1: number, disp: numbe
 
 function build(slot: number): void {
   const R = new Rng(slot * 7919 + 13);
-  const x1 = GAPS[R.int(0, GAPS.length - 1)] + R.range(-4, 4);
+  const x1 = GAPS[R.int(0, GAPS.length - 1)] + R.range(-4, 4) + scrollOf(DEPTH.sky);
   const x0 = x1 + R.range(-26, 26);
   bolt = jag(R, x0, R.range(30, 46), x1, ridgeTopAt(Math.round(x1)), 12, 4);
   forks = Array.from({ length: R.int(2, 4) }, () => {
