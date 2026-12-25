@@ -1,7 +1,7 @@
 import type { Game } from "../load.ts";
 import type { Actor } from "./cast.ts";
 
-const HERO_X = 160;
+const HERO_X = 120;
 const FOE_GAP = 70;
 const FLYER_LIFT = 50;
 const BIG_HP = 1e7;

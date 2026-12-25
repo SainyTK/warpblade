@@ -18,6 +18,7 @@ export const BREAK_BAR = {
   boss: 18,
   mendAfter: 5,
   mendPerSecond: 0.8,
+  openShare: 2,
 } as const;
 
 /** what a blow takes from a break bar when it does not say, and what a crush adds */

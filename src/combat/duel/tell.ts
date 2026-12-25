@@ -41,11 +41,11 @@ export function holdTell(e: Enemy, color: Tell, seconds: number): void {
 
 function tickHeld(e: Enemy, dt: number): boolean {
   const hold = held.get(e);
-  if (!hold || e.hp <= 0) {
+  if (!hold) {
     return false;
   }
   hold.left -= dt;
-  if (hold.left <= 0) {
+  if (hold.left <= 0 || e.hp <= 0 || e.duel.broken > 0) {
     held.delete(e);
     return false;
   }

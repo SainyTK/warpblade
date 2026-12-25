@@ -1,7 +1,6 @@
 import type { Game } from "../load.ts";
 
 const STEPS_PER_SECOND = 120;
-const SHOT_GRACE = 2.5;
 const EMPTY_GRACE = 1.2;
 
 // biome-ignore lint/suspicious/noExplicitAny: a live foe from the game
@@ -52,14 +51,38 @@ export function watchFoe(game: Game, foe: Foe, seconds: number, onStep: (t: numb
   let miscoloured = 0;
   const where = new Set<string>();
   const lastOf = (): TellSpan | null => open ?? spans.at(-1) ?? null;
+  const stamps = new WeakMap<object, TellSpan | null>();
+  let updating: object | null = null;
+  const stampNew = (from: TellSpan | null): void => {
+    for (const f of state.game.fx) {
+      if (!stamps.has(f)) {
+        stamps.set(f, from);
+        wrap(f);
+      }
+    }
+  };
+  // biome-ignore lint/suspicious/noExplicitAny: a live effect from the game
+  const wrap = (f: any): void => {
+    const own = f.update.bind(f);
+    f.update = (dt: number) => {
+      const outer = updating;
+      updating = f;
+      try {
+        return own(dt);
+      } finally {
+        updating = outer;
+        stampNew(stamps.get(f) ?? null);
+      }
+    };
+  };
   kit.meets = (blow: { foe: Foe; shot: boolean; red: boolean }) => {
     if (blow.foe !== foe) {
       return { kind: "stop" };
     }
     blows++;
     const now = state.game.t;
-    const span = lastOf();
-    const fresh = span && (span.to === null || (blow.shot && now - span.to <= SHOT_GRACE));
+    const span = blow.shot && updating ? (stamps.get(updating) ?? null) : open;
+    const fresh = span !== null && (blow.shot || span.to === null);
     if (!span || !fresh) {
       untold++;
       where.add(`untold ${blow.shot ? "shot" : "blow"} in ${foe.state}`);
@@ -72,7 +95,7 @@ export function watchFoe(game: Game, foe: Foe, seconds: number, onStep: (t: numb
         where.add(`${span.color} ${blow.shot ? "shot" : "blow"} ${(now - span.from).toFixed(2)}s ${span.state}>${foe.state}`);
       }
     }
-    if (!blow.shot && blow.red !== (span.color === "red")) {
+    if (blow.red !== (span.color === "red")) {
       miscoloured++;
     }
     return { kind: "stop" };
@@ -85,13 +108,15 @@ export function watchFoe(game: Game, foe: Foe, seconds: number, onStep: (t: numb
       Object.assign(state.hero, { inv: 0, slip: 0 });
       step.stepGame();
       const tell = foe.duel.tell;
-      if (tell && !open) {
-        open = { color: tell, from: state.game.t, to: null, blows: 0, state: foe.state };
-        spans.push(open);
-      } else if (!tell && open) {
+      if (open && tell !== open.color) {
         open.to = state.game.t;
         open = null;
       }
+      if (tell && !open) {
+        open = { color: tell, from: state.game.t, to: null, blows: 0, state: foe.state };
+        spans.push(open);
+      }
+      stampNew(lastOf());
     }
   } finally {
     kit.meets = usual;

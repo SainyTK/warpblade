@@ -4,7 +4,7 @@ import type { Enemy } from "../types/enemy";
 import { game } from "./state";
 
 const foeOwned = new WeakMap<Effect, Enemy | null>();
-const foeTells = new WeakMap<Effect, Tell>();
+const foeTells = new WeakMap<Effect, Tell | null>();
 let acting: Enemy | null = null;
 let actingColor: Tell | null = null;
 let ownerless = false;
@@ -33,7 +33,7 @@ export function asFoe<T>(act: () => T, foe: Enemy | null, color: Tell | null = f
   } finally {
     for (let i = from; i < game.fx.length; i++) {
       foeOwned.set(game.fx[i], foe);
-      foeTells.set(game.fx[i], color ?? "gold");
+      foeTells.set(game.fx[i], color);
     }
   }
 }
@@ -44,7 +44,15 @@ export const isFoeFx = (effect: Effect): boolean => foeOwned.has(effect);
 
 export const fxOwner = (effect: Effect): Enemy | null => foeOwned.get(effect) ?? null;
 
-export const fxTell = (effect: Effect): Tell => foeTells.get(effect) ?? "gold";
+export function fxTell(effect: Effect): Tell {
+  const known = foeTells.get(effect);
+  if (known) {
+    return known;
+  }
+  const color = fxOwner(effect)?.duel.tell ?? "gold";
+  foeTells.set(effect, color);
+  return color;
+}
 
 export const actingTell = (): Tell | null => actingColor;
 

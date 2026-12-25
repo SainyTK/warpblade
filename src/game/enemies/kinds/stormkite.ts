@@ -10,7 +10,7 @@ export const stormkite: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 9, e.x + 8, e.y + 8],
   center: (e) => [e.x, e.y],
   rest: "drift",
-  duel: { role: "flyer", attacks: { wind: "red", dive: "gold" } },
+  duel: { role: "flyer", attacks: { wind: "red" } },
   firstCooldown: () => rng.range(1, 2),
   rift: { height: 12, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateStormkite,

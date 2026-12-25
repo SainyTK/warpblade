@@ -1,4 +1,4 @@
-import { tickDuel } from "../../combat";
+import { tickDuel, tickTell } from "../../combat";
 import { FLINCH } from "../../constants/combat";
 import { FORMATION } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
@@ -37,10 +37,9 @@ function updateStunned(e: Enemy, dt: number): boolean {
   return true;
 }
 
-function updateEnemy(e: Enemy, dt: number): void {
+function actFoe(e: Enemy, dt: number): void {
   const room = coop();
   room?.nearest(e.x, e.y);
-  tickDuel(e, dt);
   const status = updateStatus(e, dt);
   if (e.hp <= 0 || bossHeld(e) || playsScript(e, dt)) return;
   room?.nearest(e.x, e.y);
@@ -61,6 +60,12 @@ function updateEnemy(e: Enemy, dt: number): void {
     e.x = heldAt;
     e.vx = 0;
   }
+}
+
+function updateEnemy(e: Enemy, dt: number): void {
+  tickDuel(e, dt);
+  actFoe(e, dt);
+  tickTell(e, dt);
 }
 
 export function updateEnemies(dt: number): void {

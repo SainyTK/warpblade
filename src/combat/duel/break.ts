@@ -1,5 +1,5 @@
 import { BREAK_BAR, BROKEN, ENERGY } from "../../constants/duel";
-import { bossBroken } from "../../game/bossFight";
+import { bossBroken, bossOpen } from "../../game/bossFight";
 import { cue } from "../../game/cue";
 import { enemyBox, enemyCenter } from "../../game/enemies/enemy";
 import { kindOf } from "../../game/enemies/kinds";
@@ -59,7 +59,7 @@ export function breakFoe(e: Enemy, amount: number, stagger = 0): boolean {
   if (duel.breakMax !== max) {
     Object.assign(duel, { breakMax: max, breakLeft: max });
   }
-  duel.breakLeft -= amount;
+  duel.breakLeft -= bossOpen(e) ? amount * BREAK_BAR.openShare : amount;
   duel.mending = 0;
   if (duel.breakLeft <= 0) {
     breakOpen(e);

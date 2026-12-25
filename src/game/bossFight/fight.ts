@@ -1,3 +1,4 @@
+import { holdTell } from "../../combat/duel";
 import {
   BODY_BREAK,
   BOSS_ARENA,
@@ -37,6 +38,7 @@ import {
 
 const DEFLECT_EVERY = 0.12;
 const FIRST_SIGNATURE = 0.6;
+const SIGNATURE_LINGER = 0.3;
 
 export interface BossFight {
   profile: BossProfile;
@@ -180,6 +182,9 @@ function sign(f: BossFight, boss: Enemy, dt: number): void {
   if (f.signatureIn > 0) return;
   if (kindOf(boss.type).delaysSignature?.(boss)) return;
   f.charging = signature.telegraph;
+  if (signature.strikes(f.signatures)) {
+    holdTell(boss, "red", signature.telegraph + SIGNATURE_LINGER);
+  }
   telegraph(f, boss, signature.telegraph);
 }
 
