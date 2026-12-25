@@ -17,6 +17,7 @@ import {
 } from "../../constants/resonance";
 import { CHARACTERS } from "../../heroes/roster";
 import { ARTS } from "../../stages/arts";
+import { endingRecord } from "../../store/ending";
 import { itemUnlock, knowsFusion, knowsRecipe, skillUnlock } from "../../store/unlocks";
 import type { ArmoryItem } from "../../types/armory";
 import type { ArtId } from "../../types/campaign";
@@ -28,6 +29,8 @@ import { iconUrl, skillIcon } from "../skills/icons/iconImage";
 import { type CodexEntry, codexRow } from "../unlocks/codexRow";
 import { unlockEntry } from "../unlocks/unlockEntry";
 import { backItem } from "./backItem";
+import { menuItem } from "./menuItem";
+import { showScreen } from "./menuState";
 
 function section(heading: string, rows: readonly HTMLElement[]): HTMLElement {
   const box = document.createElement("section");
@@ -86,6 +89,12 @@ const artEntry = (id: ArtId): CodexEntry => ({
   text: `${ELEMENTS[ARTS[id].element].name}. ${ARTS[id].text}`,
 });
 
+function endingEntry(): HTMLElement {
+  const item = menuItem("The ending", () => showScreen("ending"));
+  item.dataset.opens = "ending";
+  return section("Story", [item]);
+}
+
 /** each skill of a hero with its evolution under it */
 function heroRows(c: CharacterDef): { rows: HTMLElement[]; counted: HTMLElement[] } {
   const rows: HTMLElement[] = [];
@@ -123,6 +132,7 @@ export function codexScreen(): MenuView {
   const count = counted.filter((row) => row.dataset.state === "found").length;
   const content = document.createElement("div");
   content.className = "menu-sub";
+  if (endingRecord()) scroll.prepend(endingEntry());
   content.append(scroll, backItem());
   return { title: "Codex", subtitle: `${count} of ${counted.length} found`, content };
 }

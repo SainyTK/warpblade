@@ -6,6 +6,7 @@ import { updateBossPiece } from "./bossPiece";
 import { updateCrystalPiece } from "./crystalPiece";
 import { updateHeldStrip } from "./heldStrip";
 import { updateHeroFace } from "./heroFace";
+import { updateHintLine } from "./hintLine";
 import { updateHitCounter } from "./hitCounter";
 import { updateSkillBar } from "./skillBar";
 import { updateTally } from "./tally";
@@ -20,6 +21,7 @@ export function updateHud(): void {
   updateHeldStrip();
   updateCrystalPiece();
   updateBossPiece();
+  updateHintLine();
   updateTally();
   updateHitCounter();
   updateBossCard();

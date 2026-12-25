@@ -6,6 +6,7 @@ export type MenuScreen =
   | "options"
   | "armory"
   | "result"
+  | "ending"
   | "hero"
   | "stage"
   | "coop"

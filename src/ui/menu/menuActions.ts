@@ -3,9 +3,10 @@ import { resetRun } from "../../game/run";
 import { startRun } from "../../game/startRun";
 import { game, hero } from "../../game/state";
 import { inRoom } from "../../store/coop";
+import { endingIsFresh, endingSeen } from "../../store/ending";
 import type { StageChoice } from "../../types/campaign";
 import { byId } from "../dom";
-import { closeMenu, isMenuOpen, openMenu } from "./menuState";
+import { closeMenu, isMenuOpen, openMenu, showScreen } from "./menuState";
 
 const canvas = byId<HTMLCanvasElement>("game");
 
@@ -28,6 +29,11 @@ export function startStage(choice: StageChoice): void {
 export function restartRun(): void {
   startRun("Run restarted");
   leaveMenu();
+}
+export function leaveEnding(): void {
+  const next = endingIsFresh() ? "result" : "codex";
+  endingSeen();
+  showScreen(next);
 }
 /** end the run and go back to the start menu, with Kael standing fresh behind it */
 export function quitRun(): void {

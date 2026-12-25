@@ -60,6 +60,11 @@
 .held-rate[data-drain] {
   color: var(--rust);
 }
+@media (max-height: 520px) {
+  .held-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-height: 520px), (max-width: 480px) {
   .held-entry {
     grid-template-columns: 24px minmax(0, 1fr) auto;

@@ -5,6 +5,7 @@ import { armoryScreen } from "./armoryScreen";
 import { codexScreen } from "./codexScreen";
 import { controlsScreen } from "./controlsScreen";
 import { coopScreen } from "./coopScreen";
+import { endingScreen } from "./endingScreen";
 import { heroScreen } from "./heroScreen";
 import { mainScreen } from "./mainScreen";
 import { focusEntry } from "./menuNav";
@@ -24,6 +25,7 @@ const SCREENS: Record<MenuScreen, (context: MenuContext) => MenuView> = {
   options: optionsScreen,
   armory: armoryScreen,
   result: resultScreen,
+  ending: endingScreen,
   hero: heroScreen,
   stage: stageScreen,
   coop: coopScreen,

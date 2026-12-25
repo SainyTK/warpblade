@@ -87,86 +87,59 @@
   }
 }
 
-/* Result of a run: what it found, in the achievements' list style under them. */
-.result-ach.result-found li {
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-}
-.result-found img {
-  width: 16px;
-  height: 16px;
-  image-rendering: pixelated;
-}
-.result-found small {
-  font-family: var(--display);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--crystal);
-}
-
 .result-goals {
   display: grid;
-  gap: 6px;
-  width: 100%;
+  gap: 8px;
   margin: 0;
-  padding: 8px 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 2px solid var(--line);
 }
 .result-goals li {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  column-gap: 8px;
-  row-gap: 2px;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 4px 10px;
   align-items: center;
+  line-height: 1;
 }
 .result-goals .result-goal-icon {
-  grid-row: span 2;
-  width: 16px;
-  height: 16px;
+  grid-row: span 3;
+  width: 32px;
+  height: 32px;
   image-rendering: pixelated;
-  filter: brightness(0) invert(0.55);
 }
 .result-goal-name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
+  gap: 0 10px;
   min-width: 0;
-  font-family: var(--ui);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text);
 }
 .result-goal-name small {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
   color: var(--crystal);
 }
 .result-goal-count {
-  justify-self: end;
-  font-size: 11px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--mist);
   white-space: nowrap;
 }
 .result-goal-text {
-  min-width: 0;
-  font-size: 12px;
+  grid-column: 2 / -1;
+  font-size: 14px;
   color: var(--mist);
 }
 .result-goal-bar {
-  justify-self: end;
-  width: 96px;
-  height: 6px;
+  grid-column: 2 / -1;
+  height: 8px;
+  border: 2px solid var(--night);
   background: var(--line);
 }
 .result-goal-bar span {
   display: block;
   height: 100%;
-  background: var(--brass);
+  background: var(--gold);
 }
 .goal-gain {
   font-weight: 400;

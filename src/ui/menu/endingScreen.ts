@@ -1,0 +1,51 @@
+import "./endingScreen.css";
+import { ENDING_PLACE, ENDING_STAGE, endingLines } from "../../constants/ending";
+import { CHARACTERS } from "../../heroes/roster";
+import { STAGES } from "../../stages";
+import { endingIsFresh, endingRecord } from "../../store/ending";
+import type { MenuView } from "../../types/menu";
+import { jobTitle } from "../../utils/jobs";
+import { minutesSeconds } from "../../utils/runReport";
+import { el } from "../dom";
+import { heroPortrait } from "./heroPortrait";
+import { leaveEnding } from "./menuActions";
+import { menuItem } from "./menuItem";
+import { showStagePicture } from "./stagePicture";
+
+const LINE_DELAY_MS = 1500;
+
+export function endingScreen(): MenuView {
+  const record = endingRecord();
+  const hero = CHARACTERS.find(({ id }) => id === record?.hero) ?? CHARACTERS[0];
+  const job = record?.job ?? null;
+  const fresh = endingIsFresh();
+  const content = el("div", "ending");
+  content.toggleAttribute("data-fresh", fresh);
+  content.style.setProperty("--accent", hero.accent);
+
+  const scene = el("div", "ending-scene");
+  const picture = el("img", "stage-picture");
+  picture.alt = "";
+  showStagePicture(picture, ENDING_PLACE);
+  const figure = el("img", "ending-hero");
+  figure.src = heroPortrait(hero, job);
+  figure.alt = hero.name;
+  scene.append(picture, figure);
+
+  const story = el("div", "ending-story");
+  const lines = endingLines(hero.name);
+  story.append(...lines.map((line) => el("p", "", line)));
+  const who = el("p", "ending-who");
+  who.append(el("b", "", hero.name), el("span", "", jobTitle(hero, job)));
+  const time = minutesSeconds(record?.seconds ?? 0);
+  story.append(who, el("p", "ending-time", `${STAGES[ENDING_STAGE].name} cleared in ${time}`));
+  story.append(el("p", "ending-thanks", "Thank you for playing"));
+  [...story.children].forEach((line, i) => {
+    (line as HTMLElement).style.setProperty("--delay", `${i * LINE_DELAY_MS}ms`);
+  });
+
+  const next = menuItem(fresh ? "Continue" : "Back", leaveEnding);
+  next.classList.add("menu-back");
+  content.append(scene, story, next);
+  return { title: "The night is over", subtitle: "", content, focus: next };
+}
