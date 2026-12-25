@@ -1,0 +1,16 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    ["stance", "fighting stance, knees bent, sword held forward and low in the right hand, scarf trailing"],
+    ["windup", "deep wind-up, sword drawn far back behind the hip, body coiled low"],
+    ["blow", "explosive lunging horizontal slash, front knee bent deep, back leg stretched, sword fully extended forward"],
+    ["back", "seen from behind in back three-quarter view, looking over his shoulder, sword resting low, the back of the coat and scarf clearly shown"],
+    ["throw", "throwing the sword forward like a spear, throwing arm fully extended, the sword just leaving his hand"],
+    ["air", "leaping in the air, knees tucked, sword raised behind his head with both hands, coat flying up"],
+    ["low", "deep low crouch, one knee near the floor, sword held flat and ready at his side"],
+    ["proud", "standing tall and straight, legs together and straight, sword pointed down at his side, chin up, the full standing height of the character"]
+  ],
+  "refs": ["ref/kael-base-attack.png", "ref/kael-atlas.png"],
+  "grounded": ["stance", "windup", "blow", "back", "throw", "low", "proud"],
+  "measure": {"frames": ["proud"], "ratio": 1.0}
+}

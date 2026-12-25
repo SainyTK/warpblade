@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "heavy fighting stance, feet planted wide, the greatblade held in both hands in front, point up and forward"
+    ],
+    [
+      "windup",
+      "huge wind-up, greatblade lifted back over his right shoulder with both hands, torso twisted"
+    ],
+    [
+      "blow",
+      "massive downward cleave finished low in front, both arms extended, front knee bent deep"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the greatblade resting on his shoulder, the lavender half cape clearly shown"
+    ],
+    [
+      "throw",
+      "casting a ward: the greatblade planted point down in front of him, one open palm thrust forward, the prism in his chest shining"
+    ],
+    [
+      "air",
+      "leaping high, knees tucked, greatblade raised overhead in both hands, cape flying up"
+    ],
+    [
+      "low",
+      "deep low guard, one knee near the floor, the greatblade held flat across his body like a wall"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs together and straight, the greatblade planted point down in front, both hands resting on the pommel, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "ref/kael-base-attack.png"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

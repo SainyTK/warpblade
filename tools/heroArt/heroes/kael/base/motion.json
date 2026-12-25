@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, sword held low and forward in the right hand, scarf hanging"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, scarf drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, sword arm swept down and back, scarf and coat trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, coat and scarf blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, free hand touching the floor, sword held out to the side"
+    ],
+    [
+      "evade",
+      "a fast low blink dash forward, body almost horizontal and stretched, sword tucked back along his arm, coat and scarf streaming far behind"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on his back on the floor, head toward the left side of the cell and feet toward the right, sword lying beside him, scarf spread on the floor"
+    ]
+  ],
+  "refs": [
+    "kael/base/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}
