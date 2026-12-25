@@ -148,7 +148,7 @@ The run is lost when it shatters, and cleared when the stage boss falls or the c
 
 Every foe goes for the crystal unless a standing hero is within its hunt range (185 px for minions, 190 for mini bosses, 240 for bosses, `HERO_HUNT_RANGE`), and a foe that has started to hunt keeps on to 1.25 times that range (`HUNT`).
 A foe struck by a hero turns on the hero for 4 s from as far as 340 px (`provoke` in `src/game/adventure/hunt.ts`).
-A resting minion far from both the crystal and the hero moves faster, at up to 200 px a second, and slows to its own pace over the last 54 px (`MARCH`).
+A resting minion far from both the crystal and the hero moves faster, at up to 230 px a second, and slows to its own pace over the last 54 px (`MARCH`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its shots do the same while the hero is more than 90 px from the crystal (`actOnShot`); a hero nearer than that can take or block them.
 
