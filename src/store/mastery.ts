@@ -1,5 +1,7 @@
+import { MASTER_DYES } from "../constants/masterDyes";
 import { isPlaytestSession } from "../services/playtestStart";
 import type { FormId } from "../types/heroSheet";
+import type { MasterDye } from "../types/masterDye";
 import type { MasteryGain } from "../types/mastery";
 import { BASE_FORM } from "../utils/forms";
 import { MASTERY_TOP, type MasteryRun, masteryEarned, masteryKey, rankOfPoints } from "../utils/mastery";
@@ -35,8 +37,12 @@ export const mayStartIn = (heroId: string, formId: FormId): boolean =>
 export const startsWithTechnique = (heroId: string, formId: FormId): boolean =>
   formId !== BASE_FORM && reached(heroId, formId, MASTERY_TECHNIQUE);
 
-export const mastered = (heroId: string, formId: FormId): boolean =>
+const mastered = (heroId: string, formId: FormId): boolean =>
   !isPlaytestSession() && masteryRank(heroId, formId) >= MASTERY_TOP;
+
+/** the colours a class wears once it is mastered, or null while it wears its own */
+export const masterDye = (heroId: string, formId: FormId): MasterDye | null =>
+  mastered(heroId, formId) ? (MASTER_DYES[masteryKey(heroId, formId)] ?? null) : null;
 
 export function startForm(heroId: string): FormId {
   const chosen = savedStartForms()[heroId];
