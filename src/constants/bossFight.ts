@@ -73,7 +73,7 @@ export const BOSS_FRENZY = { haste: 1.4, enraged: 2.4, enragedPower: 1.5 } as co
 
 export const ENRAGE_AFTER = { elite: null, mini: 90, boss: 240 } as const;
 
-export const FIGHT_PACE = { shortest: { mini: 30, boss: 48 }, firmness: 7, least: 0.12 } as const;
+export const FIGHT_PACE = { shortest: { mini: 35, boss: 50 }, firmness: 7, least: 0.05 } as const;
 
 export const BOSS_POISE = {
   share: 0.08,
