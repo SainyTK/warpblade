@@ -18,6 +18,6 @@ export const SCROLL_SHARE: Readonly<Record<Depth, number>> = {
 export const WRAPPING_DEPTHS: ReadonlySet<Depth> = new Set([DEPTH.near, DEPTH.floor]);
 export const SCROLL_MARGIN = 6;
 
-export const FOREGROUND = { share: 1.5, bandTop: 36, bandBottom: 162 } as const;
+export const FOREGROUND = { share: 1.5, bandTop: 36, bandBottom: 162, edgeFade: 48 } as const;
 
 export const LOOKS = { from: [0, 0.2, 0.42, 0.7], dissolve: 3.2, stepEvery: 6 } as const;

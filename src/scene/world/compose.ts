@@ -57,7 +57,14 @@ export function composeStrip(strip: Strip, scroll: number, fade: number, mask: M
   }
 }
 
-function blendWindow(front: FrontStrip, row: number, first: number, count: number, to: number): void {
+function blendWindow(
+  front: FrontStrip,
+  row: number,
+  first: number,
+  count: number,
+  to: number,
+  edges: Uint16Array | null,
+): void {
   const { runs, rowStart, pixels, cover } = front;
   const last = first + count;
   const base = row * PLATE_FW;
@@ -66,14 +73,15 @@ function blendWindow(front: FrontStrip, row: number, first: number, count: numbe
     const x0 = runs[r] > first ? runs[r] : first;
     const x1 = runs[r + 1] < last ? runs[r + 1] : last;
     for (let x = x0; x < x1; x++) {
-      const k = cover[base + x];
-      if (k === 255) color[to + x - first] = pixels[base + x];
-      else blendAt(to + x - first, pixels[base + x], k);
+      const at = to + x - first;
+      const k = edges ? (cover[base + x] * edges[at % FW]) >> 8 : cover[base + x];
+      if (k === 255) color[at] = pixels[base + x];
+      else blendAt(at, pixels[base + x], k);
     }
   }
 }
 
-export function composeFront(front: FrontStrip, scroll: number): void {
+export function composeFront(front: FrontStrip, scroll: number, edges: Uint16Array | null): void {
   const [sx, sy] = shakeOffset();
   const first = wrapPlatePixel(scroll - sx * RES);
   const before = Math.min(FW, PLATE_FW - first);
@@ -81,7 +89,7 @@ export function composeFront(front: FrontStrip, scroll: number): void {
     const row = clamp(iy - sy * RES, 0, FH - 1);
     if (front.rowStart[row] === front.rowStart[row + 1]) continue;
     const to = iy * FW;
-    blendWindow(front, row, first, before, to);
-    if (before < FW) blendWindow(front, row, 0, FW - before, to + before);
+    blendWindow(front, row, first, before, to, edges);
+    if (before < FW) blendWindow(front, row, 0, FW - before, to + before, edges);
   }
 }

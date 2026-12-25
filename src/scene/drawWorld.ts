@@ -2,6 +2,7 @@ import { DEPTH, FOREGROUND, PLATE_FW } from "../constants/depth";
 import { RES, W } from "../constants/stage";
 import { stageAreaShare, stageRight } from "../game/adventure";
 import { scene, shownWorld } from "./scenery";
+import { edgeThinning } from "./sideRoom";
 import { composeFront, composeStrip, holdWorld, placeAt, scrollPixels, scrollWorld } from "./world";
 
 const FAR_TO_NEAR = [DEPTH.sky, DEPTH.far, DEPTH.mid, DEPTH.near, DEPTH.floor] as const;
@@ -23,5 +24,5 @@ export function drawWorld(cameraX: number, t: number): void {
 
 export function drawForeground(cameraX: number): void {
   const { front } = shownWorld().world;
-  if (front) composeFront(front, Math.round(cameraX * FOREGROUND.share * RES) % PLATE_FW);
+  if (front) composeFront(front, Math.round(cameraX * FOREGROUND.share * RES) % PLATE_FW, edgeThinning());
 }

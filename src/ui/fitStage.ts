@@ -1,6 +1,7 @@
 import { H, W } from "../constants/stage";
 import { setHudReach } from "../scene/hudReach";
 import { onSceneChange } from "../scene/scenery";
+import { setSideRoom } from "../scene/sideRoom";
 import type { HudPlace, Insets, StageLayout } from "../types/layout";
 import { hudPlace, outsideHudRoom } from "../utils/hudPlace";
 import { stageLayout } from "../utils/stageLayout";
@@ -95,6 +96,7 @@ export function fitStage(): void {
     }
     document.body.dataset.hud = hudPlace(layout.stageY / dpr, safe.top, heights);
     setHudReach(reachInStage());
+    setSideRoom(layout.artLeft > 0);
     measureCrystalWatch();
     const { cols, rows } = layout;
     const key = [cols, rows, layout.artLeft, layout.artTop].join();
