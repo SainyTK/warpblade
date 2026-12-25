@@ -79,6 +79,8 @@ export interface MoveDef {
   steer?: number;
   /** left out, the hero turns to the held direction as the move starts */
   turns?: boolean;
+  /** its own motion carries the hero through foes; left out, a foe right ahead stops a cut's step */
+  through?: boolean;
   safe?: Span;
   /** gold blows do not interrupt it, and it takes `ARMOR.taken` of them */
   armor?: Span;

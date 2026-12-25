@@ -33,7 +33,7 @@ export function endRun(fate: RunOutcome): void {
   const stage = currentStage();
   if (stage && outcome === "clear")
     feat({ kind: "stageCleared", stage: stage.id, hyper: stageProgress().hyper, hero: character.id });
-  const report = runReport();
+  const report = runReport(outcome);
   const coins = bankCoins();
   const result: RunResult = stage
     ? {
