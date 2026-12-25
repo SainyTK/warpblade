@@ -1,0 +1,49 @@
+{
+  "intro": "the flowing steps of an eclipse dance with two blades, a black blade in her left hand and a gold blade in her right, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "edDusk1a",
+      "a dancer's wind-up: rising onto the ball of one foot, the black blade in her left hand swept back behind her low, gold blade held up by her shoulder, skirts swinging"
+    ],
+    [
+      "edDusk1b",
+      "a gliding cut with the black blade: long step forward, left arm sweeping the black blade flat out to the right, gold blade raised behind her head, skirts flowing"
+    ],
+    [
+      "edDusk2a",
+      "a dancer's dip: bending far back with one leg raised, black blade held high above her, gold blade low behind"
+    ],
+    [
+      "edDusk2b",
+      "a falling cut with the black blade: coming forward out of the dip, black blade drawn down in front of her in a long curve, hair swinging forward"
+    ],
+    [
+      "edDawn1a",
+      "a quick turn of the wrist: gold blade in her right hand pulled back to her hip, black blade held out behind, light on her toes"
+    ],
+    [
+      "edDawn1b",
+      "a quick gold thrust: right arm darting straight forward with the gold blade, body side-on and slim, skirts trailing"
+    ],
+    [
+      "edDawn2a",
+      "a pirouette start: on one toe, arms folded in, gold blade held vertically in front of her face"
+    ],
+    [
+      "edDawn2b",
+      "a slicing flick out of a pirouette: gold blade flicked out to the right at shoulder height, other arm thrown back, skirts spinning out"
+    ]
+  ],
+  "refs": [
+    "vesper/eclipse/key"
+  ],
+  "grounded": [
+    "edDusk1a",
+    "edDusk1b",
+    "edDusk2b",
+    "edDawn1a",
+    "edDawn1b",
+    "edDawn2a",
+    "edDawn2b"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "intro": "five steps of a twin blade dance, the long dark blade in her right hand doing the work, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    ["dusk1a", "wind-up for a wide horizontal cut: torso twisted away to the left, long dark blade drawn far back behind her at shoulder height, short pale blade tucked reversed against her left forearm, weight on the back leg"],
+    ["dusk1b", "the wide horizontal cut at full extension: long stride forward, right arm swept all the way out to the right, long dark blade level and pointing right, hair and coat swinging behind"],
+    ["dusk2a", "wind-up for a low reaping sweep: dropping into a deep crouch, long dark blade held low behind her right heel, left arm raised high for balance"],
+    ["dusk2b", "the low reaping sweep: very low split stance, long dark blade swept flat along the floor ahead of her, coat tails fanned out"],
+    ["dusk3a", "wind-up for a rising cut: knees bent, long dark blade held low and back near the floor with the point trailing, body coiled forward"],
+    ["dusk3b", "the rising cut at its top: body stretched upward on her toes, right arm thrown straight up, long dark blade pointing at the sky, hair flying up"],
+    ["dusk4a", "wind-up for a long hooking thrust: body pulled far back, long dark blade drawn back at hip level with the point aimed right, left hand reaching ahead"],
+    ["dusk4b", "the long hooking thrust: body stretched almost flat along a line to the right, back leg straight, long dark blade fully extended level to the right, the tip curled like a hook"]
+  ],
+  "refs": ["vesper/base/key"],
+  "grounded": ["dusk1a", "dusk1b", "dusk2a", "dusk2b", "dusk3a", "dusk3b", "dusk4a", "dusk4b"]
+}

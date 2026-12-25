@@ -1,0 +1,15 @@
+{
+  "intro": "her shadow trick, her flip, her thrown blades and her air blows, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    ["shadow", "stepping forward out of her own shadow: one foot forward, both blades held low and out to the sides, body leaning ahead, a calm look back over her shoulder"],
+    ["swap", "turned into a fast streak: stretched out flat in the air diving forward head first, both blades held back along her sides"],
+    ["arrive", "arriving low out of the streak: skidding crouch, long dark blade swept out ahead of her and short pale blade swept back, hair whipping forward past her face"],
+    ["flip", "upside down in the middle of a forward flip: body curled in a tight ball, knees to chest, both blades held tight against her arms, hair hanging down"],
+    ["wheelA", "throwing both blades at once: body twisted with arms crossed in front of her, both blades leaving her hands, leaning forward"],
+    ["catch", "catching both blades: standing tall, both arms raised to the sides, one blade landing in each hand, coat settling"],
+    ["airDusk", "spinning in the air: body horizontal and turning, long dark blade swung all the way around her in a circle, short blade tucked, hair whirling"],
+    ["airDawn", "diving down from the air: body angled steeply down and to the right, short pale blade driven down ahead of her in a reversed grip, long blade trailing above"]
+  ],
+  "refs": ["vesper/base/key"],
+  "grounded": ["shadow", "arrive", "wheelA", "catch"]
+}

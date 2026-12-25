@@ -1,0 +1,47 @@
+{
+  "intro": "a hooded assassin throwing poisoned daggers, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "throwA",
+      "about to throw a dagger: arm cocked back past her ear holding a small dagger, other arm pointing ahead, side-on"
+    ],
+    [
+      "throwB",
+      "just after a throw: throwing arm fully extended ahead with an open EMPTY hand, fingers spread, cloak snapping forward"
+    ],
+    [
+      "fanB",
+      "after throwing a fan of daggers: arm swept out wide to the right with an open EMPTY hand, body twisted, cloak flaring"
+    ],
+    [
+      "flipThrow",
+      "a back flip while throwing: upside down in the air curled tight, one arm flung out toward the right, cloak hanging down"
+    ],
+    [
+      "pinA",
+      "a heavy throw wind-up: leaning far back, a long black dagger held overhead in both hands, cloak trailing"
+    ],
+    [
+      "pinB",
+      "a heavy throw released: lunging forward, both arms extended to the right with EMPTY hands, back foot lifted"
+    ],
+    [
+      "airThrow",
+      "in the air throwing a dagger forward: knees tucked, one arm flung forward with an EMPTY hand, cloak billowing"
+    ],
+    [
+      "airCut",
+      "in the air slashing: body twisting, right blade swept across in front of her, cloak whirling"
+    ]
+  ],
+  "refs": [
+    "vesper/nightshade/key"
+  ],
+  "grounded": [
+    "throwA",
+    "throwB",
+    "fanB",
+    "pinA",
+    "pinB"
+  ]
+}

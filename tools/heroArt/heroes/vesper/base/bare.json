@@ -1,0 +1,49 @@
+{
+  "intro": "the basic moves of the character while both her blades are thrown. All poses with EMPTY hands: both her blades are NOT in the picture at all, no blades, no weapons",
+  "poses": [
+    [
+      "bareIdle1",
+      "calm unarmed ready stance, knees bent, weight low, both open hands held low in front, coat hanging"
+    ],
+    [
+      "bareIdle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair drifting up"
+    ],
+    [
+      "bareRise",
+      "jumping upward, body stretched tall, one knee raised, both empty arms swept down and back, hair trailing down"
+    ],
+    [
+      "bareFall",
+      "falling, legs reaching down for the floor, empty arms raised out for balance, hair blown upward"
+    ],
+    [
+      "bareLand",
+      "deep landing crouch, both knees bent hard, one hand touching the floor, the other arm out to the side"
+    ],
+    [
+      "bareHurt",
+      "knocked back by a blow to the chest, torso thrown backward, arms flung out, empty hands"
+    ],
+    [
+      "bareSkid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, empty arms out for balance, coat swinging forward"
+    ],
+    [
+      "bareTurn",
+      "turning around quickly, body side-on, coat wrapping around her, empty hands close to the chest"
+    ]
+  ],
+  "refs": [
+    "vesper/base/key",
+    "vesper/base/motion"
+  ],
+  "grounded": [
+    "bareIdle1",
+    "bareIdle2",
+    "bareLand",
+    "bareHurt",
+    "bareSkid",
+    "bareTurn"
+  ]
+}
