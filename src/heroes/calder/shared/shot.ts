@@ -32,13 +32,6 @@ export interface ShotSpec {
   tracer?: number;
 }
 
-export interface ShotResult {
-  hits: Landed[];
-  endX: number;
-  endY: number;
-  caught: Shootable | null;
-}
-
 const MUZZLE = 22;
 const TRACER_LIFE = 0.09;
 
@@ -99,7 +92,7 @@ export function muzzleAt(x: number, y: number, dx: number, dy: number, size = MU
   });
 }
 
-export function fireShot(s: ShotSpec): ShotResult {
+export function fireShot(s: ShotSpec): Landed[] {
   const struck = foesOn(s);
   const reached = s.pierce ? struck : struck.slice(0, 1);
   const caught = shootableOn(s, s.reach);
@@ -141,7 +134,7 @@ export function fireShot(s: ShotSpec): ShotResult {
       length: 3,
     });
   }
-  return { hits, endX, endY, caught };
+  return hits;
 }
 
 export function setOffIn(box: Box): void {

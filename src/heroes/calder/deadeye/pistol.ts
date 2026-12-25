@@ -27,7 +27,7 @@ function pistol(dx: number, dy: number, x: number, y: number, reach: number, hal
   }
   const state = own<DrawState>();
   state.shotAt = state.clock;
-  const { hits } = fireShot({
+  const hits = fireShot({
     x,
     y,
     dx,
