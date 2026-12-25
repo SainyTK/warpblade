@@ -104,10 +104,10 @@ const plan = (mood: Mood): Building => ({
   world: null,
 });
 
-function build(from: Building): void {
+function build(from: Building, every: number): void {
   from.wait--;
   if (from.world || from.wait > 0) return;
-  from.wait = LOOKS.stepEvery;
+  from.wait = every;
   const step = from.steps.next();
   if (step.done) from.world = step.value;
 }
@@ -122,14 +122,14 @@ export function prepareScenery(): void {
   const next = current && nextLook(current);
   if (!next) return;
   if (building?.key !== next.key) building = plan(next);
-  build(building);
+  build(building, LOOKS.aheadEvery);
 }
 
 function refresh(arena: boolean): void {
   const next = moodFor(sceneWave(), arena);
   if (current?.key === next.key) return;
   if (building?.key === next.key) {
-    build(building);
+    build(building, LOOKS.stepEvery);
     if (building.world) show(next, building.world);
     return;
   }
