@@ -42,7 +42,12 @@ const ROT: Ramp = [...BLIGHT.rot];
 
 const gout = (s: Standing, look: StrikeLook): void => drawGout(s.x, s.h, s.seed, look);
 const flame = (s: Standing, look: StrikeLook): void => drawFlame(s.x, s.h, s.seed, s.t, look);
-const spike = (s: Standing, look: StrikeLook): void => drawSpike(s.x, s.h, (grain(s.seed, 2) - 0.5) * 5, look);
+const TALL_SPIKE = { from: 30, half: 7.5, lean: 9 } as const;
+const spike = (s: Standing, look: StrikeLook): void => {
+  const tall = s.h > TALL_SPIKE.from;
+  const lean = (grain(s.seed, 2) - 0.5) * (tall ? TALL_SPIKE.lean : 5);
+  drawSpike(s.x, s.h, lean, look, tall ? TALL_SPIKE.half : undefined);
+};
 const pillar = (s: Standing, look: StrikeLook): void => drawPillar(s.x, s.share, s.t, look);
 
 export const MATTER: Readonly<Record<StrikeMatter, Matter>> = {

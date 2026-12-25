@@ -69,7 +69,7 @@ function drawGathering(f: BossFight, k: number): void {
   if (k <= 0) return;
   const { light } = f.profile;
   const [x, y] = f.at;
-  glow(x, y, 22 + 18 * k, light, 0.2 + 0.4 * k);
+  glow(x, y, 22 + 14 * k, light, 0.06 + 0.16 * k);
   for (let i = 0; i < GATHER.motes; i++) {
     const age = (k * GATHER.rounds + i / GATHER.motes) % 1;
     const a = (i / GATHER.motes) * TAU + i;

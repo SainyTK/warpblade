@@ -42,8 +42,7 @@ function drawCrack(x: number, k: number, index: number, look: StrikeLook): void 
 }
 
 /** one spike h art pixels high: a dark crystal with a lit face, a white ridge and a splinter at its foot */
-export function drawSpike(x: number, h: number, lean: number, look: StrikeLook): void {
-  const w = SPIKE_HALF;
+export function drawSpike(x: number, h: number, lean: number, look: StrikeLook, w: number = SPIKE_HALF): void {
   const tip = [x + lean, GROUND - h] as const;
   const ridge = x + lean * 0.5 + 0.5;
   polygon([[x - w, GROUND + 1], tip, [x + w, GROUND + 1]], look.outline);
