@@ -65,6 +65,11 @@
   background: var(--night);
   border: 2px solid var(--accent);
 }
+.chest-rest {
+  width: 21px;
+  height: 21px;
+  image-rendering: pixelated;
+}
 .chest-icon .technique-badge {
   --size: 28px;
   border: 0;

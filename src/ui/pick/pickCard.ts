@@ -1,3 +1,4 @@
+import { REST as REST_ART } from "../../constants/buttonArt";
 import { REST, TECHNIQUE_RANKS } from "../../constants/growth";
 import { BUTTON_KEY, BUTTON_NAME, BUTTON_ORDER, TECHNIQUE_KEY } from "../../constants/input";
 import type { Card } from "../../types/build";
@@ -7,6 +8,7 @@ import type { FormId } from "../../types/heroSheet";
 import { formOf } from "../../utils/forms";
 import { el } from "../dom";
 import { ascensionIcon } from "../menu/formIcon";
+import { pixelIconUrl } from "../pixelIconUrl";
 import { portraitUrl } from "../portrait";
 import { techniqueBadge } from "../techniqueBadge";
 import { classFigure } from "./classFigure";
@@ -53,12 +55,17 @@ function techniqueCard(c: CharacterDef, form: FormId, id: string, rank: number, 
 
 function restCard(index: number): HTMLButtonElement {
   const card = shell("rest", index, "var(--heal)");
+  const art = el("span", "pick-art");
+  const heart = el("img", "");
+  heart.alt = "";
+  heart.src = pixelIconUrl("rest", REST_ART.rows, REST_ART.colors);
+  art.append(heart);
   const body = el("span", "pick-body");
   body.append(
     el("span", "pick-name", "Rest"),
     el("span", "pick-text", `HP +${Math.round(REST.hp * 100)}%, Energy filled.`),
   );
-  card.append(el("span", "pick-head"), body);
+  card.append(el("span", "pick-head"), art, body);
   return card;
 }
 
@@ -101,7 +108,7 @@ function ascensionCard(c: CharacterDef, id: string, index: number): HTMLButtonEl
   art.append(ascensionIcon(c.id, a.id, f.look.accent));
   const body = el("span", "pick-body");
   body.append(el("span", "pick-name", a.name), el("span", "pick-text", a.text));
-  card.append(el("span", "pick-head", f.name), art, body);
+  card.append(art, body);
   return card;
 }
 

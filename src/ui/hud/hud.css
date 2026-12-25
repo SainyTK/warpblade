@@ -563,7 +563,7 @@
   --tint: var(--accent, var(--crystal));
 }
 .button-slot[data-button="skill"] {
-  --tint: var(--crystal);
+  --tint: #7af0b0;
 }
 .button-slot[data-button="burst"] {
   --tint: var(--pink);
