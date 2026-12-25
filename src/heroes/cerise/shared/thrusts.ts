@@ -21,14 +21,14 @@ type Kind = "plain" | "on" | "off";
 
 const BLOW: Readonly<Record<Kind, number>> = { plain: 0.06, on: 0.045, off: 0.085 };
 const REACH: Readonly<Record<Kind, number>> = { plain: 1, on: 1.5, off: 0.35 };
-const POWER: Readonly<Record<Kind, number>> = { plain: 1, on: 1.3, off: 0.4 };
+const POWER: Readonly<Record<Kind, number>> = { plain: 1.1, on: 1.45, off: 0.4 };
 const STEP_SPEED: Readonly<Record<Kind, number>> = { plain: 110, on: 180, off: 30 };
 const SQUASH: Readonly<Record<Kind, readonly [number, number]>> = {
   plain: [1.14, 0.92],
   on: [1.24, 0.86],
   off: [1.03, 0.98],
 };
-const HALF_HEIGHT = 7;
+const HALF_HEIGHT = 9;
 const FREE_AFTER = 0.04;
 const TAIL = 0.05;
 const OFF_DROOP = 7;
