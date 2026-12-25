@@ -7,14 +7,14 @@ export const HYPER_PRICE: Readonly<Record<StageTier, number>> = { 1: 150, 2: 300
 
 const HYPER_REWARD: Readonly<Record<StageId, UnlockReward>> = {
   prologue: { kind: "pickTool", tool: "rerolls", amount: 1 },
-  marsh: { kind: "art", art: "mirespit" },
-  foundry: { kind: "art", art: "forgeflare" },
-  glacier: { kind: "art", art: "rimefang" },
-  skyway: { kind: "art", art: "galecall" },
-  archive: { kind: "art", art: "inkwave" },
-  moonlit: { kind: "art", art: "gloamlantern" },
-  veil: { kind: "art", art: "riftlance" },
-  blight: { kind: "art", art: "sporeburst" },
+  marsh: { kind: "pickTool", tool: "skips", amount: 1 },
+  foundry: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  glacier: { kind: "pickTool", tool: "skips", amount: 1 },
+  skyway: { kind: "pickTool", tool: "banishes", amount: 1 },
+  archive: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  moonlit: { kind: "pickTool", tool: "skips", amount: 1 },
+  veil: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  blight: { kind: "pickTool", tool: "banishes", amount: 1 },
   citadel: { kind: "pickTool", tool: "banishes", amount: 1 },
 };
 

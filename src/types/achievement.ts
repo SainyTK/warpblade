@@ -33,6 +33,8 @@ export type HeroStat = "kills" | "level" | "minis" | "bosses" | "clears";
 export interface RunTally {
   perfects: number;
   executions: number;
+  /** the best rank reached, 0 for D to 4 for S */
+  rank: number;
 }
 
 /** what the game keeps track of across runs for the achievements and unlocks */

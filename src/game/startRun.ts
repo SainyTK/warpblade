@@ -1,46 +1,66 @@
+import { resetForm } from "../combat";
 import { STAGE_WAVES } from "../constants/waves";
 import { track } from "../services/analytics";
 import { isPlaytestSession, readPlaytestJob, readPlaytestStart, readTrainingHero } from "../services/playtestStart";
 import { STAGES } from "../stages";
 import { startRunAchievements } from "../store/achievements";
-import { chosenJob } from "../store/jobs";
-import { foundArts, foundTools, startRunUnlocks } from "../store/unlocks";
+import { startForm, startsWithTechnique } from "../store/mastery";
+import { foundTools, startRunUnlocks } from "../store/unlocks";
 import type { PickToolKey } from "../types/build";
-import type { ArtId, StageChoice, StageId } from "../types/campaign";
+import type { StageChoice, StageId } from "../types/campaign";
+import type { FormId } from "../types/heroSheet";
 import { parseStartBuild } from "../utils/build";
-import { findJob } from "../utils/jobs";
+import { BASE_FORM } from "../utils/forms";
 import { xpToReach } from "../utils/progression";
 import { beginAdventure, isAdventure, startAdventureAt } from "./adventure";
-import { earnArt } from "./arts";
-import { gainXp, openPicks, refreshGrowing } from "./progress";
+import { gainXp, learnTechnique, openPicks, refreshGrowing, refreshProgress } from "./progress";
 import { resetRun } from "./run";
-import { character, game, progress, setCharacter } from "./state";
+import { character, game, hero, progress, rng } from "./state";
 import { beginTraining } from "./training";
 
 let choice: StageChoice = { stage: "prologue", hyper: false };
 
 export const stageChoice = (): StageChoice => choice;
 
-function runJob(): string | null {
-  const asked = findJob(character, readPlaytestJob());
-  if (asked) return asked.id;
-  return readTrainingHero() === null ? chosenJob(character.id) : null;
+function runForm(): FormId {
+  const asked = readPlaytestJob();
+  if (asked !== null && character.forms.classes.some((f) => f.id === asked)) {
+    return asked;
+  }
+  return readTrainingHero() === null ? startForm(character.id) : BASE_FORM;
 }
 
 const playtestStage = (asked: string | null, fallback: StageId): StageId =>
   asked && asked in STAGES ? (asked as StageId) : fallback;
 
-export function grantUnlocks(arts: readonly ArtId[], tools: Partial<Record<PickToolKey, number>>): void {
-  for (const art of arts) earnArt(art);
-  progress.build.rerolls += tools.rerolls ?? 0;
-  progress.build.skips += tools.skips ?? 0;
-  progress.build.banishes += tools.banishes ?? 0;
+export function grantTools(tools: Partial<Record<PickToolKey, number>>): void {
+  const b = progress.build;
+  progress.build = {
+    ...b,
+    rerolls: b.rerolls + (tools.rerolls ?? 0),
+    skips: b.skips + (tools.skips ?? 0),
+    banishes: b.banishes + (tools.banishes ?? 0),
+  };
+}
+
+function startClassTechnique(formId: FormId): void {
+  const own = character.forms.techniques.filter((t) => t.form === formId && !t.secret);
+  if (own.length && startsWithTechnique(character.id, formId)) {
+    learnTechnique(rng.pick(own).id, 1);
+  }
+}
+
+export function beginForm(formId: FormId): void {
+  resetForm(formId);
+  refreshProgress();
+  hero.hp = progress.stats.hp;
+  startClassTechnique(formId);
 }
 
 export function startRun(banner: string, next: StageChoice = choice): void {
   choice = next;
-  setCharacter(character, runJob());
   resetRun(banner);
+  beginForm(runForm());
   if (readTrainingHero() !== null) {
     beginTraining();
     return;
@@ -51,18 +71,24 @@ export function startRun(banner: string, next: StageChoice = choice): void {
   const playtest = readPlaytestStart();
   if (playtest?.section || playtest?.stage || (!playtest?.wave && !isPlaytestSession())) {
     beginAdventure(playtestStage(playtest?.stage ?? null, next.stage), next.hyper);
-    grantUnlocks(foundArts(), foundTools());
+    grantTools(foundTools());
     startAdventureAt(playtest?.section ?? 1);
   } else if (playtest?.wave) {
     game.wave = Math.min(playtest.wave, STAGE_WAVES) - 1;
   }
-  if (!playtest) return;
+  if (!playtest) {
+    return;
+  }
   const arena = !isAdventure();
-  if (playtest.level > progress.level)
+  if (playtest.level > progress.level) {
     gainXp(xpToReach(playtest.level, arena) - xpToReach(progress.level, arena) - progress.xp);
+  }
   if (playtest.build) {
-    Object.assign(progress.build, parseStartBuild(playtest.build, character));
+    const start = parseStartBuild(playtest.build, character);
+    progress.build = { ...progress.build, ...start, techniques: { ...progress.build.techniques, ...start.techniques } };
     refreshGrowing();
   }
-  if (!isAdventure()) openPicks();
+  if (!isAdventure()) {
+    openPicks();
+  }
 }
