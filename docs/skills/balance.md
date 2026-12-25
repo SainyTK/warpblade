@@ -225,3 +225,17 @@ A new room measures all nine heroes the same way on the drill engine, since ever
 Before, the best hero killed 1.7 times as many as the weakest; after, 1.4 times.
 Zafir stays first in a crowd because every one of his cuts strikes both sides.
 Most of the rise is shared: the string restarts without a pause, one blow of it covers the hero's back, a spell pressed during a slash is cast as well as poured into the blade, and a new skill opens at level 2.
+
+The same player in the real stage for 90 s (marsh from minute 1, hero level 8, 24 random picks, the crystal kept whole; one or two seeds each):
+
+| Hero | Kills before | Kills after | Damage before | Damage after |
+| --- | --- | --- | --- | --- |
+| Kael | 32 | 50 | 17.3k | 28.7k |
+| Cerise | 42 | 49 | 23.2k | 28.8k |
+| Aldric | 40 | 50 | 22.3k | 29.5k |
+| Vesper | 40 | 56 | 17.5k | 31.0k |
+| Saya | 43 | 48 | 25.3k | 28.2k |
+| Yun | 40 | 53 | 24.4k | 30.2k |
+| Brynn | 41 | 52 | 25.3k | 30.1k |
+| Zafir | 44 | 48 | 24.1k | 28.1k |
+| Calder | 34 | 47 | 17.6k | 26.6k |
