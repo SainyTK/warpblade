@@ -1,0 +1,15 @@
+{
+  "intro": "a three-step waltz of rapier thrusts danced like a conductor in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["waltz1a", "wind-up for the first waltz thrust: up on the balls of her feet like a dancer, rapier raised beside her head like a conductor's baton about to fall, free hand curved gracefully ahead"],
+    ["waltz1b", "the first waltz thrust: a gliding step forward, rapier arm straight and level at chest height, free hand lifted high behind her, tailcoat petals swinging back"],
+    ["waltz2a", "wind-up for the second waltz thrust: weight shifted onto the back foot, rapier drawn back low at her waist with the point up, free hand on her chest"],
+    ["waltz2b", "the second waltz thrust: gliding forward and up, rapier arm extended ahead and slightly upward, chin raised, tailcoat petals flaring behind"],
+    ["turnA", "starting a dancing spin, seen from behind in back three-quarter view, rapier held out flat at waist height trailing behind her, tailcoat petals flaring out in a circle"],
+    ["turnB", "finishing the spin facing right in a wide low stance, rapier swept flat all the way out ahead at waist height, tailcoat petals and vines whirling around her"],
+    ["flail", "a clumsy off-balance thrust: stumbling forward on one foot, arms out of line, rapier wobbling and pointing at the floor, surprised face, hair falling over her eyes"],
+    ["stepBack", "a light dancer's hop backward away from danger: both feet just off the ground, body leaning back, rapier held up in front of her, tailcoat petals swinging forward"]
+  ],
+  "refs": ["cerise/rosemaestra/key"],
+  "grounded": ["waltz1a", "waltz1b", "waltz2a", "waltz2b", "turnA", "turnB", "flail"]
+}

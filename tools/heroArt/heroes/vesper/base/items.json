@@ -1,0 +1,57 @@
+{
+  "intro": "loose items and marks for a hand-drawn arcade fighting game, each item small and alone in its cell",
+  "poses": [
+    [
+      "markDusk",
+      "ONLY a small dark violet crescent moon glyph by itself, no character, glowing pale violet edge, about the size of a hand, centred in the cell"
+    ],
+    [
+      "markDawn",
+      "ONLY a small golden eight-pointed sun glyph by itself, no character, glowing pale gold edge, about the size of a hand, centred in the cell"
+    ],
+    [
+      "bladeDusk",
+      "ONLY the long dark curved blade by itself, no character, no hand: lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "bladeDawn",
+      "ONLY the short pale silver blade by itself, no character, no hand: lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "dagger",
+      "ONLY a small throwing dagger by itself, no character, no hand: black blade with an acid yellow-green poisoned edge, lying level, tip pointing right, centred in the cell"
+    ],
+    [
+      "halo",
+      "ONLY a thin glowing ring by itself, no character: half black and half gold like an eclipse, seen face on, about as wide as a head, centred in the cell"
+    ],
+    [
+      "poison",
+      "ONLY a small acid yellow-green droplet glyph by itself, no character, about the size of a hand, centred in the cell"
+    ],
+    [
+      "veil",
+      "ONLY a small dark green-black wisp of smoke shaped like a closed eye by itself, no character, about the size of a hand, centred in the cell"
+    ]
+  ],
+  "refs": [
+    "vesper/base/key"
+  ],
+  "grounded": [],
+  "items": [
+    "markDusk",
+    "markDawn",
+    "bladeDusk",
+    "bladeDawn",
+    "dagger",
+    "halo",
+    "poison",
+    "veil"
+  ],
+  "measure": {
+    "frames": [
+      "halo"
+    ],
+    "ratio": 0.36
+  }
+}

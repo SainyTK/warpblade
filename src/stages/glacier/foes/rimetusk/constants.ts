@@ -1,6 +1,6 @@
 export const TUSK = {
   walk: 22,
-  near: 58,
+  near: 38,
   far: 170,
   wind: 1,
   speed: 235,

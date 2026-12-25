@@ -9,6 +9,7 @@ export const rimeclaw: EnemyKind = {
   box: (e) => [e.x - 26, e.y - 36, e.x + 26, e.y],
   center: (e) => [e.x + e.face * 4, e.y - 22],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", charge: "gold", volley: "gold", hop: "gold", blink: "gold" } },
   firstCooldown: () => 1.4,
   rift: { height: 30, y: () => GROUND, riftY: () => GROUND - 26 },
   update: updateRimeclaw,

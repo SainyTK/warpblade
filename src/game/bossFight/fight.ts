@@ -1,3 +1,4 @@
+import { holdTell } from "../../combat/duel";
 import {
   BODY_BREAK,
   BOSS_ARENA,
@@ -37,6 +38,7 @@ import {
 
 const DEFLECT_EVERY = 0.12;
 const FIRST_SIGNATURE = 0.6;
+const SIGNATURE_LINGER = 0.3;
 
 export interface BossFight {
   profile: BossProfile;
@@ -116,7 +118,6 @@ export function bossArrived(boss: Enemy, name: string, usualHp: number): void {
   boss.hp = hp;
   boss.power *= fight.profile.power * BIG_FOE_POWER;
   boss.title = name;
-  boss.armored = true;
   Object.assign(fight, { boss, moment: "entrance", t: 0, last: boss.state, at: enemyCenter(boss) });
   showCard(fight, { label: "", name, sub: fight.profile.epithet, tone: "boss" }, BOSS_ENTRANCE.card);
 }
@@ -180,6 +181,9 @@ function sign(f: BossFight, boss: Enemy, dt: number): void {
   if (f.signatureIn > 0) return;
   if (kindOf(boss.type).delaysSignature?.(boss)) return;
   f.charging = signature.telegraph;
+  if (signature.strikes(f.signatures)) {
+    holdTell(boss, "red", signature.telegraph + SIGNATURE_LINGER);
+  }
   telegraph(f, boss, signature.telegraph);
 }
 

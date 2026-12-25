@@ -11,6 +11,7 @@ export const foliant: EnemyKind = {
   box: (e) => [e.x - 11, e.y - 44, e.x + 11, e.y],
   center: (e) => [e.x, e.y - 24],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red", charge: "gold" } },
   firstCooldown: () => 1.5,
   rift: { height: 28, y: () => GROUND, riftY: () => GROUND - 24 },
   update: updateFoliant,

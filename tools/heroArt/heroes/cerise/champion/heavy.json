@@ -1,0 +1,15 @@
+{
+  "intro": "a champion's dashing lunge, stabs, a challenge and missteps in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["lungeA", "about to launch a dashing lunge: crouched very low like a sprinter, back heel raised, ruby rapier held level at her hip pointing ahead, gold dagger held back, cape lifting"],
+    ["lungeB", "a flying dash lunge: both feet off the ground, body horizontal and stretched in one straight line, ruby rapier fully extended far ahead, cape streaming flat behind"],
+    ["stabA", "a rapid stab in a flurry: planted lunge stance, ruby rapier extended at shoulder height, gold dagger held guarding her chest"],
+    ["stabB", "the next rapid stab in a flurry: same planted stance, ruby rapier extended lower at waist height, shoulders turned the other way, dagger raised high"],
+    ["flail", "a clumsy off-balance thrust: stumbling forward on one foot, arms out of line, ruby rapier wobbling and pointing at the floor, surprised face, mask slipping"],
+    ["stepBack", "a quick hop back away from danger: both feet just off the ground, body leaning back, ruby rapier and dagger crossed in front of her in guard, cape swinging forward"],
+    ["nameRival", "naming her rival: standing tall and side-on, ruby rapier pointed straight ahead at eye level like an accusation, dagger hand on her hip, chin raised, a fierce smile"],
+    ["challengeA", "a challenge: standing tall, rapier lowered to the side, left hand held out ahead palm up with fingers curling back in a come-here gesture, cape flaring"]
+  ],
+  "refs": ["cerise/champion/key"],
+  "grounded": ["lungeA", "stabA", "stabB", "flail", "nameRival", "challengeA"]
+}

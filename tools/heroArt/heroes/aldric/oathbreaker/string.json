@@ -1,0 +1,50 @@
+{
+  "intro": "savage cuts of a heavy cracked broadsword with ember light, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up for a savage downward cut: heavy cracked broadsword raised high over his right shoulder in one hand, spiked black gauntlet forward, weight back, torn red cape hanging"
+    ],
+    [
+      "cut1b",
+      "the savage downward cut at full extension: broadsword swept down and forward with ember sparks, deep front knee, gauntlet pulled back, cape whipping behind"
+    ],
+    [
+      "cut2a",
+      "wind-up for a backhand cut: torso twisted, broadsword low behind his left hip, right shoulder forward, crouched"
+    ],
+    [
+      "cut2b",
+      "the backhand cut: body uncoiling, broadsword swung up and forward across his body at chest height, gauntlet flung back, cape swirling"
+    ],
+    [
+      "cut3a",
+      "wind-up for a sweeping cut: low wide stance, broadsword held flat behind him at waist height in one hand, gauntlet braced forward"
+    ],
+    [
+      "cut3b",
+      "the sweeping cut: broadsword swung flat all the way out in front at waist height, legs wide and low, body leaning into it, cape flying around him"
+    ],
+    [
+      "cut4a",
+      "wind-up for a two-handed wrath cleave: broadsword raised straight up behind his head in both hands, back arched, front foot lifting, ember cracks blazing"
+    ],
+    [
+      "cut4b",
+      "the wrath cleave has landed: very deep crouch, broadsword driven down into the floor in front of him with both hands, embers bursting, cape thrown up behind"
+    ]
+  ],
+  "refs": [
+    "aldric/oathbreaker/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "cut4a",
+    "cut4b"
+  ]
+}

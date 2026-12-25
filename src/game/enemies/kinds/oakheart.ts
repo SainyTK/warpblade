@@ -10,6 +10,7 @@ export const oakheart: EnemyKind = {
   box: (e) => [e.x - 11, e.y - 38, e.x + 11, e.y],
   center: (e) => [e.x, e.y - 18],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", volley: "gold", shoot: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 26, y: () => GROUND, riftY: () => GROUND - 22 },
   update: updateOakheart,

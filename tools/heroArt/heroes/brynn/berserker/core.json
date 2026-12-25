@@ -1,0 +1,47 @@
+{
+  "intro": "blood powers and air attacks in a hand-drawn arcade fighting game, the jagged blood-red saw-tooth greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "lungeB",
+      "a cutting lunge at full stretch: body flying forward low and level, the saw-tooth greatsword thrust out ahead at full reach, back leg stretched far behind"
+    ],
+    [
+      "tackleC",
+      "skidding to a stop after a charge: leaning back, front heel digging into the floor, the saw-tooth greatsword trailing behind, grinning"
+    ],
+    [
+      "howl",
+      "a blood howl: standing wide, chest out, head thrown back howling at the sky, fists clenched, red mist rising from her war paint, the saw-tooth greatsword planted beside her"
+    ],
+    [
+      "rendA",
+      "leaping forward and up, the saw-tooth greatsword held far back behind her head in both hands, body arched like a bow, knees bent back"
+    ],
+    [
+      "rendB",
+      "crashing down: landing low and wide, the saw-tooth greatsword slammed down in front of her with both hands, fur mantle flung up"
+    ],
+    [
+      "airA",
+      "in the air, knees tucked high, the saw-tooth greatsword raised behind her head in both hands, about to chop down"
+    ],
+    [
+      "airB",
+      "in the air, the saw-tooth greatsword chopped down and forward at full extension, blade pointing down and ahead, legs kicked back"
+    ],
+    [
+      "redA",
+      "arms spread wide to the sky, head thrown back screaming, the saw-tooth greatsword held out high in her right hand, red light pouring off her body"
+    ]
+  ],
+  "refs": [
+    "brynn/berserker/key"
+  ],
+  "grounded": [
+    "lungeB",
+    "tackleC",
+    "howl",
+    "rendB",
+    "redA"
+  ]
+}

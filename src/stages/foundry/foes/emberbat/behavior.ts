@@ -16,7 +16,7 @@ import { createEmber } from "./ember";
 
 export const BAT_HITS = { ember: 10, swoop: 9 } as const;
 export const BAT_TIMES = { wind: 0.5, swoop: 0.9, drop: 0.45, recover: 0.8 } as const;
-const BAT_MOVE = { hover: 50, side: 36, reach: 110, past: 46, low: 40, top: 22 } as const;
+const BAT_MOVE = { hover: 50, side: 36, reach: 110, past: 46, low: 24, top: 22 } as const;
 
 interface SwoopPath {
   fromX: number;

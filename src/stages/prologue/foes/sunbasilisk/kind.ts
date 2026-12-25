@@ -1,6 +1,7 @@
 import { GROUND } from "../../../../constants/stage";
 import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { BASILISK_COLORS } from "./colors";
+import { BASILISK_MOVE } from "./constants";
 import { drawBasilisk } from "./draw";
 import { prowling, updateBasilisk } from "./moves";
 
@@ -14,6 +15,11 @@ export const sunbasilisk: EnemyKind = {
   ],
   center: (e) => [e.x + e.face * 4, e.y - 12],
   rest: "walk",
+  duel: {
+    role: "brute",
+    attacks: {},
+    pick: (e) => (e.state !== "wind" ? null : e.n === BASILISK_MOVE.bite ? "gold" : "red"),
+  },
   firstCooldown: () => 1.6,
   rift: { height: 18, y: () => GROUND, riftY: () => GROUND - 14 },
   update: updateBasilisk,

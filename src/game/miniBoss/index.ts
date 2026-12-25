@@ -13,6 +13,7 @@ function signatureOf(def: MiniBossDef): BossSignature | undefined {
     every: MINI_SIGNATURE.every,
     telegraph: MINI_SIGNATURE.telegraph,
     cast: (e, count) => castMiniMove(def, moves[count % moves.length], e),
+    strikes: (count) => moves[count % moves.length] !== "call",
   };
 }
 

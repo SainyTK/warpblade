@@ -1,0 +1,15 @@
+{
+  "intro": "four measured duelling thrusts with a long rapier and a parrying dagger in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["measure1a", "wind-up for a measured thrust: proud side-on stance, long ruby rapier drawn back beside her cheek with the point aimed ahead, gold parrying dagger held low and forward in the left hand"],
+    ["measure1b", "the measured thrust at full extension: a firm lunge, rapier arm and long ruby blade in one straight level line ahead, gold dagger held back at her hip, red half cape swinging back"],
+    ["measure2a", "wind-up for a dagger thrust: stepping in close, left shoulder forward, gold parrying dagger drawn back at her ribs, ruby rapier raised high behind her"],
+    ["measure2b", "a short dagger thrust: close stance, left arm punched straight ahead with the gold dagger point forward, ruby rapier held high and back, cape flaring"],
+    ["measure3a", "wind-up for a bind: rapier and dagger crossed in front of her chest in an X, knees bent, eyes fixed ahead"],
+    ["measure3b", "a binding thrust: both blades driven forward and slightly up together, ruby rapier sliding along the dagger, body leaning hard into it"],
+    ["measure4a", "wind-up for her longest measured thrust: body coiled far back on a deeply bent back leg, ruby rapier drawn all the way back past her shoulder, gold dagger pointing straight ahead"],
+    ["measure4b", "her longest measured thrust: an explosive full fencing lunge, body, arm and long ruby rapier in one long flat line far ahead, dagger flung back, cape streaming back"]
+  ],
+  "refs": ["cerise/champion/key"],
+  "grounded": ["measure1a", "measure1b", "measure2a", "measure2b", "measure3a", "measure3b", "measure4a", "measure4b"]
+}

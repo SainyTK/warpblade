@@ -1,0 +1,388 @@
+{
+  "frames": {
+    "nsCut1a": {
+      "x": 76,
+      "y": 364,
+      "w": 65,
+      "h": 57,
+      "anchorX": 32,
+      "anchorY": 56
+    },
+    "nsCut1b": {
+      "x": 410,
+      "y": 299,
+      "w": 79,
+      "h": 58,
+      "anchorX": 25,
+      "anchorY": 57
+    },
+    "nsCut2a": {
+      "x": 0,
+      "y": 232,
+      "w": 61,
+      "h": 66,
+      "anchorX": 22,
+      "anchorY": 65
+    },
+    "nsCut2b": {
+      "x": 142,
+      "y": 364,
+      "w": 72,
+      "h": 57,
+      "anchorX": 30,
+      "anchorY": 56
+    },
+    "nsCut3a": {
+      "x": 117,
+      "y": 422,
+      "w": 59,
+      "h": 48,
+      "anchorX": 29,
+      "anchorY": 47
+    },
+    "nsCut3b": {
+      "x": 215,
+      "y": 364,
+      "w": 95,
+      "h": 55,
+      "anchorX": 38,
+      "anchorY": 53
+    },
+    "nsCut4a": {
+      "x": 62,
+      "y": 232,
+      "w": 66,
+      "h": 66,
+      "anchorX": 30,
+      "anchorY": 65
+    },
+    "nsCut4b": {
+      "x": 129,
+      "y": 232,
+      "w": 73,
+      "h": 66,
+      "anchorX": 38,
+      "anchorY": 65
+    },
+    "throwA": {
+      "x": 400,
+      "y": 232,
+      "w": 66,
+      "h": 65,
+      "anchorX": 28,
+      "anchorY": 64
+    },
+    "throwB": {
+      "x": 0,
+      "y": 299,
+      "w": 72,
+      "h": 64,
+      "anchorX": 27,
+      "anchorY": 63
+    },
+    "fanB": {
+      "x": 263,
+      "y": 299,
+      "w": 73,
+      "h": 62,
+      "anchorX": 34,
+      "anchorY": 61
+    },
+    "flipThrow": {
+      "x": 46,
+      "y": 84,
+      "w": 65,
+      "h": 75,
+      "anchorX": 25,
+      "anchorY": 71
+    },
+    "pinA": {
+      "x": 362,
+      "y": 0,
+      "w": 74,
+      "h": 77,
+      "anchorX": 39,
+      "anchorY": 76
+    },
+    "pinB": {
+      "x": 256,
+      "y": 161,
+      "w": 77,
+      "h": 68,
+      "anchorX": 33,
+      "anchorY": 67
+    },
+    "airThrow": {
+      "x": 337,
+      "y": 299,
+      "w": 72,
+      "h": 58,
+      "anchorX": 28,
+      "anchorY": 55
+    },
+    "airCut": {
+      "x": 131,
+      "y": 0,
+      "w": 72,
+      "h": 79,
+      "anchorX": 33,
+      "anchorY": 72
+    },
+    "blade": {
+      "x": 344,
+      "y": 422,
+      "w": 44,
+      "h": 26,
+      "anchorX": 22,
+      "anchorY": 13
+    },
+    "skid": {
+      "x": 129,
+      "y": 299,
+      "w": 70,
+      "h": 63,
+      "anchorX": 35,
+      "anchorY": 62
+    },
+    "recoverLow": {
+      "x": 73,
+      "y": 299,
+      "w": 55,
+      "h": 63,
+      "anchorX": 26,
+      "anchorY": 62
+    },
+    "recoverHigh": {
+      "x": 453,
+      "y": 84,
+      "w": 54,
+      "h": 70,
+      "anchorX": 25,
+      "anchorY": 69
+    },
+    "turn": {
+      "x": 437,
+      "y": 0,
+      "w": 57,
+      "h": 76,
+      "anchorX": 29,
+      "anchorY": 75
+    },
+    "guard": {
+      "x": 126,
+      "y": 161,
+      "w": 63,
+      "h": 69,
+      "anchorX": 27,
+      "anchorY": 68
+    },
+    "power": {
+      "x": 57,
+      "y": 0,
+      "w": 73,
+      "h": 81,
+      "anchorX": 39,
+      "anchorY": 80
+    },
+    "win": {
+      "x": 0,
+      "y": 84,
+      "w": 45,
+      "h": 76,
+      "anchorX": 26,
+      "anchorY": 75
+    },
+    "idle1": {
+      "x": 334,
+      "y": 232,
+      "w": 65,
+      "h": 65,
+      "anchorX": 29,
+      "anchorY": 64
+    },
+    "idle2": {
+      "x": 190,
+      "y": 161,
+      "w": 65,
+      "h": 68,
+      "anchorX": 28,
+      "anchorY": 67
+    },
+    "rise": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 83,
+      "anchorX": 32,
+      "anchorY": 75
+    },
+    "fall": {
+      "x": 204,
+      "y": 0,
+      "w": 80,
+      "h": 79,
+      "anchorX": 34,
+      "anchorY": 69
+    },
+    "land": {
+      "x": 0,
+      "y": 364,
+      "w": 75,
+      "h": 57,
+      "anchorX": 39,
+      "anchorY": 56
+    },
+    "evade": {
+      "x": 200,
+      "y": 299,
+      "w": 62,
+      "h": 62,
+      "anchorX": 34,
+      "anchorY": 61
+    },
+    "hurt": {
+      "x": 112,
+      "y": 84,
+      "w": 68,
+      "h": 74,
+      "anchorX": 31,
+      "anchorY": 73
+    },
+    "down": {
+      "x": 245,
+      "y": 422,
+      "w": 98,
+      "h": 28,
+      "anchorX": 48,
+      "anchorY": 26
+    },
+    "run1": {
+      "x": 408,
+      "y": 161,
+      "w": 72,
+      "h": 67,
+      "anchorX": 27,
+      "anchorY": 66
+    },
+    "run2": {
+      "x": 203,
+      "y": 232,
+      "w": 64,
+      "h": 66,
+      "anchorX": 28,
+      "anchorY": 65
+    },
+    "run3": {
+      "x": 0,
+      "y": 161,
+      "w": 62,
+      "h": 70,
+      "anchorX": 33,
+      "anchorY": 69
+    },
+    "run4": {
+      "x": 181,
+      "y": 84,
+      "w": 63,
+      "h": 74,
+      "anchorX": 32,
+      "anchorY": 73
+    },
+    "run5": {
+      "x": 334,
+      "y": 161,
+      "w": 73,
+      "h": 68,
+      "anchorX": 29,
+      "anchorY": 67
+    },
+    "run6": {
+      "x": 268,
+      "y": 232,
+      "w": 65,
+      "h": 66,
+      "anchorX": 27,
+      "anchorY": 65
+    },
+    "run7": {
+      "x": 63,
+      "y": 161,
+      "w": 62,
+      "h": 70,
+      "anchorX": 33,
+      "anchorY": 69
+    },
+    "run8": {
+      "x": 245,
+      "y": 84,
+      "w": 63,
+      "h": 74,
+      "anchorX": 33,
+      "anchorY": 73
+    },
+    "roll": {
+      "x": 66,
+      "y": 422,
+      "w": 50,
+      "h": 49,
+      "anchorX": 25,
+      "anchorY": 47
+    },
+    "vanish": {
+      "x": 177,
+      "y": 422,
+      "w": 67,
+      "h": 45,
+      "anchorX": 37,
+      "anchorY": 44
+    },
+    "veilA": {
+      "x": 395,
+      "y": 364,
+      "w": 61,
+      "h": 52,
+      "anchorX": 34,
+      "anchorY": 51
+    },
+    "veilB": {
+      "x": 309,
+      "y": 84,
+      "w": 74,
+      "h": 73,
+      "anchorX": 38,
+      "anchorY": 72
+    },
+    "executeA": {
+      "x": 384,
+      "y": 84,
+      "w": 68,
+      "h": 72,
+      "anchorX": 36,
+      "anchorY": 65
+    },
+    "executeB": {
+      "x": 0,
+      "y": 422,
+      "w": 65,
+      "h": 51,
+      "anchorX": 37,
+      "anchorY": 50
+    },
+    "burstA": {
+      "x": 285,
+      "y": 0,
+      "w": 76,
+      "h": 77,
+      "anchorX": 35,
+      "anchorY": 76
+    },
+    "burstB": {
+      "x": 311,
+      "y": 364,
+      "w": 83,
+      "h": 54,
+      "anchorX": 38,
+      "anchorY": 53
+    }
+  }
+}

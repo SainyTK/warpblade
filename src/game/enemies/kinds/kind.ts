@@ -1,8 +1,20 @@
 import type { CalloutWord } from "../../../types/callout";
 import type { Color } from "../../../types/color";
+import type { Tell } from "../../../types/duel";
 import type { Enemy, EnemyState } from "../../../types/enemy";
 import type { SpriteImage } from "../../../types/sprite";
 import type { Box } from "../../../types/world";
+
+export type KindRole = "fighter" | "guard" | "brute" | "flyer" | "caster";
+
+export type AttackColor = Tell | "count";
+
+export interface FoeDuel {
+  role: KindRole;
+  attacks: Partial<Record<EnemyState, AttackColor>>;
+  pick?(e: Enemy): AttackColor | null;
+  breakBar?: number;
+}
 
 /**
  * Everything the game needs to know about one kind of foe besides its numbers in ENEMIES: how it moves, how it looks,
@@ -25,6 +37,7 @@ export interface EnemyKind {
   update(e: Enemy, dt: number, ts: number): void;
   /** its sprite this frame, with its feet (or center, for flyers) at the sprite's origin */
   draw(e: Enemy, t: number): SpriteImage;
+  duel: FoeDuel;
   /** the soft glow around it and the eye flare while it winds up */
   glow: { radius: number; color: Color; eyeY: number };
   /** the glow's radius right now, for a foe whose glow grows over the fight; left out, glow.radius */

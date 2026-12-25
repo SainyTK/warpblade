@@ -9,6 +9,7 @@ export const fenmidge: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 5, e.x + 6, e.y + 4],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.9, 1.6),
   rift: { height: 8, y: () => rng.range(60, 110), riftY: (y) => y },
   update: updateFenmidge,

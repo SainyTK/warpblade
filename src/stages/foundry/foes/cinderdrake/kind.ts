@@ -9,6 +9,7 @@ export const cinderdrakeKind: EnemyKind = {
   box: (e) => [e.x + e.face * 3 - 14, e.y - 12, e.x + e.face * 3 + 14, e.y + 7],
   center: (e) => [e.x + e.face * 2, e.y - 2],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold", charge: "red" } },
   firstCooldown: () => rng.range(1.4, 2.4),
   rift: { height: 18, y: () => rng.range(44, 80), riftY: (y) => y },
   update: updateCinderdrake,

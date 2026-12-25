@@ -7,7 +7,7 @@ import { sfx } from "../services/audio";
 import type { Enemy } from "../types/enemy";
 import type { MoveRun } from "../types/moves";
 import { vfx } from "../vfx";
-import { isBroken } from "./duel";
+import { isBroken, spendBroken } from "./duel";
 import { form } from "./form";
 import { giveBurst } from "./meters";
 import { start } from "./run";
@@ -64,6 +64,7 @@ export function finishExecution(run: MoveRun): void {
     { power: big ? EXECUTE.bigPower : EXECUTE.power, weight: "crush", push: 160 },
     { kind: "execute", move: EXECUTE_MOVE },
   );
+  spendBroken(foe);
   strikeAround(
     cx,
     cy,

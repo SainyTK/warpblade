@@ -1,15 +1,20 @@
 import type { Bot, Pad, Seen } from "./bots/types.ts";
 import type { Game } from "./load.ts";
+import { seedCrypto } from "./shims.ts";
 
 const THINK_EVERY = 13;
 const TAP_STEPS = 5;
 const STEPS_PER_SECOND = 120;
+const ASK_REACH = 80;
+const EARLY = 120;
+const CROWDED = 3;
 
 export interface PlayOptions {
   hero: string;
   form: string;
   stage: string;
   seconds: number;
+  seed: number;
   bot: Bot;
 }
 
@@ -18,14 +23,17 @@ export interface PlayReport {
   form: string;
   bot: string;
   stage: string;
+  seed: number;
   outcome: string;
   seconds: number;
+  stageSeconds: number;
   level: number;
   kills: number;
   falls: number;
   crystal: number;
   bestRank: number;
   counts: Record<string, number>;
+  fights: { rank: string; seconds: number }[];
   moves: Record<string, number>;
   every: { at: number; hp: number; level: number; kills: number; foes: number; crystal: number }[];
 }
@@ -115,10 +123,17 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   state.setCharacter(character);
   game.menu.closeMenu?.();
   run.resetRun("");
+  seedCrypto(options.seed);
+  state.rng.s = Math.imul(options.seed, 2654435761) >>> 0 || 1;
+  state.fxRng.s = (Math.imul(options.seed, 40503) + 1) >>> 0;
+  options.bot.start?.(options.seed);
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   const { pad, age } = makePad(game);
-  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0 };
+  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0 };
+  const attacksSeen = new WeakMap<object, number>();
+  const bigSince = new Map<object, { rank: string; from: number }>();
+  const fights: { rank: string; seconds: number }[] = [];
   const moves: Record<string, number> = {};
   const every: PlayReport["every"] = [];
   const words = new WeakSet<object>();
@@ -139,6 +154,31 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     step.stepGame();
     age();
     steps++;
+    const telling = state.game.enemies.filter(
+      (foe: { x: number; duel: { tell: string | null } }) => foe.duel.tell && Math.abs(foe.x - state.hero.x) < ASK_REACH,
+    ).length;
+    counts.crowded += telling >= CROWDED ? 1 / STEPS_PER_SECOND : 0;
+    counts.down += state.hero.state === "dead" ? 1 / STEPS_PER_SECOND : 0;
+    for (const foe of state.game.enemies) {
+      if (foe.rank !== "minion" && foe.title && !bigSince.has(foe)) {
+        bigSince.set(foe, { rank: foe.rank, from: state.game.t });
+      }
+    }
+    for (const [foe, since] of bigSince) {
+      if ((foe as { hp: number }).hp <= 0) {
+        fights.push({ rank: since.rank, seconds: Math.round(state.game.t - since.from) });
+        bigSince.delete(foe);
+      }
+    }
+    for (const foe of state.game.enemies) {
+      const before = attacksSeen.get(foe) ?? foe.duel.attacks;
+      attacksSeen.set(foe, foe.duel.attacks);
+      const near = Math.abs(foe.x - state.hero.x) < ASK_REACH && state.hero.state !== "dead";
+      if (foe.duel.attacks > before && foe.duel.tell && near) {
+        counts.asked++;
+        counts.askedEarly += adventure.stageSeconds() < EARLY ? 1 : 0;
+      }
+    }
     for (const n of state.game.numbers) {
       if (!words.has(n) && n.tag in counts && !n.value) {
         words.add(n);
@@ -176,14 +216,17 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     form: options.form,
     bot: options.bot.name,
     stage: options.stage,
+    seed: options.seed,
     outcome: adventure.crystalShattered() ? "lost" : adventure.stageWon() ? "clear" : "time",
     seconds: Math.round(state.game.clock),
+    stageSeconds: Math.round(adventure.stageSeconds()),
     level: state.progress.level,
     kills: state.game.kills,
     falls,
     crystal: Math.round((watch?.share ?? 0) * 100) / 100,
     bestRank: Math.round(bestRank * 10) / 10,
     counts,
+    fights,
     moves,
     every,
   };

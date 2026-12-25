@@ -11,6 +11,7 @@ export const mire: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 14, e.x + 10, e.y],
   center: (e) => [e.x, e.y - 7],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.9, 1.4),
   rift: { height: 12, y: () => GROUND, riftY: () => GROUND - 10 },
   update: updateMire,

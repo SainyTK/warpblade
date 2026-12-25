@@ -10,6 +10,7 @@ export const shepherd: EnemyKind = {
   box: (e) => [e.x - 12, e.y - 50, e.x + 12, e.y],
   center: (e) => [e.x, e.y - 26],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", volley: "gold", charge: "gold", beam: "red" } },
   firstCooldown: () => 1.2,
   rift: { height: 30, y: () => GROUND, riftY: () => GROUND - 26 },
   update: updateShepherd,

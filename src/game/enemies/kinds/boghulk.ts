@@ -13,6 +13,7 @@ export const boghulk: EnemyKind = {
       : [e.x - 15, e.y - 34, e.x + 15, e.y],
   center: (e) => (lying(e) ? [e.x, e.y - RUSH.slideHeight / 2] : [e.x, e.y - 17]),
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "gold", charge: "gold", volley: "gold", hop: "gold" } },
   firstCooldown: () => 1.2,
   rift: { height: 24, y: () => GROUND, riftY: () => GROUND - 20 },
   update: updateBoghulk,

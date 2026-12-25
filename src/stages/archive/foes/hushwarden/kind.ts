@@ -10,6 +10,7 @@ export const hushwarden: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 54, e.x + 10, e.y],
   center: (e) => [e.x, e.y - 28],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red" } },
   firstCooldown: () => 1.6,
   rift: { height: 34, y: () => GROUND, riftY: () => GROUND - 28 },
   update: updateHushwarden,

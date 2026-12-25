@@ -11,6 +11,7 @@ export const golem: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 24, e.x + 10, e.y],
   center: (e) => [e.x, e.y - 12],
   rest: "walk",
+  duel: { role: "guard", attacks: { wind: "gold", charge: "red" } },
   firstCooldown: () => 1.2,
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 14 },
   update: updateGolem,

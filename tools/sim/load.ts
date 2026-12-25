@@ -19,6 +19,12 @@ const MODULES = {
   forms: "/src/utils/forms.ts",
   enemies: "/src/game/enemies/enemy.ts",
   hurt: "/src/combat/meet.ts",
+  runEnd: "/src/game/runEnd.ts",
+  training: "/src/game/training/index.ts",
+  stages: "/src/stages/index.ts",
+  kinds: "/src/game/enemies/kinds/index.ts",
+  bossFight: "/src/game/bossFight/index.ts",
+  miniBoss: "/src/game/miniBoss/index.ts",
 } as const;
 
 // biome-ignore lint/suspicious/noExplicitAny: the game's modules are read by name at run time

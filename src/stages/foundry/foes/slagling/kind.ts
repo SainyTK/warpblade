@@ -15,6 +15,7 @@ export const slaglingKind: EnemyKind = {
   },
   center: (e) => [e.x, e.y - e.ay - 6 * slagScale(e)],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   artVariant: (e) => (isSmall(e) ? "small" : null),
   firstCooldown: () => 1.1,
   rift: { height: 12, y: () => GROUND, riftY: () => GROUND - 10 },

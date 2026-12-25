@@ -12,6 +12,7 @@ export const slagtitanKind: EnemyKind = {
   box: (e) => [e.x - 15, e.y - 48, e.x + 15, e.y],
   center: (e) => [e.x, e.y - 26],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red" } },
   firstCooldown: () => 1.8,
   rift: { height: 28, y: () => GROUND, riftY: () => GROUND - 26 },
   update: updateSlagtitan,

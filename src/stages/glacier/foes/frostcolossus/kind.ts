@@ -11,6 +11,7 @@ export const frostcolossus: EnemyKind = {
   box: (e) => (e.face > 0 ? [e.x - 17, e.y - 50, e.x + 27, e.y] : [e.x - 27, e.y - 50, e.x + 17, e.y]),
   center: (e) => [e.x, e.y - 28],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red", summon: "red" } },
   firstCooldown: () => 1.6,
   rift: { height: 34, y: () => GROUND, riftY: () => GROUND - 26 },
   update: updateFrostcolossus,

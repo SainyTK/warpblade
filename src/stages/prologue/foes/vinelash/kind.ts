@@ -9,6 +9,7 @@ export const vinelash: EnemyKind = {
   box: (e) => [e.x - 10, e.y - 26, e.x + 10, e.y],
   center: (e) => [e.x, e.y - 13],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => 1.1,
   rift: { height: 16, y: () => GROUND, riftY: () => GROUND - 14 },
   update: updateVinelash,

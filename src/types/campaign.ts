@@ -39,7 +39,6 @@ export interface Pack {
 export interface LadderFoe {
   foe: EnemyType;
   level: number;
-  hits: number;
 }
 
 export type StageTier = 1 | 2 | 3 | 4 | 5;

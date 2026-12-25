@@ -10,6 +10,7 @@ export const barrowhound: EnemyKind = {
   box: (e) => [e.x - 11, e.y - 15, e.x + 13, e.y],
   center: (e) => [e.x + 1, e.y - 9],
   rest: "walk",
+  duel: { role: "fighter", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 1.6),
   rift: { height: 14, y: () => GROUND, riftY: () => GROUND - 9 },
   update: updateBarrowhound,

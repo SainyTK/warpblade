@@ -1,0 +1,15 @@
+{
+  "intro": "a lightning-fast sword stance with NO scabbard anywhere and the draw cut out of it, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["stance", "low coiled stance facing right with NO scabbard: the bare lightning-blue katana held low in a reverse grip along her right forearm, blade pointing back behind her, left hand open forward, wild hair rising, torn haori flaring"],
+    ["glint", "exactly the same low reverse-grip stance, small blue sparks crackling along the bare blade, eyes wide and glowing blue, hair standing up"],
+    ["draw", "the lightning cut at full extension: a very long low lunge to the right, back leg straight, right arm swept all the way out ahead with the lightning-blue katana level at chest height, left hand empty and thrown back, hair and torn haori streaming behind"],
+    ["hasty", "a hasty early cut: standing half upright and off balance, the blue katana only half swung out pointing up and ahead, left hand empty, gritted teeth"],
+    ["tired", "a heavy late cut: body overreaching forward, the blue katana swept down low to the floor ahead, shoulders heaving, hair falling over her face"],
+    ["airStance", "in the air with knees tucked up, body curled, the bare blue katana held in a reverse grip along her forearm, sparks around it, hair floating up"],
+    ["airDraw", "a lightning cut in the air: body stretched out level, legs trailing, right arm and blue katana swept straight out ahead at full reach, hair and haori flying behind"],
+    ["recover", "after the cut: standing low and still, the blue katana held out to the side and down behind her, a trail of sparks fading, hair settling"]
+  ],
+  "refs": ["saya/ronin/key"],
+  "grounded": ["stance", "glint", "draw", "hasty", "tired", "recover"]
+}

@@ -10,6 +10,7 @@ export const barrowlord: EnemyKind = {
   box: (e) => [e.x - 9, e.y - 38, e.x + 10, e.y],
   center: (e) => [e.x, e.y - 20],
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red" } },
   firstCooldown: () => 1.4,
   rift: { height: 24, y: () => GROUND, riftY: () => GROUND - 20 },
   update: updateBarrowlord,

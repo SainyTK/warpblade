@@ -2,7 +2,7 @@ import { FORMATION as F } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { clamp } from "../../utils/math";
 import { isRiftGate } from "../../utils/riftGate";
-import { bigFoeStands, clampStageX, isAdventure, stageAreaShare } from "../adventure";
+import { bigFoeStands, clampStageX, crystalAlone, isAdventure, stageAreaShare } from "../adventure";
 import { heroSlot } from "../coopHooks";
 import { besiegingFoe } from "../foeTarget";
 import { game, hero, rng } from "../state";
@@ -81,7 +81,8 @@ export function holdPost(e: Enemy, from: number, dt: number): void {
   e.vx = 0;
 }
 
-function turnsAllowed(): number {
+function turnsAllowed(target: Target): number {
+  if (target === "crystal" && crystalAlone()) return F.turnsAtCrystalAlone;
   if (!isAdventure()) {
     const { base, every, most } = F.turnsByWave;
     return Math.min(most, base + Math.floor(game.wave / every));
@@ -139,7 +140,7 @@ function placeRanks(target: Target, foes: Enemy[]): void {
 function grantTurn(target: Target, foes: Enemy[]): void {
   if (game.t < (grantAt.get(target) ?? 0) && (grantAt.get(target) ?? 0) - game.t < 1) return;
   const taken = foes.filter((e) => postOf(e).turn > 0 || postOf(e).acting).length;
-  if (taken >= turnsAllowed()) return;
+  if (taken >= turnsAllowed(target)) return;
   const ready = foes.filter((e) => {
     const post = postOf(e);
     if (post.turn > 0 || post.acting || game.t < post.restsUntil) return false;

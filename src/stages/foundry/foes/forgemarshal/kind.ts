@@ -3,7 +3,7 @@ import { GROUND } from "../../../../constants/stage";
 import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { FORGE } from "../../colors";
 import { wakeMarshal } from "./anvil";
-import { MARSHAL_LOOK } from "./constants";
+import { MARSHAL_LOOK, MARSHAL_MOVE } from "./constants";
 import { drawForgeMarshal } from "./draw";
 import { marching, marshalTakes, steadyMarshal, updateForgeMarshal } from "./moves";
 
@@ -12,6 +12,11 @@ export const forgemarshalKind: EnemyKind = {
   box: (e) => [e.x - 14, e.y - 40, e.x + 14, e.y],
   center: (e) => [e.x + e.face * 2, e.y - 20],
   rest: "walk",
+  duel: {
+    role: "guard",
+    attacks: {},
+    pick: (e) => (e.state !== "wind" ? null : e.n === MARSHAL_MOVE.anvil ? "red" : "gold"),
+  },
   firstCooldown: () => 1.4,
   rift: { height: 26, y: () => GROUND, riftY: () => GROUND - 20 },
   update: updateForgeMarshal,

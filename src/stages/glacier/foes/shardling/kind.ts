@@ -9,6 +9,7 @@ export const shardling: EnemyKind = {
   box: (e) => [e.x - 6, e.y - 10, e.x + 6, e.y + 10],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "caster", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(0.9, 1.8),
   rift: { height: 13, y: () => rng.range(40, 100), riftY: (y) => y },
   update: updateShardling,

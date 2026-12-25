@@ -16,6 +16,7 @@ export const rotbear: EnemyKind = {
   },
   center: (e) => (rearing(e.state) ? [e.x, e.y - 26] : [e.x + e.face * 2, e.y - 16]),
   rest: "walk",
+  duel: { role: "brute", attacks: { wind: "red", charge: "red" } },
   firstCooldown: () => rng.range(1.2, 1.8),
   rift: { height: 24, y: () => GROUND, riftY: () => GROUND - 18 },
   update: updateRotbear,

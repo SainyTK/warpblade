@@ -1,0 +1,15 @@
+{
+  "intro": "heavy greatsword blows and a shoulder tackle in a hand-drawn arcade fighting game, the enormous greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["sweepB", "coming out of a full spin facing right: very wide low stance, the greatsword swung level all the way out in front at full reach, body leaning into it, sash and hair whipping around her"],
+    ["smashA", "the top of a colossal overhead blow: rising on her toes, back arched like a bow, both arms high above and behind her head, the greatsword pointing straight back behind her, mouth open in a shout"],
+    ["smashB", "the colossal overhead blow has landed: very deep crouch, both arms driven down, the greatsword slammed flat into the floor in front of her, hair and sash thrown straight up"],
+    ["tackleA", "bracing for a shoulder charge: body crouched and turned side-on, her steel-plated left shoulder pointed ahead, the greatsword held low behind her in the right hand, back foot digging in"],
+    ["tackleB", "a shoulder tackle at full drive: body thrown forward almost horizontal, left shoulder plate leading, back leg straight and pushing, the greatsword dragged behind her in the right hand, hair streaming back"],
+    ["roar", "a mighty battle roar: standing wide, chest thrust out, head thrown back, mouth wide open shouting, both fists clenched at her sides, the greatsword planted point down beside her right leg, hair and sash blown straight back"],
+    ["quakeA", "leaping a little off the floor, knees tucked, the greatsword raised high above her head in both hands with the point straight up, ready to cleave the earth"],
+    ["quakeB", "cleaving the earth: kneeling on one knee, both arms straight down, the greatsword driven edge-first into the floor in front of her, head down, shoulders hunched with effort"]
+  ],
+  "refs": ["brynn/base/key"],
+  "grounded": ["sweepB", "smashB", "tackleA", "tackleB", "roar", "quakeB"]
+}

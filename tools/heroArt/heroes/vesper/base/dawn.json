@@ -1,0 +1,15 @@
+{
+  "intro": "five quick close steps of a twin blade dance, the short pale silver blade in her left hand doing the work in a reversed grip, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    ["dawn1a", "wind-up for a quick stab: shoulders squared, short pale blade pulled back beside her left ribs, long dark blade held low behind her, compact stance"],
+    ["dawn1b", "the quick stab: short step in, left arm punched straight forward to the right with the short pale blade, long dark blade held back low"],
+    ["dawn2a", "wind-up for two stabs: crouched and turned sideways, short pale blade raised reversed beside her face, elbow high"],
+    ["dawn2b", "the second of two fast stabs: driving the short pale blade downward and forward in a reversed grip, body leaning in close, hair swinging forward"],
+    ["dawn3a", "wind-up for a dashing stab: sprinter's crouch, body low and leaning forward, short pale blade held back along her left arm"],
+    ["dawn3b", "mid-dash stab: body almost horizontal, lunging far to the right, short pale blade thrust ahead, long dark blade trailing behind, hair streaming back"],
+    ["dawn4a", "wind-up for a spinning backhand: turned with her back to the viewer in back three-quarter view, short pale blade held across her chest, coat flaring"],
+    ["dawn4b", "out of the spin facing right: short pale blade swept backhand across in front at chest height, long dark blade swung out behind her, coat and hair wrapping around"]
+  ],
+  "refs": ["vesper/base/key"],
+  "grounded": ["dawn1a", "dawn1b", "dawn2a", "dawn2b", "dawn3a", "dawn3b", "dawn4a", "dawn4b"]
+}

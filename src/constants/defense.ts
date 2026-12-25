@@ -134,18 +134,19 @@ export const COOP_ALIVE_CAP_SCALE = 1.5;
 
 export const HERO_HUNT_RANGE = { minion: 185, mini: 190, boss: 240 } as const;
 
-export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as const;
+export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4, most: 5 } as const;
 
 export const MARCH = { from: 34, ease: 20, closing: 110, speed: 230, fullAt: 180, slowest: 18, most: 8 } as const;
 
 export const CRYSTAL = {
   hp: 370,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.28,
-  strikeMost: 7.5,
+  strikeShare: 0.32,
+  strikeMost: 10,
+  alone: { farFrom: 300, strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 8 },
   siegeReach: 60,
   shotReach: 90,
-  blowsPerSecond: 3,
+  blowsPerSecond: 6,
   strikeSoundGap: 0.18,
   recoil: 2,
   strikeFlecks: 6,

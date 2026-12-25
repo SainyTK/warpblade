@@ -1,19 +1,18 @@
 import { ELITE_EVERY } from "../constants/campaign";
 import { MAX_LEVEL } from "../constants/growth";
 import {
-  CROWD_TOUGHNESS,
   EXPECTED_HERO_DAMAGE,
   FOE_BAND,
   FOE_HIT,
   HERO_DPS_AT_LEVEL_1,
   HYPER,
   PACK_ELITE,
-  PACK_HITS,
+  ROLE_HITS,
   TIME_TO_KILL,
 } from "../constants/stageArc";
 import { STAGE_WAVES } from "../constants/waves";
 import type { ArmoryRates } from "../types/armory";
-import type { LadderFoe, StageDef } from "../types/campaign";
+import type { StageDef } from "../types/campaign";
 import { clamp } from "./math";
 import { xpToReach } from "./progression";
 
@@ -60,25 +59,26 @@ function along(anchors: Anchors, level: number): number {
 
 export const expectedDamage = (level: number): number => along(EXPECTED_HERO_DAMAGE, level);
 
-export const crowdDamage = (level: number): number => expectedDamage(level) * along(CROWD_TOUGHNESS, level);
+const hitAt = (level: number, mods: StageMods): number => FOE_HIT * expectedDamage(level) * mods.hp;
 
 export const bandDamage = (level: number, mods: StageMods): number =>
-  (1 + FOE_BAND.damagePerLevel * (clamp(level, 1, MAX_LEVEL) - 1)) * mods.damage;
+  FOE_BAND.damage * (1 + FOE_BAND.damagePerLevel * (clamp(level, 1, MAX_LEVEL) - 1)) * mods.damage;
 
-export const ladderHp = (entry: LadderFoe, mods: StageMods): number =>
-  entry.hits <= 1
-    ? FOE_HIT
-    : Math.max(1, Math.round(entry.hits * PACK_HITS * FOE_HIT * crowdDamage(entry.level) * mods.hp));
+export type HitRole = keyof typeof ROLE_HITS;
+
+export const roleHp = (role: HitRole, level: number, mods: StageMods, toughness = 1): number =>
+  Math.max(1, Math.round(ROLE_HITS[role] * toughness * hitAt(level, mods)));
 
 export const packEliteHp = (level: number, flies: boolean, mods: StageMods): number =>
-  Math.round(PACK_ELITE.hits * (flies ? PACK_ELITE.flyer : 1) * FOE_HIT * crowdDamage(level) * mods.hp);
+  roleHp("elite", level, mods, flies ? PACK_ELITE.flyer : 1);
+
+export const hitsHp = (hits: number, level: number, mods: StageMods): number =>
+  Math.max(1, Math.round(hits * hitAt(level, mods)));
 
 export const bigFoeHp = (level: number, kind: Exclude<keyof typeof TIME_TO_KILL, "minion">, mods: StageMods): number =>
   Math.round(HERO_DPS_AT_LEVEL_1 * expectedDamage(level) * TIME_TO_KILL[kind] * mods.hp);
 
-/** how strong a foe is: the hits a hero on the level band needs to fell it */
-export const foeStrength = (hp: number, level: number, mods: StageMods): number =>
-  hp / (FOE_HIT * crowdDamage(level) * mods.hp);
+export const foeStrength = (hp: number, level: number, mods: StageMods): number => hp / hitAt(level, mods);
 
 /** the experience the band gains from level `from` to `to` */
 export const bandXp = (from: number, to: number): number => Math.max(0, xpToReach(to) - xpToReach(from));

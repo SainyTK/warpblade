@@ -9,6 +9,7 @@ export const emberbatKind: EnemyKind = {
   box: (e) => [e.x - 8, e.y - 6, e.x + 8, e.y + 5],
   center: (e) => [e.x, e.y],
   rest: "drift",
+  duel: { role: "flyer", attacks: { wind: "gold" } },
   firstCooldown: () => rng.range(1, 2),
   rift: { height: 12, y: () => rng.range(40, 90), riftY: (y) => y },
   update: updateEmberbat,

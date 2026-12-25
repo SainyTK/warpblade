@@ -1,0 +1,15 @@
+{
+  "intro": "slow, crushing greatsword swings and a held charge in a hand-drawn arcade fighting game, the enormous greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["swing1a", "wind-up for a wide horizontal swing: torso twisted far to the back, the huge greatsword held level behind her hips in both hands with its tip pointing left behind her, weight sunk on the back leg, headband tails and hair swinging back"],
+    ["swing1b", "the wide horizontal swing at full extension: hips and shoulders turned forward, both arms straight out ahead, the greatsword level at chest height pointing right, front knee deeply bent, red sash flung forward"],
+    ["swing2a", "wind-up for a rising return swing: crouched low, the greatsword dragged low behind her right hip with its tip near the floor, shoulders hunched, looking ahead"],
+    ["swing2b", "the rising return swing finished high: body stretched up on the front foot, both arms raised forward above her head, the greatsword pointing up and forward at the sky, hair lifted"],
+    ["chargeA", "charging a blow: feet planted very wide and low, the greatsword hoisted back over her right shoulder in both hands with the blade pointing back and down behind her, teeth gritted, knees bent, body coiled like a spring"],
+    ["chargeB", "charging harder: an even deeper wide crouch, upper body twisted far back so her back half faces us, the greatsword pulled back low behind her with the tip almost touching the floor, both fists tight on the grip, hair and sash blown upward by power"],
+    ["upcutB", "a rising launcher cut at its top: body springing upward off both feet, both arms straight up, the greatsword pointing straight at the sky above her, sash and hair streaming upward"],
+    ["sweepA", "turning into a full spin: seen from behind in back three-quarter view, the greatsword carried level around her body at waist height in both hands, sash and hair flaring out in a circle"]
+  ],
+  "refs": ["brynn/base/key"],
+  "grounded": ["swing1a", "swing1b", "swing2a", "swing2b", "chargeA", "chargeB", "sweepA"]
+}
