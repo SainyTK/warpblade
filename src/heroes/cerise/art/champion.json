@@ -1,23 +1,279 @@
 {
   "frames": {
-    "idle1": {
+    "air1a": {
+      "x": 347,
+      "y": 472,
+      "w": 78,
+      "h": 64,
+      "anchorX": 37,
+      "anchorY": 59
+    },
+    "air1b": {
+      "x": 325,
+      "y": 403,
+      "w": 101,
+      "h": 66,
+      "anchorX": 30,
+      "anchorY": 58
+    },
+    "swoopA": {
+      "x": 81,
+      "y": 332,
+      "w": 66,
+      "h": 70,
+      "anchorX": 25,
+      "anchorY": 66
+    },
+    "swoopB": {
+      "x": 0,
+      "y": 100,
+      "w": 79,
+      "h": 83,
+      "anchorX": 39,
+      "anchorY": 62
+    },
+    "airLunge": {
+      "x": 376,
+      "y": 602,
+      "w": 95,
+      "h": 34,
+      "anchorX": 40,
+      "anchorY": 32
+    },
+    "challengeB": {
+      "x": 0,
+      "y": 260,
+      "w": 87,
+      "h": 71,
+      "anchorX": 31,
+      "anchorY": 70
+    },
+    "lastDuelA": {
+      "x": 138,
+      "y": 0,
+      "w": 62,
+      "h": 91,
+      "anchorX": 35,
+      "anchorY": 89
+    },
+    "lastDuelB": {
+      "x": 216,
+      "y": 332,
+      "w": 98,
+      "h": 68,
+      "anchorX": 37,
+      "anchorY": 66
+    },
+    "riposte": {
+      "x": 62,
+      "y": 539,
+      "w": 65,
+      "h": 62,
+      "anchorX": 29,
+      "anchorY": 61
+    },
+    "riposteMiss": {
+      "x": 0,
+      "y": 472,
+      "w": 87,
+      "h": 66,
+      "anchorX": 50,
+      "anchorY": 65
+    },
+    "parried": {
+      "x": 426,
+      "y": 472,
+      "w": 74,
+      "h": 63,
+      "anchorX": 43,
+      "anchorY": 62
+    },
+    "disarm": {
+      "x": 402,
+      "y": 0,
+      "w": 65,
+      "h": 86,
+      "anchorX": 27,
+      "anchorY": 85
+    },
+    "runThrough": {
+      "x": 264,
+      "y": 472,
+      "w": 82,
+      "h": 65,
+      "anchorX": 44,
+      "anchorY": 56
+    },
+    "executeA": {
+      "x": 356,
+      "y": 0,
+      "w": 45,
+      "h": 87,
+      "anchorX": 25,
+      "anchorY": 86
+    },
+    "executeB": {
+      "x": 0,
+      "y": 602,
+      "w": 111,
+      "h": 59,
+      "anchorX": 43,
+      "anchorY": 58
+    },
+    "pass": {
+      "x": 128,
+      "y": 539,
+      "w": 79,
+      "h": 61,
+      "anchorX": 37,
+      "anchorY": 60
+    },
+    "blade": {
+      "x": 88,
+      "y": 662,
+      "w": 65,
+      "h": 31,
+      "anchorX": 32,
+      "anchorY": 15
+    },
+    "skid": {
+      "x": 419,
+      "y": 539,
+      "w": 93,
+      "h": 60,
+      "anchorX": 50,
+      "anchorY": 58
+    },
+    "recoverLow": {
+      "x": 0,
+      "y": 539,
+      "w": 61,
+      "h": 62,
+      "anchorX": 26,
+      "anchorY": 61
+    },
+    "recoverHigh": {
+      "x": 383,
+      "y": 260,
+      "w": 63,
+      "h": 70,
+      "anchorX": 24,
+      "anchorY": 69
+    },
+    "turn": {
+      "x": 318,
+      "y": 260,
+      "w": 64,
+      "h": 71,
+      "anchorX": 28,
+      "anchorY": 70
+    },
+    "guard": {
+      "x": 148,
+      "y": 332,
+      "w": 67,
+      "h": 69,
+      "anchorX": 26,
+      "anchorY": 68
+    },
+    "power": {
+      "x": 201,
+      "y": 0,
+      "w": 91,
+      "h": 89,
+      "anchorX": 51,
+      "anchorY": 87
+    },
+    "win": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 99,
+      "anchorX": 32,
+      "anchorY": 98
+    },
+    "lungeA": {
+      "x": 112,
+      "y": 602,
+      "w": 72,
+      "h": 58,
+      "anchorX": 29,
+      "anchorY": 56
+    },
+    "lungeB": {
+      "x": 269,
+      "y": 602,
+      "w": 106,
+      "h": 47,
+      "anchorX": 35,
+      "anchorY": 40
+    },
+    "stabA": {
+      "x": 208,
+      "y": 539,
+      "w": 88,
+      "h": 61,
+      "anchorX": 32,
+      "anchorY": 59
+    },
+    "stabB": {
+      "x": 394,
+      "y": 184,
+      "w": 82,
+      "h": 72,
+      "anchorX": 29,
+      "anchorY": 70
+    },
+    "flail": {
+      "x": 223,
+      "y": 184,
+      "w": 87,
+      "h": 72,
+      "anchorX": 29,
+      "anchorY": 71
+    },
+    "stepBack": {
+      "x": 0,
+      "y": 184,
+      "w": 60,
+      "h": 75,
+      "anchorX": 35,
+      "anchorY": 68
+    },
+    "nameRival": {
+      "x": 151,
+      "y": 100,
+      "w": 92,
+      "h": 82,
+      "anchorX": 26,
+      "anchorY": 81
+    },
+    "challengeA": {
       "x": 80,
-      "y": 171,
+      "y": 100,
+      "w": 70,
+      "h": 82,
+      "anchorX": 42,
+      "anchorY": 81
+    },
+    "idle1": {
+      "x": 427,
+      "y": 403,
       "w": 82,
       "h": 66,
       "anchorX": 27,
       "anchorY": 65
     },
     "idle2": {
-      "x": 0,
-      "y": 99,
+      "x": 88,
+      "y": 260,
       "w": 80,
       "h": 71,
       "anchorX": 26,
       "anchorY": 69
     },
     "rise": {
-      "x": 81,
+      "x": 293,
       "y": 0,
       "w": 62,
       "h": 88,
@@ -25,7 +281,7 @@
       "anchorY": 81
     },
     "fall": {
-      "x": 0,
+      "x": 57,
       "y": 0,
       "w": 80,
       "h": 98,
@@ -33,100 +289,164 @@
       "anchorY": 91
     },
     "land": {
-      "x": 163,
-      "y": 171,
+      "x": 185,
+      "y": 602,
       "w": 83,
       "h": 55,
       "anchorX": 28,
       "anchorY": 54
     },
     "evade": {
-      "x": 311,
-      "y": 0,
+      "x": 142,
+      "y": 184,
       "w": 80,
       "h": 72,
       "anchorX": 28,
       "anchorY": 71
     },
     "hurt": {
-      "x": 144,
-      "y": 0,
+      "x": 381,
+      "y": 100,
       "w": 85,
       "h": 75,
       "anchorX": 32,
       "anchorY": 74
     },
     "down": {
-      "x": 247,
-      "y": 171,
+      "x": 0,
+      "y": 662,
       "w": 87,
       "h": 34,
       "anchorX": 44,
       "anchorY": 31
     },
     "run1": {
-      "x": 243,
-      "y": 99,
+      "x": 371,
+      "y": 332,
       "w": 83,
       "h": 68,
       "anchorX": 25,
       "anchorY": 67
     },
     "run2": {
-      "x": 327,
-      "y": 99,
+      "x": 0,
+      "y": 403,
       "w": 81,
       "h": 68,
       "anchorX": 23,
       "anchorY": 67
     },
     "run3": {
-      "x": 162,
-      "y": 99,
+      "x": 0,
+      "y": 332,
       "w": 80,
       "h": 70,
       "anchorX": 26,
       "anchorY": 69
     },
     "run4": {
-      "x": 392,
-      "y": 0,
+      "x": 311,
+      "y": 184,
       "w": 82,
       "h": 72,
       "anchorX": 26,
       "anchorY": 71
     },
     "run5": {
-      "x": 409,
-      "y": 99,
+      "x": 82,
+      "y": 403,
       "w": 84,
       "h": 68,
       "anchorX": 25,
       "anchorY": 67
     },
     "run6": {
-      "x": 0,
-      "y": 171,
+      "x": 167,
+      "y": 403,
       "w": 79,
       "h": 68,
       "anchorX": 25,
       "anchorY": 67
     },
     "run7": {
-      "x": 81,
-      "y": 99,
+      "x": 237,
+      "y": 260,
       "w": 80,
       "h": 71,
       "anchorX": 26,
       "anchorY": 69
     },
     "run8": {
-      "x": 230,
-      "y": 0,
+      "x": 61,
+      "y": 184,
       "w": 80,
       "h": 74,
       "anchorX": 29,
       "anchorY": 73
+    },
+    "measure1a": {
+      "x": 169,
+      "y": 260,
+      "w": 67,
+      "h": 71,
+      "anchorX": 24,
+      "anchorY": 70
+    },
+    "measure1b": {
+      "x": 88,
+      "y": 472,
+      "w": 107,
+      "h": 65,
+      "anchorX": 37,
+      "anchorY": 64
+    },
+    "measure2a": {
+      "x": 244,
+      "y": 100,
+      "w": 54,
+      "h": 81,
+      "anchorX": 28,
+      "anchorY": 80
+    },
+    "measure2b": {
+      "x": 299,
+      "y": 100,
+      "w": 81,
+      "h": 81,
+      "anchorX": 30,
+      "anchorY": 80
+    },
+    "measure3a": {
+      "x": 315,
+      "y": 332,
+      "w": 55,
+      "h": 68,
+      "anchorX": 27,
+      "anchorY": 67
+    },
+    "measure3b": {
+      "x": 247,
+      "y": 403,
+      "w": 77,
+      "h": 67,
+      "anchorX": 26,
+      "anchorY": 66
+    },
+    "measure4a": {
+      "x": 196,
+      "y": 472,
+      "w": 67,
+      "h": 65,
+      "anchorX": 33,
+      "anchorY": 64
+    },
+    "measure4b": {
+      "x": 297,
+      "y": 539,
+      "w": 121,
+      "h": 60,
+      "anchorX": 44,
+      "anchorY": 59
     }
   }
 }
