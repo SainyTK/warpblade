@@ -1,3 +1,4 @@
+import { RANKS } from "../../constants/duel";
 import type { StageBest, StageRecordKey } from "../../types/records";
 import type { RunReport, StageResult } from "../../types/run";
 import { minutesSeconds, shortNumber } from "../../utils/runReport";
@@ -27,6 +28,7 @@ function stageFacts(report: RunReport, stage: StageResult, best: StageBest | nul
       record: beaten("highestLevel"),
     },
     { label: "Foes defeated", value: String(report.kills) },
+    { label: "Best rank", value: RANKS[report.bestRank] },
     {
       label: "Damage",
       value: shortNumber(stage.damage),
@@ -36,16 +38,9 @@ function stageFacts(report: RunReport, stage: StageResult, best: StageBest | nul
   ];
 }
 
-const waveFacts = (report: RunReport): Fact[] => [
-  { label: "Time", value: minutesSeconds(report.seconds) },
-  { label: "Waves cleared", value: String(report.cleared) },
-  { label: "Level", value: String(report.level) },
-  { label: "Foes defeated", value: String(report.kills) },
-];
-
-export function runFacts(report: RunReport, stage: StageResult | undefined, best: StageBest | null): HTMLElement {
+export function runFacts(report: RunReport, stage: StageResult, best: StageBest | null): HTMLElement {
   const box = el("dl", "run-facts");
-  const facts = stage ? stageFacts(report, stage, best) : waveFacts(report);
+  const facts = stageFacts(report, stage, best);
   box.append(
     ...facts.map(({ label, value, best: held, record }) => {
       const fact = el("div", "");

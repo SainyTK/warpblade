@@ -43,7 +43,7 @@ export function createStageView(canvas: HTMLCanvasElement): StageView {
       sprites.end();
       ground.setHush(screen.hush);
       renderer.setRenderTarget(picture);
-      renderer.setClearColor(0x000000, 1);
+      renderer.setClearColor(0x000000, 0);
       renderer.clear();
       camera.layers.enableAll();
       renderer.render(scene, camera);

@@ -488,6 +488,16 @@
   clip-path: var(--notch);
   animation: hint-in 260ms steps(5) both;
 }
+.hint-line:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--p) * 4);
+}
+.hint-glyph {
+  width: calc(var(--p) * 10);
+  height: calc(var(--p) * 10);
+  image-rendering: pixelated;
+}
 
 .hud-right {
   display: flex;
@@ -676,7 +686,7 @@
 .rank {
   position: absolute;
   right: calc(var(--art) * 3);
-  top: calc(var(--p) * 14);
+  top: calc(var(--p) * 30);
   display: grid;
   justify-items: end;
   gap: var(--p);
@@ -689,7 +699,7 @@
 .touch-play .rank {
   position: fixed;
   right: max(12px, env(safe-area-inset-right, 0px));
-  top: calc(env(safe-area-inset-top, 0px) + 44px);
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
 }
 .rank b {
   font-weight: 400;
@@ -736,7 +746,7 @@
 .hit-count {
   position: absolute;
   right: calc(var(--art) * 3);
-  top: calc(var(--p) * 32);
+  top: calc(var(--p) * 54);
   display: flex;
   align-items: baseline;
   gap: calc(var(--art) * 2);
@@ -751,7 +761,7 @@
 .touch-play .hit-count {
   position: fixed;
   right: max(12px, env(safe-area-inset-right, 0px));
-  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  top: calc(env(safe-area-inset-top, 0px) + 60px + var(--p) * 24);
 }
 .hit-count.show {
   opacity: 1;
@@ -760,7 +770,7 @@
 .kill-count {
   position: absolute;
   right: calc(var(--art) * 3);
-  top: calc(var(--p) * 60);
+  top: calc(var(--p) * 82);
   display: flex;
   align-items: baseline;
   gap: calc(var(--art) * 2);
@@ -775,7 +785,7 @@
 .touch-play .kill-count {
   position: fixed;
   right: max(12px, env(safe-area-inset-right, 0px));
-  top: calc(env(safe-area-inset-top, 0px) + 60px + var(--p) * 28);
+  top: calc(env(safe-area-inset-top, 0px) + 60px + var(--p) * 52);
 }
 .kill-count.show {
   opacity: 1;
