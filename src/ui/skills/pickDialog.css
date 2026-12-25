@@ -454,6 +454,35 @@ body:has(.level-up[open]) .hit-count {
   .level-up .pick-key {
     display: none;
   }
+  .level-up:has([data-count="4"]) .build-row[data-kind="element"] {
+    display: none;
+  }
+  .level-up-cards[data-count="4"] {
+    gap: 12px;
+  }
+  .level-up-cards[data-count="4"] .pick {
+    padding-bottom: 8px;
+  }
+  .level-up-cards[data-count="4"] .pick-head {
+    min-height: 24px;
+  }
+  .level-up-cards[data-count="4"] .pick-icon {
+    width: 54px;
+    height: 54px;
+    margin-top: 8px;
+  }
+  .level-up-cards[data-count="4"] .pick-icon img {
+    width: 48px;
+    height: 48px;
+  }
+  .level-up-cards[data-count="4"] .pick-body {
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .level-up-cards[data-count="4"] .pick-text,
+  .level-up-cards[data-count="4"] .pick-figure {
+    font-size: 13px;
+  }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
