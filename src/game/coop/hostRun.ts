@@ -83,6 +83,8 @@ export class HostRun implements CoopHooks {
   readonly seats: Seat[];
   private current: Seat;
   private readonly home: Seat;
+  /** whose hero is in play between turns: the host's own, or a guest's while their picture is drawn */
+  private resting: Seat;
   private readonly owners = new WeakMap<object, Seat>();
   private over = false;
   private pickTime = false;
@@ -100,6 +102,7 @@ export class HostRun implements CoopHooks {
     }));
     this.home = this.seats[0];
     this.current = this.home;
+    this.resting = this.home;
     // every seat plays its hero's own job, the host's included
     setCharacter(this.home.character);
     for (const seat of this.seats) if (seat !== this.home) seat.saved = freshSaved();
@@ -191,20 +194,20 @@ export class HostRun implements CoopHooks {
   }
 
   eachHero(run: () => void): void {
-    const from = this.current;
     for (const seat of this.seats) {
       this.enter(seat);
       run();
     }
-    this.enter(from);
+    this.enter(this.resting);
   }
 
   /** draw or read something as one player sees it, with their hero in play */
   as<T>(seat: Seat, look: () => T): T {
-    const from = this.current;
+    this.resting = seat;
     this.enter(seat);
     const seen = look();
-    this.enter(from);
+    this.resting = this.home;
+    this.enter(this.home);
     return seen;
   }
 
