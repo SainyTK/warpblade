@@ -19,9 +19,8 @@ export const LIFE = {
   line: 0.16,
   ring: 0.3,
   sparks: 0.32,
+  trail: 0.12,
 } as const;
-
-export const BOOK_STEPS = { edge: 0.16, mid: 0.36, light: 0.6, core: 0.84 } as const;
 
 export const SPARKS = { most: 400, lengthPerSpeed: 0.022, minLength: 1, spread: 50 } as const;
 
@@ -37,4 +36,8 @@ export const IMPACT = { ink: 0x0b0714, light: 0xfff6ea } as const;
 
 export const SPEED_LINES = { rays: 120, rate: 30, inner: 0.42 } as const;
 
-export const GHOST = { alpha: 0.62 } as const;
+export const GHOST = { alpha: 0.9, fill: 0.45 } as const;
+
+export const CROWD = { reach: 18, alpha: 0.6, erode: 0.14, width: 0.6, sparks: 0.4 } as const;
+
+export const TRAIL = { points: 48 } as const;

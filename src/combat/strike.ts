@@ -1,9 +1,11 @@
+import { SOURCE_OF_BLOW } from "../constants/damageSources";
 import { BREAKS, BROKEN, BURST, HERO_DAMAGE, RANK, STEEL } from "../constants/duel";
 import { dealDamage, isBehind } from "../game/damage";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { countHit } from "../game/hitCount";
 import { game, hero, progress, rng } from "../game/state";
 import { boxHit } from "../game/world";
+import { runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
 import type { BlowKind, HitSpec, Landed, MoveRun } from "../types/moves";
 import type { Box } from "../types/world";
@@ -58,6 +60,9 @@ function damageOf(e: Enemy, blow: Blow, crit: boolean, behind: boolean): number 
   if (isBroken(e)) {
     damage *= BROKEN.taken;
   }
+  if (blow.kind === "heavy") {
+    damage *= runRates().heavy;
+  }
   if (e.air) {
     damage *= HERO_DAMAGE.air;
   }
@@ -88,12 +93,7 @@ export function landBlow(e: Enemy, blow: Blow, first: boolean): Landed {
   const damage = damageOf(e, blow, crit, behind);
   const before = e.hp;
   const result = dealDamage(e, damage, {
-    source:
-      kind === "light" || kind === "heavy" || kind === "evade"
-        ? "attacks"
-        : kind === "burst"
-          ? "ultimate"
-          : "abilities",
+    source: SOURCE_OF_BLOW[kind],
     fromX: blow.fromX,
     kx: held ? 0 : knockOf(e, blow),
     launch: held ? undefined : spec.launch,

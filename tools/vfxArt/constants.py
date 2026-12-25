@@ -15,6 +15,8 @@ ROWS = 2
 FRAME_MOST = 192
 DARK = 10
 ATLAS_WIDTH = 2048
+STEPS = {"edge": 0.16, "mid": 0.36, "light": 0.6, "core": 0.84}
+WHITE_MOST = 0.3
 
 CENTER: Pivot = "center"
 FLOOR: Pivot = "floor"
@@ -110,11 +112,11 @@ SHEET_LIST: tuple[Sheet, ...] = (
         Book(
             "burstHeavy",
             CENTER,
-            "one huge heavy explosion burst",
-            "a big bright round flash",
-            "a big round blast with thick radial spikes and a hollow centre",
-            "a broken ring and thick fragments flying out",
-            "a few fading fragments",
+            "one huge heavy impact burst with an open dark centre in every frame; pure white only on the tips and inner edges of the spikes, the rest light and mid grey",
+            "a small hot four-point star with long thin spikes, no ball, no disc",
+            "a wide ring of thick sharp radial spikes around a large empty black centre",
+            "the ring broken into thick sharp fragments flying outward",
+            "a few small fading fragments far out",
         ),
         Book(
             "shards",
