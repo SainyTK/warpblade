@@ -1,0 +1,94 @@
+{
+  "sheets": {
+    "sheet1": [
+      [
+        "sa_glint",
+        "the hilt of a sheathed katana with a bright glint of light on the guard"
+      ],
+      [
+        "sa_reach",
+        "a long crescent line cut slicing across the whole tile"
+      ],
+      [
+        "sa_scabbard",
+        "a black lacquer scabbard swung like a club, striking"
+      ],
+      [
+        "sa_sheathe",
+        "a katana sliding home into its scabbard with a sharp flash at the guard"
+      ],
+      [
+        "sa_step",
+        "a flowing figure gliding forward like water, a ribbon of water behind"
+      ],
+      [
+        "sa_ring",
+        "a full ring of pale moonlight cut around a katana"
+      ],
+      [
+        "sa_pb_bloom",
+        "an open wound mark spreading like roots of cherry blossom"
+      ],
+      [
+        "sa_pb_draw",
+        "a pale pink katana cut opening three blossom-shaped wounds"
+      ],
+      [
+        "sa_pb_tap",
+        "a swirl of pink wind gathering petals inward"
+      ],
+      [
+        "sa_pb_storm",
+        "a whirling storm of cherry blossom petals"
+      ],
+      [
+        "sa_pb_step",
+        "a figure stepping through a cloud of scattered petals"
+      ],
+      [
+        "sa_pb_secret",
+        "a single cherry blossom frozen in still air, a thousand petals hanging around it"
+      ],
+      [
+        "sa_rn_chain",
+        "three lightning bolts chained from foe to foe"
+      ],
+      [
+        "sa_rn_flash",
+        "a long flash of lightning-blue katana cut"
+      ],
+      [
+        "sa_rn_thunder",
+        "a bolt of lightning striking down from a storm cloud"
+      ],
+      [
+        "sa_rn_tap",
+        "a katana edge crackling with blue static sparks"
+      ],
+      [
+        "sa_rn_stance",
+        "a katana held low in a draw stance, a storm front of clouds behind"
+      ],
+      [
+        "sa_rn_secret",
+        "a ring of thunder drums with lightning bursting from them"
+      ],
+      [
+        "sa_asc_spring",
+        "an endless cherry tree in full bloom, radiant pink light"
+      ],
+      [
+        "sa_asc_fall",
+        "a burst of falling cherry blossoms around a blazing katana"
+      ],
+      [
+        "sa_asc_eye",
+        "the calm eye of a lightning storm, a katana in the bright centre"
+      ],
+      [
+        "sa_asc_gather",
+        "a towering storm cloud gathering, lightning bolts raining down all around"
+      ]
+    ]
+  }
+}
