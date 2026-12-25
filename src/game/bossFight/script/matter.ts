@@ -48,7 +48,7 @@ const spike = (s: Standing, look: StrikeLook): void => {
   const lean = (grain(s.seed, 2) - 0.5) * (tall ? TALL_SPIKE.lean : 5);
   drawSpike(s.x, s.h, lean, look, tall ? TALL_SPIKE.half : undefined);
 };
-const pillar = (s: Standing, look: StrikeLook): void => drawPillar(s.x, s.share, s.t, look);
+const pillar = (s: Standing, look: StrikeLook): void => drawPillar(s.x, s.rising ? 1 : s.share, s.t, look);
 
 export const MATTER: Readonly<Record<StrikeMatter, Matter>> = {
   root: {
