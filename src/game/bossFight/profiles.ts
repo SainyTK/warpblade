@@ -10,18 +10,21 @@ const buildTable = (): ProfileTable => ({
   oakheart: {
     epithet: "Old Root of the Sunlit Ruins",
     power: 1.2,
+    hp: 1.3,
     light: 0xffc861,
     adds: ["thornback", "moth"],
   },
   boghulk: {
     epithet: "The Drowned Brute",
     power: 1.2,
+    hp: 1.15,
     light: 0x7fd0ff,
     adds: ["mire", "mire"],
   },
   cindersmith: {
     epithet: "Master of the Black Forge",
     power: 1.15,
+    hp: 0.9,
     light: 0xff8a2a,
     adds: [],
     combo: { states: ["charge"], chance: 0.55, cast: ingotVolley },
@@ -47,6 +50,7 @@ const buildTable = (): ProfileTable => ({
   shepherd: {
     epithet: "Keeper of the Gloam Flock",
     power: 1.15,
+    hp: 0.8,
     light: 0xc8d4ff,
     adds: [],
   },
@@ -59,6 +63,7 @@ const buildTable = (): ProfileTable => ({
   sporeheart: {
     epithet: "The Rot Below the Roots",
     power: 1.15,
+    hp: 0.6,
     light: 0x9fe05a,
     adds: [],
   },
@@ -72,6 +77,7 @@ const buildTable = (): ProfileTable => ({
   sovereign: {
     epithet: "Crown of the Abyss",
     power: 1.1,
+    hp: 1.4,
     light: 0xd060ff,
     adds: ["eye", "eye"],
   },

@@ -6,8 +6,6 @@ export const SCRIPT = {
   column: 12,
   edge: 3,
   shortest: 10,
-  standHeight: 26,
-  rest: 0.9,
 } as const;
 
 export const STRIKE_HEIGHT = { low: 13, tall: 64, high: 38, highTop: 78 } as const;
@@ -18,7 +16,6 @@ export const OPENING = {
   fall: 260,
   flyerFloor: 20,
   sparks: 18,
-  pop: 0.08,
 } as const;
 
 export const STRIKE_LOOK = {

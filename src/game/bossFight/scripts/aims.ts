@@ -1,4 +1,3 @@
-import { GROUND } from "../../../constants/stage";
 import type { StrikeShape, StrikeZone } from "../../../types/bossFight";
 import type { Enemy } from "../../../types/enemy";
 import { clampStageX } from "../../adventure";
@@ -13,8 +12,6 @@ const side = (x: number, dir: number, { near, far, ...zone }: Reach): StrikeZone
 });
 
 export const ahead = (e: Enemy, reach: Reach): StrikeZone[] => [side(e.x, e.face, reach)];
-
-export const behind = (e: Enemy, reach: Reach): StrikeZone[] => [side(e.x, -e.face, reach)];
 
 export const bothSides = (x: number, reach: Reach): StrikeZone[] => [side(x, -1, reach), side(x, 1, reach)];
 
@@ -55,5 +52,3 @@ export function march(x: number, dir: number, o: { count: number; width: number;
     delay: i * o.beat,
   }));
 }
-
-export const heroOnFloor = (): boolean => hero.y >= GROUND - 1;

@@ -110,8 +110,9 @@ export function openBossFight(profile: BossProfile | null, kind: FightKind, fina
   return true;
 }
 
-export function bossArrived(boss: Enemy, name: string, hp: number): void {
+export function bossArrived(boss: Enemy, name: string, usualHp: number): void {
   if (!fight) return;
+  const hp = Math.round(usualHp * (fight.profile.hp ?? 1));
   boss.max = hp;
   boss.hp = hp;
   boss.power *= fight.profile.power * BIG_FOE_POWER;

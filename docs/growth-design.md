@@ -275,7 +275,7 @@ Late builds compound far less, since a stage now holds at most 6 skills of 3 ran
   Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 14, x5.8 at 17, x0.97 at 24.4 and x0.36 at 30: crowd clearing jumps around level 15 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
-- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 340, boss 100) x the stage's HP multiplier.
+- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 340, boss 115) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
 - Damage = `1 + 0.05 x (level - 1)` (x2.45 at 30) x the stage's damage multiplier; bosses and mini bosses x0.85 of that (`BIG_FOE_POWER`) and their own profile power.
@@ -317,6 +317,7 @@ Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), sin
 - The finish (`bodyBreak.ts`): the world slows for 0.85 s while light runs through the seams of the body, then the body comes apart in its own pixels.
   A stage boss's fall also clears the other foes, and no cards open and no new foes come until it is over.
 - Big foes never hurt by touch and are never launched.
+- A big foe may carry its own share of that HP (`BossProfile.hp`): Bramble Tusk 1.6, Abyss Sovereign 1.4, Oakheart 1.3, Bog Hulk 1.15, Cinder Smith 0.9, Gloam Shepherd 0.8, Sporeheart 0.6, the rest 1.
 - `BIG_FOE_POWER` (0.85) scales every blow of a mini boss or boss on top of the stage's damage, so three to four blows fell a hero.
 - A stagger bar under the HP bar fills with damage taken: 8% of max HP the first time, x1.4 more each break; it drains after 2 s without a hit. When full, the boss is stunned for 2.6 s.
 - Crowd control shortens on repeat: each new stun, freeze, hold or pin lasts x0.6 per earlier one, and one is forgotten every 8 s (`CONTROL_RESIST`). Stagger breaks count.

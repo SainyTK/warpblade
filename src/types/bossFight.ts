@@ -63,6 +63,8 @@ export interface BossScript {
 export interface BossProfile {
   epithet: string;
   power: number;
+  /** its share of a big foe's usual HP: more for one that is easy to stay beside, less for one that keeps heroes off */
+  hp?: number;
   light: Color;
   adds: readonly EnemyType[];
   combo?: BossCombo;

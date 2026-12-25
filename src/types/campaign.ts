@@ -66,6 +66,7 @@ export interface MiniBossDef {
   base: EnemyType;
   light: Color;
   power: number;
+  hp?: number;
   /** moves cast beside its own; left out by a mini boss that fights by a script */
   moves?: readonly [MiniMove, ...MiniMove[]];
   adds: readonly EnemyType[];

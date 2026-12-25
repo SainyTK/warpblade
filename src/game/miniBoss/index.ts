@@ -20,6 +20,7 @@ export function miniProfile(def: MiniBossDef): BossProfile {
   return {
     epithet: def.epithet,
     power: def.power,
+    hp: def.hp,
     light: def.light,
     adds: def.adds,
     drivesPhase: true,

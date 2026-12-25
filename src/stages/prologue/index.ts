@@ -25,6 +25,7 @@ export const prologue: StageDef = {
     base: "brambletusk",
     light: 0xff7a5a,
     power: 1,
+    hp: 1.6,
     moves: ["thorns"],
     adds: ["thornback", "moth"],
   },
