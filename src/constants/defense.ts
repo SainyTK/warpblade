@@ -137,13 +137,13 @@ export const HUNT = { keep: 1.25, provokedRange: 340, provokedSeconds: 4 } as co
 export const MARCH = { from: 34, ease: 20, closing: 85, speed: 165, fullAt: 180, slowest: 18, most: 8 } as const;
 
 export const CRYSTAL = {
-  hp: 233,
+  hp: 280,
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.15,
   strikeMost: 4,
   siegeReach: 60,
   shotReach: 90,
-  siegeFoes: 5,
+  blowsPerSecond: 3,
   strikeSoundGap: 0.18,
   recoil: 2,
   strikeFlecks: 6,

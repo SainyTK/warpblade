@@ -27,7 +27,7 @@ export const SHARED_ACTION_TEXT: Record<InputAction, string> = {
   left: "Walk left. Tap twice and hold to run",
   right: "Walk right. Tap twice and hold to run",
   up: "Jump. Press again in the air to jump again",
-  down: "Hold and jump to drop through a ledge",
+  down: "Hold and jump to drop through a ledge. Beside the full Warp crystal, release a Crystal Surge",
   attack: "Attack",
   warp: `Warp strike: throw your sword at the nearest foe ahead, warp to it and strike as you land (${COST.warp} MP)`,
   guard: "Guard: hold to block blows from the front. Press just as a blow lands to parry",

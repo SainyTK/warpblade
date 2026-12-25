@@ -20,6 +20,7 @@ export interface Crystal {
   flash: number;
   lastHitAt: number;
   struckBy: WeakMap<Enemy, number>;
+  blowTimes: number[];
   glance: number;
   glanceSide: number;
   struckSide: number;
@@ -103,6 +104,7 @@ function freshCrystal(x: number): Crystal {
     flash: 0,
     lastHitAt: Number.NEGATIVE_INFINITY,
     struckBy: new WeakMap(),
+    blowTimes: [],
     glance: 0,
     glanceSide: 1,
     struckSide: 1,

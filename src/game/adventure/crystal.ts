@@ -19,7 +19,6 @@ const CENTER_Y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
 const CRACK_PITCH = 1.7;
 const MEND_MOTES = 14;
 const besiegers = new WeakSet<Enemy>();
-let harming = new Set<Enemy>();
 
 function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
   const saved = { ...hero };
@@ -117,11 +116,13 @@ export function strikeCrystal(amount: number): boolean {
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
   const side = Math.sign(foe.x - crystal.x) || 1;
-  if (!harming.has(foe)) {
+  crystal.blowTimes = crystal.blowTimes.filter((at) => game.t - at < 1);
+  if (crystal.blowTimes.length >= CRYSTAL.blowsPerSecond) {
     crystal.glance = CRYSTAL_WARD.seconds;
     crystal.glanceSide = side;
     return true;
   }
+  crystal.blowTimes.push(game.t);
   damageCrystal(Math.min(CRYSTAL.strikeMost, amount * CRYSTAL.strikeShare), side);
   return true;
 }
@@ -136,9 +137,7 @@ export function updateSiege(dt: number): void {
   crystal.flash = Math.max(0, crystal.flash - dt);
   crystal.glance = Math.max(0, crystal.glance - dt);
   if (run.end) return;
-  const pressers = game.enemies.filter((e) => pressing(e, crystal.x));
-  for (const e of pressers)
-    if (kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
+  for (const e of game.enemies)
+    if (pressing(e, crystal.x) && kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
-  harming = new Set(pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.siegeFoes));
 }
