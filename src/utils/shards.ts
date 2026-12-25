@@ -5,6 +5,6 @@ export function withShards(bonus: Partial<Stats>, hearts: number, manas: number)
   return {
     ...bonus,
     hp: (bonus.hp ?? 0) + hearts * SHARD_GAIN.heart,
-    mp: (bonus.mp ?? 0) + manas * SHARD_GAIN.mana,
+    energy: (bonus.energy ?? 0) + manas * SHARD_GAIN.mana,
   };
 }

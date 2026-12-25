@@ -1,22 +1,13 @@
-import { MAX_LEVEL, SKILL_SLOT_LEVELS, STAGE_PICKS } from "../constants/growth";
-import { levelAtShare } from "./defenseClock";
+import { MAX_LEVEL, PICK_SCHEDULE } from "../constants/growth";
+import type { PickKind } from "../types/build";
 
-export const skillSlots = (level: number): number => SKILL_SLOT_LEVELS.filter((at) => level >= at).length;
-
-/** the hero levels that give a pick in a stage: where the band stands in the middle of even steps of the clock */
-export const PICK_LEVELS: readonly number[] = Array.from({ length: STAGE_PICKS }, (_, i) =>
-  Math.round(levelAtShare((i + 0.5) / STAGE_PICKS)),
-);
-
-/** a level gives a pick on the stage schedule, or every level in the wave arena */
-function picksAtLevel(level: number, arena: boolean): number {
-  if (level < 2 || level > MAX_LEVEL) return 0;
-  if (arena) return 1;
-  return PICK_LEVELS.includes(level) ? 1 : 0;
-}
-
-export function picksBetween(from: number, to: number, arena = false): number {
-  let picks = 0;
-  for (let level = from + 1; level <= to; level++) picks += picksAtLevel(level, arena);
+export function picksBetween(from: number, to: number): PickKind[] {
+  const picks: PickKind[] = [];
+  for (let level = from + 1; level <= Math.min(to, MAX_LEVEL); level++) {
+    const kind = PICK_SCHEDULE[level];
+    if (kind) {
+      picks.push(kind);
+    }
+  }
   return picks;
 }

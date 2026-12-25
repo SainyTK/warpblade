@@ -1,16 +1,12 @@
-import type { FusionId } from "../constants/resonance";
 import type { Goal } from "./achievement";
 import type { PickToolKey } from "./build";
-import type { ArtId, StageId } from "./campaign";
-import type { HeroJob } from "./job";
+import type { StageId } from "./campaign";
 
 export type UnlockReward =
   | { kind: "stage"; stage: StageId }
   | { kind: "hyper"; stage: StageId }
-  | { kind: "art"; art: ArtId }
   | { kind: "pickTool"; tool: PickToolKey; amount: number }
   | { kind: "hero"; hero: string }
-  | { kind: "skill"; hero: string; skill: string }
   | { kind: "item"; item: string };
 
 export interface UnlockDef {
@@ -30,8 +26,7 @@ export interface GoalStep {
   gained: number;
 }
 
-export type Discovery =
-  | { type: "fusion"; id: FusionId }
-  | { type: "recipe"; skill: string }
-  | ({ type: "job" } & HeroJob)
-  | { type: "unlock"; unlock: UnlockDef; forSale: boolean };
+export interface Discovery {
+  unlock: UnlockDef;
+  forSale: boolean;
+}

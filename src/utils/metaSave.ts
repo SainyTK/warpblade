@@ -11,7 +11,9 @@ const emptyMeta = (): MetaSave => ({
   achievements: [],
   tracked: emptyTracked(),
   unlocks: [],
-  recipes: [],
+  seen: [],
+  mastery: {},
+  startForms: {},
 });
 
 const knownIds = (raw: unknown, known: readonly string[]): string[] =>
@@ -20,8 +22,31 @@ const knownIds = (raw: unknown, known: readonly string[]): string[] =>
 export interface KnownIds {
   achievements: readonly string[];
   unlocks: readonly string[];
-  recipes: readonly string[];
+  seen: readonly string[];
+  masteryKeys: readonly string[];
   heroUnlockId: (hero: string) => string;
+}
+
+function knownPoints(raw: unknown, keys: readonly string[]): Record<string, number> {
+  const saved = isRecord(raw) ? raw : {};
+  const kept: Record<string, number> = {};
+  for (const key of keys) {
+    if (count(saved[key])) {
+      kept[key] = count(saved[key]);
+    }
+  }
+  return kept;
+}
+
+function startForms(raw: unknown, mastery: readonly string[]): Record<string, string> {
+  const saved = isRecord(raw) ? raw : {};
+  const kept: Record<string, string> = {};
+  for (const [hero, form] of Object.entries(saved)) {
+    if (typeof form === "string" && mastery.includes(`${hero}/${form}`)) {
+      kept[hero] = form;
+    }
+  }
+  return kept;
 }
 
 function ownedLevels(raw: unknown, items: readonly ArmoryItem[]): Record<string, number> {
@@ -52,6 +77,8 @@ export function parseMeta(raw: unknown, items: readonly ArmoryItem[], known: Kno
     achievements: knownIds(raw.achievements, known.achievements),
     tracked: parseTracked(raw.tracked),
     unlocks: unlockIds(raw, known),
-    recipes: knownIds(raw.recipes, known.recipes),
+    seen: knownIds(raw.seen, known.seen),
+    mastery: knownPoints(raw.mastery, known.masteryKeys),
+    startForms: startForms(raw.startForms, known.masteryKeys),
   };
 }

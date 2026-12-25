@@ -1,4 +1,3 @@
-import { HERO_SOURCES } from "../constants/damageSources";
 import { ENEMIES } from "../constants/enemies";
 import type { BestStat, CountStat, Feat, HeroStat, RunTally, TrackedStats } from "../types/achievement";
 import type { StageId } from "../types/campaign";
@@ -12,24 +11,18 @@ const COUNT_STATS: readonly CountStat[] = [
   "miniKills",
   "bossKills",
   "perfects",
-  "evolutions",
-  "ultimates",
+  "counters",
+  "executions",
+  "breaks",
+  "classes",
+  "ascensions",
   "coinsBanked",
   "chests",
-  "flowFulls",
   "falls",
   "reels",
   "smithSpent",
 ];
-const BEST_STATS: readonly BestStat[] = [
-  "wave",
-  "level",
-  "combo",
-  "skillLevel",
-  "chestUpgrades",
-  "runPerfects",
-  "runSkillKills",
-];
+const BEST_STATS: readonly BestStat[] = ["wave", "level", "combo", "rank", "runPerfects", "runExecutions"];
 
 function counts<K extends string>(keys: readonly K[], raw: unknown): Record<K, number> {
   const saved = isRecord(raw) ? raw : {};
@@ -37,7 +30,7 @@ function counts<K extends string>(keys: readonly K[], raw: unknown): Record<K, n
 }
 
 export const emptyTracked = (): TrackedStats => parseTracked(null);
-export const emptyRun = (): RunTally => ({ perfects: 0, skillKills: 0 });
+export const emptyRun = (): RunTally => ({ perfects: 0, executions: 0, rank: 0 });
 
 /** the whole, positive numbers of a saved record, by key */
 function wholeNumbers(raw: unknown): Record<string, number> {
@@ -100,10 +93,6 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
         c.bossKills++;
         add(heroStatKey(feat.hero, "bosses"));
       }
-      if (feat.source && !HERO_SOURCES.has(feat.source)) {
-        run.skillKills++;
-        best.runSkillKills = raise(best.runSkillKills, run.skillKills);
-      }
       break;
     case "levelReached":
       best.level = raise(best.level, feat.level);
@@ -133,10 +122,31 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
     case "comboHit":
       best.combo = raise(best.combo, feat.moves);
       break;
-    case "perfect":
+    case "perfectDodge":
       c.perfects++;
       run.perfects++;
       best.runPerfects = raise(best.runPerfects, run.perfects);
+      break;
+    case "counter":
+      c.counters++;
+      break;
+    case "execute":
+      c.executions++;
+      run.executions++;
+      best.runExecutions = raise(best.runExecutions, run.executions);
+      break;
+    case "broke":
+      c.breaks++;
+      break;
+    case "rankReached":
+      run.rank = raise(run.rank, feat.rank);
+      best.rank = raise(best.rank, feat.rank);
+      break;
+    case "classTaken":
+      c.classes++;
+      break;
+    case "ascended":
+      c.ascensions++;
       break;
     case "reel":
       c.reels++;
@@ -144,25 +154,11 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
     case "smithSpent":
       c.smithSpent++;
       break;
-    case "ultimateLearned":
-      c.ultimates++;
-      break;
     case "banked":
       c.coinsBanked += Math.max(0, feat.coins);
       break;
-    case "skillLevel":
-      best.skillLevel = raise(best.skillLevel, feat.level);
-      break;
-    case "evolved":
-      c.evolutions++;
-      add(heroStatKey(feat.hero, "evolutions"));
-      break;
     case "chestOpened":
       c.chests++;
-      best.chestUpgrades = raise(best.chestUpgrades, feat.upgrades);
-      break;
-    case "flowFull":
-      c.flowFulls++;
       break;
     case "heroCount":
       add(feat.stat, Math.max(0, feat.add));
