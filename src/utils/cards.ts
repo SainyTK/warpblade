@@ -52,7 +52,7 @@ function skillCards(c: CharacterDef, v: CardView, ranks: Ranks): Weighted[] {
         weight: CARD_WEIGHT.skillLevel * pull,
       });
     } else if (!full && !(s.kind === "ultimate" && ultimate) && isAvailable(s.id)) {
-      out.push({ card: { type: "skill", id: s.id, level: 1 }, weight: CARD_WEIGHT.newSkill * pull });
+      out.push({ card: { type: "skill", id: s.id, level: nextRankLevel(level) }, weight: CARD_WEIGHT.newSkill * pull });
     }
   }
   return out;
