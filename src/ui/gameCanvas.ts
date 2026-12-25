@@ -20,11 +20,7 @@ gameCanvas.height = FH;
 const view = createStageView(gameCanvas);
 
 const base = new Uint8ClampedArray(FN * 4);
-const full = new Uint8ClampedArray(FN * 4);
 const overlay = new Uint8ClampedArray(FN * 4);
-const base32 = new Uint32Array(base.buffer);
-const full32 = new Uint32Array(full.buffer);
-const overlay32 = new Uint32Array(overlay.buffer);
 const NO_SPRITES: readonly SpriteView[] = [];
 const NO_CUES: readonly VfxCue[] = [];
 
@@ -43,12 +39,6 @@ function playedSince(): number {
   const dt = clamp(game.clock - paintedAt, 0, MAX_FRAME * 2);
   paintedAt = game.clock;
   return dt;
-}
-
-function splitOverlay(): void {
-  for (let i = 0; i < FN; i++) {
-    overlay32[i] = full32[i] === base32[i] ? 0 : full32[i];
-  }
 }
 
 /** every sprite of every hero in play; a hero's three classes load as soon as it is seen */
@@ -70,9 +60,8 @@ function showStill(): void {
 
 /** draw the scene as it stands now */
 export function paintScene(cameraX: number): void {
-  renderScene(full, cameraX, base);
+  renderScene(base, cameraX, overlay);
   followScene();
-  splitOverlay();
   const [shakeX, shakeY] = shakeOffset();
   view.draw({
     base,

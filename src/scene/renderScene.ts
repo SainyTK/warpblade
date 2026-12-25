@@ -1,5 +1,5 @@
 import { SKY_FLASH, SKY_FLASH_LIGHT } from "../constants/effectLook";
-import { clearLight, composite, setCameraX, setShake, setViewX } from "../engine/frame";
+import { clearLight, composite, compositeSplit, holdBase, setCameraX, setShake, setViewX } from "../engine/frame";
 import { type CrystalView, crystalView, drawStageHazardBack, drawStageHazardFront } from "../game/adventure";
 import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/chests";
@@ -39,7 +39,11 @@ function flashNow(): number {
   return Math.min(FLASH_STRENGTH, bolt + sceneFlash() * FLASH_STRENGTH);
 }
 
-export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8ClampedArray): void {
+/**
+ * Draw the scene into `out`. Given an `overlay`, `out` gets only what lies under the heroes (everything up to the crystal
+ * ward) and `overlay` what is drawn after it, transparent elsewhere, so the stage view can put sprites between them.
+ */
+export function renderScene(out: Uint8ClampedArray, stageX: number, overlay?: Uint8ClampedArray): void {
   const s = game.shake > 0 && settings.shake ? game.shake / SHAKE_FULL : 0;
   setShake(Math.round(fxRng.range(-game.amp, game.amp) * s), Math.round(fxRng.range(-game.amp, game.amp) * s));
   if (game.shake <= 0) game.amp = 0;
@@ -81,7 +85,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8
   lights.draw();
   endHeroLayer();
   if (crystal) drawCrystalWard(crystal, game.t);
-  if (base) composite(base, flashNow());
+  if (overlay) holdBase();
   drawPickups();
   drawCoins();
   drawXpOrbs();
@@ -102,5 +106,6 @@ export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8
   room?.drawOverlay();
   setCameraX(0);
   if (!arena) drawDefenseMarks(cameraX);
-  composite(out, flashNow());
+  if (overlay) compositeSplit(out, overlay, flashNow());
+  else composite(out, flashNow());
 }
