@@ -36,5 +36,3 @@ export const BIG_FOE_POWER = 0.85;
 export const HYPER = { foePace: 1.25, coins: 2 } as const;
 
 export const LADDER_PICK = [4, 2, 1] as const;
-
-export const STAGE_TIER = { hp: 0.045, damage: 0.045, pace: 0.02, crowd: 0.04 } as const;

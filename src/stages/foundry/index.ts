@@ -28,7 +28,7 @@ export const foundry: StageDef = {
     moves: ["pillars"],
     adds: ["slagling", "emberbat"],
   },
-  twist: { name: "Hot Forge", text: "Foes hit harder and break sooner.", foeHp: 0.8, foeDamage: 1.1 },
+  twist: { name: "Hot Forge", text: "Foes hit harder and break sooner.", foeHp: 0.8, foeDamage: 1.2 },
   weakTo: "mirespit",
   areas: [catwalks, furnaceHalls, smithy],
   hazard: foundryVents,
