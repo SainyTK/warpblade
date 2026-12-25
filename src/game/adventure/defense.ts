@@ -123,7 +123,7 @@ export function beginAdventure(stageId: StageId, hyper: boolean): void {
     random,
     stage,
     hyper,
-    mods: stageMods(stage, hyper, runRates()),
+    mods: stageMods(stage, hyper, runRates(), Object.keys(STAGES).indexOf(stageId)),
     field,
     elapsed: 0,
     end: null,

@@ -8,6 +8,7 @@ import {
   HYPER,
   PACK_ELITE,
   ROLE_HITS,
+  STAGE_TIER,
   TIME_TO_KILL,
 } from "../constants/stageArc";
 import { STAGE_WAVES } from "../constants/waves";
@@ -30,15 +31,16 @@ export function stageMods(
   stage: StageDef,
   hyper: boolean,
   armory: Pick<ArmoryRates, "foeHp" | "foeDamage"> = { foeHp: 1, foeDamage: 1 },
+  tier = 0,
 ): StageMods {
   const twist = stage.twist;
   return {
-    hp: (twist.foeHp ?? 1) * armory.foeHp,
-    damage: (twist.foeDamage ?? 1) * armory.foeDamage,
-    pace: (twist.foePace ?? 1) * (hyper ? HYPER.foePace : 1),
+    hp: (twist.foeHp ?? 1) * armory.foeHp * (1 + STAGE_TIER.hp * tier),
+    damage: (twist.foeDamage ?? 1) * armory.foeDamage * (1 + STAGE_TIER.damage * tier),
+    pace: (twist.foePace ?? 1) * (hyper ? HYPER.foePace : 1) * (1 + STAGE_TIER.pace * tier),
     coins: FOE_BAND.goldShare * (twist.coins ?? 1) * (hyper ? HYPER.coins : 1),
     heartChance: twist.heartChance ?? 1,
-    crowd: twist.crowd ?? 1,
+    crowd: (twist.crowd ?? 1) * (1 + STAGE_TIER.crowd * tier),
     eliteEvery: Math.round((twist.eliteEvery ?? ELITE_EVERY) * PACK_ELITE.spacing),
   };
 }
