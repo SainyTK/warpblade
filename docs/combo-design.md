@@ -73,7 +73,7 @@ The bench counts attacks begun within 80 px of the hero: 25 to 45 a minute befor
 ## The crystal
 
 The crystal takes little from foes while its hero stands near: 5% of a blow, at most 1.5 blows a second (`CRYSTAL.guarded`).
-While the hero is more than 300 px away it takes 20%, at most 3 a second (`CRYSTAL.heroAway`).
+While the hero is more than 380 px away, beyond where a boss fight is fought, it takes 20%, at most 3 a second (`CRYSTAL.heroAway`).
 While the hero is down it takes 60%, at most 8 a second, and every besieger may attack (`CRYSTAL.heroDown`, `FORMATION.turnsAtCrystalAlone`).
 A fall keeps the hero down for 6 s, growing by 1.35 with each fall up to 16 s (`REVIVE`).
 So a player who keeps falling loses the stage, and a player who fights well near the crystal keeps it.
@@ -85,6 +85,9 @@ A hero's attack grows by 1.085 a level, rank multiplies damage by up to 1.6, and
 `EXPECTED_HERO_DAMAGE` follows that: 1 at level 1, 1.93 at 5, 3.13 at 10, 5.06 at 15, 8.14 at 20, 13 at 25 and 20.8 at 30.
 A foe's HP is its role's hits times `FOE_HIT` (9) times that at the level it spawns, so a fighter takes about a string and an ender all run.
 Foe blows deal 2.5 times their old values (`FOE_BAND.damage`), growing 3.4% a level against the hero's 2.2% HP a level.
+No single blow takes more than 30% of the hero's HP (`HEAVIEST_BLOW`), so a few answered tells decide a fall and no one hit does.
+Each stage along the order adds 4.5% foe HP and damage, 2% pace and 4% crowd (`STAGE_TIER`), so the Abyss Citadel's foes are 40% tougher than the Sunlit Ruins' before its twist.
+The twists set the rest: the Kind Sun softens blows to 0.8, the Torn Veil adds a few elites with less HP, the Hot Forge hits 1.1 times as hard with 0.8 HP, the Rot Bloom drops fewer hearts, the Gilded Pages bring four times the elites, and the Black Sun runs 1.45 times as fast and hits 1.15 times as hard.
 A mini boss is built for a 35 to 50 s fight and a boss for 50 to 80 s (`TIME_TO_KILL`, `FIGHT_PACE`).
 The thinker measured 35 to 49 s for mini bosses and 56 s for bosses.
 
@@ -113,30 +116,47 @@ The bots:
 - `thinker` reacts in 0.17 s, answers every tell, crushes steel and executes. Target: 75 to 90% clears with 0 to 3 falls.
 - Both players go back to the crystal when it is struck, and learn each foe's timing from the blows that land.
 
-The final table, Kael, first stage and the last stage, three seeds each:
+The final tables come from the merged branch, each class played by its own bot.
 
-| Bot | Class | Stage | Clear | Lost before 2:30 | Falls | Kills | Crystal left |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| mash | base | Sunlit Ruins | 0% | 100% (1:14) | 3.7 | 97 | 0 |
-| mash | Rift Dancer | Sunlit Ruins | 0% | 100% (1:14) | 3.7 | 99 | 0 |
-| mash | Prism Knight | Sunlit Ruins | 0% | 100% (1:31) | 4.0 | 131 | 0 |
-| mash | base | Abyss Citadel | 0% | 100% (1:28) | 3.7 | 176 | 0 |
-| mash | Rift Dancer | Abyss Citadel | 0% | 100% (1:21) | 3.0 | 155 | 0 |
-| mash | Prism Knight | Abyss Citadel | 0% | 100% (1:38) | 3.3 | 192 | 0 |
-| casual | base | Sunlit Ruins | 100% | 0% | 2.0 | 862 | 0.71 |
-| casual | Rift Dancer | Sunlit Ruins | 67% | 0% | 2.0 | 921 | 0.63 |
-| casual | Prism Knight | Sunlit Ruins | 100% | 0% | 1.3 | 798 | 0.74 |
-| casual | base | Abyss Citadel | 0% | 0% | 4.0 | 855 | 0 |
-| casual | Rift Dancer | Abyss Citadel | 67% | 0% | 3.3 | 940 | 0.06 |
-| casual | Prism Knight | Abyss Citadel | 33% | 0% | 3.0 | 549 | 0.12 |
-| thinker | base | Sunlit Ruins | 67% | 0% | 3.0 | 886 | 0.35 |
-| thinker | Rift Dancer | Sunlit Ruins | 100% | 0% | 2.0 | 916 | 0.79 |
-| thinker | Prism Knight | Sunlit Ruins | 100% | 0% | 1.3 | 756 | 0.78 |
-| thinker | base | Abyss Citadel | 0% | 0% | 3.3 | 863 | 0 |
-| thinker | Rift Dancer | Abyss Citadel | 67% | 0% | 3.0 | 905 | 0.28 |
-| thinker | Prism Knight | Abyss Citadel | 33% | 0% | 2.7 | 650 | 0.24 |
+The first stage, Sunlit Ruins, every advanced class, three seeds:
 
-Mash, idle and flee meet their targets everywhere.
-The thinker clears 89% of the first stage with 1.3 to 3 falls, inside its target, and the last stage stays beatable with an advanced class.
-The casual bot clears as often as the thinker, so its 35 to 55% target is not met: its answers and the thinker's land about as often, and the next step is a bot whose answers are measurably better than a casual player's, before the stage is made harder for everyone.
-A base class that never advances may lose the last stage; no real run stays in it.
+| Class | Clear | Falls | Kills | Crystal left | Mash lost at |
+| --- | --- | --- | --- | --- | --- |
+| Kael, Rift Dancer | 100% | 2.0 | 890 | 0.89 | 1:22 |
+| Kael, Prism Knight | 100% | 2.0 | 724 | 0.61 | 1:38 |
+| Cerise, Rose Maestra | 100% | 2.7 | 823 | 0.60 | 1:28 |
+| Cerise, Crimson Champion | 67% | 2.7 | 531 | 0.35 | 1:28 |
+| Aldric, Lightwarden | 100% | 0.3 | 516 | 0.97 | 1:25 |
+| Aldric, Oathbreaker | 100% | 0.0 | 1003 | 1.00 | 1:31 |
+| Vesper, Eclipse Dancer | 100% | 2.7 | 813 | 0.55 | 1:17 |
+| Vesper, Nightshade | 67% | 2.7 | 585 | 0.10 | 1:17 |
+| Saya, Petalblade | 100% | 1.3 | 931 | 0.71 | 1:18 |
+| Saya, Storm Ronin | 100% | 1.3 | 750 | 0.69 | 1:18 |
+| Yun, Sword Immortal | 100% | 2.7 | 863 | 0.68 | 1:20 |
+| Yun, Mirror Sage | 100% | 1.0 | 799 | 0.99 | 1:40 |
+| Brynn, Earthshaker | 100% | 0.3 | 813 | 0.92 | 1:57 |
+| Brynn, Blood Berserker | 100% | 0.0 | 633 | 0.97 | 1:41 |
+| Zafir, Sandcaller | 100% | 0.7 | 743 | 0.87 | 1:53 |
+| Zafir, Mirage Dancer | 100% | 2.7 | 755 | 0.52 | 1:38 |
+| Calder, Siege Gunner | 100% | 2.7 | 738 | 0.57 | 1:29 |
+| Calder, Deadeye | 67% | 3.0 | 532 | 0.24 | 1:20 |
+
+The other nine stages, six advanced classes from different heroes (Rift Dancer, Rose Maestra, Lightwarden, Petalblade, Earthshaker, Sandcaller), six seeds each for good play and two for mash:
+
+| Stage | Good play clears | Falls | Weakest class | Mash lost by |
+| --- | --- | --- | --- | --- |
+| Storm Marsh | 92% | 1.7 | Earthshaker 67% | 2:15 |
+| Moonlit Ruins | 89% | 1.8 | Rose Maestra 33% | 1:35 |
+| Veil Spires | 50% | 3.6 | Sandcaller 0% | 1:26 |
+| Cinder Foundry | 70% | 3.3 | Rose Maestra 50% | 1:32 |
+| Frostglass Caverns | 83% | 1.9 | Rose Maestra 50% | 1:09 |
+| Thunderhead Skyway | 72% | 2.6 | Earthshaker 50% | 1:13 |
+| Blightroot Hollow | 50% | 3.3 | Rift Dancer 17% | 1:37 |
+| Drowned Archive | 56% | 2.7 | Rose Maestra 0% | 0:52 |
+| Abyss Citadel | 55% | 2.6 | Rose Maestra 0% | 1:06 |
+
+Mash loses every run on every stage, idle and flee lose by 2:25 on the first.
+Good play clears every advanced class on the first stage in at least two of three runs with 0 to 3 falls, and clears 89 to 92% of the next two stages.
+Further along the clear rate falls toward about 55% on the last three stages, but not evenly: the Veil Spires sit at 50%, mostly because Sandcaller loses there, and seed to seed swings of 15% make single stages hard to place.
+The casual bot still clears about as often as each hero's own bot, so its 35 to 55% target is not met.
+A base class that never advances may lose later stages; no real run stays in it.
