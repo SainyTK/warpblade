@@ -5,7 +5,6 @@ import { portraitUrl } from "./portrait";
 
 const SHEETS = import.meta.glob<string>("../heroes/*/art/*.webp", { eager: true, query: "?url", import: "default" });
 const FRAMES = import.meta.glob<HeroSheet>("../heroes/*/art/*.json", { eager: true, import: "default" });
-const FRAME = "idle1";
 const cut = new Map<string, Promise<string | undefined>>();
 
 const sheetPath = (hero: string, form: FormId, ext: string): string => `../heroes/${hero}/art/${form}.${ext}`;
@@ -16,8 +15,11 @@ function sheetOf(hero: string, form: FormId): { url: string; sheet: HeroSheet } 
   return url && sheet ? { url, sheet } : null;
 }
 
-async function cutFrame(url: string, sheet: HeroSheet): Promise<string | undefined> {
-  const frame = sheet.frames[FRAME];
+export const hasFrame = (hero: string, form: FormId, frame: string): boolean =>
+  !!(sheetOf(hero, form) ?? sheetOf(hero, BASE_FORM))?.sheet.frames[frame];
+
+async function cutFrame(url: string, sheet: HeroSheet, name: string): Promise<string | undefined> {
+  const frame = sheet.frames[name];
   if (!frame) {
     return undefined;
   }
@@ -29,23 +31,23 @@ async function cutFrame(url: string, sheet: HeroSheet): Promise<string | undefin
   return canvas.toDataURL();
 }
 
-function figureUrl(hero: string, form: FormId): Promise<string | undefined> {
-  const key = `${hero}/${form}`;
+function figureUrl(hero: string, form: FormId, frame: string): Promise<string | undefined> {
+  const key = `${hero}/${form}/${frame}`;
   const hit = cut.get(key);
   if (hit) {
     return hit;
   }
   const found = sheetOf(hero, form) ?? sheetOf(hero, BASE_FORM);
-  const pending = found ? cutFrame(found.url, found.sheet) : Promise.resolve(undefined);
+  const pending = found ? cutFrame(found.url, found.sheet, frame) : Promise.resolve(undefined);
   cut.set(key, pending);
   return pending;
 }
 
-export function showHeroFigure(img: HTMLImageElement, hero: string, form: FormId): void {
-  const key = `${hero}/${form}`;
+export function showHeroFigure(img: HTMLImageElement, hero: string, form: FormId, frame = "idle1"): void {
+  const key = `${hero}/${form}/${frame}`;
   img.dataset.figure = key;
   img.classList.remove("figure-portrait");
-  figureUrl(hero, form)
+  figureUrl(hero, form, frame)
     .then((url) => {
       if (img.dataset.figure !== key) {
         return;

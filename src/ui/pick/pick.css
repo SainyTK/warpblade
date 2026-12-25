@@ -17,7 +17,8 @@
 .level-up::backdrop {
   background: rgba(6, 4, 14, 0.8);
 }
-.level-up[data-kind="class"]::backdrop {
+.level-up[data-kind="class"]::backdrop,
+.level-up[data-kind="ascension"]::backdrop {
   background: radial-gradient(circle at 50% 55%, rgba(14, 10, 30, 0.82), rgba(2, 1, 6, 0.96));
   animation: class-dim 300ms ease-out both;
 }
@@ -60,7 +61,8 @@ body:has(.level-up[open]) .kill-count {
   color: var(--text);
   text-shadow: 0 3px 0 #000;
 }
-.level-up[data-kind="class"] .level-up-head h2 {
+.level-up[data-kind="class"] .level-up-head h2,
+.level-up[data-kind="ascension"] .level-up-head h2 {
   font-size: 40px;
   color: #fff;
   text-shadow:
@@ -180,7 +182,7 @@ body:has(.level-up[open]) .kill-count {
   grid-template-rows: auto auto 1fr;
   justify-items: center;
   align-content: start;
-  min-height: 300px;
+  min-height: 260px;
   padding: 0 0 18px;
   text-align: center;
   font: inherit;
@@ -213,10 +215,10 @@ body:has(.level-up[open]) .kill-count {
 .pick-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
-  min-height: 30px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 0 10px 0 6px;
   font-family: var(--display);
   font-size: 13px;
   line-height: 1;
@@ -249,9 +251,15 @@ body:has(.level-up[open]) .kill-count {
   box-shadow: none;
 }
 .pick-art .technique-key {
-  left: -8px;
-  top: -8px;
-  padding: 1px 5px;
+  display: none;
+}
+.level-up .pick-key {
+  min-width: 22px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--night);
+  background: var(--accent);
+  border-color: var(--night);
 }
 .pick-art .technique-pips {
   display: none;
@@ -307,13 +315,40 @@ body:has(.level-up[open]) .kill-count {
   animation-delay: calc(var(--delay, 0ms) * 3);
 }
 .pick-portrait {
+  position: relative;
   display: block;
   width: 100%;
-  height: 200px;
-  object-fit: cover;
-  object-position: 50% 18%;
+  height: 220px;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--accent) 40%, var(--night)), var(--night));
   border-bottom: 3px solid var(--accent);
+}
+.pick-portrait > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.pick-figure {
+  position: absolute;
+  right: 4%;
+  bottom: -2px;
+  width: 48%;
+  height: 78%;
+}
+.pick-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 2px var(--night)) drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 60%, transparent));
+}
+.pick-figure[data-frames="2"] img:last-child {
+  animation: class-breath 1.8s steps(1) infinite;
 }
 .pick[data-kind="class"] .pick-name {
   margin-top: 12px;
@@ -350,7 +385,22 @@ body:has(.level-up[open]) .kill-count {
 }
 .pick[data-kind="ascension"] {
   min-height: 330px;
+  background: linear-gradient(180deg, var(--accent-dark) 0, var(--panel) 75%);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  animation: class-slam 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation-delay: calc(var(--delay, 0ms) * 3);
+}
+.pick[data-kind="ascension"] .pick-art {
+  width: 132px;
+  height: 132px;
+  margin: 20px 0 14px;
+}
+.pick[data-kind="ascension"] .pick-art > img {
+  width: 96px;
+  height: 96px;
+}
+.pick[data-kind="ascension"] .pick-text {
+  color: var(--text);
 }
 .pick[data-kind="ascension"] .pick-name {
   font-size: 28px;
@@ -390,7 +440,7 @@ body:has(.level-up[open]) .kill-count {
 }
 @media (pointer: coarse) {
   .level-up-hint.keys,
-  .level-up-cards kbd.technique-key {
+  .level-up-cards .pick-key {
     display: none;
   }
   .level-up-hint.touch-hint {
@@ -412,7 +462,7 @@ body:has(.level-up[open]) .kill-count {
     min-height: 0;
   }
   .pick-portrait {
-    height: 150px;
+    height: 170px;
   }
   .pick-art {
     width: 78px;
@@ -443,7 +493,8 @@ body:has(.level-up[open]) .kill-count {
     gap: 10px;
   }
   .level-up-head h2,
-  .level-up[data-kind="class"] .level-up-head h2 {
+  .level-up[data-kind="class"] .level-up-head h2,
+  .level-up[data-kind="ascension"] .level-up-head h2 {
     font-size: 26px;
   }
   .level-up-mentor {
@@ -534,7 +585,8 @@ body:has(.level-up[open]) .kill-count {
     height: 44px;
   }
   .level-up-head h2,
-  .level-up[data-kind="class"] .level-up-head h2 {
+  .level-up[data-kind="class"] .level-up-head h2,
+  .level-up[data-kind="ascension"] .level-up-head h2 {
     font-size: 22px;
   }
   .level-up-sub {
@@ -621,6 +673,10 @@ body:has(.level-up[open]) .kill-count {
     border-bottom: 0;
     border-right: 3px solid var(--accent);
   }
+  .pick-figure {
+    width: 70%;
+    height: 60%;
+  }
   .pick[data-kind="class"] .pick-name {
     margin-top: 2px;
     font-size: 20px;
@@ -672,6 +728,16 @@ body:has(.level-up[open]) .kill-count {
     filter: grayscale(1);
   }
 }
+@keyframes class-breath {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  50.01%,
+  100% {
+    opacity: 1;
+  }
+}
 @keyframes class-dim {
   from {
     opacity: 0;
@@ -709,7 +775,9 @@ body:has(.level-up[open]) .kill-count {
   .pick,
   .pick.chosen,
   .pick.chosen::after,
-  .level-up[data-kind="class"]::backdrop {
+  .pick-figure img,
+  .level-up[data-kind="class"]::backdrop,
+  .level-up[data-kind="ascension"]::backdrop {
     animation: none;
     transition: none;
   }

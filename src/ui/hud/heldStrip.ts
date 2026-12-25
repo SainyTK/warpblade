@@ -18,7 +18,7 @@ export function updateHeldStrip(): void {
     if (!t) {
       return [];
     }
-    const badge = techniqueBadge(t, rank, accent);
+    const badge = techniqueBadge(character.id, t, rank, accent);
     badge.title = t.name;
     return [badge];
   });
