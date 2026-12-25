@@ -37,7 +37,12 @@ function crystalBehindFoes(crystal: CrystalView): boolean {
   return game.enemies.some((e) => e.hp > 0 && boxHit(enemyBox(e), body));
 }
 
-export function renderScene(out: Uint8ClampedArray, stageX: number): void {
+function flashNow(): number {
+  const bolt = game.flash > 0 ? Math.min(1, game.flash / SKY_FLASH) * SKY_FLASH_LIGHT : 0;
+  return Math.min(FLASH_STRENGTH, bolt + sceneFlash() * FLASH_STRENGTH);
+}
+
+export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8ClampedArray): void {
   const s = game.shake > 0 && settings.shake ? game.shake / SHAKE_FULL : 0;
   setShake(Math.round(fxRng.range(-game.amp, game.amp) * s), Math.round(fxRng.range(-game.amp, game.amp) * s));
   if (game.shake <= 0) game.amp = 0;
@@ -84,6 +89,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   endHeroLayer();
   drawReels();
   if (crystal) drawCrystalWard(crystal, game.t);
+  if (base) composite(base, flashNow());
   eachHero(() => hero.sword?.draw());
   drawPickups();
   drawCoins();
@@ -107,6 +113,5 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   room?.drawOverlay();
   setCameraX(0);
   if (!arena) drawDefenseMarks(cameraX);
-  const bolt = game.flash > 0 ? Math.min(1, game.flash / SKY_FLASH) * SKY_FLASH_LIGHT : 0;
-  composite(out, Math.min(FLASH_STRENGTH, bolt + sceneFlash() * FLASH_STRENGTH));
+  composite(out, flashNow());
 }
