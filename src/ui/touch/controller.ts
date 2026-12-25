@@ -6,6 +6,7 @@ export interface TouchButton {
   spec: TouchButtonSpec;
   el: HTMLElement;
   face: PixelCanvas;
+  art: HTMLImageElement;
 }
 
 /** The controller's elements, built once from the layout in constants/touch. */

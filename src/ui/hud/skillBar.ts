@@ -1,11 +1,12 @@
 import { WARP } from "../../constants/combat";
 import { SLOT_KEYS } from "../../constants/hud";
-import { SPELL_ICONS, WARP_ICON } from "../../constants/spellIcons";
+import { WARP_ICON } from "../../constants/spellIcons";
 import { canPaySpell, DRILL_WARP_LABEL, drillSession, rechargeLeft, spellRecharge } from "../../drill";
-import { isArtSpell, knownSpells } from "../../game/arts";
+import { knownSpells } from "../../game/arts";
 import { character, hero } from "../../game/state";
 import type { DrillSpell, Session } from "../../types/drill";
 import { byId, el } from "../dom";
+import { spellIcon } from "../skills/spellIcon";
 import { updateChargedSlot } from "./chargedSlot";
 import { showSkillName } from "./skillName";
 import { createSlot, type Slot } from "./slot";
@@ -19,15 +20,12 @@ let selected = "";
 let castDenials = 0;
 let warpDenials = 0;
 
-const iconOf = (spell: DrillSpell): string =>
-  isArtSpell(spell) ? `art_${spell.id}` : (SPELL_ICONS[character.id]?.[spell.id] ?? character.sourceIcons.abilities);
-
 function build(spells: readonly DrillSpell[]): void {
   slots = spells.map((spell) => {
     const root = el("span", "el slot ability");
     root.style.setProperty("--tint", `#${spell.color.toString(16).padStart(6, "0")}`);
     const slot = createSlot(root);
-    slot.face(iconOf(spell), spell.name);
+    slot.face(spellIcon(spell), spell.name);
     return { spell, slot };
   });
   box.replaceChildren(...slots.map(({ slot }) => slot.root));

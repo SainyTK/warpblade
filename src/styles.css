@@ -546,6 +546,9 @@ body {
   .menu-panel {
     padding: 18px 12px 14px;
   }
+  .menu-head h1 {
+    font-size: 28px;
+  }
   .controls dd {
     font-size: 13px;
   }

@@ -44,10 +44,11 @@
   color: var(--brass);
 }
 .run-hero {
-  min-height: 224px;
+  min-height: 196px;
   border: 2px solid var(--line);
 }
 .run-hero .hero-bust {
+  bottom: -28px;
   width: 224px;
   height: 224px;
 }
@@ -137,7 +138,7 @@
   color: var(--mist);
 }
 
-.gains {
+.run-gains {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
@@ -145,52 +146,56 @@
   padding: 0;
   list-style: none;
 }
-.gain {
+.run-gain {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 3px 10px 3px 6px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px;
   font-size: 15px;
   line-height: 1;
   color: var(--crystal);
   background: rgba(12, 10, 24, 0.7);
   border: 2px solid var(--line);
 }
-.gain[data-kind="gold"] {
+.run-gain[data-kind="gold"] {
   color: var(--gold);
 }
-.gain[data-kind="achievement"] {
+.run-gain[data-kind="achievement"] {
   color: var(--text);
 }
-.gain img {
+.run-gain img {
   width: 24px;
   height: 24px;
   object-fit: contain;
   image-rendering: pixelated;
 }
-.gain .medal {
+.run-gain .medal {
   width: 18px;
   height: 18px;
   justify-self: center;
 }
-.gain .coin-icon {
+.run-gain .coin-icon {
   width: 18px;
   height: 18px;
   justify-self: center;
 }
-.gain-name {
+.run-gain-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.run-gain-name {
   overflow: hidden;
-  padding-block: 2px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.gain small {
+.run-gain small {
   font-size: 13px;
   color: var(--mist);
 }
-.gain-more {
+.run-gain-more {
   align-self: center;
   font-size: 14px;
   color: var(--mist);
@@ -278,9 +283,6 @@
   }
   .run-grade {
     top: 10px;
-  }
-  .gains {
-    grid-template-columns: minmax(0, 1fr);
   }
   .menu[data-screen="result"] .result-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));

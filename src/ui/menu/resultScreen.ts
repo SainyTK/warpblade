@@ -81,19 +81,18 @@ export function resultScreen(): MenuView {
   const { stage, report } = run;
   const scroll = el("div", "menu-scroll result-body");
   watchEdges(scroll);
+  const summary = el("div", "result-summary");
   if (report) {
     const best = stage && keepsStageRecords() ? stageBest(stage.stage, stage.hyper) : null;
-    const summary = el("div", "result-summary");
     summary.append(runHero(report, stage), runFacts(report, stage, best));
     if (stage && !keepsStageRecords()) summary.append(practiceNote());
-    scroll.append(summary);
   }
+  summary.append(section("Gained", gainList(run.coins, bank(), runAchievements(), unlockedThisRun())));
   const details = el("div", "result-details");
-  details.append(section("Gained", gainList(run.coins, bank(), runAchievements(), unlockedThisRun())));
   const goals = closestGoals(GOALS_SHOWN);
   if (goals.length) details.append(section("Close to unlocking", goalList(goals)));
   if (report?.sources.length) details.append(section("Damage by source", sourceList(report)));
-  scroll.append(details);
+  scroll.append(summary, details);
   const content = el("div", "menu-sub");
   content.append(scroll, navigation(stage));
   return {

@@ -270,7 +270,7 @@
   padding: calc(var(--p) * 3) calc(var(--p) * 5);
 }
 .crystal-watch > b {
-  grid-row: 1 / -1;
+  grid-row: 1 / span 2;
   min-width: calc(var(--p) * 25);
   font-family: var(--display);
   font-size: calc(var(--p) * 12);
@@ -279,6 +279,10 @@
   text-align: right;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+.crystal-row,
+.surge {
+  grid-column: 2;
 }
 .crystal-row {
   display: flex;
@@ -487,8 +491,9 @@
   animation: low-pulse 200ms steps(2) infinite;
 }
 .hint-line {
-  max-width: calc(var(--p) * 220);
+  max-width: min(calc(var(--p) * 220), 100%);
   margin: 0;
+  text-wrap: balance;
   padding: calc(var(--p) * 3) calc(var(--p) * 6);
   font-size: calc(var(--p) * 8);
   line-height: 1.2;
@@ -946,7 +951,7 @@ body[data-menu="title"] .banner {
 }
 @keyframes slot-ready {
   0% {
-    opacity: 0.9;
+    opacity: 0.5;
   }
   100% {
     opacity: 0;

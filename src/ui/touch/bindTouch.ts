@@ -3,9 +3,12 @@ import "./touch.css";
 import { HAPTIC_MS } from "../../constants/touch";
 import { hero } from "../../game/state";
 import { haptics } from "../../services/haptics";
+import type { DrillSpell } from "../../types/drill";
 import type { TouchButtonAction } from "../../types/touch";
 import { touchUnit } from "../../utils/touchReach";
 import { byId } from "../dom";
+import { iconUrl } from "../skills/icons/iconImage";
+import { spellIcon } from "../skills/spellIcon";
 import { bindButtons } from "./bindButtons";
 import { bindStick } from "./bindStick";
 import { buildController } from "./buildController";
@@ -64,6 +67,17 @@ export function bindTouch(): void {
   };
 }
 
+function showSpellArt(art: HTMLImageElement, spell: DrillSpell | undefined, ready: boolean): void {
+  art.hidden = !spell;
+  if (!spell) return;
+  const icon = spellIcon(spell);
+  if (art.dataset.icon !== icon) {
+    art.dataset.icon = icon;
+    art.src = iconUrl(icon);
+  }
+  if (art.classList.contains("dim") === ready) art.classList.toggle("dim", !ready);
+}
+
 /** show the controller for touch play while `fighting` (no menu or pick open), and keep the button faces in step */
 export function syncTouch(fighting: boolean): void {
   if (!bound) return;
@@ -92,9 +106,11 @@ export function syncTouch(fighting: boolean): void {
     const charge = drill ? action === "attack" : action === "ultimate";
     const look = buttonLook(button.spec, pressed.has(action));
     look.cooldown = Math.ceil(look.cooldown * COOLDOWN_STEPS) / COOLDOWN_STEPS;
+    const spell = action === "cast" ? session?.fighter.spellBook.selected : undefined;
+    showSpellArt(button.art, spell, look.ready && look.cooldown === 0);
     const key = `${selectionKey(selection)}|${drill}|${charge}|${Object.values(look).join("|")}`;
     if (key === b.faces[i]) return;
     b.faces[i] = key;
-    drawButtonFace(button.face, look, touchIcon(action, selection, drill), charge);
+    drawButtonFace(button.face, look, spell ? null : touchIcon(action, selection, drill), charge);
   });
 }

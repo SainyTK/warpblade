@@ -6,12 +6,14 @@ import { coinIcon } from "../coinIcon";
 import { el } from "../dom";
 import { discoveryIconUrl, iconImage } from "../unlocks/unlockIcon";
 
-const SHOWN = 6;
+const SHOWN = 5;
 
 function gain(icon: HTMLElement, name: string, detail: string, kind: string): HTMLElement {
-  const row = el("li", "gain");
+  const row = el("li", "run-gain");
   row.dataset.kind = kind;
-  row.append(icon, el("span", "gain-name", name), el("small", "", detail));
+  const text = el("span", "run-gain-text");
+  text.append(el("span", "run-gain-name", name), el("small", "", detail));
+  row.append(icon, text);
   return row;
 }
 
@@ -25,11 +27,11 @@ export function gainList(
     ...found.map((d) => gain(iconImage(discoveryIconUrl(d)), discoveryName(d), discoveryLabel(d).list, "found")),
     ...achievements.map((a) => gain(medalIcon(true), a.name, `+${a.reward} gold`, "achievement")),
   ];
-  const list = el("ul", "gains");
+  const list = el("ul", "run-gains");
   list.append(
     gain(coinIcon(), `+${coins} gold`, `Bank ${bank.toLocaleString("en-US")}`, "gold"),
     ...extra.slice(0, SHOWN),
   );
-  if (extra.length > SHOWN) list.append(el("li", "gain-more", `and ${extra.length - SHOWN} more`));
+  if (extra.length > SHOWN) list.append(el("li", "run-gain-more", `and ${extra.length - SHOWN} more`));
   return list;
 }

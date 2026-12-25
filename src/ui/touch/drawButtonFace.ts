@@ -27,7 +27,12 @@ function ultimateRim(look: ButtonLook, angle: number): [Color, number] {
  * One round pixel button: dark ring, colored rim, see-through face with a bevel and the icon.
  * Pressed buttons light up and their bevel and icon sink one pixel; a cooldown darkens a wedge that shrinks clockwise.
  */
-export function drawButtonFace(canvas: PixelCanvas, look: ButtonLook, icon: SpriteImage, ultimate: boolean): void {
+export function drawButtonFace(
+  canvas: PixelCanvas,
+  look: ButtonLook,
+  icon: SpriteImage | null,
+  ultimate: boolean,
+): void {
   const R = canvas.size / 2;
   const rim = look.ready ? look.accent : mix(look.accent, INK, 0.55);
   const rimWidth = ultimate ? ULT_RIM : RIM;
@@ -49,6 +54,6 @@ export function drawButtonFace(canvas: PixelCanvas, look: ButtonLook, icon: Spri
     canvas.put(x, y, bevel ? mix(face, GLOW, 0.22) : face, bevel ? faceAlpha + 0.12 : faceAlpha);
   });
   const dim = !look.ready || look.cooldown > 0;
-  canvas.sprite(icon, look.pressed ? 1 : 0, (c) => (dim ? mix(scale(c, 0.55), INK, 0.25) : c));
+  if (icon) canvas.sprite(icon, look.pressed ? 1 : 0, (c) => (dim ? mix(scale(c, 0.55), INK, 0.25) : c));
   canvas.flush();
 }
