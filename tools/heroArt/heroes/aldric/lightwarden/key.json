@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "warden's guard, the tall golden tower shield planted in front, sword of light raised above its rim, halo behind his head"
+    ],
+    [
+      "windup",
+      "lifting the tower shield back for a bash, sword low behind him"
+    ],
+    [
+      "blow",
+      "smashing the tower shield forward with full body weight, robes flaring"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, the tower shield on his back, the halo and the white robes clearly shown"
+    ],
+    [
+      "throw",
+      "planting the sword of light point down into the floor, both hands on the hilt, the shield beside him"
+    ],
+    [
+      "air",
+      "leaping overhead strike, sword of light raised high in both hands, robes flying up"
+    ],
+    [
+      "low",
+      "kneeling behind the planted tower shield, sword held ready"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the sword of light held upright before his chest in a salute, the shield at his side, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "aldric/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

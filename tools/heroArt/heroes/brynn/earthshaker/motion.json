@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, the rock slab greatsword held in both hands in front, point forward"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, the rock slab held low, hair trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, the rock slab held up behind her, hair blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, the rock slab planted on the floor in front to brace"
+    ],
+    [
+      "evade",
+      "a fast forward roll, body curled into a ball, the rock slab tucked along her back"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, the rock slab flung out to the side"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on her back on the floor, head toward the left side of the cell and feet toward the right, the rock slab lying beside her"
+    ]
+  ],
+  "refs": [
+    "brynn/earthshaker/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

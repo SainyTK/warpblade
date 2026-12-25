@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "heavy ready stance, the huge greatsword held in both hands in front of her, point up and forward, feet planted wide"
+    ],
+    [
+      "windup",
+      "charging a swing, the greatsword hoisted back over her right shoulder with both hands, body coiled"
+    ],
+    [
+      "blow",
+      "huge horizontal swing finished in front, both arms extended, the greatsword level, front knee bent"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the greatsword resting on her shoulder, the back of her leather armour and hair clearly shown"
+    ],
+    [
+      "throw",
+      "a shoulder tackle: body bent forward and low, driving her armoured left shoulder ahead like a battering ram, the enormous greatsword dragged behind her in her right hand"
+    ],
+    [
+      "air",
+      "leaping high, the greatsword raised overhead in both hands for a slam"
+    ],
+    [
+      "low",
+      "the greatsword slammed point-first into the floor in front, crouching low behind it"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the greatsword planted point down beside her, one hand on the hilt, the other fist on her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

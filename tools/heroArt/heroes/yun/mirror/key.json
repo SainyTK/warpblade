@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "balanced stance, white sword forward, black sword held back, the bronze mirror on his back"
+    ],
+    [
+      "windup",
+      "wind-up, both swords drawn back in opposite directions, body turned"
+    ],
+    [
+      "blow",
+      "twin thrust, both swords forward together, robes flaring"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over his shoulder, both swords low, the split robes and the round bronze mirror on his back clearly shown"
+    ],
+    [
+      "throw",
+      "holding both swords crossed in front to deflect, palms forward"
+    ],
+    [
+      "air",
+      "gliding in the air, swords spread like wings, robes floating"
+    ],
+    [
+      "low",
+      "low crouching sweep, one leg out, swords held flat in opposite directions"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, both swords held point down at his sides, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "yun/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

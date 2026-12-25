@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "calm ready stance, left thumb on the guard, right hand hovering at the hilt of the sheathed katana"
+    ],
+    [
+      "windup",
+      "deep crouched draw stance, body coiled, right hand on the hilt, hair falling forward"
+    ],
+    [
+      "blow",
+      "the draw at full extension, a long low lunge with the katana swept all the way out in front, hair streaming behind"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the katana held out to the side after the cut, frozen follow-through"
+    ],
+    [
+      "throw",
+      "sheathing the blade slowly, eyes closed, standing tall"
+    ],
+    [
+      "air",
+      "rising draw cut, leaping up, blade vertical above her"
+    ],
+    [
+      "low",
+      "sliding low dash step, body almost horizontal, hand on the hilt"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the katana sheathed, both hands resting on the hilt at her hip, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

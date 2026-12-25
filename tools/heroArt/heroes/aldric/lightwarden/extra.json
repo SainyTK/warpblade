@@ -1,0 +1,52 @@
+{
+  "intro": "in-between poses and loose items for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "blade",
+      "ONLY the sword of white-gold light lying above the tall golden tower shield, drawn as one pair by itself, no character, no hand, lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "skid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, weapon held back, hair and cloth swinging forward past his body"
+    ],
+    [
+      "recoverLow",
+      "coming back up from a low cut: knees half bent, weapon returning to his side, eyes ahead"
+    ],
+    [
+      "recoverHigh",
+      "bringing the weapon back down from a high cut: standing light on his feet, elbow bent, weapon angled up"
+    ],
+    [
+      "turn",
+      "turning around quickly, body side-on, cloth wrapping around his body, weapon held close"
+    ],
+    [
+      "guard",
+      "bracing: weapon held across his body, knees bent, chin low"
+    ],
+    [
+      "power",
+      "a great surge of radiant gold power: feet apart, back arched, both arms thrown out and down, head raised, hair and cloth blown straight up, hard-edged radiant gold energy flames licking up around the body, no soft glow, no haze"
+    ],
+    [
+      "win",
+      "kneeling on one knee in prayer, sword of light planted point down before him, halo shining"
+    ]
+  ],
+  "refs": [
+    "aldric/lightwarden/key"
+  ],
+  "grounded": [
+    "skid",
+    "recoverLow",
+    "recoverHigh",
+    "turn",
+    "guard",
+    "power",
+    "win"
+  ],
+  "items": [
+    "blade"
+  ]
+}

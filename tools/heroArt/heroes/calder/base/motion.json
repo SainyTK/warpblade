@@ -1,0 +1,48 @@
+{
+  "intro": "the basic moves of the character, each pose clearly different",
+  "poses": [
+    [
+      "idle1",
+      "calm ready stance, knees bent, weight low, the gun sword held forward and low in his right hand"
+    ],
+    [
+      "idle2",
+      "exactly the same stance and feet as pose 1, at the top of a breath: chest and shoulders raised slightly, hair and cloth drifting up"
+    ],
+    [
+      "rise",
+      "jumping upward, body stretched tall, one knee raised, the gun sword swept down and back, coat trailing down"
+    ],
+    [
+      "fall",
+      "falling, legs reaching down for the floor, arms raised out for balance, the gun sword held out, coat blown upward"
+    ],
+    [
+      "land",
+      "deep landing crouch, both knees bent hard, free hand touching the floor, gun sword held out to the side"
+    ],
+    [
+      "evade",
+      "a backward dodge slide on one knee, leaning back, gun sword held across his chest, coat flaring forward"
+    ],
+    [
+      "hurt",
+      "knocked back by a blow to the chest, torso thrown backward, head snapped back, arms flung out, one foot leaving the floor, the gun sword flung out to the side"
+    ],
+    [
+      "down",
+      "knocked down, lying flat on his back on the floor, head toward the left side of the cell and feet toward the right, the gun sword lying beside him, coat spread on the floor"
+    ]
+  ],
+  "refs": [
+    "calder/base/key"
+  ],
+  "grounded": [
+    "idle1",
+    "idle2",
+    "land",
+    "evade",
+    "hurt",
+    "down"
+  ]
+}

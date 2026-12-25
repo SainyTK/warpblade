@@ -1,0 +1,53 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "low twin blade stance, long dark blade forward, short pale blade held reversed behind"
+    ],
+    [
+      "windup",
+      "wind-up, both blades drawn back across her body, torso twisted away"
+    ],
+    [
+      "blow",
+      "wide sweeping slash with the long dark blade, arm fully extended forward, the short blade held close"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, both blades held low at her sides, the back of the leather coat and her long hair clearly shown"
+    ],
+    [
+      "throw",
+      "a quick stab with the short pale blade, stepping in close, the long blade held back"
+    ],
+    [
+      "air",
+      "spinning in the air, both blades spread wide, hair whipping around"
+    ],
+    [
+      "low",
+      "crouched very low on one knee, both blades crossed in front of her"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, both blades held point down at her sides, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}

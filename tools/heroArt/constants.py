@@ -63,9 +63,14 @@ KEY_LINE = (
     "and drawing style from it exactly."
 )
 
+PORTRAIT_KEY_LINE = (
+    "The first attached image is this form's key sheet: copy the face, hair, costume, weapon and colours from it, "
+    "drawn as a detailed portrait with normal adult proportions."
+)
+
 PORTRAIT_STYLE = (
-    "Square 1:1 image. A bust portrait from the chest up, three-quarter view, head turned slightly to the right, "
-    "confident expression, in the same painted pixel-art anime style as the attached portrait: crisp linework, "
+    "Square 1:1 image. A bust portrait from the chest up, three-quarter view, head turned slightly to the right, the strong expression described above, "
+    "in the same painted pixel-art anime style as the attached portrait: crisp linework, "
     "hard cel shading, rich detail in the hair and costume. Background: a smooth dark gradient of {colour}, darkest "
     "at the bottom. No text, no frame, no border, no logo."
 )

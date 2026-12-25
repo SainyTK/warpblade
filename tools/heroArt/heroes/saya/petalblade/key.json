@@ -1,0 +1,55 @@
+{
+  "intro": "eight strong key poses that show the whole design like a character model sheet for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "stance",
+      "calm ready stance, left thumb on the guard, right hand hovering at the hilt of the sheathed pink katana"
+    ],
+    [
+      "windup",
+      "deep crouched draw stance, body coiled, ribbon obi trailing"
+    ],
+    [
+      "blow",
+      "the draw at full extension, long low lunge, pale pink katana swept out in front, ribbons streaming"
+    ],
+    [
+      "back",
+      "seen from behind in back three-quarter view, looking over her shoulder, the katana held out to the side, the layered kimono and long ribbon obi clearly shown"
+    ],
+    [
+      "throw",
+      "sheathing the blade slowly, eyes closed"
+    ],
+    [
+      "air",
+      "rising draw cut, leaping up, blade above her, ribbons swirling"
+    ],
+    [
+      "low",
+      "sliding low dash step, hand on the hilt, ribbons streaming"
+    ],
+    [
+      "proud",
+      "standing tall and straight, legs straight, the katana sheathed, both hands resting on the hilt, chin up, the full standing height of the character"
+    ]
+  ],
+  "refs": [
+    "saya/base/key"
+  ],
+  "grounded": [
+    "stance",
+    "windup",
+    "blow",
+    "back",
+    "throw",
+    "low",
+    "proud"
+  ],
+  "measure": {
+    "frames": [
+      "proud"
+    ],
+    "ratio": 1.0
+  }
+}
