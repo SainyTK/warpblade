@@ -93,22 +93,34 @@ const heroSprite = (o: DemoOptions, frame: string, extra: Partial<SpriteView> = 
   return sheet ? [{ sheet, frame, x: o.x - 30 * o.face, y: o.y + 16, face: o.face, ...extra }] : [];
 };
 
-const bookDemos: Demo[] = BOOKS.map((b) => ({
-  group: "Books",
-  name: b.book,
-  period: 0.6,
-  cues: (o) => [book(o, b.book, b.size, b.lift ?? 0)],
-}));
+const bookDemos: Demo[] = [
+  ...BOOKS.map((b) => ({
+    group: "Books",
+    name: b.book,
+    period: 0.6,
+    cues: (o: DemoOptions) => [book(o, b.book, b.size, b.lift ?? 0)],
+  })),
+  {
+    group: "Books",
+    name: "small cuts",
+    period: 0.6,
+    cues: (o) =>
+      [20, 28, 36, 44].flatMap((size, i) => [
+        { ...book(o, "crescentThin", size), x: ahead(o, 8 + i * 22), y: o.y - 34 } as VfxCue,
+        { ...book(o, "crescent", size), x: ahead(o, 8 + i * 22), y: o.y } as VfxCue,
+      ]),
+  },
+];
 
 const arcDemos: Demo[] = (
   [
-    { name: "overhead", period: 0.5, cues: (o) => [arc(o, 115, -55, 26, 11)] },
+    { name: "overhead", period: 0.5, cues: (o) => [arc(o, 115, -55, 26, 12)] },
     { name: "rising", period: 0.5, cues: (o) => [arc(o, -70, 95, 24, 10)] },
     { name: "flat sweep", period: 0.5, cues: (o) => [arc(o, 165, 15, 36, 9, { squash: 0.42 })] },
     { name: "low sweep", period: 0.5, cues: (o) => [arc(o, -165, -15, 34, 8, { squash: 0.4 })] },
     { name: "spin", period: 0.6, cues: (o) => [arc(o, 0, 360, 28, 8, { squash: 0.5, life: 0.28, dx: 0 })] },
     { name: "jab", period: 0.4, cues: (o) => [arc(o, 35, -30, 32, 6, { life: 0.15 })] },
-    { name: "heavy", period: 0.7, cues: (o) => [arc(o, 125, -85, 38, 17, { life: 0.25 })] },
+    { name: "heavy", period: 0.7, cues: (o) => [arc(o, 125, -85, 38, 20, { life: 0.25 })] },
     {
       name: "string of 4",
       period: 1,

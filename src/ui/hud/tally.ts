@@ -1,5 +1,3 @@
-import { STAGE_WAVES } from "../../constants/waves";
-import { isAdventure } from "../../game/adventure";
 import { game } from "../../game/state";
 import { isTraining } from "../../game/training";
 import { skillArtUrl } from "../../skillArt";
@@ -24,10 +22,8 @@ function showIcons(): void {
 }
 
 function statusText(): string {
-  if (isAdventure()) return "";
   if (isTraining()) return "TRAINING GROUND";
-  if (inRoom()) return roomView().status.toUpperCase();
-  return game.wave > 0 ? `WAVE ${game.wave}/${STAGE_WAVES}` : "";
+  return inRoom() ? roomView().status.toUpperCase() : "";
 }
 
 export function updateTally(): void {

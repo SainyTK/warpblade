@@ -1,6 +1,7 @@
 import { FH, FW } from "../constants/stage";
 import { loadBitmap } from "../services/images";
 import baseUrl from "./frame/base.webp?url";
+import figuresUrl from "./frame/figures.webp?url";
 import overlayUrl from "./frame/overlay.webp?url";
 
 export interface LabFrame {
@@ -22,7 +23,10 @@ async function pixels(url: string): Promise<Uint8ClampedArray> {
 }
 
 export async function loadLabFrame(): Promise<LabFrame> {
-  const [base, overlay] = await Promise.all([pixels(baseUrl), pixels(overlayUrl)]);
+  const [base, figures, overlay] = await Promise.all([pixels(baseUrl), pixels(figuresUrl), pixels(overlayUrl)]);
+  for (let i = 3; i < base.length; i += 4) {
+    base[i] = figures[i - 3] > 127 ? 255 : 0;
+  }
   return { base, overlay };
 }
 

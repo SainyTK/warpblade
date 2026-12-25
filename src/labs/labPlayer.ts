@@ -21,7 +21,7 @@ export interface LabPlayer {
 }
 
 export function labPlayer(view: StageView, frame: LabFrame): LabPlayer {
-  const settings: PlayerSettings = { face: 1, ramp: "crystal", speed: 1, overlay: true, loop: true };
+  const settings: PlayerSettings = { face: LAB.face, ramp: "crystal", speed: 1, overlay: true, loop: true };
   const blank = emptyOverlay();
   let demo: Demo | null = null;
   let clock = 0;
