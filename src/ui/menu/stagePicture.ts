@@ -1,3 +1,4 @@
+import { DEPTH, PLATE_FW } from "../../constants/depth";
 import { FH, FW, H, W } from "../../constants/stage";
 import { buildBackground } from "../../scene/background";
 import { SCENES } from "../../scene/eras";
@@ -12,7 +13,7 @@ let last: Promise<unknown> = Promise.resolve();
 const breath = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
 
 function draw(id: StageId): string {
-  const { plate } = buildBackground(SCENES[STAGES[id].era], LOOK_SHARE, false);
+  const { plate } = buildBackground(SCENES[STAGES[id].era], LOOK_SHARE, false, DEPTH.floor);
   const full = document.createElement("canvas");
   full.width = FW;
   full.height = FH;
@@ -23,9 +24,12 @@ function draw(id: StageId): string {
   const smallCtx = small.getContext("2d");
   if (!fullCtx || !smallCtx) return "";
   const image = fullCtx.createImageData(FW, FH);
-  plate.forEach((c, i) => {
-    image.data.set([cr(c), cg(c), cb(c), 255], i * 4);
-  });
+  for (let y = 0; y < FH; y++) {
+    for (let x = 0; x < FW; x++) {
+      const c = plate[y * PLATE_FW + x];
+      image.data.set([cr(c), cg(c), cb(c), 255], (y * FW + x) * 4);
+    }
+  }
   fullCtx.putImageData(image, 0, 0);
   smallCtx.drawImage(full, 0, 0, W, H);
   return small.toDataURL();
