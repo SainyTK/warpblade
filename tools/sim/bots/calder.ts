@@ -119,6 +119,52 @@ function base(game: Game, pad: Pad, near: Seen, crowd: number, own: Own): void {
   tap(pad, "light");
 }
 
+const BEAM_REACH = 300;
+
+function inLine(game: Game, seen: readonly Seen[]): Seen[] {
+  return seen.filter((s) => s.ahead && s.gap < BEAM_REACH && Math.abs(s.lift) < 24);
+}
+
+function siegeBrace(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
+  const run = game.state.hero.run;
+  if (run?.id !== "brace") {
+    return false;
+  }
+  const line = inLine(game, seen);
+  const big = line.some((s) => s.foe.rank !== "minion" || s.foe.duel.steel > 0);
+  const threat = seen.some((s) => s.foe.duel.tell === "gold" && s.ahead && s.gap < THREAT);
+  const enough = line.length >= 3 || big ? run.n >= 3 : run.n >= 2;
+  pad.hold("core", threat || !enough);
+  return true;
+}
+
+function siege(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crowd: number, own: Own): void {
+  const { hero } = game.state;
+  const duel = near.foe.duel;
+  const line = inLine(game, seen);
+  if (duel.broken > 0 || duel.steel > 0 || hero.opening > 0) {
+    tap(pad, "heavy");
+    return;
+  }
+  if (game.combat.burstReady() && (line.length >= 4 || near.foe.rank !== "minion")) {
+    tap(pad, "burst");
+    return;
+  }
+  if (hero.energy >= 40 && crowd >= 3) {
+    tap(pad, "skill");
+    return;
+  }
+  if (own.rounds >= 2 && own.loading === null && (line.length >= 2 || near.foe.rank !== "minion")) {
+    pad.hold("core", true);
+    return;
+  }
+  if (hero.chain >= 2) {
+    tap(pad, "heavy");
+    return;
+  }
+  tap(pad, "light");
+}
+
 export const calder: Bot = {
   name: "calder",
   think(game, pad, seen) {
@@ -131,10 +177,14 @@ export const calder: Bot = {
     if (hero.form === "base") {
       reloadBase(pad, own);
     }
+    if (hero.form === "siege" && siegeBrace(game, pad, seen)) {
+      return;
+    }
     const near = seen[0];
     if (!near) {
       pad.walk(0);
-      if (hero.form === "base" && own.rounds < 3 && !own.reload) {
+      const low = hero.form === "base" ? own.rounds < 3 && !own.reload : hero.form === "siege" && own.rounds < 4 && own.loading === null;
+      if (low) {
         pad.hold("down", true);
         tap(pad, "core");
       }
@@ -148,7 +198,12 @@ export const calder: Bot = {
     const target = broken ?? near;
     if (target.gap > CLOSE) {
       pad.walk(toward(target, hero.face));
-      if (target.ahead && target.gap < SHOT_REACH && target.gap > 90 && own.rounds > 2 && !own.reload && target.lift < 30) {
+      if (hero.form === "siege" && inLine(game, seen).length >= 2 && own.rounds >= 2 && own.loading === null) {
+        pad.walk(0);
+        pad.hold("core", true);
+        return;
+      }
+      if (hero.form === "base" && target.ahead && target.gap < SHOT_REACH && target.gap > 90 && own.rounds > 2 && !own.reload && target.lift < 30) {
         tap(pad, "core");
       }
       return;
@@ -156,6 +211,10 @@ export const calder: Bot = {
     pad.walk(target.ahead ? 0 : toward(target, hero.face));
     if (target.lift > 40 && hero.ground) {
       tap(pad, "jump");
+      return;
+    }
+    if (hero.form === "siege") {
+      siege(game, pad, target, seen, crowd, own);
       return;
     }
     base(game, pad, target, crowd, own);
