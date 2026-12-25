@@ -86,7 +86,7 @@ A hero's attack grows by 1.085 a level, rank multiplies damage by up to 1.6, and
 A foe's HP is its role's hits times `FOE_HIT` (9) times that at the level it spawns, so a fighter takes about a string and an ender all run.
 Foe blows deal 2.5 times their old values (`FOE_BAND.damage`), growing 3.4% a level against the hero's 2.2% HP a level.
 A mini boss is built for a 35 to 50 s fight and a boss for 50 to 80 s (`TIME_TO_KILL`, `FIGHT_PACE`).
-The thinker measured 35 to 37 s for mini bosses and 45 s for bosses, a little short of the boss target.
+The thinker measured 35 to 49 s for mini bosses and 56 s for bosses.
 
 ## The tell check
 
