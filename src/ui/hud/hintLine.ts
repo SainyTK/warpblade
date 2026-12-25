@@ -13,7 +13,7 @@ let showing: { id: HintId; until: number } | null = null;
 
 const DUE: Readonly<Record<HintId, (view: CrystalWatch) => boolean>> = {
   hold: ({ secondsLeft }) => secondsLeft < DEFENSE_SECONDS - HINT_START_SECONDS,
-  gate: ({ gates = 0 }) => gates > 0,
+  gate: ({ gates = 0 }) => seen.has("hold") && gates > 0,
   surge: ({ ready }) => ready === true,
 };
 

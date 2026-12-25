@@ -1,9 +1,11 @@
 import { BOONS } from "../../constants/boons";
-import { MASTERY, SKILL_RANKS } from "../../constants/growth";
+import { MASTERY } from "../../constants/growth";
+import { MASTERY_KIND } from "../../constants/skillLabels";
 import { character, progress } from "../../game/state";
 import { ARTS } from "../../stages/arts";
 import type { ChestReward } from "../../types/build";
 import { artLevelText } from "../../utils/artText";
+import { leadingFigures, plainCardText, rankCardLine } from "../../utils/cardLine";
 import { previousRankLevel, rankLines, skillOf, skillRank } from "../../utils/skills";
 import { el } from "../dom";
 import { iconUrl, skillIcon } from "../skills/icons/iconImage";
@@ -16,16 +18,17 @@ function rewardFace(r: ChestReward): { kind: string; icon: string; name: string;
       kind: "evolve",
       icon: skillIcon(r.id, true),
       name: def?.evolution.name ?? r.id,
-      line: `${def?.name ?? r.id} evolved. ${def?.evolution.text ?? ""}`,
+      line: plainCardText(def?.evolution.text ?? ""),
     };
   }
   if (r.type === "skill") {
     const def = skillOf(character, r.id);
+    const { figure, text } = rankCardLine(def ? rankLines(def, previousRankLevel(r.level), r.level) : []);
     return {
       kind: "skill",
       icon: skillIcon(r.id, false),
-      name: def?.name ?? r.id,
-      line: `Rank ${skillRank(r.level)} of ${SKILL_RANKS}. ${def ? rankLines(def, previousRankLevel(r.level), r.level).join(" ") : ""}`,
+      name: `${def?.name ?? r.id}, rank ${skillRank(r.level)}`,
+      line: figure || text,
     };
   }
   if (r.type === "mastery") {
@@ -35,7 +38,7 @@ function rewardFace(r: ChestReward): { kind: string; icon: string; name: string;
       kind: "skill",
       icon: skillIcon(r.id, evolved),
       name: (evolved ? def?.evolution.name : def?.name) ?? r.id,
-      line: `Mastery ${r.level} of ${MASTERY.levels}.`,
+      line: `${MASTERY_KIND} ${r.level} of ${MASTERY.levels}`,
     };
   }
   if (r.type === "art") {
@@ -43,8 +46,8 @@ function rewardFace(r: ChestReward): { kind: string; icon: string; name: string;
     return {
       kind: "art",
       icon: `art_${r.id}`,
-      name: art.name,
-      line: `Level ${r.level} of ${art.levels.length}. ${artLevelText(art, r.level)}`,
+      name: `${art.name}, rank ${r.level}`,
+      line: leadingFigures(artLevelText(art, r.level)),
     };
   }
   const wind = BOONS[0];

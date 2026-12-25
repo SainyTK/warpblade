@@ -2,6 +2,7 @@ import { bindLastWords } from "./bindLastWords";
 
 const NEW_PREFIX = "New: ";
 const MOST_TEXT = 84;
+const LEADING_FIGURES = 2;
 const STEP = /^(.*?)(\S+) to (\S+)(.*)$/;
 const FIGURE = /([+-]?\d+(?:\.\d+)?(?:x|%)?)/;
 
@@ -49,6 +50,8 @@ export function rankCardLine(lines: readonly string[]): CardLine {
   const steps = plain.filter((line) => !line.startsWith(NEW_PREFIX));
   return { figure: capital(widened(steps)), text: bindLastWords(newest(fresh)) };
 }
+
+export const leadingFigures = (line: string): string => bare(line).split(", ").slice(0, LEADING_FIGURES).join(", ");
 
 export const plainCardText = (text: string): string => bindLastWords(plainStats(text));
 

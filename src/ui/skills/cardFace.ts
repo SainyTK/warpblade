@@ -10,7 +10,7 @@ import type { ArtId, ElementId } from "../../types/campaign";
 import type { CharacterDef } from "../../types/character";
 import type { SkillDef } from "../../types/skill";
 import { artLevelText } from "../../utils/artText";
-import { type CardLine, plainCardText, rankCardLine } from "../../utils/cardLine";
+import { type CardLine, leadingFigures, plainCardText, rankCardLine } from "../../utils/cardLine";
 import { pactAt, rateFigure } from "../../utils/pacts";
 import { resonanceRanks, resonanceStep } from "../../utils/resonance";
 import { rankLines, skillOf, skillRank } from "../../utils/skills";
@@ -35,7 +35,6 @@ export interface CardFace extends CardLine {
 }
 
 const ART_MAX_LEVEL = 5;
-const ART_FIGURES = 2;
 
 function fusionNotes(element: ElementId, gain: number, c: CharacterDef, build: Build): CardNote[] {
   const ranks = resonanceRanks(build, c, ARTS);
@@ -104,7 +103,7 @@ function artFace(c: CharacterDef, id: ArtId, level: number, build: Build): CardF
     name: art.name,
     rank: level,
     ranks: ART_MAX_LEVEL,
-    figure: artLevelText(art, level).replace(/\.$/, "").split(", ").slice(0, ART_FIGURES).join(", "),
+    figure: leadingFigures(artLevelText(art, level)),
     text: "",
     notes: fusionNotes(art.element, 2, c, build),
   };

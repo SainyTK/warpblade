@@ -13,7 +13,7 @@ export const HINTS: Readonly<Record<HintId, { keys: string; touch: string }>> = 
     touch: "Break the Rift gate to silence its side",
   },
   surge: {
-    keys: "The Warp crystal glows. Stand beside it and press S for Crystal Surge",
+    keys: "The Warp crystal glows. Stand beside it and press Down for Crystal Surge",
     touch: "The Warp crystal glows. Stand beside it and pull the stick down for Crystal Surge",
   },
 };

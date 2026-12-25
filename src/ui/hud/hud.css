@@ -417,6 +417,13 @@
   border-color: var(--gold-glint);
   animation: low-pulse 500ms steps(2) infinite;
 }
+.surge kbd svg {
+  display: block;
+  width: calc(var(--p) * 5);
+  height: calc(var(--p) * 5);
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
 .surge-ready .surge {
   color: var(--gold);
 }
@@ -491,7 +498,7 @@
   animation: low-pulse 200ms steps(2) infinite;
 }
 .hint-line {
-  max-width: min(calc(var(--p) * 220), 100%);
+  max-width: min(calc(var(--p) * 320), 92vw);
   margin: 0;
   text-wrap: balance;
   padding: calc(var(--p) * 3) calc(var(--p) * 6);
