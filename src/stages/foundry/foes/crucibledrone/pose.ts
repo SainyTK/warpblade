@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { DRONE_TIMES } from "./moves";
 
 export interface DronePose {
@@ -15,9 +13,8 @@ export interface DronePose {
 export function dronePose(e: Enemy, time: number): DronePose {
   const spin = time * 40;
   if (e.state === "wind") {
-    const scale = waveScale(game.wave).windup;
-    const track = DRONE_TIMES.track * scale;
-    const u = clamp((e.st - track) / (DRONE_TIMES.aim * scale));
+    const track = DRONE_TIMES.track;
+    const u = clamp((e.st - track) / DRONE_TIMES.aim);
     return {
       tilt: u * 0.55,
       heat: Math.max(0.3, u),

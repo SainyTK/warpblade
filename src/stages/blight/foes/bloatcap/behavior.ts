@@ -15,7 +15,7 @@ import { BLOAT_HITS, BLOAT_MOVE, BLOAT_TIMES } from "./timing";
 
 const GILLS_Y = 3;
 
-export const rainTime = (): number => BLOAT_TIMES.rain * waveScale(game.wave).windup;
+export const rainTime = (): number => BLOAT_TIMES.rain;
 
 function drift(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;
@@ -91,7 +91,7 @@ export function updateBloatcap(e: Enemy, dt: number, ts: number): void {
     e.vx = approach(e.vx, 0, 60 * dt);
     e.vy = approach(e.vy, 0, 60 * dt);
     shedSpores(e, ts, 0.6);
-    if (e.st >= BLOAT_TIMES.summon * waveScale(game.wave).windup) {
+    if (e.st >= BLOAT_TIMES.summon) {
       shakeLoosePuffs(e);
       Object.assign(e, { state: "recover", st: 0 });
     }

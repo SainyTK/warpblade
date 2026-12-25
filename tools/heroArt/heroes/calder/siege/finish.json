@@ -1,0 +1,52 @@
+{
+  "intro": "a mortar, a beam across the screen and a cannon execution in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "mortarB",
+      "the mortar fired: kneeling on one knee, the cannon gun sword pointing straight up kicked back by the recoil, his head ducked, ammo drums jolting"
+    ],
+    [
+      "burstA",
+      "planting both feet and lowering the cannon gun sword level ahead with both hands, brass goggles pulled down, ammo drums feeding the breech"
+    ],
+    [
+      "burstB",
+      "holding a long blast: feet driven into the floor, body leaning hard into the cannon gun sword level ahead, arms locked, shaking with force"
+    ],
+    [
+      "executeA",
+      "ramming the barrel of the cannon gun sword forward at chest height with both hands, leaning in, front foot planted"
+    ],
+    [
+      "executeB",
+      "the cannon fires point-blank: thrown backward by the recoil, both arms straight ahead, heels skidding, armour plates rattling"
+    ],
+    [
+      "load",
+      "standing, the breech of the cannon gun sword cracked open, shoving a big brass shell into it with one hand, head turned to it"
+    ],
+    [
+      "beamFull",
+      "a full-power beam: blown backward off his feet by the recoil, both arms straight ahead holding the cannon gun sword level, one knee up"
+    ],
+    [
+      "shell",
+      "ONLY one big brass cannon shell by itself pointing up, no character, centred in the cell, about one sixth of the height of the character"
+    ]
+  ],
+  "refs": [
+    "calder/siege/key"
+  ],
+  "grounded": [
+    "mortarB",
+    "burstA",
+    "burstB",
+    "executeA",
+    "executeB",
+    "load",
+    "beamFull"
+  ],
+  "items": [
+    "shell"
+  ]
+}

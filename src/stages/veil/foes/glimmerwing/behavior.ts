@@ -42,7 +42,7 @@ export function updateGlimmerwing(e: Enemy, dt: number): void {
     e.vy = approach(e.vy, -18, 240 * dt);
     e.ax = hero.x;
     e.face = Math.sign(e.ax - e.x) || e.face;
-    if (e.st >= WING.wind * scale.windup) {
+    if (e.st >= WING.wind) {
       const a = Math.atan2(e.ay - e.y + 10, e.ax - e.x);
       Object.assign(e, { state: "dive", st: 0, n: 0, vx: Math.cos(a) * WING.dive, vy: Math.sin(a) * WING.dive });
       sfx.lunge();

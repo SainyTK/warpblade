@@ -29,8 +29,8 @@ function paw(e: Enemy, dt: number): void {
   const scrape = Math.floor(e.st * 6) !== Math.floor((e.st - dt) * 6);
   if (scrape) dust(e.x + e.face * 9, GROUND, 2, -e.face);
   if (scrape && Math.floor(e.st * 6) % 2 === 0) snort(e);
-  if (e.pinned > 0) e.st = Math.min(e.st, BOAR_TIMES.paw * waveScale(game.wave).windup * 0.9);
-  if (e.st >= BOAR_TIMES.paw * waveScale(game.wave).windup) startCharge(e);
+  if (e.pinned > 0) e.st = Math.min(e.st, BOAR_TIMES.paw * 0.9);
+  if (e.st >= BOAR_TIMES.paw) startCharge(e);
 }
 
 function walk(e: Enemy, dt: number): void {

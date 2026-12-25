@@ -1,131 +1,64 @@
 # Growth design
 
-The in-run growth rework agreed on 7 November 2026 after the growth review (`docs/growth-review/`).
-Goal: a run where the right set of skills and charms, and some luck, compounds into hundreds of times the starting damage, where each pick can change the result, and where the end of run screen shows which source did the damage.
-Skill stays about half of a win: the hero's own blows, dodges and the Flow multiplier.
-
-This file is the contract between the parts of the build.
-Numbers here are starting values; balance changes them in the constants files, not here, and updates this file when the shape changes.
+How a run grows in Warpblade 2.0: a class at level 8, techniques between, an ascension at level 22, and Class Mastery kept between runs.
+The design behind it is the 2.0 rework (`rework-2.0.md` in the owner's notes); this file is the contract between the parts of the build.
+Numbers here are starting values; balance changes them in the constants files and updates this file when the shape changes.
 
 ## Words
 
-- **Skill**: one of a hero's 20 skills, levels 1 to 8 taken in 3 ranks, then one evolution with a partner skill. The contract is `docs/skill-design.md`.
-- **Rank**: one step of a skill: rank 1 is level 2, rank 2 level 4 and rank 3 level 8 (`SKILL_RANK_LEVELS`).
-  The HUD strip of held skills, the chest notice, the pause screen and the card pips show ranks.
-- **Resonance**: an element's rank, from the skills and Arts held in it.
-- **Rift Art**: the spell a Rift stage's boss leaves; levels 1 to 5.
-- **Card**: one choice in a pick. A card offers a new skill, a held skill's next rank, a Deeper Charge rank, an Attunement level or a Rift Art's next level.
-- **Build**: the skills, Arts and evolutions a hero holds in a run. It lives in `progress.build` and resets with the run.
-- **Chest**: dropped by mini bosses, bosses and elites (in a stage only some elites, "Chests"). Opening it raises held skills by a rank, gives Mastery or raises Rift Arts, or evolves a skill.
-- **Flow**: a multiplier on all damage that the hero's own hits build and getting hurt breaks.
-- **Source**: what dealt a hit, for the end of run screen: `attacks`, `abilities`, `ultimate`, or the id of a skill that dealt the hit on its own.
+- **Class**: a hero's base class or one of its two advanced classes (`FormDef` in `src/types/form.ts`).
+  A class has its own costume, its own kit (Core, strings, Skill) and its own HP share (`FormDef.stats.hp`).
+- **Technique**: a pick that changes one named move, in two ranks (`TechniqueDef`).
+  A technique without a `form` can be held in every class of its hero; one with a `form` belongs to that class.
+  A `secret` technique opens at Class Mastery 2.
+- **Ascension**: one of the two rule changes of an advanced class, taken at level 22 (`AscensionDef`).
+- **Card**: one choice in a pick: a technique at its next rank, a class, an ascension, or a rest.
+- **Build**: the techniques, ascension and pick tools a hero holds in a run (`progress.build`, `src/types/build.ts`); it resets with the run.
+- **Chest**: dropped by mini bosses, bosses and some elites; it raises one held technique to rank 2.
+- **Source**: what dealt a hit, for the end of run screen: `attacks`, `heavies`, `core`, `skill`, `burst` and `executions` (`HERO_SOURCES`, `SOURCE_OF_BLOW` in `src/constants/damageSources.ts`).
+- **Class Mastery**: points kept between runs for each hero and class, in five ranks (`MASTERY` in `src/constants/growth.ts`).
 
-## Slots
+Kits read a run's techniques through `tech(id)` and its ascension through `ascended(id)` from `src/combat`; growth only deals the cards and writes `progress.build`.
 
-- Skill slots open with the hero level (`SKILL_SLOT_LEVELS`): 4 at the start, the 5th at level 10 and the 6th at 20.
-- A new skill is only offered while an open slot is free.
+## Picks
 
-## Skills
+The levels that give a choice are `PICK_SCHEDULE` in `src/constants/growth.ts`: techniques at 3, 5, 10, 12, 14, 16, 18, 20, 25 and 28, the class at 8 and the ascension at 22.
+`picksBetween` in `src/utils/cardSupply.ts` turns a level up into the kinds it owes, and `progress.picks` holds them, oldest first.
 
-Relics were removed on 7 November 2026 (`docs/skill-design.md`); their growth idea moved to each hero's own skills.
-A skill's own hits (a summon, a projectile it launches on its own, damage over time) read the shared multipliers through `withCharms` (`src/game/skills/query.ts`): Multitude adds to amounts; Reach, Persistence, Swiftness and Haste multiply area, duration, speed and cooldowns.
-Might applies to every hit centrally in `dealDamage`.
+- A technique pick deals three cards from `techniquesOf(hero, class)`, by weight and never the same technique twice (`dealTechniques` in `src/utils/cards.ts`).
+  A technique not held is dealt at rank 1, weight `CARD_WEIGHT.fresh` (10) or `CARD_WEIGHT.ownClass` (13) when it belongs to the class; a held one at rank 1 is dealt at rank 2, weight `CARD_WEIGHT.second` (9).
+  Banished techniques and techniques at rank 2 are left out, and secrets only show at Class Mastery 2 (`secretOpen` in `src/store/mastery.ts`).
+  With fewer than three techniques left, one rest card fills the hand: HP +50% and Energy filled (`REST`).
+- The class pick shows both advanced classes on a full-screen choice.
+  Taking one calls `takeForm(id)` (the class-up blast in the world), refills HP, shows the class name as a banner and closes the screen at once so the blast is seen.
+- The ascension pick shows the class's two ascensions with the same weight; taking one sets `progress.build.ascension` and calls `ascend()`.
+- A run that starts in a class (Mastery 3) turns its class pick into a technique pick, and an ascension pick in the base class does the same (`pickKindOf`).
+- Reroll, skip and banish work on technique picks only: reroll deals three new cards without the ones shown, skip spends the pick for nothing, banish removes a technique from the run and deals again.
+  Every run starts with 2 rerolls, 2 skips and 1 banish (`PICK_TOOLS`), plus the Armory's and Hyper rewards.
+- In a stage the cards open 0.35 s after a level up that gives a pick, and when a big foe falls; a stage mentor's cards can be put away with Leave.
 
-## Resonance and Fusions
+## Level growth
 
-Charms were removed on 25 November 2026: growth comes only from skills and Rift Arts.
-Every skill and every Art has one of five elements (`SkillDef.element`, `ArtDef.element`).
-An element's rank is the sum of held skill levels in it, plus 3 for an evolved skill, plus 2 per Art level (`RESONANCE_WEIGHT` in `src/constants/resonance.ts`).
-Ranks are worked out in `refreshProgress` into `progress.resonance`, and the active Fusions into `progress.fusions`.
-
-Every hit that is not damage over time resonates (`src/game/resonance/`):
-
-- Blaze lays burn stacks worth a share of the hit; at rank 20 burning foes explode when they fall.
-- Frost chills, then freezes a minion after a number of hits that falls with rank; frozen foes take more; at rank 20 chilled foes shatter when they fall.
-- Storm may arc to nearby foes for a share of the hit, to one more foe every 8 ranks, with sure crits from rank 20.
-- Venom lays poison stacks; each makes the foe take 1.5% more from every source; at rank 20 poison spreads on death.
-- Void may echo the hit a moment later; from rank 24 it echoes twice.
-
-Each element's headline figure (burn tick share, hits to freeze, arc chance, poison cap, echo chance) comes from `resonanceFigure` in `src/utils/resonance.ts`, which both the procs and an Attunement card read, with the labels in `RESONANCE_FIGURE`.
-The labels say what the player sees: Blaze 4 to 6: burns deal 8% to 10% of the hit, Frost 2 to 3: foes freeze after 8 to 7 frost hits, Storm 1 to 2: chance to arc to a nearby foe 15% to 18%, Venom 1 to 2: poison stacks up to 11 to 12 on a foe, Void 2 to 3: chance a hit strikes again 11% to 14%.
-A step that leaves the figure where it was reads `, no change yet` after it, as in Frost 2 to 3: foes freeze after 8 frost hits, no change yet.
-
-A Rift Art's level text lists only the figures that level changes (`artLevelText` in `src/utils/artText.ts`): damage, size, reach, freeze and the art's own statuses from the `effects` of its level rows.
-Its card and the chest notice show the first two of them.
-A figure in pixels (size, reach, the Ink Tide's roll) reads as its growth over the previous level rounded to a whole percent ("size +15%"), and a growth that rounds to 0% is left out.
-Each art keeps its status numbers in one per-level table in its own folder, which both its `status()` and its level rows read.
-
-Arcs and echoes are hits that resonate again, up to `PROC_DEPTH`, which is where the multiplying growth comes from.
-Each element also bends one build stat the skills read through `withBuild`: Blaze area, Frost duration, Storm cooldowns and projectile speed, Void amounts, Venom crit.
-Two elements at rank 12 (`FUSION_RANK`) make one of ten Fusions (`FUSIONS`), each a rule that links the two procs.
-A Fusion's name stays ??? on cards and in the Codex until the player has made it once.
-
-## Hero growth
-
-- Attack damage and ability power grow by `HERO_LEVEL_POWER` (x1.087) per level, compounding, so level 30 has about the x11 that level 99 had before the cap.
-- Levels no longer raise max HP or MP (owner rule, 26 November 2026). Max HP and MP grow only from shards, below.
-- A level up restores 25% of max HP and MP (`LEVEL_UP_RESTORE`), about what 8% a level gave over the old 99 levels.
-- The ground string's length is fixed per hero (`CharacterDef.comboHits`); it no longer grows with the level.
-- Armory stats stay flat and are the base the shards add to.
+- Attack damage grows by x1.085 and HP by x1.022 per level, compounding (`LEVEL_GROWTH`), and HP is multiplied by the class's `stats.hp`.
+  The engine applies the class's `stats.attack` and `stats.speed` itself (`computeStats` in `src/utils/stats.ts`).
+- A level up restores 25% of max HP for each level gained (`LEVEL_UP_RESTORE`).
+- Armory stats are flat and added to the hero's base; Heart and Mana Shards add on top.
 
 ## Heart Shards and Mana Shards
 
 `SHARD_GAIN`, `SHARD_DROP` and `SHARD_MOTION` in `src/constants/vitals.ts`, the drops in `src/game/shards.ts`.
 
-- A Heart Shard adds 3 max HP for the run; a Mana Shard adds 2 max MP. The new room fills at once.
-- Every boss and mini boss drops one of each. In wave mode the last foe of a wave also drops a Heart Shard.
+- A Heart Shard adds 3 max HP for the run; a Mana Shard adds 2 max Energy (`withShards` in `src/utils/shards.ts`). The new room fills at once.
+- Every boss and mini boss drops one of each.
 - An elite drops each kind with a 10% chance; any other foe with a 0.15% chance. Training drops none.
 - Shards pop out, fall and bounce, and are picked up by touch. Any left lying fly to the nearest standing hero after 7 seconds, so none is lost.
 - Picking one up shows a banner ("Heart Shard +3 max HP", with the player's tag in a room), a ring and a burst in the shard's colour, and the bar flashes.
   While a mini boss or boss stands, the pickup shows a cue over the hero ("+3 MAX HP") in place of the banner.
-- The HP and MP bars start at 60% of their width and grow to full as shards come in: full at 36 Heart Shards and 21 Mana Shards (`VITAL_BAR`).
+- The HP and Energy bars start at 60% of their width and grow to full as shards come in: full at 36 Heart Shards and 21 Mana Shards (`VITAL_BAR`).
 - The shard counts live in `progress`, so each player in a room keeps their own.
 
 Tuning: in a crystal defense the sure shards come from the mini boss and the boss on the clock.
 The rest come from elites: the elite called at 16% of the stage (0:48), every third foe from the East (`SIDE_STYLE`), and every foe at the stage's own elite rate (`eliteEvery` in its modifiers), so stages with more elites give more shards.
-
-## Pacts: drain and regeneration
-
-A skill may carry a pact (`SkillDef.pact`): HP a second, MP a second and a share of attack and ability power, each per skill level, so level 8 (or the evolution) carries 8 times the level 1 amount.
-The three pacts are `PACT` in `src/constants/vitals.ts`:
-
-| Pact | Per level | At level 8 |
-| --- | --- | --- |
-| Blood | -0.4 HP/s, +6% power | -3.2 HP/s, +48% power |
-| Mending | +0.3 HP/s, -0.25 MP/s | +2.4 HP/s, -2 MP/s |
-| Focus | +0.35 MP/s, -3% power | +2.8 MP/s, -24% power |
-
-Each hero has one Blood skill and one Mending or Focus skill:
-
-| Hero | Blood | Mending or Focus |
-| --- | --- | --- |
-| Aldric | Penance | Resolve (Mending) |
-| Brynn | Bloodletter | Iron Skin (Mending) |
-| Calder | Point Blank | Speed Loader (Focus) |
-| Cerise | Thorn Wounds | Poise (Mending) |
-| Kael | Rift Wound | Spellwarp (Focus) |
-| Saya | Weeping Cut | Still Water (Focus) |
-| Vesper | Falling Night | Wanderer's Grace (Mending) |
-| Yun | Thousand Cuts | Harmony (Mending) |
-| Zafir | Opened Veins | Hot Gale (Focus) |
-
-Rules:
-
-- Pacts add up across held skills into `progress.hpPerSecond` and `progress.mpPerSecond` and a power share on attack damage and ability power (`refreshProgress`).
-- Drain never kills: HP drain stops at 1 HP (`DRAIN_FLOOR`). A hero at 1 HP still falls to the next blow. MP drain stops at 0.
-- Regeneration stops at max. The rates run only while the hero stands and the game plays.
-- A card shows the pact at the level it reaches: power in gold, a drain in red ("Drains 1.6 HP/s"), a regeneration in green ("Regains 1 MP/s").
-- The pause screen shows the net HP a second under the held skills when it is not zero, red for a drain and green for regeneration.
-- Resonance does not touch pacts.
-
-## Flow
-
-`FLOW` in `src/constants/growth.ts`.
-
-- Every hit of the hero's own (`attacks`, `abilities`, `ultimate`) that lands on a foe adds 1 stack. A perfect dodge or a parry adds 6.
-- Up to 25 stacks, +20% per Resonance level. Each stack is +4% damage on every source, skill sources included, so a full bar doubles damage.
-- 2.5 seconds after the last hero hit, stacks drain at 4 per second. Getting hurt leaves three eighths of them, rounded down.
-- The HUD shows the multiplier beside the hero's bars, larger and hotter in four steps as the stacks rise (`FLOW_TIERS` in `src/constants/hud.ts`), and hides it with no stacks.
 
 ## Stage arc: crystal defense, level 1 to 30 in 5 minutes
 
@@ -133,7 +66,7 @@ Owner decision of 28 November 2026: a stage is a defense of the Warp crystal at 
 Since 29 November 2026 it lasts 5 minutes (`DEFENSE_SECONDS`, 300), with the same foes as the first 10 minute stage coming twice as fast.
 Every clock anchor is a share of the stage, from 0 at the start to 1 when the clock runs out (`shareAt` and `secondsAt` in `src/utils/defenseClock.ts`), so the stage length is one number.
 Times below give the share and the clock time at 5 minutes.
-The level, skill points, skills and run stats reset when a stage starts.
+The level, picks, class, techniques and run stats reset when a stage starts.
 Since 3 December 2026 the hero level stops at 30 (`MAX_LEVEL`).
 Every table keyed by level was moved from the old 1 to 99 scale by the same line, level 30 for 99, so a foe at a given moment of the clock is as strong as before.
 The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defenseClock.ts`; the run is `src/game/adventure/`.
@@ -173,7 +106,7 @@ In the last front a silenced side opens again when it surges, and the swarm open
 Each foe that falls charges the crystal by 0.35%, an elite by 1.5% and a broken gate by 8% (`SURGE`, `src/game/adventure/surge.ts`), so it fills about every 45 s.
 The crystal shows its charge as up to six orbiting shards and a stronger light, and a key prompt floats over it when it is full.
 A hero on the ground within 28 px of a full crystal presses Down to release it.
-The wave runs 230 px to each side, deals 90% of a minion's max HP or 22% of an elite's before the hero's multipliers, launches them, mends 15% of the crystal and fills that hero's Flow.
+The wave runs 230 px to each side, deals 90% of a minion's max HP or 22% of an elite's before the hero's multipliers, launches them, and mends 15% of the crystal.
 Mini bosses, bosses and gates are untouched.
 `crystalWatch()` gives the HUD `charge` (0 to 1), `ready` and `gates` (how many stand).
 
@@ -221,7 +154,7 @@ The banners name the sides in short: "Foes from the West", "Next from the West a
 Each side has an edge mark of two chevrons (`drawDefenseMarks` in `src/scene/drawDefenseMarks.ts`): the West and East point out at the screen edges, the Sky points down over each sky rift band (the crystal's x plus and minus 185 px), just below the HUD when the HUD sits over the stage, and Below points up from the ground near the crystal (plus and minus 110 px).
 A Sky or Below band off screen, or too close to the edge, is drawn at the screen edge 12 px inside the West or East chevrons.
 
-Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes, enrages and the wave arena's waves), then the build (fusions, Resonance milestones, evolutions, shards), then notes ("Level N", sound on or off, the training ground).
+Banners have a priority (`showBanner` in `src/game/banners.ts`): the end of the run ("Crystal held", "The Warp crystal shattered") first, then alarms ("The rifts tear open" and a fallen hero, "Kael has fallen" or "P2 has fallen" in co-op), then threats (the stage name, sides, big foes and enrages), then the build (the class taken, the ascension and shards), then notes ("Level N", sound on or off, the training ground).
 Each banner sits centred on a dark plate with a thin crystal rule above and below (`.banner` in `src/ui/hud/hud.css`), wrapping to two lines on a narrow stage, so damage numbers and effects behind it never bury it.
 It sits at 24% of the stage's height, or 4 art pixels below the HUD's bottom edge when the HUD sits over the stage and reaches lower, and it ends 2 art pixels above the floating crystal's top, which also clears a standing hero's head (`placeBanner` in `src/ui/hud/bannerPlace.ts`, measured each time a banner shows).
 When the room between is short, as late in a run at 640 by 360, the text shrinks a pixel at a time, down to 12 px, until the plate fits.
@@ -257,15 +190,13 @@ Falls count per player in co-op.
 ### Experience and cards
 
 In a stage each level costs 30% more experience than the last: `XP_CURVE` is `15 x 1.3^(level - 1)`, rounded, so level 1 costs 15, level 15 costs 589 and level 29 costs 23,139.
-The wave arena keeps a linear curve, `120 + 80 x (level - 1)` (`ARENA_XP_CURVE`), eight times the old one so its 30 waves reach about level 30; `xpToNext(level, arena)` in `src/utils/progression.ts` picks the curve.
 Each pack carries the experience from the level band at the end of the last pack to the band at the time the next pack is due (`bandXp` in `src/utils/stageArc.ts`).
 `xpBudget` shares it over the pack's foes in proportion to their strength (`foeStrength`: the hits a hero on the band needs to fell the foe), so elites and foes from newer ladder steps give more.
 A hero who kills everything follows the level band; foes left alive leave the hero behind it.
 A big foe adds the band's experience over a share of the clock (`BIG_FOE_XP_SHARE`): 2% (6 s) for an elite, 4.2% (12.5 s) for the mini boss and 6.7% (20 s) for the boss.
 The swarm adds 5% of the clock's experience on top ("The swarm").
 Summoned adds give a tenth of a level each times their share (`FOE_BAND.summonXpOfLevel`).
-Cards open 0.35 s after a level up that gives a point (`PICK_DELAY_SECONDS`), and after a big foe falls.
-The picks of `PICK_LEVELS` fall at even steps of the clock, one every 25 s ("Pick budget").
+Cards open 0.35 s after a level up that gives a pick (`PICK_DELAY_SECONDS`), and after a big foe falls ("Picks").
 A level up that gives a pick shows the "Level N" banner when no other banner is showing, a chime, a light and a burst of particles; any other level up shows only a soft floor ring (`celebrateLevel` in `src/game/progress.ts`).
 
 ### Co-op
@@ -555,146 +486,43 @@ With 300 crystal HP the skilled bot cleared 4 of 6 and the mash bot 0 of 4.
 On 0.22.0 the same script gave the skilled bot 14% and 4% within 60 px on two stages, and both runs lost the crystal, at 2:36 and 0:56.
 The levers, in the order they moved the result: the thin field floor (presses heroes who clear fast), the alive cap (relieves heroes who do not), the crystal's damage per blow and its HP.
 
-## Experience and picks
-
-- In a stage the cards open 0.35 s after a level up that gives a point, and when a big foe falls. In the wave arena they open when a wave is cleared.
-- A pick deals 3 cards, 4 with luck, without repeats (`dealCards` in `src/utils/cards.ts`).
-- Whenever both are open, one card is a new skill and one is the next rank of a held skill, so every pick weighs wide against deep. The other cards are drawn by weight (`CARD_WEIGHT`).
-- Every card of a pick answers a different threat while the pool allows it (owner decision, 3 December 2026): a skill card's lane is its main role (Crowd, Boss, Air or Survival), and every other card shares one lane, so taking one card leaves the threats of the others unanswered. When no card of a new lane is left, the draw takes any card.
-- The card shows its lane at the right of its top bar; the skill's second role is no longer shown.
-- Picks have no prerequisites; once an ultimate skill is held no other ultimate skill is dealt.
-- Every run starts with 2 rerolls, 2 skips and 1 banish. Reroll deals new cards without the ones shown. Skip spends the point for nothing. Banish removes one card from the run and deals again.
-- When nothing is left to offer, Second Wind fills the cards.
-
-## Pick budget
-
-One stage runs from level 1 to 30 (`docs/pick-pacing.md`).
-A stage gives 12 picks (`STAGE_PICKS` in `src/constants/growth.ts`), at the hero levels the band reaches in the middle of even steps of the clock (`PICK_LEVELS` in `src/utils/cardSupply.ts`, read by `picksAtLevel`): 4, 8, 11, 14, 16, 19, 20, 22, 24, 26, 28 and 29.
-That is one every 25 seconds of a 5 minute stage, the first at 0:12.
-From 29 November to 3 December 2026 a stage gave 26 picks, about one every 11 s, which the owner found spammy.
-Until 29 November 2026 a pick came every level up to 30, then every second level, plus milestones at 50, 75 and 99: 66 picks.
-
-| Levels | Picks | Open slots | What the cards offer |
-| --- | --- | --- | --- |
-| 2 to 9 | 2 | 4, 5th at 10 | new skills, then their ranks |
-| 10 to 19 | 4 | 5, 6th at 20 | a new skill per slot opened, ranks |
-| 20 to 30 | 6 | 6 | ranks, charge ranks, attunements |
-| Total | 12 | | |
-
-Charge ranks and attunements can be dealt at any level, by weight.
-
-The wave arena (solo waves and co-op) has its own schedule (`picksBetween(from, to, arena)`): a pick every level.
-There a fall ends the run and the cards open only when a wave is cleared, so the picks never felt spammy, and the stage schedule left its early waves short of skills.
-A full 30-wave run reaches about level 30, which is 29 picks.
-
-Card kinds and their supply:
-
-| Card | Weight | Steps | When it is dealt |
-| --- | --- | --- | --- |
-| New skill | 100 | rank 1 | an open slot is free and the skill is available |
-| Skill rank | 14 | ranks 2 and 3 | the skill is held below rank 3; the card shows one figure line, from the first value the rank passes to the last, and the newest effect it adds (`rankCardLine` in `src/utils/cardLine.ts`) |
-| Deeper Charge | 10 | 6 | solo play; each rank makes the charged skill (held J) deal +15% and charge 6% faster |
-| Attunement | 8 | 3 per element | the hero ranks in that element; each level adds +3 Resonance |
-| Rift Art level | 45 | 2 to 5 | an Art is held |
-
-Mastery is no longer a card: it comes only from chests, on a skill at its top rank, evolved or not (4 levels, each +5% attack and ability power and +2 Resonance in its element, `MASTERY`).
-Honing was removed from the game on 29 November 2026.
-
-Supply in a stage: 6 slots of 3 ranks give 18 skill cards for 12 picks, plus 6 charge ranks in solo play and up to 15 attunements.
-Picks alone cannot take every skill to its top rank, so each pick chooses between a deeper skill and a wider build.
-Chests add random ranks on top, which is why a stage holds them to about 5 ("Chests").
-With a new save's 5 skills open, the skills give 15 cards, plus the charge ranks in solo play and the attunements.
-Rift Arts are not counted, since they no longer carry between stages.
-When a pick has nothing left for a card, Second Wind fills it.
-
-The skill pool takes an availability filter: `CardView.isAvailable(skillId)` in `src/utils/cards.ts`, all skills when not given.
-The game passes `isSkillOpen`, so a new save deals each hero's five starting skills only (`docs/unlocks.md`).
-
-## Skill cards and evolutions
-
-The method and tables below measured the rules before 29 November 2026: a skill level per card, 75 picks over 30 waves, Mastery and Honing cards and charms.
-They no longer describe the game.
-A pick-policy comparison in `agent-studio/playtest/fun/growth/` is being added to replace them.
-
-Target (`docs/skill-design.md`): over a full run, a player who takes the best card each time and uses no tools evolves 1 to 2 skills (median); a player who steers with skips, banishes and rerolls evolves 3 (median), and 4 or more in under 10% of runs.
-
-Method: `docs/growth-review/skill-sim.mts` plays 2,000 full 30-wave runs per case with the game's own `dealCards`, `rollChest` and `readyEvolutions`.
-Picks come from the experience of every foe of every wave (levels 2, 14, 35 and 76 after waves 1, 10, 20 and 29: 75 picks), chests from each elite, mini boss and the wave 20 Warden at the wave they drop, with no luck and the four starting charms in 3 charm slots.
-The hero is synthetic: 20 skills, 2 of them ultimates, with partners either in mutual pairs or a random cycle (the designers choose; both are reported).
-The greedy player knows no partners and uses no tools: a new skill while a slot is free, then the highest skill level, then a charm.
-The steering player knows every partner: it raises skills whose partner it holds (and partners to level 4), takes new skills that complete a pair, and otherwise rerolls, then banishes a lone new skill, then skips once it holds four skills.
-
-Results with the weights of that time (new skill 100, skill level 9, starting tools 2 rerolls, 2 skips, 1 banish):
-
-| Player | Partners | Median | 4 or more | 0 / 1 / 2 / 3 / 4 / 5 evolutions, of 2,000 |
-| --- | --- | --- | --- | --- |
-| Greedy | pairs | 2 | 3.4% | 254 / 427 / 868 / 383 / 66 / 2 |
-| Greedy | cycle | 2 | 2.0% | 48 / 545 / 906 / 461 / 39 / 1 |
-| Steering | pairs | 3 | 12.8% | 6 / 111 / 641 / 987 / 249 / 6 |
-| Steering | cycle | 3 | 11.0% | 1 / 74 / 546 / 1160 / 212 / 7 |
-
-The skill level weight was 6 until 11 November 2026, when the owner asked for held skills to come up a little more often so more of them evolve; at 6 the steering player evolved 4 or more in 7.6% to 9.5% of runs.
-
-The first evolution comes at wave 24 (median): most skills reach level 8 late, since the next level of a held skill is a rare card.
-The skill level weight is the lever: at 20, steering players evolved 4 or more in 38% of runs; at 8 it was 10%.
-Rerolls matter little; knowing partners is what steering buys.
-With every pick tool bought in the Armory (5, 5, 3, before the Armory's levels changed) the simulated steering player evolves 2 to 3 (median), 4 or more in 4 to 6%, since its skips spend points; a sharper player would do better.
-
 ## Chests
 
-- In the wave arena, dropped by every elite, each mini boss and the wave 20 boss.
-- In a stage, the elite called at 16% (0:48) and the mini boss always drop one; any other elite drops one only every fifteenth elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
-  With a chest from every elite, a stage gave about 45 chests and about 50 random ranks, which filled every held skill by about 7:15, so the picks did not matter.
-  Every third elite gave about 17 chests; since 3 December 2026 every fifteenth elite gives about 5, so with 12 picks the cards still decide the build.
-- Touching the chest opens it.
-- From wave 8, a chest evolves one skill if any is ready (at rank 3 with its partner held at rank 2 or more, which are levels 8 and 4, `EVOLVE_PARTNER_LEVEL`).
-- Otherwise it gives 1 upgrade, 3 with chance `0.10 x luck`, 5 with chance `0.03 x luck` (`rollChest` in `src/utils/chests.ts`).
-  Each upgrade is one of: a random held skill below its top rank raised by one rank, a Mastery level on a skill at its top rank, or a held Rift Art's next level.
-  With nothing to raise it heals fully.
-- Chests are the only source of Mastery.
-- Opening never pauses the game, so chests add no stops to those of the level-up picks.
-  The rewards apply at once, with the chest sound and a burst of gold.
-  A small panel under the hero's bars lists what changed, one row per reward, for 3.5 seconds of play plus 0.8 for each reward after the first, then fades (`CHEST_NOTICE` in `src/constants/growth.ts`, `src/ui/chest/chestNotice.ts`).
-  The pause menu and the level-up cards hold that time, since the run clock stops under them.
-  A newer chest replaces the panel, and chests one hero opens in the same step share it.
-  An evolution keeps its own celebration on the hero: a floor ring, rising stars, the evolution's name as a banner and the level-up sound, none of which pause the game.
+- In a stage, the elite called at 16% (0:48) and the mini boss always drop one; any other elite drops one only every sixteenth elite killed (`STAGE_CHEST.eliteEvery` in `src/constants/defense.ts`, `eliteLeavesChest` in `src/game/adventure/defense.ts`).
+- Touching a chest opens it (`src/game/chests.ts`).
+- It raises one held technique below rank 2 to rank 2, at random; with none left to raise it gives a rest: HP +50% and Energy filled (`rollChest` in `src/utils/chests.ts`).
+- Opening never pauses the game.
+  The reward applies at once, with the chest sound and a burst of gold.
+  A small panel under the hero's bars shows it for 3.5 seconds of play plus 0.8 for each reward after the first, then fades (`CHEST_NOTICE`, `src/ui/chest/chestNotice.ts`).
+  Chests one hero opens in the same step share the panel.
 
-## Waves
+## Class Mastery
 
-`src/constants/waves.ts` and `src/utils/waves.ts`.
+`MASTERY` in `src/constants/growth.ts`, the points in `src/utils/mastery.ts`, the store `src/store/mastery.ts`, kept in the save's `mastery`.
 
-- Still 30 waves in the same five eras with the same foes, mini bosses at 5, 10, 15 and 25, the Warden at 20 and the Abyss Sovereign at 30 (`BOSSES` in `src/constants/waves.ts`). After the Sovereign falls The Unblinking comes through (`FINALE`); a hero who falls to it has still cleared the stage.
-- A wave has a quota of foes, `round(3 x 1.11^(wave - 1))` (3 at wave 1, 62 at wave 30), that stream in through rifts. At most `min(2 + ceil(0.6 x wave), 22)` stand at once; a new rift opens 0.35 s after a place frees. The wave ends when the quota is dead.
-- Mini boss waves bring the mini boss with a stream of flyers (the quota less one); boss waves bring the Warden with a stream of half the quota.
-- Rifts open away from every hero and spread from the foes and rifts already there. Minions standing their ground ease apart so a crowd stays readable.
-- Minions hold ranks around whoever they are after, a hero or the crystal, and take turns to attack (`src/game/enemies/formation.ts`, numbers in `FORMATION`).
-  2 may attack one target at a time, 3 from 35% of the stage and 4 from 70%, and 2 while a mini boss or boss stands.
-  The rest stand just outside reach, two in front and the others behind, each at its own spacing and pace.
-  Turns start 0.22 to 0.55 s apart, so no two wind-ups begin together.
-- Foe HP grows by x1.125 per wave (about x30 at wave 30); mini bosses have x3 and bosses x6 on top. Experience grows by x1.07 per wave. Damage keeps its slow linear growth.
-- From wave 3, waves divisible by 3 that are not boss waves bring one elite halfway through the stream: a normal foe of the era with x3 HP, x3 experience, x2 coins and a gold ring with a glint, which drops a chest.
-- Coins per run stay about where they are today (`docs/meta-progress.md`), so drops per foe shrink as foes multiply.
-- Experience orbs grow with the wave, so a kill drops as many orbs late as early; with many orbs about, kills drop fewer, and past 60 they join the nearest orb. Kill bursts of light and particles shrink when many foes fall at once.
+- A run earns points for the hero and the class it ended in: 60 for the whole stage survived (shared by the time held), 60 more for a clear, 0.5 per execution, all times 1.5 on a Hyper stage (`masteryEarned`).
+- Ranks 2 to 5 need 120, 350, 750 and 1,400 points.
+- Rank 2 opens the class's secret technique.
+- Rank 3 lets a run start in the class: the hero screen's class tree sets the start class (`chooseStartForm`), and the run calls `resetForm` with it, with no blast.
+- Rank 4 starts every run in the class with one of the class's techniques at random (`beginForm` in `src/game/startRun.ts`).
+- Rank 5 gives a gold name plate and the class's master colours; the view reads `mastered(heroId, formId)`.
+- A co-op guest earns Mastery in its own save from the end-of-run message (`withGuestMastery` in `src/game/runReport.ts`), and the host deals a guest's secrets from the guest's loadout (`wearSecrets`).
 
 ## End of run screen
 
-- Every hit is recorded by source (`src/game/damageLedger.ts`): total damage, the time the source was first held.
-- The result screen shows the hero's portrait with the grade, then time, level, foes and damage with the best run beside each, what the run gained, the three unlocks closest to opening, and the six top sources of damage with a bar, the damage and its share.
-- The first clear of the Abyss Citadel shows the ending before the result screen (`src/ui/menu/endingScreen.ts`, its lines in `src/constants/ending.ts`); it is kept with the hero and the time, and the Codex shows it again.
-- Sources are named after the hero: "Kael's attacks", "Kael's abilities", "Ultimate", and the names of skills that dealt hits on their own (their evolution's name once evolved).
+- Every hit is recorded by source (`src/game/damageLedger.ts`).
+- The result screen shows the hero's portrait in the class the run ended in with the grade, then time, level, foes, best rank and damage with the best run beside each, the Mastery gained with a bar toward the next rank, what the run gained, the three unlocks closest to opening, and the sources of damage with a bar, the damage and its share.
+- Sources are named Attacks, Heavies, Core, Skill, Burst and Executions, each with its button's glyph (`src/ui/results/sourceLabel.ts`).
+- The first clear of the Abyss Citadel shows the ending before the result screen (`src/ui/menu/endingScreen.ts`); it is kept with the hero, the class and the time, and the Codex shows it again.
 
 ## Discovery
 
-Owner request on 7 November 2026: not everything is there on day one, and the game keeps much of it a mystery, like Vampire Survivors.
-A new player starts with four charms (Might, Haste, Vigor, Insight) and three charm slots; every skill can be dealt from the first run.
-Every other charm and charm slot unlocks when a goal is met; the Codex in the main menu shows locked ones as silhouettes with a short cryptic hint, and a few as "???".
-Until the player has made an evolution once, its card and Codex entry name only the partner's element ("Evolves with a Frost skill").
-A card names an evolution only when the hero holds a skill that could be its partner.
-The goals, their exact rules and the pacing are in `docs/unlocks.md`.
+The hero screen shows every class of a hero from the first run, with its Mastery.
+The Codex lists each hero's classes, techniques and ascensions: one held at least once shows its text, one never held shows a silhouette with how it is reached, and a secret technique only names its class and Mastery 2 (`src/ui/menu/codexScreen.ts`, the record in the save's `seen`).
+The unlock goals and their pacing are in `docs/unlocks.md`.
 
-## Ownership while building
+## Ownership
 
-- Core (build state, cards and pick screen, charms, hero growth, Flow, chests, Armory, the skill framework): `src/game/build/`, `src/game/skills/`, `src/utils/build.ts`, `src/utils/cards.ts`, `src/ui/skills/`, `src/ui/chest/`, HUD.
-- Each hero's skills: `src/heroes/<id>/constants/skills/`, `src/heroes/<id>/game/skills/`, `src/heroes/<id>/ui/icons/` (`docs/skill-design.md`, `docs/hero-module.md`).
-- Waves: `src/utils/waves.ts`, `src/game/waves.ts`, `src/constants/waves.ts`, enemy spawning, elites, coins.
-- Results: `src/game/damageLedger.ts`, the `source` of every `dealDamage` call, damage numbers, the result screen.
+- Growth (picks, cards, chests, Class Mastery, saves, unlocks, the Armory, achievements, co-op picks and every screen): `src/game/{progress,chests,startRun,runReport,runEnd,feat}.ts`, `src/game/coop/`, `src/utils/{build,cards,cardSupply,chests,mastery,stats}.ts`, `src/store/`, `src/ui/`.
+- The fight and the kits: `src/combat/`, `src/heroes/` (`docs/hero-module.md`).
+- Results: `src/game/damageLedger.ts`, the `source` of every `dealDamage` call, the result screen.

@@ -62,7 +62,7 @@ export function updateMoth(e: Enemy, dt: number, ts: number): void {
         },
       );
     }
-    if (e.st >= SHED.wind * waveScale(game.wave).windup) {
+    if (e.st >= SHED.wind) {
       Object.assign(e, { state: "shoot", st: 0 });
       shed(e);
     }

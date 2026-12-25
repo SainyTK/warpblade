@@ -7,7 +7,6 @@ import { dealDamage } from "../damage";
 import { fxRng, particles, progress } from "../state";
 import { actAsBurner } from "./burn";
 import { enemyCenter } from "./enemy";
-import { updateSkillStatus } from "./skillStatus";
 
 /** burn ticks this fraction of ability power */
 const BURN_POWER = 0.2;
@@ -18,11 +17,9 @@ export function updateStatus(e: Enemy, dt: number): number {
   e.frozen = Math.max(0, e.frozen - dt);
   e.chill = Math.max(0, e.chill - dt);
   e.shock = Math.max(0, e.shock - dt);
-  e.evadeCd = Math.max(0, e.evadeCd - dt);
   e.halt = Math.max(0, e.halt - dt);
   e.pinned = Math.max(0, e.pinned - dt);
   e.blind = Math.max(0, e.blind - dt);
-  updateSkillStatus(e, dt);
   // a pinned foe stays where the glaive holds it
   if (e.pinned > 0) e.vx = 0;
   const [cx, cy] = enemyCenter(e);

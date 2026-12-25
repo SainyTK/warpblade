@@ -54,7 +54,7 @@ export function updateHoarback(e: Enemy, dt: number, ts: number): void {
         col: FOE.crystal[4],
         size: 0.6,
       });
-    if (e.st >= HOARBACK.wind * scale.windup) {
+    if (e.st >= HOARBACK.wind) {
       Object.assign(e, { state: "charge", st: 0, n: 0, ax: e.x });
       sfx.lunge();
     }

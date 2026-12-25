@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { hurting } from "../strike";
 
 export const LORD = {
@@ -25,7 +23,7 @@ export const LORD_HITS = { slam: 28, hands: 18, charge: 22, touch: 10 } as const
 export const SLAM = 0;
 export const CHARGE = 1;
 
-export const windTime = (e: Enemy): number => (e.n === SLAM ? LORD.raise : LORD.brace) * waveScale(game.wave).windup;
+export const windTime = (e: Enemy): number => (e.n === SLAM ? LORD.raise : LORD.brace);
 export const exposed = (e: Enemy): boolean => e.state === "recover";
 
 type Pt = readonly [number, number];

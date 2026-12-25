@@ -32,7 +32,7 @@ export function updateSporegnat(e: Enemy, dt: number, ts: number): void {
     e.vy = approach(e.vy, -18, 200 * dt);
     if (fxRng.chance(0.35 * ts))
       particles.spawn(PK.MOTE, e.x + fxRng.range(-2, 2), e.y + 3, 0, 14, 0.3, { col: GNAT.sac[3], size: 0.5 });
-    if (e.st >= GNAT_TIMES.rise * waveScale(game.wave).windup) startSwoop(e);
+    if (e.st >= GNAT_TIMES.rise) startSwoop(e);
   } else if (e.state === "dive") {
     swoop(e);
     return;

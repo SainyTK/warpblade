@@ -96,10 +96,11 @@ function thrust(step: ThrustStep, kind: Kind): MoveDef {
 }
 
 export function thrustMoves(steps: readonly ThrustStep[]): Record<string, MoveDef> {
-  const moves: Record<string, MoveDef> = { [FLAIL]: thrust(steps[0], "off") };
+  const moves: Record<string, MoveDef> = {};
   for (const step of steps) {
     moves[step.key] = thrust(step, "plain");
     moves[onBeatId(step)] = thrust(step, "on");
   }
+  moves[FLAIL] = thrust(steps[0], "off");
   return moves;
 }

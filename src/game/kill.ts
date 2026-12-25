@@ -1,7 +1,6 @@
 import { BIG_KILL } from "../constants/hitFeel";
 import { KILL_BURST } from "../constants/kill";
 import { PAL } from "../constants/palette";
-import { FINALE, STAGE_WAVES } from "../constants/waves";
 import { sfx } from "../services/audio";
 import type { KillBlow } from "../types/body";
 import type { SourceId } from "../types/build";
@@ -10,12 +9,11 @@ import { PK } from "../types/particle";
 import { WHITE } from "../utils/color";
 import { TAU } from "../utils/math";
 import { isRiftGate } from "../utils/riftGate";
-import { eliteLeavesChest, isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
+import { eliteLeavesChest, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
 import { dropChest } from "./chests";
 import { dropCoins } from "./coins";
 import { throwBody } from "./effects/body";
 import { createKillBurst } from "./effects/killBurst";
-import { endWaveOnLastKill } from "./endWave";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { feat } from "./feat";
@@ -57,15 +55,12 @@ function lightShare(k: number): number {
 
 const LIMP_BLOW: KillBlow = { dir: 0, damage: 0, heavy: false, bodiesPassed: 0 };
 
-/** elites, mini bosses and the boss of any wave but the last leave a chest */
-const leavesChest = (e: Enemy): boolean =>
-  (e.elite && eliteLeavesChest(e)) ||
-  e.rank === "mini" ||
-  (e.rank === "boss" && (isAdventure() ? e.type !== FINALE.foe : game.wave < STAGE_WAVES));
+/** every mini boss and boss leaves a chest, and some elites do */
+const leavesChest = (e: Enemy): boolean => e.rank !== "minion" || (e.elite && eliteLeavesChest(e));
 
 /**
  * a dark burst of smoke and motes, orbs that fly back to Kael, experience orbs and coins to pick up, a chest from an
- * elite or a boss, and the wave's end when it was the last foe
+ * elite or a boss
  */
 export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLOW): void {
   if (e.rank === "minion" && !isRiftGate(e)) throwBody(e, blow, source);
@@ -137,7 +132,4 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   }
   if (e.rank === "boss" || e === stageBoss()) sfx.bossDefeat();
   else sfx.death();
-  if (!isAdventure() && !isTraining()) {
-    endWaveOnLastKill();
-  }
 }

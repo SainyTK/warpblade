@@ -5,6 +5,7 @@ import { eachHero } from "../game/coopHooks";
 import { character, game } from "../game/state";
 import { renderScene } from "../scene/renderScene";
 import { scene } from "../scene/scenery";
+import { masterDye } from "../store/mastery";
 import type { SpriteView, VfxCue } from "../types/stageView";
 import { formsOf, sheetId } from "../utils/forms";
 import { clamp } from "../utils/math";
@@ -46,7 +47,7 @@ function heroSprites(): SpriteView[] {
   const sprites: SpriteView[] = [];
   eachHero(() => {
     for (const form of formsOf(character)) {
-      void view.loadSheet(sheetId(character, form.id));
+      void view.loadSheet(sheetId(character, form.id), masterDye(character.id, form.id));
     }
     sprites.push(...heroViews());
   });

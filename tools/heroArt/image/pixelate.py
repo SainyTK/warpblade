@@ -20,6 +20,9 @@ def shrink(
     gw, gh = gx + math.ceil((right - ax) * scale), gy + math.ceil((bottom - ay) * scale)
     layer = rgba.copy()
     layer[~mask, 3] = 0
+    margin = math.ceil(1 / scale)
+    layer = np.pad(layer, ((margin, margin), (margin, margin), (0, 0)))
+    ax, ay = ax + margin, ay + margin
     image = Image.fromarray(np.rint(layer).astype(np.uint8), "RGBA").convert("RGBa")
     box = (ax - gx / scale, ay - gy / scale, ax + (gw - gx) / scale, ay + (gh - gy) / scale)
     return image.resize((gw, gh), Image.Resampling.BOX, box=box).convert("RGBA"), gx, gy

@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { RAM_CHARGE } from "./constants";
 
 export interface RamPose {
@@ -16,7 +14,7 @@ export interface RamPose {
 
 export function ramPose(e: Enemy, time: number): RamPose {
   if (e.state === "wind") {
-    const u = clamp(e.st / (RAM_CHARGE.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / RAM_CHARGE.windup);
     const paw = Math.max(0, Math.sin(e.st * 18)) * (u < 0.85 ? 1 : 0);
     return { head: u, lean: -1.5 * u, gait: 0, paw, storm: u, stretch: 0, daze: 0 };
   }

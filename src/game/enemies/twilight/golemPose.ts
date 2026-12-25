@@ -1,7 +1,5 @@
 import type { Enemy } from "../../../types/enemy";
 import { clamp, ease, lerp, TAU } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 
 export type Pt = readonly [number, number];
 
@@ -91,7 +89,6 @@ function walking(e: Enemy, t: number): GolemPose {
 }
 
 export function golemPose(e: Enemy, t: number): GolemPose {
-  const windup = waveScale(game.wave).windup;
   const rest = standing(e, t);
   if (e.air)
     return {
@@ -106,7 +103,7 @@ export function golemPose(e: Enemy, t: number): GolemPose {
     return { ...rest, drop: 1, lean: 1, nod: 1.5, backFist: [-8, -3], frontFist: [9, -2], heat: 0, eye: "shut" };
   if (e.state === "walk") return walking(e, t);
   if (e.state === "wind") {
-    const u = clamp(e.st / (0.6 * windup));
+    const u = clamp(e.st / 0.6);
     const p = ease.outCubic(u);
     return {
       ...rest,
@@ -130,7 +127,7 @@ export function golemPose(e: Enemy, t: number): GolemPose {
       smear: clamp(1 - e.st / PUNCH.smear),
     };
   if (e.state === "charge") {
-    const u = clamp(e.st / (0.8 * windup));
+    const u = clamp(e.st / 0.8);
     const p = ease.outCubic(clamp(u * 2.5));
     return {
       ...rest,

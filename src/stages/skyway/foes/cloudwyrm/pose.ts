@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BREATH } from "./constants";
 
 export interface WyrmPose {
@@ -16,7 +14,7 @@ export interface WyrmPose {
 export function wyrmPose(e: Enemy): WyrmPose {
   const aim = e.face > 0 ? e.ax : Math.PI - e.ax;
   if (e.state === "wind") {
-    const u = clamp(e.st / (BREATH.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / BREATH.windup);
     return { wave: 1.2 - u * 0.6, speed: 6, jaw: u * 0.6, charge: u, open: false, aim: clamp(aim, -0.9, 0.9) * u };
   }
   if (e.state === "beam") return { wave: 0.5, speed: 10, jaw: 1, charge: 1, open: false, aim: clamp(aim, -0.9, 0.9) };

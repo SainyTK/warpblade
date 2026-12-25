@@ -38,8 +38,8 @@ function circle(e: Enemy, dt: number): void {
   if (Math.abs(e.vx) > 8) e.face = Math.sign(e.vx);
 }
 
-function windUp(e: Enemy, dt: number, scale: number): void {
-  if (e.st < HAWK_DIVE.windup * scale * HAWK_DIVE.track) aim(e);
+function windUp(e: Enemy, dt: number): void {
+  if (e.st < HAWK_DIVE.windup * HAWK_DIVE.track) aim(e);
   const back = -Math.sign(e.ax - e.x) || -e.face;
   e.vx = approach(e.vx, back * 14, 260 * dt);
   e.vy = approach(e.vy, -16, 260 * dt);
@@ -47,7 +47,7 @@ function windUp(e: Enemy, dt: number, scale: number): void {
     particles.spawn(PK.SPARK, e.x + fxRng.range(-10, 10), e.y + fxRng.range(-6, 2), 0, -fxRng.range(10, 30), 0.2, {
       sparks: SKY_SPARKS.volt,
     });
-  if (e.st < HAWK_DIVE.windup * scale) return;
+  if (e.st < HAWK_DIVE.windup) return;
   const dx = e.ax - e.x;
   const dy = e.ay - e.y;
   const len = Math.hypot(dx, dy) || 1;
@@ -81,10 +81,10 @@ export function updateGalehawk(e: Enemy, dt: number, ts: number): void {
     if (e.cd <= 0 && near && foeSees(e) && hero.state !== "dead") {
       Object.assign(e, { state: "wind", st: 0 });
       aim(e);
-      game.fx.push(createDiveLine(e, HAWK_DIVE.windup * scale.windup));
+      game.fx.push(createDiveLine(e, HAWK_DIVE.windup));
       sfx.swing(1.4);
     }
-  } else if (e.state === "wind") windUp(e, dt, scale.windup);
+  } else if (e.state === "wind") windUp(e, dt);
   else if (e.state === "dive") dive(e);
   else {
     e.vx = approach(e.vx, 0, 120 * dt);

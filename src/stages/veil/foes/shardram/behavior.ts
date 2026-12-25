@@ -48,7 +48,7 @@ export function updateShardram(e: Enemy, dt: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, -e.face * 10, 200 * dt);
     if (fxRng.chance(dt * 9)) dust(e.x + e.face * 6, GROUND, 1, -e.face);
-    if (e.st >= RAM.wind * scale.windup && e.pinned <= 0) {
+    if (e.st >= RAM.wind && e.pinned <= 0) {
       Object.assign(e, { state: "charge", st: 0, n: 0, ax: e.x });
       sfx.lunge();
       dust(e.x, GROUND, 5, -e.face);

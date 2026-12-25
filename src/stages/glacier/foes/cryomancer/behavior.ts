@@ -43,7 +43,7 @@ function walk(e: Enemy, dt: number): void {
     const x = clampStageX(hero.x, 8);
     const y = surfaceBelow(x, hero.y - 2);
     Object.assign(e, { state: "wind", st: 0, ax: x });
-    game.fx.push(createIceSpike(x, y, CRYO.cast * waveScale(game.wave).windup, CRYO_HITS.spike * e.power));
+    game.fx.push(createIceSpike(x, y, CRYO.cast, CRYO_HITS.spike * e.power));
   }
 }
 
@@ -62,7 +62,7 @@ export function updateCryomancer(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.6 * ts)) gather(e);
-    if (e.st >= CRYO.cast * scale.windup) Object.assign(e, { state: "shoot", st: 0 });
+    if (e.st >= CRYO.cast) Object.assign(e, { state: "shoot", st: 0 });
   } else if (e.state === "shoot") {
     if (e.st >= CRYO.slam) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= CRYO.recover) Object.assign(e, { state: "walk", st: 0, cd: rng.range(1.4, 2.2) * scale.cooldown });

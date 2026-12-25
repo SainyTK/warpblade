@@ -1,3 +1,4 @@
+import type { MasterDye } from "../types/masterDye";
 import type { SpriteView, VfxCue } from "../types/stageView";
 
 export interface StageFrame {
@@ -13,7 +14,7 @@ export interface StageFrame {
 
 export interface StageView {
   draw(frame: StageFrame): void;
-  loadSheet(id: string): Promise<void>;
+  loadSheet(id: string, dye?: MasterDye | null): Promise<void>;
   sheetReady(id: string): boolean;
   readonly canvas: HTMLCanvasElement;
   reset(): void;

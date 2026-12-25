@@ -1,5 +1,7 @@
-import { loadBitmap } from "../services/images";
+import { loadDyed } from "../services/images";
+import { masterDye } from "../store/mastery";
 import type { FormId, HeroSheet } from "../types/heroSheet";
+import type { MasterDye } from "../types/masterDye";
 import { BASE_FORM } from "../utils/forms";
 import { portraitUrl } from "./portrait";
 
@@ -18,12 +20,17 @@ function sheetOf(hero: string, form: FormId): { url: string; sheet: HeroSheet } 
 export const hasFrame = (hero: string, form: FormId, frame: string): boolean =>
   !!(sheetOf(hero, form) ?? sheetOf(hero, BASE_FORM))?.sheet.frames[frame];
 
-async function cutFrame(url: string, sheet: HeroSheet, name: string): Promise<string | undefined> {
+async function cutFrame(
+  url: string,
+  sheet: HeroSheet,
+  name: string,
+  dye: MasterDye | null,
+): Promise<string | undefined> {
   const frame = sheet.frames[name];
   if (!frame) {
     return undefined;
   }
-  const image = await loadBitmap(url);
+  const image = await loadDyed(url, dye);
   const canvas = document.createElement("canvas");
   canvas.width = frame.w;
   canvas.height = frame.h;
@@ -32,13 +39,14 @@ async function cutFrame(url: string, sheet: HeroSheet, name: string): Promise<st
 }
 
 function figureUrl(hero: string, form: FormId, frame: string): Promise<string | undefined> {
-  const key = `${hero}/${form}/${frame}`;
+  const dye = masterDye(hero, form);
+  const key = `${hero}/${form}/${frame}/${dye ? "master" : "own"}`;
   const hit = cut.get(key);
   if (hit) {
     return hit;
   }
   const found = sheetOf(hero, form) ?? sheetOf(hero, BASE_FORM);
-  const pending = found ? cutFrame(found.url, found.sheet, frame) : Promise.resolve(undefined);
+  const pending = found ? cutFrame(found.url, found.sheet, frame, dye) : Promise.resolve(undefined);
   cut.set(key, pending);
   return pending;
 }

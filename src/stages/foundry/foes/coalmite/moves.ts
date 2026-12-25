@@ -62,7 +62,7 @@ export function updateCoalmite(e: Enemy, dt: number, ts: number): void {
         sparks: FORGE_SPARKS.molten,
       });
     if (e.pinned > 0) e.st = Math.min(e.st, MITE_TIMES.wind * 0.9);
-    if (e.st >= MITE_TIMES.wind * waveScale(game.wave).windup) startHop(e);
+    if (e.st >= MITE_TIMES.wind) startHop(e);
   } else if (e.state === "lunge") hop(e);
   else if (e.st >= MITE_TIMES.recover)
     Object.assign(e, { state: "walk", st: 0, ay: 0, cd: rng.range(0.9, 1.5) * waveScale(game.wave).cooldown });

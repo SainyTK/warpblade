@@ -17,7 +17,7 @@ import { createAimLine } from "./aimLine";
 import { VOLT_SPARKS } from "./colors";
 import { VOLTFLY, VOLTFLY_HITS } from "./constants";
 
-export const aimTime = (): number => VOLTFLY.aim * waveScale(game.wave).windup;
+export const aimTime = (): number => VOLTFLY.aim;
 
 function hover(e: Enemy, dt: number): void {
   turnToHero(e, dt);

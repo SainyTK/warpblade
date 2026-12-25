@@ -44,7 +44,7 @@ function drift(e: Enemy, dt: number): void {
 }
 
 function pour(e: Enemy, dt: number, ts: number): void {
-  const windup = WARDLAMP.pour * waveScale(game.wave).windup;
+  const windup = WARDLAMP.pour;
   const lockAt = windup * WARDLAMP.lock;
   if (e.st < lockAt) e.ax = approach(e.ax, hero.x, 140 * dt);
   glide(e, e.ax, hero.y - WARDLAMP.hover, dt, WARDLAMP.pace * 1.4);

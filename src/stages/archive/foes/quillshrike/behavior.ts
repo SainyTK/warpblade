@@ -34,13 +34,13 @@ function circle(e: Enemy, dt: number): void {
   steer(e, tx, ty, dt);
   if (e.cd <= 0 && hero.state !== "dead" && foeSees(e)) {
     Object.assign(e, { state: "wind", st: 0, ax: hero.x });
-    game.fx.push(createDiveMark(e, QUILLSHRIKE.wind * waveScale(game.wave).windup));
+    game.fx.push(createDiveMark(e, QUILLSHRIKE.wind));
     sfx.swing(0.6);
   }
 }
 
 function aim(e: Enemy, dt: number, ts: number): void {
-  const windup = QUILLSHRIKE.wind * waveScale(game.wave).windup;
+  const windup = QUILLSHRIKE.wind;
   if (e.st < windup * QUILLSHRIKE.lock) e.ax = clampStageX(approach(e.ax, hero.x, 120 * dt), 12);
   e.face = Math.sign(e.ax - e.x) || e.face;
   e.vx = approach(e.vx, 0, 200 * dt);

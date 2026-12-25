@@ -1,0 +1,51 @@
+import { own } from "../../../combat";
+import { hero } from "../../../game/state";
+
+export interface RoundState {
+  rounds: number;
+  hot: number;
+}
+
+export type Round = "hot" | "plain";
+
+const CAPS: Readonly<Record<string, number>> = { base: 6, siege: 6, deadeye: 8 };
+const HOT_POWER = 1.5;
+
+export const roundCap = (): number => CAPS[hero.form] ?? CAPS.base;
+
+export const freshRounds = (): RoundState => ({ rounds: roundCap(), hot: 0 });
+
+export const roundsLeft = (): number => own<RoundState>().rounds;
+
+export const hotLeft = (): number => own<RoundState>().hot;
+
+export function takeRound(): Round | null {
+  const state = own<RoundState>();
+  if (state.rounds < 1) {
+    return null;
+  }
+  state.rounds--;
+  if (state.hot > 0) {
+    state.hot--;
+    return "hot";
+  }
+  return "plain";
+}
+
+export function emptyRounds(): number {
+  const state = own<RoundState>();
+  const had = state.rounds;
+  state.rounds = 0;
+  state.hot = 0;
+  return had;
+}
+
+export function loadRounds(count: number, hot = false): void {
+  const state = own<RoundState>();
+  state.rounds = Math.min(roundCap(), state.rounds + count);
+  if (hot) {
+    state.hot = Math.min(state.rounds, state.hot + count);
+  }
+}
+
+export const roundPower = (round: Round | null): number => (round === "hot" ? HOT_POWER : 1);

@@ -1,8 +1,6 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { lerp, smooth } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BLIGHT } from "../../colors";
 import { ROLL } from "./rotcrawler";
 
@@ -15,7 +13,7 @@ type Pt = [number, number];
 
 function curlOf(e: Enemy): number {
   if (e.air) return 1;
-  if (e.state === "wind") return smooth(0.2, 0.85, e.st / (ROLL.shake * waveScale(game.wave).windup));
+  if (e.state === "wind") return smooth(0.2, 0.85, e.st / ROLL.shake);
   if (e.state === "lunge") return 1;
   if (e.state === "recover") return 1 - smooth(0, ROLL.unroll, e.st);
   return 0;

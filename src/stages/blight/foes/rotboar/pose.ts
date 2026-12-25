@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BOAR_TIMES } from "./moves";
 
 export type Pt = readonly [number, number];
@@ -19,7 +17,7 @@ export interface BoarPose {
 }
 
 function pawing(e: Enemy, time: number): BoarPose {
-  const k = clamp(e.st / (BOAR_TIMES.paw * waveScale(game.wave).windup));
+  const k = clamp(e.st / BOAR_TIMES.paw);
   const scrape = Math.sin(e.st * Math.PI * 6);
   return {
     bob: 0.5 + Math.abs(scrape) * 0.3,

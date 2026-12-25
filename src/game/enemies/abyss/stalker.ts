@@ -72,7 +72,7 @@ export function updateStalker(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= 0.55 * ws.windup) claw(e);
+    if (e.st >= 0.55) claw(e);
   } else if (e.state === "swipe") {
     if (e.st >= 0.2) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "burrow") {
@@ -95,7 +95,7 @@ export function updateStalker(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.SPARK, e.x + fxRng.range(-8, 8), GROUND - 1, 0, -fxRng.range(30, 70), 0.2, {
         sparks: VOID_SPARKS,
       });
-    if (e.st >= 0.65 * ws.windup) rise(e);
+    if (e.st >= 0.65) rise(e);
   } else if (e.state === "hop") {
     if (e.st >= RISE) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= 0.7) Object.assign(e, { state: "walk", st: 0, n: 0, cd: rng.range(0.9, 1.7) * ws.cooldown });

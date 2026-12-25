@@ -67,7 +67,7 @@ export interface EnemyKind {
   delaysSignature?(e: Enemy): boolean;
   /** a tint of its own state over its sprite, such as a cooled body; a hit's flash, a freeze or a slow field tints over it */
   tint?(e: Enemy): { color: Color; amount: number } | null;
-  /** a word of its own on the plate over it, shown when neither STAGGERED nor REELING is */
+  /** a word of its own on the plate over it, shown when STAGGERED is not */
   callout?(e: Enemy): CalloutWord | null;
   /** MP orbs it drops, when not the rank's usual count */
   orbs?: number;

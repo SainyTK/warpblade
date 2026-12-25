@@ -23,7 +23,7 @@ export const WICK = {
 } as const;
 export const WICK_HITS = { swoop: 6 } as const;
 
-export const flareTime = (): number => WICK.flare * waveScale(game.wave).windup;
+export const flareTime = (): number => WICK.flare;
 
 function hover(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;

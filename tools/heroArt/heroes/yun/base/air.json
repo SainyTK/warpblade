@@ -1,0 +1,15 @@
+{
+  "intro": "gliding, air steps and finishing moves in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["glide", "gliding high in the air, body almost level, both arms spread wide like wings, long sleeves and robe floating out behind and below, legs together, jian held along the right forearm"],
+    ["airStep", "stepping on the air: one knee driven up high in front, the other leg stretched down behind, body upright and light, arms out low for balance, robe and sleeves streaming down and back"],
+    ["airPalm", "EMPTY hands, no sword anywhere: in the air, a downward open palm strike ahead and below, legs tucked behind, sleeves streaming up"],
+    ["rainCall", "calling a rain of swords: standing tall, right arm raised straight up with two fingers pointing at the sky, an EMPTY hand, left hand at the chest, robe and hair blown upward"],
+    ["burstA", "floating just above the floor, arms spread wide and palms open, head raised, EMPTY hands, robe, sleeves and hair rising in a great wind, eyes shining"],
+    ["burstB", "both arms swept down and forward together with two fingers of each hand pointing ahead and down, EMPTY hands, body leaning forward, robe and sleeves blown back hard"],
+    ["executeA", "leaping up high with the jian raised overhead in both hands, body arched like a bow, robe and sleeves flowing down"],
+    ["executeB", "the finishing thrust: sliding past low to the floor, the jian thrust straight through ahead at full reach, one leg stretched far behind, robe and hair a long streak"]
+  ],
+  "refs": ["yun/base/key"],
+  "grounded": ["rainCall", "executeB"]
+}

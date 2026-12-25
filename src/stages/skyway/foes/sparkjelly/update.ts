@@ -26,7 +26,7 @@ export function updateSparkjelly(e: Enemy, dt: number, ts: number): void {
     const near = Math.hypot(hero.x - e.x, hero.y - 16 - e.y) < DRIFT.reach;
     if (e.cd <= 0 && near && foeSees(e) && hero.state !== "dead") {
       Object.assign(e, { state: "wind", st: 0 });
-      game.fx.push(createDischargeMark(e, JELLY_TIMES.windup * scale.windup));
+      game.fx.push(createDischargeMark(e, JELLY_TIMES.windup));
       sfx.chime(3);
     }
   } else if (e.state === "wind") {
@@ -36,7 +36,7 @@ export function updateSparkjelly(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.SPARK, e.x + fxRng.range(-7, 7), e.y + fxRng.range(-6, 10), 0, 0, 0.15, {
         sparks: SKY_SPARKS.volt,
       });
-    if (e.st >= JELLY_TIMES.windup * scale.windup) {
+    if (e.st >= JELLY_TIMES.windup) {
       game.fx.push(createDischarge(e.x, e.y, JELLY_HITS.discharge * e.power));
       Object.assign(e, { state: "beam", st: 0 });
       sfx.thunder();

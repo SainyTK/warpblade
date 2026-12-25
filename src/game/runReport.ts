@@ -39,7 +39,6 @@ export function runReport(outcome: RunOutcome, earns = true): RunReport {
   return {
     hero: character.id,
     seconds,
-    cleared: game.cleared,
     level: progress.level,
     kills: game.kills,
     form: hero.form,

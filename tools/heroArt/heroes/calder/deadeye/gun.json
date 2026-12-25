@@ -1,0 +1,51 @@
+{
+  "intro": "quick draw shots, crossed guns and a coin toss with a slim gun sword and a revolver, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "draw",
+      "a quick draw: the revolver in his left hand fired straight ahead at chest height with the arm fully extended, the slim gun sword held back low, shoulders square, hat brim low"
+    ],
+    [
+      "drawDown",
+      "in the air, firing the revolver straight down below him, the slim gun sword held up behind, legs spread, duster flaring up"
+    ],
+    [
+      "crossA",
+      "crossing both weapons in front of his chest, the slim gun sword and the revolver forming an X, crouched and coiled"
+    ],
+    [
+      "crossB",
+      "both weapons thrust forward together at chest height, arms straight, the slim gun sword and the revolver side by side pointing ahead, front knee deeply bent"
+    ],
+    [
+      "whip",
+      "a pistol whip: swinging the revolver butt-first down across ahead at face height, body twisting, the slim gun sword held back"
+    ],
+    [
+      "coinToss",
+      "flicking a coin up with his left thumb, the revolver held loosely at his hip, the slim gun sword resting on his shoulder, head tipped up watching the coin"
+    ],
+    [
+      "reload",
+      "spinning the open cylinder of the revolver against his forearm, the slim gun sword under his arm, eyes down, one heel lifted"
+    ],
+    [
+      "coin",
+      "ONLY one small shiny gold coin seen face on by itself, no character, centred in the cell, about one twelfth of the height of the character"
+    ]
+  ],
+  "refs": [
+    "calder/deadeye/key"
+  ],
+  "grounded": [
+    "draw",
+    "crossA",
+    "crossB",
+    "whip",
+    "coinToss",
+    "reload"
+  ],
+  "items": [
+    "coin"
+  ]
+}

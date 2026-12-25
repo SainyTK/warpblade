@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { unbound } from "./behavior";
 import { FOLIANT } from "./moves";
 
@@ -21,10 +19,9 @@ const REST = { near: [11, -15] as Pt, far: [-10, -16] as Pt };
 const OVERHEAD = { near: [6, -50] as Pt, far: [-4, -51] as Pt };
 
 export function foliantPose(e: Enemy, time: number): FoliantPose {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "wind") {
-    const k = clamp(e.st / (FOLIANT.slamWind * windup * 0.6));
-    const strain = clamp(e.st / (FOLIANT.slamWind * windup));
+    const k = clamp(e.st / (FOLIANT.slamWind * 0.6));
+    const strain = clamp(e.st / FOLIANT.slamWind);
     return {
       near: mixPt(REST.near, OVERHEAD.near, k),
       far: mixPt(REST.far, OVERHEAD.far, k),
@@ -36,7 +33,7 @@ export function foliantPose(e: Enemy, time: number): FoliantPose {
   }
   if (e.state === "swipe") return { near: [14, -4], far: [6, -4], drop: 5, stride: 0, open: 0.3, glow: 1 };
   if (e.state === "charge") {
-    const k = clamp(e.st / (FOLIANT.shoveWind * windup * 0.6));
+    const k = clamp(e.st / (FOLIANT.shoveWind * 0.6));
     return {
       near: mixPt(REST.near, [-6, -26], k),
       far: mixPt(REST.far, [5, -20], k),

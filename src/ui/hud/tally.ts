@@ -1,7 +1,7 @@
 import { game } from "../../game/state";
 import { isTraining } from "../../game/training";
-import { skillArtUrl } from "../../skillArt";
 import { inRoom, roomView } from "../../store/coop";
+import { atlasIconUrl } from "../atlasIcon";
 import { changeGate } from "../changeGate";
 import { coinIcon } from "../coinIcon";
 import { byId } from "../dom";
@@ -18,7 +18,7 @@ function showIcons(): void {
   if (iconsShown) return;
   iconsShown = true;
   coinCount.prepend(coinIcon());
-  killIcon.src = skillArtUrl("curse") ?? "";
+  killIcon.src = atlasIconUrl("curse");
 }
 
 function statusText(): string {

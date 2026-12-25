@@ -1,0 +1,50 @@
+{
+  "intro": "shooting and reloading a gun sword in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "shot",
+      "firing the gun sword one-handed straight ahead at chest height, arm fully extended, blade level, the recoil rocking his shoulders back, free hand open"
+    ],
+    [
+      "shotKick",
+      "a heavy recoil: firing straight ahead, body thrown backward off balance, one foot off the floor, arm still extended with the gun sword level, coat flying forward"
+    ],
+    [
+      "shotDown",
+      "in the air, firing the gun sword straight down below him with both hands, legs spread wide, body pushed upward, coat flaring out"
+    ],
+    [
+      "triggerAir",
+      "in the air, the gun sword held straight ahead at chest height, knees tucked, body rocked back by recoil, coat flying behind"
+    ],
+    [
+      "triggerLow",
+      "firing from a low wide stance after a spinning cut: crouched, the gun sword held level just above knee height pointing ahead, braced against the recoil, coat spread behind"
+    ],
+    [
+      "grenadeA",
+      "kneeling on one knee, aiming the gun sword ahead and slightly up like a launcher, left hand steadying the blade, a fat brass shell at the muzzle"
+    ],
+    [
+      "grenadeB",
+      "kneeling on one knee, rocked back by a big recoil, the gun sword tipped up, left hand flung off the blade, coat blown back"
+    ],
+    [
+      "grenade",
+      "ONLY a small round brass grenade shell with a red band by itself, no character, centred in the cell, about one eighth of the height of the character"
+    ]
+  ],
+  "refs": [
+    "calder/base/key"
+  ],
+  "grounded": [
+    "shot",
+    "shotKick",
+    "triggerLow",
+    "grenadeA",
+    "grenadeB"
+  ],
+  "items": [
+    "grenade"
+  ]
+}

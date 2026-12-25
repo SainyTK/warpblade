@@ -2,7 +2,7 @@ import type { Enemy } from "../../types/enemy";
 import { coop } from "../coopHooks";
 
 /** in a co-op room, remember the hero in play as the one who set this foe burning */
-export function markBurner(e: Enemy): void {
+function markBurner(e: Enemy): void {
   const room = coop();
   if (!room) return;
   e.burner = {};

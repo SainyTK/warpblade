@@ -1,0 +1,15 @@
+{
+  "intro": "fighting from a flying sword and finishing moves in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["rideSend", "standing on a flying sword in mid air, crouched, both arms thrust down ahead of him with two fingers pointing at the floor, EMPTY hands, ribbons streaming up"],
+    ["rideRecall", "standing on a flying sword in mid air, both arms swept up and back over his head as if pulling a rope from below, EMPTY hands, ribbons swirling"],
+    ["rideGuard", "standing calmly on a flying sword in mid air, both hands raised before his chest, two fingers upright, robe and ribbons floating in a slow circle around him"],
+    ["airRecall", "in the air, legs tucked, right arm reaching down and out with the palm open as if calling something up to him, EMPTY hand, ribbons floating"],
+    ["airSweepA", "in the air, body twisted back, the jian drawn behind his left hip in the right hand, knees tucked, ribbons wrapped around him"],
+    ["airSweepB", "in the air, the jian swung flat all the way out in front at full reach, legs kicked back, ribbons and robe flaring in a wide arc"],
+    ["executeA", "leaping up high with the jian raised overhead in both hands, body arched like a bow, ribbons flowing down"],
+    ["executeB", "the finishing thrust: sliding past low to the floor, the jian thrust straight through ahead at full reach, one leg stretched far behind, ribbons a long streak"]
+  ],
+  "refs": ["yun/immortal/key"],
+  "grounded": ["executeB"]
+}

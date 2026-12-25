@@ -1,6 +1,5 @@
 import { ascended, breakFoe, formRamp, isBroken, own, tech } from "../../../combat";
 import { enemyBox, enemyCenter, enemyHalfWidth } from "../../../game/enemies/enemy";
-import { markFoe } from "../../../game/enemies/skillStatus";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
@@ -16,7 +15,7 @@ export interface RivalState {
 
 export const freshRival = (): RivalState => ({ rival: null, points: 0, ringIn: 0, feud: false });
 
-const MARK = { source: "cerise-rival", seconds: 1, bonus: 0.25, bad: 0.4 } as const;
+const RIVAL_TAKES = { named: 1.25, badBlood: 1.4 } as const;
 const SIGHT = { ahead: 170, behind: 6, high: 120 } as const;
 const NEXT_REACH = 140;
 const RING_EVERY = 0.18;
@@ -34,6 +33,13 @@ export const rivalOf = (): Enemy | null => {
   const rival = state().rival;
   return rival && alive(rival) ? rival : null;
 };
+
+export function againstRival(e: Enemy): number {
+  if (e !== rivalOf()) {
+    return 1;
+  }
+  return tech("ce_c_mark") > 0 ? RIVAL_TAKES.badBlood : RIVAL_TAKES.named;
+}
 
 export function foeAhead(): Enemy | null {
   let best: Enemy | null = null;
@@ -130,7 +136,6 @@ export function tickRival(dt: number): void {
   if (!rival) {
     return;
   }
-  markFoe(rival, MARK.source, MARK.seconds, tech("ce_c_mark") > 0 ? MARK.bad : MARK.bonus);
   feud(rival);
   s.ringIn -= dt;
   if (s.ringIn <= 0) {

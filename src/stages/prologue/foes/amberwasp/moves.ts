@@ -15,7 +15,7 @@ import { waveScale } from "../../../../utils/progression";
 import { createAimLine } from "./aim";
 import { WASP, WASP_HITS } from "./constants";
 
-export const windTime = (): number => WASP.wind * waveScale(game.wave).windup;
+export const windTime = (): number => WASP.wind;
 export const aimLocked = (e: Enemy): boolean => e.st >= windTime() * WASP.lockAt;
 
 const aimAt = (e: Enemy): number => Math.atan2(hero.y - 16 - e.y, hero.x - e.x);

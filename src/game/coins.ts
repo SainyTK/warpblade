@@ -2,7 +2,7 @@ import { LODESTONE_BONUS } from "../constants/armoryTuning";
 import { COIN_BONUS, COIN_DROP, COIN_MOTION as M } from "../constants/coins";
 import { COIN_GOLD } from "../constants/palette";
 import { COIN_TURNS, LYING_PICKUP_LIFT } from "../constants/pickupPixels";
-import { ELITE } from "../constants/waves";
+import { ELITE_COINS } from "../constants/waves";
 import { sfx } from "../services/audio";
 import { addCoins, hasGear, runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
@@ -19,7 +19,7 @@ import { spriteTouchesHero, surfaceBelow } from "./world";
 /** what a foe's coins come to before the bonus: a minion's share of the wave's coins, an elite's multiple, a boss's all */
 function coinBase(e: Enemy): number {
   const base = COIN_DROP[e.type];
-  if (e.elite) return base * ELITE.coins;
+  if (e.elite) return base * ELITE_COINS;
   return e.rank === "minion" ? base * coinShare(game.wave) : base;
 }
 

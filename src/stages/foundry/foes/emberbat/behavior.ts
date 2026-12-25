@@ -89,7 +89,7 @@ export function updateEmberbat(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.EMBER, e.x + fxRng.range(-8, 8), e.y + fxRng.range(-3, 3), 0, 10, 0.3, {
         sparks: FORGE_SPARKS.ember,
       });
-    if (e.st >= BAT_TIMES.wind * waveScale(game.wave).windup) startSwoop(e);
+    if (e.st >= BAT_TIMES.wind) startSwoop(e);
   } else if (e.state === "dive") {
     swoop(e);
     return;

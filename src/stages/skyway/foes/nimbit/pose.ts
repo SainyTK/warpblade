@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { NIMBIT_HOP } from "./moves";
 
 export interface NimbitPose {
@@ -15,7 +13,7 @@ export interface NimbitPose {
 
 export function nimbitPose(e: Enemy, time: number): NimbitPose {
   if (e.state === "wind") {
-    const u = clamp(e.st / (NIMBIT_HOP.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / NIMBIT_HOP.windup);
     return { squash: 1.6 * u, lift: 0, step: 0, storm: u, spark: Math.sin(e.st * (20 + u * 40)) > 0, dazed: false };
   }
   if (e.state === "hop") return { squash: -1.4, lift: 1, step: 0, storm: 1, spark: true, dazed: false };

@@ -26,7 +26,7 @@ export function updateHusk(e: Enemy, dt: number, ts: number): void {
       Object.assign(e, { state: "wind", st: 0 });
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= 0.55 * waveScale(game.wave).windup) {
+    if (e.st >= 0.55) {
       Object.assign(e, { state: "swipe", st: 0 });
       game.fx.push(
         createSlash(e.x, e.y, e.face, {

@@ -42,7 +42,7 @@ export function updateShardling(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 200 * dt);
     e.vy = approach(e.vy, 0, 200 * dt);
-    if (e.st < SHARDLING.wind * scale.windup * 0.7) {
+    if (e.st < SHARDLING.wind * 0.7) {
       e.face = Math.sign(dx) || e.face;
       e.ax = aimAt(e);
     }
@@ -61,7 +61,7 @@ export function updateShardling(e: Enemy, dt: number, ts: number): void {
         },
       );
     }
-    if (e.st >= SHARDLING.wind * scale.windup) {
+    if (e.st >= SHARDLING.wind) {
       Object.assign(e, { state: "shoot", st: 0 });
       fire(e);
     }

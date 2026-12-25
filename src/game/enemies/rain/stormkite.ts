@@ -37,7 +37,7 @@ export function updateStormkite(e: Enemy, dt: number, ts: number): void {
     e.vy = approach(e.vy, clamp((top - e.y) * 4, -90, 90), 500 * dt);
     if ((Math.abs(dx) < 4 && Math.abs(top - e.y) < 6) || e.st > 0.9) {
       Object.assign(e, { state: "wind", st: 0, ax: e.x });
-      game.fx.push(createStormMark(e, KITE_WINDUP * scale.windup));
+      game.fx.push(createStormMark(e, KITE_WINDUP));
     }
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
@@ -47,7 +47,7 @@ export function updateStormkite(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.SPARK, e.x + fxRng.range(-6, 6), e.y + fxRng.range(-4, 6), 0, fxRng.range(20, 60), 0.15, {
         sparks: STORM_SPARKS,
       });
-    if (e.st >= KITE_WINDUP * scale.windup) {
+    if (e.st >= KITE_WINDUP) {
       game.fx.push(createStormBolt(e.ax, e.y + 6, RAIN_HITS.kiteStrike * e.power));
       Object.assign(e, { state: "beam", st: 0 });
       sfx.thunder();

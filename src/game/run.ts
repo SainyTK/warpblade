@@ -1,6 +1,5 @@
 import { clearObjects, resetForm } from "../combat";
 import { BASE_FORM } from "../utils/forms";
-import { emptyStream } from "../utils/waves";
 import { resetAdventure } from "./adventure";
 import { clearBanners, showBanner } from "./banners";
 import { clearChests } from "./chests";
@@ -15,7 +14,7 @@ import { freshHero, game, hero, progress } from "./state";
 import { clearFields } from "./timeFields";
 import { resetTraining } from "./training";
 
-/** after a fall, a cleared stage or a restart from the menu: Kael starts over at level 1 from wave 1 */
+/** after a fall, a cleared stage or a restart from the menu: the hero starts over at level 1 */
 export function resetRun(banner = "Rise again"): void {
   bankCoins();
   resetAdventure();
@@ -32,16 +31,10 @@ export function resetRun(banner = "Rise again"): void {
     wave: 0,
     kills: 0,
     clock: 0,
-    cleared: 0,
-    clearedAt: 0,
-    lull: "toNext",
-    waveTimer: 1.5,
-    stream: emptyStream(),
     pickups: [],
     coinDrops: [],
     xpOrbs: [],
     shards: [],
-    finale: "none",
     numbers: [],
     blazes: [],
     fx: [],

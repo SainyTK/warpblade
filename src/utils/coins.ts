@@ -1,5 +1,7 @@
 import { COIN_PAID_FOES } from "../constants/coins";
-import { waveQuota } from "./waves";
+import { WAVE_QUOTA } from "../constants/waves";
+
+const waveQuota = (wave: number): number => Math.round(WAVE_QUOTA.base * WAVE_QUOTA.growth ** (wave - 1));
 
 /** the share of its base coins a minion drops in a wave, so a run's coins stay level as waves bring more foes */
 export const coinShare = (wave: number): number =>

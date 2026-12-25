@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { RAY_VOLLEY } from "./constants";
 
 export interface RayPose {
@@ -14,7 +12,7 @@ export interface RayPose {
 
 export function rayPose(e: Enemy, time: number): RayPose {
   if (e.state === "wind") {
-    const u = clamp(e.st / (RAY_VOLLEY.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / RAY_VOLLEY.windup);
     return { flap: -0.6 * u, curl: u, tilt: -0.12 * u, charge: u, whip: Math.sin(time * 14) * u };
   }
   if (e.state === "shoot") return { flap: 1, curl: 0, tilt: 0.1, charge: 1, whip: 1 };

@@ -1,9 +1,4 @@
 import type { StageGrade } from "./run";
-/** the best this browser has done in solo runs */
-export interface RunRecords {
-  /** the fastest run time, in seconds, to clear each wave: index 0 is wave 1; its length is the most waves cleared */
-  splits: number[];
-}
 
 export interface StageBest {
   clears: number;

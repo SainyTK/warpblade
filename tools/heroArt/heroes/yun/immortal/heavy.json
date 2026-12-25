@@ -1,0 +1,16 @@
+{
+  "intro": "calling flying swords back and cutting with a jian in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["recallA", "calling his swords home: wide stance, both arms stretched far out to the sides with the palms open, EMPTY hands, ribbons pulled outward, chin raised"],
+    ["recallB", "catching the returning swords: body turned side-on, right arm swept back past his shoulder with the jian caught in that hand pointing behind him, ribbons and hair whipped back"],
+    ["sweepA", "wind-up for a wide cut: body twisted hard to the back, the jian held low behind his left hip in the right hand, knees bent, ribbons wrapping around him"],
+    ["sweepB", "the wide cut at full reach: long low stance, right arm swung all the way out in front, the jian level at waist height pointing right, robe and ribbons flaring in an arc"],
+    ["leap", "commanding his swords: light on the balls of his feet, right arm flicked out ahead and up with two fingers pointing, EMPTY hand, ribbons snapping upward"],
+    ["leapDown", "commanding his swords downward: right arm chopped down ahead with two fingers pointing at the floor, EMPTY hand, knees bent, ribbons swinging forward"],
+    ["guard", "calm guarding stance with EMPTY hands: feet apart, both hands raised before his chest, two fingers of the right hand upright, robe, ribbons and hair lifting as if in a wind from below"],
+    ["sword", "ONLY one small flying sword by itself, no character, no hand: a straight silver sword with a blue tassel lying perfectly level, tip pointing right, centred in the cell"]
+  ],
+  "refs": ["yun/immortal/key"],
+  "grounded": ["recallA", "recallB", "sweepA", "sweepB", "leap", "leapDown", "guard"],
+  "items": ["sword"]
+}

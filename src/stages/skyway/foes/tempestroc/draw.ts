@@ -1,8 +1,6 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SKY_FOES as C } from "../colors";
 import { featherWing, type WingStyle } from "../wing";
 import { type At, body, head, type RocPose, tail, talons, veins } from "./look";
@@ -16,7 +14,7 @@ const FOLDED = Math.PI - 0.3;
 
 function windShare(e: Enemy, move: keyof typeof ROC_WINDUP): number {
   const storm = stormy(e) ? ROC_STORM_WINDUP : 1;
-  return clamp(e.st / (ROC_WINDUP[move] * storm * waveScale(game.wave).windup));
+  return clamp(e.st / (ROC_WINDUP[move] * storm));
 }
 
 function poseOf(e: Enemy, time: number): RocPose {

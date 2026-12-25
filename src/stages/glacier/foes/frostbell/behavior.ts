@@ -19,7 +19,6 @@ function steer(e: Enemy, tx: number, ty: number, dt: number): void {
 }
 
 function choose(e: Enemy): void {
-  const scale = waveScale(game.wave);
   const hymn = e.ay !== 1 && hymnAllies(e).length > 0;
   e.ay = hymn ? 1 : 0;
   if (hymn) {
@@ -27,7 +26,7 @@ function choose(e: Enemy): void {
     return;
   }
   Object.assign(e, { state: "wind", st: 0 });
-  game.fx.push(createTollWarning(e, BELL.tollWind * scale.windup));
+  game.fx.push(createTollWarning(e, BELL.tollWind));
   sfx.chime(0);
 }
 
@@ -48,11 +47,10 @@ function rest(e: Enemy, wait: number): void {
 }
 
 export function updateFrostbell(e: Enemy, dt: number, ts: number): void {
-  const scale = waveScale(game.wave);
   if (e.state === "drift") hover(e, dt);
   else if (e.state === "summon") {
     steer(e, e.x, e.y, dt);
-    if (e.st >= BELL.hymnWind * scale.windup) {
+    if (e.st >= BELL.hymnWind) {
       singHymn(e);
       Object.assign(e, { state: "beam", st: 0 });
     }
@@ -65,7 +63,7 @@ export function updateFrostbell(e: Enemy, dt: number, ts: number): void {
         col: BELL_COLORS.rune[1],
         size: 0.6,
       });
-    if (e.st >= BELL.tollWind * scale.windup) {
+    if (e.st >= BELL.tollWind) {
       game.fx.push(createTollRing(e));
       shake(0.15, 2);
       sfx.chime(4);

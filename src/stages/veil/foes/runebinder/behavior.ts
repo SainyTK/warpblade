@@ -40,7 +40,7 @@ function walk(e: Enemy, dt: number): void {
   } else if (gap < BINDER.far) {
     const x = clampStageX(hero.x, 12);
     Object.assign(e, { state: "wind", st: 0, n: SEAL, vx: 0, ax: x });
-    game.fx.push(createRuneSeal(x, BINDER.seal * waveScale(game.wave).windup, BINDER_HITS.seal * e.power));
+    game.fx.push(createRuneSeal(x, BINDER.seal, BINDER_HITS.seal * e.power));
     sfx.chime(0);
   }
 }
@@ -68,7 +68,7 @@ export function updateRunebinder(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.6 * ts)) gather(e);
-    if (e.st >= (e.n === BASH ? BINDER.bashWind : BINDER.sealWind) * scale.windup) release(e);
+    if (e.st >= (e.n === BASH ? BINDER.bashWind : BINDER.sealWind)) release(e);
   } else if (e.state === "swipe") {
     shove(e);
     e.vx = approach(e.vx, 0, 400 * dt);
@@ -77,7 +77,7 @@ export function updateRunebinder(e: Enemy, dt: number, ts: number): void {
       dust(e.x + e.face * 18, GROUND, 3);
     }
   } else if (e.state === "summon") {
-    if (e.st >= (BINDER.seal - BINDER.sealWind) * scale.windup) Object.assign(e, { state: "recover", st: 0 });
+    if (e.st >= BINDER.seal - BINDER.sealWind) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= BINDER.recover)
     Object.assign(e, { state: "walk", st: 0, n: SEAL, cd: rng.range(1.4, 2.2) * scale.cooldown });
   if (e.state !== "walk") e.vx -= e.vx * 4 * dt;

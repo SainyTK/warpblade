@@ -6,8 +6,6 @@ import { mix, WHITE } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { clamp } from "../../../utils/math";
 import { pointInPolygon } from "../../../utils/pointInPolygon";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { DAY_COLORS as DC } from "./colors";
 import { OAK_ENRAGE, OAK_TIMES } from "./oakheart";
 import { glowEye } from "./paint";
@@ -154,15 +152,14 @@ function hands(e: Enemy, step: number): [Pt, Pt] {
 
 /** how hot the heart and eyes burn: a slow pulse, rising through any wind-up */
 function heatOf(e: Enemy, t: number): number {
-  const w = waveScale(game.wave).windup;
   if (e.state === "wind") {
-    return clamp(e.st / (OAK_TIMES.sweep * w));
+    return clamp(e.st / OAK_TIMES.sweep);
   }
   if (e.state === "charge") {
-    return clamp(e.st / (OAK_TIMES.root * w));
+    return clamp(e.st / OAK_TIMES.root);
   }
   if (e.state === "volley") {
-    return clamp(e.st / (OAK_TIMES.volley * w));
+    return clamp(e.st / OAK_TIMES.volley);
   }
   if (e.state === "swipe" || e.state === "burrow" || e.state === "shoot") {
     return 1;

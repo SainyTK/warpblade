@@ -36,7 +36,7 @@ function choose(e: Enemy): void {
     return;
   }
   if (gap >= TITAN_MOVE.reach || !facesHero(e)) return;
-  const mark = TITAN_TIMES.raise * waveScale(game.wave).windup;
+  const mark = TITAN_TIMES.raise;
   Object.assign(e, { state: "wind", st: 0 });
   for (const dir of [-1, 1])
     game.fx.push(createForgeCrack(e, { x: e.x, dir, mark, damage: TITAN_HITS.crack * e.power }));
@@ -104,7 +104,7 @@ export function updateSlagtitan(e: Enemy, dt: number, ts: number): void {
     choose(e);
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= TITAN_TIMES.raise * scale.windup) smash(e);
+    if (e.st >= TITAN_TIMES.raise) smash(e);
   } else if (e.state === "swipe") {
     if (e.st >= TITAN_TIMES.smash) Object.assign(e, { state: "recover", st: 0, n: 0 });
   } else if (e.state === "summon") {
@@ -113,12 +113,11 @@ export function updateSlagtitan(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.EMBER, e.x + e.face * 6 + fxRng.range(-5, 5), e.y - 30, 0, -20, 0.4, {
         sparks: FORGE_SPARKS.molten,
       });
-    if (e.n === 0 && e.st >= TITAN_TIMES.stoke * scale.windup) {
+    if (e.n === 0 && e.st >= TITAN_TIMES.stoke) {
       e.n = 1;
       belch(e);
     }
-    if (e.st >= TITAN_TIMES.stoke * scale.windup + TITAN_TIMES.belch)
-      Object.assign(e, { state: "recover", st: 0, n: 1 });
+    if (e.st >= TITAN_TIMES.stoke + TITAN_TIMES.belch) Object.assign(e, { state: "recover", st: 0, n: 1 });
   } else if (e.st >= (e.n === 1 ? TITAN_TIMES.spent : TITAN_TIMES.cool))
     Object.assign(e, { state: "walk", st: 0, n: 0, cd: rng.range(1.4, 2.2) * scale.cooldown });
   if (e.state !== "walk") e.vx -= e.vx * 5 * dt;

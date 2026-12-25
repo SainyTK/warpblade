@@ -1,0 +1,16 @@
+{
+  "intro": "calling flying swords back and cutting with a jian in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["recallA", "calling his swords back: wide stance, right arm stretched far out ahead with the palm open and the fingers spread, an EMPTY hand, left hand at the chest in a sword gesture, sleeves pulled forward"],
+    ["recallB", "catching the returning swords: body turned side-on, right arm swept back past his shoulder with the jian caught in that hand pointing behind him, robe and sleeves whipped back, hair flying"],
+    ["sweepA", "wind-up for a wide cut: body twisted hard to the back, the jian held low behind his left hip in the right hand, knees bent, left palm forward"],
+    ["sweepB", "the wide cut at full reach: long low stance, right arm swung all the way out in front, the jian level at waist height pointing right, robe and sleeves flaring out in an arc"],
+    ["leap", "commanding his swords: standing light on the balls of his feet, right arm flicked out ahead and up with two fingers pointing, an EMPTY hand, left hand at the chest, sleeves snapping"],
+    ["leapDown", "commanding his swords downward: right arm chopped down ahead of him with two fingers pointing at the floor, an EMPTY hand, knees bent, robe swinging forward"],
+    ["guard", "calm guarding stance with EMPTY hands: feet apart, knees soft, both hands raised in front of his chest, two fingers of the right hand upright, robe and sleeves and hair drifting upward as if in a wind from below"],
+    ["sword", "ONLY the jian by itself, no character, no hand: the straight sword with its jade guard and red tassel lying perfectly level, tip pointing right, centred in the cell"]
+  ],
+  "refs": ["yun/base/key"],
+  "grounded": ["recallA", "recallB", "sweepA", "sweepB", "leap", "leapDown", "guard"],
+  "items": ["sword"]
+}

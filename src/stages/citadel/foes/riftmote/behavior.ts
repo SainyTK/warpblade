@@ -46,8 +46,8 @@ export function updateRiftmote(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, -e.face * 20, 200 * dt);
     e.vy = approach(e.vy, -18, 200 * dt);
-    if (e.st < MOTE.wind * scale.windup * 0.75) aim(e);
-    if (e.st >= MOTE.wind * scale.windup) {
+    if (e.st < MOTE.wind * 0.75) aim(e);
+    if (e.st >= MOTE.wind) {
       Object.assign(e, { state: "dive", st: 0, n: 0 });
       sfx.lunge();
     }

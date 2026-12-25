@@ -1,10 +1,8 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { WHITE } from "../../../../utils/color";
 import { grain } from "../../../../utils/grain";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SKY_FOES as C } from "../colors";
 import { THRUST } from "./update";
 
@@ -22,7 +20,7 @@ interface GuardPose {
 
 function poseOf(e: Enemy, time: number): GuardPose {
   if (e.state === "wind") {
-    const u = clamp(e.st / (THRUST.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / THRUST.windup);
     const tremble = u > 0.7 ? Math.sin(time * 60) * 0.3 : 0;
     return { lean: -2.8 * u + tremble, lance: -11 * u, tipDrop: -1.5 * u, shieldDrop: 0, stride: 1, heat: u };
   }

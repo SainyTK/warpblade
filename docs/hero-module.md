@@ -27,6 +27,7 @@ A kit (`src/types/kit.ts`) answers the six buttons:
 - `release(button)` runs when a button is let go, whatever the hero is doing. Use it for charges and draws, or read `hero.run.held` and `hero.run.heldFor` in `tick`.
 - `tick(dt)` runs every step in real seconds.
 - `shape(spec, run)` changes a blow as it is thrown. This is where techniques change reach and power.
+- `against(foe)` multiplies what a blow deals to one foe, such as a named rival.
 - `landed(hit)` and `felled(hit)` run for each foe a blow struck.
 - `meets(blow)` answers a foe's blow: `evade`, `stop`, `counter`, `soak`, or null to let it land. A red blow comes here too; only a kit whose text says so may answer it.
 - `began(run)` and `ended(run, cut)` frame a move. `ended` with `hero.ground` true is where a plunge bursts.

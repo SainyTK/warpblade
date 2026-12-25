@@ -5,8 +5,6 @@ import { scale, WHITE } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { clamp } from "../../../utils/math";
 import { pointInPolygon } from "../../../utils/pointInPolygon";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { DAY_COLORS as DC } from "./colors";
 import { glowEye } from "./paint";
 
@@ -154,7 +152,7 @@ function wing(s: SpriteCanvas, w: Wing, shape: readonly Pt[], dim: number, heat:
 /** how hot its wings glow: faint while it drifts, rising through the wind-up, white as it sheds */
 function heatOf(e: Enemy): number {
   if (e.state === "wind") {
-    return clamp(e.st / (0.5 * waveScale(game.wave).windup));
+    return clamp(e.st / 0.5);
   }
   if (e.state === "shoot") {
     return 1;

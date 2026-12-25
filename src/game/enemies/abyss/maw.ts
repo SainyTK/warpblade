@@ -110,7 +110,7 @@ export function updateMaw(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, -e.face * 10, 300 * dt);
-    if (e.st >= MAW_WINDUP.bite * ws.windup) bite(e);
+    if (e.st >= MAW_WINDUP.bite) bite(e);
   } else if (e.state === "lunge") {
     if (e.st >= 0.1 && e.st - dt < 0.1) chomp(e);
     if (e.st >= 0.24) Object.assign(e, { state: "recover", st: 0, n: MAW_DID.bite });
@@ -132,7 +132,7 @@ export function updateMaw(e: Enemy, dt: number, ts: number): void {
         },
       );
     }
-    if (e.st >= MAW_WINDUP.spit * ws.windup) {
+    if (e.st >= MAW_WINDUP.spit) {
       Object.assign(e, { state: "shoot", st: 0, vx: -e.face * 30 });
       spit(e, enraged);
     }
@@ -145,11 +145,11 @@ export function updateMaw(e: Enemy, dt: number, ts: number): void {
         col: VOID[4],
         size: 0.7,
       });
-    if (e.st >= MAW_WINDUP.well * ws.windup && e.st - dt < MAW_WINDUP.well * ws.windup) openWell(e, enraged);
-    if (e.st >= MAW_WINDUP.well * ws.windup + WELL.hold) Object.assign(e, { state: "recover", st: 0, n: 0 });
+    if (e.st >= MAW_WINDUP.well && e.st - dt < MAW_WINDUP.well) openWell(e, enraged);
+    if (e.st >= MAW_WINDUP.well + WELL.hold) Object.assign(e, { state: "recover", st: 0, n: 0 });
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= MAW_WINDUP.rear * ws.windup) {
+    if (e.st >= MAW_WINDUP.rear) {
       Object.assign(e, { state: "recover", st: -0.15, n: MAW_DID.slam });
       slam(e, enraged);
     }

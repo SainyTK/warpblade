@@ -1,0 +1,46 @@
+{
+  "intro": "air cuts, reloading and a full burst of shots with a gun sword in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "air1a",
+      "in the air, the gun sword raised high behind his head for a downward cut, knees bent, coat flying up"
+    ],
+    [
+      "air1b",
+      "in the air, the downward cut finished, the gun sword swept down in front of him, body curled forward, coat streaming"
+    ],
+    [
+      "air2a",
+      "in the air, turned sideways, the gun sword held back level at hip height, coat wrapping around him"
+    ],
+    [
+      "air2b",
+      "in the air, a full spinning slash, the gun sword swung out level ahead, legs tucked, coat whirling"
+    ],
+    [
+      "reload",
+      "standing, the revolver cylinder of the gun sword swung open, thumbing a brass round into it, head down watching it, weight on one hip"
+    ],
+    [
+      "burstA",
+      "spinning the open revolver cylinder of the gun sword with a flick, the gun sword held up beside his head, a wry grin, feet apart"
+    ],
+    [
+      "burstB",
+      "firing again and again: the gun sword held out at arm's length ahead, body braced and shaking, free hand gripping his wrist, coat whipping back"
+    ],
+    [
+      "burstReload",
+      "snapping the cylinder of the gun sword shut with a flick of the wrist, the gun sword raised beside his face, eyes ahead, coat settling"
+    ]
+  ],
+  "refs": [
+    "calder/base/key"
+  ],
+  "grounded": [
+    "reload",
+    "burstA",
+    "burstB",
+    "burstReload"
+  ]
+}

@@ -1,8 +1,6 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { FOE } from "../colors";
 import { letter } from "../letters";
 import { INKLING_HOP } from "./behavior";
@@ -21,7 +19,7 @@ interface Blob {
 
 function shapeOf(e: Enemy, time: number): Blob {
   if (e.state === "wind") {
-    const k = clamp(e.st / (INKLING_HOP.wind * waveScale(game.wave).windup));
+    const k = clamp(e.st / INKLING_HOP.wind);
     return { rx: 7 + 2.6 * k, ry: 8 - 3 * k, lift: 0, lean: -0.15 * k, jitter: Math.sin(time * 70) * 0.35 * k };
   }
   if (e.state === "leap") {

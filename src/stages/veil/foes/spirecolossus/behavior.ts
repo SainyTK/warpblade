@@ -18,8 +18,7 @@ import { CALL, COLOSSUS, COLOSSUS_HITS, SLAM } from "./constants";
 import { createSpireSpike } from "./spike";
 import { createFallingStone } from "./stone";
 
-export const windTime = (e: Enemy): number =>
-  (e.n === SLAM ? COLOSSUS.slamWind : COLOSSUS.callWind) * waveScale(game.wave).windup;
+export const windTime = (e: Enemy): number => (e.n === SLAM ? COLOSSUS.slamWind : COLOSSUS.callWind);
 
 function startSlam(e: Enemy): void {
   Object.assign(e, { state: "wind", st: 0, n: SLAM, vx: 0 });

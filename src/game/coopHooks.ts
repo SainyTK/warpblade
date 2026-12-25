@@ -30,14 +30,12 @@ export interface CoopHooks {
   shareFeat(feat: Feat): void;
   /** experience picked up by anyone goes to everyone */
   shareXp(amount: number): void;
-  /** a wave or a stage beat was cleared: downed heroes stand up */
-  waveCleared(): void;
   heroSpots(): HeroSpot[];
   /** skill cards open for every player with points to spend */
   openPicks(): void;
-  /** a hero fell for good or the stage was cleared; the room decides when the run is over */
+  /** the crystal shattered or the stage was cleared */
   endRun(outcome: RunOutcome): void;
-  /** foes of a wave for this many players */
+  /** foes of a pack for this many players */
   scaleFoes(foes: readonly EnemyType[]): EnemyType[];
   /** draw what only a room shows under the heroes, such as the ring in each player's colour */
   drawUnderlay(): void;

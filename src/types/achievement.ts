@@ -21,11 +21,11 @@ export type CountStat =
   | "coinsBanked"
   | "chests"
   | "falls"
-  | "reels"
+  | "bigBreaks"
   /** times the Cinder Smith went spent after a Furnace Breath that burned no one */
   | "smithSpent";
 /** the best a player has ever done; the `run` ones are the most in one run */
-export type BestStat = "wave" | "level" | "combo" | "rank" | "runPerfects" | "runExecutions";
+export type BestStat = "wave" | "level" | "rank" | "runPerfects" | "runExecutions";
 
 export type HeroStat = "kills" | "level" | "minis" | "bosses" | "clears";
 
@@ -106,7 +106,6 @@ export type Feat =
   | { kind: "waveCleared"; wave: number; hero: string }
   | { kind: "runEnd"; outcome: RunOutcome; wave: number; hero: string }
   | { kind: "stageCleared"; stage: StageId; hyper: boolean; hero: string }
-  | { kind: "comboHit"; moves: number }
   | { kind: "perfectDodge" }
   | { kind: "counter" }
   | { kind: "execute"; rank: EnemyRank }
@@ -114,7 +113,6 @@ export type Feat =
   | { kind: "rankReached"; rank: number }
   | { kind: "classTaken"; hero: string; form: FormId }
   | { kind: "ascended"; hero: string; ascension: string }
-  | { kind: "reel" }
   | { kind: "smithSpent" }
   | { kind: "banked"; coins: number }
   | { kind: "chestOpened" }

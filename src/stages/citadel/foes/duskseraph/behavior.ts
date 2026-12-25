@@ -74,11 +74,11 @@ export function updateDuskseraph(e: Enemy, dt: number, ts: number): void {
         col: ECLIPSE[4],
         size: 0.6,
       });
-    if (e.st >= SERAPH.shroudWind * scale.windup) shroud(e);
+    if (e.st >= SERAPH.shroudWind) shroud(e);
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 200 * dt);
     e.vy = approach(e.vy, 0, 200 * dt);
-    if (e.st < SERAPH.wind * SERAPH.track * scale.windup) {
+    if (e.st < SERAPH.wind * SERAPH.track) {
       e.face = Math.sign(hero.x - e.x) || e.face;
       e.ax = aimAt(e);
     }
@@ -90,7 +90,7 @@ export function updateDuskseraph(e: Enemy, dt: number, ts: number): void {
         size: 0.5,
       });
     }
-    if (e.st >= SERAPH.wind * scale.windup) volley(e);
+    if (e.st >= SERAPH.wind) volley(e);
   } else if (e.state === "shoot") {
     if (e.st >= SERAPH.shoot) Object.assign(e, { state: "recover", st: 0 });
   } else {
