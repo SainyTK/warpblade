@@ -1,11 +1,17 @@
 import { parseArgs } from "node:util";
-import { cerise } from "./bots/cerise.ts";
-import { mash } from "./bots/mash.ts";
-import { thinker } from "./bots/thinker.ts";
+import type { Bot } from "./bots/types.ts";
 import { loadGame } from "./load.ts";
 import { play } from "./play.ts";
 
-const BOTS = { mash, thinker, cerise };
+/** a bot lives in bots/<name>.ts and exports itself under its own name */
+async function findBot(name: string): Promise<Bot> {
+  const file: Record<string, Bot> = await import(`./bots/${name}.ts`);
+  const bot = file[name];
+  if (!bot) {
+    throw new Error(`bots/${name}.ts does not export ${name}`);
+  }
+  return bot;
+}
 
 const { values } = parseArgs({
   options: {
@@ -25,7 +31,7 @@ const report = play(game, {
   form: values.form,
   stage: values.stage,
   seconds: Number(values.seconds),
-  bot: BOTS[values.bot as keyof typeof BOTS],
+  bot: await findBot(values.bot),
 });
 const wall = Math.round(performance.now() - started) / 1000;
 if (values.brief) {

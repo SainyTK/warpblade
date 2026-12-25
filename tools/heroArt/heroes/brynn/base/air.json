@@ -1,0 +1,15 @@
+{
+  "intro": "air attacks, the ultimate and the finishing blow of a greatsword fighter in a hand-drawn arcade fighting game, the enormous greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    ["airA", "in the air, knees tucked high, the greatsword raised behind her head in both hands, about to chop down"],
+    ["airB", "in the air, the greatsword chopped down and forward at full extension in both hands, blade pointing down and ahead, legs kicked back behind her"],
+    ["plungeA", "at the top of a jump, body curled into a ball, the greatsword held point down in both hands above her head"],
+    ["plungeB", "plunging straight down, body long and vertical, the greatsword point down in both hands below her feet, hair and sash streaming straight up"],
+    ["burstA", "leaping very high, the greatsword lifted straight up above her head in both hands, body stretched tall, legs together, hair and sash rising, eyes shining"],
+    ["burstB", "the world-splitting blow: landing in a wide split stance, both arms fully down, the greatsword buried deep in the floor in front of her, body low, hair and sash flung upward"],
+    ["executeA", "a finishing blow wind-up: standing tall, the greatsword lifted high over her right shoulder in both hands, point aimed back and up, front foot raised to stamp, fierce grin"],
+    ["executeB", "the finishing blow: a huge diagonal chop carried all the way through and down to her left, body bent low, the greatsword low behind her left side, back leg stretched long, hair and sash streaking forward"]
+  ],
+  "refs": ["brynn/base/key"],
+  "grounded": ["burstB", "executeA", "executeB"]
+}

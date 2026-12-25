@@ -1,0 +1,47 @@
+{
+  "intro": "plunges, the ultimate and the finishing blow of a stone greatsword fighter in a hand-drawn arcade fighting game, the enormous stone-slab greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "plungeA",
+      "at the top of a jump, body curled, the stone greatsword held point down in both hands above her head"
+    ],
+    [
+      "plungeB",
+      "plunging straight down, body long and vertical, the stone greatsword point down in both hands below her feet, hair and sash streaming straight up"
+    ],
+    [
+      "burstA",
+      "leaping very high, the stone greatsword lifted straight up above her head in both hands, body stretched tall, amber light glowing from every crack"
+    ],
+    [
+      "burstB",
+      "the earth-splitting blow: landing in a wide split stance, the stone greatsword buried deep in the floor in front of her, body low, hair and sash flung upward"
+    ],
+    [
+      "burstC",
+      "rising from the earth-splitting blow: standing tall again, the stone greatsword lifted onto her shoulder, looking over the destruction with a fierce grin"
+    ],
+    [
+      "executeA",
+      "a finishing blow wind-up: the stone greatsword lifted high over her right shoulder in both hands, front foot raised to stamp, fierce grin"
+    ],
+    [
+      "executeB",
+      "the finishing blow: a huge diagonal chop carried all the way through and down to her left, body bent low, the stone greatsword low behind her left side, back leg stretched long"
+    ],
+    [
+      "executeC",
+      "after the finishing blow: straightening up, the stone greatsword planted point down beside her, one hand on the hilt, shoulders heaving"
+    ]
+  ],
+  "refs": [
+    "brynn/earthshaker/key"
+  ],
+  "grounded": [
+    "burstB",
+    "burstC",
+    "executeA",
+    "executeB",
+    "executeC"
+  ]
+}

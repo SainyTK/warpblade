@@ -1,0 +1,49 @@
+{
+  "intro": "stone powers and air attacks in a hand-drawn arcade fighting game, the enormous stone-slab greatsword always fully visible, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "tackleC",
+      "skidding to a stop after a tackle: leaning back, front heel digging into the floor, stone shoulder plate still forward, the stone greatsword trailing behind"
+    ],
+    [
+      "roar",
+      "a mighty battle roar: standing wide, chest out, head thrown back, mouth wide open, fists clenched, the stone greatsword planted point down beside her"
+    ],
+    [
+      "roarB",
+      "arms flung wide open to both sides after a roar, legs planted, chin up, the stone greatsword held out to the side in her right hand, hair and sash blown back"
+    ],
+    [
+      "heaveA",
+      "raising the stone greatsword point down high above her head in both hands, up on her toes, ready to stab it into the ground"
+    ],
+    [
+      "heaveB",
+      "the stone greatsword stabbed straight down into the floor in front of her up to a third of the blade, kneeling on one knee behind it, both hands on the hilt, head down"
+    ],
+    [
+      "airA",
+      "in the air, knees tucked high, the stone greatsword raised behind her head in both hands, about to chop down"
+    ],
+    [
+      "airB",
+      "in the air, the stone greatsword chopped down and forward at full extension, blade pointing down and ahead, legs kicked back"
+    ],
+    [
+      "slab",
+      "ONLY a single upright slab of grey stone by itself, no character: a tall rough rectangular standing stone with moss on top and glowing amber cracks, standing straight up, centred in the cell"
+    ]
+  ],
+  "refs": [
+    "brynn/earthshaker/key"
+  ],
+  "grounded": [
+    "tackleC",
+    "roar",
+    "roarB",
+    "heaveB"
+  ],
+  "items": [
+    "slab"
+  ]
+}
