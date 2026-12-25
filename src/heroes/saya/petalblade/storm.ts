@@ -11,6 +11,7 @@ const EVERY = 0.6;
 const POWER = 0.35;
 const DRAW_IN = 150;
 const CHEST = 16;
+const PETALS = 4;
 
 function drawIn(dt: number): void {
   for (const e of game.enemies) {
@@ -37,16 +38,13 @@ export function petalStorm(): void {
       if (next <= 0) {
         next = EVERY;
         const ramp = formRamp();
-        vfx({
-          kind: "book",
-          book: "petals",
-          x: hero.x,
-          y: hero.y - CHEST,
-          ramp,
-          size: RADIUS * 2.1,
-          life: EVERY,
-          angle: left * 90,
-        });
+        vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp, radius: RADIUS, life: EVERY * 0.8, bend: 0.15 });
+        for (let i = 0; i < PETALS; i++) {
+          const turn = left * 3 + (i / PETALS) * Math.PI * 2;
+          const x = hero.x + Math.cos(turn) * RADIUS * 0.8;
+          const y = hero.y - CHEST + Math.sin(turn) * RADIUS * 0.4;
+          vfx({ kind: "book", book: "petals", x, y, ramp, size: 14, life: EVERY, alpha: 0.85 });
+        }
         const hits = strikeAround(
           hero.x,
           hero.y - CHEST,
