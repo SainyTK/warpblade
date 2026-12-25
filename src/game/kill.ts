@@ -19,6 +19,7 @@ import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { feat } from "./feat";
 import { kit } from "./hero/kits";
+import { noteKill } from "./multiKill";
 import { resonateDeath } from "./resonance";
 import { dropShards } from "./shards";
 import { emitSkillEvent } from "./skills/events";
@@ -84,6 +85,7 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   feat({ kind: "kill", rank: e.rank, foe: e.type, hero: character.id, source });
   if (source) emitSkillEvent({ type: "kill", foe: e, source });
   if (source) kit().onKill?.(e);
+  if (source) noteKill();
   const glow = big ? 0.9 : KILL_BURST.minionGlow;
   const shine = lightShare(glow);
   if (shine > 0)

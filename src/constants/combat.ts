@@ -203,6 +203,12 @@ export const REELING = {
   lockout: 3,
 } as const;
 
+/** a minion whose blow was dodged or parried just in time stands open this long, in seconds */
+export const OPENED = 1.1;
+
+/** kills inside `window` seconds of each other that count as one; the reward rests for `rest` seconds after it */
+export const MULTI_KILL = { from: 3, window: 0.7, rest: 7, slow: 0.2, show: 1.3, pitch: 0.62, volume: 0.9 } as const;
+
 /** the shared guard clip's segments, in seconds: the raise, the held loop, a block's jolt and a parry's snap */
 export const GUARD_TIMES = {
   loopFrom: 0.05,

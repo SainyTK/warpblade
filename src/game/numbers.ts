@@ -9,9 +9,9 @@ import { numberFigure } from "../utils/numberFigure";
 import { enemyBox } from "./enemies/enemy";
 import { fxRng, game } from "./state";
 
-/** a number over the same foe, of the same kind, size and loudness, that popped within the merge window: crits only join crits */
+/** a number over the same foe that popped within the merge window: quiet ones all join, loud ones only their own kind and size */
 const mergeable = (n: DamageNumber, e: Enemy, tag: DamageTag, big: boolean, quiet: boolean): boolean =>
-  n.foe === e && n.tag === tag && n.big === big && n.quiet === quiet && n.age < N.merge;
+  n.foe === e && n.quiet === quiet && (quiet || (n.tag === tag && n.big === big)) && n.age < N.merge;
 
 const wordShowing = (n: DamageNumber, e: Enemy, tag: DamageTag): boolean =>
   n.foe === e && n.tag === tag && !n.quiet && !n.bare && n.age < NUMBER_LOOK.wordShow + NUMBER_LOOK.wordFade;
@@ -55,7 +55,7 @@ export function popNumber(e: Enemy, value: number, tag: DamageTag, big: boolean,
   const shape = { x, value, tag, big, quiet, bare, punch };
   game.numbers.push({
     x,
-    y: freeY(shape, box[1] - 2),
+    y: freeY(shape, box[1] - N.above),
     age: 0,
     vy: big ? N.bigRise : quiet ? N.quietRise : N.rise,
     value,

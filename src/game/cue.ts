@@ -1,5 +1,6 @@
 import { CUE_REPEAT } from "../constants/damageNumbers";
 import type { CueWord, DamageNumber } from "../types/game";
+import { flareDefence } from "./hitFeel";
 import { freeY } from "./numbers";
 import { game } from "./state";
 
@@ -9,6 +10,7 @@ const repeats = (n: DamageNumber, x: number, y: number, word: CueWord): boolean 
 /** a word that pops at a point without a number: an evade, a perfect dodge; the same word still showing near the
  *  point gives way, so a word never shows twice side by side */
 export function cue(x: number, y: number, word: CueWord): void {
+  flareDefence(word);
   game.numbers = game.numbers.filter((n) => !repeats(n, x, y, word));
   game.numbers.push({
     x,

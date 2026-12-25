@@ -4,7 +4,7 @@ import { dodgeWithDrill, hurtDrill, usesDrill } from "../drill";
 import { sfx } from "../services/audio";
 import { strikeCrystal } from "./adventure";
 import { showBanner } from "./banners";
-import { bigFoeBlowing } from "./blower";
+import { foeBlowing } from "./blower";
 import { hurtFlow } from "./build/flow";
 import { coop, heroSlot } from "./coopHooks";
 import { createImpact } from "./effects/impact";
@@ -19,7 +19,7 @@ import { character, game, hero, progress } from "./state";
 import { hitStop, shake } from "./world";
 
 export function hurtHero(dmg: number, fromX: number): void {
-  const blower = bigFoeBlowing(fromX);
+  const blower = foeBlowing(fromX);
   if (strikeCrystal(dmg)) return;
   if (guardTakes(dmg, fromX, blower)) return;
   if (kit().absorbHurt(dmg, fromX)) return;

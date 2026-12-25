@@ -49,6 +49,8 @@ export const STAGE_PULSE = { radius: 40, strength: 0.14, life: 0.12 } as const;
 
 export const HERO_RIM = { reach: 4, fadeIn: 0.08, fadeOut: 0.15 } as const;
 
+export const DEFENCE_FLARE = { life: 0.34, bright: 0.14, width: 3 } as const;
+
 export const BIG_FOE_HIT = { sparkScale: 0.7, sparkBand: 0.6, sparksPerFoe: 3, flash: 0.25, heavyFlash: 0.35 } as const;
 
 export const HIT_SPARK = {
