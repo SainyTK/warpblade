@@ -1,25 +1,31 @@
 import "./heroScreen.css";
-import { character, chooseCharacter, previewCharacter } from "../../game/state";
+import { character, setCharacter } from "../../game/state";
 import { CHARACTERS } from "../../heroes/roster";
 import { sfx } from "../../services/audio";
 import { saveHeroChoice } from "../../services/heroChoice";
-import { chosenJob } from "../../store/jobs";
+import { startForm } from "../../store/mastery";
 import { bank } from "../../store/meta";
 import { buyUnlock, heroUnlocked, unlockState } from "../../store/unlocks";
 import type { CharacterDef } from "../../types/character";
 import type { MenuView } from "../../types/menu";
+import { formOf } from "../../utils/forms";
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
 import { backItem } from "./backItem";
+import { classTree } from "./classTree";
 import { type HeroPage, heroPage } from "./heroPage";
 import { heroTile } from "./heroTile";
 import { focusEntry, onAdjust } from "./menuNav";
 import { showScreen } from "./menuState";
 
+function choose(c: CharacterDef): void {
+  setCharacter(c);
+  saveHeroChoice(c.id);
+}
+
 function act(panel: HTMLElement, c: CharacterDef, page: HeroPage): void {
   if (!page.lock) {
-    chooseCharacter(c, chosenJob(c.id));
-    saveHeroChoice(c.id);
+    choose(c);
     showScreen("stage");
     return;
   }
@@ -34,29 +40,26 @@ function act(panel: HTMLElement, c: CharacterDef, page: HeroPage): void {
     page.lock.show(true);
     return;
   }
-  // the hero just bought becomes the choice, so the screen redraws on them, ready to start
-  chooseCharacter(c, chosenJob(c.id));
-  saveHeroChoice(c.id);
-  if (buyUnlock(def.id)) sfx.learn();
+  choose(c);
+  if (buyUnlock(def.id)) {
+    sfx.learn();
+  }
 }
 
 export function heroScreen(): MenuView {
-  const pages = CHARACTERS.map((c, i) =>
-    heroPage(c, (job) => {
-      tiles[i].wear(job);
-      previewCharacter(c, job);
-    }),
-  );
-  // the panel holds the job row's chips, so it is a button by role, since a button may not hold buttons
+  const pages = CHARACTERS.map(heroPage);
   const panel = el("div", "hero-panel");
   panel.tabIndex = 0;
   panel.setAttribute("role", "button");
   panel.dataset.nav = "";
   panel.append(...pages.map((p) => p.root));
+  const tree = el("div", "hero-classes");
   const content = el("div", "menu-main hero-screen");
   let at = 0;
   const disarm = (): void => {
-    if (panel.dataset.armed === undefined) return;
+    if (panel.dataset.armed === undefined) {
+      return;
+    }
     delete panel.dataset.armed;
     pages[at].lock?.show(false);
   };
@@ -64,19 +67,19 @@ export function heroScreen(): MenuView {
     disarm();
     tiles[at].root.removeAttribute("aria-current");
     pages[at].root.removeAttribute("data-shown");
-    pages[at].jobs?.removeAttribute("data-nav");
     at = i;
     const c = CHARACTERS[i];
+    const page = pages[i];
     tiles[i].root.setAttribute("aria-current", "true");
-    pages[i].root.dataset.shown = "";
-    pages[i].jobs?.setAttribute("data-nav", "");
+    page.root.dataset.shown = "";
     panel.dataset.hero = c.id;
-    content.style.setProperty("--accent", c.accent);
-    // the hero behind the menu changes to the one in focus, in the job chosen for them and their own rest pose
-    previewCharacter(c, chosenJob(c.id));
+    panel.setAttribute("aria-label", page.lock ? `${c.name}, locked` : `Play ${c.name}`);
+    page.wear(formOf(c, startForm(c.id)));
+    content.style.setProperty("--accent", formOf(c, startForm(c.id)).look.accent);
+    tree.replaceChildren(classTree(c, page.wear, !!page.lock).root);
   };
-  const tiles = CHARACTERS.map((_, i) =>
-    heroTile(CHARACTERS[i], () => {
+  const tiles = CHARACTERS.map((c, i) =>
+    heroTile(c, () => {
       show(i);
       focusEntry(panel);
     }),
@@ -84,15 +87,15 @@ export function heroScreen(): MenuView {
   onAdjust(panel, (step) => show((at + step + CHARACTERS.length) % CHARACTERS.length));
   panel.addEventListener("click", () => act(panel, CHARACTERS[at], pages[at]));
   panel.addEventListener("blur", disarm);
+  panel.addEventListener("focus", () => pages[at].wear(formOf(CHARACTERS[at], startForm(CHARACTERS[at].id))));
   const roster = el("div", "hero-roster");
   roster.setAttribute("aria-label", "Heroes");
   roster.append(...tiles.map((tile) => tile.root));
-  content.append(roster, panel, backItem());
-  show(CHARACTERS.indexOf(character));
-  // with a hero still to unlock, the bank takes the place of the keys
+  content.append(roster, panel, tree, backItem());
+  show(Math.max(0, CHARACTERS.indexOf(character)));
   const locked = CHARACTERS.some((c) => !heroUnlocked(c.id));
   const keys = matchMedia("(any-pointer: fine)").matches
-    ? "A D or arrows to look, J or Enter to choose"
+    ? "A D to look, J to choose, S for classes"
     : "Tap a hero to look, tap the panel to choose";
   const subtitle = locked ? coinAmount(bank(), "bank") : keys;
   return { title: "Choose a hero", subtitle, content, focus: panel };

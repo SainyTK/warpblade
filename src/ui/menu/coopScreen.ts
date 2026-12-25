@@ -1,6 +1,6 @@
 import "./coopScreen.css";
 import { MAX_PLAYERS, SEAT_COLORS } from "../../constants/coop";
-import { character, chooseCharacter } from "../../game/state";
+import { character, setCharacter } from "../../game/state";
 import { CHARACTERS } from "../../heroes/roster";
 import { copyText } from "../../services/clipboard";
 import { saveHeroChoice } from "../../services/heroChoice";
@@ -101,7 +101,7 @@ function heroRow(): HTMLButtonElement {
     const open = CHARACTERS.filter((c) => heroUnlocked(c.id));
     const i = open.indexOf(character);
     const next = open[(i + by + open.length) % open.length];
-    chooseCharacter(next);
+    setCharacter(next);
     saveHeroChoice(next.id);
     roomHeroChanged(next.id);
     showScreen("coop");

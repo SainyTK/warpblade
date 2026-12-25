@@ -4,7 +4,7 @@ import { discoveryLabel, discoveryName } from "../../utils/unlocks";
 import { medalIcon } from "../achievements/medalIcon";
 import { coinIcon } from "../coinIcon";
 import { el } from "../dom";
-import { discoveryIconUrl, iconImage } from "../unlocks/unlockIcon";
+import { discoveryIcon } from "../unlocks/unlockIcon";
 
 const SHOWN = 5;
 
@@ -24,7 +24,7 @@ export function gainList(
   found: readonly Discovery[],
 ): HTMLElement {
   const extra = [
-    ...found.map((d) => gain(iconImage(discoveryIconUrl(d)), discoveryName(d), discoveryLabel(d).list, "found")),
+    ...found.map((d) => gain(discoveryIcon(d), discoveryName(d), discoveryLabel(d).list, "found")),
     ...achievements.map((a) => gain(medalIcon(true), a.name, `+${a.reward} gold`, "achievement")),
   ];
   const list = el("ul", "run-gains");

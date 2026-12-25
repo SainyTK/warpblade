@@ -1,12 +1,11 @@
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
 import { goalBar } from "../menu/goalBar";
-import { iconImage } from "./unlockIcon";
 
 export type CodexEntry =
-  | { state: "found"; icon: string; name: string; text: string; recipe?: string }
-  | { state: "locked"; icon: string; hint: string; name?: string; have?: number; need?: number }
-  | { state: "forSale"; icon: string; name: string; hint: string; price: number }
+  | { state: "found"; icon: HTMLElement; name: string; text: string; recipe?: string }
+  | { state: "locked"; icon: HTMLElement; hint: string; name?: string; have?: number; need?: number }
+  | { state: "forSale"; icon: HTMLElement; name: string; hint: string; price: number }
   | { state: "secret" };
 
 const shownName = (entry: CodexEntry): string =>
@@ -29,15 +28,15 @@ function ariaLabel(entry: CodexEntry): string {
   }
 }
 
-export function codexRow(entry: CodexEntry, evolution = false): HTMLElement {
+export function codexRow(entry: CodexEntry, nested = false): HTMLElement {
   const row = el("div", "list-row codex-item");
   row.tabIndex = -1;
   row.dataset.nav = "";
   row.dataset.state = entry.state;
-  if (evolution) row.dataset.evolution = "";
+  if (nested) row.dataset.evolution = "";
   const frame = el("span", "row-icon");
   if (entry.state === "secret") frame.append(el("span", "ach-unknown", "?"));
-  else frame.append(iconImage(entry.icon));
+  else frame.append(entry.icon);
   const head = el("span", "row-head");
   head.append(el("span", "row-name", shownName(entry)));
   const body = el("span", "row-body");

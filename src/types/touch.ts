@@ -17,7 +17,6 @@ export interface TouchButtonSpec {
   reach: number;
 }
 
-
 /** One way to push the stick, for the Controls screen. */
 export interface StickDirectionSpec {
   direction: "side" | "up" | "down";
