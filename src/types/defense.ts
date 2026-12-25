@@ -5,7 +5,7 @@ export interface CrystalWatch {
   low: boolean;
   struck: boolean;
   secondsLeft: number;
-  charge?: number;
-  ready?: boolean;
-  gates?: number;
+  charge: number;
+  ready: boolean;
+  gates: number;
 }

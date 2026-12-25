@@ -20,9 +20,15 @@ export interface Crystal {
   flash: number;
   lastHitAt: number;
   struckBy: WeakMap<Enemy, number>;
+  blowTimes: number[];
   glance: number;
   glanceSide: number;
+  struckSide: number;
+  charge: number;
 }
+
+export const GATE_SIDES = ["west", "east"] as const;
+export type GateSide = (typeof GATE_SIDES)[number];
 
 export interface Fronts {
   index: number;
@@ -33,6 +39,7 @@ export interface Fronts {
   surging: DefenseSide | null;
   surgeAt: number;
   surgeOwed: boolean;
+  silenced: Set<DefenseSide>;
 }
 
 export type DefenseEnd = "held" | "shattered";
@@ -60,6 +67,7 @@ export interface Defense {
   endIn: number;
   crystal: Crystal;
   fronts: Fronts;
+  gates: Map<GateSide, Enemy>;
   packIn: number;
   xpPaidTo: number;
   sideFoes: Record<DefenseSide, number>;
@@ -96,8 +104,11 @@ function freshCrystal(x: number): Crystal {
     flash: 0,
     lastHitAt: Number.NEGATIVE_INFINITY,
     struckBy: new WeakMap(),
+    blowTimes: [],
     glance: 0,
     glanceSide: 1,
+    struckSide: 1,
+    charge: 0,
   };
 }
 
@@ -116,7 +127,18 @@ export function beginAdventure(stageId: StageId, hyper: boolean): void {
     end: null,
     endIn: 0,
     crystal: freshCrystal(field.center),
-    fronts: { index: -1, waves: 0, open: [], next: null, turnAt: 0, surging: null, surgeAt: 0, surgeOwed: false },
+    fronts: {
+      index: -1,
+      waves: 0,
+      open: [],
+      next: null,
+      turnAt: 0,
+      surging: null,
+      surgeAt: 0,
+      surgeOwed: false,
+      silenced: new Set(),
+    },
+    gates: new Map(),
     packIn: 0,
     xpPaidTo: 0,
     sideFoes: { west: 0, east: 0, sky: 0, below: 0 },
@@ -144,6 +166,7 @@ export const currentStage = (): StageDef | null => defense?.stage ?? null;
 export const stageBoss = (): Enemy | null => defense?.bigFoes.at(-1)?.foe ?? null;
 export const bigFoeStands = (run: Defense | null = defense): boolean =>
   run?.bigFoes.some((entry) => entry.kind !== "elite") ?? false;
+export const surgeReady = (run: Defense): boolean => run.crystal.charge >= 1;
 export const stageBand = (): number => defense?.band ?? 1;
 export const stageCameraX = (slot: number): number => defense?.cameras.get(slot) ?? 0;
 export const heroCameraX = (): number => stageCameraX(heroSlot());
@@ -171,11 +194,14 @@ export interface CrystalView {
   struckAt: number;
   glance: number;
   glanceSide: number;
+  struckSide: number;
+  charge: number;
+  ready: boolean;
 }
 
 export function crystalView(): CrystalView | null {
   if (!defense) return null;
-  const { x, hp, max, flash, lastHitAt, glance, glanceSide } = defense.crystal;
+  const { x, hp, max, flash, lastHitAt, glance, glanceSide, struckSide, charge } = defense.crystal;
   const share = Math.max(0, hp) / max;
   return {
     x,
@@ -186,6 +212,9 @@ export function crystalView(): CrystalView | null {
     struckAt: lastHitAt,
     glance: glance / CRYSTAL_WARD.seconds,
     glanceSide,
+    struckSide,
+    charge,
+    ready: surgeReady(defense) && !defense.end,
   };
 }
 
@@ -193,12 +222,15 @@ const STRUCK_SECONDS = 0.3;
 
 export function crystalWatch(now: number): CrystalWatch | null {
   const view = crystalView();
-  if (!view) return null;
+  if (!view || !defense) return null;
   return {
     share: view.share,
     low: view.low,
     struck: now - view.struckAt < STRUCK_SECONDS,
     secondsLeft: stageSecondsLeft(),
+    charge: view.charge,
+    ready: view.ready,
+    gates: defense.gates.size,
   };
 }
 
@@ -218,16 +250,6 @@ export function stageProgress() {
   };
 }
 
-export function recordStageDamage(enemy: Enemy, amount: number): void {
-  if (!defense?.authored.has(enemy)) return;
-  defense.damage += Math.max(0, Math.min(enemy.hp, amount)) / enemy.max;
-}
-
-export function recordStageKill(enemy: Enemy): void {
-  if (!defense?.authored.delete(enemy)) return;
-  defense.foesDefeated++;
-}
-
 /** a fallen elite leaves a chest: outside a stage always, in a stage when it was called or every few elites */
 export function eliteLeavesChest(enemy: Enemy): boolean {
   if (!defense) return true;
@@ -237,6 +259,6 @@ export function eliteLeavesChest(enemy: Enemy): boolean {
 }
 
 const NO_MODS: Pick<StageMods, "pace" | "coins" | "heartChance"> = { pace: 1, coins: 1, heartChance: 1 };
-export const stageFoePace = (): number => (defense?.mods ?? NO_MODS).pace;
+export const stagePace = (): number => (defense?.mods ?? NO_MODS).pace;
 export const stageCoinRate = (): number => (defense?.mods ?? NO_MODS).coins;
 export const stageHeartRate = (): number => (defense?.mods ?? NO_MODS).heartChance;

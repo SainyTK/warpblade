@@ -25,6 +25,7 @@ export const COIN_DROP: Record<EnemyType, number> = {
   maw: 9,
   sovereign: 40,
   unblinking: 60,
+  riftgate: 6,
   ...STAGE_COINS,
 };
 
@@ -42,12 +43,14 @@ export const COIN_MOTION = {
   gravity: 520,
   /** part of the speed kept after a bounce */
   bounce: 0.45,
-  /** seconds before a coin flies to Kael on its own, so none is left behind */
-  pull: 1.6,
-  /** the same with Lodestone */
-  magnetPull: 0.3,
+  near: 150,
+  nearPull: 0.4,
+  pull: 1.3,
+  magnetPull: 0.2,
   /** how close to Kael's chest a coin is picked up, in art pixels */
   reach: 12,
-  pullAccel: 1100,
-  pullSpeed: 260,
+  pullStart: 50,
+  pullAccel: 760,
+  pullSpeed: 560,
+  steer: 14,
 } as const;

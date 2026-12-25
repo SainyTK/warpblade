@@ -1,4 +1,5 @@
 import { W } from "../../../constants/stage";
+import { cropOf } from "../../geometry";
 import { BLIGHT_AREAS, BLIGHT_HAZARDS, type DriftSite } from "../layout";
 
 export interface PoolSite {
@@ -12,7 +13,7 @@ export interface CloudSite extends DriftSite {
 }
 
 const starts = BLIGHT_AREAS.reduce<number[]>((list, _area, i) => {
-  list.push(i === 0 ? 0 : list[i - 1] + BLIGHT_AREAS[i - 1].length + W);
+  list.push(i === 0 ? -cropOf(BLIGHT_AREAS[0]) : list[i - 1] + BLIGHT_AREAS[i - 1].length + W);
   return list;
 }, []);
 

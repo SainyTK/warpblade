@@ -14,7 +14,9 @@ export const SHARD_MOTION = {
   pull: 7,
   reach: 13,
   pullAccel: 700,
-  pullSpeed: 200,
+  pullStart: 50,
+  pullSpeed: 420,
+  steer: 14,
 } as const;
 
 /** in a big foe fight a shard shows as a word this high over the hero, with no plate across the stage */

@@ -1,6 +1,7 @@
+import { FIELD } from "../constants/defense";
 import { GROUND } from "../constants/stage";
 import { LADDER_RUNGS } from "../constants/stageArc";
-import type { LadderFoe, Pack, Patrol } from "../types/campaign";
+import type { Approach, LadderFoe, Pack, Patrol } from "../types/campaign";
 import type { EnemyType } from "../types/enemy";
 import type { Platform, Point } from "../types/world";
 
@@ -15,6 +16,8 @@ export const walker = (x: number, elite = false, type?: EnemyType): Patrol => ({
 });
 export const flyer = (x: number, y: number, type?: EnemyType): Patrol => ({ x, y, kind: "flyer", type });
 export const pack = (hold: number, ...foes: [Patrol, ...Patrol[]]): Pack => ({ hold, foes });
+export const cropOf = (approach: Approach): number => Math.max(0, Math.round(approach.length / 2) - FIELD.half);
+
 export type RungStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export const rung = (step: RungStep, ...foes: EnemyType[]): LadderFoe[] =>

@@ -1,5 +1,6 @@
 import {
   BELOW_RIFT_DISTANCE,
+  BIG_FIGHT_ALIVE_CAP,
   BIG_FIGHT_PACE,
   COOP_ALIVE_CAP_SCALE,
   FIELD,
@@ -11,8 +12,10 @@ import {
   SKY_RIFT_DISTANCE,
   SURGING_SIDE_SHARE,
   SWARM,
+  THIN_FIELD_HASTE,
   WAVE_JITTER,
 } from "../../constants/defense";
+import { RIFT_GATE } from "../../constants/riftGate";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
 import type { EnemyType } from "../../types/enemy";
@@ -25,18 +28,22 @@ import {
   packSize,
   secondsAt,
   shareAt,
+  thinField,
 } from "../../utils/defenseClock";
 import { ladderChoices, pickLadderFoe } from "../../utils/ladder";
+import { isRiftGate } from "../../utils/riftGate";
 import { sidesText } from "../../utils/sidesText";
 import { bandXp, foeStrength, xpBudget } from "../../utils/stageArc";
 import { showBanner } from "../banners";
 import { coop } from "../coopHooks";
+import { createGateArrival } from "../effects/gateArrival";
 import { createRift } from "../effects/rift";
 import { kindOf } from "../enemies/kinds";
 import { game } from "../state";
 import { shake } from "../world";
 import { bigFoeStands, type Defense, defense, type Swarm } from "./defense";
 import { claimFoe, stageFoe, stageFoeHp } from "./foes";
+import { openLiveSides, standingGate, updateGates } from "./gates";
 
 const PACK_STAGGER = 0.35;
 const PACK_SPREAD = 10;
@@ -58,17 +65,22 @@ export function ladderFoeFor(run: Defense, level: number, flies: boolean, back =
   return pickLadderFoe(choices, run.random.next());
 }
 
-const alive = (): number => game.enemies.filter((e) => e.hp > 0).length + game.fx.filter((f) => f.rift).length;
+const alive = (): number =>
+  game.enemies.filter((e) => e.hp > 0 && !isRiftGate(e)).length + game.fx.filter((f) => f.rift).length;
 
 const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
 
-const fieldFull = (run: Defense): boolean => alive() >= roomCap(aliveCap(run.elapsed));
+const mostAlive = (run: Defense): number => (bigFoeStands(run) ? BIG_FIGHT_ALIVE_CAP : aliveCap(run.elapsed));
+
+const fieldFull = (run: Defense): boolean => alive() >= roomCap(mostAlive(run));
 
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
   const opening = OPENING_WAVES[run.fronts.waves++];
   if (opening?.every((side) => front.sides.includes(side))) return [...opening];
   if (front.openAtOnce >= front.sides.length) return [...front.sides];
-  return run.random.shuffle([...front.sides]).slice(0, front.openAtOnce);
+  const fresh = front.sides.filter((side) => !run.fronts.silenced.has(side));
+  const from = fresh.length >= front.openAtOnce ? fresh : front.sides;
+  return run.random.shuffle([...from]).slice(0, front.openAtOnce);
 }
 
 const nextAt = (run: Defense, share: number | undefined): number =>
@@ -82,6 +94,7 @@ function openFront(run: Defense, index: number): void {
   fronts.index = index;
   fronts.open = fronts.next ?? chooseSides(run, front);
   fronts.next = null;
+  fronts.silenced.clear();
   fronts.turnAt = nextAt(run, front.turnEvery);
   fronts.surging = null;
   fronts.surgeOwed = false;
@@ -97,7 +110,7 @@ function turnFronts(run: Defense, front: Front): void {
   const fronts = run.fronts;
   if (!fronts.next && run.elapsed >= fronts.turnAt - SIDE_WARNING_SECONDS) {
     const next = chooseSides(run, front);
-    if (sameSides(next, fronts.open)) {
+    if (sameSides(next, fronts.open) && !fronts.silenced.size) {
       fronts.turnAt = nextAt(run, front.turnEvery);
       return;
     }
@@ -107,6 +120,7 @@ function turnFronts(run: Defense, front: Front): void {
   if (fronts.next && run.elapsed >= fronts.turnAt) {
     fronts.open = fronts.next;
     fronts.next = null;
+    fronts.silenced.clear();
     fronts.turnAt = nextAt(run, front.turnEvery);
     sfx.surge();
   }
@@ -117,6 +131,7 @@ function surgeFronts(run: Defense, front: Front): void {
   if (run.elapsed < fronts.surgeAt) return;
   if (fieldFull(run)) return;
   fronts.surging = run.random.pick(front.sides);
+  fronts.silenced.delete(fronts.surging);
   fronts.surgeOwed = true;
   fronts.surgeAt = nextAt(run, front.surgeEvery);
   showBanner(`${SIDE_STYLE[fronts.surging].label} surges`, SIDE_BANNER, "threat");
@@ -129,7 +144,7 @@ function warnNextFront(run: Defense, coming: Front): void {
   showBanner(`Next from ${sidesText(fronts.next)}`, SIDE_BANNER, "threat");
 }
 
-export function updateFronts(run: Defense): void {
+function moveFronts(run: Defense): void {
   const front = frontAt(run.elapsed);
   const index = FRONTS.indexOf(front);
   if (index !== run.fronts.index) {
@@ -143,16 +158,23 @@ export function updateFronts(run: Defense): void {
   if (front.surgeEvery) surgeFronts(run, front);
 }
 
-function packSide(run: Defense): DefenseSide {
-  const { open, surging } = run.fronts;
-  if (surging && run.random.chance(SURGING_SIDE_SHARE)) return surging;
-  return run.random.pick(open);
+export function updateFronts(run: Defense): void {
+  moveFronts(run);
+  updateGates(run);
+}
+
+function packSide(run: Defense): DefenseSide | null {
+  const { surging, silenced } = run.fronts;
+  const surges = surging !== null && !silenced.has(surging);
+  if (surges && run.random.chance(SURGING_SIDE_SHARE)) return surging;
+  const live = openLiveSides(run);
+  return live.length ? run.random.pick(live) : null;
 }
 
 function spawnX(run: Defense, side: DefenseSide): number {
   const { width, center } = run.field;
-  if (side === "west") return FIELD.spawnInset;
-  if (side === "east") return width - FIELD.spawnInset;
+  if (side === "west") return FIELD.edgeInset;
+  if (side === "east") return width - FIELD.edgeInset;
   const reach = side === "sky" ? SKY_RIFT_DISTANCE : BELOW_RIFT_DISTANCE;
   const way = run.random.chance(0.5) ? -1 : 1;
   return center + way * run.random.range(reach.near, reach.far);
@@ -177,16 +199,20 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: nu
     xpTotal,
     foes.map((type, i) => foeStrength(stageFoeHp(type, level, elites[i], run.mods), level, run.mods)),
   );
-  const x = spawnX(run, side);
+  const gate = standingGate(run, side);
+  const x = gate?.x ?? spawnX(run, side);
+  const spread = gate ? RIFT_GATE.packSpread : PACK_SPREAD;
   foes.forEach((type, i) => {
     const rift = kindOf(type).rift;
     const y = rift.y();
-    const at = x + run.random.range(-PACK_SPREAD, PACK_SPREAD);
+    const at = x + run.random.range(-spread, spread);
+    const delay = i * PACK_STAGGER;
+    const arrive = (): void => {
+      claimFoe(stageFoe(type, at, y, level, xp[i], elites[i]));
+    };
     run.foesSpawned++;
     game.fx.push(
-      createRift(at, rift.riftY(y), rift.height, i * PACK_STAGGER, () => {
-        claimFoe(stageFoe(type, at, y, level, xp[i], elites[i]));
-      }),
+      gate ? createGateArrival(gate, delay, arrive) : createRift(at, rift.riftY(y), rift.height, delay, arrive),
     );
   });
 }
@@ -194,8 +220,8 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: nu
 const packSizeFor = (run: Defense, side: DefenseSide): number =>
   Math.max(1, Math.round(packSize(run.elapsed) * SIDE_STYLE[side].packScale));
 
-/** the rifts tear open at both edges, and packs pour in until the field holds the swarm's cap */
 function tearOpen(run: Defense): void {
+  for (const side of SWARM.sides) run.fronts.silenced.delete(side);
   const from = levelAtShare(SWARM.at);
   run.swarm = { xpLeft: bandXp(from, levelAtShare(SWARM.at + SWARM.xpShare)), pourIn: 0 };
   showBanner(SWARM.banner, SWARM_BANNER, "alarm");
@@ -213,7 +239,12 @@ function pourSwarm(run: Defense, swarm: Swarm, dt: number): void {
     run.swarm = "poured";
     return;
   }
-  const side = run.random.pick(SWARM.sides);
+  const sides = SWARM.sides.filter((s) => !run.fronts.silenced.has(s));
+  if (!sides.length) {
+    run.swarm = "poured";
+    return;
+  }
+  const side = run.random.pick(sides);
   const size = packSizeFor(run, side);
   const xp = (swarm.xpLeft * size) / cap;
   swarm.xpLeft -= xp;
@@ -246,10 +277,12 @@ export function updateSpawns(run: Defense, dt: number): void {
     pourSwarm(run, run.swarm, dt);
     return;
   }
-  run.packIn -= dt;
+  const thin = !bigFoeStands(run) && alive() < roomCap(thinField(run.elapsed));
+  run.packIn -= dt * (thin ? THIN_FIELD_HASTE : 1);
   if (run.packIn > 0) return;
-  sendTimedPack(run, packSide(run));
+  const side = packSide(run);
+  if (side) sendTimedPack(run, side);
 }
 
-export const openSides = (): readonly DefenseSide[] => defense?.fronts.open ?? [];
+export const openSides = (): readonly DefenseSide[] => (defense ? openLiveSides(defense) : []);
 export const nextSides = (): readonly DefenseSide[] => defense?.fronts.next ?? [];

@@ -8,7 +8,7 @@ export {
   stageRight,
   stageWalls,
 } from "./bounds";
-export { actOnFoe, strikeCrystal } from "./crystal";
+export { actOnFoe, actOnShot, strikeCrystal } from "./crystal";
 export {
   beginAdventure,
   bigFoeStands,
@@ -21,15 +21,12 @@ export {
   heroCameraX,
   inStageView,
   isAdventure,
-  recordStageDamage,
-  recordStageKill,
   resetAdventure,
   stageAreaShare,
   stageBand,
   stageBoss,
   stageCameraX,
   stageCoinRate,
-  stageFoePace,
   stageHeartRate,
   stageLookShare,
   stageProgress,
@@ -42,5 +39,8 @@ export {
 } from "./defense";
 export { summonFoe } from "./foes";
 export { drawStageHazardBack, drawStageHazardFront } from "./hazard";
+export { stageFoePace } from "./hunt";
+export { recordStageDamage, recordStageKill } from "./ledger";
 export { heroLiesFallen, reviveLeft } from "./revive";
 export { nextSides, openSides } from "./spawner";
+export { claimSurge } from "./surge";

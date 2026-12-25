@@ -1,35 +1,26 @@
 import { FLYER_REACH } from "../../constants/campaign";
-import { CRYSTAL, CRYSTAL_WARD, HERO_HUNT_RANGE } from "../../constants/defense";
-import { PAL } from "../../constants/palette";
+import { CRYSTAL, CRYSTAL_WARD } from "../../constants/defense";
+import { PAL, SPARKS } from "../../constants/palette";
 import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
+import { PK } from "../../types/particle";
 import { showBanner } from "../banners";
 import { createFloorRing } from "../effects/floorRing";
+import { createImpact } from "../effects/impact";
 import { kindOf } from "../enemies/kinds";
 import { besiegingFoe, setBesiegingFoe } from "../foeTarget";
-import { game, hero, lights } from "../state";
+import { fxRng, game, hero, lights, particles } from "../state";
 import { shake } from "../world";
-import { bigFoeStands, defense } from "./defense";
+import { type Defense, defense } from "./defense";
+import { huntsHero } from "./hunt";
 
-const HERO_HEIGHT_WEIGHT = 0.5;
+const CENTER_Y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
+const CRACK_PITCH = 1.7;
+const MEND_MOTES = 14;
 const besiegers = new WeakSet<Enemy>();
-let harming = new Set<Enemy>();
 
-function huntsHero(e: Enemy): boolean {
-  if (hero.state === "dead") return false;
-  const gap = Math.abs(hero.x - e.x) + Math.abs(hero.y - e.y) * HERO_HEIGHT_WEIGHT;
-  return gap <= HERO_HUNT_RANGE[e.rank];
-}
-
-export function actOnFoe(e: Enemy, act: () => void): void {
-  const run = defense;
-  if (!run || run.end || huntsHero(e)) {
-    besiegers.delete(e);
-    act();
-    return;
-  }
-  besiegers.add(e);
+function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
   const saved = { ...hero };
   Object.assign(hero, { x: run.crystal.x, y: GROUND, vx: 0, vy: 0, ground: true, inv: 0, move: null });
   hero.state = "idle";
@@ -42,27 +33,78 @@ export function actOnFoe(e: Enemy, act: () => void): void {
   }
 }
 
+export function actOnFoe(e: Enemy, act: () => void): void {
+  const run = defense;
+  if (!run || run.end || huntsHero(e)) {
+    besiegers.delete(e);
+    act();
+    return;
+  }
+  besiegers.add(e);
+  actAtCrystal(run, e, act);
+}
+
+export function actOnShot(by: Enemy | null, act: () => boolean): boolean {
+  const run = defense;
+  if (!run || run.end || !by || !besiegers.has(by) || Math.abs(hero.x - run.crystal.x) <= CRYSTAL.shotReach)
+    return act();
+  let lives = false;
+  actAtCrystal(run, by, () => {
+    lives = act();
+  });
+  return lives;
+}
+
 function shatter(): void {
   const run = defense;
   if (!run) return;
   run.end = "shattered";
   run.endIn = CRYSTAL.shatterSeconds;
-  const y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
   game.fx.push(createFloorRing(run.crystal.x, GROUND, 70, PAL.crystal, 0.9));
-  lights.add(run.crystal.x, y, 120, PAL.crystal[4], 1, 1.2);
+  lights.add(run.crystal.x, CENTER_Y, 120, PAL.crystal[4], 1, 1.2);
   shake(0.6, 4);
   sfx.defeat();
   showBanner("The Warp crystal shattered", CRYSTAL.shatterSeconds, "outcome");
 }
 
-export function damageCrystal(amount: number): void {
+function showStrike(run: Defense, side: number): void {
+  const x = run.crystal.x + side * 7;
+  const y = CENTER_Y + fxRng.range(-9, 9);
+  game.fx.push(createImpact(x, y, side, false, SPARKS.crystal));
+  for (let i = 0; i < CRYSTAL.strikeFlecks; i++)
+    particles.spawn(PK.SHARD, x, y, side * fxRng.range(20, 90), -fxRng.range(20, 110), fxRng.range(0.35, 0.7), {
+      col: fxRng.pick([PAL.crystal[3], PAL.crystal[4], PAL.crystal[5]]),
+      size: fxRng.range(0.9, 1.9),
+    });
+}
+
+export function damageCrystal(amount: number, side: number): void {
   const run = defense;
   if (!run || run.end || amount <= 0) return;
   const crystal = run.crystal;
+  if (game.t - crystal.lastHitAt >= CRYSTAL.strikeSoundGap) sfx.shatter(CRACK_PITCH);
   crystal.hp = Math.max(0, crystal.hp - amount);
   crystal.flash = CRYSTAL.flashSeconds;
+  crystal.struckSide = side;
   crystal.lastHitAt = game.t;
+  showStrike(run, side);
   if (crystal.hp <= 0) shatter();
+}
+
+export function mendCrystal(run: Defense, share: number): void {
+  const crystal = run.crystal;
+  crystal.hp = Math.min(crystal.max, crystal.hp + crystal.max * share);
+  lights.add(crystal.x, CENTER_Y, 60, PAL.heal[3], 0.7, 0.6);
+  for (let i = 0; i < MEND_MOTES; i++)
+    particles.spawn(
+      PK.STAR,
+      crystal.x + fxRng.range(-12, 12),
+      GROUND - fxRng.range(4, 34),
+      0,
+      -fxRng.range(14, 34),
+      fxRng.range(0.5, 0.9),
+      { col: fxRng.pick([PAL.heal[3], PAL.heal[4]]), size: 2 },
+    );
 }
 
 export function strikeCrystal(amount: number): boolean {
@@ -73,18 +115,20 @@ export function strikeCrystal(amount: number): boolean {
   const last = crystal.struckBy.get(foe) ?? Number.NEGATIVE_INFINITY;
   if (game.t - last < CRYSTAL.secondsBetweenHitsByOneFoe) return true;
   crystal.struckBy.set(foe, game.t);
-  if (bigFoeStands(run) && !harming.has(foe)) {
+  const side = Math.sign(foe.x - crystal.x) || 1;
+  crystal.blowTimes = crystal.blowTimes.filter((at) => game.t - at < 1);
+  if (crystal.blowTimes.length >= CRYSTAL.blowsPerSecond) {
     crystal.glance = CRYSTAL_WARD.seconds;
-    crystal.glanceSide = Math.sign(foe.x - crystal.x) || 1;
+    crystal.glanceSide = side;
     return true;
   }
-  damageCrystal(amount * CRYSTAL.strikeShare);
+  crystal.blowTimes.push(game.t);
+  damageCrystal(Math.min(CRYSTAL.strikeMost, amount * CRYSTAL.strikeShare), side);
   return true;
 }
 
-function pressing(e: Enemy, x: number): boolean {
-  return e.hp > 0 && besiegers.has(e) && Math.abs(e.x - x) <= CRYSTAL.siegeReach;
-}
+const pressing = (e: Enemy, x: number): boolean =>
+  e.hp > 0 && besiegers.has(e) && Math.abs(e.x - x) <= CRYSTAL.siegeReach;
 
 export function updateSiege(dt: number): void {
   const run = defense;
@@ -93,14 +137,7 @@ export function updateSiege(dt: number): void {
   crystal.flash = Math.max(0, crystal.flash - dt);
   crystal.glance = Math.max(0, crystal.glance - dt);
   if (run.end) return;
-  const pressers = game.enemies.filter((e) => pressing(e, crystal.x));
-  for (const e of pressers)
-    if (kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
+  for (const e of game.enemies)
+    if (pressing(e, crystal.x) && kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
-  const front = bigFoeStands(run)
-    ? pressers.sort((a, b) => b.power - a.power).slice(0, CRYSTAL.bigFightSiegeFoes)
-    : pressers;
-  harming = new Set(front);
-  const power = front.reduce((sum, e) => sum + e.power, 0);
-  if (power > 0) damageCrystal(CRYSTAL.siegeDamagePerSecond * power * dt);
 }

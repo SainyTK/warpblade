@@ -140,44 +140,66 @@ The data is `src/constants/defense.ts`; the pure clock maths is `src/utils/defen
 
 ### Field and crystal
 
-The field is the stage's first area (`StageDef.areas[0]`): its length is the field's width (1280 to 1870 px) and its ledges stay, apart from those near the crystal or the two edges (`FIELD`).
-Walls, spikes, gates, the exit and the mentor are gone.
-The crystal stands at the center with 233 HP on every stage (`CRYSTAL`); it was 1,500 until the owner cut it tenfold on 29 November 2026, so every foe that reaches it matters.
-Patch 0.16.2 raised it from 150 to 187 so it lasts through the mini boss fight.
-Patch 0.20.2 raised it from 187 to 233 to give room to duel the big foes: skilled heroes lost it before the boss arrived or about 12 s into the Forge Marshal fight.
+The field is the middle of the stage's first area (`StageDef.areas[0]`), cropped to 440 px on each side of the crystal (`FIELD`, `cropOf` in `src/stages/geometry.ts`), so every field is 880 px wide.
+The ledges that fit stay: a ledge that would cover the crystal or a Rift gate goes, one that only just reaches a gate moves inward, and a stage left with ledges on one side gets them mirrored on the other (`buildField`).
+The stage hazards move with the crop, and floor hazards keep clear of the crystal and the gates.
+Walls, spikes, the exit and the mentor are gone.
+The crystal stands at the center with 325 HP on every stage (`CRYSTAL`).
 The run is lost when it shatters, and cleared when the stage boss falls or the clock reaches 0 with it standing, whether or not the boss still stands.
 
-Every foe goes for the crystal unless a standing hero is within its hunt range (84 px for minions, 150 for mini bosses, 200 for bosses, `HERO_HUNT_RANGE`).
+Every foe goes for the crystal unless a standing hero is within its hunt range (185 px for minions, 190 for mini bosses, 240 for bosses, `HERO_HUNT_RANGE`), and a foe that has started to hunt keeps on to 1.25 times that range (`HUNT`).
+A foe struck by a hero turns on the hero for 4 s from as far as 340 px (`provoke` in `src/game/adventure/hunt.ts`).
+A resting minion far from both the crystal and the hero moves faster, at up to 230 px a second, and slows to its own pace over the last 54 px (`MARCH`).
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
-Its blows land on the crystal at 26.25% of their damage to a hero, at most once a second per foe, and every besieging foe within 60 px chips 1.125 HP a second times its damage multiplier, so ranged foes count too.
-While a mini boss or boss stands, only the three strongest foes within 60 px of the crystal harm it, by chip or by blow (`bigFightSiegeFoes`), so a pile on the crystal during a big foe fight cannot melt it while the hero duels.
-The rest of the crowd keeps swinging, and its blows glance off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
-A glance does not flash the crystal, does not count as a hit on the crystal bar and plays no sound.
-Patch 0.20.2 added this rule beside the crystal HP raise: in a Forge Marshal fight the besiegers grew from one to ten in the last ten seconds and took most of the crystal's HP there.
+Its shots do the same while the hero is more than 90 px from the crystal (`actOnShot`); a hero nearer than that can take or block them.
+
+Only blows and shots harm the crystal: each lands at 28% of its damage to a hero, at most 7.5 HP, at most once a second per foe and at most three a second in all.
+Any blow past those three glances off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
+A blow that lands flashes and rocks the crystal, throws shards and sparks from the side it came from and rings.
+
+### Rift gates
+
+Each open West or East side has a Rift gate 108 px from the field's edge (`RIFT_GATE`, `src/game/adventure/gates.ts`), and that side's packs come out of it.
+A gate is a foe kind (`riftgate`) that never moves or attacks, so every blow and skill hits it, and it has its own HP bar.
+It does not count toward the alive cap, and skills that seek a foe pass over it.
+Its HP is 45 hits at the clock's level, which came to 5 to 25 blows of the skilled bot.
+It brightens as a pack comes through, cracks as it takes damage and loses the tops of its stones near the end.
+Breaking it silences its side until the next wave, mends 8% of the crystal, charges 8% of a Crystal Surge and gives the experience of 1.2% of the clock.
+When no other side is open, the next wave comes 1.5 s later and takes another side if it can.
+In the last front a silenced side opens again when it surges, and the swarm opens both.
+
+### Crystal Surge
+
+Each foe that falls charges the crystal by 0.35%, an elite by 1.5% and a broken gate by 8% (`SURGE`, `src/game/adventure/surge.ts`), so it fills about every 45 s.
+The crystal shows its charge as up to six orbiting shards and a stronger light, and a key prompt floats over it when it is full.
+A hero on the ground within 28 px of a full crystal presses Down to release it.
+The wave runs 230 px to each side, deals 90% of a minion's max HP or 22% of an elite's before the hero's multipliers, launches them, mends 15% of the crystal and fills that hero's Flow.
+Mini bosses, bosses and gates are untouched.
+`crystalWatch()` gives the HUD `charge` (0 to 1), `ready` and `gates` (how many stand).
 
 ### The clock
 
 The clock drives the level band, the spawn rate and the sides.
-The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `ALIVE_CAP_BY_SHARE` and `PACK_SIZE_BY_SHARE`; the table reads them at the level band's anchors and the rate's:
+The anchors are `LEVEL_BY_SHARE`, `FOES_PER_HUNDREDTH`, `THIN_FIELD_BY_SHARE`, `ALIVE_CAP_BY_SHARE` and `PACK_SIZE_BY_SHARE`; the table reads them at the level band's anchors and the rate's:
 
-| Share | Clock | Level band | Foes a hundredth | Foes a second | Most foes alive | Pack size |
+| Share | Clock | Level band | Foes a second | Thin field below | Most foes alive | Pack size |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0% | 0:00 | 1 | 3.3 | 1.1 | 17 | 2 |
-| 6% | 0:18 | 4.7 | 4.5 | 1.5 | 18 | 2.2 |
-| 7% | 0:21 | 5.3 | 1.8 | 0.6 | 18 | 2.2 |
-| 10% | 0:30 | 7.2 | 1.9 | 0.62 | 19 | 2.3 |
-| 25% | 1:15 | 13.1 | 2.1 | 0.71 | 21 | 2.8 |
-| 45% | 2:15 | 18.5 | 2.52 | 0.84 | 25 | 3.3 |
-| 70% | 3:30 | 23.8 | 3.1 | 1.03 | 30 | 3.9 |
-| 80% | 4:00 | 25.9 | 3.3 | 1.1 | 32 | 4.2 |
-| 85% | 4:15 | 27 | 3.5 | 1.17 | 33 | 4.4 |
-| 100% | 5:00 | 30 | 4.2 | 1.4 | 36 | 5 |
+| 0% | 0:00 | 1 | 1.3 | 12 | 14 | 3 |
+| 7% | 0:21 | 5.3 | 1.7 | 13 | 15 | 3.1 |
+| 20% | 1:00 | 11.1 | 1.7 | 14 | 16 | 3.3 |
+| 33% | 1:39 | 15.3 | 1.8 | 16 | 18 | 3.5 |
+| 45% | 2:15 | 18.5 | 1.9 | 17 | 19 | 3.8 |
+| 70% | 3:30 | 23.8 | 2 | 18 | 21 | 4.4 |
+| 80% | 4:00 | 25.9 | 2.1 | 19 | 22 | 4.6 |
+| 100% | 5:00 | 30 | 2.3 | 20 | 23 | 5 |
 
 Values between the anchors are linear.
 The rate counts foes a hundredth of the stage, so a shorter stage brings the same foes faster.
-It drops between 6% and 7% (0:18 to 0:21) because step-2 foes, from level 5.1, take 20 hits.
+While fewer foes stand than the thin field number, the wait for the next pack runs five times as fast (`THIN_FIELD_HASTE`), so a hero who clears fast is never left alone for long.
+Experience follows the clock, so more bodies do not raise the level.
+After the called elite or the mini boss falls there is a breather of at least 3 s (`BREATHER_SECONDS`).
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
+While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`) and only while fewer than 7 foes stand (`BIG_FIGHT_ALIVE_CAP`), so the field drains and the fight is about the big foe; an elite does neither.
 
 Fronts (`FRONTS`):
 
@@ -208,17 +230,17 @@ Any other threat or build banner waits in a queue of at most 3, in order of prio
 A note never waits: it shows only when nothing else, or another note, is showing.
 So at the start of a stage the stage name shows for 2.2 s and "Foes from the West" follows it.
 
-Each side sends a different kind of pack (`SIDE_STYLE`): the West 1.5 times the pack size from one ladder step back, the East two thirds of the size from the newest steps with every third foe an elite, the Sky flyers through rifts 110 to 260 px from the crystal, and Below walkers through rifts 70 to 150 px from it.
-On top of that, every `eliteEvery` foe over the run is an elite (18, or the stage twist's own).
+Each side sends a different kind of pack (`SIDE_STYLE`): the West 1.5 times the pack size from one ladder step back, the East two thirds of the size from the newest steps with every tenth foe an elite, the Sky flyers through rifts 110 to 260 px from the crystal, and Below walkers through rifts 70 to 150 px from it.
+On top of that, every 31st foe over the run is an elite: `eliteEvery` (18, or the stage twist's own) times 1.7 (`PACK_ELITE.spacing`).
 
 ### The swarm
 
 At 70% (3:30) the rifts tear open (`SWARM`): a "The rifts tear open" banner, a screen shake and a roar.
-Packs of the ladder's older, weaker foes, two steps back, pour in from the West and East edges every 0.12 s until 48 foes stand (x1.5 in a room).
+Packs of the ladder's older, weaker foes, two steps back, pour out of the West and East gates every 0.12 s until 34 foes stand (x1.5 in a room).
 The packs keep their side's size and elites, and the normal packs wait while the swarm pours.
-Every rift is at an edge, so the swarm has to cross the field to reach the crystal.
+Both gates open for it, so the swarm has to cross the field to reach the crystal, and breaking both gates ends it.
 The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
-Once 48 stand, spawning returns to the clock's packs.
+Once 34 stand, spawning returns to the clock's packs.
 The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).
@@ -227,7 +249,7 @@ When the stage boss falls, after its finale card, or when the clock runs out, th
 
 ### Revives
 
-A fallen hero stands up at the crystal with full HP and 2 s of guard after 3 x 1.5^falls seconds, at most 30 (`REVIVE`): 3, 4.5, 6.8, 10.1, 15.2, 22.8, then 30.
+A fallen hero stands up at the crystal with full HP and 2 s of guard after 3 x 1.3^falls seconds, at most 14 (`REVIVE`): 3, 3.9, 5.1, 6.6, 8.6, 11.1, then 14.
 The countdown shows over the fallen hero.
 Falls count per player in co-op.
 
@@ -273,13 +295,14 @@ Late builds compound far less, since a stage now holds at most 6 skills of 3 ran
   Step 1 foes always have 10 HP (5 for flyers), so one level-1 hit kills them on every stage and in co-op.
   Steps sit where crowd damage grows about 3 to 5 times, so a type falls from its step's hits to a few hits by the next step, when a tougher type takes over.
   Spawns pick from the newest three steps open at the current level, weighted 4, 2 and 1 (`src/utils/ladder.ts`).
-  Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 14, x5.8 at 17, x0.97 at 24.4 and x0.36 at 30: crowd clearing jumps around level 15 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
+  Crowd toughness (`CROWD_TOUGHNESS`) is x1 to level 14, x3.2 at 17, x0.97 at 24.4 and x0.36 at 30: crowd clearing jumps around level 15 as area skills and procs arrive, then grows more slowly than damage to one target, which the boss anchors follow.
 - Steps 1 to 4 flinch: they attack at 0.6 times the pace, only within 56 px across and 84 px up or down, and any hit staggers them and stops their attacks for 1.2 s (`FLINCH`).
   Steps 5 to 8, mini bosses and bosses are armored: they never stagger and keep attacking, so each of their attacks has a clear telegraph and a recovery to punish.
-- Elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 128, boss 150) x the stage's HP multiplier.
+- A pack elite has the HP of 36 hits at the clock's level whatever its type, 70% of that for a flyer (`PACK_ELITE`).
+- Called elite, mini boss and boss HP = `HERO_DPS_AT_LEVEL_1` (30) x expected damage at the level they are fought at x `TIME_TO_KILL` (elite 20, mini boss 128, boss 150) x the stage's HP multiplier.
   On 29 November 2026 the stage boss went to 450 for a 5 minute stage, then back to 150 at the owner's request the same day; later stages and Hyper keep their multipliers on top.
 - Death bursts (Wildfire, Shatter, Plague) deal their share of the fallen foe's max HP, but at most 2% of a mini boss's or boss's own max HP (`BIG_FOE_BURST_CAP`), so a dying crowd does not melt the boss.
-- Damage = `1 + 0.05 x (level - 1)` (x2.45 at 30) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
+- Damage = `1 + 0.042 x (level - 1)` (x2.22 at 30) x the stage's damage multiplier; bosses and mini bosses x1.25 more and their own profile power.
 - Attack pace follows the wave the band matches, `bandWave = 1 + 29 x (level - 1) / 29`, which is the level band itself, through the existing aggression scaling.
 
 Every stage has the same foe HP and damage, the Sunlit Ruins' (owner decision, 3 December 2026): the stage tiers' x1.3 to x3 HP and x1.1 to x1.6 damage are gone, along with the crystal's 15% more HP per tier.
@@ -294,9 +317,9 @@ Each stage has one twist (`StageDef.twist`) that changes one rule for the whole 
 | Cinder Foundry | Hot Forge | foes HP x0.8, damage x1.2 |
 | Frostglass Caverns | Hard Ice | foes HP x1.25, damage x0.85 |
 | Thunderhead Skyway | Storm Front | foes act x1.15 faster |
-| Drowned Archive | Gilded Pages | an elite every 9th foe |
+| Drowned Archive | Gilded Pages | an elite every 15th foe |
 | Moonlit Ruins | Gloam Tithe | gold x1.5, hearts x0.5 |
-| Veil Spires | Torn Veil | an elite every 6th foe |
+| Veil Spires | Torn Veil | an elite every 10th foe |
 | Blightroot Hollow | Rot Bloom | no hearts |
 | Abyss Citadel | Black Sun | foes act x1.2 faster |
 
@@ -488,6 +511,22 @@ Measured with the Fun benchmark's `bossFights` job (Kael, Brynn and Cerise on th
 
 Skilled clears went from 2 to 3 of 12 fights (M2.1 16.7 to 25).
 The Forge Marshal fight still ends on a shattered crystal for Kael and Brynn, so the next lever there is crystal HP.
+
+### Tuning record (close field, 25 December 2026)
+
+Measured in Orca's browser on the dev build with full runs from 0:00, one run for each hero and stage, after the ranks and turns of `formation.ts` were merged.
+The planned bot is the skilled bot that also breaks gates and spends the Surge.
+Its runs had 300 crystal HP; the other two rows had 325.
+
+| Bot | Runs | Cleared | A foe within 60 px | A foe within 160 px | Falls a run |
+| --- | --- | --- | --- | --- | --- |
+| Skilled | 6 | 5 | 49% | 83% | 2.7 |
+| Mash | 6 | 2 | 83% | 93% | 6.8 |
+| Planned | 6 | 4 | 67% | 88% | 4.2 |
+
+With 300 crystal HP the skilled bot cleared 4 of 6 and the mash bot 0 of 4.
+On 0.22.0 the same script gave the skilled bot 14% and 4% within 60 px on two stages, and both runs lost the crystal, at 2:36 and 0:56.
+The levers, in the order they moved the result: the thin field floor (presses heroes who clear fast), the alive cap (relieves heroes who do not), the crystal's damage per blow and its HP.
 
 ## Experience and picks
 

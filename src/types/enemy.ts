@@ -28,6 +28,7 @@ export type EnemyType =
   | "maw"
   | "sovereign"
   | "unblinking"
+  | "riftgate"
   | StageFoeType;
 
 export type StageFoeType =

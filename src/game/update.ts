@@ -2,7 +2,7 @@ import { PERFECT } from "../constants/combat";
 import { BRAZIERS } from "../constants/stage";
 import { scene, updateScenery } from "../scene/scenery";
 import { PF, PK } from "../types/particle";
-import { isAdventure, updateAdventure } from "./adventure";
+import { actOnShot, claimSurge, isAdventure, updateAdventure } from "./adventure";
 import { updateBanners } from "./banners";
 import { updateBlazes } from "./blazes";
 import { updateChests } from "./build/chests";
@@ -68,7 +68,9 @@ function updateEffects(dt: number): void {
   const room = coop();
   const kept = running.filter((f) => {
     room?.owner(f);
-    return isFoeFx(f) ? asFoe(() => f.update(dt), fxOwner(f)) : asNoFoe(() => f.update(dt));
+    if (!isFoeFx(f)) return asNoFoe(() => f.update(dt));
+    const by = fxOwner(f);
+    return asFoe(() => actOnShot(by, () => f.update(dt)), by);
   });
   game.fx = kept.concat(game.fx);
 }
@@ -87,7 +89,10 @@ export function update(dt: number): void {
   game.t += world;
   eachHero(celebrateEvolutions);
   updateScenery(dt);
-  eachHero(() => updateHero(dt));
+  eachHero(() => {
+    claimSurge();
+    updateHero(dt);
+  });
   updateDanger(dt);
   eachHero(() => {
     updateFlow(dt);

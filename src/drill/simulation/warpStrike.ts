@@ -7,6 +7,7 @@ import { withBuild } from "../../game/skills/query";
 import { game } from "../../game/state";
 import { sfx } from "../../services/audio";
 import type { ActiveWarp, Fighter, Session, WarpTarget } from "../../types/drill";
+import { isRiftGate } from "../../utils/riftGate";
 import { TARGET_RADIUS, WARP_TRACE_LIFE } from "../constants";
 import { hitWithSword, spendSwordBonuses } from "./swordInfusion";
 
@@ -16,15 +17,17 @@ export function warpLocksActions(h: Fighter): boolean {
 
 function findTarget(session: Session): WarpTarget {
   const h = session.fighter;
-  let reach: number = WARP.reach;
+  let best = Number.POSITIVE_INFINITY;
   let target: WarpTarget = { enemy: null, x: clampHeroX(h.x + h.face * WARP.fallback), y: h.y - 18 };
   for (const enemy of game.enemies) {
     const dx = enemy.x - h.x;
     const y = enemyCenter(enemy)[1];
     const distance = Math.hypot(dx, y - (h.y - 20));
-    if (enemy.hp > 0 && dx * h.face >= -4 && distance < reach) {
+    if (enemy.hp <= 0 || dx * h.face < -4 || distance >= WARP.reach) continue;
+    const order = isRiftGate(enemy) ? distance + WARP.reach : distance;
+    if (order < best) {
       target = { enemy, x: enemy.x, y };
-      reach = distance;
+      best = order;
     }
   }
   return target;

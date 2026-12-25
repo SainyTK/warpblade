@@ -1,4 +1,5 @@
 import type { Enemy } from "../../types/enemy";
+import { isRiftGate } from "../../utils/riftGate";
 import { stageLeft, stageRight } from "../adventure";
 import { enemyBox, enemyCenter } from "../enemies/enemy";
 import { game } from "../state";
@@ -19,7 +20,7 @@ export function nearestFoe(x: number, y: number, skip: readonly Enemy[] = []): E
   let best: Enemy | null = null;
   let bestD = Number.POSITIVE_INFINITY;
   for (const e of foesOnScreen()) {
-    if (skip.includes(e)) continue;
+    if (skip.includes(e) || isRiftGate(e)) continue;
     const d = distance2(e, x, y);
     if (d < bestD) {
       best = e;

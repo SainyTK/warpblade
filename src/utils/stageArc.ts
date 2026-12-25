@@ -7,6 +7,7 @@ import {
   FOE_HIT,
   HERO_DPS_AT_LEVEL_1,
   HYPER,
+  PACK_ELITE,
   PACK_HITS,
   TIME_TO_KILL,
 } from "../constants/stageArc";
@@ -39,7 +40,7 @@ export function stageMods(
     coins: FOE_BAND.goldShare * (twist.coins ?? 1) * (hyper ? HYPER.coins : 1),
     heartChance: twist.heartChance ?? 1,
     crowd: twist.crowd ?? 1,
-    eliteEvery: twist.eliteEvery ?? ELITE_EVERY,
+    eliteEvery: Math.round((twist.eliteEvery ?? ELITE_EVERY) * PACK_ELITE.spacing),
   };
 }
 
@@ -68,6 +69,9 @@ export const ladderHp = (entry: LadderFoe, mods: StageMods): number =>
   entry.hits <= 1
     ? FOE_HIT
     : Math.max(1, Math.round(entry.hits * PACK_HITS * FOE_HIT * crowdDamage(entry.level) * mods.hp));
+
+export const packEliteHp = (level: number, flies: boolean, mods: StageMods): number =>
+  Math.round(PACK_ELITE.hits * (flies ? PACK_ELITE.flyer : 1) * FOE_HIT * crowdDamage(level) * mods.hp);
 
 export const bigFoeHp = (level: number, kind: Exclude<keyof typeof TIME_TO_KILL, "minion">, mods: StageMods): number =>
   Math.round(HERO_DPS_AT_LEVEL_1 * expectedDamage(level) * TIME_TO_KILL[kind] * mods.hp);

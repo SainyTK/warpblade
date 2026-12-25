@@ -9,6 +9,7 @@ import type { Enemy } from "../types/enemy";
 import { PK } from "../types/particle";
 import { WHITE } from "../utils/color";
 import { TAU } from "../utils/math";
+import { isRiftGate } from "../utils/riftGate";
 import { eliteLeavesChest, isAdventure, recordStageKill, stageBoss, stageHeartRate } from "./adventure";
 import { dropChest } from "./build/chests";
 import { dropCoins } from "./coins";
@@ -72,7 +73,7 @@ const leavesChest = (e: Enemy): boolean =>
  * elite or a boss, and the wave's end when it was the last foe
  */
 export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLOW): void {
-  if (e.rank === "minion") throwBody(e, blow, source);
+  if (e.rank === "minion" && !isRiftGate(e)) throwBody(e, blow, source);
   resonateDeath(e);
   const [x, y] = enemyCenter(e);
   const S = PAL.shadow;

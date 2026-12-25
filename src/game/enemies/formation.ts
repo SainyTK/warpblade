@@ -1,6 +1,7 @@
 import { FORMATION as F } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { clamp } from "../../utils/math";
+import { isRiftGate } from "../../utils/riftGate";
 import { bigFoeStands, clampStageX, isAdventure, stageAreaShare } from "../adventure";
 import { heroSlot } from "../coopHooks";
 import { besiegingFoe } from "../foeTarget";
@@ -25,7 +26,7 @@ const posts = new WeakMap<Enemy, Post>();
 const grantAt = new Map<Target, number>();
 let beatAt = 0;
 
-const inRanks = (e: Enemy): boolean => e.rank === "minion";
+const inRanks = (e: Enemy): boolean => e.rank === "minion" && !isRiftGate(e);
 
 const resting = (e: Enemy): boolean => e.state === kindOf(e.type).rest;
 
