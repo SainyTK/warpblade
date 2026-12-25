@@ -20,6 +20,8 @@ interface Twin {
   eclipse?: number;
 }
 
+const GOLD_ANSWER: Record<string, string> = { eclipse: "evade", nightshade: "core" };
+
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
 
 const memory = { last: "light", placed: 0 };
@@ -37,7 +39,7 @@ function answerThreat(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
     return false;
   }
   if (threat.foe.duel.tell === "gold" && threat.gap < CLOSE + 4 && threat.ahead) {
-    pad.tap(game.state.hero.form === "nightshade" ? "core" : "heavy");
+    pad.tap(GOLD_ANSWER[hero.form] ?? "heavy");
     return true;
   }
   if (threat.foe.duel.tellFor > RED_LEAD) {

@@ -1,0 +1,50 @@
+{
+  "intro": "turning steps and joined strikes of an eclipse dance with two blades, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "edTurnJa",
+      "turning her back to the viewer in back three-quarter view in the middle of a spin, black blade trailing around her at waist height, skirts flared in a full circle"
+    ],
+    [
+      "edTurnJb",
+      "coming out of the spin facing right: black blade swept all the way around in front, gold blade swept out behind her, both arms wide"
+    ],
+    [
+      "edTurnKa",
+      "spinning low: crouched on one foot turning, gold blade held tight against her forearm, skirts wrapped around her"
+    ],
+    [
+      "edTurnKb",
+      "rising out of the low spin: gold blade slashing up and around in front of her, black blade out behind, one leg extended"
+    ],
+    [
+      "twinJa",
+      "both blades together: crossed in an X behind her right shoulder, body coiled, the glowing ring at her back bright"
+    ],
+    [
+      "twinJb",
+      "both blades together in one wide cut: both arms swept out to the right side by side, black and gold blades parallel, long stride, skirts flying"
+    ],
+    [
+      "twinKa",
+      "both blades drawn back at her hips, points forward, crouched to spring, the glowing ring at her back bright"
+    ],
+    [
+      "twinKb",
+      "a double thrust: both arms driven straight forward together, gold and black blades side by side pointing right, body stretched forward"
+    ]
+  ],
+  "refs": [
+    "vesper/eclipse/key"
+  ],
+  "grounded": [
+    "edTurnJa",
+    "edTurnJb",
+    "edTurnKa",
+    "edTurnKb",
+    "twinJa",
+    "twinJb",
+    "twinKa",
+    "twinKb"
+  ]
+}

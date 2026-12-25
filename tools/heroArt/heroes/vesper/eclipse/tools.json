@@ -1,0 +1,47 @@
+{
+  "intro": "her spinning step, her ring of light and dark, her shadow trick and an air blow, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, always facing right",
+  "poses": [
+    [
+      "spinA",
+      "a spinning step: turning on one foot, both blades held straight out to the sides, skirts spread in a wide disc"
+    ],
+    [
+      "spinB",
+      "the end of the spinning step: crouched low after the turn, black blade swept back to the left and gold blade swept out to the right"
+    ],
+    [
+      "coronaA",
+      "gathering light and dark: kneeling on one knee, both blades crossed low in front of her, the glowing ring at her back growing large"
+    ],
+    [
+      "coronaB",
+      "releasing a ring of light and dark: standing tall, both arms flung up and out with a blade in each hand, the glowing ring at her back blazing"
+    ],
+    [
+      "shadow",
+      "stepping forward out of her own shadow: one foot forward, both blades held low and out to the sides, a calm look back over her shoulder"
+    ],
+    [
+      "swap",
+      "turned into a fast streak: stretched out flat in the air diving forward head first, both blades held back along her sides, skirts streaming behind"
+    ],
+    [
+      "arrive",
+      "arriving low out of the streak: skidding crouch, black blade swept out ahead and gold blade swept back, hair whipping forward"
+    ],
+    [
+      "airDusk",
+      "turning a full circle in the air: body horizontal, black blade swung all the way around her, skirts whirling"
+    ]
+  ],
+  "refs": [
+    "vesper/eclipse/key"
+  ],
+  "grounded": [
+    "spinB",
+    "coronaA",
+    "coronaB",
+    "shadow",
+    "arrive"
+  ]
+}
