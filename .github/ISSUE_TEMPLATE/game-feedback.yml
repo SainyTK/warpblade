@@ -1,5 +1,5 @@
 name: Game feedback
-description: Report a bug, a balance problem or an idea for Warpblade. Version 1.0 is the last planned version, so new feedback may go unanswered.
+description: Report a bug, a balance problem or an idea for Warpblade. The nightly patches have stopped, so new feedback may go unanswered.
 title: "[Feedback] "
 labels: ["game-feedback"]
 body:

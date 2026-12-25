@@ -158,7 +158,7 @@ At level 22 that class ascends in one of two ways, and each ascension changes a 
 | Hero | How they fight | Classes |
 | --- | --- | --- |
 | **Kael**, Warp Knight | Throw the sword, then warp to it and cut down everyone on the line | **Rift Dancer** keeps two swords in the world and leaves a rift behind every warp. **Prism Knight** lodges shards in foes and turns a met blow into beams |
-| **Cerise**, Duelist | Press Attack on the glint to stay on the beat; Tempo makes every thrust longer and faster | **Rose Maestra** plants roses on the beat and makes them bloom with one lunge. **Crimson Champion** names a rival and can riposte even its red blows |
+| **Cerise**, Duelist | Press Attack on the glint to stay on the beat; Tempo makes every thrust longer and faster | **Rose Maestra** plants roses on the beat and makes them bloom with one lunge. **Crimson Champion** names a rival, ripostes even its red blows, and strikes the crowd through it |
 | **Aldric**, Shield Knight | Store every blow the shield stops as Oath, and spend it on Judgement | **Lightwarden** hallows the ground he defends. **Oathbreaker** drops the shield, bears the blows and turns them into Wrath |
 | **Vesper**, Twin Blade | Weave the long Dusk blade and the short Dawn blade, and keep the two in balance | **Eclipse Dancer** holds the middle until both blades strike together. **Nightshade** vanishes and strikes from behind |
 | **Saya**, Quickdraw | Hold the draw, let go on the glint, and sheathe to burst every wound | **Petalblade** stacks wounds and spreads them. **Storm Ronin** flashes on to the next foe for as long as each cut kills |
