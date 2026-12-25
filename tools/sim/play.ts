@@ -129,7 +129,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   const { pad, age } = makePad(game);
-  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0 };
+  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0 };
   const attacksSeen = new WeakMap<object, number>();
   const moves: Record<string, number> = {};
   const every: PlayReport["every"] = [];
@@ -155,6 +155,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
       (foe: { x: number; duel: { tell: string | null } }) => foe.duel.tell && Math.abs(foe.x - state.hero.x) < ASK_REACH,
     ).length;
     counts.crowded += telling >= CROWDED ? 1 / STEPS_PER_SECOND : 0;
+    counts.down += state.hero.state === "dead" ? 1 / STEPS_PER_SECOND : 0;
     for (const foe of state.game.enemies) {
       const before = attacksSeen.get(foe) ?? foe.duel.attacks;
       attacksSeen.set(foe, foe.duel.attacks);
