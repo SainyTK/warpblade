@@ -126,9 +126,15 @@ function nightshade(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
     pad.tap("core");
     return true;
   }
-  if (near.gap > CLOSE && near.gap < 150 && near.ahead) {
+  const guarded = near.foe.duel.steel > 0 || near.lift > FLYER;
+  if (near.gap > CLOSE && near.gap < 150 && near.ahead && guarded) {
     pad.walk(0);
     pad.tap("heavy");
+    return true;
+  }
+  if (near.gap <= CLOSE && near.ahead && near.foe.duel.broken <= 0) {
+    pad.walk(0);
+    pad.tap(hero.chain >= 3 ? "heavy" : "light");
     return true;
   }
   return false;

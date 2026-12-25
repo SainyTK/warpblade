@@ -1,10 +1,10 @@
-import { kit, own, start, tech } from "../../../combat";
+import { ascended, kit, own, start, tech } from "../../../combat";
 import { LINK_SECONDS } from "../../../constants/walk";
 import { hero } from "../../../game/state";
 import { leaning, tip } from "../shared/balance";
 import type { Blade, BladeMark } from "../shared/blades";
 import { FEEBLE_RUN } from "../shared/blows";
-import type { ShadowStep } from "../shared/shadow";
+import { type ShadowStep, shadowDance } from "../shared/shadow";
 import { inEclipse } from "./halo";
 
 const AIR_BLOWS = 3;
@@ -33,8 +33,12 @@ export const danceLength = (): number => (tech("ve_ed_dance") > 0 ? LONG_DANCE :
 function remember(id: string, mark: BladeMark): void {
   const state = own<FlowState>();
   const def = kit().moves[id];
-  if (def) {
-    state.danced = [...state.danced, { def, mark }].slice(-danceLength());
+  if (!def) {
+    return;
+  }
+  state.danced = [...state.danced, { def, mark }].slice(-danceLength());
+  if (inEclipse() && ascended("ve_twin_suns")) {
+    shadowDance([{ def, mark }]);
   }
 }
 
