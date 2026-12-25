@@ -22,7 +22,7 @@ const STRING: Readonly<Record<string, MoveDef>> = {
       { at: 0.05, frame: "cut1b", squash: [1.12, 0.92] },
     ],
     motion: [{ at: 0.02, until: 0.1, vx: 80, settle: true }],
-    hits: [{ at: 0.06, until: 0.1, box: [-2, -40, 34, 0], power: 0.9, push: 35 }],
+    hits: [{ at: 0.06, until: 0.1, box: [-2, -40, 34, 0], power: 1.05, push: 35 }],
     cues: [slashAt(0.045, { radius: 30, from: 100, to: -30, width: 10, squash: 0.7 })],
   },
   cut2: {
@@ -35,7 +35,7 @@ const STRING: Readonly<Record<string, MoveDef>> = {
       { at: 0.06, frame: "cut2b", squash: [1.18, 0.9] },
     ],
     motion: [{ at: 0.04, until: 0.12, vx: 120, settle: true }],
-    hits: [{ at: 0.07, until: 0.11, box: [0, -30, 42, 2], power: 0.95, push: 40 }],
+    hits: [{ at: 0.07, until: 0.11, box: [0, -30, 42, 2], power: 1.1, push: 40 }],
     cues: [bookAt(0.06, { book: "beam", ahead: 26, up: 16, size: 40, stretch: 0.25, life: 0.12 })],
   },
   cut3: {
@@ -49,7 +49,7 @@ const STRING: Readonly<Record<string, MoveDef>> = {
       { at: 0.12, frame: "cut3b", squash: [1.08, 0.94] },
     ],
     motion: [{ at: 0.08, until: 0.18, vx: 120, settle: true }],
-    hits: [{ at: 0.13, until: 0.19, box: [-6, -60, 40, 2], power: 1.45, push: 90 }],
+    hits: [{ at: 0.13, until: 0.19, box: [-6, -60, 40, 2], power: 1.7, push: 90 }],
     cues: [
       slashAt(0.11, { radius: 42, from: -80, to: 110, width: 14, life: 0.22 }),
       doAt(0.13, dawnWave),
@@ -66,7 +66,7 @@ const STRING: Readonly<Record<string, MoveDef>> = {
       { at: 0.14, frame: "bashB", squash: [1.22, 0.86] },
     ],
     motion: [{ at: 0.12, until: 0.2, vx: 170, settle: true }],
-    hits: [{ at: 0.15, until: 0.21, box: [0, -50, 34, 2], power: 1.8, breaks: 1, push: 240 }],
+    hits: [{ at: 0.15, until: 0.21, box: [0, -50, 34, 2], power: 2.3, breaks: 1, push: 240 }],
     cues: [bookAt(0.15, { book: "burstHeavy", ahead: 22, size: 40, life: 0.16 }), dustAt(0.15, 6)],
   },
 };
