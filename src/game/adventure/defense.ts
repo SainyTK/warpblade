@@ -19,6 +19,7 @@ export interface Crystal {
   max: number;
   flash: number;
   lastHitAt: number;
+  siegeAt: number;
   struckBy: WeakMap<Enemy, number>;
   blowTimes: number[];
   glance: number;
@@ -103,6 +104,7 @@ function freshCrystal(x: number): Crystal {
     max: CRYSTAL.hp,
     flash: 0,
     lastHitAt: Number.NEGATIVE_INFINITY,
+    siegeAt: Number.NEGATIVE_INFINITY,
     struckBy: new WeakMap(),
     blowTimes: [],
     glance: 0,
@@ -193,6 +195,7 @@ export interface CrystalView {
   flash: number;
   shattered: boolean;
   struckAt: number;
+  siegeAt: number;
   glance: number;
   glanceSide: number;
   struckSide: number;
@@ -202,7 +205,7 @@ export interface CrystalView {
 
 export function crystalView(): CrystalView | null {
   if (!defense) return null;
-  const { x, hp, max, flash, lastHitAt, glance, glanceSide, struckSide, charge } = defense.crystal;
+  const { x, hp, max, flash, lastHitAt, siegeAt, glance, glanceSide, struckSide, charge } = defense.crystal;
   const share = Math.max(0, hp) / max;
   return {
     x,
@@ -211,6 +214,7 @@ export function crystalView(): CrystalView | null {
     flash: flash / CRYSTAL.flashSeconds,
     shattered: defense.end === "shattered",
     struckAt: lastHitAt,
+    siegeAt,
     glance: glance / CRYSTAL_WARD.seconds,
     glanceSide,
     struckSide,

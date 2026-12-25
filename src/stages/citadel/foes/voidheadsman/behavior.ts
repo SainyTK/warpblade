@@ -19,8 +19,6 @@ import { calledAlive, callMites } from "./call";
 import { FISSURE, HEADSMAN, HEADSMAN_HITS, HEADSMAN_MOVE } from "./constants";
 import { createRiftDoor } from "./riftDoor";
 
-const pace = (): number => waveScale(game.wave).windup;
-
 function enter(e: Enemy, state: EnemyState, move: number): void {
   Object.assign(e, { state, st: 0, ay: move, n: 0 });
 }
@@ -36,14 +34,14 @@ function choose(e: Enemy, gap: number): void {
   e.side = 0;
   if (gap < HEADSMAN.chopReach) {
     enter(e, "wind", HEADSMAN_MOVE.chop);
-    game.fx.push(createFloorMark(e, "wind", HEADSMAN.chopFrom, HEADSMAN.chopTo, HEADSMAN.chopWind * pace()));
+    game.fx.push(createFloorMark(e, "wind", HEADSMAN.chopFrom, HEADSMAN.chopTo, HEADSMAN.chopWind));
     sfx.swingHeavy(0.6);
     return;
   }
   enter(e, "blink", HEADSMAN_MOVE.step);
   const side = Math.sign(hero.x - e.x) || 1;
   e.ax = clampStageX(hero.x + side * HEADSMAN.stepBehind, 24);
-  game.fx.push(createRiftDoor(e, e.ax, HEADSMAN.stepWind * pace()));
+  game.fx.push(createRiftDoor(e, e.ax, HEADSMAN.stepWind));
   sfx.evade();
 }
 
@@ -78,8 +76,8 @@ function arrive(e: Enemy): void {
   e.face = Math.sign(hero.x - e.x) || -e.face;
   enter(e, "hop", HEADSMAN_MOVE.step);
   game.fx.push(createFloorRing(e.x, GROUND, 20, VOID, 0.35));
-  game.fx.push(createFloorMark(e, "hop", 0, HEADSMAN.sweepHalf, HEADSMAN.sweepWind * pace()));
-  game.fx.push(createFloorMark(e, "hop", 0, -HEADSMAN.sweepHalf * 0.6, HEADSMAN.sweepWind * pace()));
+  game.fx.push(createFloorMark(e, "hop", 0, HEADSMAN.sweepHalf, HEADSMAN.sweepWind));
+  game.fx.push(createFloorMark(e, "hop", 0, -HEADSMAN.sweepHalf * 0.6, HEADSMAN.sweepWind));
   sfx.warp();
 }
 
@@ -101,7 +99,7 @@ function call(e: Enemy): void {
 function act(e: Enemy, ts: number): void {
   const s = e.state;
   if (s === "wind") {
-    if (e.st >= HEADSMAN.chopWind * pace()) chop(e);
+    if (e.st >= HEADSMAN.chopWind) chop(e);
   } else if (s === "swipe") {
     if (e.st < 0.1)
       strikeOnceBy(
@@ -115,9 +113,9 @@ function act(e: Enemy, ts: number): void {
       particles.spawn(PK.SPARK, e.x + fxRng.range(-10, 10), e.y - fxRng.range(0, 44), 0, -30, 0.3, {
         sparks: VOID_SPARKS,
       });
-    if (e.st >= HEADSMAN.stepWind * pace()) arrive(e);
+    if (e.st >= HEADSMAN.stepWind) arrive(e);
   } else if (s === "hop") {
-    if (e.st >= HEADSMAN.sweepWind * pace()) sweep(e);
+    if (e.st >= HEADSMAN.sweepWind) sweep(e);
   } else if (s === "lunge") {
     if (e.st < 0.12) {
       const box = boxAheadOf(e, -HEADSMAN.sweepHalf * 0.6, HEADSMAN.sweepHalf, GROUND - HEADSMAN.sweepHeight, GROUND);
@@ -130,7 +128,7 @@ function act(e: Enemy, ts: number): void {
         col: VOID[4],
         size: 0.7,
       });
-    if (e.st >= HEADSMAN.callWind * pace()) call(e);
+    if (e.st >= HEADSMAN.callWind) call(e);
   } else if (s === "shoot") {
     if (e.st >= HEADSMAN.callTime) Object.assign(e, { state: "recover", st: HEADSMAN.recover * 0.4 });
   } else if (e.st >= HEADSMAN.recover)

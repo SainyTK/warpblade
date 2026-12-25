@@ -31,7 +31,7 @@ export function updateWisp(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, -Math.sign(dx) * 20, 300 * dt);
     e.vy = approach(e.vy, 0, 300 * dt);
-    if (e.st >= 0.45 * waveScale(game.wave).windup) {
+    if (e.st >= 0.45) {
       Object.assign(e, { state: "lunge", st: 0, vx: (dx / d) * 240, vy: (dy / d) * 240 });
       sfx.lunge();
     }

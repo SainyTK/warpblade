@@ -1,9 +1,7 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { WHITE } from "../../../../utils/color";
 import { clamp, TAU } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { FOE } from "../colors";
 import { letter } from "../letters";
 import { TOMEGUARD_MOVES } from "./behavior";
@@ -20,11 +18,10 @@ interface Hold {
 }
 
 function holdOf(e: Enemy): Hold {
-  const windup = waveScale(game.wave).windup;
-  if (e.state === "wind") return { at: [8, -25], tilt: 0, open: clamp(e.st / (0.3 * windup)) };
+  if (e.state === "wind") return { at: [8, -25], tilt: 0, open: clamp(e.st / 0.3) };
   if (e.state === "shoot") return { at: [9, -26], tilt: 0, open: 1.25 };
   if (e.state === "charge") {
-    const k = clamp(e.st / (TOMEGUARD_MOVES.bashWind * windup));
+    const k = clamp(e.st / TOMEGUARD_MOVES.bashWind);
     return { at: [6 - 6 * k, -21 - 6 * k], tilt: -0.9 * k, open: 0 };
   }
   if (e.state === "swipe") return { at: [15, -17], tilt: 0.9, open: 0 };

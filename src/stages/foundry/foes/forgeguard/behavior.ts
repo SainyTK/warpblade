@@ -39,7 +39,7 @@ function smash(e: Enemy): void {
 
 export function updateForgeguard(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
-  const windup = GUARD_TIMES.wind * waveScale(game.wave).windup;
+  const windup = GUARD_TIMES.wind;
   if (e.state === "walk") {
     turnToHero(e, dt);
     e.vx = approach(e.vx, (Math.abs(dx) > 22 || !foeSees(e)) && e.halt <= 0 ? e.face * GUARD_MOVE.walk : 0, 120 * dt);

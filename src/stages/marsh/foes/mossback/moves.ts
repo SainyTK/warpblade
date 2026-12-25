@@ -1,13 +1,11 @@
 import { GROUND } from "../../../../constants/stage";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import type { Box } from "../../../../types/world";
 import { clamp, ease } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SNAP, SNAP_MOVE } from "./constants";
 
-export const drawTime = (): number => SNAP.draw * waveScale(game.wave).windup;
-export const crouchTime = (): number => SNAP.crouch * waveScale(game.wave).windup;
+export const drawTime = (): number => SNAP.draw;
+export const crouchTime = (): number => SNAP.crouch;
 
 export const drawingBack = (e: Enemy): boolean => e.state === "wind" && e.n === SNAP_MOVE.bite;
 export const crouching = (e: Enemy): boolean => e.state === "wind" && e.n === SNAP_MOVE.slam;

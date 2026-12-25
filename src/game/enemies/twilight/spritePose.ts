@@ -1,7 +1,5 @@
 import type { Enemy } from "../../../types/enemy";
 import { clamp } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { BLINK } from "./sprite";
 
 /** how a Prism Sprite holds itself this frame */
@@ -40,7 +38,7 @@ export function spritePose(e: Enemy, time: number): SpritePose {
   if (e.state === "blink")
     pose.presence = e.n === 0 ? 1 - clamp(e.st / BLINK.out) : clamp((e.st - BLINK.out) / (BLINK.back - BLINK.out));
   else if (e.state === "wind") {
-    pose.gather = clamp(e.st / (0.55 * waveScale(game.wave).windup));
+    pose.gather = clamp(e.st / 0.55);
     // the wings stop beating and strain open, trembling harder as the light builds
     pose.flap = 3 + Math.round(Math.sin(time * 70) * pose.gather);
     pose.bob = 0;

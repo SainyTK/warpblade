@@ -71,7 +71,7 @@ export function updateSkyguard(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.SPARK, e.x - e.face * 10, e.y - 19, 0, -fxRng.range(10, 30), 0.2, {
         sparks: SKY_SPARKS.volt,
       });
-    if (e.st >= THRUST.windup * scale.windup) {
+    if (e.st >= THRUST.windup) {
       Object.assign(e, { state: "lunge", st: 0, n: 0 });
       dust(e.x, GROUND, 4, -e.face);
       sfx.lunge();

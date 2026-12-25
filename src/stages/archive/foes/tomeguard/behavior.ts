@@ -59,7 +59,6 @@ function walk(e: Enemy, dt: number): void {
 }
 
 export function updateTomeguard(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
@@ -81,7 +80,7 @@ export function updateTomeguard(e: Enemy, dt: number, ts: number): void {
       );
     }
     if (e.pinned > 0) e.st = Math.min(e.st, TOMEGUARD_MOVES.cast * 0.9);
-    if (e.st >= TOMEGUARD_MOVES.cast * windup) {
+    if (e.st >= TOMEGUARD_MOVES.cast) {
       Object.assign(e, { state: "shoot", st: 0 });
       release(e);
     }
@@ -89,7 +88,7 @@ export function updateTomeguard(e: Enemy, dt: number, ts: number): void {
     if (e.st >= TOMEGUARD_MOVES.release) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, -e.face * 6, 300 * dt);
-    if (e.st >= TOMEGUARD_MOVES.bashWind * windup) {
+    if (e.st >= TOMEGUARD_MOVES.bashWind) {
       Object.assign(e, { state: "swipe", st: 0, vx: e.face * 70 });
       bash(e);
     }

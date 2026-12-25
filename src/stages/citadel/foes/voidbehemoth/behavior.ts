@@ -16,8 +16,7 @@ import { createFloorWave } from "../floorWave";
 import { boxAheadOf, strikeHero, strikeOnceBy, touchHero } from "../strike";
 import { BEHEMOTH, BEHEMOTH_HITS, BEHEMOTH_MOVE, SLAM_WAVE } from "./constants";
 
-const windOf = (e: Enemy): number =>
-  (e.ay === BEHEMOTH_MOVE.charge ? BEHEMOTH.chargeWind : BEHEMOTH.slamWind) * waveScale(game.wave).windup;
+const windOf = (e: Enemy): number => (e.ay === BEHEMOTH_MOVE.charge ? BEHEMOTH.chargeWind : BEHEMOTH.slamWind);
 
 function choose(e: Enemy, gap: number): void {
   const move = gap < BEHEMOTH.slamReach ? BEHEMOTH_MOVE.slam : BEHEMOTH_MOVE.charge;

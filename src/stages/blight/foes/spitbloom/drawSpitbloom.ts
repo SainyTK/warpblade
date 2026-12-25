@@ -1,8 +1,6 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BLIGHT } from "../../colors";
 import { BLOOM_TIMES } from "./spitbloom";
 
@@ -20,11 +18,10 @@ interface Pose {
 }
 
 function poseOf(e: Enemy, time: number): Pose {
-  const windup = waveScale(game.wave).windup;
   const sway = Math.sin(time * 1.6) * 1.2;
   const idle: Pose = { head: [3 + sway, -21], bulb: 5.2, open: 0.25 + Math.sin(time * 2.3) * 0.15, tilt: 0, charge: 0 };
   if (e.state === "wind") {
-    const k = ease.outCubic(clamp(e.st / (BLOOM_TIMES.swell * windup)));
+    const k = ease.outCubic(clamp(e.st / BLOOM_TIMES.swell));
     return { head: [lerp(3, -1, k), lerp(-21, -23, k)], bulb: lerp(5.2, 7, k), open: 0, tilt: -0.35 * k, charge: k };
   }
   if (e.state === "shoot") {
@@ -38,7 +35,7 @@ function poseOf(e: Enemy, time: number): Pose {
     };
   }
   if (e.state === "charge") {
-    const k = ease.outCubic(clamp(e.st / (BLOOM_TIMES.gape * windup)));
+    const k = ease.outCubic(clamp(e.st / BLOOM_TIMES.gape));
     return {
       head: [lerp(3, -3, k), lerp(-21, -27, k)],
       bulb: 5.6,

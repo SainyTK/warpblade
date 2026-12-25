@@ -57,14 +57,13 @@ function rest(e: Enemy): void {
 }
 
 export function updateCordywasp(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "drift") hover(e, dt);
   else if (e.state === "wind") {
     e.face = Math.sign(hero.x - e.x) || e.face;
     e.vx = approach(e.vx, 0, 200 * dt);
     e.vy = approach(e.vy, 0, 200 * dt);
     if (fxRng.chance(0.6 * ts)) gather(e);
-    if (e.st >= WASP_TIMES.swell * windup) volley(e);
+    if (e.st >= WASP_TIMES.swell) volley(e);
   } else if (e.state === "shoot") {
     if (e.st >= WASP_TIMES.shot) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "charge") {
@@ -72,7 +71,7 @@ export function updateCordywasp(e: Enemy, dt: number, ts: number): void {
     e.vx = approach(e.vx, -e.face * 40, 300 * dt);
     e.vy = approach(e.vy, -34, 300 * dt);
     if (fxRng.chance(0.4 * ts)) gather(e);
-    if (e.st >= WASP_TIMES.rear * windup) startDive(e);
+    if (e.st >= WASP_TIMES.rear) startDive(e);
   } else if (e.state === "dive") {
     dive(e, dt);
     e.x = clampStageX(e.x, 10);

@@ -68,7 +68,7 @@ export function updateMire(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= (e.n ? MIRE_WINDUP.spit : MIRE_WINDUP.lash) * scale.windup) {
+    if (e.st >= (e.n ? MIRE_WINDUP.spit : MIRE_WINDUP.lash)) {
       if (e.n) {
         const lead = clamp(hero.x + hero.vx * 0.3, e.x - 160, e.x + 160);
         game.fx.push(

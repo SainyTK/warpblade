@@ -1,10 +1,8 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { GATOR_TIMES } from "./constants";
 
-export const windupOf = (seconds: number): number => seconds * waveScale(game.wave).windup;
+export const windupOf = (seconds: number): number => seconds;
 
 export const rushWindup = (): number => windupOf(GATOR_TIMES.rushWind);
 export const slamWindup = (): number => windupOf(GATOR_TIMES.slamWind);

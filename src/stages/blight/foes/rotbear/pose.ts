@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BEAR_TIMES } from "./constants";
 
 export type Pt = readonly [number, number];
@@ -154,10 +152,9 @@ function sized(p: BearPose): BearPose {
 export const bearPose = (e: Enemy, time: number): BearPose => sized(stance(e, time));
 
 function stance(e: Enemy, time: number): BearPose {
-  const windup = waveScale(game.wave).windup;
   const shiver = Math.sin(time * 40) * 0.4;
   if (e.state === "wind") {
-    const k = ease.outCubic(clamp(e.st / (BEAR_TIMES.rear * windup)));
+    const k = ease.outCubic(clamp(e.st / BEAR_TIMES.rear));
     const p = mix(FOURS, REARED, k);
     return { ...p, shoulder: nudge(p.shoulder, shiver * k, 0), sac: k * (0.8 + Math.sin(time * 20) * 0.2) };
   }
@@ -172,7 +169,7 @@ function stance(e: Enemy, time: number): BearPose {
     };
   }
   if (e.state === "charge") {
-    const k = ease.outCubic(clamp(e.st / (BEAR_TIMES.howl * windup)));
+    const k = ease.outCubic(clamp(e.st / BEAR_TIMES.howl));
     const p = mix(FOURS, HOWL, k);
     return { ...p, jaw: k * 0.6, head: nudge(p.head, shiver * k, 0) };
   }

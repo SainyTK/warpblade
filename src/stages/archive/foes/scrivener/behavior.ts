@@ -63,7 +63,6 @@ function blink(e: Enemy): void {
 }
 
 export function updateScrivener(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   e.n = Math.max(0, e.n - dt);
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "wind") {
@@ -75,7 +74,7 @@ export function updateScrivener(e: Enemy, dt: number, ts: number): void {
         size: 0.6,
       });
     }
-    if (e.st >= SCRIVENER.write * windup) {
+    if (e.st >= SCRIVENER.write) {
       Object.assign(e, { state: "shoot", st: 0 });
       game.fx.push(createWrit(e.x + e.face * 12, e.face, SCRIVENER_HITS.writ * e.power));
       sfx.chime(3);
@@ -84,7 +83,7 @@ export function updateScrivener(e: Enemy, dt: number, ts: number): void {
     if (e.st >= SCRIVENER.scrawl) Object.assign(e, { state: "recover", st: 0, ay: SCRIVENER.recover });
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, -e.face * 8, 300 * dt);
-    if (e.st >= SCRIVENER.stabWind * windup) {
+    if (e.st >= SCRIVENER.stabWind) {
       Object.assign(e, { state: "swipe", st: 0, vx: e.face * 60 });
       stab(e);
     }

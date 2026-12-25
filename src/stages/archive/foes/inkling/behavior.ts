@@ -73,7 +73,7 @@ export function updateInkling(e: Enemy, dt: number, ts: number): void {
         size: 0.6,
       });
     if (e.pinned > 0) e.st = Math.min(e.st, INKLING_HOP.wind * 0.9);
-    if (e.st >= INKLING_HOP.wind * waveScale(game.wave).windup) leap(e);
+    if (e.st >= INKLING_HOP.wind) leap(e);
   } else if (e.state === "leap") {
     e.vy += INKLING_HOP.gravity * dt;
     e.y += e.vy * dt;

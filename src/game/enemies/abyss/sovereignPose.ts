@@ -1,7 +1,5 @@
 import type { Enemy } from "../../../types/enemy";
 import { clamp, ease, lerp, smooth } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import type { Pt } from "./paint";
 import { AGAIN, CLEAVE, RIFT_STEP, SOVEREIGN_DID, SOVEREIGN_WINDUP } from "./sovereign";
 
@@ -245,12 +243,11 @@ function riftStepping(e: Enemy): SovereignPose {
 
 /** the Sovereign's pose for what it is doing now, at this time with its own seed already added */
 export function sovereignPose(e: Enemy, time: number): SovereignPose {
-  const ws = waveScale(game.wave).windup;
   const settle = ease.outBack(clamp(e.st / SETTLE));
   if (e.state === "wind") {
     const again = e.ax === AGAIN;
     const held = again ? DRAWN_LOW : RAISED;
-    const k = clamp(e.st / ((again ? SOVEREIGN_WINDUP.again : SOVEREIGN_WINDUP.cleave) * ws));
+    const k = clamp(e.st / (again ? SOVEREIGN_WINDUP.again : SOVEREIGN_WINDUP.cleave));
     // the second cut swings back out of the first one's follow-through
     const pose = standing(blend(again ? CLOVEN : LOW, held, settle), k);
     pose.angle += (again ? CREEP.under : CREEP.over) * k;
@@ -258,13 +255,13 @@ export function sovereignPose(e: Enemy, time: number): SovereignPose {
   }
   if (e.state === "swipe") return swinging(e, e.ax === AGAIN);
   if (e.state === "summon") {
-    const k = clamp(e.st / (SOVEREIGN_WINDUP.call * ws));
+    const k = clamp(e.st / SOVEREIGN_WINDUP.call);
     const pose = standing(blend(LOW, SKYWARD, settle), k);
     pose.charge = k;
     return pose;
   }
   if (e.state === "volley") {
-    const k = clamp(e.st / (SOVEREIGN_WINDUP.rend * ws));
+    const k = clamp(e.st / SOVEREIGN_WINDUP.rend);
     const pose = standing(blend(LOW, POISED, settle), k);
     // it rises onto its toes as the rend gathers, the blade lifting with it
     pose.drop -= k;

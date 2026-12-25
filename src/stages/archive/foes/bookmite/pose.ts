@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BOOKMITE } from "./moves";
 
 export interface BookmitePose {
@@ -15,7 +13,7 @@ export interface BookmitePose {
 export function bookmitePose(e: Enemy, time: number): BookmitePose {
   if (e.stagger > 0 || e.stun > 0) return { open: 0.15, lift: 0, tilt: 0.25, stride: 0, tuck: 1 };
   if (e.state === "wind") {
-    const k = clamp(e.st / (BOOKMITE.wind * waveScale(game.wave).windup));
+    const k = clamp(e.st / BOOKMITE.wind);
     return { open: 0.35 * k + Math.sin(time * 50) * 0.05 * k, lift: 1, tilt: -0.35 * k, stride: 0, tuck: 0.6 * k };
   }
   if (e.state === "lunge")

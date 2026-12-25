@@ -43,7 +43,7 @@ export function updateRimetusk(e: Enemy, dt: number, ts: number): void {
     e.vx = approach(e.vx, 0, 400 * dt);
     if (fxRng.chance(6 * dt)) snort(e);
     if (fxRng.chance(8 * dt)) dust(e.x - e.face * 10, GROUND, 1, -e.face);
-    if (e.st >= TUSK.wind * scale.windup) {
+    if (e.st >= TUSK.wind) {
       Object.assign(e, { state: "charge", st: 0, n: 0, ax: e.x });
       sfx.lunge();
     }
@@ -51,7 +51,7 @@ export function updateRimetusk(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "hop") {
     e.vx = approach(e.vx, 0, 400 * dt);
     if (fxRng.chance(4 * dt)) snort(e);
-    if (e.st >= TUSK.toss * scale.windup) toss(e);
+    if (e.st >= TUSK.toss) toss(e);
   } else if (e.state === "swipe") {
     if (e.st >= TUSK.tossActive) recoverFrom(e, "toss");
   } else recover(e, scale);

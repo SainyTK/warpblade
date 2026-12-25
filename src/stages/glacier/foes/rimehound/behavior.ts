@@ -87,8 +87,8 @@ export function updateRimehound(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 500 * dt);
     if (fxRng.chance(8 * dt)) frostBreath(e);
-    if (e.pinned > 0) e.st = Math.min(e.st, HOUND.wind * scale.windup * 0.9);
-    if (e.st >= HOUND.wind * scale.windup) {
+    if (e.pinned > 0) e.st = Math.min(e.st, HOUND.wind * 0.9);
+    if (e.st >= HOUND.wind) {
       Object.assign(e, { state: "lunge", st: 0, ax: e.x, n: 0, vx: e.face * HOUND.speed });
       sfx.lunge();
       dust(e.x, GROUND, 5, -e.face);

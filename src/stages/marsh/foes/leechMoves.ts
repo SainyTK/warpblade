@@ -45,8 +45,8 @@ export const buried = (e: Enemy): boolean =>
 export const erupting = (e: Enemy): boolean => e.state === "lunge" && e.n === AMBUSH;
 export const latched = (e: Enemy): boolean => e.state === "swipe";
 export const rearing = (e: Enemy): boolean => e.state === "wind" && e.n === BITE;
-export const tellTime = (): number => LEECH.tell * waveScale(game.wave).windup;
-export const rearTime = (): number => LEECH.rear * waveScale(game.wave).windup;
+export const tellTime = (): number => LEECH.tell;
+export const rearTime = (): number => LEECH.rear;
 
 export function leechBox(e: Enemy): Box {
   if (buried(e)) return NOWHERE;

@@ -61,7 +61,7 @@ export function updateSparkfly(e: Enemy, dt: number, ts: number): void {
     e.vy = approach(e.vy, -10, 200 * dt);
     if (fxRng.chance(0.4 * ts))
       particles.spawn(PK.EMBER, e.x - e.face * 3, e.y + 1, 0, 12, 0.25, { sparks: FORGE_SPARKS.molten });
-    if (e.st >= FLY_TIMES.wind * waveScale(game.wave).windup) startDart(e);
+    if (e.st >= FLY_TIMES.wind) startDart(e);
   } else if (e.state === "dive") dart(e);
   else {
     e.vy = approach(e.vy, -30, 160 * dt);

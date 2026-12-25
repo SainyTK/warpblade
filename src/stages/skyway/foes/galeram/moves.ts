@@ -64,7 +64,7 @@ function charge(e: Enemy): void {
 export function updateGaleram(e: Enemy, dt: number, ts: number): void {
   const scale = waveScale(game.wave);
   if (e.state === "walk") walk(e, dt);
-  else if (e.state === "wind") windUp(e, dt, RAM_CHARGE.windup * scale.windup);
+  else if (e.state === "wind") windUp(e, dt, RAM_CHARGE.windup);
   else if (e.state === "charge") charge(e);
   else {
     e.vx = approach(e.vx, 0, 400 * dt);

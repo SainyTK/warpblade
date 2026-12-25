@@ -2,8 +2,6 @@ import { detailCanvas, type SpriteCanvas } from "../../../engine/sprite";
 import type { Enemy } from "../../../types/enemy";
 import { mix, WHITE } from "../../../utils/color";
 import { clamp } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { RAIN_FOES as C } from "./colors";
 import { glint } from "./detail";
 import { MIRE_WINDUP, tongueLength } from "./mire";
@@ -38,7 +36,7 @@ export function drawMire(e: Enemy, t: number): SpriteCanvas {
   const hop = e.state === "hop";
   const rising = hop && e.vy < 0;
   const winding = e.state === "wind";
-  const puff = winding ? clamp(e.st / ((e.n ? MIRE_WINDUP.spit : MIRE_WINDUP.lash) * waveScale(game.wave).windup)) : 0;
+  const puff = winding ? clamp(e.st / (e.n ? MIRE_WINDUP.spit : MIRE_WINDUP.lash)) : 0;
   const breathe = e.state === "walk" ? Math.sin(time * 4) * 0.3 : 0;
   // body height off the floor: stretched in a hop, pressed down while it puffs
   const lift = hop ? (rising ? 1.5 : 0.5) : winding ? -0.6 * puff : 0;

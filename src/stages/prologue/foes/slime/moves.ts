@@ -16,7 +16,7 @@ import { SLIME_SPARKS } from "./colors";
 import { SLIME, SLIME_HITS } from "./constants";
 
 export const slimeGrounded = (e: Enemy): boolean => e.y >= GROUND;
-export const slimeTell = (): number => SLIME.tell * waveScale(game.wave).windup;
+export const slimeTell = (): number => SLIME.tell;
 
 function splat(x: number, n: number): void {
   for (let i = 0; i < n; i++)

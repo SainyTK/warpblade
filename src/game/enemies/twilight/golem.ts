@@ -54,7 +54,7 @@ export function updateGolem(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= 0.6 * ws.windup) {
+    if (e.st >= 0.6) {
       Object.assign(e, { state: "swipe", st: 0, vx: e.face * 60 });
       game.fx.push(createImpact(e.x + e.face * 17, e.y - 11, e.face, false, RUNE_SPARKS));
       const reach = e.face > 0 ? ([e.x, e.y - 24, e.x + 27, e.y] as const) : ([e.x - 27, e.y - 24, e.x, e.y] as const);
@@ -71,7 +71,7 @@ export function updateGolem(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.EMBER, e.x + fxRng.range(-8, 8), e.y - fxRng.range(4, 20), 0, -20, 0.4, {
         sparks: RUNE_SPARKS,
       });
-    if (e.st >= 0.8 * ws.windup) {
+    if (e.st >= 0.8) {
       Object.assign(e, { state: "recover", st: -0.2, n: SLAMMED });
       slam(e);
     }

@@ -8,13 +8,13 @@ export const frenzied = (e: Enemy): boolean => e.hp / e.max <= BOSS_PHASES.third
 
 export function anvilWindTime(e: Enemy, chain: number): number {
   const base = chain > 0 ? MARSHAL.chainWind : e.phase > 1 ? MARSHAL.rageWind : MARSHAL.wind;
-  return base * waveScale(game.wave).windup;
+  return base;
 }
 
 export const crackSegments = (e: Enemy, chain: number): number =>
   chain > 0 || e.phase > 1 ? MARSHAL_CRACK.rageSegments : MARSHAL_CRACK.segments;
 
-export const bashWindTime = (): number => MARSHAL.bashWind * waveScale(game.wave).windup;
+export const bashWindTime = (): number => MARSHAL.bashWind;
 
 export function stuckTime(e: Enemy, crystal: boolean): number {
   if (crystal) return MARSHAL.crystalStuck;

@@ -32,7 +32,7 @@ function glide(e: Enemy, dt: number): void {
   if (e.cd <= 0 && Math.abs(dx) < RAY.notice && hero.state !== "dead" && foeSees(e)) {
     const x = clampStageX(hero.x, 10);
     Object.assign(e, { state: "wind", st: 0, ax: x });
-    game.fx.push(createAuroraCurtain(x, RAY.mark * waveScale(game.wave).windup, RAY_HITS.curtain * e.power));
+    game.fx.push(createAuroraCurtain(x, RAY.mark, RAY_HITS.curtain * e.power));
     sfx.chime(1);
   }
 }
@@ -43,7 +43,7 @@ export function updateAuroraray(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, clamp((e.ax - e.x) * 2, -50, 50), 160 * dt);
     e.vy = approach(e.vy, -20, 120 * dt);
-    if (e.st >= RAY.mark * scale.windup) Object.assign(e, { state: "shoot", st: 0 });
+    if (e.st >= RAY.mark) Object.assign(e, { state: "shoot", st: 0 });
   } else if (e.state === "shoot") {
     e.vx = approach(e.vx, 0, 200 * dt);
     if (e.st >= RAY.fall) Object.assign(e, { state: "recover", st: 0 });

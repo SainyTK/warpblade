@@ -44,7 +44,7 @@ function choose(e: Enemy): void {
     Object.assign(e, { state: "charge", st: 0 });
     sfx.swing(0.6);
   } else if (gap < HULK_MOVE.quake) {
-    const mark = HULK_TIMES.raise * waveScale(game.wave).windup;
+    const mark = HULK_TIMES.raise;
     Object.assign(e, { state: "wind", st: 0 });
     game.fx.push(createQuake(e, { x: e.x, half: HULK_MOVE.half, mark, damage: HULK_HITS.quake * e.power }));
     sfx.swing(0.4);
@@ -90,7 +90,7 @@ export function updateAnvilhulk(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
     if (fxRng.chance(0.5 * ts)) steam(e, 1);
-    if (e.st >= HULK_TIMES.raise * scale.windup) slam(e);
+    if (e.st >= HULK_TIMES.raise) slam(e);
   } else if (e.state === "swipe") {
     if (e.st >= HULK_TIMES.slam) {
       Object.assign(e, { state: "recover", st: 0, n: 1 });
@@ -98,7 +98,7 @@ export function updateAnvilhulk(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= HULK_TIMES.coil * scale.windup) jab(e);
+    if (e.st >= HULK_TIMES.coil) jab(e);
   } else if (e.state === "shoot") {
     e.vx = approach(e.vx, e.face * 30, 600 * dt);
     if (e.st >= HULK_TIMES.jab) Object.assign(e, { state: "recover", st: 0, n: 0 });

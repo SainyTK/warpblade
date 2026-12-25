@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BLOTMOTH } from "./moves";
 
 export interface BlotmothPose {
@@ -15,7 +13,7 @@ export function blotmothPose(e: Enemy, time: number): BlotmothPose {
   const dazed = e.stagger > 0 || e.stun > 0;
   if (dazed) return { flap: Math.sin(time * 6) * 0.3, pitch: 0.4, hot: false, dazed };
   if (e.state === "wind") {
-    const k = clamp(e.st / (BLOTMOTH.wind * waveScale(game.wave).windup));
+    const k = clamp(e.st / BLOTMOTH.wind);
     return { flap: -1 + Math.sin(time * 40) * 0.08 * k, pitch: -0.35 * k, hot: true, dazed };
   }
   if (e.state === "dive") {

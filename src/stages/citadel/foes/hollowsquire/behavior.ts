@@ -21,7 +21,7 @@ function march(e: Enemy, dt: number): void {
   const want = !foeSees(e) || gap > SQUIRE.keep ? e.face * SQUIRE.pace : 0;
   e.vx = approach(e.vx, e.halt > 0 ? 0 : want, 160 * dt);
   if (e.cd > 0 || !facesHero(e) || gap > SQUIRE.reach || Math.abs(hero.y - e.y) > 30 || hero.state === "dead") return;
-  const windup = SQUIRE.wind * waveScale(game.wave).windup;
+  const windup = SQUIRE.wind;
   Object.assign(e, { state: "wind", st: 0 });
   game.fx.push(createFloorMark(e, "wind", SQUIRE.spearFrom, SQUIRE.spearTo, windup));
   sfx.swing(0.7);
@@ -41,7 +41,7 @@ export function updateHollowsquire(e: Enemy, dt: number, ts: number): void {
   if (e.state === "walk") march(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, -e.face * 8, 300 * dt);
-    if (e.st >= SQUIRE.wind * scale.windup) thrust(e);
+    if (e.st >= SQUIRE.wind) thrust(e);
   } else if (e.state === "lunge") {
     strikeOnceBy(
       e,

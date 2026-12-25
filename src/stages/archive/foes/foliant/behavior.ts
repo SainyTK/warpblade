@@ -65,7 +65,6 @@ function shove(e: Enemy): void {
 }
 
 export function updateFoliant(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 200 * dt);
@@ -75,7 +74,7 @@ export function updateFoliant(e: Enemy, dt: number, ts: number): void {
         size: 0.6,
       });
     if (e.pinned > 0) e.st = Math.min(e.st, FOLIANT.slamWind * 0.9);
-    if (e.st >= FOLIANT.slamWind * windup) {
+    if (e.st >= FOLIANT.slamWind) {
       Object.assign(e, { state: "swipe", st: 0 });
       slam(e);
     }
@@ -83,7 +82,7 @@ export function updateFoliant(e: Enemy, dt: number, ts: number): void {
     if (e.st >= FOLIANT.slam) Object.assign(e, { state: "recover", st: 0, ay: FOLIANT.unbound });
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, -e.face * 6, 200 * dt);
-    if (e.st >= FOLIANT.shoveWind * windup) {
+    if (e.st >= FOLIANT.shoveWind) {
       Object.assign(e, { state: "lunge", st: 0, vx: e.face * 90 });
       shove(e);
     }

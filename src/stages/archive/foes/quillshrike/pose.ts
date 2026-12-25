@@ -1,8 +1,6 @@
 import { GROUND } from "../../../../constants/stage";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { QUILLSHRIKE } from "./moves";
 
 export interface QuillshrikePose {
@@ -17,7 +15,7 @@ const DOWN = Math.PI / 2;
 export function quillshrikePose(e: Enemy, time: number): QuillshrikePose {
   if (e.stagger > 0 || e.stun > 0) return { pitch: -0.5, flap: 0.6, glare: 0, shiver: 0 };
   if (e.state === "wind") {
-    const k = clamp(e.st / (QUILLSHRIKE.wind * waveScale(game.wave).windup));
+    const k = clamp(e.st / QUILLSHRIKE.wind);
     const want = Math.atan2(GROUND - QUILLSHRIKE.tip - e.y, Math.max(4, Math.abs(e.ax - e.x)));
     return {
       pitch: -0.45 * (1 - k) + want * k,

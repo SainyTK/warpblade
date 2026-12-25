@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { HUSHWARDEN } from "./moves";
 
 type Pt = readonly [number, number];
@@ -25,9 +23,8 @@ const swingAt = (a: number): Pt => [
 ];
 
 export function hushwardenPose(e: Enemy, time: number): HushwardenPose {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "wind") {
-    const k = clamp(e.st / (HUSHWARDEN.sweepWind * windup));
+    const k = clamp(e.st / HUSHWARDEN.sweepWind);
     const a = -Math.PI / 2 - 0.4 - time * (6 + k * 8);
     const r = 10 + k * 3;
     return {
@@ -71,7 +68,7 @@ export function hushwardenPose(e: Enemy, time: number): HushwardenPose {
     };
   }
   if (e.state === "summon") {
-    const k = clamp(e.st / (HUSHWARDEN.summonCast * windup * 0.4));
+    const k = clamp(e.st / (HUSHWARDEN.summonCast * 0.4));
     return { hand: [8, -24], book: [10, -14], tilt: 0.2, raise: k, lean: -0.5, glare: true, eye: 0.4, slack: 0 };
   }
   const bob = Math.sin(time * 2.4) * 0.5;

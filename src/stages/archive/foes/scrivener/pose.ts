@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SCRIVENER } from "./moves";
 
 type Pt = readonly [number, number];
@@ -23,18 +21,17 @@ const REST = { hand: [7, -17] as Pt, nib: [10, -9] as Pt };
 const RAISED = { hand: [6, -31] as Pt, nib: QUILL_TIP.raised };
 
 export function scrivenerPose(e: Enemy, time: number): ScrivenerPose {
-  const windup = waveScale(game.wave).windup;
   if (e.stagger > 0 || e.stun > 0)
     return { hand: [5, -13], nib: [6, -5], hunch: 2, lean: -1.5, glare: false, swirl: 0 };
   if (e.state === "wind") {
-    const k = clamp(e.st / (SCRIVENER.write * windup * 0.5));
+    const k = clamp(e.st / (SCRIVENER.write * 0.5));
     return {
       hand: mixPt(REST.hand, RAISED.hand, k),
       nib: mixPt(REST.nib, RAISED.nib, k),
       hunch: -1,
       lean: -1,
       glare: true,
-      swirl: clamp(e.st / (SCRIVENER.write * windup)),
+      swirl: clamp(e.st / SCRIVENER.write),
     };
   }
   if (e.state === "shoot") {
@@ -49,7 +46,7 @@ export function scrivenerPose(e: Enemy, time: number): ScrivenerPose {
     };
   }
   if (e.state === "charge") {
-    const k = clamp(e.st / (SCRIVENER.stabWind * windup * 0.6));
+    const k = clamp(e.st / (SCRIVENER.stabWind * 0.6));
     return {
       hand: mixPt(REST.hand, [-1, -20], k),
       nib: mixPt(REST.nib, [5, -20], k),

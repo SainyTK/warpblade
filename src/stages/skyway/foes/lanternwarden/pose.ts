@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { FLASH, WARD } from "./constants";
 
 type Pt = readonly [number, number];
@@ -20,9 +18,8 @@ const TIP: Pt = [10, -52];
 const mixPt = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 
 export function wardenPose(e: Enemy, time: number): WardenPose {
-  const scale = waveScale(game.wave).windup;
   if (e.state === "summon") {
-    const u = clamp(e.st / (WARD.windup * scale));
+    const u = clamp(e.st / WARD.windup);
     return {
       lean: -0.8 * u,
       stride: 0,
@@ -33,7 +30,7 @@ export function wardenPose(e: Enemy, time: number): WardenPose {
     };
   }
   if (e.state === "wind") {
-    const u = clamp(e.st / (FLASH.windup * scale));
+    const u = clamp(e.st / FLASH.windup);
     const tremble = u > 0.75 ? Math.sin(time * 60) * 0.4 : 0;
     return {
       lean: -2 * u + tremble,

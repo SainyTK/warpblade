@@ -30,7 +30,7 @@ function stride(e: Enemy, dt: number): void {
   const level = Math.abs(hero.y - e.y) < 40;
   if (gap < SLAM.near && level) {
     Object.assign(e, { state: "wind", st: 0, n: 0 });
-    game.fx.push(createSlamMark(e, SLAM.windup * waveScale(game.wave).windup));
+    game.fx.push(createSlamMark(e, SLAM.windup));
     sfx.swingHeavy(0.6);
   } else if (ready && gap > CALL.near && gap < CALL.far && calledAlive() < CALL.most) {
     Object.assign(e, { state: "summon", st: 0, n: 0 });
@@ -66,7 +66,7 @@ export function updateStormcolossus(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.SPARK, e.x + fxRng.range(-8, 8), e.y - 46, 0, -fxRng.range(10, 30), 0.2, {
         sparks: SKY_SPARKS.volt,
       });
-    if (e.st >= SLAM.windup * scale.windup) {
+    if (e.st >= SLAM.windup) {
       Object.assign(e, { state: "swipe", st: 0 });
       slam(e);
     }
@@ -74,11 +74,11 @@ export function updateStormcolossus(e: Enemy, dt: number, ts: number): void {
     if (e.st >= SLAM.hold) Object.assign(e, { state: "recover", st: 0, n: 0 });
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 200 * dt);
-    if (e.n === 0 && e.st >= CALL.windup * scale.windup) {
+    if (e.n === 0 && e.st >= CALL.windup) {
       e.n = 1;
       callFinches(e);
     }
-    if (e.st >= CALL.windup * scale.windup + CALL.recover)
+    if (e.st >= CALL.windup + CALL.recover)
       Object.assign(e, { state: "walk", st: 0, cd: rng.range(1, 1.6) * scale.cooldown });
   } else {
     vent(e, ts);

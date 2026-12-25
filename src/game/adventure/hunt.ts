@@ -31,8 +31,6 @@ let chosenAt = Number.NaN;
 let chosen = new Set<Enemy>();
 
 function claimOrder(a: Enemy, b: Enemy): number {
-  const byProvoked = provoked(b) - provoked(a);
-  if (byProvoked !== 0) return byProvoked;
   const byKept = Number(hunters.has(b)) - Number(hunters.has(a));
   return byKept !== 0 ? byKept : gapTo(a) - gapTo(b);
 }
@@ -41,7 +39,9 @@ function chooseHunters(): Set<Enemy> {
   if (chosenAt === game.t) return chosen;
   chosenAt = game.t;
   const minions = game.enemies.filter((e) => e.hp > 0 && e.rank === "minion" && !isRiftGate(e) && inRange(e));
-  chosen = new Set(minions.sort(claimOrder).slice(0, HUNT.most));
+  const angry = minions.filter((e) => provoked(e) > game.t);
+  const rest = minions.filter((e) => provoked(e) <= game.t).sort(claimOrder);
+  chosen = new Set([...angry, ...rest.slice(0, Math.max(0, HUNT.most - angry.length))]);
   return chosen;
 }
 

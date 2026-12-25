@@ -33,8 +33,7 @@ import { createSwoopMark, flySwoop, planSwoop } from "./swoop";
 const MOVES: readonly RocMove[] = ["gust", "swoop", "strikes", "volley"];
 const STORM_MOVES: readonly RocMove[] = ["gust", "swoop", "strikes", "volley", "breath", "breath"];
 
-const windupOf = (e: Enemy, move: keyof typeof ROC_WINDUP): number =>
-  ROC_WINDUP[move] * stormWindup(e) * waveScale(game.wave).windup;
+const windupOf = (e: Enemy, move: keyof typeof ROC_WINDUP): number => ROC_WINDUP[move] * stormWindup(e);
 
 function hover(e: Enemy, dt: number, height: number): void {
   const room = { left: stageLeft() + 34, right: stageRight() - 34 };

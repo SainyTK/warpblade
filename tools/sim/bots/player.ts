@@ -5,12 +5,14 @@ import type { Bot, Pad, Seen } from "./types.ts";
 const CLOSE = 30;
 const THREAT = 62;
 const CROWD = 4;
-const RED_LEAD = 0.3;
+const FIRST_LEAD = 0.5;
+const EVADE_AHEAD = 0.1;
+const LEARN = 0.35;
+const STRUCK_REACH = 70;
 const SKILL_ENERGY = 40;
 const FAR_CORE = 70;
 const BROKEN_REACH = 90;
 const JUMP_LIFT = 40;
-const SIEGE_REACH = 70;
 
 export interface Habits {
   name: string;
@@ -22,8 +24,6 @@ export interface Habits {
   executes: number;
   /** share of steeled foes the player meets with a heavy */
   heavyOnSteel: number;
-  /** the player goes back to the crystal once its HP share falls below this and foes are at it */
-  guardBelow: number;
 }
 
 interface Mind {
@@ -33,6 +33,8 @@ interface Mind {
   answered: WeakMap<object, { attack: number; right: boolean }>;
   executing: WeakMap<object, boolean>;
   steelHeavy: WeakMap<object, boolean>;
+  leads: Map<string, number>;
+  struckAt: number;
 }
 
 const toward = (s: Seen, face: number): number => (s.ahead ? face : -face);
@@ -59,6 +61,21 @@ function once(map: WeakMap<object, boolean>, foe: any, roll: () => boolean): boo
   return value;
 }
 
+function learnFromBlows(game: Game, mind: Mind, seen: readonly Seen[]): void {
+  const struck = game.state.hero.struckAt;
+  if (struck === mind.struckAt) {
+    return;
+  }
+  mind.struckAt = struck;
+  const striker = seen
+    .filter((s) => s.foe.duel.tell && s.gap < STRUCK_REACH)
+    .reduce<Seen | undefined>((best, s) => (!best || s.foe.duel.tellFor > best.foe.duel.tellFor ? s : best), undefined);
+  if (striker) {
+    const known = mind.leads.get(striker.foe.type) ?? FIRST_LEAD;
+    mind.leads.set(striker.foe.type, known + (striker.foe.duel.tellFor - known) * LEARN);
+  }
+}
+
 function answerThreat(habits: Habits, mind: Mind, pad: Pad, seen: readonly Seen[], face: number): boolean {
   const threat = seen.find(
     (s) => s.foe.duel.tell && s.foe.duel.tellFor > habits.reaction && s.gap < THREAT && s.foe.duel.broken <= 0,
@@ -66,8 +83,9 @@ function answerThreat(habits: Habits, mind: Mind, pad: Pad, seen: readonly Seen[
   if (!threat || !decided(mind, threat.foe, habits.answers)) {
     return false;
   }
+  const evadeAt = Math.max(habits.reaction, (mind.leads.get(threat.foe.type) ?? FIRST_LEAD) - EVADE_AHEAD);
   if (threat.foe.duel.tell === "red") {
-    if (threat.foe.duel.tellFor > Math.max(RED_LEAD, habits.reaction)) {
+    if (threat.foe.duel.tellFor >= evadeAt) {
       pad.walk(-toward(threat, face));
       pad.tap("evade");
     }
@@ -77,7 +95,7 @@ function answerThreat(habits: Habits, mind: Mind, pad: Pad, seen: readonly Seen[
     pad.tap("heavy");
     return true;
   }
-  if (threat.foe.duel.tellFor > RED_LEAD) {
+  if (threat.foe.duel.tellFor >= evadeAt) {
     pad.walk(toward(threat, face));
     pad.tap("evade");
     return true;
@@ -118,18 +136,6 @@ function willExecute(mind: Mind, habits: Habits, foe: any): boolean {
   return foe.duel.broken > 0 && once(mind.executing, foe, () => mind.luck.chance(habits.executes));
 }
 
-function besieger(game: Game, habits: Habits, seen: readonly Seen[]): Seen | undefined {
-  const crystal = game.adventure.crystalView?.();
-  if (!crystal || game.adventure.crystalWatch(game.state.game.t).share > habits.guardBelow) {
-    return undefined;
-  }
-  if (Math.abs(game.state.hero.x - crystal.x) < SIEGE_REACH) {
-    return undefined;
-  }
-  const pressing = seen.filter((s) => Math.abs(s.foe.x - crystal.x) < SIEGE_REACH);
-  return pressing.reduce<Seen | undefined>((best, s) => (!best || s.gap < best.gap ? s : best), undefined);
-}
-
 function brokenTarget(mind: Mind, habits: Habits, seen: readonly Seen[]): Seen | undefined {
   return seen.find((s) => s.gap < BROKEN_REACH && willExecute(mind, habits, s.foe));
 }
@@ -143,6 +149,8 @@ export function player(habits: Habits): Bot {
     answered: new WeakMap(),
     executing: new WeakMap(),
     steelHeavy: new WeakMap(),
+    leads: new Map(),
+    struckAt: 0,
   };
   return {
     name: habits.name,
@@ -154,6 +162,8 @@ export function player(habits: Habits): Bot {
         answered: new WeakMap(),
         executing: new WeakMap(),
         steelHeavy: new WeakMap(),
+        leads: new Map(),
+        struckAt: 0,
       });
     },
     think(game, pad, seen) {
@@ -164,10 +174,11 @@ export function player(habits: Habits): Bot {
         return;
       }
       const crowd = seen.filter((s) => s.gap < 55).length;
+      learnFromBlows(game, mind, seen);
       if (answerThreat(habits, mind, pad, seen, hero.face)) {
         return;
       }
-      const target = brokenTarget(mind, habits, seen) ?? besieger(game, habits, seen) ?? near;
+      const target = brokenTarget(mind, habits, seen) ?? near;
       if (target.gap > CLOSE) {
         pad.walk(toward(target, hero.face));
         if (target.gap > FAR_CORE && mind.before++ % 3 === 0) {

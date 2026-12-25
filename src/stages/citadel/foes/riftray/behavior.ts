@@ -14,8 +14,7 @@ import { RAY, RAY_HITS, RAY_MOVE } from "./constants";
 import { createRiftDrop } from "./drop";
 import { createDropMark } from "./dropMark";
 
-const windOf = (e: Enemy): number =>
-  (e.ay === RAY_MOVE.drop ? RAY.dropWind : RAY.swoopWind) * waveScale(game.wave).windup;
+const windOf = (e: Enemy): number => (e.ay === RAY_MOVE.drop ? RAY.dropWind : RAY.swoopWind);
 
 function drift(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;

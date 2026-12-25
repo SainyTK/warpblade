@@ -48,7 +48,6 @@ function bite(e: Enemy): void {
 
 export function updateSpitbloom(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
-  const windup = waveScale(game.wave).windup;
   e.vx = 0;
   if (e.state === "walk") {
     turnToHero(e, dt);
@@ -63,14 +62,14 @@ export function updateSpitbloom(e: Enemy, dt: number, ts: number): void {
         col: BLIGHT.poison[3],
         size: 0.5,
       });
-    if (e.st >= BLOOM_TIMES.swell * windup) {
+    if (e.st >= BLOOM_TIMES.swell) {
       Object.assign(e, { state: "shoot", st: 0 });
       spit(e);
     }
   } else if (e.state === "shoot") {
     if (e.st >= BLOOM_TIMES.spit) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "charge") {
-    if (e.st >= BLOOM_TIMES.gape * windup) {
+    if (e.st >= BLOOM_TIMES.gape) {
       Object.assign(e, { state: "swipe", st: 0 });
       bite(e);
     }

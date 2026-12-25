@@ -103,14 +103,14 @@ export function updateBellowhound(e: Enemy, dt: number, ts: number): void {
     choose(e);
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= HOUND_TIMES.bite * scale.windup) bite(e);
+    if (e.st >= HOUND_TIMES.bite) bite(e);
   } else if (e.state === "swipe") {
     if (e.st >= HOUND_TIMES.snap) Object.assign(e, { state: "recover", st: HOUND_TIMES.recover * 0.4 });
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, -e.face * 6, 300 * dt);
     if (fxRng.chance(0.5 * ts)) puff(e, e.st > HOUND_TIMES.brace * 0.5);
     if (fxRng.chance(0.3 * ts)) dust(e.x + e.face * 4, GROUND, 1, -e.face);
-    if (e.st >= HOUND_TIMES.brace * scale.windup) launch(e);
+    if (e.st >= HOUND_TIMES.brace) launch(e);
   } else if (e.state === "lunge") run(e, ts);
   else if (e.st >= HOUND_TIMES.recover)
     Object.assign(e, { state: "walk", st: 0, cd: rng.range(1.2, 2) * scale.cooldown });

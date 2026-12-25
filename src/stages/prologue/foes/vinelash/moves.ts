@@ -16,7 +16,7 @@ import { approach } from "../../../../utils/math";
 import { waveScale } from "../../../../utils/progression";
 import { VINE, VINE_HITS } from "./constants";
 
-export const windTime = (): number => VINE.wind * waveScale(game.wave).windup;
+export const windTime = (): number => VINE.wind;
 
 export const whipBox = (e: Enemy): Box => {
   const a = e.x + e.face * VINE.shoulderX;

@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { WASP_TIMES } from "./moves";
 
 export interface WaspPose {
@@ -13,15 +11,14 @@ export interface WaspPose {
 }
 
 export function waspPose(e: Enemy, time: number): WaspPose {
-  const windup = waveScale(game.wave).windup;
   const wingUp = Math.floor(time * 28) % 2 === 0;
   if (e.state === "wind") {
-    const k = ease.outCubic(clamp(e.st / (WASP_TIMES.swell * windup)));
+    const k = ease.outCubic(clamp(e.st / WASP_TIMES.swell));
     return { curl: 0.1, swell: k, wingUp, hot: k > 0.6, spent: false };
   }
   if (e.state === "shoot") return { curl: 0, swell: 0, wingUp, hot: false, spent: true };
   if (e.state === "charge") {
-    const k = ease.outCubic(clamp(e.st / (WASP_TIMES.rear * windup)));
+    const k = ease.outCubic(clamp(e.st / WASP_TIMES.rear));
     return { curl: k, swell: 0, wingUp, hot: true, spent: false };
   }
   if (e.state === "dive")

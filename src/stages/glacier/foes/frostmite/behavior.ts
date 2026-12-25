@@ -48,7 +48,7 @@ export function updateFrostmite(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.FLAKE, e.x + fxRng.range(-4, 4), e.y - 8, fxRng.range(-6, 6), -fxRng.range(8, 16), 0.4, {
         col: FOE.crystal[3],
       });
-    if (e.st >= MITE.wind * scale.windup) {
+    if (e.st >= MITE.wind) {
       Object.assign(e, { state: "leap", st: 0, n: 0, vx: e.face * MITE.hop, vy: -MITE.lift });
       sfx.lunge();
     }

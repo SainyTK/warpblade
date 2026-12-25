@@ -37,19 +37,18 @@ function rest(e: Enemy): void {
 }
 
 export function updateRotbear(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.2 * ts)) spores(e.x - e.face * 4, e.y - 34);
-    if (e.pinned > 0) e.st = Math.min(e.st, BEAR_TIMES.rear * windup * 0.9);
-    if (e.st >= BEAR_TIMES.rear * windup) slam(e);
+    if (e.pinned > 0) e.st = Math.min(e.st, BEAR_TIMES.rear * 0.9);
+    if (e.st >= BEAR_TIMES.rear) slam(e);
   } else if (e.state === "swipe") {
     if (e.st >= BEAR_TIMES.slam) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.2 * ts)) spores(e.x - e.face * 4, e.y - 30);
-    if (e.st >= BEAR_TIMES.howl * windup) roar(e);
+    if (e.st >= BEAR_TIMES.howl) roar(e);
   } else if (e.state === "shoot") {
     if (e.st >= BEAR_TIMES.roar) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= (e.n === 1 ? BEAR_TIMES.slump : BEAR_TIMES.rest)) rest(e);

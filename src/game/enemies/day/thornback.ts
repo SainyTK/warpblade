@@ -31,8 +31,8 @@ export function updateThornback(e: Enemy, dt: number, ts: number): void {
     // pawing: a kick of dust behind it every few beats
     if (Math.floor(e.st * 6) !== Math.floor((e.st - dt) * 6)) dust(e.x - e.face * 6, GROUND, 2, -e.face);
     // a pinned thornback keeps pawing: it cannot charge until the pin lets go
-    if (e.pinned > 0) e.st = Math.min(e.st, CHARGE.wind * waveScale(game.wave).windup * 0.9);
-    if (e.st >= CHARGE.wind * waveScale(game.wave).windup) {
+    if (e.pinned > 0) e.st = Math.min(e.st, CHARGE.wind * 0.9);
+    if (e.st >= CHARGE.wind) {
       Object.assign(e, { state: "lunge", st: 0, ax: e.x, n: 0, vx: e.face * CHARGE.speed });
       sfx.lunge();
       dust(e.x, GROUND, 5, -e.face);

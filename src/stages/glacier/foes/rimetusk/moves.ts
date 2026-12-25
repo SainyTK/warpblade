@@ -8,14 +8,13 @@ import { boxHit, dust, heroBox, shake } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
-import { waveScale } from "../../../../utils/progression";
 import { FOE } from "../colors";
 import { createFloorWarning } from "../rimeclaw/warning";
 import { TUSK, TUSK_HITS } from "./constants";
 import { recoverFrom } from "./recovery";
 
 export function beginCharge(e: Enemy): void {
-  const windup = TUSK.wind * waveScale(game.wave).windup;
+  const windup = TUSK.wind;
   Object.assign(e, { state: "wind", st: 0 });
   game.fx.push(createFloorWarning(e, "wind", 14, TUSK.reach, windup));
   sfx.swing(0.5);

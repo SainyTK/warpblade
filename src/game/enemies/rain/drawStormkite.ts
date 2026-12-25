@@ -3,8 +3,6 @@ import type { Color } from "../../../types/color";
 import type { Enemy } from "../../../types/enemy";
 import { mix, WHITE } from "../../../utils/color";
 import { clamp } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { RAIN_FOES as C, STORM_VOLT as V } from "./colors";
 import { glint } from "./detail";
 import { KITE_WINDUP } from "./stormkite";
@@ -35,7 +33,7 @@ export function drawStormkite(e: Enemy, t: number): SpriteCanvas {
   const s = canvas;
   const time = t + e.seed;
   const wind = e.state === "wind";
-  const charge = wind ? clamp(e.st / (KITE_WINDUP * waveScale(game.wave).windup)) : 0;
+  const charge = wind ? clamp(e.st / KITE_WINDUP) : 0;
   const flap = wind ? 0 : Math.sin(time * 5) * 1.5;
   const lean = e.state === "dive" ? 2 : 0;
   const top: Point = [2 + lean, -9];

@@ -16,7 +16,7 @@ import { SENTINEL_SPARKS } from "./colors";
 import { SENTINEL, SENTINEL_HITS } from "./constants";
 import { createSlamWave } from "./wave";
 
-export const raiseTime = (): number => SENTINEL.raise * waveScale(game.wave).windup;
+export const raiseTime = (): number => SENTINEL.raise;
 export const guardUp = (e: Enemy): boolean => e.state === "walk";
 export const bladeX = (e: Enemy): number => e.x + e.face * 26;
 

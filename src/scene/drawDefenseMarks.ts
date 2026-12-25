@@ -48,7 +48,7 @@ function crystalPointer(cameraX: number): void {
   if (sx >= 0 && sx <= W) return;
   const way = sx < 0 ? -1 : 1;
   const x = way < 0 ? EDGE : W - EDGE;
-  const struck = game.t - view.struckAt < STRUCK_ALERT_SECONDS;
+  const struck = game.t - Math.max(view.struckAt, view.siegeAt) < STRUCK_ALERT_SECONDS;
   const blink = struck && Math.floor(game.t * 8) % 2 === 0;
   const color = view.low || blink ? PAL.heart[3] : PAL.crystal[4];
   chevron(x - way * CHEVRON.depth, CRYSTAL_Y, way, 0, color, 1);

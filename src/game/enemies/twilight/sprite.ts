@@ -103,7 +103,7 @@ export function updateSprite(e: Enemy, dt: number, ts: number): void {
         },
       );
     }
-    if (e.st >= 0.55 * waveScale(game.wave).windup) {
+    if (e.st >= 0.55) {
       Object.assign(e, { state: "shoot", st: 0, vx: -e.face * 40 });
       fire(e);
     }

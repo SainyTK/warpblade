@@ -71,7 +71,7 @@ function reap(e: Enemy): void {
 function layMarks(e: Enemy): void {
   const look = moonLook(enraged(e));
   const strike = { struck: new Set<number>() };
-  const windup = tollWindup(e) * waveScale(game.wave).windup;
+  const windup = tollWindup(e);
   const side = Math.sign(hero.x - e.x) || e.face;
   const { radius, shrink } = enraged(e) ? PROCESSION : TOLL;
   const offsets = enraged(e) ? [0, -PROCESSION.gap, PROCESSION.gap] : [0];
@@ -185,7 +185,7 @@ export function updateShepherd(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
     const windup = e.ax === AGAIN ? SHEPHERD_TIMES.again : SHEPHERD_TIMES.reap;
-    if (e.st >= windup * ws.windup) {
+    if (e.st >= windup) {
       Object.assign(e, { state: "swipe", st: 0 });
       reap(e);
     }
@@ -197,7 +197,7 @@ export function updateShepherd(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= tollWindup(e) * ws.windup) {
+    if (e.st >= tollWindup(e)) {
       Object.assign(e, { state: "shoot", st: 0 });
       toll(e);
     }
@@ -205,12 +205,12 @@ export function updateShepherd(e: Enemy, dt: number, ts: number): void {
     if (e.st >= SHEPHERD_TIMES.tollHold) settle(e, SHEPHERD_DID.toll);
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    const at = SHEPHERD_TIMES.call * ws.windup;
+    const at = SHEPHERD_TIMES.call;
     if (e.st >= at && e.st - dt < at) callFlock(e);
     if (e.st >= at + SHEPHERD_TIMES.callHold) settle(e, SHEPHERD_DID.call);
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= SHEPHERD_TIMES.moonfall * ws.windup) {
+    if (e.st >= SHEPHERD_TIMES.moonfall) {
       Object.assign(e, { state: "beam", st: 0 });
       moonfall(e);
     }
