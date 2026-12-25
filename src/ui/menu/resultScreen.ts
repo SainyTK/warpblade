@@ -97,7 +97,13 @@ export function resultScreen(): MenuView {
   content.append(scroll, navigation(stage));
   return {
     title: stage ? STAGE_RESULT_TITLES[run.outcome] : RESULT_TITLES[run.outcome],
-    subtitle: stage ? stageName(stage) : run.outcome === "left" ? "" : `Wave ${run.wave} of ${STAGE_WAVES}`,
+    subtitle: stage
+      ? stage.cleared
+        ? stageName(stage)
+        : stage.where
+      : run.outcome === "left"
+        ? ""
+        : `Wave ${run.wave} of ${STAGE_WAVES}`,
     content,
   };
 }

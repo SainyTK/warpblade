@@ -1,19 +1,8 @@
 import type { SourceResult } from "../types/run";
 
-/** a source's damage per second over the time it was held; a source held under a second counts one second */
-export const sourceDps = (s: SourceResult): number => s.damage / Math.max(1, s.seconds);
-
 /** the sources by damage, highest first */
 export const bySourceDamage = (sources: readonly SourceResult[]): SourceResult[] =>
   [...sources].sort((a, b) => b.damage - a.damage);
-
-/** the source with the highest damage per second, if any */
-export function topDpsSource(sources: readonly SourceResult[]): SourceResult | undefined {
-  return sources.reduce<SourceResult | undefined>(
-    (best, s) => (!best || sourceDps(s) > sourceDps(best) ? s : best),
-    undefined,
-  );
-}
 
 /** the units a shortened number steps through, a thousand apart */
 const UNITS = ["", "k", "M", "B"] as const;

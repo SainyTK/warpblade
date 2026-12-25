@@ -64,7 +64,7 @@
 .ach-toast {
   position: fixed;
   z-index: 20;
-  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 52px);
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 78px);
   right: max(12px, env(safe-area-inset-right, 0px));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

@@ -1,9 +1,8 @@
 .coop-status {
   position: fixed;
   z-index: 5;
-  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--p) * 44);
-  left: 50%;
-  translate: -50% 0;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 50px);
+  right: max(12px, env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
   gap: 8px;
@@ -30,6 +29,7 @@
 @media (orientation: portrait) and (max-width: 700px) {
   .coop-status {
     top: calc(var(--stage-top) + 8px);
-    bottom: auto;
+    right: 50%;
+    translate: 50% 0;
   }
 }
