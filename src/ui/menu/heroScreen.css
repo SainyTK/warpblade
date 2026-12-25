@@ -102,6 +102,7 @@
   width: 336px;
   height: 336px;
   image-rendering: pixelated;
+  mask-image: linear-gradient(90deg, #000 68%, transparent);
 }
 .hero-figure {
   position: absolute;
@@ -227,9 +228,9 @@
 .class-tree {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr);
-  align-items: center;
 }
 .class-link {
+  align-self: center;
   height: 2px;
   background: var(--line);
 }
@@ -238,7 +239,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: 1fr auto;
   gap: 4px 8px;
   min-height: 72px;
   padding: 8px;
@@ -403,7 +404,18 @@
   line-height: 1.1;
   color: var(--text);
 }
+.hero-art .hero-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--night) 88%, transparent);
+  border: 1px solid var(--line);
+  translate: -50% -50%;
+}
 .hero-lock .lock-icon {
+  flex: none;
   width: 14px;
   height: 16px;
   image-rendering: pixelated;

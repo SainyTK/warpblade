@@ -59,6 +59,6 @@ export function heroPage(c: CharacterDef): HeroPage {
   }
   root.dataset.locked = "";
   const lock = heroLock(def);
-  info.append(lock.root);
+  art.append(lock.root);
   return { root, lock, wear };
 }
