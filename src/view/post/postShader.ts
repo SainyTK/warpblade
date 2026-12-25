@@ -32,17 +32,19 @@ float unbleached(vec3 c, vec3 l) {
   );
   return max(max(k.r, max(k.g, k.b)), 0.0);
 }
-vec3 sceneAt(vec2 s) {
+vec4 sceneAt(vec2 s) {
   vec2 p = clamp(floor(s), vec2(0.0), SIZE - 1.0);
-  return texelFetch(uScene, ivec2(int(p.x), int(SIZE.y - 1.0 - p.y)), 0).rgb;
+  return texelFetch(uScene, ivec2(int(p.x), int(SIZE.y - 1.0 - p.y)), 0);
 }
 float lumOf(vec3 c) {
   return dot(c, vec3(0.299, 0.587, 0.114));
 }
-bool inked(vec2 s, vec3 c) {
-  float l = lumOf(c);
-  float edge = abs(l - lumOf(sceneAt(s + vec2(2.0, 0.0)))) + abs(l - lumOf(sceneAt(s + vec2(0.0, 2.0))));
-  return l < 0.3 || edge > 0.2;
+vec3 impactTone(vec3 c, bool figure) {
+  bool bright = lumOf(c) > 0.45;
+  if (uImpact == 1) {
+    return figure ? uInk : bright ? uImpactLight : mix(uImpactLight, uInk, 0.22);
+  }
+  return figure ? uImpactLight : bright ? uInk : mix(uInk, uImpactLight, 0.16);
 }
 vec2 bend(vec2 s) {
   for (int i = 0; i < ${RINGS.most}; i++) {
@@ -84,7 +86,8 @@ void main() {
   vec2 q = vec2(gl_FragCoord.x, SIZE.y - gl_FragCoord.y);
   vec2 cam = uPunch.xy + (q - uPunch.xy) / (1.0 + uPunch.z);
   vec2 s = clamp(floor(bend(cam)), vec2(0.0), SIZE - 1.0);
-  vec3 c = sceneAt(s);
+  vec4 picture = sceneAt(s);
+  vec3 c = picture.rgb;
   vec2 art = (floor(s / ${VIEW.res}.0) * ${VIEW.res}.0 + ${VIEW.res / 2}.0) / SIZE;
   vec3 light = texture(uBloom, vec2(art.x, 1.0 - art.y)).rgb * uBloomStrength;
   c += light * unbleached(c, light);
@@ -92,8 +95,7 @@ void main() {
     c = uSpeedColor;
   }
   if (uImpact > 0) {
-    bool ink = inked(s, c);
-    c = (ink == (uImpact == 1)) ? uInk : uImpactLight;
+    c = impactTone(c, picture.a > 0.5);
   }
   vec2 o = clamp(floor(cam), vec2(0.0), SIZE - 1.0);
   vec4 over = texelFetch(uOverlay, ivec2(int(o.x), int(o.y)), 0);

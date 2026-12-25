@@ -1,6 +1,7 @@
 export const LAB = {
-  cameraX: 245,
-  heroX: 405,
+  cameraX: 410,
+  heroX: 570,
+  face: -1,
   heroY: 156,
   chestY: 140,
   scale: 2,

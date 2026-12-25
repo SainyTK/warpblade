@@ -13,7 +13,7 @@ function rewardBody(r: ChestReward): { badge: HTMLElement | null; name: string; 
     return { badge: null, name: "Rest", line: restLine() };
   }
   return {
-    badge: techniqueBadge(t, r.rank, form().look.accent),
+    badge: techniqueBadge(character.id, t, r.rank, form().look.accent),
     name: `${t.name}, rank ${r.rank}`,
     line: t.ranks[r.rank - 1],
   };

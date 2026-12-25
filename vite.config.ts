@@ -11,6 +11,11 @@ export default defineConfig({
         game: "index.html",
         patches: "patches/index.html",
       },
+      output: {
+        codeSplitting: {
+          groups: [{ name: "three", test: /node_modules[\\/]three[\\/]/ }],
+        },
+      },
     },
   },
 });

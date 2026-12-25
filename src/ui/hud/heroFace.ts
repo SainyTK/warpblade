@@ -1,6 +1,5 @@
 import { form } from "../../combat";
 import { FACE_PIXELS } from "../../constants/portrait";
-import { isAdventure } from "../../game/adventure";
 import { character, hero, progress } from "../../game/state";
 import { xpToNext } from "../../utils/progression";
 import { changeGate } from "../changeGate";
@@ -24,7 +23,7 @@ export function updateHeroFace(): void {
   if (!levelChanged(progress.level, progress.xp)) {
     return;
   }
-  const need = xpToNext(progress.level, !isAdventure());
+  const need = xpToNext(progress.level);
   xp.style.width = need ? `${(progress.xp / need) * 100}%` : "100%";
   level.textContent = String(progress.level);
   if (progress.level > lastLevel && lastLevel > 0) {
