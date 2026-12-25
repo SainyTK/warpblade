@@ -104,87 +104,129 @@ function coverOf(strip: Strip): Uint8Array {
   return cover;
 }
 
-function seenAt(world: WorldLayers, wx: number, wy: number): Color {
-  const row = wy * RES * PLATE_FW;
-  for (const depth of NEAR_TO_FAR) {
-    const strip = world.strips[depth];
-    if (!strip) continue;
-    const at = scrollPixels(depth) + wx * RES;
-    const i = row + (WRAPPING_DEPTHS.has(depth) ? wrapPlatePixel(at) : foldPlatePixel(at));
-    if (coverOf(strip)[i]) return strip.pixels[i];
-  }
-  return world.plate[row + wrapPlatePixel(wx * RES)];
+interface Sheet {
+  pixels: Uint32Array;
+  cover: Uint8Array;
+  wraps: boolean;
+  scroll: number;
 }
 
-function joinAt(world: WorldLayers, wx: number): Color {
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  for (let x = wx - JOIN_SPAN; x <= wx + JOIN_SPAN; x++)
-    for (let y = 0; y < JOIN_ROWS; y++) {
-      const c = seenAt(world, x, y);
-      r += cr(c);
-      g += cg(c);
-      b += cb(c);
-    }
-  const n = (JOIN_SPAN * 2 + 1) * JOIN_ROWS;
-  return rgb(r / n, g / n, b / n);
+const sheets = (world: WorldLayers): Sheet[] =>
+  NEAR_TO_FAR.flatMap((depth) => {
+    const strip = world.strips[depth];
+    if (!strip) return [];
+    return {
+      pixels: strip.pixels,
+      cover: coverOf(strip),
+      wraps: WRAPPING_DEPTHS.has(depth),
+      scroll: scrollPixels(depth),
+    };
+  });
+
+function paintColumn(column: Uint32Array, from: readonly Sheet[], wx: number, rows: number): void {
+  column.fill(0);
+  for (const { pixels, cover, wraps, scroll } of from) {
+    const at = scroll + wx * RES;
+    const ix = wraps ? wrapPlatePixel(at) : foldPlatePixel(at);
+    for (let y = 0, i = ix; y < rows; y++, i += RES * PLATE_FW) if (column[y] === 0 && cover[i]) column[y] = pixels[i];
+  }
 }
 
 interface Surroundings {
   world: WorldLayers;
-  rows: number;
+  width: number;
+  height: number;
   above: Color[];
   below: Uint32Array;
+  light: Uint16Array;
 }
 
+const FULL_LIGHT = 256;
+const column = new Uint32Array(H);
 let around: Surroundings | null = null;
 
-function surroundings(rows: number): Surroundings {
-  const { world } = shownWorld();
-  if (around?.world === world && around.rows === rows) return around;
+function lightAround(width: number, height: number, left: number, top: number): Uint16Array {
+  const light = new Uint16Array(width * height);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const wx = x - left;
+      const wy = y - top;
+      const out = Math.hypot(Math.max(0, -wx, wx - W + 1), Math.max(0, -wy, wy - H + 1));
+      light[y * width + x] = Math.round(FULL_LIGHT * (1 - (1 - DIM) * clamp(out / FADE)));
+    }
+  return light;
+}
+
+function groundBelow(rows: number, sky: Color): Uint32Array {
   const { def, k } = scene();
   const P = paletteAt(def, k);
   const ground = def.ground ?? groundAt;
   const below = new Uint32Array(PLATE_W * rows);
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < PLATE_W; x++) {
-      const wy = H + y;
-      const buried = clamp(y / DEPTH_FADE) > bayerAt(x, wy);
-      below[y * PLATE_W + x] = buried ? P.sky[0] : scale(ground(x, wy, P), floorToneAt(x, wy));
+      const buried = clamp(y / DEPTH_FADE) > bayerAt(x, H + y);
+      below[y * PLATE_W + x] = buried ? sky : scale(ground(x, H + y, P), floorToneAt(x, H + y));
     }
-  around = { world, rows, above: topRowsPerColumn(world.plate, TOP_BLUR, 1), below };
+  return below;
+}
+
+function surroundings(width: number, height: number, left: number, top: number, sky: Color): Surroundings {
+  const { world } = shownWorld();
+  if (around?.world === world && around.width === width && around.height === height) return around;
+  const rows = Math.min(DEPTH_FADE, Math.max(0, height - top - H));
+  around = {
+    world,
+    width,
+    height,
+    above: topRowsPerColumn(world.plate, TOP_BLUR, 1),
+    below: groundBelow(rows, sky),
+    light: lightAround(width, height, left, top),
+  };
   return around;
 }
 
-const lightAt = (wx: number, wy: number): number => {
-  const out = Math.hypot(Math.max(0, -wx, wx - W + 1), Math.max(0, -wy, wy - H + 1));
-  return 1 - (1 - DIM) * clamp(out / FADE);
-};
+function joinRow(from: readonly Sheet[], width: number, left: number): Color[] {
+  const row = Array.from({ length: width }, (_, x) => {
+    paintColumn(column, from, x - left, 1);
+    return column[0];
+  });
+  return row.map((_, x) => {
+    const near = row.slice(Math.max(0, x - JOIN_SPAN), x + JOIN_SPAN + 1);
+    const mean = (part: (c: Color) => number): number => near.reduce((sum, c) => sum + part(c), 0) / near.length;
+    return rgb(mean(cr), mean(cg), mean(cb));
+  });
+}
 
 /** what surrounds the stage, moved along with the layers inside it; the still sky higher up is left as it was painted */
 export function scrollBackdrop(out: ImageData, left: number, top: number): void {
   const { width, height, data } = out;
-  const rowsBelow = Math.max(0, height - top - H);
-  const { world, above, below } = surroundings(rowsBelow);
-  const sky = paletteAt(scene().def, scene().k).sky[0];
-  const floor = scrollPixels(DEPTH.floor) / RES;
-  const put = (wx: number, wy: number, c: Color): void => {
-    const k = lightAt(wx, wy);
-    const j = ((wy + top) * width + wx + left) * 4;
-    data[j] = cr(c) * k;
-    data[j + 1] = cg(c) * k;
-    data[j + 2] = cb(c) * k;
+  const { def, k } = scene();
+  const sky = paletteAt(def, k).sky[0];
+  const { world, above, below, light } = surroundings(width, height, left, top, sky);
+  const from = sheets(world);
+  const put = (i: number, c: Color): void => {
+    const lit = light[i];
+    const j = i * 4;
+    data[j] = (cr(c) * lit) >> 8;
+    data[j + 1] = (cg(c) * lit) >> 8;
+    data[j + 2] = (cb(c) * lit) >> 8;
   };
-  for (let x = 0; x < width; x++) {
-    const wx = x - left;
-    const join = top > 0 ? joinAt(world, wx) : sky;
-    for (let up = 1; up <= Math.min(RISE, top); up++) {
-      const high = mix(above[foldPlateX(wx)], sky, smooth(0, SKY_RISE, up));
-      put(wx, -up, mix(join, high, smooth(0, RISE, up)));
+  const rise = Math.min(RISE, top);
+  if (rise > 0) {
+    const join = joinRow(from, width, left);
+    for (let up = 1; up <= rise; up++) {
+      const high = smooth(0, SKY_RISE, up);
+      const joined = smooth(0, RISE, up);
+      for (let x = 0; x < width; x++)
+        put((top - up) * width + x, mix(join[x], mix(above[foldPlateX(x - left)], sky, high), joined));
     }
-    if (wx < 0 || wx >= W) for (let wy = 0; wy < H; wy++) put(wx, wy, seenAt(world, wx, wy));
-    const plateX = wrapPlateX(Math.round(wx + floor));
-    for (let y = 0; y < rowsBelow; y++) put(wx, H + y, below[y * PLATE_W + plateX]);
   }
+  for (let x = 0; x < width; x++) {
+    if (x >= left && x < left + W) continue;
+    paintColumn(column, from, x - left, H);
+    for (let y = 0; y < H; y++) put((top + y) * width + x, column[y]);
+  }
+  const floor = Math.round(scrollPixels(DEPTH.floor) / RES);
+  for (let y = 0; y * PLATE_W < below.length; y++)
+    for (let x = 0; x < width; x++) put((top + H + y) * width + x, below[y * PLATE_W + wrapPlateX(x - left + floor)]);
 }
