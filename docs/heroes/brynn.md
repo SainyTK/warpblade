@@ -38,6 +38,7 @@ Her profile is `BRYNN_DRILL` in `src/heroes/brynn/game/drill/index.ts`.
 - Body (`constants/drill/body.ts`): a low two-handed ready stance, her shouldered run sampled from her native run clip and fitted to the drill stride, a skid brake with the blade dragged behind, a shoulder-charge dash, the blade overhead in a dash-jump and a fall, a deep landing, the flat of the blade as guard and a heavy cleave as the parry answer.
   She runs at 100 (Kael 110), jumps lower, falls faster and lands 35% longer.
 - Chain (`constants/drill/strikes.ts`): Wide Sweep, Rising Heave and Anvil Slam sampled from her native string clips, slower than Kael's, and the Falling Slam in the air.
+  Her answer to being surrounded is the Anvil Slam, whose shock runs out behind her too at 70%.
   The warp throws Anvilheart end over end and lands in an overhead chop.
 - Spells (`game/drill/spells.ts`): Rend, a fast crimson shard that bleeds; Quake, a burst on the nearest foe ahead that staggers and lifts; Ember Arc, a travelling flame that burns.
   An infused slash applies the same status.

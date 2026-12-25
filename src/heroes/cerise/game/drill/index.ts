@@ -27,7 +27,7 @@ const DUELIST_DRILL: DrillProfile = {
     attack: "Thrust with the rapier. Press again during the thrust to chain up to three, the last a lunge.",
     ultimate:
       "Hold to charge Rose Tempest: Rose Thrust, Rising Rose, Thorn Gale, then Rose Tempest itself. Release to use the highest reached.",
-    cast: "Cast the selected spell at once, or the next ready one. During a thrust, Rose Edge: the next three hits carry the spell.",
+    cast: "Cast the selected spell at once, or the next ready one. During a thrust, it also sets Rose Edge: the next three hits carry the spell.",
     cycle: "Select the next of Rose Line, Flurry and Rose Bloom.",
   },
   modifiers: () => ceriseModifiers(NEUTRAL_MODIFIERS),

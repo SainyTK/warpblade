@@ -12,7 +12,7 @@ const DRILL_ACTION_TEXT = {
   dash: "Dash on the ground or once in the air. Press during a slash to dash once the blow lands. Jump out of a ground dash to carry speed.",
   guard:
     "Hold to block from the front. Tap just before impact to parry. Press during a ground slash for an enhanced parry.",
-  cast: "Cast the selected spell at once; if it is recharging or MP is short, the next ready one goes. Press during a slash to infuse the weapon with it.",
+  cast: "Cast the selected spell at once; if it is recharging or MP is short, the next ready one goes. During a slash, it also fills the weapon for three hits.",
   cycle: "Select the next spell.",
   warp: "Throw the sword at the nearest foe ahead and warp strike it.",
   ultimate: "Hold to charge one of four skills. Release to use the highest tier reached.",

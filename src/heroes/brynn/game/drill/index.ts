@@ -25,7 +25,7 @@ export const BRYNN_DRILL: DrillProfile = {
     attack:
       "Swing Anvilheart. Press again during the swing to chain Wide Sweep, Rising Heave and Anvil Slam. In the air, the Falling Slam.",
     ultimate: "Hold to charge Crimson Fall through four levels. Release to use the highest level reached.",
-    cast: "Cast the selected spell at once, or the next ready one. During a swing, pour it into the blade for three hits.",
+    cast: "Cast the selected spell at once, or the next ready one. During a swing, it also fills the blade for three hits.",
     cycle: "Select the next of Rend, Quake and Ember Arc.",
   },
   modifiers: () => brynnModifiers(NEUTRAL_MODIFIERS),

@@ -406,8 +406,9 @@ The numbers live in `src/drill/constants.ts` and are the same for every hero.
   A dash takes the slot once it is ready: an L press during a slash is kept until the dash is ready, the slash ends or the slash chains into the next one, and outside a slash an L press while the dash recharges is kept for the motion buffer (0.11 seconds); a press whose buffer runs out first is dropped.
   A warp press replaces any queued follow-up; a dash and an enhanced parry take the slot first come, first served.
 - Guard: K held blocks from the front, a press just before impact parries (`DEFENSE.parryWindow`).
-- Spells: I prepares the selected spell for 3 seconds (`SPELL_PREPARATION`), the next I once it is ready casts it, and I during a slash pours it into the weapon for 3 landed hits (`INFUSION_HITS`); O cycles the known spells while nothing is prepared, and each new selection pops an outlined emblem of its look (flame, shard or spark) over the hero (`drawSpellSelection`).
+- Spells: I casts the selected spell at once, or the next ready one; I during a slash casts it too and also pours it into the weapon for 3 landed hits (`INFUSION_HITS`); O cycles the known spells, and each new selection pops an outlined emblem of its look (flame, shard or spark) over the hero (`drawSpellSelection`).
 - Charged tiers: J held past `CHARGE_START` shows the charge; release uses the highest of the four tiers reached and plays the face cut-in.
+  A blow taken while J is held keeps the charge, so a hero in a crowd can still finish it.
   The hero moves again 0.24 seconds after the blow (`SKILL_CUT`), sheltered for a quarter second, while the effect plays out where it struck (`Session.fadingCast`).
 
 The engine emits these skill events on top of the shared ones: `slash` (strike, landed, element), `prepare` (spell), `infuse` (spell), `cast` (the spell id), `warp`, `dash`, `jump`, `ultimate` (the tier level), `perfectDodge`, `parry` and `block`, plus `blow` (with `keen`) and `kill` from the shared damage code.

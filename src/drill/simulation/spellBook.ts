@@ -122,6 +122,7 @@ export function readSpellBook(session: Session, input: DrillInput): void {
   spend(session, spell);
   if (h.swing) {
     infuseSword(session, spell);
+    launchSpell(session, spell);
     return;
   }
   release(session, spell);

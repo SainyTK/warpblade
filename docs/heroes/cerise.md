@@ -41,7 +41,7 @@ The native kit described below still plays in co-op and the wave arena.
 
 ### Movement
 
-She runs on the shared drill model with lighter numbers than Kael: run 118 against 110, a quicker dash (292) with a shorter recovery (0.23 s), a slightly higher jump (rise 338) and a softer fall (1150).
+She runs on the shared drill model with lighter numbers than Kael: run 126 against 118, a quicker dash (292) with a shorter recovery (0.23 s), a slightly higher jump (rise 338) and a softer fall (1150).
 Her poses are her own (`game/drill/poses.ts`).
 The run is fitted to the shared reference trace with `fitRunFeet` over a fencer's upper body: the torso upright, the rapier held forward at chest height with its point toward the foe, and the off hand on her hip.
 The stance is her en garde, the rise lifts the point up, the dash and dash-jump are a flying lunge with the blade fully extended, the fall points the rapier down and forward with the off hand up, and the wall and kick poses keep the point toward the foe.
@@ -50,6 +50,7 @@ Guard is the fencer's line with the blade raised across her face, and the parry 
 ### Chain and follow-ups
 
 The three ground strikes sample her `thrust1`, `thrust2` and `lunge` clips, and the air strike samples `airThrust` (`constants/drill/strikes.ts`).
+Her answer to being surrounded is the third strike: the lunge carries her 30 px through the crowd and its wake cuts the foes she leaves behind at 80%.
 Arcs are flat and narrow; the lunge is the longer, harder finisher.
 The warp strike throws the rapier and lands as a straight thrust; the enhanced parry window is 0.25 s.
 

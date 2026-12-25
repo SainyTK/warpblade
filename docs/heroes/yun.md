@@ -119,7 +119,7 @@ Solo Adventure runs base Yun on the shared drill engine (`src/drill`, `docs/hero
 His profile is `YUN_DRILL` in `src/heroes/yun/game/drill/index.ts`; co-op and the wave arena keep the native kit described above.
 
 Movement (`constants/drill/motion.ts`): a measured sage.
-He runs at 104 against Kael's 110, his rise and fall gravity are lower (800 and 860) and his falls cap at 300, so his jump hangs longer and lands softly.
+He runs at 112 against Kael's 118, his rise and fall gravity are lower (880 and 1060) and his falls cap at 350, so his jump hangs longer and lands softly.
 His dash is a little slower and longer (262 for 0.18 s), and his wall slide is slower.
 
 Poses (`game/drill/poses.ts`): his ready stance with the jian low and the sword fingers raised is his stand.
@@ -127,6 +127,7 @@ His run keeps the fitted feet of the shared run trace with his own upper body: u
 He rises like a crane with one knee high and his arms spread, leaps from a dash with the jian levelled ahead, glides low through a dash with the blade trailing, guards with the jian upright and parries in a circle.
 
 The chain samples his native clips: Willow Cut (a level cut from high behind), Crane Wheel (the turn on the spot into a flat cut) and Returning Tide (the high circle down into a long arc), with Drifting Cut as the air cut.
+His answer to being surrounded is the Crane Wheel, which turns all the way round and cuts behind him at 80%.
 The warp throws the jian with its tassel streaming (`game/drill/thrownJian.ts`).
 
 Sword arts on I (`game/drill/spells.ts`, drawn in `game/drill/spellArt.ts`), no elements:
