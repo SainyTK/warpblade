@@ -19,6 +19,7 @@ import { ECLIPSE_TOOLS } from "./toolMoves";
 interface DancerState extends BalanceState, MarkState, ShadowState, FlowState, HaloState {}
 
 const STEP_WINDOW = 0.3;
+const fed = new WeakSet<MoveRun>();
 const SHADOW_HALO = 0.5;
 const FULL_HALO = 100;
 
@@ -73,7 +74,9 @@ function landed(hit: Landed): void {
     return;
   }
   landBlade(hit, blade);
-  if (hit.spec.tag !== "feeble") {
+  const run = hero.run;
+  if (hit.spec.tag !== "feeble" && run?.id === move && !fed.has(run)) {
+    fed.add(run);
     fillHalo(TURNS.has(move));
   }
 }

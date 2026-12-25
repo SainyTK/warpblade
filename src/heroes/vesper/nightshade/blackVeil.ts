@@ -1,7 +1,8 @@
 import { addObject, own } from "../../../combat";
 import { game, hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
-import { RAMPS, vfx } from "../../../vfx";
+import { vfx } from "../../../vfx";
+import { SHADE_SMOKE } from "./smoke";
 import { hide, type VeilState } from "./veil";
 
 const SECONDS = 3.5;
@@ -30,10 +31,11 @@ export function blackVeil(): void {
           book: "smoke",
           x,
           y: y - UP,
-          ramp: RAMPS.smoke,
-          size: RADIUS * 2,
-          life: PUFF_EVERY * 2.4,
-          alpha: 0.7,
+          ramp: SHADE_SMOKE,
+          size: RADIUS * 1.7,
+          life: PUFF_EVERY * 2,
+          alpha: 0.5,
+          layer: "back",
         });
       }
       for (const foe of game.enemies) {

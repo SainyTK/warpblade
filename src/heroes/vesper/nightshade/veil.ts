@@ -2,7 +2,8 @@ import { ascended, own, refuseCore, tech } from "../../../combat";
 import { game, hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { GaugeView } from "../../../types/moves";
-import { RAMPS, vfx } from "../../../vfx";
+import { vfx } from "../../../vfx";
+import { SHADE_SMOKE } from "./smoke";
 
 const PIPS = 3;
 const RETURN_EVERY = 7;
@@ -30,7 +31,7 @@ export const isHidden = (): boolean => own<VeilState>().hidden > 0;
 export function hide(seconds: number): void {
   const state = own<VeilState>();
   state.hidden = Math.max(state.hidden, seconds);
-  vfx({ kind: "book", book: "smoke", x: hero.x, y: hero.y - CHEST, ramp: RAMPS.jade, size: 44, life: 0.32 });
+  vfx({ kind: "book", book: "smoke", x: hero.x, y: hero.y - CHEST, ramp: SHADE_SMOKE, size: 30, life: 0.22 });
 }
 
 export function giveVeil(): void {
@@ -59,9 +60,10 @@ export function vanish(): boolean {
       book: "smoke",
       x: hero.x,
       y: hero.y - CHEST,
-      ramp: RAMPS.smoke,
-      size: BLIND_REACH * 1.6,
-      life: 0.5,
+      ramp: SHADE_SMOKE,
+      size: BLIND_REACH * 1.4,
+      life: 0.3,
+      alpha: 0.6,
     });
   }
   return true;

@@ -44,7 +44,7 @@ export function backstab(spec: HitSpec): HitSpec {
 
 export function assassinMark(foe: Enemy): void {
   const [x, y] = enemyCenter(foe);
-  vfx({ kind: "book", book: "cross", x, y, ramp: RAMPS.jade, size: 70, life: 0.24, face: hero.face });
+  vfx({ kind: "book", book: "cross", x, y, ramp: RAMPS.jade, size: 46, life: 0.18, face: hero.face });
   vfx({ kind: "line", x: x - 30, y: y - 18, toX: x + 30, toY: y + 18, width: 6, ramp: RAMPS.jade, life: 0.2 });
   vfx({ kind: "punch", x, y, zoom: 0.05, life: 0.22 });
 }

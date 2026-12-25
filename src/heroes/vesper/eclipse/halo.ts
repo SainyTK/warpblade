@@ -6,14 +6,14 @@ import { RAMPS, vfx } from "../../../vfx";
 import { balanced } from "../shared/balance";
 
 const FULL = 100;
-const PER_BLOW = 6;
-const PER_TURN = 10;
+const PER_BLOW = 8;
+const PER_TURN = 14;
 const DRAIN = 14;
 const ECLIPSE_SECONDS = 6;
 const LONG_ECLIPSE_SECONDS = 8;
 const TOTALITY_GRACE = 0.6;
 const BEHIND = 4;
-const UP = 30;
+const UP = 42;
 const ITEM_SHEET = "vesper/base";
 
 export interface HaloState {
@@ -32,7 +32,7 @@ export function enterEclipse(): void {
   state.halo = 0;
   state.eclipse = tech("ve_ed_sun") > 0 ? LONG_ECLIPSE_SECONDS : ECLIPSE_SECONDS;
   vfx({ kind: "ring", x: hero.x, y: hero.y - UP, ramp: RAMPS.dawn, radius: 46, life: 0.32, bend: 0.6 });
-  vfx({ kind: "book", book: "orb", x: hero.x, y: hero.y - UP, ramp: RAMPS.dusk, size: 40, life: 0.3 });
+  vfx({ kind: "book", book: "orb", x: hero.x, y: hero.y - UP, ramp: RAMPS.dusk, size: 52, life: 0.3, layer: "back" });
   sfx.chime(4);
 }
 
@@ -88,8 +88,8 @@ export function haloViews(): SpriteView[] {
       x: hero.x - hero.face * BEHIND,
       y: hero.y - UP,
       face: hero.face,
-      scaleX: (0.55 + fill * 0.45) * pulse,
-      scaleY: (0.55 + fill * 0.45) * pulse,
+      scaleX: (0.9 + fill * 0.7) * pulse,
+      scaleY: (0.9 + fill * 0.7) * pulse,
       alpha: 0.35 + fill * 0.6,
       layer: "back",
       add: eclipse > 0,
