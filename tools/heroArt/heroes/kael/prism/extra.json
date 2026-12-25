@@ -1,0 +1,51 @@
+{
+  "intro": "in-between poses and loose items for a hand-drawn arcade fighting game",
+  "poses": [
+    [
+      "skid",
+      "skidding to a stop from a sprint: leaning back, front leg stretched out ahead with the heel down, weapon held back, hair and cloth swinging forward past his body"
+    ],
+    [
+      "turn",
+      "turning around quickly, body side-on, cloth wrapping around his body, weapon held close"
+    ],
+    [
+      "recoverLow",
+      "coming back up from a low cut: knees half bent, weapon returning to his side, eyes ahead"
+    ],
+    [
+      "recoverHigh",
+      "bringing the weapon back down from a high cut: standing light on his feet, elbow bent, weapon angled up"
+    ],
+    [
+      "idle3",
+      "a relaxed idle: weight shifted onto the back leg, weapons lowered, looking ahead"
+    ],
+    [
+      "idle4",
+      "an alert idle: weapons raised a little, head turned forward, cloth drifting"
+    ],
+    [
+      "idle5",
+      "a stretch: rolling one shoulder, weapons held loose, a calm breath"
+    ],
+    [
+      "win",
+      "the crystal greatblade planted before him, both hands on the pommel, the prism in his chest shining, a calm proud look"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "skid",
+    "turn",
+    "recoverLow",
+    "recoverHigh",
+    "idle3",
+    "idle4",
+    "idle5",
+    "win"
+  ],
+  "items": []
+}
