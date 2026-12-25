@@ -1,6 +1,7 @@
 import type { Color } from "../../types/color";
 import { HUSH, PUNCH, RINGS, VIEW } from "../constants";
 import { isKind, type Live, progress } from "../effects/live";
+import { ringGrowth } from "../effects/ringGrowth";
 import type { Projection } from "../projection";
 
 export interface Ring {
@@ -38,8 +39,6 @@ function hushEnvelope(live: Live): number {
   return Math.max(0, Math.min(rise, fall));
 }
 
-const ringRadius = (t: number): number => 0.15 + 0.85 * (1 - (1 - t) ** 3);
-
 export function readScreen(all: readonly Live[], view: Projection, out: ScreenState): ScreenState {
   out.punch.zoom = 0;
   out.impact.mode = 0;
@@ -68,7 +67,7 @@ export function readScreen(all: readonly Live[], view: Projection, out: ScreenSt
     } else if (isKind(live, "hush")) {
       out.hush = Math.max(out.hush, live.cue.amount * hushEnvelope(live));
     } else if (isKind(live, "ring") && (live.cue.bend ?? 0) > 0) {
-      const radius = live.cue.radius * VIEW.res * ringRadius(t);
+      const radius = live.cue.radius * VIEW.res * ringGrowth(t);
       out.rings.push({
         x: view.x(live.cue.x),
         y: view.y(live.cue.y),

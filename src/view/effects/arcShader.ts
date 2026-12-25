@@ -12,6 +12,7 @@ uniform float uExtent;
 uniform float uFace;
 uniform float uSeed;
 uniform float uT;
+uniform float uThin;
 in vec2 vLocal;
 ${HASH}
 ${RAMP}
@@ -29,7 +30,7 @@ void main() {
   float r = length(p);
   float a = mod((degrees(atan(p.y, p.x)) - uFrom) * uDir, 360.0);
   float t = uT;
-  float head = uSweep * easeOut(clamp(t / 0.3, 0.0, 1.0));
+  float head = uSweep * easeOut(clamp(t / 0.3 + 0.18, 0.0, 1.0));
   float tail = uSweep * pow(clamp((t - 0.04) / 0.96, 0.0, 1.0), 1.7);
   float depth = uRadius - r;
   if (depth < 0.0) {
@@ -50,20 +51,32 @@ void main() {
     discard;
   }
   float d = depth / max(w, 1.0);
-  float bandW = max(1.5, uWidth * 0.11);
-  float band = floor(depth / bandW);
-  float rnd = hash11(band * 1.37 + uSeed * 91.0);
-  float erode = smoothstep(0.2, 1.0, t);
+  float erode = smoothstep(0.15, 1.0, t);
   float along = a * radians(1.0) * uRadius;
-  float start = d * d * 0.8 + rnd * 0.35 * d + erode * (0.25 + 0.75 * rnd) - 0.08;
-  start += (noise21(vec2(along * 0.25, band * 3.1 + uSeed * 17.0)) - 0.5) * 0.12 * d;
+  float bandW = max(2.0, uWidth * 0.15);
+  float lane = depth / bandW + (noise21(vec2(along * 0.045, uSeed * 9.0)) - 0.5) * 1.3;
+  float band = floor(lane);
+  float rnd = hash11(band * 1.37 + uSeed * 91.0);
+  float gap = hash11(band * 4.11 + uSeed * 13.0);
+  if (d > 0.3 && gap < 0.2 + 0.35 * erode) {
+    discard;
+  }
+  float start = d * 0.7 + (rnd - 0.5) * 0.55 * d + erode * (0.3 + 0.7 * rnd) - 0.05;
+  start += (noise21(vec2(along * 0.3, band * 3.1 + uSeed * 17.0)) - 0.5) * 0.1;
   if (s < start) {
     discard;
   }
-  float tip = clamp((s - start) / 0.25, 0.0, 1.0);
-  float heat = (1.0 - d) * (0.45 + 0.55 * s) * (1.0 - 0.55 * erode) * (0.55 + 0.45 * tip);
-  heat += 0.5 * (1.0 - smoothstep(0.0, 0.2, t));
-  int level = heat > 0.66 ? 0 : heat > 0.46 ? 1 : heat > 0.28 ? 2 : 3;
+  float tip = clamp((s - start) / 0.35, 0.0, 1.0);
+  float across = abs(fract(lane) - 0.5);
+  if (d > 0.22 && across > mix(0.08, 0.5, sqrt(tip))) {
+    discard;
+  }
+  float heat = pow(1.0 - d, 1.4) * (0.35 + 0.65 * s) * (1.0 - 0.6 * erode) * (0.3 + 0.7 * tip);
+  heat += 0.45 * (1.0 - smoothstep(0.0, 0.15, t));
+  if (depth < 1.5 && s > 0.25 && erode < 0.7) {
+    heat = 1.0;
+  }
+  int level = max(heat > 0.74 ? 0 : heat > 0.5 ? 1 : heat > 0.3 ? 2 : 3, int(uThin));
   outColor = rampBand(level, 1.0);
 }
 `;
