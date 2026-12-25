@@ -11,21 +11,22 @@ import {
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { RIFT_GATE } from "../constants/riftGate";
-import { ellipseRing, fleck, glow, glowLine, hairline, place, px, viewX } from "../engine/frame";
-import { blit, blitRing, detailCanvas } from "../engine/sprite";
+import { fleck, glow, hairline, place, px } from "../engine/frame";
+import { blit, blitRing } from "../engine/sprite";
 import { bossCharging, miniLight } from "../game/bossFight";
-import { fineRing, stampArt } from "../game/effects/fine";
+import { stampArt } from "../game/effects/fine";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { kindOf } from "../game/enemies/kinds";
-import { game, hero } from "../game/state";
+import { game } from "../game/state";
 import { fieldPace } from "../game/timeFields";
 import { REDUCED_MOTION } from "../game/world";
 import type { Enemy } from "../types/enemy";
 import type { SpriteImage } from "../types/sprite";
-import { hex, mix, WHITE } from "../utils/color";
-import { clamp, TAU } from "../utils/math";
+import { mix, WHITE } from "../utils/color";
+import { clamp } from "../utils/math";
 import { isRiftGate } from "../utils/riftGate";
 import { keepBodyColors } from "./calmLayer";
+import { drawBreakBar, drawDuelRing, drawTellGlint } from "./drawDuel";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
 import { foeAway, foeBlow, foeDrawX, foeWinding } from "./foePlace";
 import { foeSprite } from "./foeSprites";
@@ -171,6 +172,7 @@ export function drawEnemies(): void {
     });
     drawFlashRim(e, s, at);
     drawContactEdge(e, s, at);
+    drawDuelRing(e, s, at);
     keepBodyColors(s, at, e.y, e.face < 0);
     place();
     const [cx, cy] = enemyCenter(e);
@@ -185,6 +187,8 @@ export function drawEnemies(): void {
     else if (e.elite) drawEliteGlow(e);
     if (winding) glow(cx + e.face * 3, cy + kind.glow.eyeY, 8, ENEMY_COLORS.eyeGlow, 0.6);
     drawMinionBar(e);
+    drawBreakBar(e);
+    drawTellGlint(e);
     drawStun(e);
   }
 }

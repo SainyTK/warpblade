@@ -1,0 +1,50 @@
+{
+  "intro": "one continuous four-part string with TWO swords, one in each hand, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cut1a",
+      "wind-up: both swords raised crossed behind his head, weight on the back leg"
+    ],
+    [
+      "cut1b",
+      "both swords slashed down and forward together in a deep lunge, blades fanned out in front"
+    ],
+    [
+      "cut2a",
+      "low twist to the back, both swords drawn far behind his hips, crouched"
+    ],
+    [
+      "cut2b",
+      "both swords ripped upward and apart in front of him, arms wide, body uncoiling"
+    ],
+    [
+      "cut3a",
+      "mid-spin seen from behind, arms out, both swords trailing level around him, torn coat tails making a circle"
+    ],
+    [
+      "cut3b",
+      "out of the spin facing right, one leg stretched far out, both swords level, one ahead and one behind"
+    ],
+    [
+      "cut4a",
+      "pulled far back, both blades levelled at the shoulder like fangs, about to thrust"
+    ],
+    [
+      "cut4b",
+      "a long flying double thrust, body almost flat, both swords fully extended ahead side by side"
+    ]
+  ],
+  "refs": [
+    "kael/riftdancer/key"
+  ],
+  "grounded": [
+    "cut1a",
+    "cut1b",
+    "cut2a",
+    "cut2b",
+    "cut3a",
+    "cut3b",
+    "cut4a",
+    "cut4b"
+  ]
+}

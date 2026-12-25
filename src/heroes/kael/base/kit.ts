@@ -18,14 +18,14 @@ import type { HeroKit } from "../../../types/kit";
 import type { Button, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
 import { type AnchorState, anchorCap, freshAnchors, giveAnchor, spendAnchor, tickAnchors } from "../shared/anchors";
+import { type RisenState, risenBlow, riseWithLift, settleRisen } from "../shared/lift";
 import { riftCross } from "../shared/riftCross";
 import { type SwordState, swordsOut } from "../shared/sword";
 import { warpTo } from "../shared/warp";
 import { KAEL_AIR, KAEL_CORE, KAEL_HEAVIES, KAEL_STRING } from "./moves";
 
-interface KaelState extends AnchorState, SwordState {
+interface KaelState extends AnchorState, SwordState, RisenState {
   palms: number;
-  risen: boolean;
 }
 
 const ARMED: StringSpec = {
@@ -85,10 +85,8 @@ function began(run: MoveRun): void {
   if (run.id === "riftcross") {
     riftCross();
   }
-  if (run.id === "lift" && tech("k_lift") > 0) {
-    hero.vy = -250;
-    hero.ground = false;
-    own<KaelState>().risen = tech("k_lift") > 1;
+  if (run.id === "lift") {
+    riseWithLift();
   }
 }
 
@@ -122,10 +120,7 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (run.id.startsWith("palm") && tech("k_palm") > 0) {
     return { ...spec, power: spec.power * 2 };
   }
-  if (run.id.startsWith("air") && own<KaelState>().risen) {
-    return { ...spec, box: [-44, -48, 44, 16], around: true, power: spec.power * 1.4 };
-  }
-  return spec;
+  return risenBlow(spec, run);
 }
 
 function landed(hit: Landed): void {
@@ -161,9 +156,7 @@ export const WARP_KNIGHT: HeroKit = {
   ended,
   shape,
   landed,
-  landedOnFloor() {
-    own<KaelState>().risen = false;
-  },
+  landedOnFloor: settleRisen,
   gauge: () => ({
     kind: "pips",
     label: "ANCHORS",

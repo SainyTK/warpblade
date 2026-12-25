@@ -49,6 +49,7 @@ class Sheet:
     poses: list[Pose]
     refs: list[str]
     grounded: list[str]
+    items: list[str]
     measure: Measure | None
 
     @property
@@ -79,6 +80,7 @@ def load_sheet(hero: str, form: str, sheet: str) -> Sheet:
         poses=[Pose(name=name, pose=pose) for name, pose in row.get("poses", [])],
         refs=row.get("refs", []),
         grounded=row.get("grounded", []),
+        items=row.get("items", []),
         measure=Measure(frames=measure["frames"], ratio=measure["ratio"]) if measure else None,
     )
 

@@ -1,0 +1,42 @@
+import { fileURLToPath } from "node:url";
+import { createServer, type ViteDevServer } from "vite";
+import { installShims } from "./shims.ts";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+
+const MODULES = {
+  heroes: "/src/heroes/index.ts",
+  state: "/src/game/state.ts",
+  step: "/src/game/step.ts",
+  input: "/src/game/input.ts",
+  run: "/src/game/run.ts",
+  progress: "/src/game/progress.ts",
+  adventure: "/src/game/adventure/index.ts",
+  combat: "/src/combat/index.ts",
+  menu: "/src/ui/menu/menuState.ts",
+  roster: "/src/heroes/roster.ts",
+  forms: "/src/utils/forms.ts",
+  enemies: "/src/game/enemies/enemy.ts",
+  hurt: "/src/combat/meet.ts",
+} as const;
+
+// biome-ignore lint/suspicious/noExplicitAny: the game's modules are read by name at run time
+export type Game = Record<keyof typeof MODULES, any>;
+
+export async function loadGame(query: string): Promise<{ game: Game; server: ViteDevServer }> {
+  installShims(query);
+  const server = await createServer({
+    root: ROOT,
+    configFile: false,
+    logLevel: "error",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+    define: { __APP_VERSION__: JSON.stringify("sim") },
+  });
+  const game = {} as Game;
+  for (const [name, path] of Object.entries(MODULES)) {
+    game[name as keyof Game] = await server.ssrLoadModule(path);
+  }
+  return { game, server };
+}

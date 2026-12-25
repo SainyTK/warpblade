@@ -3,6 +3,7 @@ import type { AscensionDef, TechniqueDef } from "../../types/form";
 export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
   {
     id: "k_throw",
+    not: ["prism"],
     name: "Long Throw",
     move: "core",
     target: "Sword Throw",
@@ -10,6 +11,7 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
   },
   {
     id: "k_anchor",
+    not: ["prism"],
     name: "Fourth Anchor",
     move: "core",
     target: "Anchors",
@@ -17,6 +19,7 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
   },
   {
     id: "k_wake",
+    not: ["prism"],
     name: "Cutting Wake",
     move: "core",
     target: "Warp",
@@ -38,6 +41,7 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
   },
   {
     id: "k_palm",
+    not: ["riftdancer", "prism"],
     name: "Crystal Hands",
     move: "light",
     target: "Palms",

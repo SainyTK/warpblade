@@ -1,0 +1,49 @@
+{
+  "intro": "heavy blows with TWO swords, one in each hand, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cleaveA",
+      "both swords raised high overhead, back arched, front foot off the floor"
+    ],
+    [
+      "cleaveB",
+      "both swords smashed down in an X in front of him, very deep crouch, torn coat tails thrown up behind"
+    ],
+    [
+      "liftA",
+      "crouched very low, both swords held low behind with tips near the floor, looking up"
+    ],
+    [
+      "liftB",
+      "launching upward on his toes, both swords straight up above his head, coat tails pulled up"
+    ],
+    [
+      "crescentA",
+      "body twisted hard to the back like a spring, both swords held level behind him"
+    ],
+    [
+      "crescentB",
+      "a wide low whirl, both arms out, swords level at full reach, one ahead and one behind, coat tails a full circle"
+    ],
+    [
+      "breakA",
+      "high in the air upside down, falling head first, both swords crossed under him"
+    ],
+    [
+      "breakB",
+      "landed low with both swords driven into the floor in a cross, coat tails and scarf flying straight up"
+    ]
+  ],
+  "refs": [
+    "kael/riftdancer/key"
+  ],
+  "grounded": [
+    "cleaveA",
+    "cleaveB",
+    "liftA",
+    "liftB",
+    "crescentA",
+    "crescentB",
+    "breakB"
+  ]
+}

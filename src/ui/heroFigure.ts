@@ -1,3 +1,4 @@
+import { loadBitmap } from "../services/images";
 import type { FormId, HeroSheet } from "../types/heroSheet";
 import { BASE_FORM } from "../utils/forms";
 import { portraitUrl } from "./portrait";
@@ -20,9 +21,7 @@ async function cutFrame(url: string, sheet: HeroSheet): Promise<string | undefin
   if (!frame) {
     return undefined;
   }
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+  const image = await loadBitmap(url);
   const canvas = document.createElement("canvas");
   canvas.width = frame.w;
   canvas.height = frame.h;

@@ -6,6 +6,7 @@ import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
 import { PK } from "../../types/particle";
 import { showBanner } from "../banners";
+import { actAtDecoy, decoyFor } from "../decoys";
 import { createFloorRing } from "../effects/floorRing";
 import { createImpact } from "../effects/impact";
 import { kindOf } from "../enemies/kinds";
@@ -22,8 +23,17 @@ const besiegers = new WeakSet<Enemy>();
 
 function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
   const saved = { ...hero };
-  Object.assign(hero, { x: run.crystal.x, y: GROUND, vx: 0, vy: 0, ground: true, inv: 0, move: null });
-  hero.state = "idle";
+  Object.assign(hero, {
+    x: run.crystal.x,
+    y: GROUND,
+    vx: 0,
+    vy: 0,
+    ground: true,
+    inv: 0,
+    slip: 0,
+    run: null,
+    state: "idle",
+  });
   setBesiegingFoe(e);
   try {
     act();
@@ -35,6 +45,12 @@ function actAtCrystal(run: Defense, e: Enemy, act: () => void): void {
 
 export function actOnFoe(e: Enemy, act: () => void): void {
   const run = defense;
+  const decoy = decoyFor(e);
+  if (decoy) {
+    besiegers.delete(e);
+    actAtDecoy(decoy, act);
+    return;
+  }
   if (!run || run.end || huntsHero(e)) {
     besiegers.delete(e);
     act();
@@ -140,4 +156,13 @@ export function updateSiege(dt: number): void {
   for (const e of game.enemies)
     if (pressing(e, crystal.x) && kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
+}
+
+/** mend the crystal by a share of its HP without a show, for a hero's own healing that draws its own effect */
+export function mendCrystalBy(share: number): void {
+  if (!defense || defense.end) {
+    return;
+  }
+  const { crystal } = defense;
+  crystal.hp = Math.min(crystal.max, crystal.hp + crystal.max * share);
 }

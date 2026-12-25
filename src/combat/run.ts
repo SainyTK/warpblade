@@ -7,9 +7,11 @@ import { deny, giveEnergy } from "./meters";
 import { heldDirection } from "./presses";
 import { useMove } from "./rank";
 import { throwBlow } from "./strike";
+import { foeAhead } from "./touch";
 
 const FREE_AFTER_BLOW = 0.07;
 const LIGHT_SWING_PITCH = 1;
+const STEP_ROOM = 15;
 
 export interface StartOptions {
   power?: number;
@@ -54,7 +56,12 @@ const fits = (def: MoveDef): boolean => !def.needs || (def.needs === "floor") ==
 /** begin a move of the kit's; false when it cannot be paid for or needs other footing */
 export function start(id: string, options: StartOptions = {}): boolean {
   const def = kit().moves[id];
-  if (!def || !fits(def)) {
+  return def !== undefined && startMove(id, def, options);
+}
+
+/** begin a move every hero shares */
+export function startMove(id: string, def: MoveDef, options: StartOptions = {}): boolean {
+  if (!fits(def)) {
     return false;
   }
   if (def.energy && hero.energy < def.energy) {
@@ -134,6 +141,10 @@ function playHits(run: MoveRun, before: number): void {
   }
 }
 
+/** a cut steps up to the foe it is aimed at, not past it */
+const stoppedByFoe = (def: MoveDef): boolean =>
+  !def.through && (def.button === "light" || def.button === "heavy") && foeAhead(STEP_ROOM);
+
 function playMotion(run: MoveRun): void {
   for (const m of run.def.motion ?? []) {
     if (run.t < m.at || run.t > m.until) {
@@ -141,7 +152,7 @@ function playMotion(run: MoveRun): void {
     }
     const left = m.settle ? 1 - (run.t - m.at) / (m.until - m.at) : 1;
     if (m.vx !== undefined) {
-      hero.vx = hero.face * m.vx * left;
+      hero.vx = m.vx > 0 && stoppedByFoe(run.def) ? 0 : hero.face * m.vx * left;
     }
     if (m.vy !== undefined) {
       hero.vy = m.vy * left;
@@ -163,10 +174,11 @@ export function stepRun(dt: number): void {
     return;
   }
   const before = run.t;
-  run.t += dt;
+  const step = dt * (kit().haste?.() ?? 1);
+  run.t += step;
   run.held = run.held && isHeld(run.def.button);
   if (run.held) {
-    run.heldFor += dt;
+    run.heldFor += step;
   }
   playMotion(run);
   for (const cue of run.def.cues ?? []) {

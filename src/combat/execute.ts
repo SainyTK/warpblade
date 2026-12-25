@@ -83,5 +83,5 @@ export function finishExecution(run: MoveRun): void {
   vfx({ kind: "impactFrame", life: 0.06 });
   shake(0.3, 4);
   sfx.execute();
-  feat({ kind: "execute" });
+  feat({ kind: "execute", rank: foe.rank });
 }

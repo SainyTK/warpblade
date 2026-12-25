@@ -1,0 +1,49 @@
+{
+  "intro": "heavy blows with ONE broad crystal greatblade held in both hands, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "cleaveA",
+      "greatblade raised straight up overhead with both hands, back arched, heel lifting"
+    ],
+    [
+      "cleaveB",
+      "the crushing blow has landed: deep crouch, greatblade buried in the floor ahead, cape thrown up"
+    ],
+    [
+      "liftA",
+      "crouched low, greatblade held low behind him, looking up"
+    ],
+    [
+      "liftB",
+      "the launching cut at its top: body tall, greatblade straight up at the sky"
+    ],
+    [
+      "crescentA",
+      "body twisted hard to the back, greatblade level behind him"
+    ],
+    [
+      "crescentB",
+      "a full circle sweep, legs wide and low, greatblade level at full reach ahead, cape a circle around him"
+    ],
+    [
+      "breakA",
+      "high in the air, back arched like a bow, greatblade far behind his head"
+    ],
+    [
+      "breakB",
+      "smashing down: low wide landing, greatblade slammed into the floor ahead, cape flying up"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "cleaveA",
+    "cleaveB",
+    "liftA",
+    "liftB",
+    "crescentA",
+    "crescentB",
+    "breakB"
+  ]
+}
