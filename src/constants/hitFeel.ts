@@ -1,8 +1,8 @@
 import type { HitWeight, HitWeightFeel } from "../types/hit";
 
 export const HIT_WEIGHTS: Readonly<Record<HitWeight, HitWeightFeel>> = {
-  crowd: { flash: 0.7, stop: 0.01, shake: null, spark: 0.7, impact: false, pulse: false, squash: 0.1, recoil: 0.8 },
-  spell: { flash: 0.6, stop: 0.016, shake: null, spark: 0.8, impact: false, pulse: false, squash: 0.1, recoil: 0.8 },
+  crowd: { flash: 0.45, stop: 0.01, shake: null, spark: 0.7, impact: false, pulse: false, squash: 0.1, recoil: 0.8 },
+  spell: { flash: 0.4, stop: 0.016, shake: null, spark: 0.8, impact: false, pulse: false, squash: 0.1, recoil: 0.8 },
   light: {
     flash: 0.72,
     stop: 0.042,
@@ -39,7 +39,14 @@ export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce:
 
 export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.17, least: 0.012, halfLife: 0.35 } as const;
 
-export const CONTACT_FLASH = { until: 0.7, after: 0.3, repeatGap: 0.16, repeat: 0.06, rings: 3 } as const;
+export const CONTACT_FLASH = {
+  until: 0.7,
+  seconds: 0.045,
+  after: 0.3,
+  repeatGap: 0.16,
+  repeat: 0.06,
+  rings: 3,
+} as const;
 
 export const GHOST = { alpha: 0.42, tint: 0.85 } as const;
 

@@ -52,7 +52,6 @@ const STAR_ARMS = [
   [0, -0.75],
 ] as const;
 const STRUCK_COLOR = hex(HERO_STRUCK.color);
-/** the dark contact edges still to draw this frame, so a crowd struck at once stays cheap */
 let edgesLeft = 0;
 /** ring colors for ultimate levels 3 and 4; levels 1 and 2 take the hero's own light */
 const HIGH_LEVEL_COLORS = [hex("#ffe26b"), hex("#ff7ae0")];
@@ -82,18 +81,28 @@ function drawMinionBar(e: Enemy): void {
   }
 }
 
-const atContact = (blow: number): boolean => blow > CONTACT_FLASH.until;
+const contactSince = new WeakMap<Enemy, number>();
+
+function atContact(e: Enemy, blow: number): boolean {
+  if (blow <= CONTACT_FLASH.until) {
+    contactSince.delete(e);
+    return false;
+  }
+  const since = contactSince.get(e) ?? game.clock;
+  contactSince.set(e, since);
+  return game.clock - since < CONTACT_FLASH.seconds;
+}
 
 function struckFlash(e: Enemy, blow: number): number {
-  const cooling = blow / CONTACT_FLASH.until;
-  const amount = atContact(blow) ? HIT_WEIGHTS[e.struck].flash : CONTACT_FLASH.after * cooling * cooling;
+  const cooling = Math.min(1, blow / CONTACT_FLASH.until);
+  const amount = atContact(e, blow) ? HIT_WEIGHTS[e.struck].flash : CONTACT_FLASH.after * cooling * cooling;
   if (e.rank === "minion") return amount;
   const loud = e.struck === "heavy" || e.struck === "crit";
   return Math.min(amount, loud ? BIG_FOE_HIT.heavyFlash : BIG_FOE_HIT.flash);
 }
 
 function drawContactEdge(e: Enemy, s: SpriteImage, x: number): void {
-  if (e.rank === "minion" && atContact(foeBlow(e)) && edgesLeft-- > 0)
+  if (e.rank === "minion" && atContact(e, foeBlow(e)) && edgesLeft-- > 0)
     blitRing(s, x, e.y, e.face < 0, 1, () => FEEDBACK_EDGE);
 }
 

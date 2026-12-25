@@ -1,4 +1,5 @@
 import { ENEMIES } from "../constants/enemies";
+import { CONTACT_FLASH } from "../constants/hitFeel";
 import { BODY_KNOCK } from "../constants/kill";
 import type { KillBlow } from "../types/body";
 import type { SourceId } from "../types/build";
@@ -16,7 +17,7 @@ export function bodyHit(e: Enemy, source: SourceId, blow: KillBlow): void {
   e.hp -= value;
   recordDamage(source, value);
   popNumber(e, value, "normal", false, true);
-  e.flash = 0.1;
+  e.flash = Math.max(e.flash, CONTACT_FLASH.repeat);
   e.struck = "light";
   e.vx += blow.dir * BODY_KNOCK.push * (1 - ENEMIES[e.type].weight);
   flinch(e, BODY_KNOCK.stun);

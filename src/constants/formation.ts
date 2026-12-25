@@ -17,7 +17,7 @@ export const FORMATION = {
   frontRank: 2,
   rankGap: 14,
   shoulder: 1,
-  between: { walker: 3, flyer: 12 },
+  between: { walker: 3, flyer: 18 },
   lanes: [0, -15, 9, -7],
   lanePull: 3,
   farthest: 165,

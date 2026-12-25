@@ -50,7 +50,7 @@ export function drawNumbers(): void {
     const word = NUMBER_WORDS[n.tag];
     const life = Math.min(1, n.life / L.fade);
     if (n.tag === "kills") {
-      const cell = L.bigCell + Math.round((n.punch * n.kick) / DAMAGE_NUMBERS.kick);
+      const cell = L.cell + Math.round((n.punch * n.kick) / DAMAGE_NUMBERS.kick);
       drawFineText(`${n.value} ${word}`, n.x, n.y, ink, scale(ink, SHADE), FEEDBACK_EDGE, cell, life);
       continue;
     }

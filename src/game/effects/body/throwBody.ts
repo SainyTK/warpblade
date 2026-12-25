@@ -1,4 +1,5 @@
 import { ENEMIES } from "../../../constants/enemies";
+import { CONTACT_FLASH, HIT_WEIGHTS } from "../../../constants/hitFeel";
 import { BODY, BODY_KNOCK } from "../../../constants/kill";
 import { PAL } from "../../../constants/palette";
 import { foeSprite } from "../../../scene/foeSprites";
@@ -55,6 +56,7 @@ export function throwBody(e: Enemy, blow: KillBlow, source: SourceId | undefined
   let vy = e.air && e.vy > 0 && !huge ? e.vy : Math.min(-feel.lift * force * vary(), huge ? 0 : e.vy * 0.6);
   let turn = 0;
   let spin = dir * feel.spin * vary();
+  const thrownAt = game.clock;
   let age = 0;
   let settled = false;
   let fadeAt = BODY.latest - feel.fade;
@@ -133,13 +135,13 @@ export function throwBody(e: Enemy, blow: KillBlow, source: SourceId | undefined
     },
     drawBack() {
       image ??= foeSprite(e);
-      const struck = age < BODY.flash;
+      const struck = game.clock - thrownAt < CONTACT_FLASH.seconds;
       const pivot = [image.ox + (flip ? -offset[0] : offset[0]) * image.res, image.oy + offset[1] * image.res] as const;
       drawTurnedSprite(image, pivot, x, y, {
         angle: turn,
         flip,
         tint: struck ? WHITE : PAL.shadow[1],
-        tintAmount: struck ? 0.85 : BODY.dark * clamp((age - BODY.flash) / BODY.darkIn),
+        tintAmount: struck ? HIT_WEIGHTS.heavy.flash : BODY.dark * clamp(age / BODY.darkIn),
         gone: clamp((age - fadeAt) / feel.fade),
         ember: PAL.shadow[4],
       });

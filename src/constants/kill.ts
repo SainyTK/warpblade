@@ -25,7 +25,6 @@ export const BODY = {
   settleSpeed: 70,
   friction: 7,
   edge: 10,
-  flash: 0.05,
   dark: 0.42,
   darkIn: 0.35,
   ember: 0.14,

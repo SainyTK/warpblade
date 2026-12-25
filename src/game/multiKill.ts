@@ -7,7 +7,7 @@ import { game, hero } from "./state";
 export const multiKill = { count: 0, lastAt: 0, shownUntil: 0, readyAt: 0 };
 rememberPerSeat(objectMemory(multiKill));
 
-const HERO_TOP = 46;
+const HERO_TOP = 56;
 
 const isKillCount = (n: DamageNumber): boolean => n.tag === "kills";
 
@@ -19,14 +19,14 @@ function showCount(count: number): void {
     vy: -24,
     value: count,
     tag: "kills",
-    big: true,
+    big: false,
     quiet: false,
     bare: false,
     foe: null,
     life: MULTI_KILL.show,
     age: 0,
     kick: 0.12,
-    punch: 2,
+    punch: 1,
   });
 }
 
