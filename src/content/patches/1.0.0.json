@@ -1,0 +1,240 @@
+{
+  "version": "1.0.0",
+  "kind": "big",
+  "date": "2026-12-25",
+  "title": "The Last Dawn",
+  "tagline": "The last version of Warpblade. The fight comes to you, every blow throws bodies, every boss can be beaten before the clock runs out, and the story ends.",
+  "intro": "This is the final patch. Warpblade had grown a lot of good parts around an empty middle: most of a stage was walking between two far edges while the crystal lost HP out of sight. We closed the field, filled it, and gave you two ways to turn the fight, by breaking the gates the foes come from and by releasing the crystal's own power. Every hero, every boss, every stage and every screen was reworked around that. Thank you for playing.",
+  "highlights": [
+    {
+      "title": "Crystal Surge",
+      "text": "Every foe that falls charges the Warp crystal. When it glows, stand beside it and press Down: a wave throws every lesser foe near it into the air, mends the crystal by 15% and fills your Flow. It takes about 45 seconds of good fighting to charge, so the question is always whether to spend it now.",
+      "media": {
+        "kind": "video",
+        "file": "crystal-surge.mp4",
+        "poster": "crystal-surge.png",
+        "alt": "Aldric runs across the Sunlit Ruins to the Warp crystal, which glows with orbiting shards under a Down key prompt while thorned boars and vine beasts crowd around it. He releases the Surge, and a dome of light throws the whole crowd into the air before they dissolve.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Rift gates",
+      "text": "Foes now pour out of a gate that stands on each open side. Break it and that side falls silent until the next wave, experience bursts out and the crystal mends by 8%. Push out to the gate, or hold at the crystal: both can be right.",
+      "media": {
+        "kind": "video",
+        "file": "rift-gate.mp4",
+        "poster": "rift-gate.png",
+        "alt": "In the Moonlit Ruins, Vesper cuts through a line of skulls to a tall purple rift between leaning stone shards. The gate cracks under the blows, then collapses in a ring of violet light and the road goes quiet.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Bosses you can finish",
+      "text": "Sixteen mini bosses and bosses have a new main attack whose answer shows on the floor: jump, get out, or stay grounded. Answer it and they stand OPEN for heavier blows. Each has three phases, an entrance, and a last blow that breaks the body apart in slow motion.",
+      "media": {
+        "kind": "video",
+        "file": "boss-finish.mp4",
+        "poster": "boss-finish.png",
+        "alt": "Saya cuts at Rimeclaw while he stands OPEN in the Frostglass Caverns. The last blow lands, time slows, a column of light rises and his body breaks into pieces of ice.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "A world with depth",
+      "text": "Sky, mountains, towers and ruins now move at their own speeds behind you, and dark shapes pass in front. Every stage has its own materials, light and weather, and its sky turns toward danger as the boss comes near.",
+      "media": {
+        "kind": "video",
+        "file": "depth.mp4",
+        "poster": "depth.png",
+        "alt": "Kael runs, jumps and dashes through the Cinder Foundry. Lava falls, factories and gears slide past at different speeds behind him while dark gears pass in front.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "A new HUD",
+      "text": "The word tabs are gone. Your portrait, bars and dashes sit at the top left, the clock, crystal and Surge share one piece at the top, and your abilities are icons with their keys and recharge at the bottom.",
+      "media": {
+        "kind": "image",
+        "file": "hud.png",
+        "alt": "Kael fights thornbacks beside the Warp crystal in the Sunlit Ruins under the new HUD: his portrait with HP, MP and dash bars at the top left, the clock, crystal bar and Surge bar at the top, and a row of ability icons with their keys at the bottom.",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stages",
+      "entries": [
+        {
+          "name": "The field",
+          "tag": "rework",
+          "summary": "The whole fight now happens close to the crystal, and there is almost always a foe in reach.",
+          "context": "In our test runs on 0.22.0 a foe stood within reach less than a fifth of the time. In 1.0 it is more than half.",
+          "changes": [
+            { "kind": "stat", "label": "Width of a stage", "before": "1340 to 1900 px", "after": "880 px" },
+            { "kind": "stat", "label": "Crystal HP", "before": "233", "after": "370" },
+            {
+              "kind": "note",
+              "text": "Only blows and shots harm the crystal, at most three a second. Foes no longer drain it just by standing near it."
+            },
+            { "kind": "note", "text": "A foe you strike turns on you and stays on you for 4 seconds." },
+            { "kind": "note", "text": "Clear the field fast and the next pack comes sooner." },
+            { "kind": "stat", "label": "Longest wait after a fall", "before": "30 s", "after": "14 s" }
+          ]
+        },
+        {
+          "name": "The ending",
+          "tag": "new",
+          "summary": "Clear the Abyss Citadel and the story ends.",
+          "context": "The rifts have been open since the first version. It was time to close them.",
+          "changes": [{ "kind": "note", "text": "The Codex keeps the ending, so you can see it again." }],
+          "media": {
+            "kind": "image",
+            "file": "ending.png",
+            "alt": "The ending screen, titled The night is over, shows Yun standing in the Sunlit Ruins at dawn above a few lines that close the story and the words Thank you for playing.",
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "Crowds",
+          "tag": "rework",
+          "summary": "Many more foes, fewer blows for each, and only a few attack at once.",
+          "context": "A pack used to stand on one spot and strike on one frame. Now each foe holds its own place and waits for its turn, so a full field stays fair.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Two foes attack you at once early in a stage and four late, with two beside a mini boss or boss."
+            },
+            { "kind": "note", "text": "Most lesser foes fall in a few blows." },
+            { "kind": "note", "text": "Large foes take up more of the field's room, so fewer of them come at once." }
+          ]
+        },
+        {
+          "name": "Mini bosses and bosses",
+          "tag": "rework",
+          "summary": "Fights last long enough to read and end before the clock does.",
+          "context": "Bosses were built to outlast the clock, and strong builds could melt a mini boss in seconds. Both are gone.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A mini boss takes at least about 30 seconds to fall and a boss about 48, however strong your build is."
+            },
+            { "kind": "note", "text": "They no longer hurt you just for touching them." },
+            { "kind": "note", "text": "Flying bosses come down within reach." },
+            { "kind": "note", "text": "A roar throws lesser foes aside when a new phase begins." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "All nine heroes",
+          "tag": "buff",
+          "summary": "Quicker to turn, quicker to move again, and never helpless in a crowd.",
+          "context": "Kael and Cerise set the bar for how a hero should feel. The other seven now meet it.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Time to turn inside a string",
+              "before": "430 to 660 ms",
+              "after": "150 to 250 ms"
+            },
+            {
+              "kind": "stat",
+              "label": "Time to move after a charged skill",
+              "before": "about 900 ms",
+              "after": "240 ms"
+            },
+            { "kind": "note", "text": "One blow of every string also covers the hero's back." },
+            {
+              "kind": "note",
+              "text": "Every hero has two air slashes, and a jump pressed early during a slash is kept."
+            },
+            { "kind": "note", "text": "I during a slash casts the spell as well as setting it into the sword." },
+            { "kind": "note", "text": "Being hit no longer cancels a charge, and charged skills launch foes." }
+          ]
+        },
+        {
+          "name": "Skills",
+          "tag": "buff",
+          "summary": "The first card of every skill now makes a difference you can feel.",
+          "context": "Several skills did almost nothing until their second rank, so early picks felt empty.",
+          "changes": [
+            { "kind": "stat", "label": "Skill level at rank 1", "before": "1", "after": "2" },
+            { "kind": "note", "text": "More than 60 skills across the nine heroes were strengthened or repaired." },
+            {
+              "kind": "note",
+              "text": "Skybreaker, Rose Bloom, Reverse Edge, High Tide, Qi Crescent, Recoil Dash and Brynn's Quake launch foes as their cards say."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Weight",
+          "tag": "rework",
+          "summary": "A killing blow throws the body, and the body knocks down whoever it hits.",
+          "context": "Foes used to vanish in smoke, and hits washed heroes out to white.",
+          "changes": [
+            { "kind": "note", "text": "Three quick kills in a row slow the world for a beat and show a kill count." },
+            {
+              "kind": "note",
+              "text": "A perfect dodge or a parry leaves a lesser foe open for 1.1 seconds, taking 1.5 times damage."
+            },
+            {
+              "kind": "note",
+              "text": "Heroes and foes keep their own colours through every hit, and a hurt hero flashes red."
+            },
+            { "kind": "note", "text": "Fewer damage numbers show at once, and they no longer pile up on one foe." }
+          ]
+        },
+        {
+          "name": "Cards and screens",
+          "tag": "rework",
+          "summary": "Bigger art and one or two short lines on every card, and new title, hero, stage and result screens.",
+          "context": "A card should be readable in a second, in the middle of a fight.",
+          "changes": [
+            { "kind": "note", "text": "The result screen shows what the run gained and what is close to unlocking." },
+            { "kind": "note", "text": "Experience, coins and hearts fly to you from further away." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Grade S",
+          "tag": "fix",
+          "summary": "Grade S can be earned again.",
+          "context": "The result screen counted real time while the stage ran on its own clock, so a clear was always too slow for an S.",
+          "changes": [{ "kind": "note", "text": "Results now show the time of the stage clock." }]
+        },
+        {
+          "name": "Touch play",
+          "tag": "fix",
+          "summary": "Selecting a Rift Art on a touch screen no longer freezes the game.",
+          "context": "The touch controller had no icon for it and stopped the game.",
+          "changes": [{ "kind": "note", "text": "On wide phones the world at the sides now moves with the stage." }]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

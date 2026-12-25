@@ -26,7 +26,7 @@ Kael is the last of the knights, and eight other sword fighters now carry blades
 Eight rifts have torn open across the land, each guarded by a lord that came through it, and behind them all waits the Abyss Citadel.
 
 <p align="center">
-  <img src="docs/media/gameplay.gif" alt="Gameplay: Kael holds the Warp crystal in the Sunlit Ruins after minute six, cutting down foes from both sides as they strike it" width="100%">
+  <img src="docs/media/gameplay.gif" alt="Gameplay: Aldric runs to the glowing Warp crystal in the Sunlit Ruins and releases a Crystal Surge that throws every foe around it into the air" width="100%">
 </p>
 
 ## Stages
@@ -52,36 +52,41 @@ Levels come fast early and slow toward the top, since each level costs more expe
 The Sunlit Ruins open Storm Marsh and Cinder Foundry, the stages branch from there, and the Abyss Citadel opens once Veil Spires and Blightroot Hollow are both cleared.
 Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 minutes; only its twist changes the rules.
 
-The hero starts beside the crystal, and the stage stretches several screens to the West and the East.
-Foes come through rifts and march on the crystal, and any foe that reaches it strikes it.
-When foes stand in front of the crystal, its outline and cracks show through them.
-They turn on a hero who comes close, so the hero runs from side to side to meet them.
-The clock at the top of the screen counts down the stage, and the bar under it, labelled CRYSTAL and marked with a small crystal, shows the crystal's HP and turns red when it runs low.
+The hero starts beside the crystal, and the whole fight happens within about a screen and a half of it.
+Foes pour out of Rift gates on the West and the East and march on the crystal, and any foe that reaches it strikes it.
+They turn on a hero who comes close, and a foe you strike stays on you for a few seconds.
+Only a few foes attack at once; the rest hold their ranks around you, so a crowd is dense and every blow can still be read.
+The clock at the top of the screen counts down the stage, and the bar beside it shows the crystal's HP and turns red when it runs low.
 The stage is cleared when its boss falls or when the clock runs out with the crystal standing, and lost when the crystal shatters.
+
+Two things turn the fight your way:
+
+- **Rift gates.** A gate stands on every open side and can be broken like a foe.
+  Breaking it silences that side until the next wave, bursts out experience and mends the crystal a little.
+- **Crystal Surge.** Every foe that falls charges the Warp crystal, and a broken gate charges it more.
+  When it glows, stand beside it and press Down: a wave throws every lesser foe near it into the air, mends the crystal and fills your Flow.
 
 The clock sets how strong the foes are and how many come:
 
-- the first wave comes from the West and the second from the East, so you have to cross the field;
+- the first wave comes from the West and the second from the East;
 - after that each wave comes from the West or the East at random, one side at a time, and lasts a random 9 to 21 seconds, with a warning banner and a blinking edge mark before the side changes;
 - from 1:45, from two random sides at once, and flyers from the Sky;
 - from 3:00, from every side, with foes rising from Below near the crystal and a random side surging at random times;
-- at 3:30 the rifts tear open, and a swarm of older, weaker foes pours in from the West and the East until 48 stand on the field.
-
-Every side has its own edge mark: chevrons at the West and East edges, over the sky rifts for the Sky and on the ground near the crystal for Below.
-Warnings about sides and big foes always win over the level-up banner, and the stage name shows at the start of every stage.
-Every banner sits on a dark plate, so the damage numbers behind it never bury it, between the HUD and the crystal, so it never covers the skill icons, the charged skill gauge or the hero.
+- at 3:30 the rifts tear open, and a swarm of older, weaker foes pours out of both gates.
 
 The West sends crowds of weaker foes, the East fewer and tougher ones with more elites, the Sky flyers, and Below foes that rise close to the crystal.
 An elite comes at 0:48, the stage's mini boss at 1:30, and its boss at 3:45.
-While the mini boss or the boss stands, foes come at 0.3 of the pace.
-Bosses and mini bosses have three phases, a stagger bar that breaks into a stun, crowd control that wears off faster each time, an enrage timer, and Reeling: a parry or perfect dodge against their blow opens them to heavier blows for 2 seconds.
-STAGGERED and REELING show on a plate over the foe they belong to, a hero standing inside a big foe gets an outline in their own light, and hits on a big foe ring it in white with small sparks on its near edge, so the fight stays readable under a long string.
-While a big foe stands, only the three strongest foes at the crystal harm it; blows from the rest glance off a blue ward.
-The Sunlit Ruins' mini boss, the Bramble Tusk, has moves of its own: it paws the ground and charges, tramples foes in its path, and stands tangled in its own mane, open to heavier blows, when a hero dodges through or jumps the charge; a stagger in the tangle keeps it tangled.
-The Cinder Foundry's mini boss, the Forge Marshal, slams his maul and sends fire cracks running along the floor, and when a hero dodges or jumps the slam the maul sticks in the floor and leaves him open to heavier blows.
-The Cinder Foundry's boss, the Cinder Smith, breathes fire from his furnace, and when the flame burns no one he stands spent over his hammer, open to heavier blows, and a stagger then knocks him down.
+While the mini boss or the boss stands, fewer foes come, so the fight is about the big foe.
 
-A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 30 seconds.
+Every mini boss and boss has one main attack to read.
+The lit floor shows where it lands and what answers it: jump, get out, or stay on the ground.
+Answer it and the foe stands OPEN to heavier blows for a moment.
+Each has three phases that change the rhythm of that attack, a stagger bar that breaks into a stun, an enrage timer, and Reeling: a parry or perfect dodge against their blow opens them to heavier blows for 2 seconds.
+A mini boss takes at least about 30 seconds to fall and a boss about 48, however strong the build, and the last blow breaks the body apart in slow motion.
+
+A fallen hero stands up again at the crystal: after 3 seconds the first time, and a little longer after each fall, up to 14 seconds.
+
+Clear the Abyss Citadel once and the story ends; the Codex keeps the ending for another look.
 
 A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, and a reward of its own, such as the stage's Rift Art, which then starts every run.
 
@@ -169,6 +174,8 @@ From there, play the stage again, choose another stage, go back to the main menu
   A swing hits every foe its arc passes through, flyers at head height included.
 - **Keen timing.** Press J just after a blow lands and the next one is a sure critical hit with a gold slash.
 - **Positioning pays.** Hits from behind deal 1.5 times the damage and foes in the air take double, with the numbers popping out of every hit.
+- **Bodies that fly.** A killing blow throws the foe along the swing, and it knocks down others in its way.
+  Three quick kills in a row slow the world for a beat.
 - **Low health warning.** At a quarter of HP or less, a faint red light glows in from the edges of the screen, and under a tenth it grows wider and beats like a heart. It fades in and out as HP drops or comes back.
   A fallen hero drops to one knee on the planted sword before the result screen opens.
 - **Fights that need skill.** Many foes guard from the front, flyers dive and shoot, and every attack has a wind-up you can read.
@@ -194,7 +201,7 @@ From there, play the stage again, choose another stage, go back to the main menu
   Kael's Fire Flask evolves with Crystal Familiar into Sunflask.
   Until the player has made an evolution once, a card names only the partner's element: "evolves with a Frost skill".
 - **Flow.** Every hit of the hero's own adds a stack of Flow, up to 25, each one +4% damage on every source, so a full bar doubles it; a perfect dodge or a parry adds six, and getting hurt leaves three eighths of it.
-- **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. Walk over them to collect them; any left behind fly to the hero after 4 seconds, or in a room to the nearest standing hero.
+- **Experience to pick up.** Slain foes drop lime orbs of experience that bounce on the floor. They fly to the hero from a distance soon after they drop, or in a room to the nearest standing hero.
   Attack and ability power grow 8.7% with every level, compounding; levels leave max HP and MP as they are.
 - **Heart Shards and Mana Shards.** Max HP and MP grow only from shards: every boss drops a Heart Shard (+3 max HP) and a Mana Shard (+2 max MP), and elites and other foes sometimes drop one.
   Walk over a shard to take it; the HP and MP bars grow longer as shards come in.
@@ -237,23 +244,20 @@ From there, play the stage again, choose another stage, go back to the main menu
   Every blow she blocks plants a thorn in the attacker, a parry plants two and her warp's arrival thrust one, up to three on a foe for 6 seconds.
   J pressed during the parry fires her lunge at once as a Keen Bloom Riposte, and the lunge, the Briar Lunge, bursts every thorn in the foes it strikes, as do her two biggest charged skills.
   The Warp Knight and the Duelist play as before, and co-op rooms and the wave arena play every hero's own job.
-- **Stage hazards and pits.** Lava vents, falling icicles, wind gusts, poison pools, ink tides, mud vents, grave hands and rift tears, each warned before it strikes.
-  Falling into a pit costs some HP and sets you back on firm ground, and foes knocked into one are gone.
-  You can pass regular enemies, but defeating them earns experience and helps your grade.
+- **Stage hazards.** Lava vents, falling icicles, wind gusts, poison pools, ink tides, mud vents, grave hands and rift tears, each warned before it strikes.
 - **Platform movement.** Press Jump during a dash to carry its speed into the air.
   Press Down on a ledge to drop through it.
   Hold toward a wall to slide or hold Jump into it to climb.
   Jump at the wall to rise along it, or steer away as you jump to kick off.
 - **Co-op for up to four.** Co-op on the start menu hosts a room in your browser, and friends join with its five-letter code or an invite link.
   Each player picks a hero, the same hero twice is fine, and a P1 to P4 tag in the player's colour floats over each hero.
-  Co-op keeps the 30-wave arena and the classic moveset, with more and tougher foes for each extra player.
-  Experience is shared, but every player chooses their own skill cards when a wave is cleared and banks their own coins.
-  A fallen player is down until the wave is cleared, then rises with half HP; the run ends when everyone is down at once.
+  A room plays the same stages and moves as a solo run, with more and tougher foes for each extra player, and the host chooses the stage.
+  Experience is shared, but every player chooses their own skill cards and banks their own coins.
+  A fallen player stands up again at the crystal, and the run is lost when the crystal shatters.
   The host's browser runs the game and streams it to the others over WebRTC; [docs/multiplayer.md](docs/multiplayer.md) has the design and its limits.
 - **Plays anywhere.** The game fills the whole screen at a whole-number pixel scale, with the scene continued to every edge. Keyboard on desktop, a pixel touch controller on phones and tablets, no install.
-  When the window leaves room above the stage, the HUD moves out of the fight: in full on a phone held upright, or compact on either side of the pause button in a small desktop window.
-  On a phone held upright the HUD spans the screen above the stage, with the bars on the left, the counts on the right and the skill tabs in rows under them, and the stage moves down when the HUD needs more room, never into the touch controller.
-  The spell tabs wrap into rows right of the pause button, so every Rift Art fits.
+  The HUD keeps to the edges: the hero's portrait and bars at the top left, the clock, crystal and Surge at the top, and the abilities as icons with their keys at the bottom.
+  On a phone held upright it sits above the stage, clear of the touch controller.
 
 ## Controls
 
@@ -263,7 +267,7 @@ Every hero plays on the same keys in a stage.
 | --- | --- |
 | `A` `D` or arrows | Run |
 | `W`, `Up` or `Space` | Jump; hold to jump higher. Press while sliding on a wall to kick away |
-| `S` or `Down` | Drop through a ledge |
+| `S` or `Down` | Drop through a ledge. Beside the glowing Warp crystal, release a Crystal Surge |
 | `J` | Slash: up to three ground slashes, one in the air. Press again just after a blow lands for a Keen hit |
 | `J` held | Charge the hero's charged skill through four tiers, release to strike. Each tier costs more MP and has its own cooldown |
 | `L` or `Shift` | Dash on the ground or once in the air. During a slash, dash once the blow lands |
@@ -275,7 +279,6 @@ Every hero plays on the same keys in a stage.
 | `Esc` or `P` | Pause and open the menu |
 | `F` | Fullscreen on or off |
 
-Co-op rooms keep the classic moveset: `J` held warps, `L` dodges, `I` casts at once, and `U` charges the ultimate.
 The Controls screen lists every key of the mode you are in.
 
 On phones and tablets a touch controller appears, in landscape or portrait, and hides again when you press a key.
@@ -314,7 +317,7 @@ Choose with `A` `D` or the arrows and learn with `J` or `Enter`, press `1` to `3
 
 Every update is written up on the [patch notes](https://warpblade.sainytk.com/patches/) page, with the reason behind each change.
 Report a bug, a balance problem or an idea through the [game feedback form](https://github.com/SainyTK/warpblade/issues/new?template=game-feedback.yml) on GitHub, and give a thumbs up to [what other players asked](https://github.com/SainyTK/warpblade/issues?q=label%3Agame-feedback).
-The studio reads new feedback every night, replies on the issue, and closes it when a patch addresses it, or explains why it will not.
+Version 1.0 is the last planned version, so new feedback may go unanswered.
 Both are linked from the start menu.
 
 ## Run it locally
