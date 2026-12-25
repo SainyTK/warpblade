@@ -1,29 +1,41 @@
-import { BOONS } from "../../constants/boons";
 import type { Card } from "../../types/build";
-import type { CharacterDef } from "../../types/character";
 import type { PickWire } from "../../types/coop";
 import type { PickAnswer } from "../../types/pick";
-import { availableCards, cardKey } from "../../utils/cards";
-import { cardView } from "../build/cardView";
+import { ascensionCards, availableCards, cardKey, classCards } from "../../utils/cards";
+import { cardView, nextPick } from "../progress";
 
-/** a card a guest answered, back from its kind and id; null when the hero cannot be dealt it now */
-function readCard(c: CharacterDef, wire: PickWire): Card | null {
-  if (wire.type === "boon") return BOONS.some((b) => b.id === wire.id) ? { type: "boon", id: wire.id } : null;
-  const key = `${wire.type}:${wire.id}`;
-  return availableCards(c, cardView()).find((card) => cardKey(card) === key) ?? null;
+const REST: Card = { type: "rest", id: "rest" };
+
+function openCards(): Card[] {
+  const view = cardView();
+  const kind = nextPick();
+  if (kind === "class") {
+    return classCards(view.hero);
+  }
+  if (kind === "ascension") {
+    return ascensionCards(view.hero, view.form);
+  }
+  return kind === "technique" ? [...availableCards(view), REST] : [];
 }
 
-/** a guest's answer to the cards, read against their hero; null when it names a card they cannot have */
-export function readAnswer(c: CharacterDef, answer: PickAnswer<PickWire>): PickAnswer<Card> | null {
-  if (answer.t !== "take" && answer.t !== "banish") return answer;
-  const card = readCard(c, answer.card);
+function readCard(wire: PickWire): Card | null {
+  const key = `${wire.type}:${wire.id}`;
+  return openCards().find((card) => cardKey(card) === key) ?? null;
+}
+
+export function readAnswer(answer: PickAnswer<PickWire>): PickAnswer<Card> | null {
+  if (answer.t !== "take" && answer.t !== "banish") {
+    return answer;
+  }
+  const card = readCard(answer.card);
   return card ? { t: answer.t, card } : null;
 }
 
-/** a card as it crosses the network */
 const writeCard = (card: Card): PickWire => ({ type: card.type, id: card.id });
 
 export function writeAnswer(answer: PickAnswer<Card>): PickAnswer<PickWire> {
-  if (answer.t !== "take" && answer.t !== "banish") return answer;
+  if (answer.t !== "take" && answer.t !== "banish") {
+    return answer;
+  }
   return { t: answer.t, card: writeCard(answer.card) };
 }

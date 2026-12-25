@@ -7,11 +7,12 @@ import type { Projection } from "../projection";
 import { fxMaterial } from "./fxMaterial";
 import { fxPool } from "./fxPool";
 import { type LiveOf, progress } from "./live";
+import { ringGrowth } from "./ringGrowth";
 
 const FRAGMENT = /* glsl */ `
 precision highp float;
 layout(location = 0) out highp vec4 outColor;
-uniform float uRadius;
+uniform float uOuter;
 uniform float uExtent;
 uniform float uSeed;
 uniform float uT;
@@ -22,26 +23,25 @@ void main() {
   vec2 p = (vLocal - 0.5) * 2.0 * uExtent;
   float r = length(p);
   float t = uT;
-  float outer = uRadius * (0.15 + 0.85 * (1.0 - pow(1.0 - t, 3.0)));
-  float th = max(1.5, uRadius * 0.22 * pow(1.0 - t, 1.3));
-  float depth = outer - r;
-  if (depth < 0.0 || depth > th) {
+  float turn = atan(p.y, p.x);
+  float taper = 0.55 + 0.45 * sin(turn + uSeed * 6.2831853);
+  float th = max(1.0, 3.0 * (1.0 - t) * taper);
+  float depth = uOuter - r;
+  if (depth < 0.0 || depth >= th) {
     discard;
   }
-  float gaps = noise21(vec2(atan(p.y, p.x) * 5.0 + uSeed * 40.0, uSeed * 7.0));
-  if (gaps < smoothstep(0.35, 1.0, t) * 0.8) {
+  float gaps = noise21(vec2(turn * 5.0 + uSeed * 40.0, uSeed * 7.0));
+  if (gaps < smoothstep(0.3, 1.0, t) * 0.85) {
     discard;
   }
-  float d = depth / th;
-  float heat = (1.0 - d) * (1.0 - 0.6 * t) + 0.4 * (1.0 - smoothstep(0.0, 0.15, t));
-  int level = heat > 0.62 ? 0 : heat > 0.42 ? 1 : heat > 0.25 ? 2 : 3;
+  int level = t < 0.2 && depth < 1.0 ? 0 : t < 0.55 ? 1 : t < 0.8 ? 2 : 3;
   outColor = rampBand(level, 1.0);
 }
 `;
 
 const MARGIN = 2;
 
-const makeMaterial = () => fxMaterial(FRAGMENT, { uRadius: { value: 0 }, uExtent: { value: 0 }, uSeed: { value: 0 } });
+const makeMaterial = () => fxMaterial(FRAGMENT, { uOuter: { value: 0 }, uExtent: { value: 0 }, uSeed: { value: 0 } });
 
 export function ringFx(scene: Scene) {
   const pool = fxPool(scene, makeMaterial);
@@ -55,10 +55,11 @@ export function ringFx(scene: Scene) {
       setRamp(u.uRamp.value, cue.ramp);
       const radius = cue.radius * VIEW.res;
       const extent = radius + MARGIN;
-      u.uRadius.value = radius;
       u.uExtent.value = extent;
       u.uSeed.value = live.seed;
-      u.uT.value = progress(live);
+      const t = progress(live);
+      u.uT.value = t;
+      u.uOuter.value = radius * ringGrowth(t);
       const cx = Math.round(view.x(cue.x));
       const cy = Math.round(view.y(cue.y));
       place(u, cx - extent, cy - extent, extent * 2, 0, 0, extent * 2);

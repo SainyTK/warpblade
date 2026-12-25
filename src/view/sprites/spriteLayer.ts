@@ -14,8 +14,7 @@ import { SPRITE_FRAGMENT } from "./spriteShader";
 export interface SpriteLook {
   alpha: number;
   tint: Color;
-  tintAmount: number;
-  add: boolean;
+  fill: number;
 }
 
 export interface SpriteLayer {
@@ -38,6 +37,7 @@ const makeMaterial = () =>
     uDissolve: { value: 0 },
     uSeed: { value: 0 },
     uAdd: { value: 0 },
+    uFill: { value: 1 },
   });
 
 type SpriteMesh = Mesh<ReturnType<typeof unitQuad>, ReturnType<typeof makeMaterial>>;
@@ -59,7 +59,9 @@ export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
     add(sprite, order, view, look) {
       const sheet = sheets.get(sprite.sheet);
       const frame =
-        sheet?.frames[sprite.frame] ?? (sprite.layer === "body" ? sheet?.frames[FALLBACK_FRAME] : undefined);
+        sheet?.frames[sprite.frame] ??
+        sheet?.frames[sprite.instead ?? ""] ??
+        (sprite.layer === "body" ? sheet?.frames[FALLBACK_FRAME] : undefined);
       if (!sheet || !frame) {
         return;
       }
@@ -70,12 +72,13 @@ export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
       u.uFrame.value.set(frame.x, frame.y, frame.w, frame.h);
       u.uAlpha.value = look ? look.alpha : (sprite.alpha ?? 1);
       setColor(u.uTint.value, look ? look.tint : (sprite.tint ?? 0));
-      u.uTintAmount.value = look ? look.tintAmount : sprite.tint === undefined ? 0 : (sprite.tintAmount ?? 1);
-      setColor(u.uRim.value, sprite.rim ?? 0);
-      u.uRimOn.value = sprite.rim === undefined || look ? 0 : 1;
+      u.uTintAmount.value = look ? 1 : sprite.tint === undefined ? 0 : (sprite.tintAmount ?? 1);
+      setColor(u.uRim.value, look ? look.tint : (sprite.rim ?? 0));
+      u.uRimOn.value = look || sprite.rim !== undefined ? 1 : 0;
+      u.uFill.value = look ? look.fill : 1;
       u.uDissolve.value = sprite.dissolve ?? 0;
       u.uSeed.value = (frame.x * 7 + frame.y * 13) % 97;
-      u.uAdd.value = (look ? look.add : sprite.add) ? 1 : 0;
+      u.uAdd.value = !look && sprite.add ? 1 : 0;
       const w = frame.w + 2;
       const h = frame.h + 2;
       placeBox(u, {
