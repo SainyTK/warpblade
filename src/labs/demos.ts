@@ -197,6 +197,38 @@ const otherDemos: Demo[] = [
     cues: (o) => [{ kind: "hush", life: 1.2, amount: 0.9 }, arc(o, 115, -55, 26, 11, { delay: 0.4 })],
   },
   {
+    group: "Strokes",
+    name: "trail",
+    period: 0.9,
+    cues: () => [],
+    stream: (o, t) => {
+      const k = Math.min(1, t / 0.6);
+      return [
+        {
+          kind: "trail",
+          id: "lab-sword",
+          ramp: o.ramp,
+          x: o.x + (-20 + k * 110) * o.face,
+          y: o.y - 30 * Math.sin(k * Math.PI),
+          width: 6,
+        },
+      ];
+    },
+  },
+  {
+    group: "Post",
+    name: "crowd",
+    period: 0.8,
+    cues: (o) => [
+      arc(o, 120, -70, 30, 13, { life: 0.22 }),
+      book(o, "burstHeavy", 56),
+      book(o, "burst", 40),
+      book(o, "cross", 40),
+      ring(o, 40, 1),
+      sparks(o, 30, 140),
+    ],
+  },
+  {
     group: "Sprites",
     name: "hero",
     period: 1,
@@ -229,7 +261,7 @@ const otherDemos: Demo[] = [
     name: "dash ghosts",
     period: 0.8,
     cues: (o) => {
-      const at = (k: number): SpriteView[] => heroSprite({ ...o, x: o.x + (k * 14 - 50) * o.face }, "run2");
+      const at = (k: number): SpriteView[] => heroSprite({ ...o, x: o.x + (k * 20 - 70) * o.face }, "run2");
       return [0, 1, 2, 3].flatMap((k) =>
         at(k).map((sprite) => ({ kind: "ghost", sprite, life: 0.25 + k * 0.05, color: 0x45bff0 }) as VfxCue),
       );

@@ -162,6 +162,20 @@ export interface HushCue {
   amount: number;
 }
 
+/** a short tapering ribbon behind something thrown or flying: send one every step with the same id and its new position */
+export interface TrailCue {
+  kind: "trail";
+  id: string;
+  x: number;
+  y: number;
+  ramp: VfxRamp;
+  /** art pixels across at the head */
+  width: number;
+  /** seconds each point stays, so the ribbon's length follows the speed */
+  life?: number;
+  layer?: ViewLayer;
+}
+
 export type VfxCue =
   | BookCue
   | ArcCue
@@ -172,4 +186,5 @@ export type VfxCue =
   | PunchCue
   | ImpactFrameCue
   | SpeedLinesCue
-  | HushCue;
+  | HushCue
+  | TrailCue;

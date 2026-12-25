@@ -1,4 +1,5 @@
 import type { VfxCue } from "../../types/stageView";
+import { thinCrowd } from "./crowd";
 import { delayOf, type Live, lifeOf } from "./live";
 
 const MOTION_KINDS: ReadonlySet<VfxCue["kind"]> = new Set(["punch", "impactFrame", "speedLines", "ghost"]);
@@ -31,11 +32,13 @@ export function liveList(reducedMotion: boolean): LiveList {
           seed: (seq * 0.6180339) % 1,
           seq,
           started: false,
+          thin: false,
         });
       }
     },
     advance(dt, start) {
       const kept: Live[] = [];
+      const begun: Live[] = [];
       for (const live of all) {
         if (live.wait > 0) {
           live.wait -= dt;
@@ -50,13 +53,17 @@ export function liveList(reducedMotion: boolean): LiveList {
         }
         if (!live.started) {
           live.started = true;
-          start(live);
+          begun.push(live);
         }
         if (live.age < live.life) {
           kept.push(live);
         }
       }
       all = kept;
+      thinCrowd(begun);
+      for (const live of begun) {
+        start(live);
+      }
     },
     clear() {
       all = [];

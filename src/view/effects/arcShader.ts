@@ -12,6 +12,7 @@ uniform float uExtent;
 uniform float uFace;
 uniform float uSeed;
 uniform float uT;
+uniform float uThin;
 in vec2 vLocal;
 ${HASH}
 ${RAMP}
@@ -75,7 +76,7 @@ void main() {
   if (depth < 1.5 && s > 0.25 && erode < 0.7) {
     heat = 1.0;
   }
-  int level = heat > 0.74 ? 0 : heat > 0.5 ? 1 : heat > 0.3 ? 2 : 3;
+  int level = max(heat > 0.74 ? 0 : heat > 0.5 ? 1 : heat > 0.3 ? 2 : 3, int(uThin));
   outColor = rampBand(level, 1.0);
 }
 `;

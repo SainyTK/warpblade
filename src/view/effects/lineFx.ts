@@ -14,6 +14,7 @@ layout(location = 0) out highp vec4 outColor;
 uniform float uLength;
 uniform float uSeed;
 uniform float uT;
+uniform float uThin;
 in vec2 vLocal;
 ${HASH}
 ${RAMP}
@@ -35,14 +36,14 @@ void main() {
   }
   float d = av / max(thick, 0.001);
   float heat = (1.0 - d) * (0.6 + 0.4 * s) * (1.0 - 0.5 * t) + 0.4 * (1.0 - smoothstep(0.0, 0.2, t));
-  int level = heat > 0.62 ? 0 : heat > 0.42 ? 1 : heat > 0.25 ? 2 : 3;
+  int level = max(heat > 0.62 ? 0 : heat > 0.42 ? 1 : heat > 0.25 ? 2 : 3, int(uThin));
   outColor = rampBand(level, 1.0);
 }
 `;
 
 const MIN_WIDTH = 2;
 
-const makeMaterial = () => fxMaterial(FRAGMENT, { uLength: { value: 0 }, uSeed: { value: 0 } });
+const makeMaterial = () => fxMaterial(FRAGMENT, { uLength: { value: 0 }, uSeed: { value: 0 }, uThin: { value: 0 } });
 
 export function lineFx(scene: Scene) {
   const pool = fxPool(scene, makeMaterial);
@@ -64,6 +65,7 @@ export function lineFx(scene: Scene) {
       setRamp(u.uRamp.value, cue.ramp);
       u.uLength.value = length;
       u.uSeed.value = live.seed;
+      u.uThin.value = live.thin ? 1 : 0;
       u.uT.value = progress(live);
       const width = Math.max(MIN_WIDTH, cue.width * VIEW.res);
       const nx = (-dy / length) * width;

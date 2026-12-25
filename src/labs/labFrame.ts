@@ -1,4 +1,5 @@
 import { FH, FW } from "../constants/stage";
+import { loadBitmap } from "../services/images";
 import baseUrl from "./frame/base.webp?url";
 import overlayUrl from "./frame/overlay.webp?url";
 
@@ -8,9 +9,7 @@ export interface LabFrame {
 }
 
 async function pixels(url: string): Promise<Uint8ClampedArray> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+  const image = await loadBitmap(url);
   const canvas = document.createElement("canvas");
   canvas.width = FW;
   canvas.height = FH;

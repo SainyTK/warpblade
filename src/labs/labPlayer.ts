@@ -52,7 +52,9 @@ export function labPlayer(view: StageView, frame: LabFrame): LabPlayer {
           cues = cues.concat(demo.cues(options()));
           fire = false;
         }
-        sprites = demo.sprites?.(options(), Math.min(1, clock / demo.period)) ?? [];
+        const t = Math.min(1, clock / demo.period);
+        sprites = demo.sprites?.(options(), t) ?? [];
+        cues = cues.concat(demo.stream?.(options(), t) ?? []);
       }
       view.draw({
         base: frame.base,

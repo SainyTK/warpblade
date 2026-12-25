@@ -12,6 +12,7 @@ export interface Demo {
   name: string;
   period: number;
   cues(o: DemoOptions): VfxCue[];
+  stream?(o: DemoOptions, t: number): VfxCue[];
   sprites?(o: DemoOptions, t: number): SpriteView[];
 }
 
