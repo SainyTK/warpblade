@@ -248,7 +248,7 @@ When the stage boss falls, after its finale card, or when the clock runs out, th
 
 ### Revives
 
-A fallen hero stands up at the crystal with full HP and 2 s of guard after 3 x 1.5^falls seconds, at most 30 (`REVIVE`): 3, 4.5, 6.8, 10.1, 15.2, 22.8, then 30.
+A fallen hero stands up at the crystal with full HP and 2 s of guard after 3 x 1.3^falls seconds, at most 14 (`REVIVE`): 3, 3.9, 5.1, 6.6, 8.6, 11.1, then 14.
 The countdown shows over the fallen hero.
 Falls count per player in co-op.
 

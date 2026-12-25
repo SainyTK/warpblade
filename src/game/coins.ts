@@ -9,6 +9,7 @@ import type { Enemy } from "../types/enemy";
 import type { Coin } from "../types/game";
 import { PK } from "../types/particle";
 import { coinDrop, coinShare } from "../utils/coins";
+import { lerp } from "../utils/math";
 import { clampStageX, stageCoinRate } from "./adventure";
 import { coop } from "./coopHooks";
 import { feat } from "./feat";
@@ -54,11 +55,15 @@ export function fall(c: Loose, dt: number, m: FallMotion = M): void {
 
 export function home(c: Flying, dx: number, dy: number, d: number, dt: number, m: HomeMotion = M): void {
   c.rest = false;
-  const along = Math.max(0, (c.vx * dx + c.vy * dy) / d);
+  const was = Math.hypot(c.vx, c.vy) || 1;
+  const along = (c.vx * dx + c.vy * dy) / d;
   const speed = Math.min(m.pullSpeed, Math.max(m.pullStart, along) + m.pullAccel * dt);
   const turn = 1 - Math.exp(-m.steer * dt);
-  c.vx += ((dx / d) * speed - c.vx) * turn;
-  c.vy += ((dy / d) * speed - c.vy) * turn;
+  const ux = lerp(c.vx / was, dx / d, turn);
+  const uy = lerp(c.vy / was, dy / d, turn);
+  const length = Math.hypot(ux, uy) || 1;
+  c.vx = (ux / length) * speed;
+  c.vy = (uy / length) * speed;
   const step = Math.min(1, d / Math.max(1, Math.hypot(c.vx, c.vy) * dt));
   c.x += c.vx * dt * step;
   c.y += c.vy * dt * step;
