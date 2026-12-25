@@ -27,7 +27,7 @@ function showPips(view: Extract<GaugeView, { kind: "pips" }>): void {
 
 function showBar(view: Extract<GaugeView, { kind: "bar" | "balance" }>): void {
   if (!track.querySelector(".fill")) {
-    track.replaceChildren(el("i", "fill"), el("i", "mark"));
+    track.replaceChildren(el("i", "fill"));
   }
   if (view.kind === "balance") {
     const lean = Math.max(-1, Math.min(1, view.max > 0 ? view.value / view.max : 0));
@@ -37,12 +37,20 @@ function showBar(view: Extract<GaugeView, { kind: "bar" | "balance" }>): void {
   }
   box.style.setProperty("--from", "0%");
   box.style.setProperty("--to", `${share(view.value, view.max) * 100}%`);
-  box.style.setProperty("--mark", view.mark === undefined ? "-10%" : `${share(view.mark, view.max) * 100}%`);
+  const marks = view.marks ?? [];
+  const shown = [...track.querySelectorAll<HTMLElement>(".mark")];
+  for (const [i, at] of marks.entries()) {
+    const mark = shown[i] ?? track.appendChild(el("i", "mark"));
+    mark.style.left = `${share(at, view.max) * 100}%`;
+  }
+  for (const extra of shown.slice(marks.length)) {
+    extra.remove();
+  }
 }
 
 export function updateGauge(): void {
   const view = kit().gauge();
-  const hot = view.kind === "pips" ? view.hot : view.kind === "bar" ? view.mark : 0;
+  const hot = view.kind === "pips" ? view.hot : view.kind === "bar" ? view.marks?.join() : 0;
   if (!changed(view.kind, view.label, Math.round(view.value * 20), view.max, view.lit, hot)) {
     return;
   }

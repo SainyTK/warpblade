@@ -179,12 +179,17 @@
   position: absolute;
   top: calc(var(--p) * -2);
   bottom: calc(var(--p) * -2);
-  left: var(--mark, -10%);
   width: var(--p);
   background: #fff;
 }
-.gauge[data-kind="balance"] .gauge-track .mark {
+.gauge[data-kind="balance"] .gauge-track::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--p) * -2);
+  bottom: calc(var(--p) * -2);
   left: calc(50% - var(--p) / 2);
+  width: var(--p);
+  background: #fff;
 }
 .gauge.lit .gauge-track {
   box-shadow: 0 0 calc(var(--p) * 4) var(--c);
