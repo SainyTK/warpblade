@@ -57,7 +57,10 @@ export interface RunScene {
   share: number;
 }
 
-export type RunResult = { outcome: RunOutcome; coins: number } & (
-  | { stage: StageResult; report: RunReport; scene?: RunScene; wave?: never }
-  | { stage?: never; report?: RunReport; scene?: never; wave: number }
-);
+export interface RunResult {
+  outcome: RunOutcome;
+  coins: number;
+  stage: StageResult;
+  report: RunReport;
+  scene?: RunScene;
+}

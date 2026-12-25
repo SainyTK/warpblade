@@ -45,7 +45,7 @@ function formEntry(c: CharacterDef, f: FormDef): CodexEntry {
 
 function techniqueEntry(c: CharacterDef, t: TechniqueDef): CodexEntry {
   const accent = formOf(c, t.form ?? BASE_FORM).look.accent;
-  const icon = techniqueBadge(t, 2, accent);
+  const icon = techniqueBadge(c.id, t, 2, accent);
   const owner = t.form ? `${formOf(c, t.form).name}. ` : "";
   if (hasSeen(techniqueSeenId(t.id))) {
     return { state: "found", icon, name: t.name, text: `${owner}${t.target}: ${t.ranks.join(" ")}` };
@@ -56,7 +56,7 @@ function techniqueEntry(c: CharacterDef, t: TechniqueDef): CodexEntry {
 
 function ascensionEntry(c: CharacterDef, a: AscensionDef): CodexEntry {
   const owner = formOf(c, a.form);
-  const icon = ascensionIcon(owner.look.accent);
+  const icon = ascensionIcon(c.id, a.id, owner.look.accent);
   if (hasSeen(ascensionSeenId(a.id))) {
     return { state: "found", icon, name: a.name, text: `${owner.name}. ${a.text}` };
   }

@@ -2,9 +2,8 @@ import { REPO_URL } from "../../constants/feedback";
 import { FACE_PIXELS } from "../../constants/portrait";
 import { GAME_VERSION, SITE_PAGES } from "../../constants/sitePages";
 import { STAGE_ORDER } from "../../constants/stageGraph";
-import { STAGE_WAVES } from "../../constants/waves";
-import { isAdventure, stageStatus } from "../../game/adventure";
-import { character, game, progress } from "../../game/state";
+import { stageStatus } from "../../game/adventure";
+import { character, progress } from "../../game/state";
 import { inRoom, roomView } from "../../store/coop";
 import { startForm } from "../../store/mastery";
 import { stagesCleared } from "../../store/stageRecords";
@@ -94,7 +93,7 @@ function pauseScreen(): MenuView {
     content.append(list, heldList());
     return {
       title: `Room ${roomView().code}`,
-      subtitle: `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
+      subtitle: `${stageStatus()}, level ${progress.level}`,
       content,
     };
   }
@@ -108,9 +107,7 @@ function pauseScreen(): MenuView {
   content.append(list, heldList());
   return {
     title: "Paused",
-    subtitle: isAdventure()
-      ? `${stageStatus()}, level ${progress.level}`
-      : `Wave ${game.wave} of ${STAGE_WAVES}, level ${progress.level}`,
+    subtitle: `${stageStatus()}, level ${progress.level}`,
     content,
   };
 }

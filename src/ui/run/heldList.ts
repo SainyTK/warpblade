@@ -13,7 +13,11 @@ function techniqueRows(): HTMLElement[] {
       return [];
     }
     const row = el("li", "held-entry");
-    row.append(techniqueBadge(t, rank, accent), el("span", "held-name", t.name), el("span", "held-mark", t.target));
+    row.append(
+      techniqueBadge(character.id, t, rank, accent),
+      el("span", "held-name", t.name),
+      el("span", "held-mark", t.target),
+    );
     return [row];
   });
 }
@@ -25,7 +29,11 @@ function ascensionRow(): HTMLElement[] {
   }
   const row = el("li", "held-entry");
   row.dataset.gold = "";
-  row.append(ascensionIcon(form().look.accent), el("span", "held-name", a.name), el("span", "held-mark", "Ascension"));
+  row.append(
+    ascensionIcon(character.id, a.id, form().look.accent),
+    el("span", "held-name", a.name),
+    el("span", "held-mark", "Ascension"),
+  );
   return [row];
 }
 

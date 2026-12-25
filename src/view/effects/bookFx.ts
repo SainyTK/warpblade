@@ -23,7 +23,19 @@ in vec2 vLocal;
 ${RAMP}
 void main() {
   vec2 at = (uFrame.xy + clamp(vLocal, 0.0, 1.0) * uFrame.zw) / uAtlasSize;
-  float lum = texture(uAtlas, at).r - uErode;
+  vec2 dx = dFdx(at);
+  vec2 dy = dFdy(at);
+  float shrink = max(length(dx * uAtlasSize), length(dy * uAtlasSize));
+  float lum = texture(uAtlas, at).r;
+  if (shrink > 1.25) {
+    float lod = max(0.0, log2(shrink) - 1.5);
+    vec2 a = (dx + dy) * 0.3;
+    vec2 b = (dx - dy) * 0.3;
+    float most = max(max(textureLod(uAtlas, at + a, lod).r, textureLod(uAtlas, at - a, lod).r),
+      max(textureLod(uAtlas, at + b, lod).r, textureLod(uAtlas, at - b, lod).r));
+    lum = max(lum, most);
+  }
+  lum -= uErode;
   if (lum < uSteps.x) {
     discard;
   }
