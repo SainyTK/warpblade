@@ -29,7 +29,7 @@ Layers move by whole image pixels, so nothing shimmers.
 `buildWorld` in `src/scene/world/build.ts` paints the depths one after another, each over the ones behind it, and cuts each strip out as the pixels that changed.
 So behind every tower the ridge and the sky are really painted, and no layer has holes.
 It yields between steps, and `src/scene/scenery.ts` runs one step every few simulation steps, so a change of look never stops the game.
-A strip keeps the runs of its opaque pixels for each row, and `src/scene/world/compose.ts` copies only those, with no allocation per frame.
+A strip keeps the runs of its opaque pixels for each row, and `src/scene/world/compose.ts` copies only those, long runs as whole rows.
 
 `src/scene/background.ts` paints the shared scene part by part in art pixels and notes each pixel's layer (`LAYER` in `src/scene/plate.ts`): sky, celestial, ridge, tower, ground, slab, prop.
 `developPlate` turns that picture into the full detail plate: Scale2x half steps on slopes and curves, sky bands dithered on the image grid, haze on the ridge and towers toward the horizon color, and weathering on stone.
@@ -93,7 +93,7 @@ So adding, removing or repainting an effect never changes a fight, and the scree
 The simulation steps at 120 Hz and costs little; drawing is the cost.
 Measure with a 60 Hz equivalent loop (two steps and one `renderScene` a frame) in a busy fight.
 On an M-series Mac the busiest abyss fight (20 foes) takes about 2.5 ms a frame; a phone is four to five times slower, so a frame there has to stay under about 12 ms.
-The layers, their fog and their light shafts take about 0.3 to 0.7 ms of that.
+With 18 foes on screen every stage takes 3.3 to 4.4 ms on a Mac that is busy with other work, and the layers, their fog and their light shafts are 0.3 to 0.7 ms of that.
 
 - Per frame cost scales with the image pixels touched. A full-screen `shade` or a glow of radius 100 each frame is expensive; a dozen small glows are cheap.
 - Light is per art pixel and costs a quarter of the same area in color.
