@@ -73,6 +73,4 @@ export function braceMeets(blow: FoeBlow): BlowAnswer {
   return tech("ca_si_brace") > 0 ? { kind: "stop" } : { kind: "soak", share: SOAK };
 }
 
-export const chargeLevel = (): number => bracing()?.n ?? 0;
-
 export const bracedPace = (): number => (ascended("ca_juggernaut") ? 0.4 : 0);
