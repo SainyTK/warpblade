@@ -1,39 +1,52 @@
+import type { Tell } from "../types/duel";
 import type { Effect } from "../types/effect";
 import type { Enemy } from "../types/enemy";
 import { game } from "./state";
 
 const foeOwned = new WeakMap<Effect, Enemy | null>();
+const foeTells = new WeakMap<Effect, Tell>();
 let acting: Enemy | null = null;
+let actingColor: Tell | null = null;
 let ownerless = false;
 let body: Enemy | null = null;
 
-function scoped<T>(act: () => T, foe: Enemy | null, unowned: boolean): T {
+function scoped<T>(act: () => T, foe: Enemy | null, unowned: boolean, color: Tell | null): T {
   const outer = acting;
   const outerUnowned = ownerless;
+  const outerColor = actingColor;
   acting = foe;
   ownerless = unowned;
+  actingColor = color;
   try {
     return act();
   } finally {
     acting = outer;
     ownerless = outerUnowned;
+    actingColor = outerColor;
   }
 }
 
-export function asFoe<T>(act: () => T, foe: Enemy | null): T {
+export function asFoe<T>(act: () => T, foe: Enemy | null, color: Tell | null = foe?.duel.tell ?? null): T {
   const from = game.fx.length;
   try {
-    return scoped(act, foe, false);
+    return scoped(act, foe, false, color);
   } finally {
-    for (let i = from; i < game.fx.length; i++) foeOwned.set(game.fx[i], foe);
+    for (let i = from; i < game.fx.length; i++) {
+      foeOwned.set(game.fx[i], foe);
+      foeTells.set(game.fx[i], color ?? "gold");
+    }
   }
 }
 
-export const asNoFoe = <T>(act: () => T): T => scoped(act, null, true);
+export const asNoFoe = <T>(act: () => T): T => scoped(act, null, true, null);
 
 export const isFoeFx = (effect: Effect): boolean => foeOwned.has(effect);
 
 export const fxOwner = (effect: Effect): Enemy | null => foeOwned.get(effect) ?? null;
+
+export const fxTell = (effect: Effect): Tell => foeTells.get(effect) ?? "gold";
+
+export const actingTell = (): Tell | null => actingColor;
 
 export const actingFoe = (): Enemy | null => acting;
 

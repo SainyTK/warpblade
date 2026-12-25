@@ -5,7 +5,7 @@ import { drawBossArenaBack, drawBossArenaFront } from "../game/bossFight";
 import { drawChests } from "../game/chests";
 import { coop, eachHero } from "../game/coopHooks";
 import { enemyBox } from "../game/enemies/enemy";
-import { isFoeFx } from "../game/foeFx";
+import { fxTell, isFoeFx } from "../game/foeFx";
 import { fxRng, game, lights, particles } from "../game/state";
 import { boxHit } from "../game/world";
 import { settings } from "../store/settings";
@@ -18,7 +18,7 @@ import { drawCallouts } from "./drawCallouts";
 import { drawCoins } from "./drawCoins";
 import { crystalBodyBox, drawCrystalThroughFoes, drawCrystalWard, drawSurgePrompt } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
-import { drawExecutePrompt } from "./drawDuel";
+import { drawExecutePrompt, drawRedShots } from "./drawDuel";
 import { drawNumbers } from "./drawNumbers";
 import { drawShadows } from "./drawShadows";
 import { drawShards } from "./drawShards";
@@ -59,6 +59,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8
   const room = coop();
   const foeFx = game.fx.filter(isFoeFx);
   const heroFx = foeFx.length ? game.fx.filter((f) => !isFoeFx(f)) : game.fx;
+  const goldFx = foeFx.filter((f) => fxTell(f) === "gold");
+  const redFx = foeFx.filter((f) => fxTell(f) === "red");
   const drawFx = (list: readonly Effect[], back: boolean) => {
     for (const f of list) {
       room?.owner(f);
@@ -68,7 +70,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8
   };
   drawFx(heroFx, true);
   particles.draw("back");
-  if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, true));
+  if (goldFx.length) drawFoeLayer(() => drawFx(goldFx, true));
+  if (redFx.length) drawFoeLayer(() => drawRedShots(() => drawFx(redFx, true)));
   drawChests();
   drawShadows();
   drawEnemies();
@@ -94,7 +97,8 @@ export function renderScene(out: Uint8ClampedArray, stageX: number, base?: Uint8
   setCameraX(cameraX);
   if (!arena) drawBossArenaFront();
   drawNumbers();
-  if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
+  if (goldFx.length) drawFoeLayer(() => drawFx(goldFx, false));
+  if (redFx.length) drawFoeLayer(() => drawRedShots(() => drawFx(redFx, false)));
   drawCallouts();
   drawExecutePrompt();
   if (crystal) drawSurgePrompt(crystal, game.t);

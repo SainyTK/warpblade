@@ -10,7 +10,7 @@ import { foeBlowing } from "./blower";
 import { coop, heroSlot } from "./coopHooks";
 import { strikeDecoy } from "./decoys";
 import { kindOf } from "./enemies/kinds";
-import { actingBody } from "./foeFx";
+import { actingBody, actingTell } from "./foeFx";
 import { noteHurt } from "./heavyShake";
 import { loseHitCount } from "./hitCount";
 import { character, game, hero, progress } from "./state";
@@ -26,7 +26,7 @@ const brushes = (foe: Enemy | null): boolean =>
 
 function readBlow(damage: number, fromX: number, foe: Enemy | null): FoeBlow {
   const shot = foe === null || foe !== actingBody();
-  return { damage, fromX, foe, shot, red: !shot && foe?.duel.tell === "red" };
+  return { damage, fromX, foe, shot, red: (actingTell() ?? foe?.duel.tell) === "red" };
 }
 
 function fall(): void {
