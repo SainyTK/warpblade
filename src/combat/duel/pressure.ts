@@ -1,6 +1,8 @@
 import { PRESSURE, STEEL } from "../../constants/duel";
+import { stageAreaShare } from "../../game/adventure";
 import { enemyCenter } from "../../game/enemies/enemy";
 import { giveTurn } from "../../game/enemies/formation";
+import { game, hero } from "../../game/state";
 import { sfx } from "../../services/audio";
 import type { Enemy } from "../../types/enemy";
 import { RAMPS, vfx } from "../../vfx";
@@ -19,7 +21,15 @@ export function steelFoe(e: Enemy): void {
   sfx.block();
 }
 
-/** one more quick blow in a row; at its limit the foe steels itself */
+const sideOf = (e: Enemy): number => Math.sign(e.x - hero.x) || 1;
+
+function roomToSteel(e: Enemy): boolean {
+  const side = sideOf(e);
+  const most = stageAreaShare() < STEEL.lonelyUntil ? 1 : STEEL.mostASide;
+  const others = game.enemies.filter((o) => o !== e && o.hp > 0 && steeled(o) && sideOf(o) === side).length;
+  return others < most;
+}
+
 export function pressFoe(e: Enemy): void {
   const role = roleOf(e);
   if (!answersBack(role) || isBroken(e) || steeled(e) || e.air) {
@@ -27,7 +37,7 @@ export function pressFoe(e: Enemy): void {
   }
   e.duel.pressure++;
   e.duel.calm = 0;
-  if (e.duel.pressure >= pressureLimit(role)) {
+  if (e.duel.pressure >= pressureLimit(role) && roomToSteel(e)) {
     steelFoe(e);
   }
 }

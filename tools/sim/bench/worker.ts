@@ -7,6 +7,8 @@ const jobs = JSON.parse(process.argv[2] ?? "[]") as Job[];
 const { game, server } = await loadGame("?stage=prologue");
 for (const job of jobs) {
   const { every, moves, counts, ...line } = play(game, { ...job, bot: BOTS[job.bot] });
-  process.stdout.write(`${JSON.stringify({ ...line, executions: moves.execute ?? 0 })}\n`);
+  const answered = counts.crush + counts.parry + counts.perfect;
+  const asks = { asked: counts.asked, askedEarly: counts.askedEarly, answered, hurt: counts.hurt };
+  process.stdout.write(`${JSON.stringify({ ...line, ...asks, executions: moves.execute ?? 0 })}\n`);
 }
 await server.close();

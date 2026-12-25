@@ -5,6 +5,9 @@ import { seedCrypto } from "./shims.ts";
 const THINK_EVERY = 13;
 const TAP_STEPS = 5;
 const STEPS_PER_SECOND = 120;
+const ASK_REACH = 80;
+const EARLY = 120;
+const CROWDED = 3;
 
 export interface PlayOptions {
   hero: string;
@@ -126,7 +129,8 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   const { pad, age } = makePad(game);
-  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0 };
+  const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0 };
+  const attacksSeen = new WeakMap<object, number>();
   const moves: Record<string, number> = {};
   const every: PlayReport["every"] = [];
   const words = new WeakSet<object>();
@@ -147,6 +151,19 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     step.stepGame();
     age();
     steps++;
+    const telling = state.game.enemies.filter(
+      (foe: { x: number; duel: { tell: string | null } }) => foe.duel.tell && Math.abs(foe.x - state.hero.x) < ASK_REACH,
+    ).length;
+    counts.crowded += telling >= CROWDED ? 1 / STEPS_PER_SECOND : 0;
+    for (const foe of state.game.enemies) {
+      const before = attacksSeen.get(foe) ?? foe.duel.attacks;
+      attacksSeen.set(foe, foe.duel.attacks);
+      const near = Math.abs(foe.x - state.hero.x) < ASK_REACH && state.hero.state !== "dead";
+      if (foe.duel.attacks > before && foe.duel.tell && near) {
+        counts.asked++;
+        counts.askedEarly += adventure.stageSeconds() < EARLY ? 1 : 0;
+      }
+    }
     for (const n of state.game.numbers) {
       if (!words.has(n) && n.tag in counts && !n.value) {
         words.add(n);

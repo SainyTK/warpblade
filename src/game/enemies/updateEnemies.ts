@@ -1,5 +1,4 @@
 import { tickDuel, tickTell } from "../../combat";
-import { FLINCH } from "../../constants/combat";
 import { FORMATION } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
@@ -17,10 +16,9 @@ import { updateStagger } from "./stagger";
 import { updateStatus } from "./status";
 
 function attackPace(e: Enemy): number {
-  if (e.armored || e.duel.steel > 0) return 1;
   const [cx, cy] = enemyCenter(e);
-  const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FLINCH.lift;
-  return near ? FLINCH.cooldownPace : 0;
+  const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FORMATION.lift;
+  return near || e.duel.steel > 0 || e.rank !== "minion" ? 1 : 0;
 }
 
 /** a tripped or landed foe lies still and slides to a stop */

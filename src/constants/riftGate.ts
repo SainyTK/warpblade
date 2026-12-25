@@ -5,7 +5,7 @@ export const RIFT_GATE = {
   floorClear: 26,
   height: 53,
   barWidth: 26,
-  hits: 45,
+  hits: 16,
   xpShare: 0.012,
   mendShare: 0.08,
   charge: 0.08,

@@ -16,6 +16,7 @@ import {
   WAVE_JITTER,
 } from "../../constants/defense";
 import { FOE_ROOM } from "../../constants/formation";
+import { SWARM_TOUGHNESS } from "../../constants/stageArc";
 import { RIFT_GATE } from "../../constants/riftGate";
 import { sfx } from "../../services/audio";
 import type { DefenseSide } from "../../types/defense";
@@ -194,7 +195,14 @@ function eliteNext(run: Defense, side: DefenseSide): boolean {
   return sideElite || total % run.mods.eliteEvery === 0;
 }
 
-function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: number, rungsBack?: number): void {
+function sendPack(
+  run: Defense,
+  side: DefenseSide,
+  soloSize: number,
+  xpTotal: number,
+  rungsBack?: number,
+  toughness = 1,
+): void {
   const style = SIDE_STYLE[side];
   const level = levelAtSecond(run.elapsed);
   const back = rungsBack ?? style.rungsBack;
@@ -203,7 +211,7 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: nu
   const elites = foes.map(() => eliteNext(run, side));
   const xp = xpBudget(
     xpTotal,
-    foes.map((type, i) => foeStrength(stageFoeHp(type, level, elites[i], run.mods), level, run.mods)),
+    foes.map((type, i) => foeStrength(stageFoeHp(type, level, elites[i], run.mods, toughness), level, run.mods)),
   );
   const gate = standingGate(run, side);
   const x = gate?.x ?? spawnX(run, side);
@@ -214,7 +222,7 @@ function sendPack(run: Defense, side: DefenseSide, soloSize: number, xpTotal: nu
     const at = x + run.random.range(-spread, spread);
     const delay = i * PACK_STAGGER;
     const arrive = (): void => {
-      claimFoe(stageFoe(type, at, y, level, xp[i], elites[i]));
+      claimFoe(stageFoe(type, at, y, level, xp[i], elites[i], toughness));
     };
     run.foesSpawned++;
     game.fx.push(
@@ -254,7 +262,7 @@ function pourSwarm(run: Defense, swarm: Swarm, dt: number): void {
   const size = packSizeFor(run, side);
   const xp = (swarm.xpLeft * size) / cap;
   swarm.xpLeft -= xp;
-  sendPack(run, side, size, xp, SWARM.rungsBack);
+  sendPack(run, side, size, xp, SWARM.rungsBack, SWARM_TOUGHNESS);
 }
 
 function sendTimedPack(run: Defense, side: DefenseSide): void {

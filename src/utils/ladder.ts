@@ -1,4 +1,4 @@
-import { LADDER_PICK } from "../constants/stageArc";
+import { FODDER_PICK, LADDER_PICK } from "../constants/stageArc";
 import type { LadderFoe } from "../types/campaign";
 import type { EnemyType } from "../types/enemy";
 
@@ -12,8 +12,9 @@ export function ladderChoices(
 ): { foe: EnemyType; weight: number }[] {
   const open = ladder.filter((entry) => entry.level <= level);
   const rungs = [...new Set(open.map((entry) => entry.level))].sort((a, b) => b - a);
+  const first = rungs.at(-1);
   const recent = open.flatMap((entry) => {
-    const weight = LADDER_PICK[rungs.indexOf(entry.level)] ?? 0;
+    const weight = LADDER_PICK[rungs.indexOf(entry.level)] ?? (entry.level === first ? FODDER_PICK : 0);
     return weight > 0 && fits(entry.foe) ? [{ foe: entry.foe, weight }] : [];
   });
   if (recent.length) return recent;

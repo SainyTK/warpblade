@@ -1,6 +1,6 @@
 import { FIELD } from "../constants/defense";
 import { GROUND } from "../constants/stage";
-import { LADDER_RUNGS } from "../constants/stageArc";
+import { LADDER_LEVELS } from "../constants/stageArc";
 import type { Approach, LadderFoe, Pack, Patrol } from "../types/campaign";
 import type { EnemyType } from "../types/enemy";
 import type { Platform, Point } from "../types/world";
@@ -21,4 +21,4 @@ export const cropOf = (approach: Approach): number => Math.max(0, Math.round(app
 export type RungStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export const rung = (step: RungStep, ...foes: EnemyType[]): LadderFoe[] =>
-  foes.map((foe) => ({ foe, ...LADDER_RUNGS[step - 1] }));
+  foes.map((foe) => ({ foe, level: LADDER_LEVELS[step - 1] }));

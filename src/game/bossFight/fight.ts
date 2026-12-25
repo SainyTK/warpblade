@@ -118,7 +118,6 @@ export function bossArrived(boss: Enemy, name: string, usualHp: number): void {
   boss.hp = hp;
   boss.power *= fight.profile.power * BIG_FOE_POWER;
   boss.title = name;
-  boss.armored = true;
   Object.assign(fight, { boss, moment: "entrance", t: 0, last: boss.state, at: enemyCenter(boss) });
   showCard(fight, { label: "", name, sub: fight.profile.epithet, tone: "boss" }, BOSS_ENTRANCE.card);
 }

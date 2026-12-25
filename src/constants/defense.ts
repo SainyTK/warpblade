@@ -143,6 +143,7 @@ export const CRYSTAL = {
   secondsBetweenHitsByOneFoe: 1,
   strikeShare: 0.28,
   strikeMost: 7.5,
+  alone: { farFrom: 200, strikeShare: 0.6, strikeMost: 14, blowsPerSecond: 6 },
   siegeReach: 60,
   shotReach: 90,
   blowsPerSecond: 3,

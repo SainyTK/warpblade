@@ -3,8 +3,14 @@ import type { BlowKind } from "../types/moves";
 /** quick blows in a row a foe takes before it steels itself, by role, and how long without one clears the count */
 export const PRESSURE = { fighter: 3, guard: 4, brute: 3, elite: 4, big: 6, calm: 1.5 } as const;
 
-/** steeled: how long, the share quick blows deal, and the pause before it strikes back */
-export const STEEL = { seconds: 2.4, quickTaken: 0.35, bigQuickTaken: 0.6, answerIn: 0.12 } as const;
+export const STEEL = {
+  seconds: 2.4,
+  quickTaken: 0.35,
+  bigQuickTaken: 0.6,
+  answerIn: 0.12,
+  lonelyUntil: 0.2,
+  mostASide: 2,
+} as const;
 
 /** break bars by role, and how they mend */
 export const BREAK_BAR = {

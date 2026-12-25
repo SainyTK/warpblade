@@ -20,6 +20,10 @@ export interface Result {
   falls: number;
   crystal: number;
   executions: number;
+  asked: number;
+  askedEarly: number;
+  answered: number;
+  hurt: number;
 }
 
 const RUN_SECONDS = 600;

@@ -1,6 +1,10 @@
 import type { Result } from "./jobs.ts";
 
 const EARLY_LOSS = 150;
+const EARLY = 120;
+
+const sum = (results: readonly Result[], key: "asked" | "answered" | "hurt"): number =>
+  results.reduce((total, r) => total + r[key], 0);
 
 const mean = (values: number[]): number => values.reduce((a, b) => a + b, 0) / Math.max(1, values.length);
 
@@ -27,6 +31,10 @@ function row(results: readonly Result[]): string[] {
     mean(results.map((r) => r.kills)).toFixed(0),
     mean(results.map((r) => r.executions)).toFixed(0),
     mean(results.map((r) => r.crystal)).toFixed(2),
+    mean(results.map((r) => (60 * r.askedEarly) / Math.min(EARLY, Math.max(1, r.stageSeconds)))).toFixed(0),
+    mean(results.map((r) => (60 * (r.asked - r.askedEarly)) / Math.max(1, r.stageSeconds - EARLY))).toFixed(0),
+    share(sum(results, "answered"), sum(results, "asked")),
+    share(sum(results, "hurt"), sum(results, "asked")),
   ];
 }
 
@@ -45,6 +53,10 @@ const HEAD = [
   "kills",
   "exec",
   "crystal",
+  "asks<2:00",
+  "asks>2:00",
+  "answered",
+  "hurt",
 ];
 
 /** one line for each bot, form and stage, in the order they were asked for */
