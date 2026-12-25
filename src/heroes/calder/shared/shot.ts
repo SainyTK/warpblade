@@ -102,8 +102,7 @@ export function muzzleAt(x: number, y: number, dx: number, dy: number, size = MU
 export function fireShot(s: ShotSpec): ShotResult {
   const struck = foesOn(s);
   const reached = s.pierce ? struck : struck.slice(0, 1);
-  const far = s.pierce ? s.reach : (reached[0]?.at ?? s.reach);
-  const caught = shootableOn(s, far);
+  const caught = shootableOn(s, s.reach);
   const hit = caught ? [] : reached;
   const end = caught ? Math.hypot(caught.x - s.x, caught.y - s.y) : s.pierce || !hit[0] ? s.reach : hit[0].at + 6;
   const endX = s.x + s.dx * end;
