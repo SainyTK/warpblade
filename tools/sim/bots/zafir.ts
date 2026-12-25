@@ -7,14 +7,20 @@ const CROWD = 3;
 const REACTION = 0.17;
 const RED_LEAD = 0.3;
 const ENERGY = 40;
-const WHIRL_FROM = Number(process.env.WF ?? 60);
-const FLING_FROM = Number(process.env.FF ?? 55);
+const WHIRL_FROM = 60;
+const FLING_FROM = 55;
 const LET_GO_AT = 24;
 const FLING_THINKS = 3;
 const SWARM = 90;
 const TRAVEL = 70;
+const SIEGE_REACH = 70;
 const SWEEP = 80;
 const SWEEP_REACH = 60;
+const STORM_BESIDE = 30;
+const HERD_FROM = 40;
+const GUST_REACH = 70;
+const ECHO_REACH = 40;
+const ECHOES_READY = 3;
 
 interface Plan {
   before: number;
@@ -95,7 +101,7 @@ function spend(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
   if (!game.state.hero.ground) {
     return false;
   }
-  if (momentum(game) >= WHIRL_FROM && crowd >= Number(process.env.WC ?? 3)) {
+  if (momentum(game) >= WHIRL_FROM && crowd >= CROWD) {
     hold(pad, "whirl");
     return true;
   }
@@ -117,7 +123,10 @@ function press(game: Game, pad: Pad, near: Seen, crowd: number): void {
     pad.tap("burst");
     return;
   }
-  if (hero.energy >= ENERGY && (crowd >= CROWD || big(near)) && standing(game, "zafir-moon") === 0) {
+  if (classPlay(game, pad, near, crowd)) {
+    return;
+  }
+  if (hero.form === "base" && hero.energy >= ENERGY && (crowd >= CROWD || big(near)) && standing(game, "zafir-moon") === 0) {
     pad.tap("skill");
     return;
   }
@@ -125,6 +134,71 @@ function press(game: Game, pad: Pad, near: Seen, crowd: number): void {
     return;
   }
   sweep(game, pad, near);
+}
+
+// biome-ignore lint/suspicious/noExplicitAny: storms and mirages are the kit's own objects
+const live = (game: Game, tag: string): any[] => game.combat.objectsTagged(tag).filter((o: any) => !o.gone);
+
+function herd(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
+  const { hero } = game.state;
+  const storms = live(game, "zafir-storm");
+  const small = storms.filter((st) => !st.great);
+  const beside = small.find((st) => Math.abs(st.x - hero.x) < STORM_BESIDE);
+  if (beside && small.length < 2 && momentum(game) >= HERD_FROM && hero.ground) {
+    hold(pad, "fling");
+    return true;
+  }
+  if (small.length >= 2) {
+    const [a, b] = [...small].sort((p, q) => Math.abs(p.x - hero.x) - Math.abs(q.x - hero.x));
+    const way = Math.sign(b.x - a.x) || 1;
+    const behindA = (hero.x - a.x) * way;
+    if (behindA < 0 && behindA > -GUST_REACH) {
+      pad.walk(way);
+      pad.tap("heavy");
+      return true;
+    }
+    if (hero.energy >= ENERGY && (b.x - hero.x) * way > 0 && (a.x - hero.x) * way > 0) {
+      pad.walk(way);
+      pad.tap("skill");
+      return true;
+    }
+  }
+  if (hero.energy >= ENERGY && storms.length > 0 && crowd >= CROWD) {
+    pad.walk(toward(near, hero.face));
+    pad.tap("skill");
+    return true;
+  }
+  return false;
+}
+
+function gather(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
+  const { hero } = game.state;
+  const echoes = live(game, "zafir-mirage");
+  const busy = echoes.filter((m) => game.state.game.enemies.some((e: { x: number; hp: number }) => e.hp > 0 && Math.abs(e.x - m.x) < ECHO_REACH));
+  if (hero.energy >= ENERGY && crowd >= CROWD && echoes.length < 2) {
+    pad.tap("skill");
+    return true;
+  }
+  if (busy.length >= ECHOES_READY) {
+    if (momentum(game) >= WHIRL_FROM && hero.ground) {
+      hold(pad, "whirl");
+    } else {
+      pad.tap("heavy");
+    }
+    return true;
+  }
+  return false;
+}
+
+function classPlay(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
+  const form = game.state.hero.form;
+  if (form === "sandcaller") {
+    return herd(game, pad, near, crowd);
+  }
+  if (form === "mirage") {
+    return gather(game, pad, near, crowd);
+  }
+  return false;
 }
 
 function sweep(game: Game, pad: Pad, near: Seen): void {
@@ -138,8 +212,20 @@ function sweep(game: Game, pad: Pad, near: Seen): void {
   pad.tap("light");
 }
 
+function besieger(game: Game, seen: readonly Seen[]): Seen | undefined {
+  const crystal = game.adventure.crystalView?.();
+  if (!crystal || Math.abs(game.state.hero.x - crystal.x) < SIEGE_REACH) {
+    return undefined;
+  }
+  const pressing = seen.filter((s) => Math.abs(s.foe.x - crystal.x) < SIEGE_REACH);
+  return pressing.reduce<Seen | undefined>((best, s) => (!best || s.gap < best.gap ? s : best), undefined);
+}
+
 export const zafir: Bot = {
   name: "zafir",
+  start() {
+    Object.assign(plan, { before: 0, holding: "none", thinks: 0 });
+  },
   think(game, pad, seen) {
     const { hero } = game.state;
     const near = seen[0];
@@ -158,7 +244,7 @@ export const zafir: Bot = {
       return;
     }
     const broken = seen.find((s) => s.foe.duel.broken > 0 && s.gap < 90);
-    const target = broken ?? near;
+    const target = broken ?? besieger(game, seen) ?? near;
     if (target.gap > CLOSE) {
       pad.walk(toward(target, hero.face));
       if (target.gap > TRAVEL && plan.before++ % 3 === 0 && standing(game, "zafir-mirage") === 0) {

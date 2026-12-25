@@ -5,7 +5,7 @@ import type { Enemy } from "../../../types/enemy";
 import type { MoveRun } from "../../../types/moves";
 import { giveMomentum, MOMENTUM } from "./momentum";
 
-const VAULT = { look: 84, beyond: 20, hop: 34, flight: 0.4, from: 0.05, height: 50 } as const;
+const VAULT = { look: 84, beyond: 12, hop: 34, airtime: 0.53, from: 0.05, height: 50 } as const;
 
 export interface VaultFrom {
   x: number;
@@ -42,8 +42,8 @@ export function startVault(): VaultFrom | null {
 }
 
 export function carryVault(run: MoveRun | null): void {
-  if (run?.id !== "vault" || run.t < VAULT.from || run.t > VAULT.from + VAULT.flight) {
+  if (run?.id !== "vault" || run.t < VAULT.from) {
     return;
   }
-  hero.vx = (hero.face * run.n) / VAULT.flight;
+  hero.vx = hero.ground ? 0 : (hero.face * run.n) / VAULT.airtime;
 }

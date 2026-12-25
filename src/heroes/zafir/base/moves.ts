@@ -23,7 +23,7 @@ export const DERVISH_SPINS: Readonly<Record<string, MoveDef>> = {
       { at: 0.045, frame: "spin1b", squash: [1.14, 0.92] },
     ],
     motion: [{ at: 0, until: 0.14, vx: SPIN_CARRY, settle: true }],
-    hits: [{ at: 0.06, until: 0.11, box: [-30, -34, 32, 2], power: 0.65, push: 30, around: true }],
+    hits: [{ at: 0.06, until: 0.11, box: [-30, -34, 32, 2], power: 0.78, push: 30, around: true }],
     cues: [spinRing(0.04, 30, 12, 0.42)],
   },
   spin2: {
@@ -37,7 +37,7 @@ export const DERVISH_SPINS: Readonly<Record<string, MoveDef>> = {
       { at: 0.045, frame: "spin2b", squash: [0.9, 1.12] },
     ],
     motion: [{ at: 0, until: 0.14, vx: SPIN_CARRY, settle: true }],
-    hits: [{ at: 0.06, until: 0.11, box: [-28, -46, 30, 2], power: 0.65, push: 30, around: true }],
+    hits: [{ at: 0.06, until: 0.11, box: [-28, -46, 30, 2], power: 0.78, push: 30, around: true }],
     cues: [spinRing(0.04, 32, 12, 0.62)],
   },
   turn: {
@@ -51,7 +51,7 @@ export const DERVISH_SPINS: Readonly<Record<string, MoveDef>> = {
       { at: 0.05, frame: "turnB", squash: [1.18, 0.88] },
     ],
     motion: [{ at: 0.01, until: 0.15, vx: SPIN_CARRY, settle: true }],
-    hits: [{ at: 0.065, until: 0.12, box: [-34, -30, 38, 2], power: 1, push: 50, around: true }],
+    hits: [{ at: 0.065, until: 0.12, box: [-34, -30, 38, 2], power: 1.15, push: 50, around: true }],
     cues: [spinRing(0.05, 36, 14, 0.34), dustAt(0.02, 4, -6)],
   },
   airSpin: {
@@ -67,7 +67,7 @@ export const DERVISH_SPINS: Readonly<Record<string, MoveDef>> = {
       { at: 0.05, frame: "airB", squash: [1.14, 0.92] },
     ],
     motion: [{ at: 0, until: 0.06, vy: -50 }],
-    hits: [{ at: 0.05, until: 0.12, box: [-28, -38, 30, 12], power: 0.8, push: 30, around: true }],
+    hits: [{ at: 0.05, until: 0.12, box: [-28, -38, 30, 12], power: 0.9, push: 30, around: true }],
     cues: [spinRing(0.04, 30, 12, 0.5)],
   },
   bounce: {
@@ -127,7 +127,7 @@ export const DERVISH_HEAVIES: Readonly<Record<string, MoveDef>> = {
         until: WHIRL_SECONDS,
         every: 0.12,
         box: [-44, -44, 44, 4],
-        power: 1,
+        power: 1.15,
         breaks: 0.12,
         pull: 0,
         weight: "light",
@@ -160,7 +160,8 @@ export const DERVISH_CORE: Readonly<Record<string, MoveDef>> = {
   vault: {
     name: "Vault",
     button: "core",
-    time: 0.56,
+    time: 0.7,
+    lands: true,
     cancel: 0.36,
     gravity: 1,
     always: true,

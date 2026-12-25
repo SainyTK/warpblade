@@ -46,16 +46,24 @@ export function gust(): void {
     }
   }
   vfx({
-    kind: "book",
-    book: "smoke",
-    x: hero.x + face * reach * 0.5,
+    kind: "line",
+    x: hero.x + face * 12,
     y: hero.y - GUST.chest,
+    toX: hero.x + face * reach,
+    toY: hero.y - GUST.chest + 4,
+    width: 5,
+    ramp: formRamp(),
+    life: 0.16,
+  });
+  vfx({
+    kind: "book",
+    book: "dust",
+    x: hero.x + face * 20,
+    y: hero.y - 6,
     ramp: formRamp(),
     face,
-    size: reach,
-    stretch: 1.8,
-    life: 0.24,
-    vx: face * 160,
+    size: 30,
+    life: 0.22,
   });
   sfx.swingHeavy(0.8);
 }

@@ -39,7 +39,7 @@ export const lures = (): Mirage[] => mirages().filter((m) => m.lure);
 
 function fadeOut(m: Mirage): void {
   const ramp = formRamp();
-  vfx({ kind: "book", book: "smoke", x: m.x, y: m.y - CHEST, ramp, size: 40, life: 0.3 });
+  vfx({ kind: "book", book: "smoke", x: m.x, y: m.y - CHEST, ramp, size: 22, life: 0.2, alpha: 0.7 });
   vfx({
     kind: "ghost",
     life: 0.24,
