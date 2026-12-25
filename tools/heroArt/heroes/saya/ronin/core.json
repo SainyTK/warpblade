@@ -1,15 +1,50 @@
 {
-  "intro": "a lightning flash, a thunder stance and a finishing cut, with a bare lightning-blue katana and NO scabbard anywhere, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "intro": "a lightning flash, a thunder stance and a finishing cut, with a bare lightning-blue katana and NO scabbard anywhere, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different, every shape solid with no see-through afterimages or motion ghosts",
   "poses": [
-    ["flash", "a lightning flash forward: body stretched flat along the floor as a streak, the blue katana trailing behind her, hair and haori pulled straight back"],
-    ["thunder", "thunder stance: wide low stance, the blue katana held level across her chest in both hands, lightning crackling all along the blade, hair standing up"],
-    ["flashStep", "a flash step: body low and side-on, gliding fast to the right, the blue katana held close along her arm, afterimage of hair"],
-    ["stillA", "gathering the storm: standing upright, eyes closed, the blue katana held point down in front of her in both hands, hair floating, sparks around her feet"],
-    ["stillCut", "a lightning cut: body low and stretched forward as if appearing out of a lightning streak, the blue katana out ahead, sparks behind"],
-    ["executeA", "about to finish: crouched very low, the blue katana held in a reverse grip along her forearm, eyes shut, body leaning far forward"],
-    ["executeB", "past the foe after the finishing cut: standing facing right, the blue katana held out low behind her to the left, haori and hair whipping forward, sparks trailing"],
-    ["power", "a great surge of lightning: feet apart, back arched, arms thrown out and down, the blue katana in one hand, eyes glowing blue, wild hair blown straight up"]
+    [
+      "flash",
+      "a lightning flash forward: body stretched flat along the floor as a streak, the blue katana trailing behind her, hair and haori pulled straight back"
+    ],
+    [
+      "thunder",
+      "thunder stance: wide low stance, the blue katana held level across her chest in both hands, lightning crackling all along the blade, hair standing up"
+    ],
+    [
+      "flashStep",
+      "a flash step: body low and side-on, gliding fast to the right on one foot, the blue katana held close along her arm, hair streaming straight back"
+    ],
+    [
+      "stillA",
+      "gathering the storm: standing upright, eyes closed, the blue katana held point down in front of her in both hands, hair floating, sparks around her feet"
+    ],
+    [
+      "stillCut",
+      "a lightning cut: body low and stretched forward as if appearing out of a lightning streak, the blue katana out ahead, sparks behind"
+    ],
+    [
+      "executeA",
+      "about to finish: crouched very low, the blue katana held in a reverse grip along her forearm, eyes shut, body leaning far forward"
+    ],
+    [
+      "executeB",
+      "past the foe after the finishing cut: standing facing right, the blue katana held out low behind her to the left, haori and hair whipping forward, sparks trailing"
+    ],
+    [
+      "power",
+      "a great surge of lightning: feet apart, back arched, arms thrown out and down, the blue katana in one hand, eyes glowing blue, wild hair blown straight up"
+    ]
   ],
-  "refs": ["saya/ronin/key"],
-  "grounded": ["flash", "thunder", "flashStep", "stillA", "stillCut", "executeA", "executeB", "power"]
+  "refs": [
+    "saya/ronin/key"
+  ],
+  "grounded": [
+    "flash",
+    "thunder",
+    "flashStep",
+    "stillA",
+    "stillCut",
+    "executeA",
+    "executeB",
+    "power"
+  ]
 }
