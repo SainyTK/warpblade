@@ -8,6 +8,9 @@ const STEPS_PER_SECOND = 120;
 const ASK_REACH = 80;
 const EARLY = 120;
 const CROWDED = 3;
+const SIEGE_REACH = 70;
+const BESIEGED_SECONDS = 1.5;
+const BESIEGER_FIRST = 1000;
 
 export interface PlayOptions {
   hero: string;
@@ -86,9 +89,12 @@ function look(game: Game): Seen[] {
       const dx = foe.x - hero.x;
       return { foe, gap: Math.abs(dx), ahead: Math.sign(dx) === hero.face || Math.abs(dx) < 6, lift: hero.y - cy };
     });
+  const besieged = crystal && world.t - Math.max(crystal.struckAt, crystal.siegeAt) < BESIEGED_SECONDS;
+  const atCrystal = (s: Seen): boolean => !!crystal && Math.abs(s.foe.x - crystal.x) < SIEGE_REACH;
   const worry = (s: Seen): number => {
     const siege = crystal ? Math.abs(s.foe.x - crystal.x) : 0;
-    return s.gap + siege * 0.35 + (s.foe.type === "riftgate" ? 60 : 0);
+    const first = besieged && atCrystal(s) && Math.abs(hero.x - crystal.x) > SIEGE_REACH ? -BESIEGER_FIRST : 0;
+    return s.gap + siege * 0.35 + (s.foe.type === "riftgate" ? 60 : 0) + first;
   };
   return seen.sort((a, b) => worry(a) - worry(b));
 }

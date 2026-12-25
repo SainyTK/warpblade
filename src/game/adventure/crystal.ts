@@ -158,6 +158,16 @@ export function strikeCrystal(amount: number): boolean {
 const pressing = (e: Enemy, x: number): boolean =>
   e.hp > 0 && besiegers.has(e) && Math.abs(e.x - x) <= CRYSTAL.siegeReach;
 
+function noteSiege(run: Defense, dt: number): void {
+  const crystal = run.crystal;
+  const begins = game.enemies.some(
+    (e) => pressing(e, crystal.x) && e.duel.tell !== null && e.duel.tellFor <= dt * CRYSTAL.siege.freshSteps,
+  );
+  if (!begins) return;
+  if (game.t - crystal.siegeAt > CRYSTAL.siege.calm) sfx.chime(CRYSTAL.siege.chime);
+  crystal.siegeAt = game.t;
+}
+
 export function updateSiege(dt: number): void {
   const run = defense;
   if (!run) return;
@@ -165,6 +175,7 @@ export function updateSiege(dt: number): void {
   crystal.flash = Math.max(0, crystal.flash - dt);
   crystal.glance = Math.max(0, crystal.glance - dt);
   if (run.end) return;
+  noteSiege(run, dt);
   for (const e of game.enemies)
     if (pressing(e, crystal.x) && kindOf(e.type).flies && !e.air && e.y < FLYER_REACH.lowestY)
       e.y = Math.min(FLYER_REACH.lowestY, e.y + FLYER_REACH.sinkPerSecond * dt);
