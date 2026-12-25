@@ -265,9 +265,8 @@ export class GuestSession {
   close(reason = "", banked = this.playing): void {
     if (this.closed) return;
     this.closed = true;
-    const result = { outcome: "left" as const, wave: game.wave, coins: game.coins };
     const playing = this.playing;
-    this.endRun(result.coins);
+    this.endRun(game.coins);
     window.clearInterval(this.pinger);
     removeEventListener("pagehide", this.onPageHide);
     this.unwatchLoadout();
@@ -276,8 +275,6 @@ export class GuestSession {
     link?.send({ t: "bye" });
     window.setTimeout(() => link?.close(), 300);
     resetRoom(reason && banked ? `${reason} ${COINS_KEPT}` : reason);
-    if (reason) openMenu("title", "coop");
-    // leaving mid-run from the pause menu shows what the run earned, as it does for a host who leaves
-    else if (playing) reportRun(result);
+    if (reason || playing) openMenu("title", "coop");
   }
 }
