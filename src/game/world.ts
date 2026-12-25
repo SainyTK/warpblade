@@ -1,3 +1,4 @@
+import { HIT_STOP } from "../constants/hitFeel";
 import { WORLD_COLORS } from "../constants/palette";
 import { GROUND, RES } from "../constants/stage";
 import type { Enemy } from "../types/enemy";
@@ -58,8 +59,18 @@ export const struckThisSwing = (e: Enemy): boolean => (e.swings[heroSlot()] ?? -
 export function markStruck(e: Enemy): void {
   e.swings[heroSlot()] = hero.swing;
 }
-export function hitStop(time: number): void {
+let stopped = 0;
+let stoppedAt = 0;
+
+export function fullStop(time: number): void {
   game.freeze = Math.max(game.freeze, time);
+}
+export function hitStop(time: number): void {
+  stopped *= 0.5 ** (Math.abs(game.clock - stoppedAt) / HIT_STOP.halfLife);
+  stoppedAt = game.clock;
+  const given = Math.min(time, Math.max(HIT_STOP.least, HIT_STOP.budget - stopped));
+  stopped += Math.max(0, given - Math.max(0, game.freeze));
+  fullStop(given);
 }
 export function dust(x: number, y: number, n: number, dir = 0): void {
   const R = fxRng;

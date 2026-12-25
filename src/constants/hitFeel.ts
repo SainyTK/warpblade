@@ -37,7 +37,10 @@ export const HIT_WEIGHTS: Readonly<Record<HitWeight, HitWeightFeel>> = {
 
 export const HIT_CROWD = { halfLife: 0.12, from: 5, fullAtOnce: 3, sparksAtOnce: 4 } as const;
 
-export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35, budget: 0.095, least: 0.008, halfLife: 0.35 } as const;
+export const CONTACT_STOP = { lightest: 0.8, heaviest: 1.35 } as const;
+
+/** every freeze but a big kill shares this budget of seconds, which refills with the half-life, so a crowd never drags */
+export const HIT_STOP = { budget: 0.18, halfLife: 1.3, least: 0.006 } as const;
 
 export const CONTACT_FLASH = {
   until: 0.7,

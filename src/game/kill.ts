@@ -26,7 +26,7 @@ import { dropShards } from "./shards";
 import { emitSkillEvent } from "./skills/events";
 import { character, fxRng, game, lights, particles, rng } from "./state";
 import { isTraining } from "./training";
-import { hitStop, shake } from "./world";
+import { fullStop, shake } from "./world";
 import { dropXp } from "./xpOrbs";
 
 /** MP orbs by rank; half the first numbers, so MP comes back mostly from sword hits */
@@ -140,7 +140,7 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   }
   if (big) {
     shake(0.5, 4);
-    hitStop(e.rank === "boss" ? BIG_KILL.bossStop : BIG_KILL.stop);
+    fullStop(e.rank === "boss" ? BIG_KILL.bossStop : BIG_KILL.stop);
     game.fx.push(createKillBurst(x, y, e.rank === "boss", S));
   }
   if (e.rank === "boss" || e === stageBoss()) sfx.bossDefeat();
