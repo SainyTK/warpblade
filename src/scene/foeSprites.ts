@@ -11,6 +11,9 @@ import type { SpriteBox, SpriteImage } from "../types/sprite";
  * while its place on the stage still moves every frame. A change of state, or being stunned, thrown in the air or frozen, redraws at once, so no wind-up or stagger shows late.
  */
 const HOLD = 1 / 36;
+/** past this many foes each picture is held longer, so a crowd costs no more redraws than this many */
+const FULL_RATE_FOES = 10;
+const holdFor = (foes: number): number => HOLD * Math.max(1, foes / FULL_RATE_FOES);
 /** new foes start their holds a step apart, so a crowd's redraws spread over the frames */
 const PHASES = 4;
 
@@ -43,7 +46,7 @@ export function foeSprite(e: Enemy): SpriteImage {
   const t = game.t;
   let h = held.get(e);
   const pose = poseOf(e);
-  if (h && h.pose === pose && t >= h.at && t - h.at < HOLD) return h.image;
+  if (h && h.pose === pose && t >= h.at && t - h.at < holdFor(game.enemies.length)) return h.image;
   const drawn = foeArtImage(e) ?? kindOf(e.type).draw(e, t);
   if (!h) {
     const empty = { x0: 0, y0: 0, x1: -1, y1: -1 };
