@@ -5,12 +5,14 @@ import { fadeLayer, holdColor, holdLayer, markLayerChanges } from "../engine/lay
 import { enemyBox } from "../game/enemies/enemy";
 import { game } from "../game/state";
 import type { Enemy, EnemyState } from "../types/enemy";
+import type { SpriteImage } from "../types/sprite";
 
 const CALM_STATES: ReadonlySet<EnemyState> = new Set(["drift", "walk", "recover"]);
 
 const opacity = new Float32Array(N);
 const lightOpacity = new Float32Array(N);
 const telegraphs = new Uint8Array(N);
+const bodies = new Uint8Array(N);
 let calmed = 1;
 let cover = 0;
 
@@ -57,6 +59,29 @@ function veilTelegraphs(): void {
   }
 }
 
+export function keepBodyColors(s: SpriteImage, x: number, y: number, flip: boolean): void {
+  const cx = projectX(x);
+  const cy = projectY(y);
+  const box = s.box ?? { x0: 0, y0: 0, x1: s.w - 1, y1: s.h - 1 };
+  const step = Math.max(1, Math.round(s.res));
+  for (let j = box.y0; j <= box.y1; j += step) {
+    const row = Math.floor(cy + (j - s.oy) / s.res);
+    if (row < 0 || row >= H) continue;
+    for (let i = box.x0; i <= box.x1; i += step) {
+      if (!s.d[j * s.w + i]) continue;
+      const col = Math.floor(cx + (flip ? s.ox - i : i - s.ox) / s.res);
+      if (col >= 0 && col < W) bodies[row * W + col] = 1;
+    }
+  }
+}
+
+function dimLightOnBodies(): void {
+  for (let i = 0; i < N; i++) {
+    if (bodies[i] && lightOpacity[i] > C.bodyLight) lightOpacity[i] = C.bodyLight;
+  }
+  bodies.fill(0);
+}
+
 function settle(): number {
   const wanted = Math.max(C.leastOpacity, Math.min(1, Math.sqrt(C.fullCoverShare / Math.max(cover, 1e-6))));
   calmed = wanted < calmed ? wanted : calmed + (wanted - calmed) * C.recover;
@@ -70,6 +95,7 @@ export function endHeroLayer(): void {
   lightOpacity.fill(frame);
   veilTelegraphs();
   opacity.set(lightOpacity);
+  dimLightOnBodies();
   veilThreats(frame);
   cover = fadeLayer(opacity, lightOpacity);
   telegraphs.fill(0);

@@ -68,7 +68,6 @@ export const COMBO = {
  *  Mini bosses and bosses never stagger. */
 export const FLINCH = {
   cooldownPace: 0.6,
-  reach: 56,
   lift: 84,
   hitStagger: 0.3,
   attackLock: 1.2,
@@ -87,7 +86,7 @@ export const STAGGER = {
   /** how fast a staggered foe slides to a stop */
   friction: 6,
   /** a struck foe is drawn knocked this many pixels away from the hero, easing back while its hit flash lasts */
-  kick: 2,
+  kick: 3.5,
   /** a staggered foe is drawn tipped away from the hero: image pixels per row of height, eased out over `leanEase` seconds */
   lean: 0.14,
   leanEase: 0.15,

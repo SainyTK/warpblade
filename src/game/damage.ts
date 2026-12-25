@@ -11,6 +11,7 @@ import {
 import { HERO_SOURCES } from "../constants/damageSources";
 import { ENEMIES } from "../constants/enemies";
 import { FLOW } from "../constants/growth";
+import { CONTACT_FLASH } from "../constants/hitFeel";
 import { SPARKS } from "../constants/palette";
 import { sfx } from "../services/audio";
 import type { KillBlow } from "../types/body";
@@ -46,10 +47,13 @@ import { game, hero, progress, rng } from "./state";
 
 function flashFoe(e: Enemy, fromHero: boolean, dot: boolean): void {
   if (dot) return;
-  if (!fromHero) {
-    if (game.t - e.skillFlashAt < SKILL_FLASH_GAP) return;
-    e.skillFlashAt = game.t;
+  const since = game.t - e.skillFlashAt;
+  if (!fromHero && since < SKILL_FLASH_GAP) return;
+  if (since < CONTACT_FLASH.repeatGap) {
+    e.flash = Math.max(e.flash, CONTACT_FLASH.repeat);
+    return;
   }
+  e.skillFlashAt = game.t;
   e.flash = 0.1;
 }
 

@@ -1,0 +1,31 @@
+export const FORMATION = {
+  beat: 0.1,
+  engage: 150,
+  turnsByShare: [
+    [0, 2],
+    [0.35, 3],
+    [0.7, 4],
+  ],
+  turnsByWave: { base: 2, every: 10, most: 4 },
+  turnsBesideBigFoe: 2,
+  turnSeconds: 2.6,
+  turnRest: 0.9,
+  readyWithin: 0.3,
+  grantGap: { least: 0.22, most: 0.55 },
+  heldCooldown: 0.05,
+  reach: { hero: 40, crystal: 16 },
+  frontRank: 2,
+  rankGap: 14,
+  shoulder: 1,
+  between: { walker: 3, flyer: 12 },
+  lanes: [0, -15, 9, -7],
+  lanePull: 3,
+  farthest: 165,
+  sway: 4,
+  swayPace: 1.4,
+  backstep: 30,
+  hover: 70,
+  tempo: 0.13,
+} as const;
+
+export const SEPARATION = { least: 16, share: 1.05, widest: 60, speed: 90, wall: 8 } as const;

@@ -8,6 +8,7 @@ import { createImpact } from "./effects/impact";
 import { enemyBox, enemyCenter } from "./enemies/enemy";
 import { wallBounce } from "./enemies/wallBounce";
 import { feat } from "./feat";
+import { contactStop } from "./hitFeel";
 import { movePayoff, payoffLands } from "./skills/payoff";
 import { game, hero, progress } from "./state";
 import { boxHit, hitStop, markStruck, shake, struckThisSwing } from "./world";
@@ -52,6 +53,7 @@ function reached(boxes: readonly Box[]): Enemy[] {
 /** Test boxes against every foe, once per swing; knockback points away from Kael. Guards stop light blows from the front.
  *  Returns how many foes were struck. */
 export function meleeHit(boxes: readonly Box[], blow: Blow): number {
+  const struck: Enemy[] = [];
   let hits = 0;
   let blocked = 0;
   const riposte = hero.riposte > 0;
@@ -78,6 +80,7 @@ export function meleeHit(boxes: readonly Box[], blow: Blow): number {
       blocked++;
       continue;
     }
+    struck.push(e);
     if (blow.wall) wallBounce(e, dir);
     game.fx.push(createImpact(lerp(hero.x + dir * 8, ex, 0.6), ey, dir, !!blow.big || riposte));
     hero.mp = Math.min(progress.stats.mp, hero.mp + MP_PER_HIT);
@@ -87,7 +90,7 @@ export function meleeHit(boxes: readonly Box[], blow: Blow): number {
   if (blocked) hero.vx = -hero.face * GUARD.pushback;
   if (hits > blocked) {
     const feel = blow.feel ?? (blow.big ? BIG_FEEL : LIGHT_FEEL);
-    hitStop(riposte ? Math.max(feel.stop, BIG_FEEL.stop) : feel.stop);
+    contactStop(riposte ? Math.max(feel.stop, BIG_FEEL.stop) : feel.stop, struck);
     shake(feel.shake[0], feel.shake[1]);
     if (!hero.ground) hero.vy = Math.min(hero.vy, -40);
     feat({ kind: "comboHit", moves: hero.chain });
