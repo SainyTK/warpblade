@@ -56,7 +56,7 @@ export const PACK_SIZE_BY_SHARE: Anchors = [
  *  the stage's experience on top. Every rift is at an edge, so the swarm has to cross the field to reach the crystal */
 export const SWARM = {
   at: 0.7,
-  cap: 48,
+  cap: 34,
   every: 0.12,
   xpShare: 0.05,
   rungsBack: 2,
@@ -87,6 +87,8 @@ export const SURGING_SIDE_SHARE = 0.6;
 
 /** while a mini boss or the boss stands, packs come at this share of the clock's rate */
 export const BIG_FIGHT_PACE = 0.3;
+
+export const BIG_FIGHT_ALIVE_CAP = 7;
 
 export const SIDE_WARNING_SECONDS = 4;
 
@@ -139,8 +141,8 @@ export const MARCH = { from: 34, ease: 20, closing: 95, speed: 200, fullAt: 180,
 export const CRYSTAL = {
   hp: 300,
   secondsBetweenHitsByOneFoe: 1,
-  strikeShare: 0.15,
-  strikeMost: 4,
+  strikeShare: 0.28,
+  strikeMost: 7.5,
   siegeReach: 60,
   shotReach: 90,
   blowsPerSecond: 3,

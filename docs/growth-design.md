@@ -152,7 +152,7 @@ A resting minion far from both the crystal and the hero moves faster, at up to 2
 A foe that goes for the crystal runs its own behaviour with the hero's position swapped for the crystal's (`actOnFoe` in `crystal.ts`), so every foe kind besieges it without its own code.
 Its shots do the same while the hero is more than 90 px from the crystal (`actOnShot`); a hero nearer than that can take or block them.
 
-Only blows and shots harm the crystal: each lands at 15% of its damage to a hero, at most 4 HP, at most once a second per foe and at most three a second in all.
+Only blows and shots harm the crystal: each lands at 28% of its damage to a hero, at most 7.5 HP, at most once a second per foe and at most three a second in all.
 Any blow past those three glances off a ward with no damage: a blue three-facet arc on the side of the blow with three flecks drifting out, for 0.25 s (`CRYSTAL_WARD`, `drawCrystalWard` in `src/scene/drawCrystal.ts`).
 A blow that lands flashes and rocks the crystal, throws shards and sparks from the side it came from and rings.
 
@@ -198,7 +198,7 @@ While fewer foes stand than the thin field number, the wait for the next pack ru
 Experience follows the clock, so more bodies do not raise the level.
 After the called elite or the mini boss falls there is a breather of at least 3 s (`BREATHER_SECONDS`).
 The level band is concave: it rises fast early and slows toward the top, since each level costs 30% more experience than the last ("Experience and cards").
-While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`); an elite does not slow them.
+While a mini boss or the stage boss stands, packs come at 0.3 of the clock's rate (`BIG_FIGHT_PACE`) and only while fewer than 7 foes stand (`BIG_FIGHT_ALIVE_CAP`), so the field drains and the fight is about the big foe; an elite does neither.
 
 Fronts (`FRONTS`):
 
@@ -235,11 +235,11 @@ On top of that, every 31st foe over the run is an elite: `eliteEvery` (18, or th
 ### The swarm
 
 At 70% (3:30) the rifts tear open (`SWARM`): a "The rifts tear open" banner, a screen shake and a roar.
-Packs of the ladder's older, weaker foes, two steps back, pour out of the West and East gates every 0.12 s until 48 foes stand (x1.5 in a room).
+Packs of the ladder's older, weaker foes, two steps back, pour out of the West and East gates every 0.12 s until 34 foes stand (x1.5 in a room).
 The packs keep their side's size and elites, and the normal packs wait while the swarm pours.
 Both gates open for it, so the swarm has to cross the field to reach the crystal, and breaking both gates ends it.
 The swarm carries 5% of the stage's band experience on top of the clock's (the band's experience from 70% to 75%), shared over its packs by size.
-Once 48 stand, spawning returns to the clock's packs.
+Once 34 stand, spawning returns to the clock's packs.
 The swarm leaves the fronts as they are, so every side keeps sending its packs after it.
 
 Big foes come at fixed shares of the stage (`BIG_FOE_CALLS`) at 240 to 280 px from the crystal: an elite at 16% (0:48), the mini boss at 30% (1:30) and the stage boss at 75% (3:45).

@@ -1,5 +1,6 @@
 import {
   BELOW_RIFT_DISTANCE,
+  BIG_FIGHT_ALIVE_CAP,
   BIG_FIGHT_PACE,
   COOP_ALIVE_CAP_SCALE,
   FIELD,
@@ -69,7 +70,9 @@ const alive = (): number =>
 
 const roomCap = (cap: number): number => cap * (coop() ? COOP_ALIVE_CAP_SCALE : 1);
 
-const fieldFull = (run: Defense): boolean => alive() >= roomCap(aliveCap(run.elapsed));
+const mostAlive = (run: Defense): number => (bigFoeStands(run) ? BIG_FIGHT_ALIVE_CAP : aliveCap(run.elapsed));
+
+const fieldFull = (run: Defense): boolean => alive() >= roomCap(mostAlive(run));
 
 function chooseSides(run: Defense, front: Front): DefenseSide[] {
   const opening = OPENING_WAVES[run.fronts.waves++];

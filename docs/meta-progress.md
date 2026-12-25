@@ -10,7 +10,7 @@ The code and the save still call gold coins.
 Every slain foe drops gold: a minion's base share of its wave (`COIN_DROP`, `coinShare`), an elite twice its base, a mini boss and a boss their full count.
 Every foe drops a quarter more on top (`COIN_BONUS`) and Lodestone another quarter; Greed and Curse then multiply the drop by 10% per level, and a fraction left over is a chance at one more coin.
 In a stage, gold per foe is x0.4 of the wave-mode drop (`FOE_BAND.goldShare`), times the stage twist and x2 on a Hyper stage.
-Gold pops out of the foe, bounces, and is picked up by touch; after 1.6 seconds, or 0.3 with Lodestone, it flies to the hero.
+Gold pops out of the foe, bounces, and is picked up by touch; after 0.4 seconds within 150 px of the hero, or 1.3 seconds farther off, it speeds up toward the hero; with Lodestone it always starts after 0.2 seconds.
 
 A full clear earns 380 (Sunlit Ruins) to 670 (Moonlit Ruins) gold, and a run that falls in the opening act about 40 to 130.
 
