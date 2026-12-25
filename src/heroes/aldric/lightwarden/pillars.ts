@@ -9,7 +9,7 @@ import { hallowedFoes } from "./hallowed";
 
 const AGAIN_AFTER = 0.16;
 const LIFT = -300;
-const PILLAR_SIZE = 64;
+const PILLAR_SIZE = 46;
 
 function pillarOn(e: Enemy, power: number, breaks: number): void {
   const [cx] = enemyCenter(e);
@@ -21,8 +21,8 @@ function pillarOn(e: Enemy, power: number, breaks: number): void {
     y: (top + bottom) / 2 - 10,
     ramp: formRamp(),
     size: PILLAR_SIZE,
-    stretch: 1.6,
-    life: 0.32,
+    stretch: 1.3,
+    life: 0.24,
     face: hero.face,
   });
   strikeFoe(
