@@ -108,13 +108,6 @@ export function burst(f: BossFight, big: boolean): void {
   else sfx.hit(true, fxRng.range(0.7, 1.1));
 }
 
-/** the world crawls while the body cracks, and at a boss's end nothing else on the field may act */
-export function holdBreath(f: BossFight): void {
-  slowWorld(BODY_BREAK.at);
-  if (f.kind !== "boss") return;
-  for (const e of game.enemies) if (e.hp > 0) Object.assign(e, { stun: BOSS_FINALE.done.boss, stagger: 0 });
-}
-
 function clearField(light: number): void {
   const { sparks } = lightLook(light);
   for (const e of game.enemies) {
@@ -126,6 +119,12 @@ function clearField(light: number): void {
   game.fx = game.fx.filter((effect) => !effect.rift);
 }
 
+/** the world crawls while the body cracks; at a stage boss's end every other foe goes out, so it falls alone */
+export function holdBreath(f: BossFight): void {
+  slowWorld(BODY_BREAK.at);
+  if (f.kind === "boss") clearField(f.profile.light);
+}
+
 export function bodyBreaks(f: BossFight): void {
   const light = f.profile.light;
   game.flash = Math.max(game.flash, BOSS_FINALE.flash);
@@ -134,7 +133,6 @@ export function bodyBreaks(f: BossFight): void {
   );
   lights.add(f.at[0], f.at[1], BOSS_ENTRANCE.light * 1.2, light, 1, 1);
   flare(f.at[0], f.at[1], light, f.kind === "boss" ? 48 : 28, 260);
-  if (f.kind === "boss") clearField(light);
   shake(0.6, 5);
   sfx.shatter(0.6);
   sfx.boom();
