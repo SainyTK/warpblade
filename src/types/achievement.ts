@@ -1,6 +1,7 @@
 import type { SourceId } from "./build";
 import type { StageId } from "./campaign";
 import type { EnemyRank, EnemyType } from "./enemy";
+import type { FormId } from "./heroSheet";
 import type { RunOutcome } from "./run";
 
 /** lifetime totals the achievements count up */
@@ -12,25 +13,28 @@ export type CountStat =
   | "miniKills"
   | "bossKills"
   | "perfects"
-  | "evolutions"
-  | "ultimates"
+  | "counters"
+  | "executions"
+  | "breaks"
+  | "classes"
+  | "ascensions"
   | "coinsBanked"
   | "chests"
-  | "flowFulls"
   | "falls"
   | "reels"
   /** times the Cinder Smith went spent after a Furnace Breath that burned no one */
   | "smithSpent";
 /** the best a player has ever done; the `run` ones are the most in one run */
-export type BestStat = "wave" | "level" | "combo" | "skillLevel" | "chestUpgrades" | "runPerfects" | "runSkillKills";
+export type BestStat = "wave" | "level" | "combo" | "rank" | "runPerfects" | "runExecutions";
 
-export type HeroStat = "kills" | "level" | "minis" | "bosses" | "evolutions" | "clears";
+export type HeroStat = "kills" | "level" | "minis" | "bosses" | "clears";
 
 /** what the run in play has counted so far, for the goals met within one run */
 export interface RunTally {
   perfects: number;
-  /** kills by a skill's own hits */
-  skillKills: number;
+  executions: number;
+  /** the best rank reached, 0 for D to 4 for S */
+  rank: number;
 }
 
 /** what the game keeps track of across runs for the achievements and unlocks */
@@ -53,8 +57,8 @@ export interface GoalSource {
   stats: TrackedStats;
   armoryLevels: number;
   heroesBought: number;
-  skillsFound: number;
-  fusionsFound: number;
+  /** classes at the top Mastery rank */
+  classesMastered: number;
   goldSpent: number;
 }
 
@@ -68,8 +72,7 @@ export type Goal =
   | { kind: "heroStat"; hero: string; stat: HeroStat; need: number }
   | { kind: "armoryLevels"; need: number }
   | { kind: "heroesBought"; need: number }
-  | { kind: "skillsFound"; need: number }
-  | { kind: "fusionsFound"; need: number }
+  | { kind: "classesMastered"; need: number }
   | { kind: "goldSpent"; need: number }
   | { kind: "stageClears"; stage: StageId; hyper?: boolean; need: number }
   | { kind: "goalsMet"; of: readonly Goal[]; need: number };
@@ -104,15 +107,17 @@ export type Feat =
   | { kind: "runEnd"; outcome: RunOutcome; wave: number; hero: string }
   | { kind: "stageCleared"; stage: StageId; hyper: boolean; hero: string }
   | { kind: "comboHit"; moves: number }
-  | { kind: "perfect" }
+  | { kind: "perfectDodge" }
+  | { kind: "counter" }
+  | { kind: "execute"; rank: EnemyRank }
+  | { kind: "broke"; rank: EnemyRank }
+  | { kind: "rankReached"; rank: number }
+  | { kind: "classTaken"; hero: string; form: FormId }
+  | { kind: "ascended"; hero: string; ascension: string }
   | { kind: "reel" }
   | { kind: "smithSpent" }
-  | { kind: "ultimateLearned" }
   | { kind: "banked"; coins: number }
-  | { kind: "skillLevel"; skill: string; level: number }
-  | { kind: "evolved"; skill: string; hero: string }
-  | { kind: "chestOpened"; upgrades: number }
-  | { kind: "flowFull" }
+  | { kind: "chestOpened" }
   /** a hero's own stat grows by `add`: a lifetime count */
   | { kind: "heroCount"; stat: string; add: number }
   /** a hero's own stat reached `value`: the best ever is kept */

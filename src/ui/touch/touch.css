@@ -35,17 +35,22 @@
   transform: translate(50%, 50%);
   pointer-events: none;
 }
-.touch-art {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 32px;
-  height: 32px;
-  image-rendering: pixelated;
+.touch-button.lit canvas {
+  animation: touch-lit 0.9s ease-in-out infinite alternate;
 }
-.touch-art.dim {
-  filter: brightness(0.45);
+@keyframes touch-lit {
+  from {
+    filter: drop-shadow(0 0 0 rgb(255 122 224 / 0%));
+  }
+  to {
+    filter: drop-shadow(0 0 calc(3 * var(--unit)) rgb(255 122 224 / 85%));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-button.lit canvas {
+    animation: none;
+    filter: drop-shadow(0 0 calc(2 * var(--unit)) rgb(255 122 224 / 70%));
+  }
 }
 .touch-stick {
   position: absolute;

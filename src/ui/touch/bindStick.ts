@@ -1,11 +1,9 @@
-import { HAPTIC_MS, STICK } from "../../constants/touch";
+import { STICK } from "../../constants/touch";
 import { sfx } from "../../services/audio";
-import { haptics } from "../../services/haptics";
 import type { StickInput } from "../../types/touch";
 import { readStick, STICK_IDLE } from "../../utils/stick";
 import type { TouchController } from "./controller";
-import { drawStickKnob } from "./drawStick";
-import { drop, hold, tap } from "./touchInput";
+import { drop, hold } from "./touchInput";
 
 const SOURCE = "stick";
 
@@ -14,16 +12,12 @@ function applyStick(next: StickInput, last: StickInput): void {
   const sides = [
     ["left", next.dir < 0, last.dir < 0],
     ["right", next.dir > 0, last.dir > 0],
-    ["up", next.up, last.up],
+    ["jump", next.up, last.up],
     ["down", next.down, last.down],
   ] as const;
   for (const [action, on, was] of sides) {
     if (on && !was) hold(SOURCE, action);
     if (!on && was) drop(SOURCE, action);
-  }
-  if (next.run && !last.run) {
-    tap("run");
-    haptics.pulse(HAPTIC_MS.run);
   }
 }
 
@@ -36,12 +30,8 @@ export function bindStick(ctl: TouchController, unit: () => number): () => void 
   let center = { x: 0, y: 0 };
   let state = STICK_IDLE;
 
-  const setRunLook = (running: boolean, was: boolean) => {
-    if (running !== was) drawStickKnob(ctl.knob, running);
-  };
   const reset = () => {
     applyStick(STICK_IDLE, state);
-    setRunLook(false, state.run);
     state = STICK_IDLE;
     pointer = null;
     ctl.stick.classList.remove("active");
@@ -67,7 +57,6 @@ export function bindStick(ctl: TouchController, unit: () => number): () => void 
     ctl.knob.el.style.transform = `translate(${Math.round(dx)}px, ${Math.round(dy)}px)`;
     const next = readStick(dx / reach, dy / reach, state);
     applyStick(next, state);
-    setRunLook(next.run, state.run);
     state = next;
   };
 

@@ -20,10 +20,8 @@ function goalCount(g: Goal, src: GoalSource): number {
       return src.armoryLevels;
     case "heroesBought":
       return src.heroesBought;
-    case "skillsFound":
-      return src.skillsFound;
-    case "fusionsFound":
-      return src.fusionsFound;
+    case "classesMastered":
+      return src.classesMastered;
     case "goldSpent":
       return src.goldSpent;
     case "stageClears":

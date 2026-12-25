@@ -6,6 +6,7 @@ import { clearBanners, showBanner } from "./banners";
 import { clearChests } from "./chests";
 import { bankCoins } from "./coins";
 import { resetLedger } from "./damageLedger";
+import { clearDecoys } from "./decoys";
 import { resetHeavyShake } from "./heavyShake";
 import { resetDanger } from "./lowHealth";
 import { resetProgress } from "./progress";
@@ -51,6 +52,7 @@ export function resetRun(banner = "Rise again"): void {
   // every field starts fresh, so nothing from the last run carries over; the hero stays untouchable a moment
   Object.assign(hero, freshHero(progress.stats), { face: hero.face, inv: 1.5 });
   clearObjects();
+  clearDecoys();
   resetForm(BASE_FORM);
   resetDanger();
   clearBanners();

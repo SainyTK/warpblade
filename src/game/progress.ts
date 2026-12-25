@@ -1,43 +1,206 @@
-import { rankXp } from "../combat";
-import { MAX_LEVEL, PICK_SCHEDULE } from "../constants/growth";
+import { form, rankXp, takeForm } from "../combat";
+import { MAX_LEVEL, REST } from "../constants/growth";
+import { PAL } from "../constants/palette";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
+import { sfx } from "../services/audio";
 import { armoryBonus, runRates } from "../store/meta";
+import { noteSeen } from "../store/seen";
+import type { Card, PickKind } from "../types/build";
+import { PK } from "../types/particle";
+import type { PickAnswer } from "../types/pick";
+import { withTechnique } from "../utils/build";
+import { picksBetween } from "../utils/cardSupply";
+import { pickKindOf } from "../utils/cards";
 import { formOf } from "../utils/forms";
 import { xpToNext } from "../utils/progression";
+import { ascensionSeenId, formSeenId, techniqueSeenId } from "../utils/seen";
+import { withShards } from "../utils/shards";
 import { computeStats } from "../utils/stats";
-import { isAdventure } from "./adventure";
-import { character, freshProgress, game, hero, progress } from "./state";
+import { isAdventure, notePicksDue } from "./adventure";
+import { showBanner } from "./banners";
+import { coop } from "./coopHooks";
+import { createFloorRing } from "./effects/floorRing";
+import { feat } from "./feat";
+import { character, freshProgress, fxRng, game, hero, lights, particles, progress } from "./state";
 
 export function refreshProgress(): void {
-  progress.stats = computeStats(character, formOf(character, hero.form), progress.level, armoryBonus());
+  const bonus = withShards(armoryBonus(), progress.heartShards, progress.manaShards);
+  progress.stats = computeStats(character, form(), progress.level, bonus);
   hero.hp = Math.min(hero.hp, progress.stats.hp);
   hero.energy = Math.min(hero.energy, progress.stats.energy);
 }
 
+export function refreshGrowing(): void {
+  const before = progress.stats;
+  refreshProgress();
+  hero.hp = Math.min(progress.stats.hp, hero.hp + Math.max(0, progress.stats.hp - before.hp));
+  hero.energy = Math.min(progress.stats.energy, hero.energy + Math.max(0, progress.stats.energy - before.energy));
+}
+
+function celebrateLevel(pick: boolean): void {
+  game.fx.push(createFloorRing(hero.x, hero.y, 34, PAL.heal, pick ? 0.6 : 0.3));
+  if (!pick) {
+    return;
+  }
+  showBanner(`Level ${progress.level}`, 1.4, "note");
+  lights.add(hero.x, hero.y - 18, 60, PAL.heal[3], 0.8, 0.6);
+  for (let i = 0; i < 18; i++) {
+    particles.spawn(
+      PK.STAR,
+      hero.x + fxRng.range(-10, 10),
+      hero.y - fxRng.range(0, 30),
+      0,
+      -fxRng.range(20, 60),
+      fxRng.range(0.5, 1),
+      { col: fxRng.pick([PAL.heal[3], PAL.heal[4]]), size: fxRng.range(1, 2.5) },
+    );
+  }
+  sfx.levelUp();
+}
+
 export function gainXp(amount: number): void {
-  if (progress.level >= MAX_LEVEL) return;
+  if (progress.level >= MAX_LEVEL) {
+    return;
+  }
   progress.xp += amount;
   const from = progress.level;
   const arena = !isAdventure();
   while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level, arena)) {
     progress.xp -= xpToNext(progress.level, arena);
     progress.level++;
-    const kind = PICK_SCHEDULE[progress.level];
-    if (kind) progress.picks = [...progress.picks, kind];
   }
-  if (progress.level === from) return;
+  if (progress.level >= MAX_LEVEL) {
+    progress.xp = 0;
+  }
+  if (progress.level === from) {
+    return;
+  }
+  feat({ kind: "levelReached", level: progress.level, hero: character.id });
   refreshProgress();
-  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * LEVEL_UP_RESTORE);
+  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * LEVEL_UP_RESTORE * (progress.level - from));
+  const gained = picksBetween(from, progress.level);
+  celebrateLevel(gained.length > 0);
+  if (!gained.length) {
+    return;
+  }
+  progress.picks = [...progress.picks, ...gained];
+  notePicksDue();
 }
 
 export const earnXp = (amount: number): void => gainXp(amount * runRates().xp * rankXp());
 
 export function openPicks(): void {
-  if (progress.picks.length && game.mode === "play") game.mode = "pick";
+  const room = coop();
+  if (room) {
+    room.openPicks();
+    return;
+  }
+  if (progress.picks.length && game.mode === "play") {
+    game.mode = "pick";
+  }
 }
 
 export function leavePicks(): void {
-  if (game.mode === "pick") game.mode = "play";
+  if (game.mode === "pick") {
+    game.mode = "play";
+  }
+}
+
+export const nextPick = (): PickKind | null => {
+  const kind = progress.picks[0];
+  return kind === undefined ? null : pickKindOf(kind, { form: hero.form, build: progress.build });
+};
+
+const toolsAllowed = (): boolean => nextPick() === "technique";
+
+function spendPick(): void {
+  progress.picks = progress.picks.slice(1);
+  if (!progress.picks.length) {
+    leavePicks();
+  }
+}
+
+function takeRest(): void {
+  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * REST.hp);
+  hero.energy = Math.min(progress.stats.energy, hero.energy + progress.stats.energy * REST.energy);
+}
+
+function takeClass(id: string): void {
+  takeForm(id);
+  refreshProgress();
+  hero.hp = progress.stats.hp;
+  showBanner(formOf(character, id).name, 2.4, "build");
+  noteSeen(formSeenId(character.id, id));
+  feat({ kind: "classTaken", hero: character.id, form: id });
+}
+
+function takeAscension(id: string): void {
+  progress.build = { ...progress.build, ascension: id };
+  const name = character.forms.ascensions.find((a) => a.id === id)?.name ?? id;
+  showBanner(name, 2.4, "build");
+  noteSeen(ascensionSeenId(id));
+  feat({ kind: "ascended", hero: character.id, ascension: id });
+}
+
+export function learnTechnique(id: string, rank: number): void {
+  progress.build = withTechnique(progress.build, id, rank);
+  noteSeen(techniqueSeenId(id));
+}
+
+function choose(card: Card): void {
+  if (card.type === "technique") {
+    learnTechnique(card.id, card.rank);
+  } else if (card.type === "class") {
+    takeClass(card.id);
+  } else if (card.type === "ascension") {
+    takeAscension(card.id);
+  } else {
+    takeRest();
+  }
+  spendPick();
+}
+
+function skipPick(): void {
+  if (progress.build.skips <= 0 || !toolsAllowed()) {
+    return;
+  }
+  progress.build = { ...progress.build, skips: progress.build.skips - 1 };
+  spendPick();
+}
+
+function banish(card: Card): void {
+  if (progress.build.banishes <= 0 || card.type !== "technique" || !toolsAllowed()) {
+    return;
+  }
+  progress.build = {
+    ...progress.build,
+    banishes: progress.build.banishes - 1,
+    banished: [...progress.build.banished, card.id],
+  };
+}
+
+function reroll(): void {
+  if (progress.build.rerolls <= 0 || !toolsAllowed()) {
+    return;
+  }
+  progress.build = { ...progress.build, rerolls: progress.build.rerolls - 1 };
+}
+
+export function answerPick(answer: PickAnswer<Card>): void {
+  if (!progress.picks.length) {
+    return;
+  }
+  if (answer.t === "take") {
+    choose(answer.card);
+  } else if (answer.t === "skip") {
+    skipPick();
+  } else if (answer.t === "banish") {
+    banish(answer.card);
+  } else if (answer.t === "leave") {
+    leavePicks();
+  } else {
+    reroll();
+  }
 }
 
 export function resetProgress(): void {
