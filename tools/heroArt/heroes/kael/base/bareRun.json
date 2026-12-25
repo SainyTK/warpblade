@@ -1,0 +1,49 @@
+{
+  "intro": "one seamless 8-frame RUN CYCLE at full sprint seen from the side, body leaning forward about 25 degrees, arms pumping, scarf and coat streaming back. All poses with EMPTY hands: his sword is NOT in the picture at all, no sword, no weapon, no scabbard",
+  "poses": [
+    [
+      "bareRun1",
+      "right foot contact far ahead, left leg stretched behind"
+    ],
+    [
+      "bareRun2",
+      "right leg loaded and bent under the body, body lowest"
+    ],
+    [
+      "bareRun3",
+      "right leg passing under, left knee swinging forward"
+    ],
+    [
+      "bareRun4",
+      "right leg pushing off behind, left knee high in front, body highest, airborne"
+    ],
+    [
+      "bareRun5",
+      "left foot contact far ahead, right leg stretched behind"
+    ],
+    [
+      "bareRun6",
+      "left leg loaded and bent, body lowest"
+    ],
+    [
+      "bareRun7",
+      "left leg passing under, right knee swinging forward"
+    ],
+    [
+      "bareRun8",
+      "left leg pushing off, right knee high in front, airborne"
+    ]
+  ],
+  "refs": [
+    "kael/base/key",
+    "kael/base/run"
+  ],
+  "grounded": [
+    "bareRun1",
+    "bareRun2",
+    "bareRun3",
+    "bareRun5",
+    "bareRun6",
+    "bareRun7"
+  ]
+}

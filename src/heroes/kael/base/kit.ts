@@ -157,6 +157,7 @@ export const WARP_KNIGHT: HeroKit = {
   shape,
   landed,
   landedOnFloor: settleRisen,
+  guise: () => (armed() ? "" : "bare"),
   gauge: () => ({
     kind: "pips",
     label: "ANCHORS",
