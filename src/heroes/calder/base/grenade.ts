@@ -5,7 +5,7 @@ import { game, hero } from "../../../game/state";
 import { boxHit, shake, surfaceBelow } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { SpriteView } from "../../../types/stageView";
-import { vfx } from "../../../vfx";
+import { RAMPS, vfx } from "../../../vfx";
 import { CHEST, muzzleX } from "../shared/aim";
 import { muzzleAt, SHOOTABLE, type Shootable } from "../shared/shot";
 
@@ -25,7 +25,7 @@ function blast(x: number, y: number, radius: number, power: number, breaks: numb
   const ramp = formRamp();
   vfx({ kind: "book", book: "burstHeavy", x, y, ramp, size: radius * 2.1, life: 0.26 });
   vfx({ kind: "ring", x, y, ramp, radius: radius * 1.1, life: 0.3, bend: 0.8 });
-  vfx({ kind: "book", book: "smoke", x, y: y - 6, ramp, size: radius * 1.6, life: 0.5, layer: "back" });
+  vfx({ kind: "book", book: "smoke", x, y: y - 6, ramp: RAMPS.smoke, size: radius, life: 0.3, layer: "back" });
   strikeAround(
     x,
     y,

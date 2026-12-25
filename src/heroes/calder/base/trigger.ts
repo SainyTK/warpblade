@@ -22,7 +22,7 @@ export const CUTS: ReadonlySet<string> = new Set(["cut1", "cut2", "cut3", "air1"
 
 const WINDOW = 0.12;
 const WIDE_WINDOW = 0.18;
-const BLAST = { power: 2, breaks: 1.5, push: 90, behind: 52, half: 14 } as const;
+const BLAST = { power: 2, breaks: 1.5, push: 14, behindPush: 110, behind: 52, half: 14 } as const;
 const STRIKE_END = 0.17;
 
 export const freshTrigger = (): TriggerState => ({ clock: 0, cutAt: -1, cutFoe: null, cutRun: null, armedAt: -1 });
@@ -74,7 +74,11 @@ function pull(foe: Enemy): void {
   gunshot(0.8);
   const blow = { power: BLAST.power, breaks: BLAST.breaks, push: BLAST.push };
   const first = strikeFoe(foe, blow, { kind: "core", move: "trigger", power });
-  const rest = strike(behindBox(x, y), blow, { kind: "core", move: "trigger", power, but: new Set([foe]) });
+  const rest = strike(
+    behindBox(x, y),
+    { ...blow, push: BLAST.behindPush },
+    { kind: "core", move: "trigger", power, but: new Set([foe]) },
+  );
   setOffIn(behindBox(x, y));
   if (tech("ca_trigger") > 1 && [first, ...rest].some((hit) => hit?.broke)) {
     loadRounds(1);

@@ -16,7 +16,7 @@ const trigger = (frame: string): MoveDef => ({
   gravity: 0.3,
   turns: false,
   frames: [{ at: 0, frame, squash: [1.2, 0.88] }],
-  motion: [{ at: 0, until: 0.06, vx: -160, settle: true }],
+  motion: [{ at: 0, until: 0.05, vx: -90, settle: true }],
 });
 
 export const CALDER_CUTS: Readonly<Record<string, MoveDef>> = {
