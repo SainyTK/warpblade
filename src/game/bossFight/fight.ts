@@ -1,4 +1,5 @@
 import {
+  BODY_BREAK,
   BOSS_ARENA,
   BOSS_ENTRANCE,
   BOSS_FINALE,
@@ -8,24 +9,35 @@ import {
   BOSS_SHIFT,
   ENRAGE_AFTER,
 } from "../../constants/bossFight";
+import { OPENING, SCRIPT } from "../../constants/bossScript";
+import { GROUND } from "../../constants/stage";
 import { BIG_FOE_POWER } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
-import type { BossCard, BossMoment, BossProfile } from "../../types/bossFight";
+import type { BossCard, BossMoment, BossProfile, FightKind } from "../../types/bossFight";
 import type { Enemy, EnemyState } from "../../types/enemy";
 import { showBanner } from "../banners";
 import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
-import { reelPoise } from "../enemies/reel";
+import { isReeling, reelPoise } from "../enemies/reel";
 import { asFoe } from "../foeFx";
-import { game, rng } from "../state";
+import { game, hero, rng } from "../state";
+import { createBodyBreak } from "./bodyBreak";
 import { type ControlMemory, forgetControl, resistControl } from "./control";
-import { burst, callAdds, deflect, finaleFlash, roar, shiftBlast, telegraph } from "./moments";
+import { bodyBreaks, burst, callAdds, deflect, holdBreath, roar, shiftBlast, telegraph } from "./moments";
 import { freshPoise, type Poise, updatePoise } from "./poise";
+import {
+  dropRun,
+  type Opening,
+  type ScriptRun,
+  startOpening,
+  startRun,
+  stepOpening,
+  stepRun,
+  windShare,
+} from "./script";
 
 const DEFLECT_EVERY = 0.12;
 const FIRST_SIGNATURE = 0.6;
-
-export type FightKind = "mini" | "boss";
 
 export interface BossFight {
   profile: BossProfile;
@@ -47,6 +59,10 @@ export interface BossFight {
   signatureIn: number;
   charging: number;
   signatures: number;
+  roaring: boolean;
+  scriptIn: number;
+  run: ScriptRun | null;
+  opening: Opening | null;
   poise: Poise;
   control: ControlMemory;
 }
@@ -84,6 +100,10 @@ export function openBossFight(profile: BossProfile | null, kind: FightKind, fina
     signatureIn: (profile.signature?.every[0] ?? 0) * FIRST_SIGNATURE,
     charging: 0,
     signatures: 0,
+    roaring: false,
+    scriptIn: (profile.script?.every[0] ?? 0) * SCRIPT.first,
+    run: null,
+    opening: null,
     poise: freshPoise(),
     control: forgetControl(),
   };
@@ -96,6 +116,7 @@ export function bossArrived(boss: Enemy, name: string, hp: number): void {
   boss.hp = hp;
   boss.power *= fight.profile.power * BIG_FOE_POWER;
   boss.title = name;
+  boss.armored = true;
   Object.assign(fight, { boss, moment: "entrance", t: 0, last: boss.state, at: enemyCenter(boss) });
   showCard(fight, { label: "", name, sub: fight.profile.epithet, tone: "boss" }, BOSS_ENTRANCE.card);
 }
@@ -162,6 +183,73 @@ function sign(f: BossFight, boss: Enemy, dt: number): void {
   telegraph(f, boss, signature.telegraph);
 }
 
+const scriptEvery = (f: BossFight): number => f.profile.script?.every[f.phase > 1 ? 1 : 0] ?? 0;
+
+const mayStartScript = (boss: Enemy): boolean =>
+  boss.state === kindOf(boss.type).rest &&
+  boss.stun <= 0 &&
+  !boss.air &&
+  (kindOf(boss.type).flies || boss.y >= GROUND) &&
+  hero.state !== "dead" &&
+  Math.abs(hero.x - boss.x) <= SCRIPT.reach;
+
+function endScript(f: BossFight): void {
+  f.run = null;
+  f.scriptIn = scriptEvery(f);
+}
+
+function dropScript(f: BossFight, boss: Enemy): void {
+  if (f.run) dropRun(f.run, boss);
+  f.opening = null;
+  endScript(f);
+}
+
+/** plays the boss's script on its body in place of its own step; false while the boss acts for itself */
+export function playsScript(boss: Enemy, dt: number): boolean {
+  const f = fight;
+  const script = f?.profile.script;
+  if (!f || !script || f.boss !== boss) return false;
+  if (f.roaring) {
+    boss.st += dt;
+    return true;
+  }
+  if (f.moment !== "fight") return false;
+  if (f.opening) {
+    if (stepOpening(f.opening, boss, dt)) f.opening = null;
+    return true;
+  }
+  if (f.poise.broken > 0) {
+    if (f.run) dropScript(f, boss);
+    return false;
+  }
+  if (!f.run) {
+    f.scriptIn -= dt;
+    if (f.scriptIn > 0 || !mayStartScript(boss)) return false;
+    f.run = startRun(boss, script, f.phase, f.profile.light);
+    return true;
+  }
+  const end = stepRun(f.run, boss, dt);
+  if (!end) return true;
+  endScript(f);
+  if (end === "answered") f.opening = startOpening(boss, f.kind, f.profile.light);
+  else Object.assign(boss, { state: "recover", st: 0 });
+  return true;
+}
+
+/** the boss takes its roaring stance, when it is not in the middle of a change of its own */
+function bare(f: BossFight, boss: Enemy): void {
+  const script = f.profile.script;
+  if (!script || boss.state !== kindOf(boss.type).rest) return;
+  f.roaring = true;
+  Object.assign(boss, { state: script.roar, st: 0, vx: 0, vy: 0, stun: 0 });
+}
+
+function calm(f: BossFight, boss: Enemy): void {
+  if (!f.roaring) return;
+  f.roaring = false;
+  Object.assign(boss, { state: kindOf(boss.type).rest, st: 0 });
+}
+
 function phaseNow(f: BossFight, boss: Enemy): number {
   const share = boss.hp / boss.max;
   if (share <= BOSS_PHASES.third) return 3;
@@ -178,21 +266,26 @@ function enrage(f: BossFight, boss: Enemy): void {
   sfx.bossRoar();
 }
 
+const scripting = (f: BossFight): boolean => f.run !== null || f.opening !== null;
+
 function follow(f: BossFight, boss: Enemy, dt: number): void {
   if (boss.hp <= 0) {
-    enter(f, "finale");
+    dropScript(f, boss);
+    startFinale(f, boss);
     return;
   }
   f.at = enemyCenter(boss);
   f.clock += dt;
   enrage(f, boss);
   resistControl(f.control, boss, dt);
-  updatePoise(f.poise, boss, dt);
+  if (!f.opening) updatePoise(f.poise, boss, dt);
+  if (scripting(f)) return;
   const phase = phaseNow(f, boss);
   if (phase > f.phase) {
     f.phase = phase;
     f.charging = 0;
     enter(f, "shift");
+    bare(f, boss);
     shiftBlast(f, boss);
     return;
   }
@@ -200,16 +293,23 @@ function follow(f: BossFight, boss: Enemy, dt: number): void {
   sign(f, boss, dt);
 }
 
+function startFinale(f: BossFight, boss: Enemy): void {
+  enter(f, "finale");
+  const age = (): number => (fight === f && f.moment === "finale" ? f.t : Number.POSITIVE_INFINITY);
+  game.fx.push(createBodyBreak(boss, f.profile.light, BOSS_FINALE.pieces[f.kind], age));
+  burst(f, true);
+  holdBreath(f);
+}
+
 function stepFinale(f: BossFight, dt: number): void {
-  if (f.t - dt <= 0) burst(f, true);
   const shown = Math.floor(f.t / BOSS_FINALE.every);
   const before = Math.floor((f.t - dt) / BOSS_FINALE.every);
-  if (shown !== before && shown < BOSS_FINALE.bursts) burst(f, false);
-  if (crossed(f, BOSS_FINALE.flashAt, dt)) {
-    finaleFlash(f);
+  if (shown !== before && shown <= BOSS_FINALE.bursts) burst(f, false);
+  if (crossed(f, BODY_BREAK.at, dt)) {
+    bodyBreaks(f);
     showCard(f, f.finaleCard, BOSS_FINALE.card);
   }
-  if (f.t >= BOSS_FINALE.done) enter(f, "over");
+  if (f.t >= BOSS_FINALE.done[f.kind]) enter(f, "over");
 }
 
 export function updateBossFight(dt: number): void {
@@ -221,13 +321,21 @@ export function updateBossFight(dt: number): void {
   f.rage += ((f.phase > 1 && f.moment !== "over" ? 1 : 0) - f.rage) * (1 - Math.exp(-BOSS_ARENA.ease * dt));
   const boss = f.boss;
   if (f.moment === "entrance" && boss) {
-    if (crossed(f, BOSS_ENTRANCE.roarAt, dt)) roar(f, boss);
-    if (f.t >= BOSS_ENTRANCE.hold) enter(f, "fight");
+    if (f.roaring) boss.st += dt;
+    if (crossed(f, BOSS_ENTRANCE.roarAt, dt)) {
+      bare(f, boss);
+      roar(f, boss);
+    }
+    if (f.t >= BOSS_ENTRANCE.hold) {
+      calm(f, boss);
+      enter(f, "fight");
+    }
   } else if (f.moment === "fight" && boss) follow(f, boss, dt);
   else if (f.moment === "shift" && boss) {
     if (crossed(f, BOSS_SHIFT.addsAt, dt)) callAdds(f);
-    if (boss.hp <= 0) enter(f, "finale");
+    if (boss.hp <= 0) startFinale(f, boss);
     else if (f.t >= BOSS_SHIFT.untouchable) {
+      calm(f, boss);
       f.last = boss.state;
       enter(f, "fight");
     }
@@ -239,10 +347,16 @@ export const bossHeld = (e: Enemy): boolean => fight?.boss === e && fight.moment
 export const bossUntouchable = (e: Enemy): boolean =>
   fight?.boss === e && (fight.moment === "entrance" || fight.moment === "shift");
 
-export const bossCharging = (e: Enemy): number =>
-  fight?.boss === e && fight.charging > 0 && fight.profile.signature
-    ? 1 - fight.charging / fight.profile.signature.telegraph
-    : 0;
+export function bossCharging(e: Enemy): number {
+  if (!fight || fight.boss !== e) return 0;
+  if (fight.run) return windShare(fight.run);
+  const { charging, profile } = fight;
+  return charging > 0 && profile.signature ? 1 - charging / profile.signature.telegraph : 0;
+}
+
+/** the hero's own blows bite deeper while the boss stands open */
+export const openTaken = (e: Enemy, dmg: number, loud: boolean): number =>
+  loud && fight?.boss === e && fight.opening && !isReeling(e) ? dmg * OPENING.taken : dmg;
 
 export function bossDeflects(e: Enemy): boolean {
   if (!fight || !bossUntouchable(e)) return false;
@@ -254,8 +368,14 @@ export function bossDeflects(e: Enemy): boolean {
 }
 
 export function bossTook(e: Enemy, amount: number): void {
-  if (fight?.boss !== e || fight.moment !== "fight") return;
+  if (fight?.boss !== e || fight.moment !== "fight" || fight.opening) return;
   fight.poise.taken += amount * reelPoise(e);
 }
+
+/** a big foe is coming apart: nothing may cover the moment */
+export const bossFalling = (): boolean => fight?.moment === "finale";
+
+/** the stage's last foe is down: no new foe may come through while its body breaks */
+export const stageBossFalling = (): boolean => bossFalling() && fight?.kind === "boss";
 
 export const bossFightSettled = (): boolean => !fight || fight.moment === "over";

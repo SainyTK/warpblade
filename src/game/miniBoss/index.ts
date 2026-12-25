@@ -1,9 +1,20 @@
 import { MINI_SIGNATURE } from "../../constants/miniBoss";
-import type { BossProfile } from "../../types/bossFight";
+import type { BossProfile, BossSignature } from "../../types/bossFight";
 import type { MiniBossDef } from "../../types/campaign";
+import { bossScript } from "../bossFight";
 import { castMiniMove } from "./moves";
 
 export { miniVolleySettled } from "./moves";
+
+function signatureOf(def: MiniBossDef): BossSignature | undefined {
+  const { moves } = def;
+  if (!moves) return undefined;
+  return {
+    every: MINI_SIGNATURE.every,
+    telegraph: MINI_SIGNATURE.telegraph,
+    cast: (e, count) => castMiniMove(def, moves[count % moves.length], e),
+  };
+}
 
 export function miniProfile(def: MiniBossDef): BossProfile {
   return {
@@ -12,10 +23,7 @@ export function miniProfile(def: MiniBossDef): BossProfile {
     light: def.light,
     adds: def.adds,
     drivesPhase: true,
-    signature: {
-      every: MINI_SIGNATURE.every,
-      telegraph: MINI_SIGNATURE.telegraph,
-      cast: (e, count) => castMiniMove(def, e, count),
-    },
+    signature: signatureOf(def),
+    script: bossScript(def.base),
   };
 }

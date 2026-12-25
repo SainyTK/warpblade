@@ -19,7 +19,7 @@ import type { DamageTag } from "../types/game";
 import type { HitLook } from "../types/hit";
 import { isHeroSource } from "../utils/sources";
 import { recordStageDamage } from "./adventure";
-import { bossDeflects, bossTook } from "./bossFight";
+import { bossDeflects, bossTook, openTaken } from "./bossFight";
 import { addFlow, flowDamage } from "./build/flow";
 import { currentBuildStats } from "./build/stats";
 import { recordDamage } from "./damageLedger";
@@ -196,7 +196,7 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
   dmg *= buildDamage() * resonanceTaken(e);
   const loud = !o.dot && isHeroSource(source);
   dmg = reelTaken(e, dmg, kindOf(e.type).takes?.(e, dmg, loud) ?? dmg, loud);
-  const value = Math.max(1, Math.round(dmg));
+  const value = Math.max(1, Math.round(openTaken(e, dmg, loud)));
   recordStageDamage(e, value);
   bossTook(e, value);
   e.hp -= value;

@@ -194,13 +194,6 @@ function transform(e: Enemy): void {
   sfx.boom();
 }
 
-function touch(e: Enemy): void {
-  if (e.state !== "walk" && e.state !== "recover" && e.state !== "charge" && e.state !== "wind") return;
-  eachStanding(() => {
-    if (boxHit([e.x - 6, GROUND - 26, e.x + 6, GROUND], heroBox())) hurtHero(WYRM_HITS.touch * e.power, e.x);
-  });
-}
-
 export function updatePagewyrm(e: Enemy, dt: number): void {
   const calm = !enraged(e);
   if (calm && e.hp <= e.max * WYRM.enrage && (e.state === "walk" || e.state === "recover")) {
@@ -283,7 +276,6 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
       }
   }
   e.y = GROUND;
-  touch(e);
 }
 
 export const wyrmUnderground = (e: Enemy): boolean =>

@@ -42,7 +42,7 @@ function drawCrack(x: number, k: number, index: number, look: StrikeLook): void 
 }
 
 /** one spike h art pixels high: a dark crystal with a lit face, a white ridge and a splinter at its foot */
-function drawSpike(x: number, h: number, lean: number, look: StrikeLook): void {
+export function drawSpike(x: number, h: number, lean: number, look: StrikeLook): void {
   const w = SPIKE_HALF;
   const tip = [x + lean, GROUND - h] as const;
   const ridge = x + lean * 0.5 + 0.5;
@@ -72,7 +72,7 @@ function drawSpike(x: number, h: number, lean: number, look: StrikeLook): void {
   hairline(ridge, GROUND, inner[0], inner[1] + 0.5, look.ramp[5]);
   fleck(inner[0], inner[1], WHITE);
   line(x - w + 1, GROUND, x + w - 1, GROUND, look.ramp[4], 0.6);
-  glow(x, GROUND - h * 0.5, 12, look.ramp[3], 0.45 * (h / HEIGHT));
+  glow(x, GROUND - h * 0.5, 12, look.ramp[3], 0.45 * Math.min(1, h / HEIGHT));
 }
 
 /**

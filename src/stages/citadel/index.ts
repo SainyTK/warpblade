@@ -27,7 +27,6 @@ export const citadel: StageDef = {
     base: "stalker",
     light: 0xd060ff,
     power: 1,
-    moves: ["pillars", "spikes"],
     adds: ["stalker", "eye"],
   },
   twist: { name: "Black Sun", text: "Foes move and strike faster.", foePace: 1.2 },

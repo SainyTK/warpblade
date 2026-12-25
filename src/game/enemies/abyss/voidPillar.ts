@@ -71,7 +71,7 @@ function drawWarning(x: number, k: number, t: number, look: StrikeLook): void {
  * heart, crimson to its edges, a broken fringe flickering along each side, a flash around it on the first frames and a
  * splash of light at its foot. It thins from the edges in and breaks into streaks as it fades.
  */
-function drawStrike(x: number, k: number, t: number, look: StrikeLook): void {
+export function drawPillar(x: number, k: number, t: number, look: StrikeLook): void {
   const flash = k > 1 - FLASH;
   const half = Math.max(1, Math.round(PILLAR.half * (0.2 + 0.8 * k ** 1.2)));
   const broken = k < 0.6;
@@ -155,7 +155,7 @@ export function createVoidPillar(x: number, delay: number, damage: number, look:
       if (t < 0) return;
       place();
       if (t < PILLAR.warn) drawWarning(x, t / PILLAR.warn, t, look);
-      else drawStrike(x, 1 - clamp((t - PILLAR.warn) / PILLAR.fade), t, look);
+      else drawPillar(x, 1 - clamp((t - PILLAR.warn) / PILLAR.fade), t, look);
     },
   };
 }

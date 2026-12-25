@@ -25,7 +25,6 @@ export const blight: StageDef = {
     base: "rotcrawler",
     light: 0x9fe05a,
     power: 1,
-    moves: ["spikes", "call"],
     adds: ["sporepuff", "rotcrawler"],
   },
   twist: { name: "Rot Bloom", text: "Hearts never drop.", heartChance: 0 },

@@ -60,7 +60,7 @@ export function updateHusk(e: Enemy, dt: number, ts: number): void {
     });
   // a husk whose feet are held does not hurt by touch
   eachStanding(() => {
-    if (e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
+    if (e.rank === "minion" && e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
       hurtHero(ENEMY_HITS.huskTouch * e.power, e.x);
   });
 }

@@ -92,7 +92,7 @@ export function updateRotcrawler(e: Enemy, dt: number, ts: number): void {
       size: 0.5,
     });
   eachStanding(() => {
-    if (e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
+    if (e.rank === "minion" && e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
       hurtHero(CRAWLER_HITS.touch * e.power, e.x);
   });
 }

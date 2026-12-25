@@ -1,4 +1,4 @@
-import { BOSS_ENTRANCE, BOSS_FINALE, BOSS_SHIFT, BOSS_TELEGRAPH } from "../../constants/bossFight";
+import { BODY_BREAK, BOSS_ENTRANCE, BOSS_FINALE, BOSS_SHIFT, BOSS_TELEGRAPH } from "../../constants/bossFight";
 import { GROUND } from "../../constants/stage";
 import { drillFighter } from "../../drill";
 import { sfx } from "../../services/audio";
@@ -12,12 +12,15 @@ import { eachStanding } from "../coopHooks";
 import { createFloorRing } from "../effects/floorRing";
 import { createImpact } from "../effects/impact";
 import { createRift } from "../effects/rift";
+import { lightLook } from "../enemies/abyss/strikeLook";
+import { enemyCenter } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { fxRng, game, hero, lights, particles } from "../state";
 import { shake } from "../world";
 import type { BossFight } from "./fight";
 
 const ADD_XP_SHARE = 0.25;
+const CLEAR_SPARKS = 6;
 
 const lightRamp = (light: number): Ramp => [scale(light, 0.25), scale(light, 0.55), light, mix(light, WHITE, 0.6)];
 
@@ -98,21 +101,43 @@ export function burst(f: BossFight, big: boolean): void {
   const x = f.at[0] + fxRng.range(-spread, spread);
   const y = f.at[1] + fxRng.range(-spread, spread * 0.6);
   const light = f.profile.light;
-  lights.add(x, y, big ? 90 : 46, light, 0.9, big ? 0.6 : 0.3);
-  lights.add(x, y, big ? 22 : 12, WHITE, 0.9, 0.12);
+  lights.add(x, y, big ? 60 : 26, light, big ? 0.5 : 0.4, big ? 0.35 : 0.2);
   flare(x, y, light, big ? 30 : 14, big ? 220 : 150);
   shake(big ? 0.4 : 0.15, big ? 4 : 2);
   if (big) sfx.boom();
   else sfx.hit(true, fxRng.range(0.7, 1.1));
 }
 
-export function finaleFlash(f: BossFight): void {
+/** the world crawls while the body cracks, and at a boss's end nothing else on the field may act */
+export function holdBreath(f: BossFight): void {
+  slowWorld(BODY_BREAK.at);
+  if (f.kind !== "boss") return;
+  for (const e of game.enemies) if (e.hp > 0) Object.assign(e, { stun: BOSS_FINALE.done.boss, stagger: 0 });
+}
+
+function clearField(light: number): void {
+  const { sparks } = lightLook(light);
+  for (const e of game.enemies) {
+    const [x, y] = enemyCenter(e);
+    for (let i = 0; i < CLEAR_SPARKS; i++)
+      particles.spawn(PK.EMBER, x, y, fxRng.range(-50, 50), fxRng.range(-110, -30), fxRng.range(0.4, 0.8), { sparks });
+  }
+  game.enemies = [];
+  game.fx = game.fx.filter((effect) => !effect.rift);
+}
+
+export function bodyBreaks(f: BossFight): void {
   const light = f.profile.light;
   game.flash = Math.max(game.flash, BOSS_FINALE.flash);
-  game.fx.push(createFloorRing(f.at[0], GROUND, BOSS_SHIFT.ring * 1.4, lightRamp(light), 0.9));
-  lights.add(f.at[0], f.at[1], BOSS_ENTRANCE.light * 1.4, light, 1, 1.2);
-  flare(f.at[0], f.at[1], light, 48, 280);
+  game.fx.push(
+    createFloorRing(f.at[0], GROUND, BOSS_SHIFT.ring * (f.kind === "boss" ? 1.4 : 0.9), lightRamp(light), 0.9),
+  );
+  lights.add(f.at[0], f.at[1], BOSS_ENTRANCE.light * 1.2, light, 1, 1);
+  flare(f.at[0], f.at[1], light, f.kind === "boss" ? 48 : 28, 260);
+  if (f.kind === "boss") clearField(light);
   shake(0.6, 5);
+  sfx.shatter(0.6);
+  sfx.boom();
   sfx.thunder();
 }
 

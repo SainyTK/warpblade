@@ -1,7 +1,7 @@
 import { FLINCH } from "../../constants/combat";
 import type { Enemy } from "../../types/enemy";
 import { actOnFoe, stageFoePace } from "../adventure";
-import { bossHeld } from "../bossFight";
+import { bossHeld, playsScript } from "../bossFight";
 import { coop } from "../coopHooks";
 import { asFoe } from "../foeFx";
 import { game, hero } from "../state";
@@ -40,7 +40,7 @@ function updateEnemy(e: Enemy, dt: number): void {
   room?.nearest(e.x, e.y);
   tickReel(e, dt);
   const status = updateStatus(e, dt);
-  if (e.hp <= 0 || bossHeld(e)) return;
+  if (e.hp <= 0 || bossHeld(e) || playsScript(e, dt)) return;
   room?.nearest(e.x, e.y);
   const [cx, cy] = enemyCenter(e);
   const ts = status * fieldPace(cx, cy, e.rank) * stageFoePace();

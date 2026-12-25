@@ -101,7 +101,7 @@ export function updateTomeguard(e: Enemy, dt: number, ts: number): void {
   e.x = clampStageX(e.x + e.vx * dt, 10);
   e.y = GROUND;
   eachStanding(() => {
-    if (e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
+    if (e.rank === "minion" && e.state === "walk" && e.halt <= 0 && boxHit(enemyBox(e), heroBox()))
       hurtHero(TOMEGUARD_HITS.touch * e.power, e.x);
   });
 }
