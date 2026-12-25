@@ -1,10 +1,11 @@
 import { parseArgs } from "node:util";
+import { cerise } from "./bots/cerise.ts";
 import { mash } from "./bots/mash.ts";
 import { thinker } from "./bots/thinker.ts";
 import { loadGame } from "./load.ts";
 import { play } from "./play.ts";
 
-const BOTS = { mash, thinker };
+const BOTS = { mash, thinker, cerise };
 
 const { values } = parseArgs({
   options: {
