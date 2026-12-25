@@ -62,7 +62,7 @@ export const expectedDamage = (level: number): number => along(EXPECTED_HERO_DAM
 const hitAt = (level: number, mods: StageMods): number => FOE_HIT * expectedDamage(level) * mods.hp;
 
 export const bandDamage = (level: number, mods: StageMods): number =>
-  (1 + FOE_BAND.damagePerLevel * (clamp(level, 1, MAX_LEVEL) - 1)) * mods.damage;
+  FOE_BAND.damage * (1 + FOE_BAND.damagePerLevel * (clamp(level, 1, MAX_LEVEL) - 1)) * mods.damage;
 
 export type HitRole = keyof typeof ROLE_HITS;
 

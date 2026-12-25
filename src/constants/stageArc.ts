@@ -25,6 +25,7 @@ export const FODDER_PICK = 3;
 export const PACK_ELITE = { flyer: 0.7, spacing: 1.7 } as const;
 
 export const FOE_BAND = {
+  damage: 2,
   damagePerLevel: 0.034,
   goldShare: 0.4,
   summonXpOfLevel: 0.1,

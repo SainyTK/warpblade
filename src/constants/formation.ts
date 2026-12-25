@@ -2,9 +2,10 @@ export const FORMATION = {
   beat: 0.1,
   engage: 150,
   lift: 84,
+  coolPace: 1.6,
   turnsByShare: [
     [0, 2],
-    [0.4, 3],
+    [0.3, 3],
   ],
   turnsByWave: { base: 2, every: 10, most: 4 },
   turnsBesideBigFoe: 2,

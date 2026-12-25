@@ -18,7 +18,7 @@ import { updateStatus } from "./status";
 function attackPace(e: Enemy): number {
   const [cx, cy] = enemyCenter(e);
   const near = Math.abs(hero.x - cx) <= FORMATION.engage && Math.abs(hero.y - cy) <= FORMATION.lift;
-  return near || e.duel.steel > 0 || e.rank !== "minion" ? 1 : 0;
+  return near || e.duel.steel > 0 || e.rank !== "minion" ? FORMATION.coolPace : 0;
 }
 
 /** a tripped or landed foe lies still and slides to a stop */
