@@ -8,7 +8,7 @@ import { PK } from "../types/particle";
 import { bigFoeStands } from "./adventure";
 import { showBanner } from "./banners";
 import { fall, home } from "./coins";
-import { coop } from "./coopHooks";
+import { coop, playerTag } from "./coopHooks";
 import { cue } from "./cue";
 import { createFloorRing } from "./effects/floorRing";
 import { refreshProgress } from "./progress";
@@ -42,9 +42,7 @@ function announceShard(kind: ShardKind): void {
     return;
   }
   const label = kind === "heart" ? "HP" : "Energy";
-  const room = coop();
-  const who = room ? `P${room.slot() + 1} ` : "";
-  showBanner(`${who}${SHARD_NAME[kind]} +${SHARD_GAIN[kind]} max ${label}`, 1.6, "build");
+  showBanner(`${playerTag()}${SHARD_NAME[kind]} +${SHARD_GAIN[kind]} max ${label}`, 1.6, "build");
 }
 
 function gainShard(s: Shard): void {

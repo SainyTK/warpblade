@@ -63,6 +63,10 @@
             {
               "kind": "note",
               "text": "A guest who leaves during a run reads that their coins are in the bank."
+            },
+            {
+              "kind": "note",
+              "text": "When a player takes a class or an ascension, the banner names the player, for example P2 Storm Ronin."
             }
           ]
         },

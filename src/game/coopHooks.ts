@@ -66,5 +66,7 @@ export function eachStanding(run: () => void): void {
 /** which hero is in play, for a hazard that strikes each hero once: always 0 in solo play */
 export const heroSlot = (): number => hooks?.slot() ?? 0;
 
+export const playerTag = (): string => (hooks ? `P${heroSlot() + 1} ` : "");
+
 /** the round trip of the hero in play's link, in seconds: 0 in solo play and for the host, -1 for a guest not measured */
 export const heroInputLag = (): number => hooks?.inputLag() ?? 0;

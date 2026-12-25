@@ -19,7 +19,7 @@ import { withShards } from "../utils/shards";
 import { computeStats } from "../utils/stats";
 import { notePicksDue } from "./adventure";
 import { showBanner } from "./banners";
-import { coop } from "./coopHooks";
+import { coop, playerTag } from "./coopHooks";
 import { createFloorRing } from "./effects/floorRing";
 import { feat } from "./feat";
 import { character, freshProgress, fxRng, game, hero, lights, particles, progress } from "./state";
@@ -136,7 +136,7 @@ function takeClass(id: string): void {
   takeForm(id);
   refreshProgress();
   hero.hp = progress.stats.hp;
-  showBanner(formOf(character, id).name, 2.4, "build");
+  showBanner(`${playerTag()}${formOf(character, id).name}`, 2.4, "build");
   noteSeen(formSeenId(character.id, id));
   feat({ kind: "classTaken", hero: character.id, form: id });
 }
@@ -145,7 +145,7 @@ function takeAscension(id: string): void {
   progress.build = { ...progress.build, ascension: id };
   ascend();
   const name = character.forms.ascensions.find((a) => a.id === id)?.name ?? id;
-  showBanner(name, 2.4, "build");
+  showBanner(`${playerTag()}${name}`, 2.4, "build");
   noteSeen(ascensionSeenId(id));
   feat({ kind: "ascended", hero: character.id, ascension: id });
 }
