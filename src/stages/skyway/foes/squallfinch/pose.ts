@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { FINCH_SWOOP } from "./moves";
 
 export interface FinchPose {
@@ -13,7 +11,7 @@ export interface FinchPose {
 
 export function finchPose(e: Enemy, time: number): FinchPose {
   if (e.state === "wind") {
-    const charge = clamp(e.st / (FINCH_SWOOP.windup * waveScale(game.wave).windup));
+    const charge = clamp(e.st / FINCH_SWOOP.windup);
     return { flap: -1 + Math.sin(time * 50) * 0.1, spread: 1, tilt: -0.35 * charge, charge };
   }
   if (e.state === "dive") return { flap: 0, spread: 0, tilt: Math.atan2(e.vy, Math.abs(e.vx) || 1), charge: 1 };

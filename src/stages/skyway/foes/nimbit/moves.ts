@@ -57,7 +57,7 @@ function hop(e: Enemy, dt: number): void {
 export function updateNimbit(e: Enemy, dt: number, ts: number): void {
   const scale = waveScale(game.wave);
   if (e.state === "walk") amble(e, dt);
-  else if (e.state === "wind") windUp(e, dt, NIMBIT_HOP.windup * scale.windup);
+  else if (e.state === "wind") windUp(e, dt, NIMBIT_HOP.windup);
   else if (e.state === "hop") hop(e, dt);
   else {
     e.vx = approach(e.vx, 0, 200 * dt);

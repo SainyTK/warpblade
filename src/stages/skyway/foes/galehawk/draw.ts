@@ -1,9 +1,7 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { WHITE } from "../../../../utils/color";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SKY_FOES as C } from "../colors";
 import { featherWing, type WingStyle } from "../wing";
 import { HAWK_DIVE } from "./update";
@@ -24,7 +22,7 @@ interface HawkPose {
 
 function poseOf(e: Enemy, time: number): HawkPose {
   if (e.state === "wind") {
-    const charge = clamp(e.st / (HAWK_DIVE.windup * waveScale(game.wave).windup));
+    const charge = clamp(e.st / HAWK_DIVE.windup);
     return { flap: -1 + Math.sin(time * 40) * 0.06, spread: 0.95, tilt: -0.3 * charge, charge, reach: charge };
   }
   if (e.state === "dive") {

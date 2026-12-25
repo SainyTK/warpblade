@@ -14,7 +14,7 @@ import { waveScale } from "../../../../utils/progression";
 import { BAT_SPARKS } from "./colors";
 import { BAT, BAT_HITS } from "./constants";
 
-export const batTell = (): number => BAT.tell * waveScale(game.wave).windup;
+export const batTell = (): number => BAT.tell;
 
 function flit(e: Enemy, dt: number): void {
   const dx = hero.x - e.x;

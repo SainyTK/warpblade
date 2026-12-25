@@ -42,7 +42,7 @@ function burst(e: Enemy): void {
 }
 
 export function swellTime(e: Enemy): number {
-  return (e.n === 1 ? PUFF.provoked : PUFF.swell) * waveScale(game.wave).windup;
+  return e.n === 1 ? PUFF.provoked : PUFF.swell;
 }
 
 export function updateSporepuff(e: Enemy, dt: number, ts: number): void {

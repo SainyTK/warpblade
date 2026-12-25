@@ -77,7 +77,6 @@ function pickAttack(e: Enemy): Attack {
 
 function startAttack(e: Enemy, attack: Attack): void {
   lastAttack.set(e, attack);
-  const windup = waveScale(game.wave).windup;
   if (attack === "slam") {
     Object.assign(e, { state: "charge", st: 0, n: 0 });
     game.fx.push(createSlamMark(e, SMITH_POINTS.hammer));
@@ -93,7 +92,7 @@ function startAttack(e: Enemy, attack: Attack): void {
         x: e.x + e.face * SMITH_POINTS.mouthX,
         y: e.y - SMITH_POINTS.mouthY,
         dir: e.face,
-        warm: SMITH_TIMES.warm * windup,
+        warm: SMITH_TIMES.warm,
         burn: SMITH_TIMES.burn,
         damage: SMITH_HITS.breath * e.power,
       }),
@@ -196,7 +195,6 @@ function rest(e: Enemy): number {
 
 export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
-  const windup = waveScale(game.wave).windup;
   const calm = e.state === "walk" || e.state === "recover";
   if (calm && e.phase < 2 && e.hp <= e.max * SMITH_ENRAGE) crackArmor(e);
   if (e.state === "walk") {
@@ -210,7 +208,7 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
     if (e.cd <= 0 && hero.state !== "dead" && foeSees(e)) startAttack(e, pickAttack(e));
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, 0, 300 * dt);
-    const wind = (e.n > 0 ? SMITH_TIMES.quickSlam : SMITH_TIMES.slam) * windup;
+    const wind = e.n > 0 ? SMITH_TIMES.quickSlam : SMITH_TIMES.slam;
     if (fxRng.chance(0.5 * ts))
       particles.spawn(PK.EMBER, e.x - e.face * 10, e.y - 82, fxRng.range(-10, 10), -10, 0.4, {
         sparks: FORGE_SPARKS.molten,
@@ -226,19 +224,19 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 300 * dt);
-    if (e.st >= SMITH_TIMES.volley * windup) throwIngots(e);
+    if (e.st >= SMITH_TIMES.volley) throwIngots(e);
   } else if (e.state === "shoot") {
     if (e.st >= SMITH_TIMES.throw) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
-    if (e.st >= SMITH_TIMES.warm * windup) Object.assign(e, { state: "beam", st: 0 });
+    if (e.st >= SMITH_TIMES.warm) Object.assign(e, { state: "beam", st: 0 });
   } else if (e.state === "beam") {
     if (e.st >= SMITH_TIMES.burn) endBurn(e);
   } else if (e.state === "drift") {
     updateSpent(e);
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 300 * dt);
-    if (e.st >= SMITH_TIMES.summon * windup) {
+    if (e.st >= SMITH_TIMES.summon) {
       spawnFromAnvil(e.x - e.face * SMITH_POINTS.anvil, -e.face);
       shake(0.2, 2);
       sfx.block();
@@ -246,7 +244,7 @@ export function updateCindersmith(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "hop") {
     e.vx = approach(e.vx, 0, 300 * dt);
-    if (e.st >= SMITH_TIMES.roar * windup) callRain(e);
+    if (e.st >= SMITH_TIMES.roar) callRain(e);
   } else if (e.state === "burrow") {
     if (e.st >= SMITH_TIMES.crack) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= rest(e)) Object.assign(e, { state: "walk", st: 0, cd: rng.range(0.2, 0.6) });

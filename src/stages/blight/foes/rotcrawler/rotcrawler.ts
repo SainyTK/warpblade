@@ -54,7 +54,6 @@ function startRoll(e: Enemy): void {
 
 export function updateRotcrawler(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") {
     turnToHero(e, dt);
     const moving = (Math.abs(dx) > 10 || !foeSees(e)) && e.halt <= 0;
@@ -64,8 +63,8 @@ export function updateRotcrawler(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
     if (Math.floor(e.st * 8) !== Math.floor((e.st - dt) * 8)) dust(e.x + fxRng.range(-6, 6), GROUND, 1);
-    if (e.pinned > 0) e.st = Math.min(e.st, ROLL.shake * windup * 0.9);
-    if (e.st >= ROLL.shake * windup) startRoll(e);
+    if (e.pinned > 0) e.st = Math.min(e.st, ROLL.shake * 0.9);
+    if (e.st >= ROLL.shake) startRoll(e);
   } else if (e.state === "lunge" && (e.pinned > 0 || (e.st > 0.05 && e.vx === 0))) {
     bonk(e);
   } else if (e.state === "lunge") {
@@ -80,7 +79,7 @@ export function updateRotcrawler(e: Enemy, dt: number, ts: number): void {
     const wall = (e.face < 0 && e.x <= stageLeft() + 10) || (e.face > 0 && e.x >= stageRight() - 10);
     if (wall) bonk(e);
     else if (Math.abs(e.x - e.ax) >= ROLL.reach) Object.assign(e, { state: "recover", st: 0, vx: e.vx * 0.4 });
-  } else if (e.st >= ROLL.recover * windup) {
+  } else if (e.st >= ROLL.recover) {
     Object.assign(e, { state: "walk", st: 0, cd: rng.range(1.2, 2) * waveScale(game.wave).cooldown });
   }
   if (e.state !== "walk" && e.state !== "lunge") e.vx -= e.vx * 4 * dt;

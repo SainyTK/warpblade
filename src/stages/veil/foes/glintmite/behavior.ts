@@ -41,7 +41,7 @@ export function updateGlintmite(e: Enemy, dt: number): void {
     if (e.cd <= 0 && near && facesHero(e) && hero.state !== "dead") Object.assign(e, { state: "wind", st: 0 });
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= MITE.wind * scale.windup && e.pinned <= 0) {
+    if (e.st >= MITE.wind && e.pinned <= 0) {
       Object.assign(e, { state: "hop", st: 0, n: 0, vx: e.face * MITE.hop, vy: -MITE.rise });
       sfx.lunge();
       dust(e.x, GROUND, 2, -e.face);

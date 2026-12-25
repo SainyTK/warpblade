@@ -16,7 +16,7 @@ import { GARGOYLE, GARGOYLE_HITS } from "./constants";
 import { createLandingMark } from "./marker";
 import { createRubble } from "./rubble";
 
-export const foldTime = (): number => GARGOYLE.fold * waveScale(game.wave).windup;
+export const foldTime = (): number => GARGOYLE.fold;
 const seat = (): number => GROUND - GARGOYLE.sit;
 
 function hover(e: Enemy, dt: number): void {

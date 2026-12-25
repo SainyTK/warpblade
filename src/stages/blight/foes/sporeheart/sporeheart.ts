@@ -48,7 +48,7 @@ const HOLD: Record<HeartMove, number> = {
 };
 
 const windOf = (e: Enemy, move: HeartMove): number =>
-  WIND[move] * waveScale(game.wave).windup * (e.phase === 2 && move !== "pulse" && move !== "sweep" ? 0.85 : 1);
+  WIND[move] * (e.phase === 2 && move !== "pulse" && move !== "sweep" ? 0.85 : 1);
 
 export const windTime = (e: Enemy, move: HeartMove): number => windOf(e, move);
 

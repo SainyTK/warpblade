@@ -54,7 +54,7 @@ export function updateBookmite(e: Enemy, dt: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, -e.face * 8, 300 * dt);
     if (e.pinned > 0) e.st = Math.min(e.st, BOOKMITE.wind * 0.9);
-    if (e.st >= BOOKMITE.wind * waveScale(game.wave).windup) lunge(e);
+    if (e.st >= BOOKMITE.wind) lunge(e);
   } else if (e.state === "lunge") {
     e.vy += BOOKMITE.gravity * dt;
     e.y += e.vy * dt;

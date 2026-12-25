@@ -1,6 +1,4 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
-import { waveScale } from "../../../../utils/progression";
 
 export const WRAITH = {
   keepAway: 64,
@@ -15,5 +13,5 @@ export const WRAITH = {
 } as const;
 export const WRAITH_HITS = { keen: 17 } as const;
 
-export const drawTime = (): number => WRAITH.draw * waveScale(game.wave).windup;
+export const drawTime = (): number => WRAITH.draw;
 export const mouthAt = (e: Enemy): [number, number] => [e.x + e.face * 3, e.y - 5];

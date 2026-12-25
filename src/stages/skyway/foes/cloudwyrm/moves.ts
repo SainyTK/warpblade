@@ -27,7 +27,7 @@ function coil(e: Enemy, dt: number): void {
   if (e.cd > 0 || Math.abs(hero.x - e.x) > COIL.reach || !foeSees(e) || hero.state === "dead") return;
   e.face = Math.sign(hero.x - e.x) || e.face;
   Object.assign(e, { state: "wind", st: 0, ax: aimAt(e) });
-  game.fx.push(createAimLine(e, BREATH.windup * waveScale(game.wave).windup));
+  game.fx.push(createAimLine(e, BREATH.windup));
   sfx.chime(4);
 }
 
@@ -51,7 +51,7 @@ function windUp(e: Enemy, dt: number, windup: number): void {
 export function updateCloudwyrm(e: Enemy, dt: number, ts: number): void {
   const scale = waveScale(game.wave);
   if (e.state === "drift") coil(e, dt);
-  else if (e.state === "wind") windUp(e, dt, BREATH.windup * scale.windup);
+  else if (e.state === "wind") windUp(e, dt, BREATH.windup);
   else if (e.state === "beam") {
     e.vx = approach(e.vx, -Math.cos(e.ax) * 20, 200 * dt);
     if (e.st >= BREATH.live) Object.assign(e, { state: "recover", st: 0 });

@@ -23,7 +23,7 @@ const WINDUP: Record<Attack, { state: EnemyState; time: number }> = {
 };
 
 const enraged = (e: Enemy): boolean => e.phase === 2;
-const windup = (e: Enemy): number => waveScale(game.wave).windup * (enraged(e) ? 0.82 : 1);
+const windup = (e: Enemy): number => (enraged(e) ? 0.82 : 1);
 
 function weights(e: Enemy): [Attack, number][] {
   const gap = Math.abs(hero.x - e.x);

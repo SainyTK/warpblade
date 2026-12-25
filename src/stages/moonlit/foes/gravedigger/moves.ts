@@ -27,8 +27,7 @@ export const DIGGER_HITS = { swing: 14, fling: 11, touch: 6 } as const;
 export const SWING = 0;
 export const SCOOP = 1;
 
-export const raiseTime = (e: Enemy): number =>
-  (e.n === SWING ? DIGGER.raise : DIGGER.dig) * waveScale(game.wave).windup;
+export const raiseTime = (e: Enemy): number => (e.n === SWING ? DIGGER.raise : DIGGER.dig);
 
 function shamble(e: Enemy, dt: number): void {
   turnToHero(e, dt);

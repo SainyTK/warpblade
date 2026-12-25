@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { hurting } from "../strike";
 
 export const BELL = {
@@ -24,7 +22,7 @@ export const BELL_MEND = 0.15;
 export const TOLL = 0;
 export const DROP = 1;
 
-export const windTime = (e: Enemy): number => (e.n === TOLL ? BELL.ring : BELL.rattle) * waveScale(game.wave).windup;
+export const windTime = (e: Enemy): number => (e.n === TOLL ? BELL.ring : BELL.rattle);
 
 export interface BellPose {
   swing: number;

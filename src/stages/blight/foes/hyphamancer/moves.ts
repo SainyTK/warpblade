@@ -5,7 +5,6 @@ import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
 import { TAU } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BLIGHT } from "../../colors";
 import { createRootEruption } from "../sporeheart/rootEruption";
 import { createWardLink, warded } from "../ward";
@@ -56,7 +55,7 @@ export function castWard(e: Enemy): void {
 }
 
 export function castRoots(e: Enemy, x: number): void {
-  const mark = HYPHA.root * waveScale(game.wave).windup;
+  const mark = HYPHA.root;
   const struck = new Set<number>();
   for (const [dx, delay] of ROOT_SPREAD)
     game.fx.push(createRootEruption(clampStageX(x + dx, 8), mark + delay, HYPHA_HITS.root * e.power, struck));

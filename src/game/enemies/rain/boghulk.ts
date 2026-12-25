@@ -198,19 +198,19 @@ export function updateBoghulk(e: Enemy, dt: number, ts: number): void {
     if (e.cd <= 0 && facesHero(e) && hero.state !== "dead") choose(e, dx);
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= HULK_WINDUP.slam * fast * scale.windup) {
+    if (e.st >= HULK_WINDUP.slam * fast) {
       Object.assign(e, { state: "swipe", st: 0 });
       slam(e);
     }
   } else if (e.state === "charge") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= HULK_WINDUP.wave * fast * scale.windup) {
+    if (e.st >= HULK_WINDUP.wave * fast) {
       rollWaves(e);
       Object.assign(e, { state: "shoot", st: 0 });
     }
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= HULK_WINDUP.globs * fast * scale.windup) {
+    if (e.st >= HULK_WINDUP.globs * fast) {
       lob(e);
       Object.assign(e, { state: "shoot", st: 0 });
     }

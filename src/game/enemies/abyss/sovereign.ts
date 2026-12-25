@@ -112,7 +112,7 @@ export function updateSovereign(e: Enemy, dt: number, ts: number): void {
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
     const windup = e.ax === AGAIN ? SOVEREIGN_WINDUP.again : SOVEREIGN_WINDUP.cleave;
-    if (e.st >= windup * ws.windup) {
+    if (e.st >= windup) {
       Object.assign(e, { state: "swipe", st: 0, vx: e.face * CLEAVE.step });
       sfx.lunge();
     }
@@ -130,13 +130,13 @@ export function updateSovereign(e: Enemy, dt: number, ts: number): void {
     if (e.st >= RIFT_STEP.sink + RIFT_STEP.rise) Object.assign(e, { state: "wind", st: 0, ax: 0 });
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= SOVEREIGN_WINDUP.call * ws.windup) {
+    if (e.st >= SOVEREIGN_WINDUP.call) {
       callPillars(e);
       Object.assign(e, { state: "recover", st: 0, n: SOVEREIGN_DID.call });
     }
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= SOVEREIGN_WINDUP.rend * ws.windup) {
+    if (e.st >= SOVEREIGN_WINDUP.rend) {
       rend(e);
       Object.assign(e, { state: "recover", st: 0, n: SOVEREIGN_DID.rend });
     }

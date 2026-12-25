@@ -36,17 +36,16 @@ function rest(e: Enemy, cd: number): void {
 }
 
 export function updateHyphamancer(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "summon") {
     if (fxRng.chance(0.6 * ts)) gather(e, BLIGHT.fungus[3]);
-    if (e.st >= HYPHA.raise * windup) {
+    if (e.st >= HYPHA.raise) {
       castWard(e);
       Object.assign(e, { state: "recover", st: HYPHA.recover * 0.5 });
     }
   } else if (e.state === "wind") {
     if (fxRng.chance(0.6 * ts)) gather(e, BLIGHT.spore[3]);
-    if (e.st >= HYPHA.lift * windup) Object.assign(e, { state: "shoot", st: 0 });
+    if (e.st >= HYPHA.lift) Object.assign(e, { state: "shoot", st: 0 });
   } else if (e.state === "shoot") {
     if (e.st >= HYPHA.plant) Object.assign(e, { state: "recover", st: 0 });
   } else if (e.st >= HYPHA.recover) rest(e, rng.range(1.5, 2.3));

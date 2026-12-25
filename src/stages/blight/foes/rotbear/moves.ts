@@ -8,7 +8,6 @@ import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
 import { TAU } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { BLIGHT_SPARKS } from "../../colors";
 import { createPoisonCloud } from "../../spores";
 import { BEAR } from "./colors";
@@ -19,7 +18,7 @@ export const pawsX = (e: Enemy): number => e.x + e.face * 20;
 
 export function startRear(e: Enemy): void {
   Object.assign(e, { state: "wind", st: 0, n: 0 });
-  const mark = BEAR_TIMES.rear * waveScale(game.wave).windup;
+  const mark = BEAR_TIMES.rear;
   game.fx.push(createBearShockwave(e, pawsX(e), mark, BEAR_HITS.wave * e.power));
   sfx.swingHeavy(0.6);
 }

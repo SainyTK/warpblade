@@ -1,7 +1,5 @@
 import type { Enemy } from "../../../types/enemy";
 import { clamp } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { MAW_DID, MAW_WINDUP } from "./maw";
 import type { Pt } from "./paint";
 
@@ -18,21 +16,20 @@ export interface MawPose {
 
 /** the maw's jaws, gullet, rear and near hand for what it is doing now */
 export function mawPose(e: Enemy, t: number): MawPose {
-  const w = waveScale(game.wave).windup;
   const breathe = 0.12 + Math.sin(t * 2) * 0.06;
   const rest: MawPose = { gape: breathe, heat: 0.15, rear: 0, hand: [16, 0] };
   if (e.state === "wind") {
-    const k = clamp(e.st / (MAW_WINDUP.bite * w));
+    const k = clamp(e.st / MAW_WINDUP.bite);
     return { gape: 0.3 + k * 0.7, heat: k * 0.7, rear: -0.08 * k, hand: [14, 0] };
   }
   if (e.state === "lunge") return { gape: e.st < 0.1 ? 1 : 0, heat: 0.5, rear: 0.06, hand: [20, 0] };
   if (e.state === "charge") {
-    const k = clamp(e.st / (MAW_WINDUP.spit * w));
+    const k = clamp(e.st / MAW_WINDUP.spit);
     return { gape: 0.4 + k * 0.4, heat: 0.3 + k * 0.7, rear: -0.12 * k, hand: [15, 0] };
   }
   if (e.state === "shoot") return { gape: 0.9, heat: 1, rear: -0.15, hand: [15, 0] };
   if (e.state === "volley") {
-    const k = clamp(e.st / (MAW_WINDUP.rear * w));
+    const k = clamp(e.st / MAW_WINDUP.rear);
     return { gape: 0.3 + k * 0.3, heat: 0.2 + k * 0.4, rear: -0.45 * Math.sqrt(k), hand: [10 - k * 2, -10 - k * 22] };
   }
   if (e.state === "recover" && e.n === MAW_DID.slam && e.st < 0.35)

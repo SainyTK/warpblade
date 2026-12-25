@@ -15,8 +15,7 @@ import { createFloorMark } from "../floorMark";
 import { boxAheadOf, strikeOnceBy, touchHero } from "../strike";
 import { KNIGHT, KNIGHT_HITS, KNIGHT_MOVE } from "./constants";
 
-const windOf = (e: Enemy): number =>
-  (e.ay === KNIGHT_MOVE.bash ? KNIGHT.bashWind : KNIGHT.cleaveWind) * waveScale(game.wave).windup;
+const windOf = (e: Enemy): number => (e.ay === KNIGHT_MOVE.bash ? KNIGHT.bashWind : KNIGHT.cleaveWind);
 
 function choose(e: Enemy, gap: number): void {
   const move = gap < KNIGHT.cleaveReach ? KNIGHT_MOVE.cleave : KNIGHT_MOVE.bash;

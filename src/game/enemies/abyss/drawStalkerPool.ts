@@ -1,8 +1,6 @@
 import type { SpriteCanvas } from "../../../engine/sprite";
 import type { Enemy } from "../../../types/enemy";
 import { clamp } from "../../../utils/math";
-import { waveScale } from "../../../utils/progression";
-import { game } from "../../state";
 import { AC, VOID } from "./colors";
 import { fang, glowEye } from "./paint";
 import { RISE, SINK } from "./stalker";
@@ -19,7 +17,7 @@ const LENS: readonly (readonly [number, number])[] = [
 /** the shadow pool a stalker sinks into: a flat ink puddle with a crimson lip, cracking with light before it rises */
 export function drawStalkerPool(s: SpriteCanvas, e: Enemy, t: number): void {
   const time = t + e.seed;
-  const heat = e.state === "charge" ? clamp(e.st / (0.65 * waveScale(game.wave).windup)) : 0;
+  const heat = e.state === "charge" ? clamp(e.st / 0.65) : 0;
   const fade = e.state === "hop" ? 1 - clamp(e.st / RISE) : e.state === "burrow" && e.n === 0 ? clamp(e.st / SINK) : 1;
   const half = Math.round((7 + heat * 3) * fade);
   if (half < 2) return;

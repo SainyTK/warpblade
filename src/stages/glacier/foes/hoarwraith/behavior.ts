@@ -37,16 +37,16 @@ export function updateHoarwraith(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 200 * dt);
     e.vy = approach(e.vy, -14, 200 * dt);
-    if (e.st < WRAITH.wind * WRAITH.aimLock * scale.windup) aimDive(e);
+    if (e.st < WRAITH.wind * WRAITH.aimLock) aimDive(e);
     e.face = Math.sign(e.ax - e.x) || e.face;
-    if (e.st >= WRAITH.wind * scale.windup) startDive(e);
+    if (e.st >= WRAITH.wind) startDive(e);
   } else if (e.state === "dive") diveStep(e);
   else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 220 * dt);
     e.vy = approach(e.vy, 0, 220 * dt);
     e.face = Math.sign(hero.x - e.x) || e.face;
     if (fxRng.chance(0.6 * ts)) gatherWail(e);
-    if (e.st >= WRAITH.wail * scale.windup) {
+    if (e.st >= WRAITH.wail) {
       wail(e);
       Object.assign(e, { state: "shoot", st: 0 });
     }

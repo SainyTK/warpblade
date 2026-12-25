@@ -62,7 +62,7 @@ export function updateBlotmoth(e: Enemy, dt: number, ts: number): void {
         col: FOE.inkSheen,
         size: 0.5,
       });
-    if (e.st >= BLOTMOTH.wind * waveScale(game.wave).windup) swoopFrom(e);
+    if (e.st >= BLOTMOTH.wind) swoopFrom(e);
   } else if (e.state === "dive") swoop(e, dt);
   else {
     e.vx -= e.vx * 3 * dt;

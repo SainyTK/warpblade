@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { MITE_TIMES } from "./moves";
 
 export interface MitePose {
@@ -32,7 +30,7 @@ export function mitePose(e: Enemy, time: number): MitePose {
     return { ...rest, stride: moving ? time * 22 : 0, squash: moving ? Math.abs(Math.sin(time * 22)) * 0.06 : 0 };
   }
   if (e.state === "wind") {
-    const k = ease.outCubic(clamp(e.st / (MITE_TIMES.crouch * waveScale(game.wave).windup)));
+    const k = ease.outCubic(clamp(e.st / MITE_TIMES.crouch));
     return { ...rest, squash: 0.28 * k, tilt: 0.12 * k, shiver: Math.sin(time * 70) * 0.4 * k, gape: k, fierce: true };
   }
   if (e.state === "lunge") {

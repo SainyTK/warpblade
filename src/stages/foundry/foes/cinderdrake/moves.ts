@@ -118,7 +118,6 @@ function tired(e: Enemy, dt: number, ts: number): void {
 }
 
 export function updateCinderdrake(e: Enemy, dt: number, ts: number): void {
-  const scale = waveScale(game.wave);
   if (e.state === "drift") drift(e, dt);
   else if (e.state === "wind") {
     e.face = Math.sign(hero.x - e.x) || e.face;
@@ -129,7 +128,7 @@ export function updateCinderdrake(e: Enemy, dt: number, ts: number): void {
       particles.spawn(PK.EMBER, mx + fxRng.range(-6, 6), my + fxRng.range(-6, 6), (mx - e.x) * -0.5, 0, 0.3, {
         sparks: FORGE_SPARKS.molten,
       });
-    if (e.st >= DRAKE_TIMES.breathe * scale.windup) Object.assign(e, { state: "volley", st: 0, n: 0 });
+    if (e.st >= DRAKE_TIMES.breathe) Object.assign(e, { state: "volley", st: 0, n: 0 });
   } else if (e.state === "volley") {
     e.vx = approach(e.vx, 0, 200 * dt);
     if (e.n < DRAKE_MOVE.shots && e.st >= e.n * VOLLEY_GAP) shoot(e);
@@ -138,7 +137,7 @@ export function updateCinderdrake(e: Enemy, dt: number, ts: number): void {
     e.face = Math.sign(hero.x - e.x) || e.face;
     e.vx = approach(e.vx, -e.face * 20, 200 * dt);
     e.vy = approach(e.vy, -26, 200 * dt);
-    if (e.st >= DRAKE_TIMES.rise * scale.windup) startDive(e);
+    if (e.st >= DRAKE_TIMES.rise) startDive(e);
   } else if (e.state === "dive") {
     dive(e);
     return;

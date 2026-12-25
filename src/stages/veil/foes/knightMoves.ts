@@ -38,9 +38,9 @@ const CUT = 0;
 export const channelling = (e: Enemy): boolean => e.state === "summon";
 export const flickering = (e: Enemy): boolean => e.state === "wind" && e.n === BLINK;
 export const raising = (e: Enemy): boolean => (e.state === "wind" && e.n === CUT) || e.state === "charge";
-export const flickerTime = (): number => KNIGHT.flicker * waveScale(game.wave).windup;
-export const raiseTime = (): number => KNIGHT.raise * waveScale(game.wave).windup;
-export const arriveTime = (): number => KNIGHT.arrive * waveScale(game.wave).windup;
+export const flickerTime = (): number => KNIGHT.flicker;
+export const raiseTime = (): number => KNIGHT.raise;
+export const arriveTime = (): number => KNIGHT.arrive;
 
 function standable(x: number): boolean {
   if (x < stageLeft() + 12 || x > stageRight() - 12) return false;

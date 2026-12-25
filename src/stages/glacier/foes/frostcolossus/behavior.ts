@@ -46,13 +46,13 @@ export function updateFrostcolossus(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.4 * ts)) coreMotes(e);
-    if (e.st >= COLOSSUS.slamWind * scale.windup) slam(e);
+    if (e.st >= COLOSSUS.slamWind) slam(e);
   } else if (e.state === "swipe") {
     if (e.st >= COLOSSUS.slamActive) endSlam(e);
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 300 * dt);
     if (fxRng.chance(0.3 * ts)) coreMotes(e);
-    if (e.st >= COLOSSUS.callWind * scale.windup) callIcicles(e);
+    if (e.st >= COLOSSUS.callWind) callIcicles(e);
   } else {
     if (isExposed(e) && fxRng.chance(0.5 * ts)) coreMotes(e);
     if (e.st >= recoveryTime(e)) Object.assign(e, { state: "walk", st: 0, cd: rng.range(1.4, 2.1) * scale.cooldown });

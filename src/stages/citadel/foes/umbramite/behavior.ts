@@ -44,7 +44,7 @@ export function updateUmbramite(e: Enemy, dt: number, ts: number): void {
   if (e.state === "walk") crawl(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= MITE.wind * scale.windup) leap(e);
+    if (e.st >= MITE.wind) leap(e);
   } else if (e.state === "leap") {
     fly(e, dt);
     return;

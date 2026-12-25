@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, ease, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { HYPHA } from "./constants";
 
 export type Pt = readonly [number, number];
@@ -49,10 +47,9 @@ function raised(base: HyphaPose, k: number, lean: number): HyphaPose {
 }
 
 export function poseOf(e: Enemy, time: number): HyphaPose {
-  const windup = waveScale(game.wave).windup;
   const base = idle(time, e.state === "walk" && Math.abs(e.vx) > 3);
-  if (e.state === "summon") return raised(base, ease.outCubic(clamp(e.st / (HYPHA.raise * windup))), -1.5);
-  if (e.state === "wind") return raised(base, ease.outCubic(clamp(e.st / (HYPHA.lift * windup))), -1);
+  if (e.state === "summon") return raised(base, ease.outCubic(clamp(e.st / HYPHA.raise)), -1.5);
+  if (e.state === "wind") return raised(base, ease.outCubic(clamp(e.st / HYPHA.lift)), -1);
   if (e.state === "shoot") {
     const k = ease.outCubic(clamp(e.st / 0.08));
     return {

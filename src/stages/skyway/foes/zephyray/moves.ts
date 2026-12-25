@@ -23,7 +23,7 @@ function glide(e: Enemy, dt: number): void {
   e.face = Math.sign(hero.x - e.x) || e.face;
   if (e.cd > 0 || Math.abs(hero.x - e.x) > RAY_VOLLEY.reach || !foeSees(e) || hero.state === "dead") return;
   Object.assign(e, { state: "wind", st: 0, ax: aimAt(e) });
-  game.fx.push(createAimMark(e, RAY_VOLLEY.windup * waveScale(game.wave).windup));
+  game.fx.push(createAimMark(e, RAY_VOLLEY.windup));
   sfx.swing(0.5);
 }
 
@@ -55,12 +55,12 @@ export function updateZephyray(e: Enemy, dt: number, ts: number): void {
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 160 * dt);
     e.vy = approach(e.vy, 0, 160 * dt);
-    if (e.st < RAY_VOLLEY.windup * scale.windup * 0.7) {
+    if (e.st < RAY_VOLLEY.windup * 0.7) {
       e.face = Math.sign(hero.x - e.x) || e.face;
       e.ax = aimAt(e);
     }
     if (fxRng.chance(0.5 * ts)) gather(e);
-    if (e.st >= RAY_VOLLEY.windup * scale.windup) {
+    if (e.st >= RAY_VOLLEY.windup) {
       Object.assign(e, { state: "shoot", st: 0 });
       fire(e);
     }

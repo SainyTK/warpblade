@@ -1,10 +1,8 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Color } from "../../../../types/color";
 import type { Enemy } from "../../../../types/enemy";
 import { WHITE } from "../../../../utils/color";
 import { clamp, TAU } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { SKY_FOES as C } from "../colors";
 import { JELLY_TIMES } from "./update";
 
@@ -25,7 +23,7 @@ function tonesOf(e: Enemy, time: number): BellTones {
   if (e.state === "recover")
     return { base: C.bell[1], lit: C.bell[2], dark: C.bellDeep, core: C.bell[3], vein: C.bell[2] };
   if (e.state === "wind") {
-    const u = clamp(e.st / (JELLY_TIMES.windup * waveScale(game.wave).windup));
+    const u = clamp(e.st / JELLY_TIMES.windup);
     const rate = 10 + u * 34;
     const lit = Math.sin(e.st * rate) > 0.2 - u * 0.4;
     if (lit) return { base: C.bell[3], lit: C.volt[4], dark: C.bell[2], core: WHITE, vein: C.volt[4] };

@@ -28,8 +28,7 @@ function drift(e: Enemy, dt: number): void {
 }
 
 function aim(e: Enemy, dt: number, ts: number): void {
-  const scale = waveScale(game.wave);
-  const track = DRONE_TIMES.track * scale.windup;
+  const track = DRONE_TIMES.track;
   if (e.st < track) {
     e.vx = approach(e.vx, clamp((hero.x - e.x) * 4, -DRONE_MOVE.track, DRONE_MOVE.track), 300 * dt);
     e.vy = approach(e.vy, clamp((hero.y - DRONE_MOVE.hover - e.y) * 2, -40, 40), 160 * dt);
@@ -38,14 +37,14 @@ function aim(e: Enemy, dt: number, ts: number): void {
     e.vy = approach(e.vy, 0, 400 * dt);
     if (e.n === 0) {
       e.n = 1;
-      const mark = DRONE_TIMES.aim * scale.windup;
+      const mark = DRONE_TIMES.aim;
       game.fx.push(createPour(e, { x: e.x + e.face * 2, top: lipOf(e), mark, damage: DRONE_HITS.pour * e.power }));
       sfx.swing(0.6);
     }
   }
   if (fxRng.chance(0.3 * ts))
     particles.spawn(PK.SMOKE, e.x, e.y - 12, fxRng.range(-6, 6), -12, 0.5, { col: 0x3a2c28, size: 1.5 });
-  if (e.st >= track + DRONE_TIMES.aim * scale.windup) Object.assign(e, { state: "shoot", st: 0 });
+  if (e.st >= track + DRONE_TIMES.aim) Object.assign(e, { state: "shoot", st: 0 });
 }
 
 export function updateCrucibledrone(e: Enemy, dt: number, ts: number): void {

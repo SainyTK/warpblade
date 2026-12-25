@@ -7,7 +7,6 @@ import { boxHit, dust, heroBox, shake } from "../../../../game/world";
 import { sfx } from "../../../../services/audio";
 import type { Enemy } from "../../../../types/enemy";
 import { PK } from "../../../../types/particle";
-import { waveScale } from "../../../../utils/progression";
 import { createIceSpike } from "../cryomancer/spike";
 import { createIcicleDrop } from "../rimeclaw/icicleDrop";
 import { COLOSSUS_COLORS } from "./colors";
@@ -17,7 +16,7 @@ import { recoverFrom } from "./recovery";
 
 export function raiseSlam(e: Enemy): void {
   Object.assign(e, { state: "wind", st: 0 });
-  game.fx.push(createQuakeWarning(e, COLOSSUS.slamWind * waveScale(game.wave).windup));
+  game.fx.push(createQuakeWarning(e, COLOSSUS.slamWind));
   sfx.swing(0.6);
 }
 

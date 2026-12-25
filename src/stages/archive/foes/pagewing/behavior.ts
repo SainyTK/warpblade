@@ -61,7 +61,7 @@ export function updatePagewing(e: Enemy, dt: number, ts: number): void {
         col: FOE.paperGlint,
         size: 0.5,
       });
-    if (e.st >= PAGEWING_THROW.wind * waveScale(game.wave).windup) {
+    if (e.st >= PAGEWING_THROW.wind) {
       Object.assign(e, { state: "shoot", st: 0, vx: e.face * 30 });
       throwBlades(e);
     }

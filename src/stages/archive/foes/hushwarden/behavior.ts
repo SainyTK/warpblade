@@ -57,7 +57,6 @@ function landBook(e: Enemy): void {
 }
 
 export function updateHushwarden(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   e.n += dt;
   if (e.state === "walk") walk(e, dt);
   else if (e.state === "wind") {
@@ -67,7 +66,7 @@ export function updateHushwarden(e: Enemy, dt: number, ts: number): void {
         col: FOE.inkSheen,
         size: 0.6,
       });
-    if (e.st >= HUSHWARDEN.sweepWind * windup) {
+    if (e.st >= HUSHWARDEN.sweepWind) {
       Object.assign(e, { state: "swipe", st: 0, vx: e.face * 30 });
       sweep(e);
     }
@@ -78,7 +77,7 @@ export function updateHushwarden(e: Enemy, dt: number, ts: number): void {
     }
   } else if (e.state === "summon") {
     e.vx = approach(e.vx, 0, 200 * dt);
-    if (e.st >= HUSHWARDEN.summonCast * windup) {
+    if (e.st >= HUSHWARDEN.summonCast) {
       callAdds(e);
       Object.assign(e, { state: "recover", st: 0, ay: HUSHWARDEN.summonRecover });
     }

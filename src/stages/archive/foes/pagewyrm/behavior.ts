@@ -23,7 +23,6 @@ const WAVE_BIT = 8;
 const MARGIN = 22;
 
 const enraged = (e: Enemy): boolean => e.phase === 2;
-const windup = (): number => waveScale(game.wave).windup;
 const flagged = (e: Enemy, bit: number): boolean => (Math.round(e.ay) & bit) !== 0;
 const flag = (e: Enemy, bit: number): void => {
   e.ay = Math.round(e.ay) | bit;
@@ -217,7 +216,7 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
           col: FOE.letter,
           size: 0.7,
         });
-      if (e.st >= markTime(e) * windup()) {
+      if (e.st >= markTime(e)) {
         enter(e, "dive");
         splashAt(e.x, 22, 220);
         shake(0.3, 3);
@@ -228,7 +227,7 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
       erupt(e);
       break;
     case "charge":
-      if (e.st >= WYRM.storm.wind * windup()) {
+      if (e.st >= WYRM.storm.wind) {
         enter(e, "shoot");
         pageStorm(e);
       }
@@ -242,7 +241,7 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
       } else enter(e, "recover");
       break;
     case "wind":
-      if (e.st >= WYRM.wave.wind * windup()) enter(e, "swipe");
+      if (e.st >= WYRM.wave.wind) enter(e, "swipe");
       break;
     case "swipe":
       if (e.st >= WYRM.wave.slam && !flagged(e, WAVE_BIT)) {
@@ -253,7 +252,7 @@ export function updatePagewyrm(e: Enemy, dt: number): void {
       break;
     case "hop":
       e.face = Math.sign(hero.x - e.x) || e.face;
-      if (e.st >= WYRM.bite.coil * windup()) {
+      if (e.st >= WYRM.bite.coil) {
         enter(e, "lunge");
         sfx.lunge();
       }

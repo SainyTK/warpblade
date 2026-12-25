@@ -52,7 +52,7 @@ export function updateSnowflit(e: Enemy, dt: number, ts: number): void {
     e.vx = approach(e.vx, 0, 220 * dt);
     e.vy = approach(e.vy, -18, 220 * dt);
     e.face = Math.sign(hero.x - e.x) || e.face;
-    if (e.st >= FLIT.wind * scale.windup) startDive(e);
+    if (e.st >= FLIT.wind) startDive(e);
   } else if (e.state === "dive") dive(e, dt);
   else {
     e.vy = approach(e.vy, -30, 160 * dt);

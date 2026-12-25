@@ -26,7 +26,7 @@ export function updateEye(e: Enemy, dt: number, ts: number): void {
   const hy = hero.y - 16;
   const dx = hx - e.x;
   const d = Math.hypot(dx, hy - e.y);
-  const windup = 0.75 * waveScale(game.wave).windup;
+  const windup = 0.75;
   if (e.state === "drift") {
     // each eye keeps its own distance and height, so a flock spreads out around Kael
     const tx = hx - e.side * (48 + e.seed * 5);

@@ -155,14 +155,13 @@ export function updateOakheart(e: Enemy, dt: number, ts: number): void {
   if (e.phase === 1 && e.hp < e.max * OAK_ENRAGE) e.phase = 2;
   const enraged = e.phase === 2;
   if (enraged && !split.has(e)) splitBark(e);
-  const w = waveScale(game.wave).windup;
   if (e.state === "walk") {
     turnToHero(e, dt);
     e.vx = approach(e.vx, Math.abs(dx) > 14 ? e.face * (enraged ? 26 : 18) : 0, 140 * dt);
     if (e.cd <= 0 && facesHero(e) && hero.state !== "dead") choose(e, dx, enraged);
   } else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
-    if (e.st >= OAK_TIMES.sweep * (enraged ? 0.8 : 1) * w) {
+    if (e.st >= OAK_TIMES.sweep * (enraged ? 0.8 : 1)) {
       Object.assign(e, { state: "swipe", st: 0 });
       sweep(e);
     }
@@ -184,7 +183,7 @@ export function updateOakheart(e: Enemy, dt: number, ts: number): void {
         },
       );
     const rain = e.n === OAK_MOVE.canopy;
-    if (e.st >= (rain ? CANOPY.windup : OAK_TIMES.volley) * w) {
+    if (e.st >= (rain ? CANOPY.windup : OAK_TIMES.volley)) {
       Object.assign(e, { state: "shoot", st: 0 });
       if (rain) canopy(e);
       else lobAcorns(e, enraged);

@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { hurting } from "../strike";
 
 export const HOUND = {
@@ -23,8 +21,7 @@ export const HOUND_HITS = { pounce: 20, snap: 16, touch: 8 } as const;
 export const POUNCE = 0;
 export const SNAP = 1;
 
-export const windTime = (e: Enemy): number =>
-  (e.n === POUNCE ? HOUND.crouch : HOUND.snapWind) * waveScale(game.wave).windup;
+export const windTime = (e: Enemy): number => (e.n === POUNCE ? HOUND.crouch : HOUND.snapWind);
 
 export interface HoundPose {
   crouch: number;

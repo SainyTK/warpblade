@@ -63,7 +63,7 @@ function swoop(e: Enemy, dt: number): void {
 export function updateSquallfinch(e: Enemy, dt: number, ts: number): void {
   const scale = waveScale(game.wave);
   if (e.state === "drift") hover(e, dt);
-  else if (e.state === "wind") windUp(e, dt, FINCH_SWOOP.windup * scale.windup);
+  else if (e.state === "wind") windUp(e, dt, FINCH_SWOOP.windup);
   else if (e.state === "dive") swoop(e, dt);
   else {
     e.vx = approach(e.vx, 0, 140 * dt);

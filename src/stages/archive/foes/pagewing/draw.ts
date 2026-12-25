@@ -1,10 +1,8 @@
 import { detailCanvas, type SpriteCanvas } from "../../../../engine/sprite";
-import { game } from "../../../../game/state";
 import type { Color } from "../../../../types/color";
 import type { Enemy } from "../../../../types/enemy";
 import { scale } from "../../../../utils/color";
 import { clamp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { FOE } from "../colors";
 import { PAGEWING_THROW } from "./behavior";
 
@@ -132,7 +130,7 @@ export function drawPagewing(e: Enemy, t: number): SpriteCanvas {
   s.set(6, bob - 2.5, hot ? FOE.eyeHot : FOE.eye);
   if (hot) s.set(6.5, bob - 2, FOE.eye);
   s.commit(false);
-  if (e.state === "wind") blades(s, clamp(e.st / (PAGEWING_THROW.wind * waveScale(game.wave).windup)));
+  if (e.state === "wind") blades(s, clamp(e.st / PAGEWING_THROW.wind));
   page(s, root, wingAngle, WING.length, WING.width, 1, 3);
   s.outline(FOE.outline);
   return s;

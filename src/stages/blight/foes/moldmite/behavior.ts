@@ -42,12 +42,11 @@ function hop(e: Enemy): void {
 }
 
 export function updateMoldmite(e: Enemy, dt: number, ts: number): void {
-  const windup = waveScale(game.wave).windup;
   if (e.state === "walk") scuttle(e, dt);
   else if (e.state === "wind") {
     e.vx = approach(e.vx, 0, 400 * dt);
     if (fxRng.chance(6 * dt)) dust(e.x - e.face * 3, GROUND, 1, -e.face);
-    if (e.st >= MITE_TIMES.crouch * windup) {
+    if (e.st >= MITE_TIMES.crouch) {
       Object.assign(e, { state: "lunge", st: 0, n: 0 });
       sfx.swing(1.9);
     }

@@ -1,7 +1,5 @@
-import { game } from "../../../../game/state";
 import type { Enemy } from "../../../../types/enemy";
 import { clamp, lerp } from "../../../../utils/math";
-import { waveScale } from "../../../../utils/progression";
 import { CALL, SLAM } from "./constants";
 
 type Pt = readonly [number, number];
@@ -22,9 +20,8 @@ const REST_NEAR: Pt = [12, -13];
 const mixPt = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 
 export function colossusPose(e: Enemy, time: number): ColossusPose {
-  const scale = waveScale(game.wave).windup;
   if (e.state === "wind") {
-    const u = clamp(e.st / (SLAM.windup * scale));
+    const u = clamp(e.st / SLAM.windup);
     const lift = Math.sin(Math.min(1, u * 1.3) * (Math.PI / 2));
     const tremble = u > 0.75 ? Math.sin(time * 70) * 0.4 : 0;
     return {
@@ -54,7 +51,7 @@ export function colossusPose(e: Enemy, time: number): ColossusPose {
     };
   }
   if (e.state === "summon") {
-    const u = clamp(e.st / (CALL.windup * scale));
+    const u = clamp(e.st / CALL.windup);
     return {
       lean: -1.5 * u,
       bob: 0,

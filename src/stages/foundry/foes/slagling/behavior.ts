@@ -38,7 +38,7 @@ function land(e: Enemy): void {
 export function updateSlagling(e: Enemy, dt: number, ts: number): void {
   const dx = hero.x - e.x;
   const small = isSmall(e);
-  const windup = waveScale(game.wave).windup * (small ? 0.75 : 1);
+  const windup = small ? 0.75 : 1;
   if (e.state === "walk") {
     turnToHero(e, dt);
     const pulse = 0.55 + 0.45 * Math.abs(Math.sin((game.t + e.seed) * 3.5));

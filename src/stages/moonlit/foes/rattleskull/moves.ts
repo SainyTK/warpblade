@@ -15,7 +15,7 @@ import { freshStrike, reachBox, strikeOnce, touchHero } from "../strike";
 export const SKULL = { pace: 34, reach: 38, chatter: 0.45, leap: 0.36, leapSpeed: 150, arc: 12, recover: 0.6 } as const;
 export const SKULL_HITS = { bite: 7, touch: 5 } as const;
 
-export const chatterTime = (): number => SKULL.chatter * waveScale(game.wave).windup;
+export const chatterTime = (): number => SKULL.chatter;
 
 function skitter(e: Enemy, dt: number): void {
   turnToHero(e, dt);

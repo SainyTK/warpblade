@@ -17,8 +17,8 @@ import { ROOTCALLER, ROOTCALLER_HITS } from "./constants";
 import { eruptRoots } from "./roots";
 import { callSlimes, mayCall } from "./summons";
 
-export const raiseTime = (): number => ROOTCALLER.raise * waveScale(game.wave).windup;
-export const callTime = (): number => ROOTCALLER.call * waveScale(game.wave).windup;
+export const raiseTime = (): number => ROOTCALLER.raise;
+export const callTime = (): number => ROOTCALLER.call;
 export const warded = (e: Enemy): boolean => e.state === "summon";
 export const staffFootX = (e: Enemy): number => e.x + e.face * 13;
 

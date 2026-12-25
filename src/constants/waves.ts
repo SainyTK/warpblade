@@ -37,7 +37,7 @@ export const WAVE_SCALE = { hp: 1.125, xp: 1.07, damage: 0.05 } as const;
 /** HP on top of the wave's scale, by rank */
 export const RANK_HP = { minion: 1, mini: 3, boss: 6 } as const;
 /** per wave after the first, foes wait less between attacks and wind up faster, down to these floors */
-export const AGGRESSION = { cooldown: 0.015, cooldownFloor: 0.6, windup: 0, windupFloor: 0.7 } as const;
+export const AGGRESSION = { cooldown: 0.015, cooldownFloor: 0.6 } as const;
 
 /**
  * From wave `from`, each normal wave whose number divides by `every` brings one elite among its quota, as its
