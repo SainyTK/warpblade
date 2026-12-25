@@ -68,7 +68,7 @@ export function paintBackdrop(out: ImageData, left: number, top: number): void {
     }
     if (wy >= H) {
       const fade = clamp((wy - H) / DEPTH_FADE);
-      return fade > bayerAt(wx, wy) ? P.sky[0] : scale(groundAt(wx, wy, P), floorToneAt(wx, wy));
+      return fade > bayerAt(wx, wy) ? P.sky[0] : scale((def.ground ?? groundAt)(wx, wy, P), floorToneAt(wx, wy));
     }
     let y = wy;
     while (y >= SLAB_SKIP && standing(x, y)) y -= SLAB_SKIP;

@@ -10,18 +10,25 @@ export interface DangerTint {
 
 const FLOOR_SHARE = 0.4;
 const LIFT = 0.05;
+const WHITE_SUM = 765;
 const FLOOR_FROM = GROUND * RES * PLATE_FW;
 
 export function tintForDanger(pixels: Uint32Array, danger: DangerTint, k: number): void {
-  const mean = (cr(danger.color) + cg(danger.color) + cb(danger.color)) / 3;
+  const tr = cr(danger.color);
+  const tg = cg(danger.color);
+  const tb = cb(danger.color);
+  const mean = (tr + tg + tb) / 3;
+  const most = Math.max(tr, tg, tb);
   for (let i = 0; i < pixels.length; i++) {
     const c = pixels[i];
     if (!c) continue;
     const m = danger.most * k * (i >= FLOOR_FROM ? FLOOR_SHARE : 1);
+    const bright = (cr(c) + cg(c) + cb(c)) / WHITE_SUM;
+    const share = m / (mean + (most - mean) * bright);
     pixels[i] = rgb(
-      cr(c) * (1 - m + (m * cr(danger.color)) / mean) + cr(danger.color) * LIFT * m,
-      cg(c) * (1 - m + (m * cg(danger.color)) / mean) + cg(danger.color) * LIFT * m,
-      cb(c) * (1 - m + (m * cb(danger.color)) / mean) + cb(danger.color) * LIFT * m,
+      cr(c) * (1 - m + share * tr) + tr * LIFT * m,
+      cg(c) * (1 - m + share * tg) + tg * LIFT * m,
+      cb(c) * (1 - m + share * tb) + tb * LIFT * m,
     );
   }
 }

@@ -2,6 +2,8 @@ import type { Depth } from "../../constants/depth";
 import type { Color, Ramp } from "../../types/color";
 import type { Rng } from "../../utils/rng";
 import type { DangerTint } from "../danger";
+import type { GroundPaint } from "../grounds";
+import type { LedgePaint } from "../ledge";
 import type { PlatePaint } from "../platePaint";
 import type { Tower } from "../towerPlaces";
 
@@ -63,6 +65,12 @@ export interface SceneDef {
   detail?(paint: PlatePaint, stream: Stream, k: number): void;
   /** the hue the whole picture leans toward as the boss comes near */
   danger?: DangerTint;
+  /** how a ledge is painted, plain stone when left out */
+  ledge?: LedgePaint;
+  /** the floor's picture for each art pixel, stone courses when left out */
+  ground?: GroundPaint;
+  /** the layers are painted solid, so a pixel that happens to match what is behind still belongs to its layer */
+  solid?: boolean;
   /** the towers of the mid layer, when the scene stands its own in place of the ruins */
   towers?: readonly Tower[];
   /** static: the layer between the towers and the floor, painted alone on a clear sheet */

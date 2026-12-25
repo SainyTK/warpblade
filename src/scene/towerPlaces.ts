@@ -23,6 +23,7 @@ export const RUIN_TOWERS: readonly Tower[] = [
 
 const MERLON = 6;
 const MERLON_DEEP = 4;
+const SHELL_STEP = 4;
 
 export function roofRow(tower: Tower, x: number, broken: boolean): number {
   const [tx, width, top, roof = broken ? "broken" : "worn"] = tower;
@@ -31,5 +32,6 @@ export function roofRow(tower: Tower, x: number, broken: boolean): number {
   if (roof === "worn") return Math.floor(top + from * 0.4);
   if (roof === "spire") return Math.floor(top + from * 3.2);
   if (roof === "battlement") return top + (Math.floor((x - tx) / (MERLON / 2)) % 2 ? MERLON_DEEP : 0);
-  return Math.floor(top + 9 + 7 * Math.sin((x - tx) * 0.9) + 5 * Math.sin(((x - tx) / width) * TAU));
+  const step = Math.floor((x - tx) / SHELL_STEP);
+  return Math.floor(top + 11 + 6 * Math.sin(step * 1.9 + tx) + 5 * Math.sin(((x - tx) / width) * TAU));
 }

@@ -1,12 +1,14 @@
 import { DEPTH } from "../../constants/depth";
 import { hex, mix } from "../../utils/color";
 import { drawFogBank, type FogBank } from "../fog";
+import { bastion } from "../grounds";
 import { scrollOf } from "../world";
 import { drawAsh } from "./abyss/ash";
 import { drawChunks } from "./abyss/chunks";
 import { EMBER_GLOW } from "./abyss/colors";
 import { drawEclipseLight } from "./abyss/eclipse";
 import { drawVoidFlames } from "./abyss/flames";
+import { spikedLedge } from "./abyss/ledge";
 import { paintCitadelFront, paintCitadelNear } from "./abyss/near";
 import { drawTearLight, paintAbyss } from "./abyss/paintAbyss";
 import { TOWERS } from "./abyss/towers";
@@ -68,12 +70,14 @@ const EMBER_HAZE: FogBank = { y: 140, deep: 18, count: 6, strength: 0.3, drift: 
 export const abyss: SceneDef = {
   palette: paletteAt,
   stars: (k) => Math.round(28 - k * 20),
-  windows: 0.14,
+  windows: 0.45,
   braziers: 0,
   mist: 0.7,
   detail: (paint, _r, k) => paintAbyss(paint, paletteAt(k), k),
   towers: TOWERS,
   danger: { color: hex("#ff5a4a"), most: 0.35 },
+  ledge: spikedLedge,
+  ground: bastion,
   near: (sheet, k) => paintCitadelNear(sheet, paletteAt(k), k),
   front: (sheet, k) => paintCitadelFront(sheet, paletteAt(k)),
   live(depth, t, k) {

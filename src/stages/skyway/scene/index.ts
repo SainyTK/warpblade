@@ -41,6 +41,8 @@ export const skywayScene: SceneDef = {
   },
   near: paintCloudSea,
   front: paintSkywayFront,
+  solid: true,
+  towers: [],
   danger: { color: hex("#b07ae8"), most: 0.5 },
   live(depth, t) {
     if (depth === DEPTH.sky) headLightning(t);

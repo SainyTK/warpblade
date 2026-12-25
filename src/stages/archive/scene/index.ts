@@ -26,6 +26,8 @@ export const archiveScene: SceneDef = {
   },
   near: paintArchiveNear,
   front: paintArchiveFront,
+  solid: true,
+  towers: [],
   danger: { color: hex("#8f78e8"), most: 0.6 },
   live(depth, t, _k, arena) {
     if (depth === DEPTH.mid && !arena) drawCandles(t);

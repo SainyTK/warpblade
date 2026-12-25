@@ -8,6 +8,7 @@ import { drawFogBank, drawShafts, type FogBank, type Shaft } from "../fog";
 import { scrollOf } from "../world";
 import { type SkyColors, skyColors } from "./day/colors";
 import { paintDayDetail } from "./day/detail";
+import { gardenLedge } from "./day/ledge";
 import { drawBirds, drawButterflies, drawDriftingClouds, drawSeedsAndMotes, drawStalks, setStalks } from "./day/life";
 import { paintDayFront, paintDayNear } from "./day/near";
 import { sunAt } from "./day/sky";
@@ -144,6 +145,7 @@ export const day: SceneDef = {
     setStalks(stalks, { foot: P.vine, stem: P.moss, tip: P.mossTip });
   },
   danger: { color: hex("#ff9a78"), most: 0.3 },
+  ledge: gardenLedge,
   near: (sheet, k) => paintDayNear(sheet, dayPalette(k)),
   front: (sheet, k) => paintDayFront(sheet, dayPalette(k)),
   live(depth, t, k) {
@@ -152,8 +154,8 @@ export const day: SceneDef = {
       glow(sun.x, sun.y, 64, colors.halo, 0.22 + k * 0.06);
       glow(sun.x, sun.y, 22, colors.core, 0.3);
       drawDriftingClouds(t, colors);
-    } else if (depth === DEPTH.mid) {
       drawShafts(SUN_SHAFTS, colors.halo, 0.1 + k * 0.08, t);
+    } else if (depth === DEPTH.mid) {
       drawFogBank(VALLEY_MIST, dayPalette(k).mist, scrollOf(DEPTH.mid), t);
     } else if (depth === DEPTH.far) {
       drawBirds(t);

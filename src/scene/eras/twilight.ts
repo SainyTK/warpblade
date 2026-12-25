@@ -6,6 +6,7 @@ import { fxRng, particles } from "../../game/state";
 import { PK } from "../../types/particle";
 import { hex, mix, WHITE } from "../../utils/color";
 import { drawFogBank, type FogBank } from "../fog";
+import { runeSlabs } from "../grounds";
 import { scrollOf } from "../world";
 import { drawFireflies, drawMoon } from "./night";
 import { paintMoon } from "./night/moon";
@@ -15,6 +16,7 @@ import { FLAME_MAGIC, FLAME_NIGHT, MOON_HALO, PLANET_LIGHT } from "./twilight/co
 import { veilAt } from "./twilight/growth";
 import { type CrystalLight, paintGrowths } from "./twilight/growths";
 import { paintIslands } from "./twilight/islands";
+import { crystalLedge } from "./twilight/ledge";
 import { drawFlames, drawGrowthLight, drawIslandLight, drawMotes, drawVeilLight } from "./twilight/life";
 import { paintVeilFront, paintVeilNear } from "./twilight/near";
 import { twilightPalette } from "./twilight/palette";
@@ -60,6 +62,8 @@ export const twilight: SceneDef = {
     crystalLights = paintGrowths(paint, P, k);
   },
   danger: { color: hex("#d878e8"), most: 0.25 },
+  ledge: crystalLedge,
+  ground: runeSlabs,
   near: (sheet, k) => paintVeilNear(sheet, twilightPalette(k), k),
   front: (sheet, k) => paintVeilFront(sheet, twilightPalette(k)),
   live(depth, t, k) {

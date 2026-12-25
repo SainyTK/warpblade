@@ -4,7 +4,7 @@ import { mix, scale } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { TAU } from "../../../utils/math";
 import { Rng } from "../../../utils/rng";
-import { Cutout, deadTree, hangingBranch, reeds } from "../../cutout";
+import { Cutout, deadTree, hangingBranch, reeds, tuft } from "../../cutout";
 import type { PlatePaint } from "../../platePaint";
 import type { ScenePalette } from "../sceneDef";
 import { RAIN_COLORS as RC } from "./palette";
@@ -56,5 +56,5 @@ export function paintMarshFront(sheet: PlatePaint, P: ScenePalette): void {
       0.4,
       dark,
     );
-  for (const x of [24, 160, 292, 350, 508, 590]) reeds(c, r, x, 184, 8, r.range(20, 24), dark);
+  for (const x of [24, 160, 292, 350, 508, 590]) tuft(c, r, x, 183, r.range(12, 20), 18, dark);
 }

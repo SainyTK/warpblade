@@ -44,10 +44,10 @@ export function* buildWorld(def: SceneDef, k: number, arena: boolean): Generator
   const skyStrip = fullStrip(DEPTH.sky, sky.plate);
   yield;
   const far = buildBackground(def, k, arena, DEPTH.far);
-  const farStrip = cutStrip(DEPTH.far, far.plate, sky.plate, far.layers);
+  const farStrip = cutStrip(DEPTH.far, far.plate, sky.plate, far.layers, def.solid);
   yield;
   const mid = buildBackground(def, k, arena, DEPTH.mid);
-  const midStrip = cutStrip(DEPTH.mid, mid.plate, far.plate, mid.layers);
+  const midStrip = cutStrip(DEPTH.mid, mid.plate, far.plate, mid.layers, def.solid);
   yield;
   const near = arena ? null : nearStrip(def, k);
   const front = arena ? null : frontStrip(def, k);

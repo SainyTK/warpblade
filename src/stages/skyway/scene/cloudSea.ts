@@ -10,6 +10,7 @@ import { SKYWAY_COLORS as S } from "./palette";
 import { type Billow, cloudLight, fieldAt, rampDither, SKY_ROWS } from "./picture";
 
 const SEED = 23;
+const EDGE = 40;
 export const SEA_TOP = 116;
 export const SEA_POCKETS: readonly Billow[] = [
   { x: 40, y: 140, r: 18 },
@@ -26,8 +27,11 @@ function billows(r: Rng): Billow[] {
     [SEA_TOP + 22, 12, 6],
     [SEA_TOP + 34, 14, 2],
   ] as const) {
-    for (let x = -10 + shift; x <= PLATE_W + 10; x += size * 1.3) {
-      out.push({ x: x + r.range(-3, 3), y: row + r.range(-3, 3), r: size + r.range(-2, 3) });
+    for (let x = shift; x < PLATE_W; x += size * 1.3) {
+      const b = { x: x + r.range(-3, 3), y: row + r.range(-3, 3), r: size + r.range(-2, 3) };
+      out.push(b);
+      if (b.x < EDGE) out.push({ ...b, x: b.x + PLATE_W });
+      if (b.x > PLATE_W - EDGE) out.push({ ...b, x: b.x - PLATE_W });
     }
   }
   return out;
@@ -46,13 +50,20 @@ export function paintFarBank(pic: Uint32Array): void {
   }
 }
 
+const JOIN = 48;
+
+function seamless(x: number, read: (x: number) => number): number {
+  const u = smooth(PLATE_W - JOIN, PLATE_W, x);
+  return u > 0 ? read(x) * (1 - u) + read(x - PLATE_W) * u : read(x);
+}
+
 export function paintCloudSea(sheet: PlatePaint): void {
   const all = billows(new Rng(SEED));
   for (let iy = (SEA_TOP - 4) * RES; iy < SKY_ROWS; iy++) {
     const y = iy / RES;
     for (let ix = 0; ix < PLATE_FW; ix++) {
       const x = ix / RES;
-      const texture = fbm(x * 0.1, y * 0.1);
+      const texture = seamless(x, (at) => fbm(at * 0.1, y * 0.1));
       const h = fieldAt(all, x, y);
       const below = y > SEA_TOP + 34;
       const solid = h.f > 0.42 + (texture - 0.5) * 0.25;

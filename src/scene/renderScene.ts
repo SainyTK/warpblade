@@ -27,7 +27,6 @@ import { drawShadows } from "./drawShadows";
 import { drawShards } from "./drawShards";
 import { drawForeground, drawWorld } from "./drawWorld";
 import { drawXpOrbs } from "./drawXpOrbs";
-import { paletteAt } from "./eras/sceneDef";
 import { scene } from "./scenery";
 
 const SHAKE_FULL = 0.25;
@@ -46,13 +45,12 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   const { def, k, arena } = scene();
   const cameraX = arena ? 0 : stageX;
   setViewX(cameraX);
-  const palette = paletteAt(def, k);
   clearLight();
   drawWorld(cameraX, game.t);
   drawAmbientLight();
   setCameraX(cameraX);
   if (!arena) {
-    drawAdventureTerrain(cameraX, game.t, palette);
+    drawAdventureTerrain(cameraX, game.t, def, k);
     drawStageHazardBack(cameraX, game.t);
     drawBossArenaBack();
   }

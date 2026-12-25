@@ -4,6 +4,7 @@ import { mix } from "../utils/color";
 import { Rng } from "../utils/rng";
 import { tintForDanger } from "./danger";
 import { paletteAt, type SceneDef, type ScenePalette, starsAt } from "./eras/sceneDef";
+import type { GroundPaint } from "./grounds";
 import { DECORATED, developPlate, LAYER } from "./plate";
 import { PlatePaint } from "./platePaint";
 import { groundAt, ridgeAt, ridgeTopAt, skyAt } from "./terrain";
@@ -52,9 +53,9 @@ function towers(bg: Uint32Array, P: ScenePalette, places: readonly Tower[], wind
 }
 
 /** stone courses with a lit lip, moss along the top */
-function ground(bg: Uint32Array, P: ScenePalette): void {
+function ground(bg: Uint32Array, P: ScenePalette, paint: GroundPaint): void {
   const r = new Rng(SEEDS.ground);
-  for (let y = GROUND; y < H; y++) for (let x = 0; x < PLATE_W; x++) bg[y * PLATE_W + x] = groundAt(x, y, P);
+  for (let y = GROUND; y < H; y++) for (let x = 0; x < PLATE_W; x++) bg[y * PLATE_W + x] = paint(x, y, P);
   for (let x = 0; x < PLATE_W; x++) {
     if (!r.chance(0.18)) continue;
     const h = r.int(1, 3);
@@ -122,7 +123,7 @@ export function buildBackground(
     part(LAYER.tower);
   }
   if (upTo >= DEPTH.floor) {
-    ground(bg, P);
+    ground(bg, P, def.ground ?? groundAt);
     part(LAYER.ground);
   }
   if (arena && upTo >= DEPTH.floor) {
@@ -133,7 +134,7 @@ export function buildBackground(
   }
   def.decorate?.(bg, new Rng(SEEDS.decorate), k);
   painted((i) => (layers[i] |= DECORATED));
-  const plate = developPlate(bg, layers, P);
+  const plate = developPlate(bg, layers, P, !def.ground);
   def.detail?.(new PlatePaint(plate, layers, arena, upTo), (part) => new Rng(SEEDS.detail + part * PART_STRIDE), k);
   if (def.danger && k > 0) tintForDanger(plate, def.danger, k);
   return { plate, layers };

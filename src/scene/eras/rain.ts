@@ -8,9 +8,11 @@ import { hex } from "../../utils/color";
 import { lerp } from "../../utils/math";
 import { Rng } from "../../utils/rng";
 import { drawFogBank, type FogBank } from "../fog";
+import { boardwalk } from "../grounds";
 import { scrollOf } from "../world";
 import { paintClouds, SUN } from "./rain/clouds";
 import { paintFloor } from "./rain/floor";
+import { plankLedge } from "./rain/ledge";
 import { drawBolt, drawTowerRims, drawWetFlash, lightningFlash } from "./rain/lightning";
 import { paintMarshFront, paintMarshNear } from "./rain/near";
 import { RAIN_COLORS as RC, rainPalette } from "./rain/palette";
@@ -48,6 +50,8 @@ export const rain: SceneDef = {
   },
   towers: MARSH_TOWERS,
   danger: { color: hex("#8ab4a0"), most: 0.45 },
+  ledge: plankLedge,
+  ground: boardwalk,
   near: (sheet, k) => paintMarshNear(sheet, rainPalette(k)),
   front: (sheet, k) => paintMarshFront(sheet, rainPalette(k)),
   live(depth, t, k) {

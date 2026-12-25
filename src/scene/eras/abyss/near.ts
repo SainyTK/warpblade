@@ -3,7 +3,7 @@ import { GROUND } from "../../../constants/stage";
 import { mix, scale } from "../../../utils/color";
 import { TAU } from "../../../utils/math";
 import { Rng } from "../../../utils/rng";
-import { Cutout, chain, type Ink, shard } from "../../cutout";
+import { Cutout, chain, type Ink, shard, tuft } from "../../cutout";
 import type { PlatePaint } from "../../platePaint";
 import type { ScenePalette } from "../sceneDef";
 import { CHUNK } from "./colors";
@@ -70,7 +70,5 @@ export function paintCitadelFront(sheet: PlatePaint, P: ScenePalette): void {
     [492, 20],
   ] as const)
     chain(c, x, -3, low, dark);
-  for (const x of [120, 210, 380, 560]) {
-    for (let i = -2; i <= 2; i++) shard(c, x + i * 7, 183, r.range(12, 20) - Math.abs(i) * 2, 2.4, i * 0.16, dark);
-  }
+  for (const x of [120, 210, 380, 560]) tuft(c, r, x, 184, r.range(14, 22), 20, dark);
 }

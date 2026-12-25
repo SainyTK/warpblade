@@ -24,6 +24,8 @@ export const glacierScene: SceneDef = {
     paintStrata(sheet, glacierPalette(k));
   },
   front: paintGlacierFront,
+  solid: true,
+  towers: [],
   danger: { color: hex("#a890ff"), most: 0.45 },
   live: drawCaveLight,
   weather: drawSnow,

@@ -4,8 +4,10 @@ import { MOON, W } from "../../constants/stage";
 import { bayerAt, fleck, glow, place, px } from "../../engine/frame";
 import { hex, mix, ramp, scale } from "../../utils/color";
 import { drawFogBank, drawShafts, type FogBank, type Shaft } from "../fog";
+import { graveEarth } from "../grounds";
 import { scrollOf } from "../world";
 import { paintFloor } from "./night/floor";
+import { cryptLedge } from "./night/ledge";
 import { drawMeteor, drawTwinkles } from "./night/life";
 import { paintMoon } from "./night/moon";
 import { paintGraveFront, paintGraveNear } from "./night/near";
@@ -122,12 +124,13 @@ export const night: SceneDef = {
     if (paint.upTo >= DEPTH.floor) paintFloor(paint);
   },
   towers: GRAVE_TOWERS,
-  danger: { color: hex("#e85a78"), most: 0.62 },
+  danger: { color: hex("#ff5a48"), most: 0.6 },
+  ledge: cryptLedge,
+  ground: graveEarth,
   near: (sheet) => paintGraveNear(sheet, NIGHT_PALETTE),
   front: (sheet) => paintGraveFront(sheet, NIGHT_PALETTE),
   live(depth, t, k) {
     if (depth === DEPTH.mid) {
-      drawShafts(MOON_SHAFTS, mix(WC.moonGlow, BLOOD_LIGHT, k), 0.1, t);
       drawFogBank(GRAVE_FOG, mix(NIGHT_PALETTE.mist, BLOOD_LIGHT, k * 0.4), scrollOf(DEPTH.mid), t);
     }
     if (depth !== DEPTH.sky) return;
@@ -138,6 +141,7 @@ export const night: SceneDef = {
       mix(WC.moonGlow, BLOOD_LIGHT, k),
       MOON_GLOW.strength + Math.sin(t * 0.7) * MOON_GLOW.swell,
     );
+    drawShafts(MOON_SHAFTS, mix(WC.moonGlow, BLOOD_LIGHT, k), 0.1, t);
     drawTwinkles(t, sky.stars);
     drawMeteor(t);
   },

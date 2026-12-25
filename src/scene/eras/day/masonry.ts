@@ -1,4 +1,4 @@
-import { PLATE_FW } from "../../../constants/depth";
+import { DEPTH, PLATE_FW } from "../../../constants/depth";
 import { FH, GROUND, PLATFORMS, RES } from "../../../constants/stage";
 import type { Color } from "../../../types/color";
 import type { Platform } from "../../../types/world";
@@ -131,6 +131,8 @@ function paintSlab(paint: PlatePaint, r: Rng, p: Platform, P: ScenePalette): voi
 }
 
 export function paintMasonry(paint: PlatePaint, r: Rng, P: ScenePalette): void {
+  if (paint.upTo < DEPTH.floor) return;
   paintFloor(paint, r, P);
+  if (!paint.arena) return;
   for (const p of PLATFORMS) paintSlab(paint, r, p, P);
 }

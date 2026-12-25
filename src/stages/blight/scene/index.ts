@@ -22,6 +22,7 @@ export const blightScene: SceneDef = {
   },
   near: (sheet, k) => paintBlightNear(sheet, blightPalette(k), sceneTones(k)),
   front: (sheet, k) => paintBlightFront(sheet, sceneTones(k)),
+  solid: true,
   danger: { color: hex("#e0708a"), most: 0.35 },
   live(depth, t, k) {
     if (depth === DEPTH.mid) drawFarGlows(t, k, sceneTones(k));

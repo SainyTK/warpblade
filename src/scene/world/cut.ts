@@ -50,7 +50,13 @@ function closeGaps(shown: Uint8Array): void {
   for (const i of both) shown[i] = 1;
 }
 
-export function cutStrip(depth: Depth, pixels: Uint32Array, behind: Uint32Array, layers: Uint8Array): Strip {
+export function cutStrip(
+  depth: Depth,
+  pixels: Uint32Array,
+  behind: Uint32Array,
+  layers: Uint8Array,
+  solid = false,
+): Strip {
   const own = LAYERS_AT[depth];
   const shown = new Uint8Array(PLATE_FN);
   for (let i = 0; i < FLOOR_ROW * PLATE_FW; i++) if (pixels[i] !== behind[i]) shown[i] = 1;
@@ -62,6 +68,6 @@ export function cutStrip(depth: Depth, pixels: Uint32Array, behind: Uint32Array,
       const layer = layers[((iy / RES) | 0) * PLATE_W + ((ix / RES) | 0)] & LAYER_MASK;
       if (own.includes(layer) && shown[i - 1] + shown[i - PLATE_FW] > 0) shown[i] = 1;
     }
-  closeGaps(shown);
+  if (solid) closeGaps(shown);
   return { depth, pixels, ...findRuns((i) => shown[i] === 1) };
 }
