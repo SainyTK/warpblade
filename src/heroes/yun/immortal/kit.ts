@@ -121,7 +121,7 @@ function tick(dt: number): void {
 const meets = (blow: FoeBlow): BlowAnswer => (circling() ? ringMeets(blow, ring()) : null);
 
 export const SWORD_IMMORTAL: HeroKit = {
-  moves: { ...PALM_MOVES, ...SWORD_HAND_MOVES, ...IMMORTAL_MOVES },
+  moves: { ...SWORD_HAND_MOVES, ...IMMORTAL_MOVES, ...PALM_MOVES },
   own: (): ImmortalState => ({ ...freshSwords(), ...freshGuard(), ...freshGlide(), ...freshRide(), circleLeft: 0 }),
   press,
   release: releaseSageCore,

@@ -59,7 +59,7 @@ function began(run: MoveRun): void {
 }
 
 export const SWORD_SAGE: HeroKit = {
-  moves: { ...SAGE_MOVES, ...PALM_MOVES, ...SWORD_HAND_MOVES },
+  moves: { ...SWORD_HAND_MOVES, ...SAGE_MOVES, ...PALM_MOVES },
   own: (): SageState => ({ ...freshSwords(), ...freshGuard(), ...freshGlide() }),
   press,
   release: releaseSageCore,
@@ -75,6 +75,7 @@ export const SWORD_SAGE: HeroKit = {
   landedOnFloor: landGlide,
   views: () => (guarding() ? ringViews(ring()) : []),
   stands: glideStance,
+  guise: () => (held() > 0 ? "" : "bare"),
   glide: () => GLIDE_FALL,
   gauge: () => ({ kind: "pips", label: "SWORDS", value: held(), max: swordCap(), lit: guarding() }),
 };
