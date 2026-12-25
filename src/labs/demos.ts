@@ -93,12 +93,24 @@ const heroSprite = (o: DemoOptions, frame: string, extra: Partial<SpriteView> = 
   return sheet ? [{ sheet, frame, x: o.x - 30 * o.face, y: o.y + 16, face: o.face, ...extra }] : [];
 };
 
-const bookDemos: Demo[] = BOOKS.map((b) => ({
-  group: "Books",
-  name: b.book,
-  period: 0.6,
-  cues: (o) => [book(o, b.book, b.size, b.lift ?? 0)],
-}));
+const bookDemos: Demo[] = [
+  ...BOOKS.map((b) => ({
+    group: "Books",
+    name: b.book,
+    period: 0.6,
+    cues: (o: DemoOptions) => [book(o, b.book, b.size, b.lift ?? 0)],
+  })),
+  {
+    group: "Books",
+    name: "small cuts",
+    period: 0.6,
+    cues: (o) =>
+      [20, 28, 36, 44].flatMap((size, i) => [
+        { ...book(o, "crescentThin", size), x: ahead(o, 8 + i * 22), y: o.y - 34 } as VfxCue,
+        { ...book(o, "crescent", size), x: ahead(o, 8 + i * 22), y: o.y } as VfxCue,
+      ]),
+  },
+];
 
 const arcDemos: Demo[] = (
   [
