@@ -8,7 +8,7 @@ export {
   stageRight,
   stageWalls,
 } from "./bounds";
-export { actOnFoe, actOnShot, strikeCrystal } from "./crystal";
+export { actOnFoe, actOnShot, mendCrystalBy, strikeCrystal } from "./crystal";
 export {
   beginAdventure,
   bigFoeStands,

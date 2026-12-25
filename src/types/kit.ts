@@ -42,6 +42,10 @@ export interface HeroKit {
   pace?(): number;
   /** how fast the hero's moves run; left out, 1 */
   haste?(): number;
+  /** how solid the body is drawn, 0 to 1 */
+  alpha?(): number;
+  /** no foe sees the hero: none turns to them or starts an attack at them */
+  hidden?(): boolean;
   /** gravity while falling with jump held, for heroes that glide; left out, 1 */
   glide?(): number;
 }

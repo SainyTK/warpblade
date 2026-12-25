@@ -13,6 +13,7 @@ const BREATH_SECONDS = 1.1;
 const SPRING_SECONDS = 0.13;
 const LEAN_AT_FULL_RUN = 3;
 const BLINKS_PER_SECOND = 14;
+const BLINK_ALPHA = 0.45;
 const HURT_FLASH_SECONDS = 0.12;
 const HURT_COLOR = hex("#ff5a5a");
 const LANDING_SQUASH = [1.12, 0.88] as const;
@@ -102,7 +103,7 @@ export function bodyView(): SpriteView {
     y: hero.y + dy,
     face: hero.face,
     layer: "body",
-    alpha: blink ? 0.45 : 1,
+    alpha: (blink ? BLINK_ALPHA : 1) * (kit().alpha?.() ?? 1),
     tint: struck ? HURT_COLOR : undefined,
     tintAmount: struck ? 0.7 : 0,
     rim: hero.opening > 0 ? form().look.ramp[1] : undefined,

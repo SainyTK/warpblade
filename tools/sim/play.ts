@@ -129,7 +129,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   let bestRank = 0;
   let steps = 0;
   const most = options.seconds * STEPS_PER_SECOND;
-  while (steps < most && state.game.mode !== "clear" && !adventure.crystalShattered()) {
+  while (steps < most && state.game.mode !== "clear" && !adventure.crystalShattered() && !adventure.stageWon()) {
     if (state.progress.picks.length || state.game.mode === "pick") {
       takePicks(game, options.form);
     }
@@ -176,7 +176,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     form: options.form,
     bot: options.bot.name,
     stage: options.stage,
-    outcome: adventure.crystalShattered() ? "lost" : state.game.mode === "clear" ? "clear" : "time",
+    outcome: adventure.crystalShattered() ? "lost" : adventure.stageWon() ? "clear" : "time",
     seconds: Math.round(state.game.clock),
     level: state.progress.level,
     kills: state.game.kills,
