@@ -1,5 +1,8 @@
-import { doAt, ghostAt } from "../../../combat";
+import { doAt, formRamp, ghostAt } from "../../../combat";
+import { hero } from "../../../game/state";
 import type { MoveCue, MoveDef } from "../../../types/moves";
+import { vfx } from "../../../vfx";
+import { bothWays, perfectReach } from "./reach";
 import type { Glint, Grade } from "./timing";
 
 export type DrawGrade = Exclude<Grade, "tap">;
@@ -17,7 +20,23 @@ export interface DrawSpec {
   cut(grade: DrawGrade, reach: number): void;
 }
 
-const cutAt = (spec: DrawSpec, grade: DrawGrade, reach: number): MoveCue => doAt(0, () => spec.cut(grade, reach));
+const CHEST = 18;
+
+/** the cut as the player sees it: Long Moon lengthens a Perfect Draw and at its second rank adds the line behind */
+function showCut(spec: DrawSpec, grade: DrawGrade, reach: number): void {
+  if (grade !== "perfect") {
+    spec.cut(grade, reach);
+    return;
+  }
+  const far = perfectReach(reach);
+  spec.cut(grade, far);
+  if (bothWays()) {
+    const y = hero.y - CHEST;
+    vfx({ kind: "line", x: hero.x, y, toX: hero.x - hero.face * far, toY: y, width: 4, ramp: formRamp(), life: 0.2 });
+  }
+}
+
+const cutAt = (spec: DrawSpec, grade: DrawGrade, reach: number): MoveCue => doAt(0, () => showCut(spec, grade, reach));
 
 function stance(spec: DrawSpec, air: boolean): MoveDef {
   const pose = air ? "airStance" : "stance";
