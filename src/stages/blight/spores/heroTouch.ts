@@ -1,5 +1,5 @@
-import { eachStanding, heroSlot } from "../../../game/coopHooks";
 import { heroSheltered } from "../../../combat";
+import { eachStanding, heroSlot } from "../../../game/coopHooks";
 import { hurtHero } from "../../../game/hurtHero";
 import { game, hero } from "../../../game/state";
 import { boxHit, heroBox } from "../../../game/world";

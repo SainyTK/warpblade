@@ -1,8 +1,8 @@
+import { heroSheltered } from "../../combat";
 import { GROUND } from "../../constants/stage";
 import { place } from "../../engine/frame";
 import { inStageView, stageExitX } from "../../game/adventure";
 import { eachStanding, heroSlot } from "../../game/coopHooks";
-import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { StageHazard } from "../../types/campaign";

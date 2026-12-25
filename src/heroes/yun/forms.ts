@@ -4,20 +4,20 @@ import { YUN_ASCENSIONS, YUN_TECHNIQUES } from "./techniques";
 
 export const YUN_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Sword Sage",
-      blurb: "Send swords past the foes, then call them back through everyone between.",
-      buttons: {
-        light: "Send a sword ahead. It stays where it lands.",
-        heavy: "Recall: every sword flies back to you, cutting all between.",
-        evade: "A gliding step. Hold jump to float.",
-        core: "Tap: planted swords leap the way you hold. Hold: swords in hand circle and guard you.",
-        skill: "Sword Rain on the farthest planted sword.",
-        burst: "Ten Thousand Swords fall ahead of you.",
-      },
-      look: { ramp: RAMPS.jade, accent: "#8ff0c8" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Sword Sage",
+    blurb: "Send swords past the foes, then call them back through everyone between.",
+    buttons: {
+      light: "Send a sword ahead. It stays where it lands.",
+      heavy: "Recall: every sword flies back to you, cutting all between.",
+      evade: "A gliding step. Hold jump to float.",
+      core: "Tap: planted swords leap the way you hold. Hold: swords in hand circle and guard you.",
+      skill: "Sword Rain on the farthest planted sword.",
+      burst: "Ten Thousand Swords fall ahead of you.",
     },
+    look: { ramp: RAMPS.jade, accent: "#8ff0c8" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "immortal",

@@ -1,12 +1,9 @@
 import { STAGGER } from "../constants/combat";
 import { FEEDBACK_EDGE, HP_BAR, MOTE_COLORS, STUN_STAR, STUN_STAR_DIM } from "../constants/effectColors";
-import { HERO_CANVAS } from "../constants/hero";
 import {
   BIG_FOE_HIT,
   CONTACT_FLASH,
   FROZEN_TINT_BY_RANK,
-  GHOST,
-  HERO_STRUCK,
   HIT_WEIGHTS,
   REDUCED_SQUASH,
   SQUASH_BY_RANK,
@@ -14,18 +11,12 @@ import {
 import { COIN_GOLD, ENEMY_COLORS, PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { RIFT_GATE } from "../constants/riftGate";
-import { ULT_LEVELS } from "../constants/ultimate";
-import { drillView, usesDrill } from "../drill";
 import { ellipseRing, fleck, glow, glowLine, hairline, place, px, viewX } from "../engine/frame";
 import { blit, blitRing, detailCanvas } from "../engine/sprite";
 import { bossCharging, miniLight } from "../game/bossFight";
 import { fineRing, stampArt } from "../game/effects/fine";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { kindOf } from "../game/enemies/kinds";
-import { shownKit } from "../game/hero/kits";
-import { drawHeroSprite } from "../game/hero/look";
-import { skin } from "../game/hero/skin";
-import { canAffordUlt } from "../game/hero/ultimate";
 import { game, hero } from "../game/state";
 import { fieldPace } from "../game/timeFields";
 import { REDUCED_MOTION } from "../game/world";
@@ -33,15 +24,12 @@ import type { Enemy } from "../types/enemy";
 import type { SpriteImage } from "../types/sprite";
 import { hex, mix, WHITE } from "../utils/color";
 import { clamp, TAU } from "../utils/math";
-import { bladeAngle } from "../utils/poseFrame";
 import { isRiftGate } from "../utils/riftGate";
 import { keepBodyColors } from "./calmLayer";
 import { drawEliteGlow, drawEliteRing, miniRingWidth, ringRamp } from "./drawElite";
 import { foeAway, foeBlow, foeDrawX, foeWinding } from "./foePlace";
 import { foeSprite } from "./foeSprites";
-import { drawHeroRim } from "./heroRim";
 
-const heroSprite = detailCanvas(HERO_CANVAS.w, HERO_CANVAS.h, HERO_CANVAS.ox, HERO_CANVAS.oy);
 /** the minion HP bar: its width in art pixels, and how far the lit top row of the fill leans toward white */
 const BAR_WIDTH = 14;
 const BAR_SHINE = 0.4;
@@ -53,11 +41,7 @@ const STAR_ARMS = [
   [0, 0.75],
   [0, -0.75],
 ] as const;
-const STRUCK_COLOR = hex(HERO_STRUCK.color);
 let edgesLeft = 0;
-/** ring colors for ultimate levels 3 and 4; levels 1 and 2 take the hero's own light */
-const HIGH_LEVEL_COLORS = [hex("#ffe26b"), hex("#ff7ae0")];
-const levelColor = (i: number) => (i < 2 ? skin.ramp[3 + i] : HIGH_LEVEL_COLORS[i - 2]);
 
 /** a small HP bar over minions, gold for an elite; bosses use the bar at the bottom of the screen */
 function drawMinionBar(e: Enemy): void {
@@ -213,7 +197,13 @@ export function drawPickups(): void {
     const x = o.x + MOTE_DRAW_SHIFT;
     const y = o.y + MOTE_DRAW_SHIFT;
     hairline(x - o.vx * 0.05, y - o.vy * 0.05, x, y, rp[2], (u) => u);
-    stampArt(`mote_${o.kind === "energy" ? "mp" : "hp"}${twinkle ? "_lit" : ""}`, MOTE_PIXELS, x, y, MOTE_COLORS[o.kind][twinkle ? 1 : 0]);
+    stampArt(
+      `mote_${o.kind === "energy" ? "mp" : "hp"}${twinkle ? "_lit" : ""}`,
+      MOTE_PIXELS,
+      x,
+      y,
+      MOTE_COLORS[o.kind][twinkle ? 1 : 0],
+    );
     glow(x, y, 8, rp[3], 0.45);
   }
 }

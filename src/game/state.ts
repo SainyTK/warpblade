@@ -1,7 +1,7 @@
 import { ENERGY } from "../constants/duel";
 import { HERO_START_X } from "../constants/hero";
-import { EVADES } from "../constants/walk";
 import { FX_SEED, GROUND, SEED } from "../constants/stage";
+import { EVADES } from "../constants/walk";
 import { Lights } from "../engine/lights";
 import { Particles } from "../engine/particles";
 import { CHARACTERS } from "../heroes/roster";
@@ -11,9 +11,9 @@ import type { GameState } from "../types/game";
 import type { Hero } from "../types/hero";
 import type { Progress } from "../types/progress";
 import { freshBuild } from "../utils/build";
+import { BASE_FORM, formOf } from "../utils/forms";
 import { Rng } from "../utils/rng";
 import { computeStats } from "../utils/stats";
-import { BASE_FORM, formOf } from "../utils/forms";
 import { emptyStream } from "../utils/waves";
 import { objectMemory, rememberPerSeat } from "./seatMemory";
 

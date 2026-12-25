@@ -39,4 +39,3 @@ export function updateStagger(e: Enemy, dt: number): boolean {
   e.halt = Math.max(e.halt, STAGGER.rest);
   return true;
 }
-

@@ -4,20 +4,20 @@ import { CALDER_ASCENSIONS, CALDER_TECHNIQUES } from "./techniques";
 
 export const CALDER_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Trigger Blade",
-      blurb: "Press U as a cut lands to fire. Reload on the mark for hot rounds.",
-      buttons: {
-        light: "Three cuts. U as one lands fires the trigger.",
-        heavy: "Stab and fire point-blank: launches.",
-        evade: "A backward hop on a blank round.",
-        core: "Shoot. The recoil moves you, and lifts you in the air. Empty: reload on the mark.",
-        skill: "Grenade Round: any shot sets it off.",
-        burst: "Full Burst: every round at once, and again.",
-      },
-      look: { ramp: RAMPS.powder, accent: "#ffb43c" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Trigger Blade",
+    blurb: "Press U as a cut lands to fire. Reload on the mark for hot rounds.",
+    buttons: {
+      light: "Three cuts. U as one lands fires the trigger.",
+      heavy: "Stab and fire point-blank: launches.",
+      evade: "A backward hop on a blank round.",
+      core: "Shoot. The recoil moves you, and lifts you in the air. Empty: reload on the mark.",
+      skill: "Grenade Round: any shot sets it off.",
+      burst: "Full Burst: every round at once, and again.",
     },
+    look: { ramp: RAMPS.powder, accent: "#ffb43c" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "siege",

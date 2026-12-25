@@ -5,8 +5,8 @@ import type { SpriteView } from "../types/stageView";
 import { hex } from "../utils/color";
 import { sheetId } from "../utils/forms";
 import { clamp, lerp } from "../utils/math";
-import { heroObjects } from "./objects";
 import { form, kit } from "./form";
+import { heroObjects } from "./objects";
 
 const RUN_FRAMES = 8;
 const BREATH_SECONDS = 1.1;

@@ -4,20 +4,20 @@ import { SAYA_ASCENSIONS, SAYA_TECHNIQUES } from "./techniques";
 
 export const SAYA_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Quickdraw",
-      blurb: "Hold J and let go on the glint. Sheathe with K and every wound opens.",
-      buttons: {
-        light: "Tap: a scabbard blow. Hold: the draw. Let go on the glint for a Perfect Draw.",
-        heavy: "Sheathe: every open wound bursts.",
-        evade: "A low slide.",
-        core: "Flowing Step: pass through a blow and the draw is ready at once.",
-        skill: "Moon Ring: a cut all around you.",
-        burst: "Stillness: the world stops. Place your cuts, and they all land together.",
-      },
-      look: { ramp: RAMPS.storm, accent: "#9fb4ff" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Quickdraw",
+    blurb: "Hold J and let go on the glint. Sheathe with K and every wound opens.",
+    buttons: {
+      light: "Tap: a scabbard blow. Hold: the draw. Let go on the glint for a Perfect Draw.",
+      heavy: "Sheathe: every open wound bursts.",
+      evade: "A low slide.",
+      core: "Flowing Step: pass through a blow and the draw is ready at once.",
+      skill: "Moon Ring: a cut all around you.",
+      burst: "Stillness: the world stops. Place your cuts, and they all land together.",
     },
+    look: { ramp: RAMPS.storm, accent: "#9fb4ff" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "petalblade",

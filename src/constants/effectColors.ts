@@ -19,7 +19,6 @@ export const NUMBER_INK: Record<DamageTag | CueWord, number> = {
   execute: hex("#ff7a5a"),
   perfect: hex("#a8ecff"),
   parry: hex("#ffd27a"),
-  broken: hex("#ff6a5a"),
   maxHp: PAL.heart[4],
   maxEnergy: PAL.crystal[4],
 };
@@ -63,7 +62,7 @@ const mote = (rp: readonly number[], twinkle: boolean): PixelColors => ({
   W: twinkle ? 0xffffff : rp[4],
 });
 export const MOTE_COLORS = {
-  mp: [mote(PAL.crystal, false), mote(PAL.crystal, true)],
+  energy: [mote(PAL.crystal, false), mote(PAL.crystal, true)],
   hp: [mote(PAL.heal, false), mote(PAL.heal, true)],
 } as const;
 

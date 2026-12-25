@@ -1,7 +1,7 @@
+import { heroSheltered } from "../../combat";
 import { GROUND, W } from "../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, place, px } from "../../engine/frame";
 import { eachStanding } from "../../game/coopHooks";
-import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { Approach, StageHazard } from "../../types/campaign";

@@ -1,4 +1,4 @@
-import { addObject, type HeroObject, own, strike, tech } from "../../../combat";
+import { addObject, formRamp, type HeroObject, own, strike, tech } from "../../../combat";
 import { stageBounds } from "../../../game/adventure";
 import { enemyBox, enemyCenter } from "../../../game/enemies/enemy";
 import { hero } from "../../../game/state";
@@ -7,7 +7,6 @@ import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { SpriteView } from "../../../types/stageView";
 import type { Box } from "../../../types/world";
-import { formRamp } from "../../../combat";
 import { vfx } from "../../../vfx";
 
 const SPEED = 620;
@@ -165,13 +164,29 @@ export function throwSword(face: number, planted = false): ThrownSword {
   const state = own<SwordState>();
   state.swords = [...state.swords, sword];
   if (!planted) {
-    vfx({ kind: "line", x: hero.x, y: hero.y - HAND, toX: hero.x + face * 34, toY: hero.y - HAND, width: 5, ramp: formRamp(), life: 0.12 });
+    vfx({
+      kind: "line",
+      x: hero.x,
+      y: hero.y - HAND,
+      toX: hero.x + face * 34,
+      toY: hero.y - HAND,
+      width: 5,
+      ramp: formRamp(),
+      life: 0.12,
+    });
   }
   return addObject(sword);
 }
 
 /** foes whose body lies on a line, with some width to it */
-export function foesOnLine(foes: readonly Enemy[], x0: number, y0: number, x1: number, y1: number, half: number): Enemy[] {
+export function foesOnLine(
+  foes: readonly Enemy[],
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  half: number,
+): Enemy[] {
   const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / half));
   return foes.filter((e) => {
     if (e.hp <= 0) {

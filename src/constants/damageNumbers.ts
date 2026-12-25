@@ -49,7 +49,6 @@ export const NUMBER_WORDS: Readonly<Record<DamageTag | CueWord, string>> = {
   execute: "EXECUTE",
   perfect: "PERFECT",
   parry: "PARRY",
-  broken: "GUARD BROKEN",
   maxHp: `+${SHARD_GAIN.heart} MAX HP`,
   maxEnergy: `+${SHARD_GAIN.mana} MAX ENERGY`,
 };

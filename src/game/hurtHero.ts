@@ -20,7 +20,8 @@ const HURT_STOP = 0.07;
 const CHEST = 17;
 
 /** a foe at rest that only brushes the hero does no harm: its attacks do */
-const brushes = (foe: Enemy | null): boolean => foe !== null && foe === actingBody() && foe.state === kindOf(foe.type).rest;
+const brushes = (foe: Enemy | null): boolean =>
+  foe !== null && foe === actingBody() && foe.state === kindOf(foe.type).rest;
 
 function readBlow(damage: number, fromX: number, foe: Enemy | null): FoeBlow {
   const shot = foe === null || foe !== actingBody();

@@ -36,14 +36,12 @@ function bigFoeName(run: Defense, call: BigFoeCall, type: EnemyType): string {
   return call.kind === "mini" ? run.stage.mini.name : ENEMIES[type].name;
 }
 
-function finaleCard(run: Defense, call: BigFoeCall, name: string): BossCard {
-  return { label: "", name, sub: "Vanquished", tone: "fallen" };
-}
+const finaleCard = (name: string): BossCard => ({ label: "", name, sub: "Vanquished", tone: "fallen" });
 
 function openFight(run: Defense, call: BigFoeCall, type: EnemyType, name: string): boolean {
   if (call.kind === "elite") return false;
   const profile = call.kind === "mini" ? miniProfile(run.stage.mini) : bossProfile(type);
-  return openBossFight(profile, call.kind, finaleCard(run, call, name));
+  return openBossFight(profile, call.kind, finaleCard(name));
 }
 
 function callBigFoe(run: Defense, call: BigFoeCall): void {

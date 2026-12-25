@@ -1,6 +1,6 @@
+import { heroSheltered } from "../../../combat";
 import { GROUND, W } from "../../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, polygon, px } from "../../../engine/frame";
-import { heroSheltered } from "../../../combat";
 import { hurtHero } from "../../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../../game/state";
 import { boxHit, heroBox, shake } from "../../../game/world";

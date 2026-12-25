@@ -4,20 +4,20 @@ import { VESPER_ASCENSIONS, VESPER_TECHNIQUES } from "./techniques";
 
 export const VESPER_FORMS: HeroForms = {
   base: {
-      id: "base",
-      name: "Twin Blade",
-      blurb: "J is Dusk, K is Dawn. Both marks on one foe burst as an Eclipse.",
-      buttons: {
-        light: "Dusk: long, wide cuts that mark.",
-        heavy: "Dawn: quick, close stabs that mark and break.",
-        evade: "A flip over the foe ahead.",
-        core: "Leave your shadow. Press again to trade places with it.",
-        skill: "Eclipse Wheel: both blades fly out, cross and return.",
-        burst: "Total Eclipse: the light goes out and both marks fall on everyone.",
-      },
-      look: { ramp: RAMPS.dusk, accent: "#c8a8ff" },
-      stats: { hp: 1, attack: 1, speed: 1 },
+    id: "base",
+    name: "Twin Blade",
+    blurb: "J is Dusk, K is Dawn. Both marks on one foe burst as an Eclipse.",
+    buttons: {
+      light: "Dusk: long, wide cuts that mark.",
+      heavy: "Dawn: quick, close stabs that mark and break.",
+      evade: "A flip over the foe ahead.",
+      core: "Leave your shadow. Press again to trade places with it.",
+      skill: "Eclipse Wheel: both blades fly out, cross and return.",
+      burst: "Total Eclipse: the light goes out and both marks fall on everyone.",
     },
+    look: { ramp: RAMPS.dusk, accent: "#c8a8ff" },
+    stats: { hp: 1, attack: 1, speed: 1 },
+  },
   classes: [
     {
       id: "eclipse",

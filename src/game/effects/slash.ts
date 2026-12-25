@@ -1,6 +1,7 @@
 // The crescent, its dotted trace and the light riding its head are adapted from Sprite Fusion's open-source slash
 // (https://www.spritefusion.com/pixel-art-vfx/slash), MIT License, Copyright (c) 2026 Hugo Duprez.
 import { fleck, glow, place, shade } from "../../engine/frame";
+import type { Ramp } from "../../types/color";
 import type { Effect, SlashShape } from "../../types/effect";
 import { grain } from "../../utils/grain";
 import { clamp, ease, smooth, TAU } from "../../utils/math";

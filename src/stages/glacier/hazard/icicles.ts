@@ -1,6 +1,6 @@
+import { heroSheltered } from "../../../combat";
 import { GROUND, W } from "../../../constants/stage";
 import { stageExitX } from "../../../game/adventure";
-import { heroSheltered } from "../../../combat";
 import { hurtHero } from "../../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../../game/state";
 import { boxHit, heroBox, surfaceBelow } from "../../../game/world";

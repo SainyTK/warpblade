@@ -59,12 +59,22 @@ export function finishExecution(run: MoveRun): void {
   const [cx, cy] = enemyCenter(foe);
   const ramp = form().look.ramp;
   const big = foe.rank !== "minion";
-  strikeFoe(foe, { power: big ? EXECUTE.bigPower : EXECUTE.power, weight: "crush", push: 160 }, { kind: "execute", move: EXECUTE_MOVE });
-  strikeAround(cx, cy, EXECUTE.shock, { power: EXECUTE.shockPower, breaks: 1, push: 170, weight: "heavy" }, {
-    kind: "execute",
-    move: EXECUTE_MOVE,
-    but: new Set([foe]),
-  });
+  strikeFoe(
+    foe,
+    { power: big ? EXECUTE.bigPower : EXECUTE.power, weight: "crush", push: 160 },
+    { kind: "execute", move: EXECUTE_MOVE },
+  );
+  strikeAround(
+    cx,
+    cy,
+    EXECUTE.shock,
+    { power: EXECUTE.shockPower, breaks: 1, push: 170, weight: "heavy" },
+    {
+      kind: "execute",
+      move: EXECUTE_MOVE,
+      but: new Set([foe]),
+    },
+  );
   hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * EXECUTE.heal);
   giveBurst(EXECUTE.burst);
   vfx({ kind: "book", book: "cross", x: cx, y: cy, ramp, size: big ? 120 : 84, life: 0.3, face: hero.face });

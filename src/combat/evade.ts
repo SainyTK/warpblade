@@ -1,4 +1,4 @@
-import { COUNTER, PERFECT_EVADE } from "../constants/duel";
+import { BURST, COUNTER, PERFECT_EVADE, RANK } from "../constants/duel";
 import { EVADES } from "../constants/walk";
 import { cue } from "../game/cue";
 import { feat } from "../game/feat";
@@ -11,7 +11,6 @@ import { form, kit } from "./form";
 import { giveBurst, giveEnergy } from "./meters";
 import { raiseRank } from "./rank";
 import { type StartOptions, start } from "./run";
-import { BURST, RANK } from "../constants/duel";
 
 const HEAD = 34;
 const CHEST = 18;
@@ -73,8 +72,24 @@ export function counterBlow(blow: FoeBlow, breaks: number, stagger: number): voi
   sfx.parry();
   feat({ kind: "perfectDodge" });
   const side = Math.sign(blow.fromX - hero.x) || hero.face;
-  vfx({ kind: "ring", x: hero.x + side * 10, y: hero.y - CHEST, ramp: form().look.ramp, radius: 38, life: 0.3, bend: 0.7 });
-  vfx({ kind: "book", book: "burstHeavy", x: hero.x + side * 12, y: hero.y - CHEST, ramp: form().look.ramp, size: 46, life: 0.22 });
+  vfx({
+    kind: "ring",
+    x: hero.x + side * 10,
+    y: hero.y - CHEST,
+    ramp: form().look.ramp,
+    radius: 38,
+    life: 0.3,
+    bend: 0.7,
+  });
+  vfx({
+    kind: "book",
+    book: "burstHeavy",
+    x: hero.x + side * 12,
+    y: hero.y - CHEST,
+    ramp: form().look.ramp,
+    size: 46,
+    life: 0.22,
+  });
   if (blow.foe) {
     breakFoe(blow.foe, breaks, stagger);
   }

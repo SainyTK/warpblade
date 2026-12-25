@@ -1,7 +1,6 @@
 export { book, bookAt, doAt, dustAt, ghost, ghostAt, shakeAt, slam, slash, slashAt, soundAt } from "./cues";
 export { breakFoe, freshDuel, isBroken, steeled, steelFoe, tickDuel, winding } from "./duel";
 export { evade, perfectEvade } from "./evade";
-export { heroSheltered } from "./shelter";
 export { executable, finishExecution, victimOf } from "./execute";
 export { ascended, form, formRamp, kit, resetForm, takeForm, tech } from "./form";
 export { type BlowOutcome, meetBlow, sufferBlow } from "./meet";
@@ -11,6 +10,7 @@ export { own } from "./own";
 export { buttonHeld, downHeld, heldAhead, heldDirection, refuseCore } from "./presses";
 export { freshRank, raiseRank, rankDamage, rankStep, rankXp } from "./rank";
 export { cutRun, freeFrom, mayAct, start } from "./run";
+export { heroSheltered } from "./shelter";
 export { boxFrom, strike, strikeAround, strikeFoe } from "./strike";
 export { endString, evading, pressHeavy, pressLight, type StringSpec } from "./strings";
 export { updateHero } from "./update";

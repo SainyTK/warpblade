@@ -1,9 +1,9 @@
+import { evading } from "../../../../combat";
 import { HERO_MOVE } from "../../../../constants/combat";
 import { GROUND } from "../../../../constants/stage";
 import { eachStanding, heroSlot } from "../../../../game/coopHooks";
 import { foeSees } from "../../../../game/enemies/awareness";
 import { besiegingFoe } from "../../../../game/foeTarget";
-import { evading } from "../../../../combat";
 import { hurtHero } from "../../../../game/hurtHero";
 import { fxRng, game, hero, particles, rng } from "../../../../game/state";
 import { boxHit, dust, heroBox, shake } from "../../../../game/world";

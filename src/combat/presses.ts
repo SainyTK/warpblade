@@ -1,7 +1,7 @@
 import { horizontalDirection, isHeld, peek, take, takeReleases } from "../game/input";
 import { hero } from "../game/state";
-import type { Button } from "../types/moves";
 import { sfx } from "../services/audio";
+import type { Button } from "../types/moves";
 import { startExecution } from "./execute";
 import { kit } from "./form";
 import { deny } from "./meters";

@@ -1,3 +1,4 @@
+import { tickDuel } from "../../combat";
 import { FLINCH } from "../../constants/combat";
 import { FORMATION } from "../../constants/formation";
 import type { Enemy } from "../../types/enemy";
@@ -11,7 +12,6 @@ import { updateAirborne } from "./airborne";
 import { enemyCenter } from "./enemy";
 import { coolDown, foeTempo, holdPost, takePost, updateFormation } from "./formation";
 import { kindOf } from "./kinds";
-import { tickDuel } from "../../combat";
 import { separateFoes } from "./separate";
 import { updateStagger } from "./stagger";
 import { updateStatus } from "./status";

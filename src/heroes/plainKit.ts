@@ -1,4 +1,14 @@
-import { doAt, evade, finishExecution, pressHeavy, pressLight, slashAt, spendBurst, start, type StringSpec } from "../combat";
+import {
+  doAt,
+  evade,
+  finishExecution,
+  pressHeavy,
+  pressLight,
+  type StringSpec,
+  slashAt,
+  spendBurst,
+  start,
+} from "../combat";
 import type { HeroKit } from "../types/kit";
 import type { MoveDef } from "../types/moves";
 

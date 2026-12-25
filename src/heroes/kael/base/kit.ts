@@ -5,11 +5,11 @@ import {
   own,
   pressHeavy,
   pressLight,
+  type StringSpec,
   slam,
   spendBurst,
   start,
   strikeAround,
-  type StringSpec,
   tech,
 } from "../../../combat";
 import { hero } from "../../../game/state";
@@ -94,10 +94,16 @@ function began(run: MoveRun): void {
 
 function ended(run: MoveRun): void {
   if (run.id === "plunge" && hero.ground) {
-    strikeAround(hero.x, hero.y - 10, PLUNGE_SHOCK.radius, { power: PLUNGE_SHOCK.power, breaks: 1, push: 140 }, {
-      kind: "heavy",
-      move: "plunge",
-    });
+    strikeAround(
+      hero.x,
+      hero.y - 10,
+      PLUNGE_SHOCK.radius,
+      { power: PLUNGE_SHOCK.power, breaks: 1, push: 140 },
+      {
+        kind: "heavy",
+        move: "plunge",
+      },
+    );
     slam(hero.x, hero.y, 60);
   }
   if (run.id === "crescent" && tech("k_moon") > 1) {

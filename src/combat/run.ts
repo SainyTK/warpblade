@@ -1,7 +1,7 @@
 import { isHeld } from "../game/input";
 import { hero } from "../game/state";
-import type { Button, HitSpec, MoveDef, MoveRun } from "../types/moves";
 import { sfx } from "../services/audio";
+import type { Button, HitSpec, MoveDef, MoveRun } from "../types/moves";
 import { kit } from "./form";
 import { deny, giveEnergy } from "./meters";
 import { heldDirection } from "./presses";

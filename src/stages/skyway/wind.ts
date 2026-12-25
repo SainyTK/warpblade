@@ -1,6 +1,6 @@
 import { heroSheltered } from "../../combat";
-import { moveHeroX } from "../../game/terrain";
 import { game, hero } from "../../game/state";
+import { moveHeroX } from "../../game/terrain";
 import { clamp } from "../../utils/math";
 
 const AIR_MOST = 190;

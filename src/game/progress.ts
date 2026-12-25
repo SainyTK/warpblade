@@ -1,6 +1,6 @@
+import { rankXp } from "../combat";
 import { MAX_LEVEL, PICK_SCHEDULE } from "../constants/growth";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
-import { rankXp } from "../combat";
 import { armoryBonus, runRates } from "../store/meta";
 import { formOf } from "../utils/forms";
 import { xpToNext } from "../utils/progression";

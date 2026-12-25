@@ -1,12 +1,11 @@
 import { doAt, formRamp, strikeFoe } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
-import { fxRng, game, hero } from "../../../game/state";
+import { character, fxRng, game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { MoveCue, MoveRun } from "../../../types/moves";
 import { sheetId } from "../../../utils/forms";
-import { character } from "../../../game/state";
 import { vfx } from "../../../vfx";
 
 const CUTS = 14;
@@ -41,12 +40,27 @@ function cutOne(run: MoveRun): void {
   const side = fxRng.chance(0.5) ? 1 : -1;
   const slope = fxRng.range(-26, 26);
   const ramp = formRamp();
-  vfx({ kind: "line", x: cx - side * 44, y: cy - slope, toX: cx + side * 44, toY: cy + slope, width: 9, ramp, life: 0.2 });
+  vfx({
+    kind: "line",
+    x: cx - side * 44,
+    y: cy - slope,
+    toX: cx + side * 44,
+    toY: cy + slope,
+    width: 9,
+    ramp,
+    life: 0.2,
+  });
   vfx({
     kind: "ghost",
     life: 0.24,
     color: ramp[1],
-    sprite: { sheet: sheetId(character, hero.form), frame: fxRng.pick(CUT_FRAMES), x: cx - side * 16, y: cy + 17, face: side },
+    sprite: {
+      sheet: sheetId(character, hero.form),
+      frame: fxRng.pick(CUT_FRAMES),
+      x: cx - side * 16,
+      y: cy + 17,
+      face: side,
+    },
   });
   strikeFoe(foe, { power: CUT_POWER, breaks: 1 }, { kind: "burst", move: "burst" });
   sfx.swing(fxRng.range(0.95, 1.3));

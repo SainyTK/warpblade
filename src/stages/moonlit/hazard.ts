@@ -1,9 +1,9 @@
+import { heroSheltered } from "../../combat";
 import { ENEMY_COLORS as EC } from "../../constants/palette";
 import { GROUND, W } from "../../constants/stage";
 import { ellipseRing, fleck, glow, hairline, line, place, polygon, px } from "../../engine/frame";
 import { eachStanding } from "../../game/coopHooks";
 import { INNER_FIRE } from "../../game/enemies/night/colors";
-import { heroSheltered } from "../../combat";
 import { hurtHero } from "../../game/hurtHero";
 import { fxRng, game, hero, particles } from "../../game/state";
 import type { Approach, StageHazard } from "../../types/campaign";
