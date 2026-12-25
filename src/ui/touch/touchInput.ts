@@ -17,12 +17,6 @@ export function drop(source: string, action: InputAction): void {
   if (set.size === 0) release(action);
 }
 
-/** a press with nothing held after it, for one-shot actions such as starting a run */
-export function tap(action: InputAction): void {
-  press(action);
-  release(action);
-}
-
 /** let go of every action held by touch */
 export function dropAll(): void {
   for (const [action, set] of holders) {

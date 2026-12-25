@@ -1,3 +1,4 @@
+import { loadBitmap } from "../services/images";
 import atlasUrl from "./assets/atlas.webp?url";
 import sheetJson from "./assets/sheet.json";
 import type { SkillArtSheet } from "./types";
@@ -7,9 +8,7 @@ const urls = new Map<string, string>();
 
 export async function loadIcons(): Promise<void> {
   try {
-    const image = new Image();
-    image.src = atlasUrl;
-    await image.decode();
+    const image = await loadBitmap(atlasUrl);
     const canvas = document.createElement("canvas");
     canvas.width = sheet.size;
     canvas.height = sheet.size;

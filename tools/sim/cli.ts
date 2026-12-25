@@ -12,7 +12,7 @@ const { values } = parseArgs({
     form: { type: "string", default: "base" },
     stage: { type: "string", default: "prologue" },
     bot: { type: "string", default: "thinker" },
-    seconds: { type: "string", default: "300" },
+    seconds: { type: "string", default: "330" },
     brief: { type: "boolean", default: false },
   },
 });

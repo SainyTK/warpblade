@@ -8,6 +8,7 @@ import { strikeCrystal } from "./adventure";
 import { showBanner } from "./banners";
 import { foeBlowing } from "./blower";
 import { coop, heroSlot } from "./coopHooks";
+import { strikeDecoy } from "./decoys";
 import { kindOf } from "./enemies/kinds";
 import { actingBody } from "./foeFx";
 import { noteHurt } from "./heavyShake";
@@ -37,7 +38,7 @@ function fall(): void {
 
 export function hurtHero(damage: number, fromX: number): void {
   const foe = foeBlowing(fromX);
-  if (strikeCrystal(damage) || hero.state === "dead" || brushes(foe)) {
+  if (strikeCrystal(damage) || strikeDecoy(damage, foe) || hero.state === "dead" || brushes(foe)) {
     return;
   }
   const outcome = meetBlow(readBlow(damage, fromX, foe));
