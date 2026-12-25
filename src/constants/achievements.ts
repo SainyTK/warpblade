@@ -156,10 +156,10 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
   {
     id: "combo-5",
-    name: "Flowing Steel",
-    text: "Land the fifth move of a combo.",
+    name: "Shattered Guard",
+    text: "Break 25 foes.",
     group: "Skill",
-    goal: { kind: "best", stat: "combo", need: 5 },
+    goal: { kind: "count", stat: "breaks", need: 25 },
     reward: 40,
   },
   {
@@ -173,9 +173,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: "reel-10",
     name: "Off Balance",
-    text: "Make a mini boss or boss reel 10 times.",
+    text: "Break a mini boss or boss 10 times.",
     group: "Skill",
-    goal: { kind: "count", stat: "reels", need: 10 },
+    goal: { kind: "count", stat: "bigBreaks", need: 10 },
     reward: 40,
   },
   {

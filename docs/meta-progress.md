@@ -1,7 +1,7 @@
 # Meta progress: gold and the Armory
 
-A run is a roguelite run: level, picks and learned skills start over each time.
-Gold is what a run leaves behind, with its kill counts and goal progress (`docs/unlocks.md`).
+A run is a roguelite run: level, class, picks and techniques start over each time.
+Gold is what a run leaves behind, with its kill counts, goal progress and Class Mastery (`docs/unlocks.md`, `docs/growth-design.md`).
 Gold is banked when the run ends, cleared, lost, restarted or quit, and spent in the Armory, on heroes and on Hyper stages.
 The code and the save still call gold coins.
 
@@ -16,7 +16,7 @@ A full clear earns 380 (Sunlit Ruins) to 670 (Moonlit Ruins) gold, and a run tha
 
 ## Run end
 
-When the hero falls or the stage is cleared, the run's gold is banked and the stage result screen opens: grade, time ("Cleared in" for a cleared stage, "Held for" when the crystal shattered), level, foes and damage with the best run beside each, the gold, the bank and what the run unlocked, the next goals with this run's progress, and the six top sources of damage.
+When the hero falls or the stage is cleared, the run's gold is banked and the stage result screen opens: grade, time ("Cleared in" for a cleared stage, "Held for" when the crystal shattered), level, foes and damage with the best run beside each, the gold, the bank and what the run unlocked, the Mastery gained, the next goals with this run's progress, and the sources of damage.
 A fallen run keeps its gold, kill counts and goal progress, and gives no stage-clear reward.
 Play again replays the stage, Choose stage opens the stage screen, Main menu goes home and Armory opens the Armory.
 
@@ -29,25 +29,24 @@ Bought levels apply at the start of every run.
 - Price: the first price times the level being bought, raised 5% for every Armory level already owned, rounded to 5 (`nextPrice` in `src/utils/armory.ts`, `PRICE_RISE_PER_PURCHASE`).
   So every purchase raises every other price a little.
 - Refund all gives back every coin paid for the levels owned and empties the Armory, so the next purchases are cheap again.
-  Unlocks bought with gold (heroes, skills, Hyper stages) are kept.
+  Unlocks bought with gold (heroes, Hyper stages) are kept.
 - An item bought can be switched off and on again at any time: its row's On or Off chip, or A and D on the row.
   A switched-off item does nothing in runs and still counts as bought.
-- Skills for sale (`docs/unlocks.md`, skill ladder steps 6 and 13) are listed in the Armory under Skills and bought once.
 
 | Item | Per level | Levels | Prices with nothing else owned |
 | --- | --- | --- | --- |
 | Vitality | Max HP +10 | 3 | 60, 120, 180 |
 | Honed Edge | Attack damage +1 | 3 | 90, 180, 270 |
-| Arcana | Ability power +1 | 3 | 90, 180, 270 |
-| Wellspring | Max MP +10 | 3 | 50, 100, 150 |
+| Breaker | Heavies deal 6% more | 3 | 90, 180, 270 |
+| Wellspring | Max Energy +10 | 3 | 50, 100, 150 |
 | Precision | Crit chance +2% | 3 | 70, 140, 210 |
 | Light Boots | Move speed +3% | 3 | 50, 100, 150 |
-| Endurance | Max stamina +10 | 3 | 50, 100, 150 |
+| Endurance | Evades come back 10% faster | 3 | 50, 100, 150 |
 | Reroll | One more reroll every run | 3 | 60, 120, 180 |
 | Skip | One more skip every run | 3 | 40, 80, 120 |
 | Banish | One more banish every run | 2 | 80, 160 |
 | Lodestone | Gold flies to the hero at once, foes drop a quarter more | 1 | 100 |
-| Aftershock | Every landed dash or leap sends a shockwave of 0.8x attack damage that briefly stuns foes | 1 | 250 |
+| Aftershock | Every evade sends a shockwave of 0.8x attack damage that briefly stuns foes | 1 | 250 |
 | Greed | Foes drop 10% more gold | 3 | 120, 240, 360 |
 | Growth | Experience +5% | 3 | 120, 240, 360 |
 | Curse | Foes +10% HP and damage, +10% gold, +5% experience | 5 | 50, 100, 150, 200, 250 |
@@ -58,15 +57,16 @@ Head Start was removed: with a level 1 to 99 stage it only skipped the first pic
 
 ### Power
 
-Stats are flat and added to the hero's base before the in-run percentages multiply them, so they keep their share all run.
-A full Armory gives a hero with 10 attack damage and ability power +30% damage from Honed Edge and Arcana, about +4% more from Precision's +6% crit (crits deal 1.75x), and +30% HP from Vitality.
+Stats are flat and added to the hero's base before the level growth multiplies them, so they keep their share all run.
+A full Armory gives a hero with 10 attack damage +30% damage from Honed Edge, heavies another +18% from Breaker, about +4% more from Precision's +6% crit (crits deal 1.6x), and +30% HP from Vitality.
 Curse takes some of that back by design.
-All 44 levels cost about 15,100 gold bought cheapest first, about 30 full clears; the pacing simulation buys the last level in run 51, about 13 hours in.
 
 ### Curse, Greed and Growth
 
 The run reads one set of rates from the Armory (`runRates()` in `src/store/meta.ts`):
 
+- Heavies: the engine multiplies heavy blows by `runRates().heavy` (Breaker).
+- Evades: the engine divides the evade recharge by `runRates().evade` (Endurance).
 - Gold: `dropCoins` multiplies the drop by Greed's and Curse's shares.
 - Experience: `earnXp` multiplies by Growth's and Curse's shares.
 - Foes: Curse multiplies HP and damage, through `stageMods` in a stage and `makeEnemy` in wave mode.
@@ -83,31 +83,31 @@ A cleared stage's Hyper version is for sale on the stage screen for 150, 300, 45
 ## Every Armory item helps every hero
 
 The Armory is shared by every hero, and no item names a hero or a hero's own move.
-The hero screen shows each hero's level 1 stats with what the Armory adds as a lighter part of each bar.
+A kit keeps these promises, so every item works for it on day one:
 
-A new hero's kit keeps these promises, so every item works for it on day one:
-
-- Damage comes from `progress.stats.ad` (Honed Edge, Aftershock) and abilities scale with `progress.stats.ap` (Arcana).
-  Every blow goes through `dealDamage`, which rolls `progress.stats.crit` (Precision).
-- The kit spends MP on the shared ultimate and may spend more of it on its own abilities (Wellspring).
-- The kit spends stamina on its defence or travel (Endurance).
-- Walking uses `progress.stats.move` through the shared physics (Light Boots).
-- Blows on the hero go through `hurtHero`, so Vitality's HP applies.
-- The kit calls `travelEnded()` from `src/game/hero/travelEnd.ts` when each of its travel moves ends (Aftershock).
+- Damage comes from `progress.stats.ad` (Honed Edge, Aftershock), and every blow goes through `dealDamage`, which rolls `progress.stats.crit` (Precision).
+- Heavies count as heavy blows (`BlowKind` "heavy"), so Breaker applies.
+- Skills spend Energy up to `progress.stats.energy` (Wellspring).
+- Evades go through the shared evade, which reads Endurance and fires Aftershock.
+- Walking uses `progress.stats.move` through the shared walk (Light Boots).
+- Blows on the hero go through the shared hurt, so Vitality's HP applies.
 - Gold, experience, foes and the pick tools live in shared code and need nothing from the kit (Lodestone, Greed, Growth, Curse, Reroll, Skip, Banish).
 
-Item ids are saved, so a renamed item keeps its id.
+Item ids are saved, so a renamed item keeps its id: Breaker is `arcana`, Endurance is `lungs` and Aftershock is `warpShock`.
 
 ## Saving
 
-Meta progress is saved in local storage under `warpblade-meta-v2` (`src/services/metaStorage.ts`).
-The save holds the bank, the Armory levels (`owned`), the gold paid for them (`spentOnOwned`), the items switched off (`switchedOff`), the achievements and tracked stats, the unlock ids found and the recipes.
-`parseMeta` in `src/utils/metaSave.ts` keeps only known items within their level limits; a save without `spentOnOwned` gets the price of its levels bought in Armory order.
-`src/store/meta.ts` is the one owner of the bank and the Armory, and saves on every change.
+Meta progress is saved in local storage under `warpblade-meta-v3` (`src/services/metaStorage.ts`).
+The save holds the bank, the Armory levels (`owned`), the gold paid for them (`spentOnOwned`), the items switched off (`switchedOff`), the achievements and tracked stats, the unlock ids found, the classes, techniques and ascensions held at least once (`seen`), Class Mastery points (`mastery`, by "hero/class") and each hero's start class (`startForms`).
+`parseMeta` in `src/utils/metaSave.ts` keeps only known items within their level limits, known achievements, unlocks and Codex ids, and start classes of known classes.
+`src/store/meta.ts` is the one owner of the save and writes it on every change; `src/store/mastery.ts` and `src/store/seen.ts` read and write through it.
 
-A 0.14.2 save under `warpblade-meta-v1` is carried over when no `warpblade-meta-v2` save exists yet (`upgradeLegacyMeta` in `src/utils/legacyMeta.ts`), and the old key is left untouched.
-Its coins, achievements, tracked stats, recipes and bought heroes (the old `heroes` field, read as hero unlocks) carry over.
+When no `warpblade-meta-v3` save exists, the 1.x save under `warpblade-meta-v2` is carried over and the old key is left untouched (`upgradeMetaV2` in `src/utils/legacyMeta.ts`).
+Its gold, Armory levels, heroes, stages, Hyper stages, achievements that still exist and tracked stats carry over.
+Skill unlocks, recipes, Fusions and jobs are gone; gold paid for skills (150 and 300 per hero, `LEGACY_SKILL_PRICES` in `src/constants/legacyShop.ts`) comes back as gold.
+
+With no `warpblade-meta-v2` save either, a 0.14.2 save under `warpblade-meta-v1` goes through `upgradeLegacyMeta` first and then the same step.
+Its coins, achievements, tracked stats and bought heroes carry over.
 Shop levels of items the Armory still has are kept up to the Armory's level limit, and those items count as unlocked.
-Every other level, and every item the Armory no longer has (Head Start, Last Light), comes back as the coins it cost in 0.14.2 (`LEGACY_SHOP_PRICES` in `src/constants/legacyShop.ts`).
-The kept levels' `spentOnOwned` is what they cost in 0.14.2, so Refund All gives back what the player paid.
+Every other level, and every item the Armory no longer has (Head Start, Last Light), comes back as the coins it cost in 0.14.2 (`LEGACY_SHOP_PRICES`).
 A hero bought before 0.11.0 that left the roster also comes back as its price.

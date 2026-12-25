@@ -19,10 +19,10 @@ const COUNT_STATS: readonly CountStat[] = [
   "coinsBanked",
   "chests",
   "falls",
-  "reels",
+  "bigBreaks",
   "smithSpent",
 ];
-const BEST_STATS: readonly BestStat[] = ["wave", "level", "combo", "rank", "runPerfects", "runExecutions"];
+const BEST_STATS: readonly BestStat[] = ["wave", "level", "rank", "runPerfects", "runExecutions"];
 
 function counts<K extends string>(keys: readonly K[], raw: unknown): Record<K, number> {
   const saved = isRecord(raw) ? raw : {};
@@ -119,9 +119,6 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       add(heroStatKey(feat.hero, "clears"));
       break;
     }
-    case "comboHit":
-      best.combo = raise(best.combo, feat.moves);
-      break;
     case "perfectDodge":
       c.perfects++;
       run.perfects++;
@@ -137,6 +134,9 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       break;
     case "broke":
       c.breaks++;
+      if (feat.rank === "mini" || feat.rank === "boss") {
+        c.bigBreaks++;
+      }
       break;
     case "rankReached":
       run.rank = raise(run.rank, feat.rank);
@@ -147,9 +147,6 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       break;
     case "ascended":
       c.ascensions++;
-      break;
-    case "reel":
-      c.reels++;
       break;
     case "smithSpent":
       c.smithSpent++;
