@@ -1,0 +1,49 @@
+{
+  "intro": "acrobatic vaults, cartwheels and mirror magic with twin scimitars in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "vaultA",
+      "crouched to leap: both knees bent deep, one hand reaching forward and up, both thin scimitars held back, veils pooled around him"
+    ],
+    [
+      "vault",
+      "a high forward handspring vault in mid air: upside down and arched, legs together pointing up and back, one arm reaching down, both thin scimitars in one hand, veils hanging down"
+    ],
+    [
+      "vaultLand",
+      "landing out of the vault: one knee down and one foot planted, both thin scimitars swept out low, free hand on the floor, veils settling"
+    ],
+    [
+      "mirage",
+      "a teasing dancer's pose: standing on one foot, arms raised in a graceful curve above his head, both thin scimitars crossed up high, hip cocked, smiling, veils floating"
+    ],
+    [
+      "cart2",
+      "the second half of a sideways cartwheel: upside down on one straight arm, legs split wide in the air, a scimitar held out in the other hand, veils hanging down"
+    ],
+    [
+      "hallA",
+      "calling mirrors: standing tall, both thin scimitars crossed in front of his face, eyes closed, veils lifting up around him as if in wind"
+    ],
+    [
+      "hallB",
+      "the mirrors opening: arms flung out wide to each side with a scimitar in each hand, chest open, head back, veils thrown out in a wide fan"
+    ],
+    [
+      "swap",
+      "stepping out of a mirror: a light twirl on one toe, one arm curled over his head, both thin scimitars held low, veils wrapping around him"
+    ]
+  ],
+  "refs": [
+    "zafir/mirage/key"
+  ],
+  "grounded": [
+    "vaultA",
+    "vaultLand",
+    "mirage",
+    "cart2",
+    "hallA",
+    "hallB",
+    "swap"
+  ]
+}

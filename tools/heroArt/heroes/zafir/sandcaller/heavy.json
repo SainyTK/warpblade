@@ -1,0 +1,49 @@
+{
+  "intro": "kicks and a sandstorm whirl with a great curved blade in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "kickA",
+      "wind-up for a turning kick: body turned away so his back and hood face us, one knee chambered high, the great curved blade held low behind him, cloak swinging"
+    ],
+    [
+      "kickB",
+      "the turning kick at full extension: on one leg, the other leg straight out to the right at chest height, sole of the sandal leading, the great curved blade held back, cloak whipping around, sand spraying from the hem"
+    ],
+    [
+      "whirl1",
+      "whirling like a sandstorm: on the ball of one foot, the great curved blade held straight out to the right, free arm out to the left, cloak flared out flat into a disc of sand"
+    ],
+    [
+      "whirl2",
+      "whirling a quarter turn later, seen from the front: arms stretched to each side, the great curved blade pointing toward us at the left, cloak ballooning, sand streaming around him"
+    ],
+    [
+      "whirl3",
+      "whirling seen from behind in back three-quarter view: arms wide, the great curved blade at the far left, the back of the hood and cloak flaring out, sand around the hem"
+    ],
+    [
+      "flingA",
+      "the end of a whirl: crouched deep and wound up, the great curved blade pulled back behind his head in both hands, cloak still circling, sand swirling at his feet"
+    ],
+    [
+      "flingB",
+      "the flinging finish: a huge forward lunge, the great curved blade swung down and out ahead to the right at full reach, back leg straight, cloak thrown forward"
+    ],
+    [
+      "bounce",
+      "bouncing up off a foe in mid air: upside down in a forward flip, legs pushing up and back, the great curved blade held out to the side, cloak hanging down and shedding sand"
+    ]
+  ],
+  "refs": [
+    "zafir/sandcaller/key"
+  ],
+  "grounded": [
+    "kickA",
+    "kickB",
+    "whirl1",
+    "whirl2",
+    "whirl3",
+    "flingA",
+    "flingB"
+  ]
+}

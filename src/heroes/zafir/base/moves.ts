@@ -144,6 +144,7 @@ export const DERVISH_HEAVIES: Readonly<Record<string, MoveDef>> = {
     frames: [
       { at: 0, frame: "flingA", squash: [0.9, 1.08] },
       { at: 0.11, frame: "flingB", squash: [1.24, 0.84] },
+      { at: 0.34, frame: "flingC", squash: [1.08, 0.94] },
     ],
     motion: [{ at: 0.1, until: 0.2, vx: 220, settle: true }],
     hits: [{ at: 0.12, until: 0.17, box: [-6, -46, 50, 4], power: 2.6, breaks: 1, push: 170 }],

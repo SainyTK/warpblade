@@ -1,0 +1,48 @@
+{
+  "intro": "a quick twin-scimitar dance in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "spin1a",
+      "wind-up for a quick spin: body twisted far to the left, both thin scimitars crossed low behind his left hip, up on the toes, veils swinging behind"
+    ],
+    [
+      "spin1b",
+      "the quick spin released: facing right on one foot like a dancer, both thin scimitars flung out level, one forward and one back, veils and bells flaring in a circle"
+    ],
+    [
+      "spin2a",
+      "wind-up for a rising spin: crouched low on one heel, both thin scimitars raised high over his right shoulder, free knee in, veils wound around his waist"
+    ],
+    [
+      "spin2b",
+      "the rising spin: leaping up on one toe, other leg lifted, both thin scimitars raised in a V above his head, veils spiralling up, bells flying"
+    ],
+    [
+      "turnA",
+      "a sharp change of direction: skidding on the front foot, body leaning back, both thin scimitars crossed in front of his chest, veils thrown forward"
+    ],
+    [
+      "turnB",
+      "the reversing double slash: pivoted on one foot, both thin scimitars slashed out wide in opposite directions at waist height, body low, veils snapping in a curve"
+    ],
+    [
+      "airA",
+      "in the air, curled into a tight spin, knees tucked, both thin scimitars held close along his arms, veils wrapped around him like ribbons"
+    ],
+    [
+      "airB",
+      "in the air, opened out from the spin: body stretched flat to the right, both thin scimitars sweeping out ahead and behind, legs trailing, veils streaming in a circle"
+    ]
+  ],
+  "refs": [
+    "zafir/mirage/key"
+  ],
+  "grounded": [
+    "spin1a",
+    "spin1b",
+    "spin2a",
+    "spin2b",
+    "turnA",
+    "turnB"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "intro": "a sandstorm ultimate, a finishing execution and kicks in the air with a great curved blade in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "burstA",
+      "calling a sandstorm: feet planted wide, both arms raised up and out with open palms, head thrown back, the great curved blade held up in one hand, cloak and sand blown upward"
+    ],
+    [
+      "burstB",
+      "the eye of the storm: spinning on one foot, free leg lifted, arms out wide, the great curved blade held straight out, cloak flared out in a perfect circle of sand"
+    ],
+    [
+      "burstC",
+      "the storm's end: a deep wide stance, the great curved blade swung down and out to the right in a huge arc, free arm thrown back, cloak flung forward"
+    ],
+    [
+      "executeA",
+      "leaping into a finishing spin: high in the air, body coiled sideways, the great curved blade held overhead in both hands, knees tucked, cloak spread"
+    ],
+    [
+      "executeB",
+      "the finishing strike landing: dropped to one knee, the great curved blade driven down and forward to the right at full reach, body low, cloak thrown forward"
+    ],
+    [
+      "airKickA",
+      "in the air, winding up a kick: leaning back, one knee pulled up to the chest, the great curved blade held out behind, cloak floating up"
+    ],
+    [
+      "airKickB",
+      "in the air, a flying kick: body stretched flat, one leg driven straight out to the right and slightly down, the great curved blade held back, cloak streaming behind"
+    ],
+    [
+      "whirl4",
+      "whirling like a sandstorm, leaning into the turn: on the ball of one foot, body tilted, the great curved blade held low out to the right, free arm raised high, cloak flared in a tilted disc of sand"
+    ]
+  ],
+  "refs": [
+    "zafir/sandcaller/key"
+  ],
+  "grounded": [
+    "burstA",
+    "burstB",
+    "burstC",
+    "executeB",
+    "whirl4"
+  ]
+}

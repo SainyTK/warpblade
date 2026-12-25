@@ -1,0 +1,48 @@
+{
+  "intro": "heavy sweeping sword dance with a great curved blade in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "spin1a",
+      "wind-up for a heavy spin: body twisted far to the left, the great curved blade dragged low behind his left hip in both hands, weight sunk on the back leg, cloak hem trailing sand"
+    ],
+    [
+      "spin1b",
+      "the heavy spin released: body unwound facing right, the great curved blade swept out flat at waist height to the right at full reach, cloak flared out in a wide circle, hem crumbling into a ring of sand"
+    ],
+    [
+      "spin2a",
+      "wind-up for a rising spin: crouched low, the great curved blade held back over his right shoulder pointing behind him, free hand on the floor, hood low"
+    ],
+    [
+      "spin2b",
+      "the rising spin at full stretch: rising onto one foot, the great curved blade swung up in a high arc above his head to the right, cloak spiralling up, sand pouring from the hem"
+    ],
+    [
+      "turnA",
+      "a heavy change of direction: skidding hard on the front foot, body leaning back, the great curved blade braced across his body pointing behind, cloak thrown forward by the stop"
+    ],
+    [
+      "turnB",
+      "the reversing sweep: pivoted on one foot, the great curved blade whipped out low and wide to the right at knee height, body low and long, free arm thrown back, cloak snapping in a curve"
+    ],
+    [
+      "airA",
+      "in the air, curled into a tight spin, knees tucked, the great curved blade held flat along his body, cloak wrapped around him like a cocoon of sand"
+    ],
+    [
+      "airB",
+      "in the air, opened out from the spin: body stretched flat to the right, the great curved blade sweeping out ahead at full reach, legs trailing, cloak streaming in a circle"
+    ]
+  ],
+  "refs": [
+    "zafir/sandcaller/key"
+  ],
+  "grounded": [
+    "spin1a",
+    "spin1b",
+    "spin2a",
+    "spin2b",
+    "turnA",
+    "turnB"
+  ]
+}

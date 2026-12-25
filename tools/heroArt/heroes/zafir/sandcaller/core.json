@@ -1,0 +1,49 @@
+{
+  "intro": "acrobatic vaults, cartwheels and sand magic with a great curved blade in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "vaultA",
+      "crouched to leap: both knees bent deep, one hand reaching forward and up, the great curved blade held back, cloak pooled on the floor"
+    ],
+    [
+      "vault",
+      "a high forward handspring vault in mid air: upside down and arched, legs together pointing up and back, one arm reaching down, the great curved blade held out, cloak hanging down"
+    ],
+    [
+      "vaultLand",
+      "landing out of the vault: one knee down and one foot planted, the great curved blade swept out low to the right, free hand on the floor, cloak settling"
+    ],
+    [
+      "mirage",
+      "a figure of sand shaped like him: standing still with arms crossed, hood up, the whole body made of pale sand grains, edges crumbling and drifting away, no blade"
+    ],
+    [
+      "cart2",
+      "the second half of a sideways cartwheel: upside down on one straight arm, legs split wide in the air, the great curved blade held out in the other hand, cloak hanging down"
+    ],
+    [
+      "siroccoA",
+      "gathering wind: body twisted back, the great curved blade held low behind him, free palm pulled back to the hip, sand rising around his feet, cloak lifting"
+    ],
+    [
+      "siroccoB",
+      "pushing a storm forward: a long low lunge, free palm thrust out ahead to the right, the great curved blade swept back behind him, cloak and sand blown forward past him"
+    ],
+    [
+      "flingC",
+      "skidding to a stop after a big swing: front foot planted, body leaning back, free arm thrown up for balance, the great curved blade raised, cloak flying forward"
+    ]
+  ],
+  "refs": [
+    "zafir/sandcaller/key"
+  ],
+  "grounded": [
+    "vaultA",
+    "vaultLand",
+    "mirage",
+    "cart2",
+    "siroccoA",
+    "siroccoB",
+    "flingC"
+  ]
+}

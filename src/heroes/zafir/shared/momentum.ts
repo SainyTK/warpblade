@@ -6,7 +6,8 @@ import { clamp } from "../../../utils/math";
 export const MOMENTUM = {
   most: 100,
   perPixel: 0.07,
-  turn: 14,
+  turn: 18,
+  fullTurnAfter: 80,
   vault: 16,
   bounce: 10,
   stillAfter: 0.3,
@@ -28,6 +29,7 @@ export interface MomentumState {
   lastX: number;
   lastDir: number;
   sameDir: number;
+  turnX: number;
   spending: boolean;
 }
 
@@ -37,6 +39,7 @@ export const freshMomentum = (): MomentumState => ({
   lastX: 0,
   lastDir: 0,
   sameDir: 0,
+  turnX: 0,
   spending: false,
 });
 
@@ -81,7 +84,8 @@ export function noteSpin(dir: number): boolean {
   s.sameDir = dir === s.lastDir ? s.sameDir + 1 : 1;
   s.lastDir = dir;
   if (turned) {
-    giveMomentum(MOMENTUM.turn);
+    giveMomentum(MOMENTUM.turn * Math.min(1, Math.abs(hero.x - s.turnX) / MOMENTUM.fullTurnAfter));
+    s.turnX = hero.x;
   }
   if (s.sameDir > MOMENTUM.repeatsAllowed) {
     giveMomentum(-MOMENTUM.repeatLoss);

@@ -5,7 +5,7 @@ export const ZAFIR: CharacterDef = {
   id: "zafir",
   name: "Zafir",
   title: "The dervish",
-  blurb: "He never stops turning. The longer he moves, the harder he hits.",
+  blurb: "He never stops turning. The more he changes direction, the harder he hits.",
   core: "Never stop moving",
   skill: 2,
   accent: "#ffc060",

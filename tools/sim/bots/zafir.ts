@@ -7,12 +7,14 @@ const CROWD = 3;
 const REACTION = 0.17;
 const RED_LEAD = 0.3;
 const ENERGY = 40;
-const WHIRL_FROM = 60;
-const FLING_FROM = 55;
+const WHIRL_FROM = Number(process.env.WF ?? 60);
+const FLING_FROM = Number(process.env.FF ?? 55);
 const LET_GO_AT = 24;
 const FLING_THINKS = 3;
 const SWARM = 90;
 const TRAVEL = 70;
+const SWEEP = 80;
+const SWEEP_REACH = 60;
 
 interface Plan {
   before: number;
@@ -93,7 +95,7 @@ function spend(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
   if (!game.state.hero.ground) {
     return false;
   }
-  if (momentum(game) >= WHIRL_FROM && crowd >= 2) {
+  if (momentum(game) >= WHIRL_FROM && crowd >= Number(process.env.WC ?? 3)) {
     hold(pad, "whirl");
     return true;
   }
@@ -122,6 +124,17 @@ function press(game: Game, pad: Pad, near: Seen, crowd: number): void {
   if (spend(game, pad, near, crowd)) {
     return;
   }
+  sweep(game, pad, near);
+}
+
+function sweep(game: Game, pad: Pad, near: Seen): void {
+  const { hero } = game.state;
+  const state = own(game);
+  const travelled = Math.abs(hero.x - (state.turnX ?? hero.x));
+  const last = state.lastDir || hero.face;
+  const toTarget = toward(near, hero.face);
+  const dir = state.sameDir >= 2 ? -last : travelled < SWEEP && near.gap < SWEEP_REACH ? last : toTarget;
+  pad.walk(dir);
   pad.tap("light");
 }
 
@@ -137,7 +150,11 @@ export const zafir: Bot = {
     }
     const crowd = seen.filter((s) => s.gap < 55).length;
     const swarm = seen.filter((s) => s.gap < SWARM).length;
-    if (keepHolding(game, pad, swarm) || answerThreat(game, pad, seen)) {
+    if (answerThreat(game, pad, seen)) {
+      return;
+    }
+    if (keepHolding(game, pad, swarm)) {
+      pad.walk(toward(near, hero.face));
       return;
     }
     const broken = seen.find((s) => s.foe.duel.broken > 0 && s.gap < 90);

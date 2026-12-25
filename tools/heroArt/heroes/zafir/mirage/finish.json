@@ -1,0 +1,47 @@
+{
+  "intro": "an ultimate of many dancers, a finishing execution and kicks in the air with twin scimitars in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "burstA",
+      "calling the dance: feet together on tiptoe, both arms raised straight up with both thin scimitars crossed high above his head, veils rising"
+    ],
+    [
+      "burstB",
+      "the dancer at the centre: spinning on one foot, free leg lifted behind, arms out wide with both thin scimitars, veils and bells flared out in a perfect circle"
+    ],
+    [
+      "burstC",
+      "the last cut of the dance: a deep wide stance, both thin scimitars slashed down and out to the right in a crossing X, free veils flung forward"
+    ],
+    [
+      "executeA",
+      "leaping into a finishing spin: high in the air, body coiled sideways, both thin scimitars held together overhead, knees tucked"
+    ],
+    [
+      "executeB",
+      "the finishing double strike landing: dropped to one knee, both thin scimitars driven down and forward to the right side by side, body low, veils thrown forward"
+    ],
+    [
+      "airKickA",
+      "in the air, winding up a kick: leaning back, one knee pulled up to the chest, both thin scimitars held out to each side, veils floating up"
+    ],
+    [
+      "airKickB",
+      "in the air, a flying kick: body stretched flat, one leg driven straight out to the right and slightly down, both thin scimitars held back, veils streaming behind"
+    ],
+    [
+      "whirl4",
+      "whirling like a top, leaning into the turn: on the ball of one foot, body tilted, one scimitar low to the right and one raised high, veils flared in a tilted disc"
+    ]
+  ],
+  "refs": [
+    "zafir/mirage/key"
+  ],
+  "grounded": [
+    "burstA",
+    "burstB",
+    "burstC",
+    "executeB",
+    "whirl4"
+  ]
+}

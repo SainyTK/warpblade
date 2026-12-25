@@ -7,13 +7,13 @@ import { WORLD_TAG } from "./blows";
 import { momentumPower } from "./momentum";
 
 const MOON = {
-  seconds: 3,
+  seconds: 2.5,
   radius: 46,
   flat: 0.75,
   turnsPerSecond: 1.2,
   blade: 12,
-  again: 0.4,
-  power: 0.7,
+  again: 0.5,
+  power: 0.55,
   breaks: 0.25,
   trailEvery: 0.03,
   trailArc: 55,
@@ -43,7 +43,7 @@ export function throwMoon(): void {
       const y = cy - Math.sin(angle) * MOON.radius * MOON.flat;
       const hits = strike(
         [x - MOON.blade, y - MOON.blade, x + MOON.blade, y + MOON.blade],
-        { power: MOON.power * momentumPower(), breaks: MOON.breaks, push: 50, tag: WORLD_TAG, around: true },
+        { power: MOON.power, breaks: MOON.breaks, push: 50, tag: WORLD_TAG, around: true },
         {
           kind: "skill",
           move: "moon",

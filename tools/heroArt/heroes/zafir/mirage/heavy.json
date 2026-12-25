@@ -1,0 +1,49 @@
+{
+  "intro": "kicks and a dancing whirl with twin scimitars in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "kickA",
+      "wind-up for a turning kick: body turned away so his back faces us, one knee chambered high, both thin scimitars held out low to each side, veils swinging"
+    ],
+    [
+      "kickB",
+      "the turning kick at full extension: on one leg, the other leg straight out to the right at head height, both thin scimitars spread out behind him, veils and bells whipping around"
+    ],
+    [
+      "whirl1",
+      "whirling like a top: on the ball of one foot, both thin scimitars held straight out to each side, veils flared out flat in a disc"
+    ],
+    [
+      "whirl2",
+      "whirling a quarter turn later, seen from the front: both arms out wide with a scimitar in each hand pointing to the sides, trousers ballooning, veils flying around"
+    ],
+    [
+      "whirl3",
+      "whirling seen from behind in back three-quarter view: arms out wide, both thin scimitars at the far left and right, the back of his head wrap and vest, veils flaring out"
+    ],
+    [
+      "flingA",
+      "the end of a whirl: crouched deep and wound up, both thin scimitars crossed behind his head, veils still circling around him"
+    ],
+    [
+      "flingB",
+      "the double fling: a huge forward lunge, both thin scimitars slashed down and out ahead to the right side by side at full reach, back leg straight, veils thrown forward"
+    ],
+    [
+      "bounce",
+      "bouncing up off a foe in mid air: upside down in a forward flip, legs pushing up and back, both thin scimitars held out to each side, veils streaming below"
+    ]
+  ],
+  "refs": [
+    "zafir/mirage/key"
+  ],
+  "grounded": [
+    "kickA",
+    "kickB",
+    "whirl1",
+    "whirl2",
+    "whirl3",
+    "flingA",
+    "flingB"
+  ]
+}
