@@ -32,7 +32,7 @@ export const VESPER_FORMS: HeroForms = {
         burst: "Total Eclipse, with both blades joined to its end.",
       },
       look: { ramp: RAMPS.dawn, accent: "#ffe08a" },
-      stats: { hp: 1, attack: 1.06, speed: 1.05 },
+      stats: { hp: 1.15, attack: 1.2, speed: 1.05 },
     },
     {
       id: "nightshade",
@@ -47,7 +47,7 @@ export const VESPER_FORMS: HeroForms = {
         burst: "Hundred Knives: an assassination on every foe in sight.",
       },
       look: { ramp: RAMPS.jade, accent: "#7affc0" },
-      stats: { hp: 1.1, attack: 1.3, speed: 1.1 },
+      stats: { hp: 1.35, attack: 1.3, speed: 1.1 },
     },
   ],
   techniques: VESPER_TECHNIQUES,
