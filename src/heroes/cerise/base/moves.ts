@@ -1,5 +1,5 @@
 import type { MoveDef } from "../../../types/moves";
-import { AIR_MOVES } from "../shared/air";
+import { airMoves } from "../shared/air";
 import { EXECUTE } from "../shared/execute";
 import { lungeMoves } from "../shared/lunge";
 import { RIPOSTE_MOVES } from "../shared/riposte";
@@ -16,7 +16,7 @@ export const DUELIST_MOVES: Readonly<Record<string, MoveDef>> = {
   ...lungeMoves({ name: "Lunge", reach: 1, most: DUELIST_TEMPO }),
   ...RIPOSTE_MOVES,
   ...stepMoves(),
-  ...AIR_MOVES,
+  ...airMoves({ lungeWind: "lungeA", lungeStrike: "lungeB" }),
   execute: EXECUTE,
   flourish: FLOURISH,
   finale: FINALE,

@@ -4,7 +4,12 @@ import type { MoveDef, MoveRun } from "../../../types/moves";
 
 const SWOOP_SHOCK = { radius: 28, power: 1.1 } as const;
 
-export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
+export interface AirLook {
+  lungeWind: string;
+  lungeStrike: string;
+}
+
+export const airMoves = (look: AirLook): Record<string, MoveDef> => ({
   air1: {
     name: "Air thrust",
     button: "light",
@@ -46,8 +51,8 @@ export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
     gravity: 0,
     through: true,
     frames: [
-      { at: 0, frame: "lungeA", squash: [0.92, 1.06] },
-      { at: 0.1, frame: "lungeB", squash: [1.26, 0.86] },
+      { at: 0, frame: look.lungeWind, squash: [0.92, 1.06] },
+      { at: 0.1, frame: look.lungeStrike, squash: [1.26, 0.86] },
     ],
     motion: [
       { at: 0, until: 0.1, vx: 0, vy: 0 },
@@ -79,7 +84,7 @@ export const AIR_MOVES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.1, until: 1, box: [-4, -22, 26, 10], power: 1.6, breaks: 1, push: 60 }],
     cues: ghostAt(0.12, 0.18, 0.24),
   },
-};
+});
 
 export function swoopLands(run: MoveRun): void {
   if (run.id !== "swoop" || !hero.ground) {

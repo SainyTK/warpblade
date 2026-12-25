@@ -1,5 +1,5 @@
 import type { MoveDef } from "../../../types/moves";
-import { AIR_MOVES } from "../shared/air";
+import { airMoves } from "../shared/air";
 import { EXECUTE } from "../shared/execute";
 import { lungeMoves } from "../shared/lunge";
 import { RIPOSTE_MOVES } from "../shared/riposte";
@@ -55,7 +55,7 @@ export const MAESTRA_MOVES: Readonly<Record<string, MoveDef>> = {
   ...lungeMoves({ name: "Lunge", reach: 1, most: MAESTRA_TEMPO }),
   ...RIPOSTE_MOVES,
   ...stepMoves(PETAL_PASS),
-  ...AIR_MOVES,
+  ...airMoves({ lungeWind: "airLungeA", lungeStrike: "airLungeB" }),
   execute: EXECUTE,
   overture: OVERTURE,
   grandFinale: grandFinale(MAESTRA_TEMPO),

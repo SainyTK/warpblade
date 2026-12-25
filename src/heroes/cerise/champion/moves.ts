@@ -1,5 +1,5 @@
 import type { MoveDef } from "../../../types/moves";
-import { AIR_MOVES } from "../shared/air";
+import { airMoves } from "../shared/air";
 import { EXECUTE } from "../shared/execute";
 import { lungeMove, lungeMoves } from "../shared/lunge";
 import { RIPOSTE_MOVES } from "../shared/riposte";
@@ -67,7 +67,7 @@ export const CHAMPION_MOVES: Readonly<Record<string, MoveDef>> = {
   lungeFarther: lungeMove({ ...LUNGE, reach: 3 }),
   ...RIPOSTE_MOVES,
   ...stepMoves(),
-  ...AIR_MOVES,
+  ...airMoves({ lungeWind: "lungeA", lungeStrike: "airLunge" }),
   name: {
     name: "Name a Rival",
     button: "core",

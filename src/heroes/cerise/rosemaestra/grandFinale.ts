@@ -48,6 +48,7 @@ export function grandFinale(cap: number): MoveDef {
     frames: [
       { at: 0, frame: "grandA", squash: [0.9, 1.1] },
       { at: 0.5, frame: "grandB", squash: [1.12, 0.92] },
+      { at: 0.85, frame: "grandC", squash: [1.06, 0.95] },
     ],
     cues: [doAt(0.02, open), doAt(0.3, sow), doAt(0.52, () => conduct(cap))],
   };
