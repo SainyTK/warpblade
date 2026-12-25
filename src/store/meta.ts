@@ -1,28 +1,37 @@
 import { ACHIEVEMENTS } from "../constants/achievements";
 import { ARMORY_ITEMS } from "../constants/armory";
-import { FUSIONS } from "../constants/resonance";
-import { fusionRecipeId, heroUnlockId, itemUnlockId, UNLOCKS } from "../constants/unlocks";
+import { heroUnlockId, itemUnlockId, UNLOCKS } from "../constants/unlocks";
 import { CHARACTERS } from "../heroes/roster";
-import { loadLegacyMeta, loadMeta, saveMeta } from "../services/metaStorage";
+import { loadLegacyMeta, loadMeta, loadMetaV2, saveMeta } from "../services/metaStorage";
 import type { GoalSource, TrackedStats } from "../types/achievement";
 import type { ArmoryItem, ArmoryRates, GearId, MetaSave } from "../types/armory";
 import type { PickToolKey } from "../types/build";
+import type { FormId } from "../types/heroSheet";
+import type { MasteryPoints } from "../types/mastery";
 import type { Stats } from "../types/stats";
 import type { UnlockReward } from "../types/unlock";
 import { armoryRates, armoryStats, armoryTools, type Levels, levelsBought, nextPrice } from "../utils/armory";
-import { jobUnlockIds } from "../utils/jobs";
-import { upgradeLegacyMeta } from "../utils/legacyMeta";
+import { upgradeLegacyMeta, upgradeMetaV2 } from "../utils/legacyMeta";
+import { classesMastered } from "../utils/mastery";
 import { parseMeta } from "../utils/metaSave";
+import { masteryKeysOf, seenIdsOf } from "../utils/seen";
+
+function olderSave(): Record<string, unknown> | null {
+  return upgradeMetaV2(loadMetaV2() ?? upgradeLegacyMeta(loadLegacyMeta(), ARMORY_ITEMS, itemUnlockId));
+}
 
 const saved = loadMeta();
-const legacy = saved === null ? upgradeLegacyMeta(loadLegacyMeta(), ARMORY_ITEMS, itemUnlockId) : null;
-const meta: MetaSave = parseMeta(saved ?? legacy, ARMORY_ITEMS, {
+const older = saved === null ? olderSave() : null;
+const meta: MetaSave = parseMeta(saved ?? older, ARMORY_ITEMS, {
   achievements: ACHIEVEMENTS.map((a) => a.id),
-  unlocks: [...UNLOCKS.map((u) => u.id)],
-  recipes: [...FUSIONS.map((f) => fusionRecipeId(f.id))],
+  unlocks: UNLOCKS.map((u) => u.id),
+  seen: CHARACTERS.flatMap(seenIdsOf),
+  masteryKeys: CHARACTERS.flatMap(masteryKeysOf),
   heroUnlockId,
 });
-if (legacy) saveMeta(meta);
+if (older) {
+  saveMeta(meta);
+}
 const listeners = new Set<() => void>();
 let worn: Levels | null = null;
 
@@ -113,8 +122,7 @@ const unlockSpend = (): number =>
 export const metaGoals = (): Omit<GoalSource, "stats"> => ({
   armoryLevels: armoryBought(),
   heroesBought: foundCount("hero"),
-  skillsFound: foundCount("skill"),
-  fusionsFound: FUSIONS.filter((f) => meta.recipes.includes(fusionRecipeId(f.id))).length,
+  classesMastered: classesMastered(meta.mastery),
   goldSpent: meta.spentOnOwned + unlockSpend(),
 });
 
@@ -129,11 +137,33 @@ export function saveAchievements(tracked: TrackedStats, earned: readonly string[
 }
 
 export const savedUnlocks = (): readonly string[] => meta.unlocks;
-export const savedRecipes = (): readonly string[] => meta.recipes;
+export const savedSeen = (): readonly string[] => meta.seen;
 
-export function saveUnlocks(found: readonly string[], recipes: readonly string[]): void {
+export function saveUnlocks(found: readonly string[]): void {
   meta.unlocks.push(...found.filter((id) => !meta.unlocks.includes(id)));
-  meta.recipes.push(...recipes.filter((id) => !meta.recipes.includes(id)));
+  changed();
+}
+
+export function saveSeen(ids: readonly string[]): void {
+  const fresh = ids.filter((id) => !meta.seen.includes(id));
+  if (!fresh.length) {
+    return;
+  }
+  meta.seen.push(...fresh);
+  changed();
+}
+
+export const savedMastery = (): MasteryPoints => meta.mastery;
+export const savedStartForms = (): Readonly<Record<string, FormId>> => meta.startForms;
+
+export function saveMastery(points: MasteryPoints): void {
+  meta.mastery = { ...points };
+  changed();
+}
+
+export function saveStartForm(hero: string, form: FormId | null): void {
+  const { [hero]: _, ...rest } = meta.startForms;
+  meta.startForms = form === null ? rest : { ...rest, [hero]: form };
   changed();
 }
 

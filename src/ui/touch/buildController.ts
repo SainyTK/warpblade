@@ -26,7 +26,7 @@ export function buildController(root: HTMLElement): TouchController {
   const base = new PixelCanvas(STICK.base);
   drawStickBase(base);
   const knob = new PixelCanvas(STICK.knob);
-  drawStickKnob(knob, false);
+  drawStickKnob(knob);
   knob.el.className = "touch-knob";
   knob.el.style.setProperty("--d", String(STICK.knob));
   stick.append(base.el, knob.el);
@@ -40,12 +40,7 @@ export function buildController(root: HTMLElement): TouchController {
     el.style.setProperty("--d", String(spec.size));
     const face = new PixelCanvas(spec.size);
     el.append(face.el);
-    const art = document.createElement("img");
-    art.className = "touch-art";
-    art.alt = "";
-    art.hidden = true;
-    el.append(art);
-    return { spec, el, face, art };
+    return { spec, el, face };
   });
   return { root, stickZone, buttonZone, stick, knob, buttons };
 }

@@ -30,3 +30,24 @@ export const LEGACY_REMOVED_HERO_PRICES: Readonly<Record<string, number>> = {
   jory: 1800,
   brannoc: 2450,
 };
+
+export const LEGACY_SKILL_PRICES: Readonly<Record<string, number>> = {
+  "skill:k_passing": 150,
+  "skill:k_familiar": 300,
+  "skill:ce_needle": 150,
+  "skill:ce_poise": 300,
+  "skill:al_mend": 150,
+  "skill:al_resolve": 300,
+  "skill:ve_gale": 150,
+  "skill:ve_rhythm": 300,
+  "skill:sa_still": 150,
+  "skill:sa_breath": 300,
+  "skill:yu_crescent": 150,
+  "skill:yu_breath": 300,
+  "skill:br_cry": 150,
+  "skill:br_ironskin": 300,
+  "skill:za_slip": 150,
+  "skill:za_hawk": 300,
+  "skill:ca_tracer": 150,
+  "skill:ca_hound": 300,
+};

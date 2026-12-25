@@ -25,7 +25,7 @@ function arrival(sword: ThrownSword): [number, number] {
   const side = sword.foe ? Math.sign(sword.x - hero.x) || hero.face : 0;
   const floor = surfaceBelow(sword.x, sword.y);
   const grounded = floor - sword.y < CHEST + 6;
-  const { x, y } = safeHeroDestination(sword.x + side * BESIDE, grounded ? floor : sword.y + CHEST);
+  const { x, y } = safeHeroDestination(sword.x - side * BESIDE, grounded ? floor : sword.y + CHEST);
   return [x, y];
 }
 
@@ -35,7 +35,7 @@ export function warpTo(sword: ThrownSword, power = 1): WarpCut {
   const to = arrival(sword);
   const wide = HALF_WIDTH * (tech("k_wake") > 0 ? 2 : 1);
   const far = Math.min(1, Math.hypot(to[0] - from[0], to[1] - from[1]) / FAR_AT);
-  const face = Math.sign(to[0] - from[0]) || hero.face;
+  const face = Math.sign(sword.x - from[0]) || hero.face;
   ghost(0.3);
   const line = foesOnLine(game.enemies, from[0], from[1] - CHEST, to[0], to[1] - CHEST, wide);
   Object.assign(hero, { x: to[0], y: to[1], vx: 0, vy: 0, face, ground: false });
