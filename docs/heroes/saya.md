@@ -137,7 +137,7 @@ The chain (`constants/drill/strikes.ts`) samples her native clips:
 1. Draw cut: the longest reach, a level ink crescent out of a deep lunge.
 2. Return cut: the blade whips up and back across, standing tall.
 3. Sheathe: a low lunge as the blade clicks home; it strikes and releases every stored cut.
-   It is her answer to being surrounded: the click cuts behind her too, at 80%.
+   It is her answer to being surrounded: the click cuts just as hard behind her.
 
 Every first, second, air and warp hit stores a share of AD in the foe (`constants/drill/store.ts`), and an infused hit stores a share of AP.
 The sheathe releases them all at once through her native store (`game/store.ts`), so her release skills (Weeping Cut, Ink Stain, Ink Crane, Paper Blades, Ink Shade) work unchanged.

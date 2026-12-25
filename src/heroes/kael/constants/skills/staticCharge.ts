@@ -6,8 +6,8 @@ import { evolvedRow, levelRows } from "../../../../utils/skillRows";
  *  charged foe arcs, `perfect` a perfect dodge charges foes near */
 const LEVELS = levelRows([
   { text: "Foes the dash passes through are charged and crackle.", values: { tick: 0.6, life: 3 } },
-  { text: "Charge lasts 3 to 5 s.", values: { life: 5 } },
   { text: "New: a sword blow on a charged foe calls lightning.", values: { bolt: 1.5, arc: 1, arcs: 1 } },
+  { text: "Charge lasts 3 to 5 s.", values: { life: 5 } },
   { text: "Charged foes crackle 0.6 to 0.9 a second.", values: { tick: 0.9 } },
   { text: "New: the charge jumps to foes touching a charged one.", values: { contagion: 1 } },
   { text: "New: a charged foe that dies arcs to foes near it.", values: { death: 1, bolt: 2 } },

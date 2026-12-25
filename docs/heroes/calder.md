@@ -120,6 +120,6 @@ His profile is `CALDER_DRILL` in `src/heroes/calder/game/drill/`, with data in `
 
 - Movement: a little heavier than Kael (run 109, harder fall, shorter jump and dash), with his own poses in `constants/drill/poses.ts`: the blade rides his shoulder through a fitted run, he shoulder-charges in the dash and lands deep.
 - Chain: Hew, Rip and Breaker sampled from his native clips; the third cut and the warp arrival fire a round into the struck foe (`game/drill/round.ts`), which emits `calderBlast` and `calderTrigger`, and every sixth round emits `calderReload`, as does the Cylinder Break tier (`ultimate` set), so his native DoT and summon skills answer the drill.
-  His answer to being surrounded is the Breaker, whose blast also bursts behind him at 70%.
+  His answer to being surrounded is the Breaker, whose blast also bursts behind him at 85%.
 - Spells: Phosphor Shell (a slow brass shell that sets foes burning), Chain Shot (fast chained balls that shock and arc to one more foe) and Blast Charge (a charge stuck on the nearest foe ahead that blows after a short fuse and staggers), each with its own look in `game/drill/looks/`; the blade loaded with a shell is his infused hit.
 - Charged tiers: Breach Cut, Buckshot Wall, Green Line and Cylinder Break, each with its own pose and draw, and extra rounds on release (`game/drill/release.ts`); the cut-in uses his generated portrait.

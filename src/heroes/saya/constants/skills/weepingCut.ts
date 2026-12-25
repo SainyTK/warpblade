@@ -9,8 +9,8 @@ import { SKILL } from "./ids";
  *  passes its stacks on; `burst` attack damage per stack when a release finds `burstAt` or more */
 const LEVELS = levelRows([
   { text: "A full release leaves the foe bleeding.", values: { stacks: 1, max: 3, damage: 0.16, every: 0.5, time: 3 } },
-  { text: "New: bleeding foes take +10% from releases; most stacks 5.", values: { weak: 0.1, max: 5 } },
   { text: "New: early releases leave it bleeding too.", values: { early: 1 } },
+  { text: "New: bleeding foes take +10% from releases; most stacks 5.", values: { weak: 0.1, max: 5 } },
   { text: "Bleed +50%.", values: { damage: 0.24 } },
   { text: "New: a release lays a stack for each cut stored.", values: { perCut: 1 } },
   { text: "Bleed +50% to +100%; most stacks 8.", values: { damage: 0.32, max: 8 } },

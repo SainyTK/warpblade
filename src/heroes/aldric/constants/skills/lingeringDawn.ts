@@ -5,8 +5,8 @@ import { onDrill } from "./drillLevels";
 /** values: `burn` ability power a second to foes standing in it, `width` px, `time` seconds, `rush` Shield Rush leaves it too, `halt` holds foes' feet, `crest` Crest breaker leaves it too, `heal` share of max HP a second while he stands in it, `pulse` ability power of a pillar it calls each second */
 const NATIVE = levelRows([
   { text: "Sunpillar leaves burning light for 2 s.", values: { burn: 0.5, width: 18, time: 2 } },
-  { text: "It burns harder.", values: { burn: 0.65 } },
   { text: "New: Shield Rush leaves it where it ends.", values: { rush: 1 } },
+  { text: "It burns harder.", values: { burn: 0.65 } },
   { text: "New: it holds the feet of foes in it.", values: { halt: 1 } },
   { text: "It lasts 3 s and spreads wider.", values: { time: 3, width: 24 } },
   { text: "New: Crest breaker leaves it too.", values: { crest: 1 } },
@@ -16,8 +16,8 @@ const NATIVE = levelRows([
 
 const LEVELS = onDrill(NATIVE, [
   { text: "Sunpillar leaves burning light for 2 s.", drill: {} },
-  { text: "It burns harder.", drill: {} },
   { text: "New: a warp arrival leaves it where you land.", drill: { arrival: 1 } },
+  { text: "It burns harder.", drill: {} },
   { text: "New: it holds the feet of foes in it.", drill: {} },
   { text: "It lasts 3 s and spreads wider.", drill: {} },
   { text: "New: Crest breaker leaves it too.", drill: {} },
