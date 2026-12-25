@@ -15,7 +15,20 @@ const CHEST = 18;
 export function bloodRoar(): void {
   own<BloodState>().roarFor = tech("br_bb_last") > 0 ? ROAR.long : ROAR.seconds;
   roarAround(ROAR.radius, ROAR.power);
-  vfx({ kind: "book", book: "flame", x: hero.x, y: hero.y - CHEST, ramp: formRamp(), size: 48, life: 0.4 });
+  const ramp = formRamp();
+  vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp, radius: 30, life: 0.24, bend: 0.4 });
+  vfx({
+    kind: "sparks",
+    x: hero.x,
+    y: hero.y - CHEST,
+    ramp,
+    count: 14,
+    angle: 90,
+    spread: 160,
+    speed: 170,
+    gravity: 300,
+    life: 0.4,
+  });
 }
 
 /** Blood Roar's mark on her: a red wisp at her back while it lasts */
