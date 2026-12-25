@@ -1,4 +1,4 @@
-import { start } from "../../../combat";
+import { buttonHeld, start } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { MoveRun } from "../../../types/moves";
 import { glintFlash } from "./glint";
@@ -11,10 +11,10 @@ export const stanceRun = (): MoveRun | null => (hero.run && STANCES.has(hero.run
 
 export const beginStance = (): boolean => start(hero.ground ? "stance" : "airStance");
 
-/** how the draw comes out if J is let go now; null outside the stance */
-export function stanceGrade(glint: Glint): Grade | null {
+/** J is up in the stance: how the draw comes out; null while it is held or outside the stance */
+export function letGo(glint: Glint): Grade | null {
   const run = stanceRun();
-  return run ? gradeOf(run.t, glint) : null;
+  return run && !buttonHeld("light") ? gradeOf(run.t, glint) : null;
 }
 
 /** the glint shows once per stance */

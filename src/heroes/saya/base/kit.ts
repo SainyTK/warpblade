@@ -9,7 +9,7 @@ import { type FocusState, freshFocus, giveFocus, makeReady, spendFocus, takeRead
 import { focusGauge } from "../shared/focusGauge";
 import { glintViews } from "../shared/glint";
 import { bothWays, perfectReach } from "../shared/reach";
-import { beginStance, hoverStance, landStance, stanceGrade, stanceRun, tickStance } from "../shared/stance";
+import { beginStance, hoverStance, landStance, letGo, stanceRun, tickStance } from "../shared/stance";
 import { freshStill, pressStill, type StillState, stilled, tickStill } from "../shared/stillness";
 import { freshTaps, type TapState, tapString, tickTaps } from "../shared/taps";
 import type { Glint } from "../shared/timing";
@@ -69,8 +69,8 @@ function press(button: Button): boolean {
   }
 }
 
-function release(button: Button): void {
-  const grade = button === "light" ? stanceGrade(quickdrawGlint()) : null;
+function unleash(): void {
+  const grade = letGo(quickdrawGlint());
   if (!grade) {
     return;
   }
@@ -148,6 +148,7 @@ function tick(dt: number): void {
   tickTaps(dt);
   tickWounds(dt, formRamp());
   tickStance(quickdrawGlint());
+  unleash();
   hoverStance();
   tickStill(dt);
 }
@@ -163,7 +164,6 @@ export const QUICKDRAW: HeroKit = {
     airDrawn: false,
   }),
   press,
-  release,
   tick,
   began,
   ended,
