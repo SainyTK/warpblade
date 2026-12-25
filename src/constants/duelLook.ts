@@ -20,6 +20,6 @@ export const STEEL_LOOK = { ring: 1, shine: 11 } as const;
 
 export const BREAK_BAR_LOOK = { gap: 1.5, width: 14, height: 1 } as const;
 
-export const EXECUTE_PROMPT = { lift: 9, bob: 1.5, pace: 6 } as const;
+export const EXECUTE_PROMPT = { lift: 9, beside: 4, bob: 1.5, pace: 6 } as const;
 
 export const RED_SHOT_LOOK = { change: 48 } as const;

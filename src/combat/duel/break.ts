@@ -24,7 +24,9 @@ function shatterGuard(e: Enemy, big: boolean): void {
   const size = big ? 90 : 52;
   vfx({ kind: "book", book: "shards", x: cx, y: cy, ramp: RAMPS.gold, size, life: 0.4, layer: "front" });
   vfx({ kind: "ring", x: cx, y: cy, ramp: RAMPS.gold, radius: big ? 80 : 40, life: 0.32, bend: big ? 1 : 0.6 });
-  cue(cx, enemyBox(e)[1] - WORD_LIFT, "broken");
+  if (!big) {
+    cue(cx, enemyBox(e)[1] - WORD_LIFT, "broken");
+  }
   sfx.shatter(big ? 0.8 : 1.1);
   hitStop(BREAK_STOP);
   game.slow = Math.max(game.slow, BREAK_SLOW);

@@ -1,8 +1,8 @@
 import { executable } from "../combat";
 import { BREAK_BAR_LOOK, DUEL_INK, EXECUTE_PROMPT, RED_SHOT_LOOK, STEEL_LOOK, TELL_LOOK } from "../constants/duelLook";
 import { HP_BAR } from "../constants/effectColors";
-import { FH, FN, FW } from "../constants/stage";
-import { color, fleck, glow, place, px, sparkle } from "../engine/frame";
+import { FH, FN, FW, W } from "../constants/stage";
+import { color, fleck, glow, place, px, sparkle, viewX } from "../engine/frame";
 import { blitRing } from "../engine/sprite";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { game } from "../game/state";
@@ -108,16 +108,25 @@ export function drawBreakBar(e: Enemy): void {
   }
 }
 
+function promptSpot(foe: Enemy): readonly [x: number, bottom: number] {
+  const plate = calloutOver(foe);
+  if (!plate) {
+    return [enemyCenter(foe)[0], enemyBox(foe)[1] - EXECUTE_PROMPT.lift];
+  }
+  const aside = KEY.half + EXECUTE_PROMPT.beside;
+  const right = plate.right + aside;
+  const fits = right + KEY.half < viewX() + W;
+  return [fits ? right : plate.left - aside, (plate.top + plate.bottom + KEY.tall) / 2];
+}
+
 export function drawExecutePrompt(): void {
   const foe = executable();
   if (!foe) {
     return;
   }
-  const [cx] = enemyCenter(foe);
-  const over = calloutOver(foe)?.top ?? enemyBox(foe)[1];
-  const top = over - EXECUTE_PROMPT.lift + Math.sin(game.t * EXECUTE_PROMPT.pace) * EXECUTE_PROMPT.bob;
+  const [cx, bottom] = promptSpot(foe);
   const x = Math.round(cx);
-  const y = Math.round(top);
+  const y = Math.round(bottom + Math.sin(game.t * EXECUTE_PROMPT.pace) * EXECUTE_PROMPT.bob);
   place();
   for (let v = 0; v < KEY.tall; v++) {
     for (let u = -KEY.half; u <= KEY.half; u++) {

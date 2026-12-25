@@ -15,6 +15,7 @@ const SPARKS: Readonly<Record<BlowWeight, number>> = { light: 4, heavy: 9, crush
 const WEIGHT_STOP = { least: 0.8, most: 1.35 } as const;
 const HERO_CHEST = 17;
 const WORD_LIFT = 8;
+const OVER_PLATE = 27;
 const CRIT_SIZE = 1.35;
 
 function contactPoint(e: Enemy, fromX: number): [number, number] {
@@ -73,7 +74,8 @@ export function feelContact(landed: readonly Landed[]): void {
 
 export function feelCrush(e: Enemy): void {
   const [cx, cy] = enemyCenter(e);
-  cue(cx, enemyBox(e)[1] - WORD_LIFT, "crush");
+  const plated = e.rank !== "minion" && e.duel.broken > 0;
+  cue(cx, enemyBox(e)[1] - (plated ? OVER_PLATE : WORD_LIFT), "crush");
   vfx({ kind: "ring", x: cx, y: cy, ramp: RAMPS.gold, radius: 38, life: 0.24, bend: 0.8 });
   vfx({ kind: "punch", x: cx, y: cy, zoom: 0.06, life: 0.28 });
   shake(0.22, 3);
