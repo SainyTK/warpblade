@@ -1,8 +1,9 @@
+export { ascend, takeForm } from "./classUp";
 export { book, bookAt, doAt, dustAt, ghost, ghostAt, shakeAt, slam, slash, slashAt, soundAt } from "./cues";
 export { breakFoe, freshDuel, isBroken, steeled, steelFoe, tickDuel, winding } from "./duel";
 export { evade, perfectEvade } from "./evade";
 export { executable, finishExecution, victimOf } from "./execute";
-export { ascended, form, formRamp, kit, resetForm, takeForm, tech } from "./form";
+export { ascended, form, formRamp, kit, resetForm, tech } from "./form";
 export { type BlowOutcome, meetBlow, sufferBlow } from "./meet";
 export { burstReady, deny, giveBurst, giveEnergy, spendBurst } from "./meters";
 export { addObject, clearObjects, type HeroObject, heroObjects, objectsTagged } from "./objects";

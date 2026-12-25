@@ -13,6 +13,7 @@ uniform float uRimOn;
 uniform float uDissolve;
 uniform float uSeed;
 uniform float uAdd;
+uniform float uFill;
 in vec2 vLocal;
 ${HASH}
 float solid(ivec2 q) {
@@ -43,6 +44,6 @@ void main() {
   if (uDissolve > 0.0 && n < uDissolve + 0.07) {
     c = uRimOn > 0.5 ? uRim : mix(uTint, vec3(1.0), 0.5);
   }
-  outColor = shown(c);
+  outColor = shown(c) * uFill;
 }
 `;

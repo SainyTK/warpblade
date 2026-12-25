@@ -24,6 +24,7 @@ export interface MasteryRun {
 
 export function masteryEarned(run: MasteryRun): number {
   const share = Math.max(0, Math.min(1, run.share));
-  const base = MASTERY.perStageShare * share + (run.cleared ? MASTERY.clear : 0) + MASTERY.perExecution * run.executions;
+  const base =
+    MASTERY.perStageShare * share + (run.cleared ? MASTERY.clear : 0) + MASTERY.perExecution * run.executions;
   return Math.round(base * (run.hyper ? MASTERY.hyper : 1));
 }

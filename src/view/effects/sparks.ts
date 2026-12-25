@@ -11,7 +11,7 @@ import {
   ShaderMaterial,
 } from "three";
 import type { SparksCue, VfxRamp, ViewLayer } from "../../types/stageView";
-import { LAYER_ORDER, LIFE, ORDER, PASS, SPARKS, VIEW } from "../constants";
+import { CROWD, LAYER_ORDER, LIFE, ORDER, PASS, SPARKS, VIEW } from "../constants";
 import { unitQuad } from "../gpu/quad";
 import type { Projection } from "../projection";
 
@@ -89,7 +89,7 @@ function layerMesh(scene: Scene, layer: ViewLayer): LayerMesh {
 }
 
 export interface Sparks {
-  spawn(cue: SparksCue): void;
+  spawn(cue: SparksCue, thin: boolean): void;
   update(dt: number, view: Projection): void;
   clear(): void;
   readonly alive: number;
@@ -133,11 +133,12 @@ export function sparks(scene: Scene): Sparks {
     get alive() {
       return alive;
     },
-    spawn(cue) {
+    spawn(cue, thin) {
       const face = (cue.face ?? 1) < 0 ? -1 : 1;
       const spread = cue.spread ?? SPARKS.spread;
       const lifetime = cue.life ?? LIFE.sparks;
-      for (let k = 0; k < cue.count; k++) {
+      const count = thin ? Math.ceil(cue.count * CROWD.sparks) : cue.count;
+      for (let k = 0; k < count; k++) {
         const i = next;
         next = (next + 1) % n;
         const a = ((cue.angle ?? 0) + (Math.random() - 0.5) * spread) * DEG;

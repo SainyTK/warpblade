@@ -3,6 +3,7 @@ import { MAX_LEVEL, REST } from "../constants/growth";
 import { PAL } from "../constants/palette";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
 import { sfx } from "../services/audio";
+import { secretOpen } from "../store/mastery";
 import { armoryBonus, runRates } from "../store/meta";
 import { noteSeen } from "../store/seen";
 import type { Card, PickKind } from "../types/build";
@@ -10,7 +11,7 @@ import { PK } from "../types/particle";
 import type { PickAnswer } from "../types/pick";
 import { withTechnique } from "../utils/build";
 import { picksBetween } from "../utils/cardSupply";
-import { pickKindOf } from "../utils/cards";
+import { type CardView, pickKindOf } from "../utils/cards";
 import { formOf } from "../utils/forms";
 import { xpToNext } from "../utils/progression";
 import { ascensionSeenId, formSeenId, techniqueSeenId } from "../utils/seen";
@@ -105,6 +106,13 @@ export function leavePicks(): void {
     game.mode = "play";
   }
 }
+
+export const cardView = (): CardView => ({
+  hero: character,
+  form: hero.form,
+  build: progress.build,
+  secretOpen: (formId) => secretOpen(character.id, formId),
+});
 
 export const nextPick = (): PickKind | null => {
   const kind = progress.picks[0];
