@@ -1,5 +1,5 @@
 import { REST, TECHNIQUE_RANKS } from "../../constants/growth";
-import { BUTTON_KEY, BUTTON_NAME, BUTTON_ORDER } from "../../constants/input";
+import { BUTTON_KEY, BUTTON_NAME, BUTTON_ORDER, TECHNIQUE_KEY } from "../../constants/input";
 import type { Card } from "../../types/build";
 import type { CharacterDef } from "../../types/character";
 import type { FormDef } from "../../types/form";
@@ -9,6 +9,7 @@ import { el } from "../dom";
 import { ascensionIcon } from "../menu/formIcon";
 import { portraitUrl } from "../portrait";
 import { techniqueBadge } from "../techniqueBadge";
+import { classFigure } from "./classFigure";
 
 function shell(kind: Card["type"], index: number, accent: string): HTMLButtonElement {
   const card = el("button", "pick");
@@ -36,9 +37,13 @@ function techniqueCard(c: CharacterDef, form: FormId, id: string, rank: number, 
     return card;
   }
   const head = el("span", "pick-head");
-  head.append(el("span", "pick-target", t.target), el("span", "pick-rank", rank > 1 ? "Rank 2" : "New"));
+  head.append(
+    el("kbd", "pick-key", TECHNIQUE_KEY[t.move]),
+    el("span", "pick-target", t.target),
+    el("span", "pick-rank", rank > 1 ? "Rank 2" : "New"),
+  );
   const art = el("span", "pick-art");
-  art.append(techniqueBadge(t, rank, accent));
+  art.append(techniqueBadge(c.id, t, rank, accent));
   const body = el("span", "pick-body");
   body.append(el("span", "pick-name", t.name), rankPips(rank), el("span", "pick-text", t.ranks[rank - 1]));
   card.toggleAttribute("data-secret", !!t.secret);
@@ -74,9 +79,11 @@ function buttonLines(f: FormDef, base: FormDef): HTMLElement {
 function classCard(c: CharacterDef, id: FormId, index: number): HTMLButtonElement {
   const f = formOf(c, id);
   const card = shell("class", index, f.look.accent);
-  const art = el("img", "pick-portrait");
-  art.alt = "";
-  art.src = portraitUrl(c.id, f.id) ?? "";
+  const art = el("span", "pick-portrait");
+  const portrait = el("img", "");
+  portrait.alt = "";
+  portrait.src = portraitUrl(c.id, f.id) ?? "";
+  art.append(portrait, classFigure(c.id, f.id));
   const body = el("span", "pick-body");
   body.append(el("span", "pick-name", f.name), el("span", "pick-text", f.blurb), buttonLines(f, c.forms.base));
   card.append(art, body);
@@ -91,7 +98,7 @@ function ascensionCard(c: CharacterDef, id: string, index: number): HTMLButtonEl
     return card;
   }
   const art = el("span", "pick-art");
-  art.append(ascensionIcon(f.look.accent));
+  art.append(ascensionIcon(c.id, a.id, f.look.accent));
   const body = el("span", "pick-body");
   body.append(el("span", "pick-name", a.name), el("span", "pick-text", a.text));
   card.append(el("span", "pick-head", f.name), art, body);

@@ -1,6 +1,7 @@
 import { FACE_PIXELS } from "../../constants/portrait";
 import type { FormId } from "../../types/heroSheet";
 import { hex } from "../../utils/color";
+import { showPaintedIcon } from "../paintedIcon";
 import { pixelIconUrl } from "../pixelIconUrl";
 import { showPortrait } from "../portrait";
 import { iconImage } from "../unlocks/unlockIcon";
@@ -13,5 +14,8 @@ export function formIcon(hero: string, form: FormId): HTMLImageElement {
   return img;
 }
 
-export const ascensionIcon = (accent: string): HTMLImageElement =>
-  iconImage(pixelIconUrl(`ascension:${accent}`, STAR_ROWS, { W: 0xffffff, A: hex(accent) }));
+export function ascensionIcon(hero: string, id: string, accent: string): HTMLImageElement {
+  const img = iconImage(pixelIconUrl(`ascension:${accent}`, STAR_ROWS, { W: 0xffffff, A: hex(accent) }));
+  showPaintedIcon(img, hero, id);
+  return img;
+}

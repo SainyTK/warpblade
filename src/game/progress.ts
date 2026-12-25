@@ -17,7 +17,7 @@ import { xpToNext } from "../utils/progression";
 import { ascensionSeenId, formSeenId, techniqueSeenId } from "../utils/seen";
 import { withShards } from "../utils/shards";
 import { computeStats } from "../utils/stats";
-import { isAdventure, notePicksDue } from "./adventure";
+import { notePicksDue } from "./adventure";
 import { showBanner } from "./banners";
 import { coop } from "./coopHooks";
 import { createFloorRing } from "./effects/floorRing";
@@ -65,9 +65,8 @@ export function gainXp(amount: number): void {
   }
   progress.xp += amount;
   const from = progress.level;
-  const arena = !isAdventure();
-  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level, arena)) {
-    progress.xp -= xpToNext(progress.level, arena);
+  while (progress.level < MAX_LEVEL && progress.xp >= xpToNext(progress.level)) {
+    progress.xp -= xpToNext(progress.level);
     progress.level++;
   }
   if (progress.level >= MAX_LEVEL) {
