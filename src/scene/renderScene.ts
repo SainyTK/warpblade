@@ -18,6 +18,7 @@ import { drawCallouts } from "./drawCallouts";
 import { drawCoins } from "./drawCoins";
 import { crystalBodyBox, drawCrystalThroughFoes, drawCrystalWard, drawSurgePrompt } from "./drawCrystal";
 import { drawDefenseMarks, drawReviveCountdown } from "./drawDefenseMarks";
+import { drawExecutePrompt } from "./drawDuel";
 import { drawNumbers } from "./drawNumbers";
 import { drawShadows } from "./drawShadows";
 import { drawShards } from "./drawShards";
@@ -89,6 +90,7 @@ export function renderScene(out: Uint8ClampedArray, stageX: number): void {
   drawNumbers();
   if (foeFx.length) drawFoeLayer(() => drawFx(foeFx, false));
   drawCallouts();
+  drawExecutePrompt();
   if (crystal) drawSurgePrompt(crystal, game.t);
   if (!arena) eachHero(drawReviveCountdown);
   room?.drawOverlay();

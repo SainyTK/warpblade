@@ -1,0 +1,50 @@
+{
+  "intro": "a crystal ward and beams of prism light, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "ward",
+      "bracing behind the greatblade held upright across his body like a shield, knees bent, faint prism light on the blade"
+    ],
+    [
+      "refract",
+      "the ward flashing: he pushes the upright greatblade forward with one palm flat against it, leaning in, light bursting from the prism in his breastplate"
+    ],
+    [
+      "lanceA",
+      "drawing power: greatblade held level at his side pointing ahead, left hand on the flat of the blade, crouched"
+    ],
+    [
+      "lanceB",
+      "releasing: a hard thrust ahead with the greatblade level and both arms straight, cape blown back"
+    ],
+    [
+      "shard",
+      "ONLY one small crystal shard by itself, no character: a sharp six-sided pale lavender crystal splinter standing upright, very small, centred in the cell, about one eighth of the height of the character"
+    ],
+    [
+      "blade",
+      "ONLY the crystal greatblade by itself, no character, no hand: lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "guard",
+      "standing guard, greatblade point down in front of him, both hands on the pommel, chin up"
+    ],
+    [
+      "power",
+      "a great surge of prism power: feet apart, back arched, arms thrown out, prism in the breastplate blazing, hair and cape blown straight up"
+    ]
+  ],
+  "refs": [
+    "kael/prism/key"
+  ],
+  "grounded": [
+    "ward",
+    "refract",
+    "lanceA",
+    "lanceB",
+    "shard",
+    "blade",
+    "guard",
+    "power"
+  ]
+}

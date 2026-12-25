@@ -10,6 +10,8 @@ export interface TechniqueDef {
   name: string;
   /** the class it belongs to; left out, every class of the hero can hold it */
   form?: FormId;
+  /** classes whose moves it does not touch, so they never see it */
+  not?: readonly FormId[];
   move: TechniqueMove;
   /** the move it changes, by the name the player knows */
   target: string;

@@ -70,7 +70,7 @@ export function counterBlow(blow: FoeBlow, breaks: number, stagger: number): voi
   slowWorld(COUNTER.slow);
   cue(hero.x, hero.y - HEAD, "parry");
   sfx.parry();
-  feat({ kind: "perfectDodge" });
+  feat({ kind: "counter" });
   const side = Math.sign(blow.fromX - hero.x) || hero.face;
   vfx({
     kind: "ring",

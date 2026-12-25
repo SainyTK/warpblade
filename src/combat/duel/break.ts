@@ -39,7 +39,7 @@ function breakOpen(e: Enemy): void {
   giveEnergy(ENERGY.onBreak);
   if (big) {
     bossBroken(e, seconds);
-    feat({ kind: "reel" });
+    feat({ kind: "broke", rank: e.rank });
   }
 }
 

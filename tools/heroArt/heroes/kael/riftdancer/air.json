@@ -1,0 +1,43 @@
+{
+  "intro": "air attacks and finishing moves with TWO swords, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "air1a",
+      "in the air, knees tucked, both swords behind his shoulders"
+    ],
+    [
+      "air1b",
+      "in the air, both swords cut down and forward, legs kicked back"
+    ],
+    [
+      "air2b",
+      "in the air, spinning sideways, both swords level around him like a wheel"
+    ],
+    [
+      "plungeA",
+      "at the top of a jump, body curled, both swords held point down above his head"
+    ],
+    [
+      "plungeB",
+      "plunging straight down, body vertical, both swords point down below his feet, coat tails streaming up"
+    ],
+    [
+      "burstA",
+      "floating just above the floor, arms spread wide, a sword in each hand, eyes glowing magenta, coat tails and scarf rising"
+    ],
+    [
+      "executeA",
+      "leaping up with both swords crossed overhead, body arched"
+    ],
+    [
+      "executeB",
+      "the finishing cut: sliding past low to the floor, both swords swept out behind each side, scarf a long streak"
+    ]
+  ],
+  "refs": [
+    "kael/riftdancer/key"
+  ],
+  "grounded": [
+    "executeB"
+  ]
+}

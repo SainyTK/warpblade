@@ -112,7 +112,7 @@ export const isStarterSkill = (hero: string, skill: string): boolean =>
   (STARTER_SKILLS[hero as HeroId] ?? []).includes(skill);
 
 export const openSkills = (): string[] =>
-  CHARACTERS.flatMap((c) => c.skills.filter((s) => ownSkillOpen(s.id)).map((s) => s.id));
+  [];
 
 export function wearSkills(skills: readonly string[] | null): void {
   wornSkills = skills ? new Set(skills) : null;

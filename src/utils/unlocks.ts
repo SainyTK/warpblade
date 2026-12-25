@@ -2,7 +2,7 @@ import { ARMORY_ITEMS } from "../constants/armory";
 import { FUSIONS } from "../constants/resonance";
 import { CHARACTERS } from "../heroes/roster";
 import { STAGES } from "../stages";
-import { ARTS } from "../stages/arts";
+const ARTS: Record<string, { name: string }> = {};
 import type { GoalSource } from "../types/achievement";
 import type { PickToolKey } from "../types/build";
 import type { Discovery, GoalStep, UnlockDef, UnlockReward } from "../types/unlock";

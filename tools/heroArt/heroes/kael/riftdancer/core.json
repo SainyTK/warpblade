@@ -1,0 +1,49 @@
+{
+  "intro": "throwing his swords and teleporting through rifts, in a hand-drawn arcade fighting game, every pose extreme, dynamic and clearly different",
+  "poses": [
+    [
+      "throwA",
+      "leaning back, one sword raised behind his shoulder like a spear, the other low"
+    ],
+    [
+      "throwB",
+      "just after the throw: lunging forward, one arm fully extended with an open empty hand, the other sword trailing behind"
+    ],
+    [
+      "plant",
+      "one knee down, driving one sword straight down into the floor, the other held out behind"
+    ],
+    [
+      "warp",
+      "body a fast streak flat in the air, diving head first, arms back, dissolving into magenta light at the legs"
+    ],
+    [
+      "arrive",
+      "arriving low out of a rift, skidding, both swords crossed and slashing open in front, magenta light at his heels"
+    ],
+    [
+      "cross",
+      "standing with both arms crossed over his chest, a sword in each hand, head lowered, coat lifting"
+    ],
+    [
+      "blade",
+      "ONLY one crystal sword by itself, no character, no hand: lying perfectly level, tip pointing right, centred in the cell"
+    ],
+    [
+      "power",
+      "a great surge of magenta rift power: feet apart, back arched, both swords thrown out to the sides, hair, scarf and coat blown straight up"
+    ]
+  ],
+  "refs": [
+    "kael/riftdancer/key"
+  ],
+  "grounded": [
+    "throwA",
+    "throwB",
+    "plant",
+    "arrive",
+    "cross",
+    "blade",
+    "power"
+  ]
+}
