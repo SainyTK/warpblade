@@ -10,6 +10,7 @@ const SKILL_ENERGY = 40;
 const FAR_CORE = 70;
 const BROKEN_REACH = 90;
 const JUMP_LIFT = 40;
+const SIEGE_REACH = 70;
 
 export interface Habits {
   name: string;
@@ -21,6 +22,8 @@ export interface Habits {
   executes: number;
   /** share of steeled foes the player meets with a heavy */
   heavyOnSteel: number;
+  /** the player goes back to the crystal once its HP share falls below this and foes are at it */
+  guardBelow: number;
 }
 
 interface Mind {
@@ -115,6 +118,18 @@ function willExecute(mind: Mind, habits: Habits, foe: any): boolean {
   return foe.duel.broken > 0 && once(mind.executing, foe, () => mind.luck.chance(habits.executes));
 }
 
+function besieger(game: Game, habits: Habits, seen: readonly Seen[]): Seen | undefined {
+  const crystal = game.adventure.crystalView?.();
+  if (!crystal || game.adventure.crystalWatch(game.state.game.t).share > habits.guardBelow) {
+    return undefined;
+  }
+  if (Math.abs(game.state.hero.x - crystal.x) < SIEGE_REACH) {
+    return undefined;
+  }
+  const pressing = seen.filter((s) => Math.abs(s.foe.x - crystal.x) < SIEGE_REACH);
+  return pressing.reduce<Seen | undefined>((best, s) => (!best || s.gap < best.gap ? s : best), undefined);
+}
+
 function brokenTarget(mind: Mind, habits: Habits, seen: readonly Seen[]): Seen | undefined {
   return seen.find((s) => s.gap < BROKEN_REACH && willExecute(mind, habits, s.foe));
 }
@@ -152,7 +167,7 @@ export function player(habits: Habits): Bot {
       if (answerThreat(habits, mind, pad, seen, hero.face)) {
         return;
       }
-      const target = brokenTarget(mind, habits, seen) ?? near;
+      const target = brokenTarget(mind, habits, seen) ?? besieger(game, habits, seen) ?? near;
       if (target.gap > CLOSE) {
         pad.walk(toward(target, hero.face));
         if (target.gap > FAR_CORE && mind.before++ % 3 === 0) {
