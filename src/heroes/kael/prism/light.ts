@@ -1,4 +1,4 @@
-import { formRamp, strike, strikeFoe, tech } from "../../../combat";
+import { addObject, formRamp, strike, strikeFoe, tech } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
@@ -10,6 +10,7 @@ import { fullSet, lodge, sharded, shatter } from "./shards";
 const HAND = 20;
 const BEAM = { power: 1.7, breaks: 1, again: 0.55, width: 7 } as const;
 const LANCE = { reach: 200, half: 12, power: 2.8, shards: 2 } as const;
+const RETURNS = { after: 0.34, power: 1.6, shards: 1 } as const;
 const EDGE = { reach: 96, power: 1.1 } as const;
 const SIGHT = 190;
 
@@ -59,29 +60,48 @@ export function bringLight(): void {
   }
 }
 
-export function lance(): void {
+function lightLine(from: number, to: number, y: number, power: number, shards: number): Enemy[] {
   const ramp = formRamp();
-  const y = hero.y - HAND;
-  const to = hero.x + hero.face * LANCE.reach;
-  vfx({ kind: "line", x: hero.x + hero.face * 14, y, toX: to, toY: y, width: LANCE.half * 1.7, ramp, life: 0.3 });
-  vfx({
-    kind: "book",
-    book: "beam",
-    x: (hero.x + to) / 2,
-    y,
-    face: hero.face,
-    ramp,
-    size: LANCE.reach,
-    stretch: 0.2,
-    life: 0.3,
-  });
+  const face = Math.sign(to - from);
+  vfx({ kind: "line", x: from, y, toX: to, toY: y, width: LANCE.half * 1.7, ramp, life: 0.3 });
+  vfx({ kind: "book", book: "beam", x: (from + to) / 2, y, face, ramp, size: LANCE.reach, stretch: 0.2, life: 0.3 });
   const hits = strike(
-    [Math.min(hero.x, to), y - LANCE.half, Math.max(hero.x, to), y + LANCE.half],
-    { power: LANCE.power, breaks: 1, push: 90 },
-    { kind: "skill", move: "lance" },
+    [Math.min(from, to), y - LANCE.half, Math.max(from, to), y + LANCE.half],
+    { power, breaks: 1, push: 90 },
+    { kind: "skill", move: "lance", fromX: from },
   );
   for (const { foe } of hits) {
-    lodge(foe, LANCE.shards);
+    lodge(foe, shards);
+  }
+  return hits.map((hit) => hit.foe);
+}
+
+function lanceReturns(from: number, to: number, y: number): void {
+  let left: number = RETURNS.after;
+  addObject({
+    step(dt) {
+      left -= dt;
+      if (left > 0) {
+        return true;
+      }
+      const foes = lightLine(from, to, y, RETURNS.power, RETURNS.shards);
+      if (tech("k_prism_return") > 1) {
+        for (const foe of foes) {
+          shatter(foe);
+        }
+      }
+      sfx.spell("frost");
+      return false;
+    },
+  });
+}
+
+export function lance(): void {
+  const y = hero.y - HAND;
+  const to = hero.x + hero.face * LANCE.reach;
+  lightLine(hero.x, to, y, LANCE.power, LANCE.shards);
+  if (tech("k_prism_return") > 0) {
+    lanceReturns(to, hero.x, y);
   }
   shake(0.18, 2.4);
   sfx.spell("frost");

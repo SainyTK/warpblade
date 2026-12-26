@@ -5,6 +5,7 @@ import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { SpriteView } from "../../../types/stageView";
 import { vfx } from "../../../vfx";
+import { growMantle } from "./mantle";
 
 export interface ShardState {
   shards: Map<Enemy, number>;
@@ -16,6 +17,7 @@ const SHARD_POWER = 0.95;
 const SHARD_BREAK = 0.5;
 const SLOW_SECONDS = 0.4;
 const SPLINTER = { reach: 58, power: 0.8 } as const;
+const CHAIN = { harder: 0.15, most: 1.6 } as const;
 const HEART = { burst: 8, heal: 0.02 } as const;
 const CRYSTAL = { frozen: 1.4, reach: 62, power: 3.4 } as const;
 const ORBIT = { rx: 9, ry: 4, speed: 2.4 } as const;
@@ -33,7 +35,20 @@ export function lodge(e: Enemy, count = 1): void {
   shards().set(e, Math.min(fullSet(), shardsOn(e) + count));
 }
 
-function splinter(from: Enemy, x: number, y: number): void {
+function chainOn(foes: readonly Enemy[], broken: Set<Enemy>, power: number): void {
+  const rank = tech("k_prism_chain");
+  if (rank === 0) {
+    return;
+  }
+  const harder = rank > 1 ? Math.min(CHAIN.most, power + CHAIN.harder) : power;
+  for (const foe of foes) {
+    if (!broken.has(foe)) {
+      shatter(foe, harder, broken);
+    }
+  }
+}
+
+function splinter(from: Enemy, x: number, y: number, power: number, broken: Set<Enemy>): void {
   if (tech("k_prism_splinter") === 0) {
     return;
   }
@@ -53,6 +68,11 @@ function splinter(from: Enemy, x: number, y: number): void {
       lodge(foe);
     }
   }
+  chainOn(
+    hits.map((hit) => hit.foe),
+    broken,
+    power,
+  );
 }
 
 function crystallise(e: Enemy, x: number, y: number): void {
@@ -64,9 +84,10 @@ function crystallise(e: Enemy, x: number, y: number): void {
   vfx({ kind: "book", book: "shards", x, y, ramp: formRamp(), size: CRYSTAL.reach * 2.2, life: 0.42 });
 }
 
-export function shatter(e: Enemy, power = 1): void {
+export function shatter(e: Enemy, power = 1, broken: Set<Enemy> = new Set()): void {
   const count = shardsOn(e);
   shards().delete(e);
+  broken.add(e);
   if (count === 0 || e.hp <= 0) {
     return;
   }
@@ -83,11 +104,12 @@ export function shatter(e: Enemy, power = 1): void {
       power,
     },
   );
-  splinter(e, x, y);
+  splinter(e, x, y, power, broken);
   if (!full) {
     return;
   }
   crystallise(e, x, y);
+  growMantle();
   if (tech("k_prism_heart") > 0) {
     giveBurst(HEART.burst);
   }
@@ -97,9 +119,10 @@ export function shatter(e: Enemy, power = 1): void {
 }
 
 export function shatterNear(x: number, reach: number): void {
+  const broken = new Set<Enemy>();
   for (const e of sharded()) {
-    if (Math.abs(e.x - x) <= reach) {
-      shatter(e);
+    if (Math.abs(e.x - x) <= reach && !broken.has(e)) {
+      shatter(e, 1, broken);
     }
   }
 }

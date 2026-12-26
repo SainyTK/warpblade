@@ -2,6 +2,7 @@ import { own, start } from "../../../combat";
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { beatOf } from "./beat";
+import { breakPhrase, growPhrase } from "./common";
 import { gainTempo, missBeat, type TempoState } from "./tempo";
 import { FLAIL, onBeatId, type ThrustStep } from "./thrusts";
 
@@ -30,9 +31,11 @@ export function pressThrust(steps: readonly ThrustStep[], cap: number): boolean 
   state.step = step;
   if (beat === "on") {
     gainTempo(cap);
+    growPhrase();
   }
   if (beat === "off") {
     missBeat();
+    breakPhrase();
     sfx.tired();
   }
   return true;

@@ -12,7 +12,7 @@ export interface RoseState {
 
 export const freshRoses = (): RoseState => ({ roses: new Map(), planted: 0 });
 
-const MOST_ON_ONE = 3;
+export const MOST_ON_ONE = 3;
 const JUMP_EVERY = 3;
 const QUICK_JUMP_EVERY = 2;
 const JUMP_REACH = 110;
@@ -24,6 +24,10 @@ const SWAY = { speed: 3, angle: 8 } as const;
 const roses = (): Map<Enemy, number> => own<RoseState>().roses;
 
 export const rosesOn = (e: Enemy): number => roses().get(e) ?? 0;
+
+const FULL_TAKES = 1.33;
+
+export const bouquetShare = (e: Enemy): number => (tech("ce_m_full") > 0 && rosesOn(e) >= MOST_ON_ONE ? FULL_TAKES : 1);
 
 const alive = (e: Enemy): boolean => e.hp > 0 && game.enemies.includes(e);
 
@@ -82,10 +86,33 @@ export function plantAround(x: number, reach: number, count = 1): void {
   }
 }
 
+export const wearers = (): Enemy[] => [...roses().keys()].filter(alive);
+
+const nearestFirst = (all: [Enemy, number][]): [Enemy, number][] =>
+  all.sort(([a], [b]) => Math.abs(a.x - hero.x) - Math.abs(b.x - hero.x));
+
 export function takeRoses(): [Enemy, number][] {
   const all = [...roses()].filter(([e]) => alive(e));
   roses().clear();
-  return all.sort(([a], [b]) => Math.abs(a.x - hero.x) - Math.abs(b.x - hero.x));
+  return nearestFirst(all);
+}
+
+export const rosesNear = (x: number, reach: number): [Enemy, number][] =>
+  nearestFirst([...roses()].filter(([e]) => alive(e) && Math.abs(e.x - x) <= reach));
+
+export function takeFrom(e: Enemy): number {
+  const count = rosesOn(e);
+  roses().delete(e);
+  return count;
+}
+
+function blowSeeds(fallen: Enemy, count: number): void {
+  const rank = tech("ce_m_seed");
+  const next = rank > 0 ? neighbourOf(fallen) : null;
+  if (next) {
+    grow(next, count + rank - 1);
+    leap(fallen, next);
+  }
 }
 
 export function takeOldest(): [Enemy, number] | null {
@@ -98,9 +125,10 @@ export function takeOldest(): [Enemy, number] | null {
 }
 
 export function tickRoses(): void {
-  for (const e of roses().keys()) {
+  for (const [e, count] of [...roses()]) {
     if (!alive(e)) {
       roses().delete(e);
+      blowSeeds(e, count);
     } else if (tech("ce_m_thorn") > 0) {
       e.chill = Math.max(e.chill, THORN_CHILL);
     }

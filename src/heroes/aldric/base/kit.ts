@@ -7,6 +7,18 @@ import { type CallState, freshCall, tickCall } from "../shared/call";
 import { type ChargeRules, carry, dropCarried } from "../shared/charge";
 import { meetCharge } from "../shared/chargeGuard";
 import {
+  answered,
+  type CommonState,
+  commonBegan,
+  commonEnded,
+  commonLanded,
+  commonShape,
+  commonTick,
+  freshCommon,
+  standFast,
+  vowShare,
+} from "../shared/common";
+import {
   freshGuard,
   type GuardRules,
   type GuardState,
@@ -25,7 +37,7 @@ import { landedShared, shapeShared } from "../shared/techniques";
 import { SHIELD_KNIGHT_MOVES } from "./moves";
 import { shieldOut } from "./shieldThrow";
 
-type ShieldKnightState = OathState & GuardState & AegisState & CallState;
+type ShieldKnightState = OathState & GuardState & AegisState & CallState & CommonState;
 
 const CALL = { reach: 110, around: false } as const;
 
@@ -92,6 +104,7 @@ function press(button: Button): boolean {
 }
 
 function tick(dt: number): void {
+  commonTick(dt);
   tickOath(dt);
   tickGuard(dt, RULES);
   tickCall(dt, guarding(), CALL);
@@ -103,10 +116,12 @@ function tick(dt: number): void {
 }
 
 function meets(blow: FoeBlow): BlowAnswer {
-  return meetDome(blow) ?? meetGuard(blow, RULES) ?? meetCharge(blow) ?? meetRim(blow, RIM) ?? null;
+  const met = meetDome(blow) ?? meetGuard(blow, RULES) ?? meetCharge(blow) ?? meetRim(blow, RIM);
+  return met === undefined ? standFast(blow) : answered(met);
 }
 
 function ended(run: MoveRun): void {
+  commonEnded(run);
   if (run.def.button === "evade" && run.id !== "slam") {
     dropCarried(run);
   }
@@ -119,11 +134,12 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (run?.id === "judgement") {
     return judgementBlow(spec, run);
   }
-  return shapeShared(spec, run);
+  return shapeShared(commonShape(spec, run), run);
 }
 
 function landed(hit: Landed): void {
   landedShared(hit);
+  commonLanded(hit);
   if (hit.move === "shieldThrow" && tech("al_throw") > 1) {
     gainOath(THROW_OATH);
   }
@@ -131,12 +147,20 @@ function landed(hit: Landed): void {
 
 export const SHIELD_KNIGHT: HeroKit = {
   moves: SHIELD_KNIGHT_MOVES,
-  own: (): ShieldKnightState => ({ ...freshOath(), ...freshGuard(), ...freshAegis(), ...freshCall() }),
+  own: (): ShieldKnightState => ({
+    ...freshOath(),
+    ...freshGuard(),
+    ...freshAegis(),
+    ...freshCall(),
+    ...freshCommon(),
+  }),
   press,
   tick,
   meets,
+  began: commonBegan,
   ended,
   shape,
+  against: vowShare,
   landed,
   guise: () => (shieldOut() ? "bare" : ""),
   pace: () => guardPace(RULES),

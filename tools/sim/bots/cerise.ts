@@ -85,7 +85,9 @@ function roseCount(game: Game): number {
 function wantsHeavy(game: Game, near: Seen, tempo: number): boolean {
   const form = formOf(game);
   if (form === "rosemaestra") {
-    return roseCount(game) >= ROSES_TO_BLOOM || tempo >= MAESTRA_LUNGE_AT;
+    const turnBlooms = game.state.progress.build.techniques.ce_m_carousel > 0;
+    const turned = !turnBlooms || game.state.hero.run?.id === "turnOn";
+    return turned && (roseCount(game) >= ROSES_TO_BLOOM || tempo >= MAESTRA_LUNGE_AT);
   }
   if (form === "champion") {
     return tempo >= LUNGE_AT && near.foe === rivalOf(game);

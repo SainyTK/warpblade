@@ -2,7 +2,16 @@ import { own, tech } from "../../../combat";
 import { progress } from "../../../game/state";
 import type { FoeBlow, GaugeView } from "../../../types/moves";
 
-export const WRATH = { full: 100, mark: 50, drainAfter: 2, drain: 7, least: 10, perHp: 60, verdict: 8 } as const;
+export const WRATH = {
+  full: 100,
+  mark: 50,
+  drainAfter: 2,
+  drain: 7,
+  least: 10,
+  perHp: 60,
+  verdict: 8,
+  boilsFor: 6,
+} as const;
 
 export interface WrathState {
   wrath: number;
@@ -31,6 +40,13 @@ export function takeWrath(kept: number): number {
   return all;
 }
 
+export function takeSomeWrath(amount: number): void {
+  const state = own<WrathState>();
+  if (state.verdict <= 0) {
+    state.wrath = Math.max(0, state.wrath - amount);
+  }
+}
+
 export function swearVerdict(): void {
   const state = own<WrathState>();
   state.verdict = WRATH.verdict;
@@ -41,6 +57,9 @@ export function spendAllWrath(): void {
   own<WrathState>().wrath = 0;
 }
 
+const drainAfter = (wrath: number): number =>
+  tech("al_ob_boil") > 1 && wrath >= WRATH.full ? WRATH.boilsFor : WRATH.drainAfter;
+
 export function tickWrath(dt: number): void {
   const state = own<WrathState>();
   if (state.verdict > 0) {
@@ -49,7 +68,7 @@ export function tickWrath(dt: number): void {
     return;
   }
   state.wrathIdle += dt;
-  if (state.wrathIdle > WRATH.drainAfter) {
+  if (state.wrathIdle > drainAfter(state.wrath)) {
     const rate = WRATH.drain * (tech("al_ob_ember") > 0 ? 0.5 : 1);
     state.wrath = Math.max(0, state.wrath - rate * dt);
   }

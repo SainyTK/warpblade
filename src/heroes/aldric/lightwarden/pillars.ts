@@ -11,7 +11,7 @@ const AGAIN_AFTER = 0.16;
 const LIFT = -300;
 const PILLAR_SIZE = 46;
 
-function pillarOn(e: Enemy, power: number, breaks: number): void {
+export function pillarOn(e: Enemy, power: number, breaks: number): void {
   const [cx] = enemyCenter(e);
   const [, top, , bottom] = enemyBox(e);
   vfx({

@@ -1,4 +1,5 @@
 import { buttonHeld, cutRun, heldDirection, own, refuseCore, start } from "../../../combat";
+import { peek } from "../../../game/input";
 import { hero } from "../../../game/state";
 import type { BlowAnswer, FoeBlow } from "../../../types/moves";
 import { fromFront, stoppable } from "./front";
@@ -49,12 +50,14 @@ function lowerGuard(): void {
   hero.state = hero.ground ? "idle" : "air";
 }
 
+export const stillHeld = (): boolean => buttonHeld("core") && !peek("core");
+
 function mayRaiseAgain(rules: GuardRules): boolean {
   const state = own<GuardState>();
   return (
     !hero.run &&
     hero.ground &&
-    buttonHeld("core") &&
+    stillHeld() &&
     state.guardDown <= 0 &&
     rules.armed() &&
     hero.state !== "hurt" &&

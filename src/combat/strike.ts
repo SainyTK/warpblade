@@ -168,14 +168,13 @@ function strikeBox(box: Box, blow: Blow, ready: (foe: Enemy) => boolean): Landed
 }
 
 export function throwBlow(spec: HitSpec, run: MoveRun, ready: (foe: Enemy) => boolean): void {
-  const shaped = kit().shape?.(spec, run) ?? spec;
-  const box = boxFrom(hero.x, hero.y, hero.face, shaped.box);
-  strikeDevices(box, { kind: blowKind(shaped, run), face: hero.face });
+  const box = boxFrom(hero.x, hero.y, hero.face, spec.box);
+  strikeDevices(box, { kind: blowKind(spec, run), face: hero.face });
   const landed = strikeBox(
     box,
     {
-      spec: shaped,
-      kind: blowKind(shaped, run),
+      spec,
+      kind: blowKind(spec, run),
       move: run.id,
       fresh: run.fresh,
       power: run.power,

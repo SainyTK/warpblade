@@ -1,20 +1,34 @@
-import { ascended, breakFoe, formRamp, heal, isBroken, own, strikeAround, tech } from "../../../combat";
+import { ascended, breakFoe, formRamp, heal, isBroken, own, tech } from "../../../combat";
 import { enemyBox, enemyCenter, enemyHalfWidth } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
-import type { Landed } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { gainTempo, tempoCap } from "../shared/tempo";
+import { collectDebt } from "./debt";
+import { quarrelShare } from "./quarrel";
+import { duelBegins, poiseShare } from "./untouched";
 
 export interface RivalState {
   rival: Enemy | null;
   points: number;
   ringIn: number;
   feud: boolean;
+  scored: number;
+  untried: boolean;
+  saluted: WeakSet<Enemy>;
 }
 
-export const freshRival = (): RivalState => ({ rival: null, points: 0, ringIn: 0, feud: false });
+export const freshRival = (): RivalState => ({
+  rival: null,
+  points: 0,
+  ringIn: 0,
+  feud: false,
+  scored: 0,
+  untried: false,
+  saluted: new WeakSet(),
+});
 
 const RIVAL_TAKES = { named: 1.25, badBlood: 1.4 } as const;
 const SIGHT = { ahead: 170, behind: 6, high: 120 } as const;
@@ -24,7 +38,8 @@ const POINTS_TO_BREAK = 3;
 const QUICK_POINTS = 2;
 const UTTER_BREAK = 99;
 const POINT_HEAL = 0.07;
-const ONLOOKERS = { reach: 64, share: 0.6, push: 50 } as const;
+const SALUTE_TEMPO = 3;
+const DEATH = { each: 0.2, most: 5 } as const;
 const PIP_GAP = 7;
 const PIP_ABOVE = 9;
 
@@ -37,11 +52,21 @@ export const rivalOf = (): Enemy | null => {
   return rival && alive(rival) ? rival : null;
 };
 
+const deathShare = (): number => (ascended("ce_death") ? 1 + DEATH.each * Math.min(DEATH.most, state().scored) : 1);
+
 export function againstRival(e: Enemy): number {
   if (e !== rivalOf()) {
-    return 1;
+    return poiseShare();
   }
-  return tech("ce_c_mark") > 0 ? RIVAL_TAKES.badBlood : RIVAL_TAKES.named;
+  const named = tech("ce_c_mark") > 0 ? RIVAL_TAKES.badBlood : RIVAL_TAKES.named;
+  return named * deathShare() * quarrelShare() * poiseShare();
+}
+
+export function opensDuel(): boolean {
+  const s = state();
+  const opens = s.untried;
+  s.untried = false;
+  return opens;
 }
 
 export function foeAhead(): Enemy | null {
@@ -60,7 +85,14 @@ export function foeAhead(): Enemy | null {
 }
 
 export function nameRival(e: Enemy): void {
-  Object.assign(state(), { rival: e, points: 0, ringIn: 0 });
+  const s = state();
+  const met = s.saluted.has(e);
+  s.saluted.add(e);
+  Object.assign(s, { rival: e, points: 0, ringIn: 0, scored: 0, untried: !met });
+  duelBegins();
+  if (!met && tech("ce_c_salute") > 0) {
+    gainTempo(tempoCap(), SALUTE_TEMPO);
+  }
   const [x, y] = enemyCenter(e);
   vfx({ kind: "ring", x, y, ramp: formRamp(), radius: 30, life: 0.3, bend: 0.4 });
   sfx.chime(0);
@@ -76,20 +108,6 @@ function utterBreak(e: Enemy): void {
   sfx.crush();
 }
 
-export function strikeOnlookers(hit: Landed): void {
-  const [x, y] = enemyCenter(hit.foe);
-  const met = strikeAround(
-    x,
-    y,
-    ONLOOKERS.reach,
-    { power: hit.spec.power * ONLOOKERS.share, push: ONLOOKERS.push, weight: "light" },
-    { kind: "light", move: "onlookers", but: new Set([hit.foe]) },
-  );
-  if (met.length > 0) {
-    vfx({ kind: "ring", x, y, ramp: formRamp(), radius: ONLOOKERS.reach * 0.8, life: 0.16, bend: 0.3 });
-  }
-}
-
 export function score(): void {
   const rival = rivalOf();
   if (!rival) {
@@ -97,7 +115,9 @@ export function score(): void {
   }
   const s = state();
   s.points++;
+  s.scored++;
   heal(POINT_HEAL);
+  collectDebt();
   sfx.chime(4 + s.points);
   const needed = tech("ce_c_point") > 1 ? QUICK_POINTS : POINTS_TO_BREAK;
   if (s.points >= needed) {
@@ -106,7 +126,7 @@ export function score(): void {
   }
 }
 
-function nearestTo(x: number): Enemy | null {
+export function nearestTo(x: number): Enemy | null {
   let best: Enemy | null = null;
   for (const e of game.enemies) {
     if (alive(e) && Math.abs(e.x - x) < NEXT_REACH && (!best || Math.abs(e.x - x) < Math.abs(best.x - x))) {

@@ -23,6 +23,30 @@
       ["ce_symphony", "a baton rapier unleashing a radiant spiral of blooming roses"],
       ["ce_feud", "two crossed ruby rapiers over a cracked crimson heart"],
       ["ce_arena", "a round golden duelling arena seen from above, a ruby rapier planted in its centre"]
+    ],
+    "sheet2": [
+      ["ce_air", "a fencer silhouette high in the air in a leaping lunge, rapier pointing down to the right, a ribbon of light looping under her boots"],
+      ["ce_through", "one long rapier blade run straight through three dark foe silhouettes standing in a row"],
+      ["ce_phrase", "a thin curved crescent blade made of rose petals flying to the right, a trail of petals behind it"],
+      ["ce_retreat", "a pair of black fencing boots sliding backward on a floor, two scuff trails of light, a rapier held low and drawn back ready to strike"],
+      ["ce_coup", "a rapier driven straight down into a cracked black helmet lying on the ground, red light bursting out of the cracks"],
+      ["ce_pass", "a dark foe silhouette seen from behind with one glowing thin cut across its body and four small bright puncture stars along the cut"],
+      ["ce_m_full", "a tight bouquet of three huge red roses tied with a white ribbon"],
+      ["ce_m_air", "red roses hanging upside down from vines above, petals raining down"],
+      ["ce_m_answer", "an armoured fist caught and wrapped in thorny vines with one red rose blooming on its knuckles"],
+      ["ce_m_seed", "glowing rose seeds with feathery tufts blowing to the right on the wind from a withered rose"],
+      ["ce_m_carousel", "a spinning ring of six blooming red roses around a golden pole, seen from slightly above like a carousel"],
+      ["ce_m_cadence", "a conductor's white gloved hand holding a baton rapier at the very top of its beat, eight small petals in a perfect circle around it"],
+      ["ce_c_crowd", "a crimson shockwave ring bursting out of one dark foe silhouette in the middle and knocking over the smaller silhouettes around it"],
+      ["ce_c_salute", "a ruby rapier held upright in front of a fencer's face in salute, one green eye showing beside the blade"],
+      ["ce_c_dagger", "a short parrying dagger with a wide guard catching a huge golden blade, sparks between them"],
+      ["ce_c_heart", "a crimson heart held together by three thick iron stitches, burning bright from inside"],
+      ["ce_c_quarrel", "three crimson duelling gloves flying one after another to the right, each brighter than the last"],
+      ["ce_c_untouched", "a fencer's white collar and long crimson hair spotless in the light while claws and blades all miss around her"],
+      ["ce_ripe", "a single red rosebud splitting open in a violent burst of light and petals"],
+      ["ce_one", "five red roses on separate stems joined by one glowing root under the ground, all shining at once"],
+      ["ce_death", "two ruby rapiers crossed over a black hourglass that is almost run out"],
+      ["ce_debt", "a golden balance scale with a dark claw on one pan and a glowing crimson heart on the other"]
     ]
   }
 }

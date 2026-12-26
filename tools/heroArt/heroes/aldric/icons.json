@@ -89,6 +89,96 @@
         "al_reckoning",
         "a spiked gauntlet catching a gold blow and hurling it back in a blast of ember fire"
       ]
+    ],
+    "sheet2": [
+      [
+        "al_fall",
+        "an armoured knight silhouette plunging feet and sword first from high above, a huge round crater of cracked stone opening below"
+      ],
+      [
+        "al_vow",
+        "a tall pale blue crystal with a steel sword crossed in front of it, warm gold light where they touch"
+      ],
+      [
+        "al_stand",
+        "a pair of heavy steel boots planted wide on cracked stone while claws and blades push against them from both sides"
+      ],
+      [
+        "al_weight",
+        "a massive steel gauntlet punching forward to the right, three ringed shockwaves bursting ahead of its knuckles"
+      ],
+      [
+        "al_follow",
+        "a steel sword swung in a full flat circle around a skidding armoured boot, dust thrown up in a ring"
+      ],
+      [
+        "al_answer",
+        "a steel sword splitting a golden blade clean in half, both golden pieces flying away"
+      ],
+      [
+        "al_lw_bell",
+        "a great golden church bell swinging hard to the right, rings of light bursting from its mouth"
+      ],
+      [
+        "al_lw_glass",
+        "a tall stained glass window of gold and white panes with one bright beam of light shooting out of it to the right"
+      ],
+      [
+        "al_lw_home",
+        "a tall pale blue crystal standing in the centre of a wide glowing golden circle on the floor"
+      ],
+      [
+        "al_lw_star",
+        "a spiked golden morning star mace falling like a comet with a tail of dawn light"
+      ],
+      [
+        "al_lw_nave",
+        "the tall arches of a golden cathedral seen down the middle, light flooding the whole floor between two rows of pillars"
+      ],
+      [
+        "al_lw_noon",
+        "a blazing white sun directly above a raised kite shield, straight rays striking down on both sides"
+      ],
+      [
+        "al_ob_fire",
+        "a cracked black broadsword wrapped in roaring orange fire"
+      ],
+      [
+        "al_ob_payback",
+        "a black breastplate bursting open from inside with ember light, dents and arrows blown outward"
+      ],
+      [
+        "al_ob_anvil",
+        "a huge black iron anvil falling and smashing the floor, embers and stone flying up"
+      ],
+      [
+        "al_ob_boil",
+        "a black iron helm boiling over with molten orange metal pouring from the eye slits"
+      ],
+      [
+        "al_ob_harvest",
+        "six black iron chains pulling dark foe silhouettes together into one burning ember pit"
+      ],
+      [
+        "al_ob_edge",
+        "a black spiked gauntlet closing around the point of a blade just before a cracked ember heart"
+      ],
+      [
+        "al_pilgrim",
+        "a knight in white and gold walking to the right with a glowing golden circle of light around his feet, footprints of light behind him"
+      ],
+      [
+        "al_many",
+        "three great golden swords of light falling from the sky at once, each onto its own glowing circle"
+      ],
+      [
+        "al_price",
+        "a black gauntlet squeezed tight around a blade, ember red blood dripping from the fist into a fire"
+      ],
+      [
+        "al_skin",
+        "a bare muscled forearm turned to black iron, a golden sword blade shattering against it"
+      ]
     ]
   }
 }

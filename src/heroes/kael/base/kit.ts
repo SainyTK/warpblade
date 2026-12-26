@@ -18,13 +18,26 @@ import type { HeroKit } from "../../../types/kit";
 import type { Button, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
 import { type AnchorState, anchorCap, freshAnchors, giveAnchor, spendAnchor, tickAnchors } from "../shared/anchors";
+import {
+  type CommonState,
+  commonBegan,
+  commonEnded,
+  commonFelled,
+  commonLanded,
+  commonMeets,
+  commonSettled,
+  commonShape,
+  commonTick,
+  freshCommon,
+  rushPace,
+} from "../shared/common";
 import { type RisenState, risenBlow, riseWithLift, settleRisen } from "../shared/lift";
 import { riftCross } from "../shared/riftCross";
 import { type SwordState, swordsOut } from "../shared/sword";
 import { warpTo } from "../shared/warp";
 import { KAEL_AIR, KAEL_CORE, KAEL_HEAVIES, KAEL_STRING } from "./moves";
 
-interface KaelState extends AnchorState, SwordState, RisenState {
+interface KaelState extends AnchorState, SwordState, RisenState, CommonState {
   palms: number;
 }
 
@@ -88,9 +101,11 @@ function began(run: MoveRun): void {
   if (run.id === "lift") {
     riseWithLift();
   }
+  commonBegan(run);
 }
 
 function ended(run: MoveRun): void {
+  commonEnded(run);
   if (run.id === "plunge" && hero.ground) {
     strikeAround(
       hero.x,
@@ -109,7 +124,8 @@ function ended(run: MoveRun): void {
   }
 }
 
-function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
+function shape(blow: HitSpec, run: MoveRun | null): HitSpec {
+  const spec = commonShape(blow, run);
   if (!run) {
     return spec;
   }
@@ -125,6 +141,7 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 
 function landed(hit: Landed): void {
   const state = own<KaelState>();
+  commonLanded(hit);
   if (hit.kind === "heavy") {
     giveAnchor(HEAVY_ANCHOR_SHARE);
   }
@@ -146,9 +163,12 @@ function drawFullMoon(run: MoveRun): void {
 
 export const WARP_KNIGHT: HeroKit = {
   moves: { ...KAEL_STRING, ...KAEL_HEAVIES, ...KAEL_AIR, ...KAEL_CORE },
-  own: (): KaelState => ({ ...freshAnchors(), swords: [], palms: 0, risen: false }),
+  own: (): KaelState => ({ ...freshAnchors(), ...freshCommon(), swords: [], palms: 0, risen: false }),
   press,
-  tick: tickAnchors,
+  tick(dt) {
+    tickAnchors(dt);
+    commonTick(dt);
+  },
   began(run) {
     began(run);
     drawFullMoon(run);
@@ -156,7 +176,14 @@ export const WARP_KNIGHT: HeroKit = {
   ended,
   shape,
   landed,
-  landedOnFloor: settleRisen,
+  felled: commonFelled,
+  meets: commonMeets,
+  landedOnFloor() {
+    settleRisen();
+    commonSettled();
+  },
+  pace: rushPace,
+  haste: rushPace,
   guise: () => (armed() ? "" : "bare"),
   gauge: () => ({
     kind: "pips",

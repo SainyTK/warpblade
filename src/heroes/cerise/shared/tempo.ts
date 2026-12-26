@@ -1,4 +1,4 @@
-import { own, tech } from "../../../combat";
+import { kit, own, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { HitSpec, MoveRun } from "../../../types/moves";
@@ -20,9 +20,11 @@ export const freshTempo = (): TempoState => ({ tempo: 0, step: 0, quiet: 0 });
 
 export const tempoOf = (): number => own<TempoState>().tempo;
 
-export function gainTempo(cap: number): void {
+export const tempoCap = (): number => kit().gauge().max;
+
+export function gainTempo(cap: number, amount = 1): void {
   const state = own<TempoState>();
-  state.tempo = Math.min(cap, state.tempo + 1);
+  state.tempo = Math.min(cap, state.tempo + amount);
   state.quiet = 0;
   sfx.chime(state.tempo);
 }

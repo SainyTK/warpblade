@@ -1,10 +1,20 @@
-import { addObject, formRamp, strikeAround, strikeFoe, tech } from "../../../combat";
+import { addObject, formRamp, type HeroObject, strikeAround, strikeFoe, tech } from "../../../combat";
 import { enemyHalfWidth, walks } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import { vfx } from "../../../vfx";
 import { layPatch } from "./hallowed";
+
+export const BULWARK = "bulwark";
+
+export interface Bulwark extends HeroObject {
+  x: number;
+  side: number;
+  slide(): void;
+}
+
+const SLIDE = { reach: 170, speed: 300, sear: 0.12 } as const;
 
 const WALL = {
   ahead: 22,
@@ -55,45 +65,72 @@ function sear(x: number, y: number, side: number): void {
   }
 }
 
+function fall(x: number, y: number): void {
+  if (tech("al_lw_wall") < 2) {
+    return;
+  }
+  strikeAround(
+    x,
+    y - WALL.height / 3,
+    WALL.fallRadius,
+    { power: WALL.fall, breaks: 2, push: 160 },
+    { kind: "skill", move: "bulwark" },
+  );
+  vfx({ kind: "ring", x, y: y - 20, ramp: formRamp(), radius: WALL.fallRadius, life: 0.3, bend: 0.8 });
+}
+
 export function plantBulwark(): void {
   const side = hero.face;
-  const x = hero.x + side * WALL.ahead;
   const y = hero.y;
   let left = WALL.seconds * (tech("al_lw_wall") > 0 ? 2 : 1);
   let glow = 0;
-  let sting = WALL.every;
-  layPatch(x - side * WALL.behind, y);
-  vfx({ kind: "book", book: "pillar", x, y: y - WALL.height / 2, ramp: formRamp(), size: WALL.height, life: 0.32 });
-  shake(0.12, 2);
-  sfx.spell("storm");
-  addObject({
+  let sting: number = WALL.every;
+  let sliding = 0;
+  const wall: Bulwark = {
+    tag: BULWARK,
+    x: hero.x + side * WALL.ahead,
+    side,
+    slide() {
+      sliding = SLIDE.reach;
+      sting = 0;
+      sfx.spell("storm");
+    },
     step(dt) {
       left -= dt;
       glow -= dt;
       sting -= dt;
-      holdBack(x, side);
+      if (sliding > 0) {
+        const step = Math.min(sliding, SLIDE.speed * dt);
+        sliding -= step;
+        wall.x += side * step;
+      }
+      holdBack(wall.x, side);
       if (glow <= 0) {
-        glow = WALL.glow;
-        drawWall(x, y);
+        glow = sliding > 0 ? WALL.glow / 3 : WALL.glow;
+        drawWall(wall.x, y);
       }
       if (sting <= 0) {
-        sting = WALL.every;
-        sear(x, y, side);
+        sting = sliding > 0 ? SLIDE.sear : WALL.every;
+        sear(wall.x, y, side);
       }
       if (left > 0) {
         return true;
       }
-      if (tech("al_lw_wall") > 1) {
-        strikeAround(
-          x,
-          y - WALL.height / 3,
-          WALL.fallRadius,
-          { power: WALL.fall, breaks: 2, push: 160 },
-          { kind: "skill", move: "bulwark" },
-        );
-        vfx({ kind: "ring", x, y: y - 20, ramp: formRamp(), radius: WALL.fallRadius, life: 0.3, bend: 0.8 });
-      }
+      fall(wall.x, y);
       return false;
     },
+  };
+  layPatch(wall.x - side * WALL.behind, y);
+  vfx({
+    kind: "book",
+    book: "pillar",
+    x: wall.x,
+    y: y - WALL.height / 2,
+    ramp: formRamp(),
+    size: WALL.height,
+    life: 0.32,
   });
+  shake(0.12, 2);
+  sfx.spell("storm");
+  addObject(wall);
 }
