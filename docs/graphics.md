@@ -87,6 +87,9 @@ The far side stages paint their sky, far, mid and near layers as pictures (`Scen
 The floor and what grows on it are still drawn in code from the palette (`paintedPalette`).
 The pictures load before the stage begins; without them the scene falls back to its palette.
 
+The small pictures on the stage screen are stored as `src/stages/<id>/preview.webp`, since drawing a scene takes too long for a menu.
+`lab/previews.html` on the dev server draws all of them from the real scenes; save one again after its scene changes.
+
 ## Drawing tools
 
 - `px`, `line`, `circle`, `polygon`, `ellipseRing`: whole art pixels, dithered when alpha is under 1.
