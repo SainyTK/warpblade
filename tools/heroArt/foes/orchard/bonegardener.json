@@ -1,0 +1,28 @@
+{
+  "look": "a cheerful skeleton gardener: a wide straw hat with a red flower, a patched teal work shirt with rolled sleeves over bone arms, a long brown leather apron, a big dented copper watering can, a pair of huge rusty garden shears as long as an arm.",
+  "height": 74,
+  "sheets": {
+    "main": [
+      ["idle", "standing, watering can in one hand, shears closed over the shoulder"],
+      ["walk", "strolling forward, watering can swinging"],
+      ["wind", "one arm swung far back with a fistful of seeds, body turned away"],
+      ["sow", "the arm swung forward and up, hand open, leaning ahead"],
+      ["water", "standing tall, tilting the copper watering can forward with both hands"],
+      ["open", "shears opened wide with both hands and drawn back to the hip"],
+      ["snip", "shears thrust forward at full reach and snapped shut"],
+      ["hurt", "falling backward, hat flying off, watering can dropped"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sow"] },
+    "snip/wind": { "frames": ["open"] },
+    "snip": { "frames": ["snip"] },
+    "water": { "frames": ["water"] },
+    "recover": { "frames": ["idle"] },
+    "snip/recover": { "frames": ["snip", "idle"], "fps": 3 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

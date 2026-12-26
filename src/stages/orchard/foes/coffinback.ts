@@ -1,22 +1,41 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { type Call, callFoes, paintedFoe } from "../../../game/enemies/moveset";
+import { GRAVE_LIGHT } from "../colors";
+import { onLastBreath } from "./lastBreath";
+
+const TENANT: Call = { type: "skullbat", count: 1, spread: 0, most: 5 };
 
 export const coffinback = paintedFoe({
-  body: { half: 10, tall: 34 },
+  body: { half: 11, tall: 34 },
   role: "guard",
-  light: hex("#a8f0b0"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: GRAVE_LIGHT,
+  gait: { style: "march", speed: 24, keep: 32 },
+  guards: true,
   attacks: [
     {
-      id: "strike",
+      id: "shovel",
       color: "gold",
-      reach: [0, 40],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
+      reach: [0, 52],
+      wind: 0.62,
+      lasts: 0.4,
+      rest: 0.85,
       cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -34, 36, 0], hit: 14 }],
+      lean: -8,
+      pushes: [{ from: 0, to: 0.1, vx: 140 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [2, -28, 31, 0], hit: 15 }],
+    },
+    {
+      id: "ram",
+      color: "red",
+      reach: [60, 134],
+      weight: 0.8,
+      wind: 0.78,
+      lasts: 0.62,
+      rest: 1.3,
+      cool: [2.2, 3.2],
+      lean: -18,
+      pushes: [{ from: 0, to: 0.48, vx: 225 }],
+      strikes: [{ from: 0, to: 0.48, box: [0, -32, 17, 0], hit: 17 }],
     },
   ],
+  always: (e) => onLastBreath(e, (fallen) => callFoes(fallen, TENANT)),
 });

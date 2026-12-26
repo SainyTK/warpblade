@@ -1,24 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { GRAVE_LIGHT } from "../colors";
 
 export const skullbat = paintedFoe({
-  body: { half: 8, tall: 12 },
+  body: { half: 8, tall: 14 },
   role: "flyer",
-  light: hex("#a8f0b0"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: GRAVE_LIGHT,
+  gait: { style: "float", speed: 78, height: 24, orbit: 42, bob: 11 },
   attacks: [
     {
-      id: "strike",
+      id: "bite",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
-      lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
+      reach: [0, 78],
       lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-8, -6, 8, 6], hit: 11 }],
+      wind: 0.5,
+      lasts: 0.38,
+      rest: 0.8,
+      cool: [1.4, 2.4],
+      lean: -26,
+      pushes: [{ from: 0, to: 0.32, home: 215 }],
+      strikes: [{ from: 0, to: 0.32, box: [-6, -7, 11, 8], hit: 8 }],
     },
   ],
 });

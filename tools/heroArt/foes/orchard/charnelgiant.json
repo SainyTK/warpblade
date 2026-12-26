@@ -1,0 +1,27 @@
+{
+  "look": "a hulking giant built of hundreds of piled bones and skulls: a small horned ox skull for a head sunk between huge shoulders, arms thick as tree trunks made of bundled leg bones tied with rusty chains, a ribcage belly with a violet fire burning inside, a loincloth of torn dark red banners.",
+  "height": 116,
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, fists hanging near the floor"],
+      ["walk1", "stomping forward, left foot ahead"],
+      ["walk2", "stomping forward, right foot ahead"],
+      ["wind", "one giant fist drawn far back, shoulder turned away"],
+      ["punch", "the fist driven straight forward at full reach, body leaning in"],
+      ["lift", "both fists raised together high overhead, back arched"],
+      ["slam", "both fists smashed into the floor in front, body bent double"],
+      ["hurt", "staggering back, bones coming loose, head turned"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["punch"] },
+    "slam/wind": { "frames": ["lift"] },
+    "slam": { "frames": ["slam"] },
+    "recover": { "frames": ["punch", "idle"], "fps": 2 },
+    "slam/recover": { "frames": ["slam"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "look": "a tiny skeleton puppy with an oversized round ivory skull, big hollow eyes with small orange sparks in them, a wagging bony tail, a bright red collar with a golden bell and a small purple bow.",
+  "height": 32,
+  "air": ["hop2", "strike"],
+  "sheets": {
+    "main": [
+      ["idle", "standing on four legs, tail up, head tilted"],
+      ["hop1", "crouched, all legs bent, ready to hop"],
+      ["hop2", "bounding through the air, legs stretched, ears of bone back, off the floor"],
+      ["wind", "chest low on the ground, rump high, tail straight up, jaws grinning"],
+      ["strike", "leaping forward, jaws wide open, forelegs stretched, off the floor"],
+      ["snap", "landed on its front legs, jaws snapped shut"],
+      ["hurt", "fallen into a heap of loose bones with the skull on top"],
+      ["turn", "sitting, skull thrown back, howling"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle", "turn"], "fps": 2, "loop": true },
+    "walk": { "frames": ["hop1", "hop2"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike", "snap"], "fps": 6 },
+    "recover": { "frames": ["snap", "idle"], "fps": 4 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "look": "a short grim reaper with a big ivory goat skull for a face, two curled horns, a ragged crimson hooded cloak with a torn hem, thin bone arms and bare bone feet, a huge scythe whose blade is one long curved white rib on a black handle.",
+  "height": 78,
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, scythe resting on the shoulder"],
+      ["walk1", "stalking forward, left foot ahead, scythe held low behind"],
+      ["walk2", "stalking forward, right foot ahead, scythe held low behind"],
+      ["wind", "body twisted away, scythe drawn far behind at waist height, cloak wrapped around"],
+      ["reap", "scythe swept forward at knee height to full reach, body low, cloak whirling"],
+      ["lift", "scythe raised high overhead with both hands, leaning back"],
+      ["hook", "scythe blade buried in the floor far in front, body bent over the handle"],
+      ["hurt", "stumbling backward, skull turned away, scythe loose in one hand"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["reap"] },
+    "hook/wind": { "frames": ["lift"] },
+    "hook": { "frames": ["hook"] },
+    "recover": { "frames": ["reap", "idle"], "fps": 3 },
+    "hook/recover": { "frames": ["hook"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

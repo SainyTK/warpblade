@@ -1,0 +1,35 @@
+{
+  "look": "The Ossuary Hound, a guard dog as big as a carriage made of fused bones: a long fanged wolf skull with blazing blue eyes, a mane of jagged ribs and rusted swords, shaggy charcoal fur left on its legs and tail, a heavy iron collar with a lit red lantern hanging from it and a snapped chain.",
+  "height": 118,
+  "air": ["pounce"],
+  "sheets": {
+    "main": [
+      ["idle", "standing square on four legs, head low, growling"],
+      ["run1", "running, legs gathered under the body"],
+      ["run2", "running, legs stretched far front and back"],
+      ["wind", "crouched low, haunches up, jaws open, about to spring"],
+      ["snap", "lunging bite, neck stretched far forward, jaws clamped shut"],
+      ["howl", "sitting back on its haunches, skull thrown up to the sky, howling"],
+      ["pounce", "leaping through the air, forelegs stretched ahead, jaws wide, all feet off the floor"],
+      ["hurt", "knocked back, one foreleg buckled, skull turned away"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["run1", "run2"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["snap"] },
+    "ribs/wind": { "frames": ["run1"] },
+    "ribs": { "frames": ["howl"] },
+    "rush": { "frames": ["run1", "run2"], "fps": 8, "loop": true },
+    "howl/wind": { "frames": ["howl"] },
+    "howl": { "frames": ["howl"] },
+    "charge": { "frames": ["wind"] },
+    "lunge": { "frames": ["snap"] },
+    "leap": { "frames": ["pounce"] },
+    "summon": { "frames": ["howl"] },
+    "volley": { "frames": ["howl"] },
+    "recover": { "frames": ["snap", "idle"], "fps": 2 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

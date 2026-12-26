@@ -1,22 +1,35 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { GRAVE_LIGHT } from "../colors";
 
 export const bonereaper = paintedFoe({
-  body: { half: 8, tall: 34 },
+  body: { half: 9, tall: 36 },
   role: "fighter",
-  light: hex("#a8f0b0"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: GRAVE_LIGHT,
+  gait: { style: "march", speed: 36, keep: 40 },
   attacks: [
     {
-      id: "strike",
+      id: "reap",
       color: "gold",
-      reach: [0, 38],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -34, 34, 0], hit: 14 }],
+      reach: [0, 56],
+      wind: 0.66,
+      lasts: 0.42,
+      rest: 0.9,
+      cool: [1.3, 2.1],
+      lean: -10,
+      pushes: [{ from: 0, to: 0.1, vx: 140 }],
+      strikes: [{ from: 0.03, to: 0.2, box: [-4, -18, 40, 0], hit: 14 }],
+    },
+    {
+      id: "hook",
+      color: "red",
+      reach: [16, 62],
+      weight: 0.6,
+      wind: 0.82,
+      lasts: 0.45,
+      rest: 1.1,
+      cool: [2, 3],
+      pushes: [{ from: 0, to: 0.08, vx: 180 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [12, -50, 41, 0], hit: 17 }],
     },
   ],
 });

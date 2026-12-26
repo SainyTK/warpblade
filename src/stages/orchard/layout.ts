@@ -1,8 +1,8 @@
 import { field, ledge } from "../geometry";
 
 export const orchardField = field(880, [
-  ledge(240, 300, 114),
-  ledge(330, 378, 96),
-  ledge(502, 550, 96),
-  ledge(580, 640, 114),
+  ledge(212, 262, 116),
+  ledge(290, 336, 86),
+  ledge(544, 590, 86),
+  ledge(618, 668, 116),
 ]);
