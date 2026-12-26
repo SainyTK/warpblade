@@ -89,6 +89,96 @@
         "za_mir_vanish",
         "a dancer vanishing in a burst of glittering violet veils"
       ]
+    ],
+    "sheet2": [
+      [
+        "za_veil",
+        "a golden blade passing through a dancer made of swirling wind and veils"
+      ],
+      [
+        "za_spring",
+        "a figure in a handspring kicking down with both feet at a foe below"
+      ],
+      [
+        "za_sky",
+        "a dancer spinning high in the sky among four curved crescent arcs"
+      ],
+      [
+        "za_road",
+        "a long straight desert road of light with three spinning crescents running along it"
+      ],
+      [
+        "za_last",
+        "a spinning top at its last bright turn throwing off one huge arc"
+      ],
+      [
+        "za_crash",
+        "dark foes knocked over like bowling pins by one flying foe, a burst at the middle"
+      ],
+      [
+        "za_sand_updraft",
+        "a dancer thrown high upward by a rising column of golden sand"
+      ],
+      [
+        "za_sand_blast",
+        "a sand tornado bursting apart in a ring of golden shrapnel"
+      ],
+      [
+        "za_sand_blind",
+        "a dark face with its eyes covered by a sweeping band of sand"
+      ],
+      [
+        "za_sand_return",
+        "a sand tornado on a curved boomerang path turning back, an arrow of wind"
+      ],
+      [
+        "za_sand_dancer",
+        "a scimitar dancer spinning inside a tornado, blades as wide as the storm"
+      ],
+      [
+        "za_sand_heart",
+        "a glowing golden heart at the centre of a giant swirling storm"
+      ],
+      [
+        "za_mir_glass",
+        "a violet mirage dancer breaking into sharp shards of glass"
+      ],
+      [
+        "za_mir_steps",
+        "a leaping foot kicking off, a trail of violet mirage footprints in the air"
+      ],
+      [
+        "za_mir_part",
+        "two violet dancers spinning away from each other in opposite directions"
+      ],
+      [
+        "za_mir_faces",
+        "three violet theatre masks of the same smiling face, one cracked"
+      ],
+      [
+        "za_mir_finale",
+        "four violet dancers diving through one centre point, crossing lines of light"
+      ],
+      [
+        "za_mir_stolen",
+        "a gloved hand stealing a glowing dagger out of a dark fist, violet sparks"
+      ],
+      [
+        "za_khamsin",
+        "one colossal tornado of golden sand filling the whole sky, blazing"
+      ],
+      [
+        "za_stormroad",
+        "two tornadoes joined by a glowing arched road of light between them"
+      ],
+      [
+        "za_mir_double",
+        "a dancer safe behind three shattering glass copies of himself, radiant violet"
+      ],
+      [
+        "za_mir_thread",
+        "shining silver threads strung between four violet dancers like a web, blazing"
+      ]
     ]
   }
 }

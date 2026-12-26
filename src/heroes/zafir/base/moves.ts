@@ -40,6 +40,21 @@ export const DERVISH_SPINS: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.06, until: 0.11, box: [-28, -46, 30, 2], power: 0.78, push: 30, around: true }],
     cues: [spinRing(0.04, 32, 12, 0.62)],
   },
+  spinFar: {
+    name: "Long spin",
+    button: "light",
+    time: 0.42,
+    link: 0.28,
+    through: true,
+    frames: [
+      { at: 0, frame: "spin1a", squash: [1.1, 0.92] },
+      { at: 0.045, frame: "spin1b", squash: [1.22, 0.86] },
+      { at: 0.13, frame: "spin2b", squash: [1.16, 0.9] },
+    ],
+    motion: [{ at: 0, until: 0.22, vx: SPIN_CARRY * 1.3, settle: true }],
+    hits: [{ at: 0.06, until: 0.18, every: 0.1, box: [-32, -36, 34, 2], power: 0.78, push: 30, around: true }],
+    cues: [spinRing(0.04, 34, 14, 0.4), spinRing(0.14, 34, 14, 0.5), dustAt(0.02, 5, -6), ...ghostAt(0.04, 0.12)],
+  },
   turn: {
     name: "Reversal",
     button: "light",

@@ -1,15 +1,20 @@
-import { addObject, ascended, formRamp, strike, strikeAround, tech } from "../../../combat";
+import { ascended, own, strike, strikeAround, tech } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
+import type { MoveRun } from "../../../types/moves";
 import type { Box } from "../../../types/world";
 import { approach } from "../../../utils/math";
-import { vfx } from "../../../vfx";
 import { WORLD_TAG } from "../shared/blows";
 import { leaveMirage, type Mirage, mirages, trimMirages } from "../shared/mirage";
 import { momentumPower } from "../shared/momentum";
 import { flungShare } from "../shared/whirl";
+import { cutBack, facesDraw } from "./faces";
+import { type FinaleState, finaleReady } from "./finale";
+import { endWithBlow, runOut } from "./glass";
+import { later } from "./later";
+import { slashFrom } from "./look";
 
 const ECHO = {
   seconds: 4,
@@ -46,34 +51,33 @@ export function leaveEcho(
   onStruck?: (mirage: Mirage, foe: Enemy | null) => void,
 ): Mirage {
   const lure = onStruck !== undefined;
-  const echo = leaveMirage(x, y, face, lure ? echoSeconds() * 0.75 : echoSeconds(), { frame, lure, onStruck });
+  const echo = leaveMirage(x, y, face, lure ? echoSeconds() * 0.75 : echoSeconds(), {
+    frame,
+    lure,
+    draws: facesDraw(),
+    onStruck(mirage, foe) {
+      cutBack(mirage, foe);
+      onStruck?.(mirage, foe);
+    },
+    onEnd: runOut,
+  });
   trimMirages(most());
   return echo;
 }
 
 function act(m: Mirage, frame: string, flash: () => void): void {
   m.frame = frame;
-  let left = ECHO.delay;
-  addObject({
-    step(dt) {
-      left -= dt;
-      if (left > 0) {
-        return !m.gone;
-      }
-      if (!m.gone) {
-        flash();
-      }
-      return false;
-    },
+  later(ECHO.delay, () => {
+    if (!m.gone) {
+      flash();
+    }
   });
 }
 
-function slashFrom(m: Mirage, radius: number, from: number, to: number, width: number): void {
-  vfx({ kind: "arc", x: m.x, y: m.y - ECHO.chest, face: m.face, ramp: formRamp(), radius, from, to, width, life: 0.2 });
-}
-
-export function echoKick(): void {
-  const keep = tech("za_mir_kick") > 1;
+export function echoKick(run: MoveRun): void {
+  const finale = finaleReady();
+  own<FinaleState>().finale = finale ? run : null;
+  const keep = finale || tech("za_mir_kick") > 1;
   for (const m of mirages()) {
     act(m, "kickB", () => {
       slashFrom(m, 30, 160, -30, 14);
@@ -89,7 +93,7 @@ export function echoKick(): void {
         { kind: "heavy", move: "echo", fromX: m.x },
       );
       if (!keep) {
-        m.end();
+        endWithBlow(m);
       }
     });
   }
@@ -106,7 +110,7 @@ export function echoFling(): void {
         { power: POWER.fling * ECHO.share * (0.6 + 0.9 * flungShare()), breaks, push: 160, tag: WORLD_TAG },
         { kind: "heavy", move: "echo", fromX: m.x },
       );
-      m.end();
+      endWithBlow(m);
     });
   }
 }

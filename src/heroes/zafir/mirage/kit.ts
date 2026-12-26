@@ -7,22 +7,30 @@ import { giveMomentum } from "../shared/momentum";
 import { SPIN_MOVES } from "../shared/spins";
 import { startVault } from "../shared/vault";
 import { whirling } from "../shared/whirl";
+import { bodyDouble } from "./double";
 import { type EchoBeat, echoFling, echoKick, echoSpins, echoWhirl, leaveEcho } from "./echoes";
+import { callFinale, dropFinale, type FinaleState, freshFinale } from "./finale";
 import { MIRAGE_MOVES } from "./moves";
-import { type HideState, pressSwap } from "./swap";
+import { partWays } from "./parting";
+import { echoStep } from "./steps";
+import { stealStep } from "./stolen";
+import { freshSwap, pressSwap, type SwapState, tickSwap } from "./swap";
+import { freshThread, type ThreadState, tickThread } from "./thread";
+
+type MirageState = EchoBeat & SwapState & FinaleState & ThreadState;
 
 const TURN_MORE = 5;
 const SPLIT = 28;
 const STUN = 0.6;
 const BELL_SPLIT = 16;
 
-const hidden = (): boolean => own<HideState>().hideLeft > 0;
+const hidden = (): boolean => own<SwapState>().hideLeft > 0;
 
 function turned(dir: number): void {
   if (!hero.ground && tech("za_mir_echo") < 2) {
     return;
   }
-  leaveEcho(hero.x, hero.y, dir, hero.ground ? "turnB" : "airB");
+  partWays(leaveEcho(hero.x, hero.y, dir, hero.ground ? "turnB" : "airB"), -dir);
   giveMomentum(TURN_MORE);
 }
 
@@ -54,20 +62,23 @@ function vault(): boolean {
 export const MIRAGE_DANCER = dervishKit({
   moves: MIRAGE_MOVES,
   skill: "hall",
-  own: (): EchoBeat & HideState => ({ echoBeat: 0, hideLeft: 0 }),
+  own: (): MirageState => ({ echoBeat: 0, ...freshSwap(), ...freshFinale(), ...freshThread() }),
   core: vault,
   evade: () => pressSwap(ascended("za_mir_vanish")),
   turned,
+  bounced: echoStep,
+  meets: bodyDouble,
+  perfect: stealStep,
   tick(dt) {
-    const state = own<EchoBeat & HideState>();
-    state.hideLeft = Math.max(0, state.hideLeft - dt);
+    tickSwap(dt);
+    tickThread(dt);
     if (whirling()) {
-      echoWhirl(dt, state);
+      echoWhirl(dt, own<EchoBeat>());
     }
   },
   began(run) {
     if (run.id === "kick" || run.id === "airKick") {
-      echoKick();
+      echoKick(run);
     }
     if (run.id === "fling") {
       echoFling();
@@ -76,9 +87,11 @@ export const MIRAGE_DANCER = dervishKit({
       echoSpins();
     }
   },
+  ended: dropFinale,
   landed(hit) {
     if (hit.move === hero.run?.id) {
-      own<HideState>().hideLeft = 0;
+      own<SwapState>().hideLeft = 0;
+      callFinale(hit);
     }
   },
   lit: () => mirages().length > 0,

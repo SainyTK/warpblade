@@ -12,8 +12,19 @@ const CHEST = 18;
 const LINE = { half: 14, power: 1.4 } as const;
 const HIDE_SECONDS = 2;
 
-export interface HideState {
+const SWAP_SECONDS = 0.3;
+
+export interface SwapState {
   hideLeft: number;
+  swapLeft: number;
+}
+
+export const freshSwap = (): SwapState => ({ hideLeft: 0, swapLeft: 0 });
+
+export function tickSwap(dt: number): void {
+  const state = own<SwapState>();
+  state.hideLeft = Math.max(0, state.hideLeft - dt);
+  state.swapLeft = Math.max(0, state.swapLeft - dt);
 }
 
 function cutLine(fromX: number, toX: number): void {
@@ -34,6 +45,7 @@ export function pressSwap(hides: boolean): boolean {
   if (!pressCartwheel("swap")) {
     return false;
   }
+  own<SwapState>().swapLeft = SWAP_SECONDS;
   const from = { x: hero.x, y: hero.y };
   const to = safeHeroDestination(target.x, target.y);
   Object.assign(hero, { x: to.x, y: to.y, vx: 0, vy: 0 });
@@ -45,7 +57,7 @@ export function pressSwap(hides: boolean): boolean {
     cutLine(from.x, to.x);
   }
   if (hides) {
-    own<HideState>().hideLeft = HIDE_SECONDS;
+    own<SwapState>().hideLeft = HIDE_SECONDS;
   }
   const ramp = formRamp();
   vfx({ kind: "line", x: from.x, y: from.y - CHEST, toX: to.x, toY: to.y - CHEST, width: 4, ramp, life: 0.16 });

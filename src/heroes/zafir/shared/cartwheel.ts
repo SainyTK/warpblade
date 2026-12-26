@@ -5,7 +5,7 @@ import { boxHit } from "../../../game/world";
 import type { Enemy } from "../../../types/enemy";
 import type { MoveRun } from "../../../types/moves";
 import { WORLD_TAG } from "./blows";
-import { giveMomentum, momentum, nextMark, spendMomentum } from "./momentum";
+import { fillToNextMark, giveMomentum, spendMomentum } from "./momentum";
 
 const WHEEL = { cost: 22, chain: 0.6, power: 0.8 } as const;
 const BODY: readonly [number, number, number, number] = [-10, -32, 10, 0];
@@ -61,6 +61,6 @@ export function endWheel(run: MoveRun): void {
 
 export function perfectWheel(): void {
   if (tech("za_wheel") > 0) {
-    giveMomentum(nextMark() - momentum());
+    fillToNextMark();
   }
 }

@@ -5,7 +5,10 @@ import { leaveMirage, lures } from "../shared/mirage";
 import { startVault } from "../shared/vault";
 import { SANDCALLER_MOVES } from "./moves";
 import { sinkQuicksand } from "./quicksand";
-import { insideStorm, raiseStorm } from "./storms";
+import { sandblast } from "./sandblast";
+import { pressStormWheel } from "./stormRoad";
+import { flingStorm, insideStorm } from "./storms";
+import { airOverStorm, freshUpdraft, rideUpdraft } from "./updraft";
 import { carryStorms, dropStorms, feedStorms } from "./winds";
 
 const MIRAGE_SECONDS = 2.5;
@@ -35,10 +38,17 @@ export const SANDCALLER = dervishKit({
   core: vault,
   steady: sheltered,
   whirlDrain: () => (sheltered() && ascended("za_dunewalker") ? 0 : 1),
-  tick: () => feedStorms(hero.run),
+  own: freshUpdraft,
+  evade: pressStormWheel,
+  airIsFree: airOverStorm,
+  tick(dt) {
+    feedStorms(hero.run, dt);
+    rideUpdraft();
+  },
   began(run) {
     if (run.id === "fling") {
-      raiseStorm(hero.x, hero.y);
+      sandblast();
+      flingStorm(hero.x, hero.y);
     }
     if (run.id === "evade") {
       carryStorms();

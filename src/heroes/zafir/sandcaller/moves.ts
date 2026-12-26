@@ -28,6 +28,7 @@ export const SANDCALLER_MOVES: Readonly<Record<string, MoveDef>> = {
   ...CORE,
   spin1: heft(DERVISH_SPINS.spin1),
   spin2: heft(DERVISH_SPINS.spin2),
+  spinFar: heft(DERVISH_SPINS.spinFar),
   turn: heft(DERVISH_SPINS.turn),
   airSpin: heft(DERVISH_SPINS.airSpin),
   bounce: DERVISH_SPINS.bounce,
