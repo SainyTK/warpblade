@@ -44,12 +44,13 @@ function vowRow(vow: VowDef, changed: () => void): HTMLButtonElement {
 export function vowsScreen(): MenuView {
   const content = el("div", "menu-sub");
   const scroll = el("div", "menu-scroll rows");
-  const pay = el("p", "vow-total", payText());
+  const total = (): string => (chosenVows().length ? payText() : "No Vows sworn");
+  const pay = el("p", "vow-total", total());
   const list = el("div", "vow-list");
   list.append(
     ...VOWS.map((vow) =>
       vowRow(vow, () => {
-        pay.textContent = payText();
+        pay.textContent = total();
       }),
     ),
   );

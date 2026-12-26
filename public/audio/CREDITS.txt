@@ -310,3 +310,47 @@ music/boss.ogg
   From: Juhani Junkala [Chiptune Adventures] 3. Boss Fight.ogg in 4 Chiptunes (Adventure) by Juhani Junkala (subspaceaudio)
   Source: https://opengameart.org/content/4-chiptunes-adventure
   Licence: CC0 1.0
+music/sunken.ogg
+  From: Evil5 - Whispers From Beyond.ogg in JRPG Music Pack #3 [Evil] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-3-evil
+  Licence: CC0 1.0
+music/lantern.ogg
+  From: Action1 - Encounter With The Witches.ogg in JRPG Music Pack #5 [Action] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-5-action
+  Licence: CC0 1.0
+music/dunes.ogg
+  From: Exploration3 - Tha'el Mines.ogg in JRPG Music Pack #1 [Exploration] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-1-exploration
+  Licence: CC0 1.0
+music/orchard.ogg
+  From: Evil2 - Catacombs.ogg in JRPG Music Pack #3 [Evil] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-3-evil
+  Licence: CC0 1.0
+music/meridian.ogg
+  From: Exploration2 - Military Base.ogg in JRPG Music Pack #1 [Exploration] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-1-exploration
+  Licence: CC0 1.0
+music/theatre.ogg
+  From: Evil4 - Witch's Lair.ogg in JRPG Music Pack #3 [Evil] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-3-evil
+  Licence: CC0 1.0
+music/crater.ogg
+  From: Evil1 - Ancient Evil Awakens.ogg in JRPG Music Pack #3 [Evil] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-3-evil
+  Licence: CC0 1.0
+music/mirrormere.ogg
+  From: Exploration4 - Prairie Nights.ogg in JRPG Music Pack #1 [Exploration] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-1-exploration
+  Licence: CC0 1.0
+music/hive.ogg
+  From: Action2 - Army Approaching.ogg in JRPG Music Pack #5 [Action] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-5-action
+  Licence: CC0 1.0
+music/firstrift.ogg
+  From: Evil3 - Apocalypse.ogg in JRPG Music Pack #3 [Evil] by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/jrpg-pack-3-evil
+  Licence: CC0 1.0
+music/lord.ogg
+  From: Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav in Boss Battle Music by Juhani Junkala (subspaceaudio)
+  Source: https://opengameart.org/content/boss-battle-music
+  Licence: CC0 1.0

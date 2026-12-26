@@ -26,44 +26,60 @@ function drawFall(x: number, k: number): void {
   glow(px, py, 26, STAR[2], 0.7);
 }
 
-function drawStone(x: number, t: number, blows: number): void {
-  const y = GROUND - 11;
-  const wide = 9;
+const SHARDS = [
+  { at: -7, lean: -7, tall: 15, half: 3.6 },
+  { at: 7, lean: 8, tall: 13, half: 3.4 },
+  { at: -2, lean: -2, tall: 25, half: 4.6 },
+  { at: 4, lean: 5, tall: 19, half: 3.8 },
+] as const;
+
+function drawShard(x: number, { at, lean, tall, half }: (typeof SHARDS)[number], cracked: boolean): void {
+  const foot = x + at;
+  const tip = x + at + lean;
+  const top = GROUND - tall;
+  const shoulder = top + tall * 0.28;
+  const away = lean * 0.72;
   polygon(
     [
-      [x - wide - 1, GROUND + 1],
-      [x - 6, y - 8],
-      [x + 1, y - 13],
-      [x + 8, y - 5],
-      [x + wide + 1, GROUND + 1],
+      [foot - half - 0.8, GROUND + 1],
+      [foot + away - half - 0.8, shoulder],
+      [tip, top - 1],
+      [foot + away + half + 0.8, shoulder],
+      [foot + half + 0.8, GROUND + 1],
     ],
-    0x120c24,
+    STAR[0],
   );
   polygon(
     [
-      [x - wide, GROUND],
-      [x - 5, y - 7],
-      [x + 1, y - 12],
-      [x + 7, y - 4],
-      [x + wide, GROUND],
+      [foot - half, GROUND],
+      [foot + away - half, shoulder],
+      [tip, top],
+      [foot + away + half, shoulder],
+      [foot + half, GROUND],
     ],
     STAR[1],
   );
   polygon(
     [
-      [x - 5, GROUND],
-      [x - 5, y - 7],
-      [x + 1, y - 12],
-      [x + 1, GROUND],
+      [foot - half, GROUND],
+      [foot + away - half, shoulder],
+      [tip, top],
+      [foot + away * 0.9, shoulder + 2],
+      [foot, GROUND],
     ],
     STAR[2],
   );
-  for (let i = 0; i < blows; i++) {
-    hairline(x - 6 + i * 5, y - 6 + i, x - 1 + i * 4, GROUND - 1, WHITE);
+  hairline(foot + away * 0.9, shoulder + 2, tip, top, STAR[3]);
+  if (cracked) {
+    hairline(foot - half, GROUND - tall * 0.3, foot + away + half, GROUND - tall * 0.55, WHITE);
   }
+}
+
+function drawStone(x: number, t: number, blows: number): void {
+  SHARDS.forEach((shard, i) => drawShard(x, shard, i < blows + 1 && blows > 0));
   const beat = 0.5 + 0.5 * Math.sin(t * 6);
-  sparkle(x + 1, y - 14, 3 + beat * 2, WHITE, STAR[2], 0.8);
-  glow(x, y - 2, 24 + beat * 5, STAR[2], 0.5);
+  sparkle(x - 4, GROUND - 26, 3 + beat * 2, WHITE, STAR[2], 0.8);
+  glow(x, GROUND - 12, 26 + beat * 5, STAR[2], 0.55);
 }
 
 function createStar(x: number): Effect {

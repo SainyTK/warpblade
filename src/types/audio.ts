@@ -1,3 +1,4 @@
+import type { FarStageId } from "./campaign";
 export type SpellVoice = "blaze" | "frost" | "storm" | "venom" | "void";
 
 export type SoundId =
@@ -63,7 +64,7 @@ export interface PlayOptions {
 
 export type HitMaterial = "flesh" | "armour" | "slime";
 
-export type MusicTrack = "map" | "stage1" | "stage2" | "stage3" | "stage4" | "boss";
+export type MusicTrack = "map" | "stage1" | "stage2" | "stage3" | "stage4" | "boss" | "lord" | FarStageId;
 
 export type SpellSound = Extract<SoundId, `spell${string}`>;
 
