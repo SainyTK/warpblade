@@ -1,8 +1,7 @@
-import { floorBlast, paintedFoe } from "../../../game/enemies/moveset";
+import { floorBlast, onFall, paintedFoe } from "../../../game/enemies/moveset";
 import type { FloorBlast } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { SPINE } from "../colors";
-import { onFall } from "./lastWord";
 
 const LEFT_BEHIND: FloorBlast = { half: 20, tall: 34, warn: 0.9, live: 0.18, hit: 8, ramp: SPINE };
 

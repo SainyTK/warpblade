@@ -1,11 +1,10 @@
-import { floorBlast, floorPool, paintedFoe, shoot } from "../../../game/enemies/moveset";
+import { floorBlast, floorPool, onFall, paintedFoe, shoot } from "../../../game/enemies/moveset";
 import { asFoe } from "../../../game/foeFx";
 import { game } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
 import type { FloorBlast, FloorPool, ShotSpec } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { GHOST_FIRE } from "../colors";
-import { onFall } from "./lastWord";
 
 const SPILL: FloorBlast = { half: 15, tall: 24, warn: 0.85, live: 0.18, hit: 8, ramp: GHOST_FIRE };
 const BURNING_OIL: FloorPool = { half: 15, seconds: 3, every: 0.9, hit: 5, ramp: GHOST_FIRE };

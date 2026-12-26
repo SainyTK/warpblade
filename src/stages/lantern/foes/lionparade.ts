@@ -1,11 +1,10 @@
 import { GROUND } from "../../../constants/stage";
 import { clampStageX, summonFoe } from "../../../game/adventure";
-import { paintedFoe } from "../../../game/enemies/moveset";
+import { onFall, paintedFoe } from "../../../game/enemies/moveset";
 import { game } from "../../../game/state";
 import { dust } from "../../../game/world";
 import type { Enemy } from "../../../types/enemy";
 import { hex } from "../../../utils/color";
-import { onFall } from "./lastWord";
 
 const PERFORMERS = { places: [-16, 16], lift: -190, drift: 46, xpShare: 0.2 } as const;
 const FIELD_EDGE = 12;

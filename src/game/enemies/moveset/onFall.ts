@@ -1,6 +1,6 @@
-import { asFoe } from "../../../game/foeFx";
-import { game } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
+import { asFoe } from "../../foeFx";
+import { game } from "../../state";
 
 const watched = new WeakSet<Enemy>();
 
