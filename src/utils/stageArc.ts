@@ -1,3 +1,4 @@
+import { NO_RUN_RATES } from "../constants/armory";
 import { ELITE_EVERY } from "../constants/campaign";
 import { MAX_LEVEL } from "../constants/growth";
 import {
@@ -11,7 +12,7 @@ import {
   TIME_TO_KILL,
 } from "../constants/stageArc";
 import { STAGE_WAVES } from "../constants/waves";
-import type { ArmoryRates } from "../types/armory";
+import type { RunRates } from "../types/armory";
 import type { StageDef } from "../types/campaign";
 import { clamp } from "./math";
 import { xpToReach } from "./progression";
@@ -31,20 +32,16 @@ export interface StageMods {
   quickens: number;
 }
 
-export function stageMods(
-  stage: StageDef,
-  hyper: boolean,
-  armory: Pick<ArmoryRates, "foeHp" | "foeDamage"> = { foeHp: 1, foeDamage: 1 },
-): StageMods {
+export function stageMods(stage: StageDef, hyper: boolean, rates: RunRates = NO_RUN_RATES): StageMods {
   const twist = stage.twist;
   return {
-    hp: (twist.foeHp ?? 1) * armory.foeHp,
-    damage: (twist.foeDamage ?? 1) * armory.foeDamage,
-    pace: (twist.foePace ?? 1) * (hyper ? HYPER.foePace : 1),
+    hp: (twist.foeHp ?? 1) * rates.foeHp,
+    damage: (twist.foeDamage ?? 1) * rates.foeDamage,
+    pace: (twist.foePace ?? 1) * rates.foePace * (hyper ? HYPER.foePace : 1),
     coins: FOE_BAND.goldShare * (twist.coins ?? 1) * (hyper ? HYPER.coins : 1),
-    heartChance: twist.heartChance ?? 1,
-    crowd: twist.crowd ?? 1,
-    eliteEvery: Math.round((twist.eliteEvery ?? ELITE_EVERY) * PACK_ELITE.spacing),
+    heartChance: (twist.heartChance ?? 1) * rates.hearts,
+    crowd: (twist.crowd ?? 1) * rates.crowd,
+    eliteEvery: Math.max(1, Math.round(((twist.eliteEvery ?? ELITE_EVERY) * PACK_ELITE.spacing) / rates.elites)),
     heroGravity: twist.heroGravity ?? 1,
     throws: twist.throws ?? 1,
     rises: twist.rises ?? 0,

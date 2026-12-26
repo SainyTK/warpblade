@@ -1,3 +1,4 @@
+import { mendHero } from "../combat";
 import { PAL } from "../constants/palette";
 import { MOTE_DRAW_SHIFT, MOTE_PIXELS } from "../constants/pickupPixels";
 import { sfx } from "../services/audio";
@@ -33,7 +34,7 @@ export function updatePickups(dt: number): void {
     if ((touched || d < HOMED_REACH) && hero.state !== "dead") {
       o.done = true;
       if (o.kind === "energy") hero.energy = Math.min(progress.stats.energy, hero.energy + RESTORE.energy);
-      else hero.hp = Math.min(progress.stats.hp, hero.hp + RESTORE.hp);
+      else mendHero(RESTORE.hp);
       particles.spawn(PK.STAR, o.x, o.y, 0, -10, 0.3, {
         col: o.kind === "energy" ? PAL.crystal[4] : PAL.heal[3],
         size: 2.5,

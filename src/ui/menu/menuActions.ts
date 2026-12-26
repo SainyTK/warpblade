@@ -1,8 +1,12 @@
 import { clearPresses, releaseAll } from "../../game/input";
+import { setJourney } from "../../game/journey/state";
+import { restoreHeroChoice, startPractice } from "../../game/practice";
 import { resetRun } from "../../game/run";
 import { startRun } from "../../game/startRun";
 import { game, hero } from "../../game/state";
 import { prepareStage } from "../../scene/prepareStage";
+import { forgetJourney } from "../../services/journeyStorage";
+import { clearBonds } from "../../store/bonds";
 import { inRoom } from "../../store/coop";
 import { endingIsFresh, endingSeen } from "../../store/ending";
 import type { StageChoice } from "../../types/campaign";
@@ -48,8 +52,17 @@ export function leaveEnding(): void {
   showScreen(next);
 }
 /** end the run and go back to the start menu, with Kael standing fresh behind it */
+export function startPracticeAgain(): void {
+  startPractice();
+  leaveMenu();
+}
+
 export function quitRun(): void {
+  forgetJourney();
+  setJourney(null);
+  clearBonds();
   resetRun("");
+  restoreHeroChoice();
   hero.inv = 0;
   openMenu("title");
 }

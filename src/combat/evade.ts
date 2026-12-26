@@ -7,6 +7,7 @@ import { sfx } from "../services/audio";
 import { runRates } from "../store/meta";
 import type { FoeBlow } from "../types/moves";
 import { vfx } from "../vfx";
+import { answerBurst, thunderStep } from "./bonds";
 import { breakFoe } from "./duel";
 import { form, kit } from "./form";
 import { giveBurst, giveEnergy } from "./meters";
@@ -25,9 +26,10 @@ export function evade(id = "evade", options: StartOptions = {}): boolean {
   if (!start(id, options)) {
     return false;
   }
+  thunderStep();
   hero.evades--;
   hero.evadeIn = Math.max(hero.evadeIn, evadeEvery());
-  hero.slip = PERFECT_EVADE.window;
+  hero.slip = PERFECT_EVADE.window * runRates().perfectWindow;
   return true;
 }
 
@@ -61,6 +63,7 @@ export function perfectEvade(blow: FoeBlow): void {
   feat({ kind: "perfectDodge" });
   vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp: form().look.ramp, radius: 44, life: 0.35, bend: 0.5 });
   kit().perfect?.(blow);
+  answerBurst(true);
 }
 
 export function counterBlow(blow: FoeBlow, breaks: number, stagger: number): void {
@@ -94,4 +97,5 @@ export function counterBlow(blow: FoeBlow, breaks: number, stagger: number): voi
   if (blow.foe) {
     breakFoe(blow.foe, breaks, stagger);
   }
+  answerBurst(false);
 }

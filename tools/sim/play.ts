@@ -21,6 +21,7 @@ export interface PlayOptions {
   bot: Bot;
   techniques?: readonly string[];
   ascension?: number;
+  vows?: readonly string[];
 }
 
 export interface PlayReport {
@@ -43,7 +44,7 @@ export interface PlayReport {
   every: { at: number; hp: number; level: number; kills: number; foes: number; crystal: number }[];
 }
 
-function makePad(game: Game): { pad: Pad; age(): void } {
+export function makePad(game: Game): { pad: Pad; age(): void } {
   const { input } = game;
   const taps = new Map<string, number>();
   let dir = 0;
@@ -81,7 +82,7 @@ function makePad(game: Game): { pad: Pad; age(): void } {
   };
 }
 
-function look(game: Game): Seen[] {
+export function look(game: Game): Seen[] {
   const { hero, game: world } = game.state;
   const crystal = game.adventure.crystalView?.();
   const seen: Seen[] = world.enemies
@@ -101,7 +102,7 @@ function look(game: Game): Seen[] {
   return seen.sort((a, b) => worry(a) - worry(b));
 }
 
-function takePicks(game: Game, { form, ascension = 0 }: PlayOptions): void {
+export function takePicks(game: Game, { form, ascension = 0 }: Pick<PlayOptions, "form" | "ascension">): void {
   const { progress, hero, game: world } = game.state;
   const kinds = progress.picks;
   for (const kind of kinds) {
@@ -139,6 +140,8 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   state.rng.s = Math.imul(options.seed, 2654435761) >>> 0 || 1;
   state.fxRng.s = (Math.imul(options.seed, 40503) + 1) >>> 0;
   options.bot.start?.(options.seed);
+  game.bonds.clearBonds();
+  game.bonds.swearVows(options.vows ?? []);
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
   for (const id of options.techniques ?? []) {

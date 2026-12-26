@@ -7,6 +7,7 @@ import { feat } from "../../game/feat";
 import { game, hero } from "../../game/state";
 import { hitStop } from "../../game/world";
 import { sfx } from "../../services/audio";
+import { runRates } from "../../store/meta";
 import type { Enemy } from "../../types/enemy";
 import { RAMPS, vfx } from "../../vfx";
 import { giveEnergy } from "../meters";
@@ -34,7 +35,7 @@ function shatterGuard(e: Enemy, big: boolean): void {
 
 function breakOpen(e: Enemy): void {
   const big = e.rank !== "minion";
-  const seconds = big ? BROKEN.bigSeconds : BROKEN.seconds;
+  const seconds = (big ? BROKEN.bigSeconds : BROKEN.seconds) * runRates().broken;
   Object.assign(e.duel, { broken: seconds, steel: 0, pressure: 0, tell: null, breakLeft: 0 });
   Object.assign(e, { state: kindOf(e.type).rest, st: 0, vx: 0, stagger: 0, stun: Math.max(e.stun, seconds) });
   shatterGuard(e, big);

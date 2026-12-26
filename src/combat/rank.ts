@@ -1,6 +1,7 @@
 import { RANK, STALE } from "../constants/duel";
 import { feat } from "../game/feat";
 import { hero } from "../game/state";
+import { runRates } from "../store/meta";
 import type { RankState } from "../types/hero";
 import type { BlowKind, MoveDef } from "../types/moves";
 import { clamp } from "../utils/math";
@@ -37,12 +38,12 @@ export function rankHit(kind: BlowKind, fresh: number, first: boolean): void {
 }
 
 export function dropRank(): void {
-  raiseRank(-RANK.lostOnHurt);
+  raiseRank(-RANK.lostOnHurt * runRates().rankLoss);
 }
 
 export function tickRank(dt: number): void {
   if (hero.hitIdle < RANK.holdsFor && hero.hitCount > 0) {
     return;
   }
-  raiseRank(-RANK.drain * dt);
+  raiseRank(-RANK.drain * runRates().rankLoss * dt);
 }

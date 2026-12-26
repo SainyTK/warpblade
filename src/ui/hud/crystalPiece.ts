@@ -28,10 +28,10 @@ export function updateCrystalPiece(): void {
   const left = Math.ceil(view?.secondsLeft ?? 0);
   const charge = Math.round((view?.charge ?? 0) * 100);
   const share = Math.round((view?.share ?? 0) * 400) / 400;
-  if (!changed(!!view, left, share, view?.low, view?.struck, charge, view?.ready)) return;
+  if (!changed(!!view, left, share, view?.low, view?.struck, charge, view?.ready, view?.goal)) return;
   const toggled = watch.hidden !== !view;
   watch.hidden = !view;
-  if (view) clock.textContent = minutesSeconds(left);
+  if (view) clock.textContent = view.goal ?? minutesSeconds(left);
   if (toggled) measureCrystalWatch();
   if (!view) return;
   fill.style.width = `${share * 100}%`;

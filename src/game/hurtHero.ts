@@ -1,7 +1,8 @@
-import { meetBlow, sufferBlow } from "../combat";
+import { catchFall, meetBlow, softened, sufferBlow } from "../combat";
 import { HURT_INVULN } from "../constants/combat";
 import { HEAVIEST_BLOW } from "../constants/duel";
 import { sfx } from "../services/audio";
+import { runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
 import type { FoeBlow } from "../types/moves";
 import { RAMPS, vfx } from "../vfx";
@@ -43,8 +44,12 @@ export function hurtHero(damage: number, fromX: number): void {
   if (outcome.share === 0) {
     return;
   }
-  const taken = Math.max(1, Math.round(Math.min(damage, progress.stats.hp * HEAVIEST_BLOW) * outcome.share));
+  const felt = Math.min(damage * runRates().taken, progress.stats.hp * HEAVIEST_BLOW) * outcome.share;
+  const taken = Math.max(1, Math.round(softened(felt)));
   hero.hp = Math.max(0, hero.hp - taken);
+  if (hero.hp <= 0 && catchFall()) {
+    return;
+  }
   noteHurt(taken, progress.stats.hp);
   loseHitCount();
   const knocks = "knocks" in outcome && outcome.knocks;

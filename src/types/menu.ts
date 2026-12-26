@@ -11,7 +11,14 @@ export type MenuScreen =
   | "stage"
   | "coop"
   | "achievements"
-  | "codex";
+  | "codex"
+  | "bestiary"
+  | "practice"
+  | "journeys"
+  | "journey"
+  | "vows";
+
+export type HeroIntent = "stage" | "expedition" | "lords";
 
 /** what a menu screen shows: a heading, a line under it and its body */
 export interface MenuView {

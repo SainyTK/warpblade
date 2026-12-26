@@ -1,4 +1,4 @@
-export { notePicksDue, startAdventureAt, updateAdventure } from "./advance";
+export { notePicksDue, startAdventureAt, startLeg, updateAdventure } from "./advance";
 export {
   clampStageX,
   stageBounds,

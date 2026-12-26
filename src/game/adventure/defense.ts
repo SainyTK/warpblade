@@ -1,17 +1,26 @@
-import type { BigFoeCall } from "../../constants/defense";
-import { CRYSTAL, CRYSTAL_WARD, DEFENSE_SECONDS, STAGE_CHEST } from "../../constants/defense";
+import {
+  BIG_FOE_CALLS,
+  type BigFoeCall,
+  CRYSTAL,
+  CRYSTAL_WARD,
+  DEFENSE_SECONDS,
+  STAGE_CHEST,
+  SWARM,
+} from "../../constants/defense";
 import { stageSeed } from "../../services/stageSeed";
 import { STAGES } from "../../stages";
 import { runRates } from "../../store/meta";
 import type { StageDef, StageId } from "../../types/campaign";
 import type { CrystalWatch, DefenseSide } from "../../types/defense";
 import type { Enemy } from "../../types/enemy";
+import type { LegPlan } from "../../types/journey";
 import { lookShareAt, secondsLeft } from "../../utils/defenseClock";
 import { Rng } from "../../utils/rng";
 import { type StageMods, stageMods } from "../../utils/stageArc";
 import { inAnyView } from "../../utils/views";
 import { heroSlot } from "../coopHooks";
 import { buildField, type Field } from "./field";
+import { legCalls, legGoal } from "./legRules";
 
 export interface Crystal {
   x: number;
@@ -58,6 +67,9 @@ export interface Swarm {
 
 export interface Defense {
   id: number;
+  leg: LegPlan | null;
+  calls: readonly BigFoeCall[];
+  gatesBroken: number;
   random: Rng;
   stage: StageDef;
   hyper: boolean;
@@ -97,11 +109,12 @@ export function resetAdventure(): void {
   defense = null;
 }
 
-function freshCrystal(x: number): Crystal {
+function freshCrystal(x: number, share = 1): Crystal {
+  const hp = Math.round(CRYSTAL.hp * runRates().crystalHp);
   return {
     x,
-    hp: CRYSTAL.hp,
-    max: CRYSTAL.hp,
+    hp: hp * share,
+    max: hp,
     flash: 0,
     lastHitAt: Number.NEGATIVE_INFINITY,
     siegeAt: Number.NEGATIVE_INFINITY,
@@ -114,12 +127,15 @@ function freshCrystal(x: number): Crystal {
   };
 }
 
-export function beginAdventure(stageId: StageId, hyper: boolean): void {
+export function beginAdventure(stageId: StageId, hyper: boolean, leg: LegPlan | null = null): void {
   const random = new Rng(stageSeed());
   const stage = STAGES[stageId];
   const field = buildField(stage.areas[0]);
   defense = {
     id: ++lastRunId,
+    leg,
+    calls: leg ? legCalls(leg) : BIG_FOE_CALLS,
+    gatesBroken: 0,
     random,
     stage,
     hyper,
@@ -128,7 +144,7 @@ export function beginAdventure(stageId: StageId, hyper: boolean): void {
     elapsed: 0,
     end: null,
     endIn: 0,
-    crystal: freshCrystal(field.center),
+    crystal: freshCrystal(field.center, leg?.crystalShare),
     fronts: {
       index: -1,
       waves: 0,
@@ -158,7 +174,7 @@ export function beginAdventure(stageId: StageId, hyper: boolean): void {
     cameras: new Map(),
     pickIn: null,
     authored: new WeakSet(),
-    swarm: null,
+    swarm: leg && leg.from >= SWARM.at * DEFENSE_SECONDS ? "poured" : null,
   };
 }
 
@@ -175,7 +191,11 @@ export const heroCameraX = (): number => stageCameraX(heroSlot());
 export const stageViews = (): number[] => (defense?.cameras.size ? [...defense.cameras.values()] : [0]);
 export const inStageView = (x: number, margin: number): boolean => inAnyView(stageViews(), x, margin);
 export const stageSeconds = (): number => defense?.elapsed ?? 0;
-export const stageSecondsLeft = (): number => secondsLeft(defense?.elapsed ?? 0);
+export function stageSecondsLeft(): number {
+  const leg = defense?.leg;
+  if (!leg) return secondsLeft(defense?.elapsed ?? 0);
+  return leg.rate > 0 ? Math.max(0, leg.to - (defense?.elapsed ?? 0)) / leg.rate : 0;
+}
 export const stageWon = (): boolean => defense?.end === "held";
 export const crystalShattered = (): boolean => defense?.end === "shattered";
 
@@ -236,6 +256,7 @@ export function crystalWatch(now: number): CrystalWatch | null {
     charge: view.charge,
     ready: view.ready,
     gates: defense.gates.size,
+    goal: legGoal(defense),
   };
 }
 
@@ -260,7 +281,7 @@ export function eliteLeavesChest(enemy: Enemy): boolean {
   if (!defense) return true;
   if (defense.bigFoes.some((entry) => entry.foe === enemy)) return true;
   defense.elitesDefeated++;
-  return defense.elitesDefeated % STAGE_CHEST.eliteEvery === 0;
+  return defense.elitesDefeated % Math.max(1, Math.round(STAGE_CHEST.eliteEvery / runRates().chests)) === 0;
 }
 
 const MINUTE = 60;

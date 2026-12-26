@@ -22,8 +22,10 @@ export function gainList(
   bank: number,
   achievements: readonly Achievement[],
   found: readonly Discovery[],
+  daily?: { streak: number; pay: number },
 ): HTMLElement {
   const extra = [
+    ...(daily ? [gain(coinIcon(), `Daily Rift, ${daily.streak} in a row`, `+${daily.pay} gold`, "gold")] : []),
     ...found.map((d) => gain(discoveryIcon(d), discoveryName(d), discoveryLabel(d).list, "found")),
     ...achievements.map((a) => gain(medalIcon(true), a.name, `+${a.reward} gold`, "achievement")),
   ];

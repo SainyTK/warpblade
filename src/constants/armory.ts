@@ -1,9 +1,45 @@
-import type { ArmoryItem, ArmoryRates, ArmorySection } from "../types/armory";
+import type { AddedRate, ArmoryItem, ArmorySection, RunRates } from "../types/armory";
 
 export const PRICE_RISE_PER_PURCHASE = 0.05;
 export const PRICE_ROUND = 5;
 
-export const NO_ARMORY_RATES: ArmoryRates = { gold: 1, xp: 1, foeHp: 1, foeDamage: 1, heavy: 1, evade: 1 };
+export const NO_RUN_RATES: RunRates = {
+  gold: 1,
+  xp: 1,
+  foeHp: 1,
+  foeDamage: 1,
+  foePace: 1,
+  crowd: 1,
+  elites: 1,
+  hearts: 1,
+  bigHp: 1,
+  bigRage: 1,
+  attack: 1,
+  light: 1,
+  heavy: 1,
+  evade: 1,
+  taken: 1,
+  heroHp: 1,
+  speed: 1,
+  energyGain: 1,
+  burstGain: 1,
+  rankLoss: 1,
+  perfectWindow: 1,
+  broken: 1,
+  surge: 1,
+  crystalHp: 1,
+  revive: 1,
+  mastery: 1,
+  vowPay: 1,
+  chests: 1,
+  crit: 0,
+  startEnergy: 0,
+  executeHeal: 0,
+  cards: 0,
+  events: 0,
+};
+
+export const ADDED_RATES: readonly AddedRate[] = ["crit", "startEnergy", "executeHeal", "cards", "events"];
 
 export const ARMORY_SECTIONS: readonly ArmorySection[] = ["Stats", "Picks", "Gear", "Fortune"];
 

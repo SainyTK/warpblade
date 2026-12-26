@@ -27,23 +27,52 @@ export interface ToolItem extends ItemBase {
 
 export type GearId = "lodestone" | "warpShock";
 
+export type AddedRate = "crit" | "startEnergy" | "executeHeal" | "cards" | "events";
+
 export interface GearItem extends ItemBase {
   kind: "gear";
   id: GearId;
 }
 
-export interface ArmoryRates {
+export interface RunRates {
   gold: number;
   xp: number;
   foeHp: number;
   foeDamage: number;
+  foePace: number;
+  crowd: number;
+  elites: number;
+  hearts: number;
+  bigHp: number;
+  bigRage: number;
+  attack: number;
+  light: number;
   heavy: number;
   evade: number;
+  taken: number;
+  heroHp: number;
+  speed: number;
+  energyGain: number;
+  burstGain: number;
+  rankLoss: number;
+  perfectWindow: number;
+  broken: number;
+  surge: number;
+  crystalHp: number;
+  revive: number;
+  mastery: number;
+  vowPay: number;
+  chests: number;
+  crit: number;
+  startEnergy: number;
+  executeHeal: number;
+  cards: number;
+  events: number;
 }
 
 export interface RateItem extends ItemBase {
   kind: "rate" | "fortune";
-  perLevel: Partial<ArmoryRates>;
+  perLevel: Partial<RunRates>;
 }
 
 export type ArmoryItem = StatItem | ToolItem | GearItem | RateItem;

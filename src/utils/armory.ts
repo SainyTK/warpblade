@@ -1,5 +1,5 @@
-import { NO_ARMORY_RATES, PRICE_RISE_PER_PURCHASE, PRICE_ROUND } from "../constants/armory";
-import type { ArmoryItem, ArmoryRates } from "../types/armory";
+import { NO_RUN_RATES, PRICE_RISE_PER_PURCHASE, PRICE_ROUND } from "../constants/armory";
+import type { ArmoryItem, RunRates } from "../types/armory";
 import type { PickToolKey } from "../types/build";
 import type { Stats } from "../types/stats";
 
@@ -41,13 +41,12 @@ export function armoryTools(items: readonly ArmoryItem[], levels: Levels): Parti
   return bonus;
 }
 
-export function armoryRates(items: readonly ArmoryItem[], levels: Levels): ArmoryRates {
-  const rates = { ...NO_ARMORY_RATES };
+export function armoryRates(items: readonly ArmoryItem[], levels: Levels): RunRates {
+  const rates = { ...NO_RUN_RATES };
   for (const item of items) {
     const level = levels[item.id] ?? 0;
     if ((item.kind !== "fortune" && item.kind !== "rate") || !level) continue;
-    for (const key of Object.keys(item.perLevel) as (keyof ArmoryRates)[])
-      rates[key] += (item.perLevel[key] ?? 0) * level;
+    for (const key of Object.keys(item.perLevel) as (keyof RunRates)[]) rates[key] += (item.perLevel[key] ?? 0) * level;
   }
   return rates;
 }

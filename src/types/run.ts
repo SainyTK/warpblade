@@ -1,7 +1,9 @@
 import type { EraId } from "../constants/eras";
+import type { VowId } from "./bond";
 import type { SourceId } from "./build";
 import type { StageId } from "./campaign";
 import type { FormId } from "./heroSheet";
+import type { JourneyResult } from "./journey";
 import type { MasteryGain } from "./mastery";
 import type { StageRecordKey } from "./records";
 
@@ -58,4 +60,7 @@ export interface RunResult {
   stage: StageResult;
   report: RunReport;
   scene?: RunScene;
+  journey?: JourneyResult;
+  vows?: readonly VowId[];
+  daily?: { streak: number; pay: number };
 }

@@ -4,6 +4,7 @@ import { feat } from "../game/feat";
 import { game, hero } from "../game/state";
 import { shake } from "../game/world";
 import { sfx } from "../services/audio";
+import { runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
 import type { MoveRun } from "../types/moves";
 import { vfx } from "../vfx";
@@ -74,7 +75,7 @@ export function finishExecution(run: MoveRun): void {
       but: new Set([foe]),
     },
   );
-  heal(EXECUTE.heal);
+  heal(EXECUTE.heal + runRates().executeHeal);
   giveBurst(EXECUTE.burst);
   vfx({ kind: "book", book: "cross", x: cx, y: cy, ramp, size: big ? 120 : 84, life: 0.3, face: hero.face });
   vfx({ kind: "ring", x: cx, y: cy, ramp, radius: EXECUTE.shock * 1.3, life: 0.4, bend: 1 });

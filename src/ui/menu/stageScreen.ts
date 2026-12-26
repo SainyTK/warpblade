@@ -2,12 +2,15 @@ import "./stageScreen.css";
 import { STAGE_ORDER } from "../../constants/stageGraph";
 import { stageChoice } from "../../game/startRun";
 import { sfx } from "../../services/audio";
+import { isPlaytestSession } from "../../services/playtestStart";
 import { loadStageChoice, saveStageChoice } from "../../services/stageChoice";
 import { roomView } from "../../store/coop";
-import { stagesCleared } from "../../store/stageRecords";
+import { stageBest, stagesCleared } from "../../store/stageRecords";
 import { isStageOpen } from "../../store/unlocks";
+import type { StageId } from "../../types/campaign";
 import type { MenuView } from "../../types/menu";
 import { el } from "../dom";
+import { chosenVows } from "./chosenVows";
 import { startRoomRun } from "./coopActions";
 import { startStage } from "./menuActions";
 import { menuItem } from "./menuItem";
@@ -17,6 +20,7 @@ import { stageAccent } from "./stageAccent";
 import { stageModes } from "./stageModes";
 import { stagePage } from "./stagePage";
 import { stageTile } from "./stageTile";
+import { payText } from "./vowsScreen";
 
 const hostsRoom = (): boolean => {
   const room = roomView();
@@ -29,6 +33,8 @@ const firstShown = (): number => {
 };
 
 let preferHyper = stageChoice().hyper;
+
+const vowsOpen = (id: StageId): boolean => isPlaytestSession() || (stageBest(id)?.clears ?? 0) > 0;
 
 export function stageScreen(): MenuView {
   const pages = STAGE_ORDER.map(stagePage);
@@ -43,6 +49,12 @@ export function stageScreen(): MenuView {
   const modes = stageModes((next) => {
     preferHyper = next;
   });
+  const showVows = (id: StageId): void => {
+    const count = chosenVows().length;
+    vows.textContent = count ? `Vows ${count}, ${payText()}` : "Swear Vows";
+    vows.toggleAttribute("data-nav", vowsOpen(id));
+    vows.toggleAttribute("data-closed", !vowsOpen(id));
+  };
   const show = (i: number): void => {
     tiles[at].removeAttribute("aria-current");
     pages[at].root.removeAttribute("data-shown");
@@ -54,6 +66,7 @@ export function stageScreen(): MenuView {
     modes.show(id, preferHyper);
     modes.root.toggleAttribute("data-closed", !isStageOpen(id));
     modes.entry.toggleAttribute("data-nav", isStageOpen(id));
+    showVows(id);
   };
   const tiles = STAGE_ORDER.map((_, i) =>
     stageTile(STAGE_ORDER[i], () => {
@@ -70,10 +83,16 @@ export function stageScreen(): MenuView {
     }
     saveStageChoice(id);
     sfx.mapSelect();
-    const choice = { stage: id, hyper: modes.isHyper() };
+    const choice = { stage: id, hyper: modes.isHyper(), vows: vowsOpen(id) ? chosenVows() : [] };
     if (hostsRoom()) startRoomRun(choice);
     else void startStage(choice);
   };
+  const vows = menuItem("", () => {
+    saveStageChoice(STAGE_ORDER[at]);
+    showScreen("vows");
+  });
+  vows.classList.add("stage-vows");
+  vows.dataset.opens = "vows";
   onAdjust(panel, (step) => show((at + step + STAGE_ORDER.length) % STAGE_ORDER.length));
   panel.addEventListener("click", act);
   const roster = el("div", "hero-roster stage-roster");
@@ -81,7 +100,7 @@ export function stageScreen(): MenuView {
   roster.append(...tiles);
   const back = menuItem("Back", () => showScreen(hostsRoom() ? "coop" : "hero"));
   back.classList.add("menu-back");
-  content.append(roster, panel, modes.root, back);
+  content.append(roster, panel, modes.root, vows, back);
   show(firstShown());
   const keys = matchMedia("(any-pointer: fine)").matches
     ? "A D or arrows to look, J or Enter to begin"

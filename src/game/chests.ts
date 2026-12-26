@@ -1,3 +1,4 @@
+import { heal } from "../combat";
 import { CHEST_ROWS } from "../constants/chest";
 import { CHEST_PIXEL_COLORS, CHEST_PIXELS } from "../constants/chestPixels";
 import { CHEST_MOTION as M, REST } from "../constants/growth";
@@ -40,7 +41,7 @@ function grant(reward: ChestReward): void {
     learnTechnique(reward.id, reward.rank);
     return;
   }
-  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * REST.hp);
+  heal(REST.hp);
   hero.energy = Math.min(progress.stats.energy, hero.energy + progress.stats.energy * REST.energy);
 }
 

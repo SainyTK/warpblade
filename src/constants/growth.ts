@@ -20,13 +20,15 @@ export const PICK_SCHEDULE: Readonly<Record<number, PickKind>> = {
 };
 
 export const PICK_COUNT = 3;
+export const CARDS_SHOWN = { least: 2, most: 4 } as const;
 export const TECHNIQUE_RANKS = 2;
 export const CARD_WEIGHT = { fresh: 10, second: 16, ownClass: 13, keystone: 34 } as const;
 export const PICK_TOOLS = { rerolls: 2, skips: 2, banishes: 1 } as const;
 export const REST = { hp: 0.5, energy: 1 } as const;
 
 export const MASTERY = {
-  ranks: [120, 350, 750, 1400],
+  ranks: [120, 350, 750, 1400, 2200, 3200, 4400, 5800, 7500],
+  masterAt: 5,
   perStageShare: 60,
   clear: 60,
   perExecution: 0.5,

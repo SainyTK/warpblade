@@ -14,6 +14,7 @@ import { OPENING, SCRIPT } from "../../constants/bossScript";
 import { GROUND } from "../../constants/stage";
 import { BIG_FOE_POWER } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
+import { runRates } from "../../store/meta";
 import type { BossCard, BossMoment, BossProfile, FightKind } from "../../types/bossFight";
 import type { Enemy, EnemyState } from "../../types/enemy";
 import { showBanner } from "../banners";
@@ -263,7 +264,7 @@ function phaseNow(f: BossFight, boss: Enemy): number {
 
 function enrage(f: BossFight, boss: Enemy): void {
   const limit = ENRAGE_AFTER[f.kind];
-  if (f.enraged || limit === null || f.clock < limit) return;
+  if (f.enraged || limit === null || f.clock < limit * runRates().bigRage) return;
   f.enraged = true;
   boss.power *= BOSS_FRENZY.enragedPower;
   showBanner(`${boss.title ?? ""} is enraged`, 2, "threat");

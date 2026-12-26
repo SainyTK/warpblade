@@ -4,7 +4,7 @@ import { heroUnlockId, itemUnlockId, UNLOCKS } from "../constants/unlocks";
 import { CHARACTERS } from "../heroes/roster";
 import { loadLegacyMeta, loadMeta, loadMetaV2, saveMeta } from "../services/metaStorage";
 import type { GoalSource, TrackedStats } from "../types/achievement";
-import type { ArmoryItem, ArmoryRates, GearId, MetaSave } from "../types/armory";
+import type { ArmoryItem, GearId, MetaSave, RunRates } from "../types/armory";
 import type { PickToolKey } from "../types/build";
 import type { FormId } from "../types/heroSheet";
 import type { MasteryPoints } from "../types/mastery";
@@ -15,6 +15,7 @@ import { upgradeLegacyMeta, upgradeMetaV2 } from "../utils/legacyMeta";
 import { classesMastered } from "../utils/mastery";
 import { parseMeta } from "../utils/metaSave";
 import { masteryKeysOf, seenIdsOf } from "../utils/seen";
+import { bondRates, onBondsChange } from "./bonds";
 
 function olderSave(): Record<string, unknown> | null {
   return upgradeMetaV2(loadMetaV2() ?? upgradeLegacyMeta(loadLegacyMeta(), ARMORY_ITEMS, itemUnlockId));
@@ -34,8 +35,15 @@ if (older) {
 }
 const listeners = new Set<() => void>();
 let worn: Levels | null = null;
+let rates: RunRates | null = null;
+
+function forgetRates(): void {
+  rates = null;
+}
+onBondsChange(forgetRates);
 
 function changed(): void {
+  forgetRates();
   saveMeta(meta);
   for (const listener of listeners) listener();
 }
@@ -56,12 +64,16 @@ export const activeLevel = (id: string): number => activeLevels()[id] ?? 0;
 export const hasGear = (id: GearId): boolean => activeLevel(id) > 0;
 export const armoryBonus = (): Partial<Stats> => armoryStats(ARMORY_ITEMS, activeLevels());
 export const armoryToolBonus = (): Partial<Record<PickToolKey, number>> => armoryTools(ARMORY_ITEMS, activeLevels());
-export const runRates = (): ArmoryRates => armoryRates(ARMORY_ITEMS, activeLevels());
+export function runRates(): RunRates {
+  rates ??= bondRates(armoryRates(ARMORY_ITEMS, activeLevels()));
+  return rates;
+}
 export const loadout = (): Levels => ownActiveLevels();
 
 const ROOM_WIDE_ITEMS: readonly string[] = ["curse"];
 
 export function wearLevels(levels: Levels | null): void {
+  forgetRates();
   if (!levels) {
     worn = null;
     return;

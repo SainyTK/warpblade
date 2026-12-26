@@ -4,6 +4,8 @@ import { CRYSTAL } from "../../constants/defense";
 import { PAL } from "../../constants/palette";
 import { GROUND } from "../../constants/stage";
 import { sfx } from "../../services/audio";
+import { hasTrait } from "../../store/bonds";
+import { runRates } from "../../store/meta";
 import { showBanner } from "../banners";
 import { createFloorRing } from "../effects/floorRing";
 import { createSurgeWave } from "../effects/surgeWave";
@@ -16,8 +18,8 @@ import { type Defense, defense, surgeReady } from "./defense";
 const CENTER_Y = GROUND - CRYSTAL.floatY - CRYSTAL.height / 2;
 
 export function chargeCrystal(run: Defense, share: number): void {
-  if (run.end || surgeReady(run)) return;
-  run.crystal.charge = Math.min(1, run.crystal.charge + share);
+  if (run.end || surgeReady(run) || hasTrait("silentCrystal")) return;
+  run.crystal.charge = Math.min(1, run.crystal.charge + share * runRates().surge);
   if (!surgeReady(run)) return;
   showBanner("Crystal Surge ready", SURGE.bannerSeconds, "build");
   lights.add(run.crystal.x, CENTER_Y, 90, PAL.crystal[4], 0.9, 0.7);

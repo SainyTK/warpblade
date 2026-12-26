@@ -7,8 +7,7 @@ import type { StageBest } from "../../types/records";
 import { minutesSeconds } from "../../utils/runReport";
 import { stageLockText } from "../../utils/stageLock";
 import { el } from "../dom";
-import { fitPixelImage } from "./fitPixelImage";
-import { foePortrait } from "./foePortrait";
+import { showFoePortrait } from "./foePortrait";
 import { lockIcon } from "./lockIcon";
 import { shakeNode } from "./shakeNode";
 import { showStagePicture } from "./stagePicture";
@@ -41,9 +40,8 @@ function stageArt(id: StageId): HTMLElement {
   picture.alt = "";
   showStagePicture(picture, id);
   const foe = el("img", "stage-boss");
-  foe.src = foePortrait(boss);
   foe.alt = ENEMIES[boss].name;
-  fitPixelImage(foe, BOSS.width, BOSS.height, BOSS.most);
+  showFoePortrait(foe, boss, BOSS);
   art.append(picture, foe);
   return art;
 }

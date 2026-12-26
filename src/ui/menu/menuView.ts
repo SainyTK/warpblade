@@ -2,17 +2,22 @@ import type { MenuContext, MenuScreen, MenuView } from "../../types/menu";
 import { byId } from "../dom";
 import { achievementsScreen } from "./achievementsScreen";
 import { armoryScreen } from "./armoryScreen";
+import { bestiaryScreen } from "./bestiaryScreen";
 import { codexScreen } from "./codexScreen";
 import { controlsScreen } from "./controlsScreen";
 import { coopScreen } from "./coopScreen";
 import { endingScreen } from "./endingScreen";
 import { heroScreen } from "./heroScreen";
+import { journeyScreen } from "./journeyScreen";
+import { journeysScreen } from "./journeysScreen";
 import { mainScreen } from "./mainScreen";
 import { focusEntry } from "./menuNav";
 import { menuContext, menuScreen } from "./menuState";
 import { optionsScreen } from "./optionsScreen";
+import { practiceScreen } from "./practiceScreen";
 import { resultScreen } from "./resultScreen";
 import { stageScreen } from "./stageScreen";
+import { vowsScreen } from "./vowsScreen";
 
 const root = byId("menu");
 const title = byId("menuTitle");
@@ -31,6 +36,11 @@ const SCREENS: Record<MenuScreen, (context: MenuContext) => MenuView> = {
   coop: coopScreen,
   achievements: achievementsScreen,
   codex: codexScreen,
+  bestiary: bestiaryScreen,
+  practice: practiceScreen,
+  journeys: journeysScreen,
+  journey: journeyScreen,
+  vows: vowsScreen,
 };
 
 let shown: { context: MenuContext | null; screen: MenuScreen; state?: string } = { context: null, screen: "main" };

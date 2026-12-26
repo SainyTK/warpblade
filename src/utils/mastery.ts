@@ -13,7 +13,7 @@ export function rankSpan(points: number): { from: number; to: number | null } {
 }
 
 export const classesMastered = (points: MasteryPoints): number =>
-  Object.values(points).filter((p) => rankOfPoints(p) >= MASTERY_TOP).length;
+  Object.values(points).filter((p) => rankOfPoints(p) >= MASTERY.masterAt).length;
 
 export interface MasteryRun {
   share: number;

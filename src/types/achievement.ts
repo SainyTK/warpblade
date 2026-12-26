@@ -23,9 +23,24 @@ export type CountStat =
   | "falls"
   | "bigBreaks"
   /** times the Cinder Smith went spent after a Furnace Breath that burned no one */
-  | "smithSpent";
+  | "smithSpent"
+  | "expeditions"
+  | "pacts"
+  | "vowClears"
+  | "events"
+  | "dailies"
+  | "devices";
 /** the best a player has ever done; the `run` ones are the most in one run */
-export type BestStat = "wave" | "level" | "rank" | "runPerfects" | "runExecutions";
+export type BestStat =
+  | "wave"
+  | "level"
+  | "rank"
+  | "runPerfects"
+  | "runExecutions"
+  | "legs"
+  | "lords"
+  | "vows"
+  | "streak";
 
 export type HeroStat = "kills" | "level" | "minis" | "bosses" | "clears";
 
@@ -114,6 +129,14 @@ export type Feat =
   | { kind: "smithSpent" }
   | { kind: "banked"; coins: number }
   | { kind: "chestOpened" }
+  | { kind: "legCleared"; legs: number }
+  | { kind: "expeditionDone" }
+  | { kind: "lordsFelled"; lords: number }
+  | { kind: "pactTaken" }
+  | { kind: "vowsKept"; vows: number }
+  | { kind: "eventWon" }
+  | { kind: "dailyDone"; streak: number }
+  | { kind: "deviceStruck" }
   /** a hero's own stat grows by `add`: a lifetime count */
   | { kind: "heroCount"; stat: string; add: number }
   /** a hero's own stat reached `value`: the best ever is kept */

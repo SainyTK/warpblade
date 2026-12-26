@@ -1,0 +1,342 @@
+.menu[data-screen="journeys"] .menu-panel,
+.menu[data-screen="journey"] .menu-panel,
+.menu[data-screen="practice"] .menu-panel {
+  width: min(1000px, 100%);
+}
+body[data-entering] .menu-panel {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.journeys {
+  width: 100%;
+  gap: 16px;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.way {
+  --accent: var(--crystal);
+  position: relative;
+  display: grid;
+  grid-template-rows: 168px 1fr;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: var(--mist);
+  text-align: left;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, var(--night)) 0, var(--panel) 220px);
+  border: 2px solid var(--line);
+  box-shadow: 0 0 0 2px var(--night);
+  cursor: pointer;
+  outline: none;
+}
+.way[data-way="lords"] {
+  --accent: var(--hp);
+}
+.way[data-way="daily"] {
+  --accent: var(--gold);
+}
+.way:hover {
+  border-color: var(--mist);
+}
+.way:focus {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 4px var(--accent);
+}
+.way-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--night);
+  border-bottom: 2px solid var(--line);
+}
+.way-art .bond-icon {
+  width: 128px;
+  height: 128px;
+  border: 2px solid var(--accent);
+}
+.bond-icon {
+  image-rendering: pixelated;
+}
+.way-picture {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: 320px;
+  height: 180px;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.way-face {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  width: 96px;
+  height: 96px;
+  margin: 0 10px 10px 0;
+  border: 2px solid var(--accent);
+  background: var(--night);
+  image-rendering: pixelated;
+}
+.way-body {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+.way-name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.way-text,
+.way-gift,
+.way-cost {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.way-gift {
+  color: var(--heal);
+}
+.way-cost {
+  color: var(--rust);
+}
+.way-note,
+.way-pay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.way-pay {
+  color: var(--gold);
+}
+.way[data-locked] .way-art {
+  filter: grayscale(1) brightness(0.4);
+}
+.way[data-locked] .way-note {
+  color: var(--mist);
+}
+.way-kind {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--accent);
+}
+.way-class .way-art {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent) 50%, var(--night)),
+    color-mix(in srgb, var(--accent) 10%, var(--night)) 70%
+  );
+}
+.way-class .pick-figure {
+  position: static;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 100%;
+}
+.way-class .pick-figure img {
+  position: static;
+  max-height: 156px;
+  image-rendering: pixelated;
+}
+.way-class .pick-figure img + img {
+  display: none;
+}
+.way-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  font-size: 15px;
+  color: var(--mist);
+}
+.way-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.way-meter small {
+  font-size: 15px;
+}
+.way-bar {
+  display: block;
+  width: 130px;
+  height: 12px;
+  border: 2px solid var(--key);
+  background: var(--night);
+}
+.way-bar i {
+  display: block;
+  height: 100%;
+  background: var(--hp);
+}
+.way-meter[data-kind="crystal"] .way-bar i {
+  background: var(--crystal);
+}
+.way-pacts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.way-pacts .bond-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--key);
+}
+.vow-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.menu[data-screen="vows"] .menu-panel {
+  width: min(900px, 100%);
+}
+.vow-row {
+  padding-left: 12px;
+}
+.vow-row::before {
+  content: none;
+}
+.vow-row .row-icon img {
+  width: 40px;
+  height: 40px;
+}
+.vow-row:focus {
+  box-shadow: inset 0 0 0 2px var(--crystal);
+}
+.vow-row[data-on="true"] {
+  --accent: var(--rust);
+  background: color-mix(in srgb, var(--rust) 20%, transparent);
+}
+.vow-row[data-on="true"] .row-name {
+  color: var(--rust);
+}
+.vow-pay {
+  font-size: 15px;
+  color: var(--gold);
+}
+.vow-total {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  color: var(--gold);
+}
+.stage-vows {
+  min-height: 34px;
+  padding: 4px 16px;
+  font-size: 16px;
+}
+.stage-vows[data-closed] {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .way {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .way-art {
+    border-right: 2px solid var(--line);
+    border-bottom: 0;
+  }
+  .way-art .bond-icon {
+    width: 84px;
+    height: 84px;
+  }
+  .way-face {
+    width: 64px;
+    height: 64px;
+    margin: 0 6px 6px 0;
+  }
+  .way-body {
+    gap: 5px;
+    padding: 10px 12px;
+  }
+  .way-name {
+    font-size: 20px;
+  }
+  .way-text,
+  .way-gift,
+  .way-cost,
+  .way-note,
+  .way-pay {
+    font-size: 14px;
+  }
+  .way-class .pick-figure img {
+    max-height: 104px;
+  }
+  .vow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 520px) {
+  .journeys {
+    gap: 8px;
+  }
+  .ways {
+    gap: 8px;
+  }
+  .way {
+    grid-template-rows: 78px 1fr;
+  }
+  .way-art .bond-icon {
+    width: 68px;
+    height: 68px;
+  }
+  .way-face {
+    width: 60px;
+    height: 60px;
+    margin: 0 6px 6px 0;
+  }
+  .way-body {
+    gap: 4px;
+    padding: 8px 10px;
+  }
+  .way-name {
+    font-size: 18px;
+  }
+  .way-text,
+  .way-gift,
+  .way-cost,
+  .way-note,
+  .way-pay {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .way-class .pick-figure img {
+    max-height: 74px;
+  }
+  .stage-vows {
+    min-height: 26px;
+    font-size: 14px;
+  }
+}

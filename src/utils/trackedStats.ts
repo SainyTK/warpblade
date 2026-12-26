@@ -21,8 +21,24 @@ const COUNT_STATS: readonly CountStat[] = [
   "falls",
   "bigBreaks",
   "smithSpent",
+  "expeditions",
+  "pacts",
+  "vowClears",
+  "events",
+  "dailies",
+  "devices",
 ];
-const BEST_STATS: readonly BestStat[] = ["wave", "level", "rank", "runPerfects", "runExecutions"];
+const BEST_STATS: readonly BestStat[] = [
+  "wave",
+  "level",
+  "rank",
+  "runPerfects",
+  "runExecutions",
+  "legs",
+  "lords",
+  "vows",
+  "streak",
+];
 
 function counts<K extends string>(keys: readonly K[], raw: unknown): Record<K, number> {
   const saved = isRecord(raw) ? raw : {};
@@ -156,6 +172,32 @@ export function applyFeat(s: TrackedStats, feat: Feat): TrackedStats {
       break;
     case "chestOpened":
       c.chests++;
+      break;
+    case "legCleared":
+      best.legs = raise(best.legs, feat.legs);
+      break;
+    case "expeditionDone":
+      c.expeditions++;
+      break;
+    case "lordsFelled":
+      best.lords = raise(best.lords, feat.lords);
+      break;
+    case "pactTaken":
+      c.pacts++;
+      break;
+    case "vowsKept":
+      c.vowClears++;
+      best.vows = raise(best.vows, feat.vows);
+      break;
+    case "eventWon":
+      c.events++;
+      break;
+    case "dailyDone":
+      c.dailies++;
+      best.streak = raise(best.streak, feat.streak);
+      break;
+    case "deviceStruck":
+      c.devices++;
       break;
     case "heroCount":
       add(feat.stat, Math.max(0, feat.add));

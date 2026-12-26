@@ -1,3 +1,4 @@
+import { noteBondKill } from "../combat";
 import { BIG_KILL } from "../constants/hitFeel";
 import { KILL_BURST } from "../constants/kill";
 import { PAL } from "../constants/palette";
@@ -69,6 +70,7 @@ export function killEnemy(e: Enemy, source?: SourceId, blow: KillBlow = LIMP_BLO
   recordStageKill(e);
   feat({ kind: "kill", rank: e.rank, foe: e.type, hero: character.id, source });
   if (source) noteKill();
+  noteBondKill();
   const glow = big ? 0.9 : KILL_BURST.minionGlow;
   const shine = lightShare(glow);
   if (shine > 0)

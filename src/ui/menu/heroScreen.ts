@@ -7,7 +7,7 @@ import { startForm } from "../../store/mastery";
 import { bank } from "../../store/meta";
 import { buyUnlock, heroUnlocked, unlockState } from "../../store/unlocks";
 import type { CharacterDef } from "../../types/character";
-import type { MenuView } from "../../types/menu";
+import type { HeroIntent, MenuView } from "../../types/menu";
 import { formOf } from "../../utils/forms";
 import { coinAmount } from "../coinIcon";
 import { el } from "../dom";
@@ -15,8 +15,15 @@ import { backItem } from "./backItem";
 import { classTree } from "./classTree";
 import { type HeroPage, heroPage } from "./heroPage";
 import { heroTile } from "./heroTile";
+import { beginExpedition, beginLords } from "./journeyActions";
 import { focusEntry, onAdjust } from "./menuNav";
-import { showScreen } from "./menuState";
+import { heroIntent, showScreen } from "./menuState";
+
+const AFTER_HERO: Readonly<Record<HeroIntent, () => void>> = {
+  stage: () => showScreen("stage"),
+  expedition: beginExpedition,
+  lords: beginLords,
+};
 
 function choose(c: CharacterDef): void {
   setCharacter(c);
@@ -26,7 +33,7 @@ function choose(c: CharacterDef): void {
 function act(panel: HTMLElement, c: CharacterDef, page: HeroPage): void {
   if (!page.lock) {
     choose(c);
-    showScreen("stage");
+    AFTER_HERO[heroIntent()]();
     return;
   }
   const def = page.lock.def;

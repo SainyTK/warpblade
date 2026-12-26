@@ -1,4 +1,5 @@
 import { RANKS } from "../../constants/duel";
+import type { JourneyResult } from "../../types/journey";
 import type { StageBest, StageRecordKey } from "../../types/records";
 import type { RunReport, StageResult } from "../../types/run";
 import { minutesSeconds, shortNumber } from "../../utils/runReport";
@@ -38,9 +39,10 @@ function stageFacts(report: RunReport, stage: StageResult, best: StageBest | nul
   ];
 }
 
-export function runFacts(report: RunReport, stage: StageResult, best: StageBest | null): HTMLElement {
+const JOURNEY_STEP = { expedition: "Legs", lords: "Lords felled" } as const;
+
+function factList(facts: readonly Fact[]): HTMLElement {
   const box = el("dl", "run-facts");
-  const facts = stageFacts(report, stage, best);
   box.append(
     ...facts.map(({ label, value, best: held, record }) => {
       const fact = el("div", "");
@@ -52,3 +54,21 @@ export function runFacts(report: RunReport, stage: StageResult, best: StageBest 
   );
   return box;
 }
+
+export const runFacts = (report: RunReport, stage: StageResult, best: StageBest | null): HTMLElement =>
+  factList(stageFacts(report, stage, best));
+
+export const journeyFacts = (report: RunReport, stage: StageResult, journey: JourneyResult): HTMLElement =>
+  factList([
+    {
+      label: JOURNEY_STEP[journey.mode],
+      value: String(journey.legs),
+      best: `Best ${journey.best}`,
+      record: journey.record,
+    },
+    { label: "Pacts", value: String(journey.pacts.length) },
+    { label: "Level", value: String(report.level) },
+    { label: "Foes defeated", value: String(report.kills) },
+    { label: "Best rank", value: RANKS[report.bestRank] },
+    { label: "Damage", value: shortNumber(stage.damage) },
+  ]);

@@ -1,3 +1,4 @@
+export { catchFall, noteBondKill, resetBondShield, softened } from "./bonds";
 export { ascend, takeForm } from "./classUp";
 export { book, bookAt, doAt, dustAt, ghost, ghostAt, shakeAt, slam, slash, slashAt, soundAt } from "./cues";
 export { breakFoe, freshDuel, isBroken, steeled, steelFoe, tickDuel, tickTell, winding } from "./duel";
@@ -6,7 +7,7 @@ export { executable, finishExecution, victimOf } from "./execute";
 export { ascended, form, formRamp, kit, resetForm, tech } from "./form";
 export { heroGauge, tellGauge } from "./gauge";
 export { type BlowOutcome, meetBlow, sufferBlow } from "./meet";
-export { burstReady, deny, giveBurst, giveEnergy, heal, spendBurst } from "./meters";
+export { burstReady, deny, giveBurst, giveEnergy, heal, mendHero, spendBurst } from "./meters";
 export { duelMoments, tellMoments } from "./moments";
 export { addObject, clearObjects, type HeroObject, heroObjects, objectsTagged } from "./objects";
 export { own } from "./own";

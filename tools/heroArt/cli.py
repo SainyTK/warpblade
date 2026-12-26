@@ -14,6 +14,7 @@ from scaffold import new_sheet
 from scene import draw_scene, pack_scene
 from scene.data import load_scene
 from services import accept, accept_at, drafts
+from shared import draw_shared, pack_shared, shared_names
 
 
 def run_icons(args: argparse.Namespace) -> None:
@@ -52,6 +53,15 @@ def run_scene(args: argparse.Namespace) -> None:
         print("\n".join(str(accept_at(load_scene(args.stage).folder, name, args.draft)) for name in args.sheets))
     if args.action == "pack":
         pack_scene(args.stage)
+
+
+def run_shared(args: argparse.Namespace) -> None:
+    if args.action == "draw":
+        draw_shared(args.sheets)
+    if args.action == "accept":
+        print("\n".join(str(accept_at("shared", name, args.draft)) for name in args.sheets or shared_names()))
+    if args.action == "pack":
+        pack_shared()
 
 
 def main() -> None:
@@ -115,7 +125,14 @@ def main() -> None:
     scene_cmd.add_argument("--times", type=int, default=1)
     scene_cmd.add_argument("--draft", type=Path)
 
+    shared_cmd = commands.add_parser("shared", help="draw, accept or pack the icons no hero owns")
+    shared_cmd.add_argument("action", choices=["draw", "accept", "pack"])
+    shared_cmd.add_argument("sheets", nargs="*", help="sheet names from shared.json, all by default")
+    shared_cmd.add_argument("--draft", type=Path)
+
     args = parser.parse_args()
+    if args.command == "shared":
+        run_shared(args)
     if args.command == "foe":
         run_foe(args)
     if args.command == "scene":

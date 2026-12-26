@@ -1,15 +1,18 @@
 import { SOURCE_OF_BLOW } from "../constants/damageSources";
 import { BREAKS, BROKEN, BURST, HERO_DAMAGE, RANK, STEEL } from "../constants/duel";
+import { PACT_POWER } from "../constants/pacts";
 import { dealDamage, isBehind } from "../game/damage";
 import { strikeDevices } from "../game/devices";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { countHit } from "../game/hitCount";
 import { game, hero, progress, rng } from "../game/state";
 import { boxHit } from "../game/world";
+import { hasTrait } from "../store/bonds";
 import { runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
 import type { BlowKind, HitSpec, Landed, MoveRun } from "../types/moves";
 import type { Box } from "../types/world";
+import { bondPower, reaps } from "./bonds";
 import { breakFoe, isBroken, pressFoe, relieveFoe, steeled, winding } from "./duel";
 import { feelBlow, feelContact, feelCrush } from "./feel";
 import { form, kit } from "./form";
@@ -29,6 +32,9 @@ export interface Blow {
   power: number;
   fromX: number;
 }
+
+const bondBreaks = (kind: BlowKind): number =>
+  kind === "heavy" && hasTrait("heavierBreaks") ? PACT_POWER.extraBreak : 0;
 
 const blowKind = (spec: HitSpec, run: MoveRun | null): BlowKind =>
   spec.kind ?? run?.def.kind ?? run?.def.button ?? "core";
@@ -52,7 +58,9 @@ function crushes(e: Enemy, kind: BlowKind): boolean {
 }
 
 function damageOf(e: Enemy, blow: Blow, crit: boolean, behind: boolean): number {
+  const rates = runRates();
   let damage = progress.stats.ad * form().stats.attack * blow.spec.power * blow.fresh * blow.power * rankDamage();
+  damage *= rates.attack * bondPower(e, crit);
   damage *= kit().against?.(e) ?? 1;
   if (steeled(e) && blow.kind === "light") {
     damage *= e.rank === "minion" ? STEEL.quickTaken : STEEL.bigQuickTaken;
@@ -61,7 +69,10 @@ function damageOf(e: Enemy, blow: Blow, crit: boolean, behind: boolean): number 
     damage *= BROKEN.taken;
   }
   if (blow.kind === "heavy") {
-    damage *= runRates().heavy;
+    damage *= rates.heavy;
+  }
+  if (blow.kind === "light") {
+    damage *= rates.light;
   }
   if (e.air) {
     damage *= HERO_DAMAGE.air;
@@ -89,7 +100,7 @@ export function landBlow(e: Enemy, blow: Blow, first: boolean): Landed {
   const behind = isBehind(e, blow.fromX);
   const crit = rng.chance(progress.stats.crit);
   const weight = crushed ? "crush" : (spec.weight ?? (quick ? "light" : "heavy"));
-  const damage = damageOf(e, blow, crit, behind);
+  const damage = reaps(e) ? e.hp : damageOf(e, blow, crit, behind);
   const before = e.hp;
   const result = dealDamage(e, damage, {
     source: SOURCE_OF_BLOW[kind],
@@ -112,7 +123,7 @@ export function landBlow(e: Enemy, blow: Blow, first: boolean): Landed {
       pressFoe(e);
     } else {
       relieveFoe(e);
-      broke = breakFoe(e, (spec.breaks ?? BREAKS[kind]) + (crushed ? BREAKS.crush : 0));
+      broke = breakFoe(e, (spec.breaks ?? BREAKS[kind]) + (crushed ? BREAKS.crush : 0) + bondBreaks(kind));
     }
   }
   if (crushed) {

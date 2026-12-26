@@ -1,0 +1,278 @@
+{
+ "pacts": [
+  [
+   "bloodink",
+   "a drop of glowing red ink falling from a quill onto a sword blade",
+   "crimson"
+  ],
+  [
+   "ironbreath",
+   "an iron chest plate breathing out a cloud of steam",
+   "slate grey"
+  ],
+  [
+   "heavyhand",
+   "a huge armoured gauntlet closed into a fist",
+   "amber brown"
+  ],
+  [
+   "quicktongue",
+   "three thin blades darting out of a snake mouth",
+   "forest green"
+  ],
+  [
+   "longnight",
+   "a crescent moon caught in an hourglass",
+   "midnight blue"
+  ],
+  [
+   "hungryblade",
+   "a sword with a fanged mouth biting a red heart",
+   "crimson"
+  ],
+  [
+   "crackedcrystal",
+   "a pale blue crystal split by a glowing crack",
+   "deep blue"
+  ],
+  [
+   "openhand",
+   "an open palm with blue sparks streaming into it",
+   "deep blue"
+  ],
+  [
+   "burningwick",
+   "a candle burning at both ends with fierce orange flame",
+   "amber brown"
+  ],
+  [
+   "featheroath",
+   "a white winged boot leaving feathers",
+   "deep blue"
+  ],
+  [
+   "giantsbargain",
+   "a stone giant hand shaking a small human hand",
+   "slate grey"
+  ],
+  [
+   "gamblerseye",
+   "a golden eye with a die as its pupil",
+   "violet"
+  ],
+  [
+   "laststand",
+   "a broken sword still held upright, burning red",
+   "crimson"
+  ],
+  [
+   "goldfever",
+   "a skull made of gold coins, grinning",
+   "amber brown"
+  ],
+  [
+   "thunderstep",
+   "a glowing footprint struck by a yellow lightning bolt",
+   "violet"
+  ],
+  [
+   "embertrail",
+   "a greatsword dragging a trail of embers on the ground",
+   "crimson"
+  ],
+  [
+   "frostanswer",
+   "a snowflake shaped like a shield, bursting outward",
+   "deep blue"
+  ],
+  [
+   "secondwind",
+   "a spirit rising out of a fallen knight helmet",
+   "forest green"
+  ],
+  [
+   "scholar",
+   "an open spell book with four glowing cards rising from it",
+   "violet"
+  ],
+  [
+   "butcher",
+   "a heavy cleaver with tally marks cut into the blade",
+   "crimson"
+  ],
+  [
+   "stoneskin",
+   "a human arm turning into cracked stone",
+   "slate grey"
+  ],
+  [
+   "duelistsmark",
+   "two crossed rapiers over a red target mark",
+   "crimson"
+  ],
+  [
+   "reaper",
+   "a black scythe with a pale green edge",
+   "forest green"
+  ],
+  [
+   "mirrorshard",
+   "a triangular mirror shard throwing back a beam of light",
+   "deep blue"
+  ]
+ ],
+ "vows": [
+  [
+   "heavyblows",
+   "a spiked iron mace smashing down",
+   "crimson"
+  ],
+  [
+   "thickhides",
+   "a layered beast hide shield with thick scales",
+   "amber brown"
+  ],
+  [
+   "quickfeet",
+   "three clawed running feet with speed streaks",
+   "forest green"
+  ],
+  [
+   "fullfield",
+   "a crowd of small glowing monster eyes in the dark",
+   "violet"
+  ],
+  [
+   "gildedhost",
+   "a golden horned demon helmet",
+   "amber brown"
+  ],
+  [
+   "thincrystal",
+   "a very thin fragile blue crystal needle",
+   "deep blue"
+  ],
+  [
+   "nohearts",
+   "a grey stone heart crossed out by a chain",
+   "slate grey"
+  ],
+  [
+   "glassoath",
+   "a human figure made of cracked glass",
+   "deep blue"
+  ],
+  [
+   "silentcrystal",
+   "a blue crystal wrapped in black cloth and rope",
+   "midnight blue"
+  ],
+  [
+   "fewwords",
+   "two blank cards sealed with red wax",
+   "crimson"
+  ],
+  [
+   "longfall",
+   "a knight falling into a deep dark pit",
+   "midnight blue"
+  ],
+  [
+   "angrylords",
+   "a crowned roaring monster face with burning eyes",
+   "crimson"
+  ],
+  [
+   "kindled",
+   "a small blue flame cupped in two hands",
+   "deep blue"
+  ],
+  [
+   "emberheart",
+   "a glowing ember in the shape of a heart",
+   "crimson"
+  ],
+  [
+   "steadyhands",
+   "a pair of hands holding a perfectly level sword",
+   "slate grey"
+  ],
+  [
+   "paddedmail",
+   "a quilted padded vest with chain mail",
+   "amber brown"
+  ],
+  [
+   "rankkeeper",
+   "a silver medal with a ribbon, shining",
+   "violet"
+  ],
+  [
+   "keenfinish",
+   "a dagger tip with a single bright drop of green light",
+   "forest green"
+  ],
+  [
+   "longbreak",
+   "a shattered shield, its pieces hanging still in the air",
+   "slate grey"
+  ],
+  [
+   "widehand",
+   "a fan of four glowing cards held in a hand",
+   "violet"
+  ],
+  [
+   "crystallens",
+   "a round brass lens focusing blue light onto a crystal",
+   "deep blue"
+  ],
+  [
+   "crystalbell",
+   "a silver bell with a blue crystal clapper",
+   "deep blue"
+  ],
+  [
+   "quickrise",
+   "a phoenix feather standing upright, glowing",
+   "crimson"
+  ],
+  [
+   "treasurenose",
+   "a small dog sniffing at an open treasure chest",
+   "amber brown"
+  ]
+ ],
+ "more": [
+  [
+   "patron",
+   "an old noble hand giving a sealed scroll",
+   "violet"
+  ],
+  [
+   "starchart",
+   "an unrolled star map with a bright falling star",
+   "midnight blue"
+  ],
+  [
+   "vowkeeper",
+   "a chained book with a glowing golden lock",
+   "amber brown"
+  ],
+  [
+   "expedition",
+   "a winding road between six glowing doors under a rift in the sky",
+   "violet"
+  ],
+  [
+   "lords",
+   "a dark throne hall with a line of huge monster shadows",
+   "crimson"
+  ],
+  [
+   "daily",
+   "a sun and a moon joined into one shining dial",
+   "deep blue"
+  ]
+ ]
+}

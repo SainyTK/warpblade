@@ -3,7 +3,9 @@ import { FACE_PIXELS } from "../../constants/portrait";
 import { GAME_VERSION, SITE_PAGES } from "../../constants/sitePages";
 import { STAGE_ORDER } from "../../constants/stageGraph";
 import { stageStatus } from "../../game/adventure";
+import { inJourney } from "../../game/journey";
 import { character, progress } from "../../game/state";
+import { isTraining } from "../../game/training";
 import { inRoom, roomView } from "../../store/coop";
 import { startForm } from "../../store/mastery";
 import { stagesCleared } from "../../store/stageRecords";
@@ -13,9 +15,9 @@ import { el } from "../dom";
 import { showPortrait } from "../portrait";
 import { heldList } from "../run/heldList";
 import { leaveRoom } from "./coopActions";
-import { leaveMenu, quitRun, restartRun } from "./menuActions";
+import { leaveMenu, quitRun, restartRun, startPracticeAgain } from "./menuActions";
 import { menuItem } from "./menuItem";
-import { showScreen } from "./menuState";
+import { chooseHeroFor, showScreen } from "./menuState";
 
 function screenItem(label: string, screen: MenuScreen): HTMLButtonElement {
   const item = menuItem(label, () => showScreen(screen));
@@ -49,7 +51,8 @@ function titleFooter(): HTMLElement {
 }
 
 function startItem(): HTMLButtonElement {
-  const item = screenItem("", "hero");
+  const item = menuItem("", () => chooseHeroFor("stage"));
+  item.dataset.opens = "hero";
   item.classList.add("title-start");
   const formDef = formOf(character, startForm(character.id));
   item.style.setProperty("--accent", formDef.look.accent);
@@ -66,11 +69,18 @@ function titleScreen(): MenuView {
   const list = el("nav", "menu-list title-list");
   list.setAttribute("aria-label", "Start menu");
   if (inRoom()) list.append(screenItem(`Room ${roomView().code}`, "coop"));
-  else list.append(startItem(), screenItem("Co-op", "coop"));
+  else
+    list.append(
+      startItem(),
+      screenItem("Journeys", "journeys"),
+      screenItem("Practice", "practice"),
+      screenItem("Co-op", "coop"),
+    );
   list.append(
     screenItem("Armory", "armory"),
     screenItem("Achievements", "achievements"),
     screenItem("Codex", "codex"),
+    screenItem("Bestiary", "bestiary"),
     screenItem("Controls", "controls"),
     screenItem("Options", "options"),
   );
@@ -97,12 +107,14 @@ function pauseScreen(): MenuView {
       content,
     };
   }
+  const practising = isTraining();
+  const again = practising ? startPracticeAgain : restartRun;
   list.append(
     menuItem("Resume", leaveMenu),
-    menuItem("Restart run", restartRun, "Restart? Press again"),
+    ...(inJourney() ? [] : [menuItem("Restart run", again, "Restart? Press again")]),
     screenItem("Controls", "controls"),
     screenItem("Options", "options"),
-    menuItem("Quit run", quitRun, "Quit? Press again"),
+    menuItem(inJourney() ? "Give up" : "Quit run", quitRun, "Sure? Press again"),
   );
   content.append(list, heldList());
   return {

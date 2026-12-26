@@ -1,4 +1,5 @@
 import type { EraId } from "../constants/eras";
+import type { VowId } from "./bond";
 import type { Color } from "./color";
 import type { EnemyType } from "./enemy";
 import type { Platform, Point } from "./world";
@@ -124,4 +125,6 @@ export interface StageDef {
 export interface StageChoice {
   stage: StageId;
   hyper: boolean;
+  vows?: readonly VowId[];
+  daily?: string;
 }

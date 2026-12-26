@@ -7,6 +7,7 @@ import {
 } from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
 import { sfx } from "../../services/audio";
+import { runRates } from "../../store/meta";
 import type { BossCard } from "../../types/bossFight";
 import type { EnemyType } from "../../types/enemy";
 import { levelAtSecond, secondsAt, shareAt } from "../../utils/defenseClock";
@@ -27,7 +28,7 @@ import { ladderFoeFor } from "./spawner";
 const BANNER = 2.2;
 
 function bigFoeType(run: Defense, call: BigFoeCall, level: number): EnemyType {
-  if (call.kind === "boss") return run.stage.boss;
+  if (call.kind === "boss") return run.leg?.boss ?? run.stage.boss;
   if (call.kind === "mini") return run.stage.mini.base;
   return ladderFoeFor(run, level, false);
 }
@@ -64,7 +65,7 @@ function callBigFoe(run: Defense, call: BigFoeCall): void {
       run.bigFoeArriving = false;
       run.bigFoes.push({ foe, kind: call.kind });
       if (call.kind === "mini") foe.rank = "mini";
-      const soloHp = bigFoeHp(level, call.kind, run.mods);
+      const soloHp = Math.round(bigFoeHp(level, call.kind, run.mods) * runRates().bigHp);
       const hp = coop()?.scaleFoeHp(foe.rank, soloHp) ?? soloHp;
       if (epic) bossArrived(foe, name, hp);
       else Object.assign(foe, { max: hp, hp, title: name });
@@ -91,7 +92,7 @@ export const callsBefore = (seconds: number): number =>
 
 export function updateBigFoes(run: Defense): void {
   for (const entry of run.bigFoes.filter(settled)) bigFoeDown(run, entry);
-  const next = BIG_FOE_CALLS[run.bigFoeCall];
+  const next = run.calls[run.bigFoeCall];
   if (!next || run.bigFoeArriving || run.elapsed < secondsAt(next.at)) return;
   if (next.kind !== "elite" && !bossFightSettled()) return;
   run.bigFoeCall++;

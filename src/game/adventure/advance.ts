@@ -19,6 +19,7 @@ import { callsBefore, updateBigFoes } from "./bigFoes";
 import { updateSiege } from "./crystal";
 import { type Defense, defense } from "./defense";
 import { resetStageHazard, updateStageHazard } from "./hazard";
+import { legDone } from "./legRules";
 import { placeHero, resetFalls } from "./revive";
 import { updateFronts, updateSpawns } from "./spawner";
 
@@ -43,6 +44,21 @@ export function startAdventureAt(section: number, offset = 0): void {
   resetBossFight();
   resetStageHazard();
   showBanner(run.hyper ? `${run.stage.name}  Hyper` : run.stage.name, BANNER, "threat");
+}
+
+export function startLeg(title: string): void {
+  const run = defense;
+  if (!run?.leg) return;
+  run.elapsed = run.leg.from;
+  run.xpPaidTo = run.elapsed;
+  placeHero(run.crystal.x - HERO_START_X / 2);
+  run.cameras.set(heroSlot(), cameraOn(run, hero.x));
+  run.band = levelAtSecond(run.elapsed);
+  game.wave = waveFor(run.band);
+  resetFalls();
+  resetBossFight();
+  resetStageHazard();
+  showBanner(title, BANNER, "threat");
 }
 
 function heroSpots(): HeroSpot[] {
@@ -83,7 +99,7 @@ function holdCrystal(run: Defense): void {
   game.fx = game.fx.filter((f) => !f.rift);
   resetBossFight();
   feat({ kind: "waveReached", wave: game.wave });
-  showBanner("Crystal held", CRYSTAL.shatterSeconds, "outcome");
+  showBanner(run.leg?.quiet ? "The lord has fallen" : "Crystal held", CRYSTAL.shatterSeconds, "outcome");
   sfx.levelUp();
 }
 
@@ -93,20 +109,27 @@ function updateEnd(run: Defense, dt: number): void {
   endRun(run.end === "held" ? "clear" : "fallen");
 }
 
-function updateClock(run: Defense, dt: number): void {
-  run.elapsed += dt;
+function moveClock(run: Defense, dt: number): void {
+  const { leg } = run;
+  run.elapsed = leg ? Math.min(leg.to, run.elapsed + dt * leg.rate) : run.elapsed + dt;
   run.band = levelAtSecond(run.elapsed);
   game.wave = waveFor(run.band);
-  if (secondsLeft(run.elapsed) <= 0) {
+}
+
+const timeUp = (run: Defense): boolean => (run.leg ? legDone(run) : secondsLeft(run.elapsed) <= 0);
+
+function updateClock(run: Defense, dt: number): void {
+  moveClock(run, dt);
+  if (timeUp(run)) {
     holdCrystal(run);
     return;
   }
-  if (!stageBossFalling()) {
+  if (!stageBossFalling() && !run.leg?.quiet) {
     updateFronts(run);
     updateSpawns(run, dt);
   }
   updateBigFoes(run);
-  if (run.bossDefeated) {
+  if (run.bossDefeated && !run.leg) {
     holdCrystal(run);
     return;
   }

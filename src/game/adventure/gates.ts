@@ -74,6 +74,7 @@ export function breakGate(run: Defense, gate: Enemy): void {
   const side = GATE_SIDES.find((s) => run.gates.get(s) === gate);
   if (!side) return;
   run.gates.delete(side);
+  run.gatesBroken++;
   run.fronts.silenced.add(side);
   mendCrystal(run, RIFT_GATE.mendShare);
   chargeCrystal(run, RIFT_GATE.charge);

@@ -2,8 +2,10 @@ import { LOOKS } from "../constants/depth";
 import { STAGE_WAVES } from "../constants/waves";
 import { currentStage, isAdventure, stageLookShare } from "../game/adventure";
 import { guestStage } from "../game/coop/guestStage";
+import { currentJourney } from "../game/journey/state";
 import { lastRun } from "../game/runEnd";
 import { game } from "../game/state";
+import { STAGES } from "../stages";
 import type { MenuScreen } from "../types/menu";
 import type { RunScene } from "../types/run";
 import type { WorldLayers } from "../types/worldLayers";
@@ -35,8 +37,18 @@ const sceneWave = (): number => clamp(game.wave, 1, STAGE_WAVES);
 
 const RUN_END_SCREENS: ReadonlySet<MenuScreen> = new Set<MenuScreen>(["result", "ending"]);
 
-const endedScene = (): RunScene | null =>
-  menuContext() === "title" && RUN_END_SCREENS.has(menuScreen()) ? (lastRun()?.scene ?? null) : null;
+const RESTING_SHARE = 0.4;
+
+function restingScene(): RunScene | null {
+  const stage = currentJourney()?.door?.stage;
+  return stage ? { era: STAGES[stage].era, share: RESTING_SHARE } : null;
+}
+
+function endedScene(): RunScene | null {
+  if (menuContext() !== "title") return null;
+  if (menuScreen() === "journey") return restingScene();
+  return RUN_END_SCREENS.has(menuScreen()) ? (lastRun()?.scene ?? null) : null;
+}
 
 const usesArena = (): boolean => !endedScene() && !guestStage() && (menuContext() === "title" || !isAdventure());
 

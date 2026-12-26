@@ -1,8 +1,9 @@
-import { foeArtImage } from "../../foeArt";
+import { foeArtImage, loadFoeArt } from "../../foeArt";
 import { makeEnemy } from "../../game/enemies/enemy";
 import { kindOf } from "../../game/enemies/kinds";
 import type { EnemyType } from "../../types/enemy";
 import type { SpriteImage } from "../../types/sprite";
+import { fitPixelImage } from "./fitPixelImage";
 
 const cache = new Map<EnemyType, string>();
 
@@ -22,7 +23,24 @@ function bounds(s: SpriteImage) {
   return x1 < x0 ? { x0: 0, y0: 0, x1: s.w - 1, y1: s.h - 1 } : { x0, y0, x1, y1 };
 }
 
-export function foePortrait(type: EnemyType): string {
+const settled = new Map<EnemyType, Promise<void>>();
+
+export function showFoePortrait(
+  img: HTMLImageElement,
+  type: EnemyType,
+  fit: { width: number; height: number; most?: number },
+): void {
+  const ready = settled.get(type) ?? loadFoeArt([type]);
+  settled.set(type, ready);
+  ready
+    .then(() => {
+      img.src = foePortrait(type);
+      fitPixelImage(img, fit.width, fit.height, fit.most ?? 2);
+    })
+    .catch((error: unknown) => console.warn("A foe could not be drawn", error));
+}
+
+function foePortrait(type: EnemyType): string {
   const known = cache.get(type);
   if (known) return known;
   const foe = makeEnemy(type, 0, 0, 1);

@@ -8,4 +8,5 @@ export interface CrystalWatch {
   charge: number;
   ready: boolean;
   gates: number;
+  goal: string | null;
 }

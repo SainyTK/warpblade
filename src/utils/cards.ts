@@ -11,6 +11,8 @@ export interface CardView {
   form: FormId;
   build: Build;
   secretOpen: (form: FormId) => boolean;
+  deepOpen: (form: FormId) => boolean;
+  count: number;
 }
 
 interface Weighted {
@@ -36,7 +38,8 @@ const dealable = (v: CardView, t: TechniqueDef): boolean =>
   (v.build.techniques[t.id] ?? 0) < TECHNIQUE_RANKS &&
   !v.build.banished.includes(t.id) &&
   (t.needs?.every((id) => (v.build.techniques[id] ?? 0) > 0) ?? true) &&
-  (!t.secret || v.secretOpen(t.form ?? v.form));
+  (!t.secret || v.secretOpen(t.form ?? v.form)) &&
+  (!t.deep || v.deepOpen(t.form ?? v.form));
 
 function techniquePool(v: CardView): Weighted[] {
   return techniquesOf(v.hero, v.form)
@@ -68,8 +71,8 @@ function drawWeighted(pool: readonly Weighted[], count: number, rng: Rng): Card[
 
 export function dealTechniques(v: CardView, rng: Rng, without: readonly string[] = []): Card[] {
   const pool = techniquePool(v).filter((w) => !without.includes(w.card.id));
-  const hand = drawWeighted(pool, PICK_COUNT, rng);
-  return hand.length < PICK_COUNT ? [...hand, REST] : hand;
+  const hand = drawWeighted(pool, v.count, rng);
+  return hand.length < v.count ? [...hand, REST] : hand;
 }
 
 export const classCards = (c: CharacterDef): Card[] => c.forms.classes.map((f) => ({ type: "class", id: f.id }));

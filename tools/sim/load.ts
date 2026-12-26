@@ -25,14 +25,19 @@ const MODULES = {
   kinds: "/src/game/enemies/kinds/index.ts",
   bossFight: "/src/game/bossFight/index.ts",
   miniBoss: "/src/game/miniBoss/index.ts",
+  journey: "/src/game/journey/index.ts",
+  bonds: "/src/store/bonds.ts",
 } as const;
 
 // biome-ignore lint/suspicious/noExplicitAny: the game's modules are read by name at run time
 export type Game = Record<keyof typeof MODULES, any>;
 
-export async function loadGame(query: string): Promise<{ game: Game; server: ViteDevServer }> {
+export async function loadGame(query: string, everythingOpen = false): Promise<{ game: Game; server: ViteDevServer }> {
   await takeSlot();
   installShims(`${query}&foeart=off`);
+  if (everythingOpen) {
+    localStorage.setItem("warpblade-playtest", "1");
+  }
   const server = await createServer({
     root: ROOT,
     configFile: false,

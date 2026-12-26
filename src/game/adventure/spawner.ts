@@ -273,7 +273,7 @@ function sendTimedPack(run: Defense, side: DefenseSide): void {
   const interval = size / (foesPerSecond(run.elapsed) * run.mods.crowd * (bigFoeStands(run) ? BIG_FIGHT_PACE : 1));
   run.packIn = interval;
   if (fieldFull(run)) return;
-  const until = Math.max(run.xpPaidTo, run.elapsed + interval);
+  const until = Math.max(run.xpPaidTo, run.elapsed + interval * (run.leg?.rate ?? 1));
   const xp = bandXp(levelAtSecond(run.xpPaidTo), levelAtSecond(until));
   run.xpPaidTo = until;
   sendPack(run, side, size, xp);

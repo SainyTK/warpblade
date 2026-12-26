@@ -1,20 +1,23 @@
-import { resetForm } from "../combat";
 import { track } from "../services/analytics";
 import { readPlaytestJob, readPlaytestStart, readTrainingHero } from "../services/playtestStart";
+import { fixStageSeed } from "../services/stageSeed";
 import { STAGES } from "../stages";
 import { startRunAchievements } from "../store/achievements";
-import { startForm, startsWithTechnique } from "../store/mastery";
+import { clearBonds, swearVows } from "../store/bonds";
+import { masteryRerolls, startForm } from "../store/mastery";
 import { foundTools, startRunUnlocks } from "../store/unlocks";
-import type { PickToolKey } from "../types/build";
 import type { StageChoice, StageId } from "../types/campaign";
 import type { FormId } from "../types/heroSheet";
 import { parseStartBuild } from "../utils/build";
+import { dailySeed } from "../utils/daily";
 import { BASE_FORM } from "../utils/forms";
 import { xpToReach } from "../utils/progression";
 import { beginAdventure, startAdventureAt } from "./adventure";
-import { gainXp, learnTechnique, refreshGrowing, refreshProgress } from "./progress";
+import { beginForm, grantTools } from "./formStart";
+import { setJourney } from "./journey/state";
+import { gainXp, refreshGrowing } from "./progress";
 import { resetRun } from "./run";
-import { character, hero, progress, rng } from "./state";
+import { character, progress, rng } from "./state";
 import { beginTraining } from "./training";
 
 let choice: StageChoice = { stage: "prologue", hyper: false };
@@ -32,33 +35,20 @@ function runForm(): FormId {
 const playtestStage = (asked: string | null, fallback: StageId): StageId =>
   asked && asked in STAGES ? (asked as StageId) : fallback;
 
-export function grantTools(tools: Partial<Record<PickToolKey, number>>): void {
-  const b = progress.build;
-  progress.build = {
-    ...b,
-    rerolls: b.rerolls + (tools.rerolls ?? 0),
-    skips: b.skips + (tools.skips ?? 0),
-    banishes: b.banishes + (tools.banishes ?? 0),
-  };
-}
-
-function startClassTechnique(formId: FormId): void {
-  const own = character.forms.techniques.filter((t) => t.form === formId && !t.secret);
-  if (own.length && startsWithTechnique(character.id, formId)) {
-    learnTechnique(rng.pick(own).id, 1);
-  }
-}
-
-export function beginForm(formId: FormId): void {
-  resetForm(formId);
-  refreshProgress();
-  hero.hp = progress.stats.hp;
-  startClassTechnique(formId);
+function seedDaily(key: string): void {
+  const seed = dailySeed(key);
+  fixStageSeed(seed);
+  rng.reseed(seed);
 }
 
 export function startRun(banner: string, next: StageChoice = choice): void {
   choice = next;
   resetRun(banner);
+  setJourney(null);
+  clearBonds();
+  swearVows(next.vows ?? []);
+  if (next.daily) seedDaily(next.daily);
+  else fixStageSeed(null);
   beginForm(runForm());
   if (readTrainingHero() !== null) {
     beginTraining();
@@ -70,6 +60,7 @@ export function startRun(banner: string, next: StageChoice = choice): void {
   const playtest = readPlaytestStart();
   beginAdventure(playtestStage(playtest?.stage ?? null, next.stage), next.hyper);
   grantTools(foundTools());
+  grantTools({ rerolls: masteryRerolls(character.id, runForm()) });
   startAdventureAt(playtest?.section ?? 1);
   if (!playtest) {
     return;

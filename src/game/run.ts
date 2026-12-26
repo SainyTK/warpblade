@@ -1,4 +1,4 @@
-import { clearObjects, resetForm } from "../combat";
+import { clearObjects, resetBondShield, resetForm } from "../combat";
 import { BASE_FORM } from "../utils/forms";
 import { resetAdventure } from "./adventure";
 import { clearBanners, showBanner } from "./banners";
@@ -47,6 +47,7 @@ export function resetRun(banner = "Rise again"): void {
   clearObjects();
   clearDecoys();
   clearDevices();
+  resetBondShield();
   resetForm(BASE_FORM);
   resetDanger();
   clearBanners();

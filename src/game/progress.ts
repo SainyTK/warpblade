@@ -1,9 +1,9 @@
-import { ascend, form, rankXp, takeForm } from "../combat";
-import { MAX_LEVEL, REST } from "../constants/growth";
+import { ascend, form, heal, rankXp, takeForm } from "../combat";
+import { CARDS_SHOWN, MAX_LEVEL, PICK_COUNT, REST } from "../constants/growth";
 import { PAL } from "../constants/palette";
 import { LEVEL_UP_RESTORE } from "../constants/progression";
 import { sfx } from "../services/audio";
-import { secretOpen } from "../store/mastery";
+import { deepOpen, secretOpen } from "../store/mastery";
 import { armoryBonus, runRates } from "../store/meta";
 import { noteSeen } from "../store/seen";
 import type { Card, PickKind } from "../types/build";
@@ -13,10 +13,11 @@ import { withTechnique } from "../utils/build";
 import { picksBetween } from "../utils/cardSupply";
 import { type CardView, pickKindOf } from "../utils/cards";
 import { formOf } from "../utils/forms";
+import { clamp } from "../utils/math";
 import { xpToNext } from "../utils/progression";
 import { ascensionSeenId, formSeenId, techniqueSeenId } from "../utils/seen";
 import { withShards } from "../utils/shards";
-import { computeStats } from "../utils/stats";
+import { computeStats, ratedStats } from "../utils/stats";
 import { notePicksDue } from "./adventure";
 import { showBanner } from "./banners";
 import { coop, playerTag } from "./coopHooks";
@@ -26,7 +27,7 @@ import { character, freshProgress, fxRng, game, hero, lights, particles, progres
 
 export function refreshProgress(): void {
   const bonus = withShards(armoryBonus(), progress.heartShards, progress.manaShards);
-  progress.stats = computeStats(character, form(), progress.level, bonus);
+  progress.stats = ratedStats(computeStats(character, form(), progress.level, bonus), runRates());
   hero.hp = Math.min(hero.hp, progress.stats.hp);
   hero.energy = Math.min(hero.energy, progress.stats.energy);
 }
@@ -77,7 +78,7 @@ export function gainXp(amount: number): void {
   }
   feat({ kind: "levelReached", level: progress.level, hero: character.id });
   refreshProgress();
-  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * LEVEL_UP_RESTORE * (progress.level - from));
+  heal(LEVEL_UP_RESTORE * (progress.level - from));
   const gained = picksBetween(from, progress.level);
   celebrateLevel(gained.length > 0);
   if (!gained.length) {
@@ -111,6 +112,8 @@ export const cardView = (): CardView => ({
   form: hero.form,
   build: progress.build,
   secretOpen: (formId) => secretOpen(character.id, formId),
+  deepOpen: (formId) => deepOpen(character.id, formId),
+  count: clamp(PICK_COUNT + runRates().cards, CARDS_SHOWN.least, CARDS_SHOWN.most),
 });
 
 export const nextPick = (): PickKind | null => {
@@ -128,7 +131,7 @@ function spendPick(): void {
 }
 
 function takeRest(): void {
-  hero.hp = Math.min(progress.stats.hp, hero.hp + progress.stats.hp * REST.hp);
+  heal(REST.hp);
   hero.energy = Math.min(progress.stats.energy, hero.energy + progress.stats.energy * REST.energy);
 }
 

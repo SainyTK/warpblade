@@ -32,12 +32,12 @@ import {
 } from "../adventure";
 import { type CoopHooks, setCoopHooks } from "../coopHooks";
 import { feat } from "../feat";
+import { grantTools } from "../formStart";
 import { answerPick, earnXp } from "../progress";
 import { resetRun } from "../run";
 import { stageOutcome } from "../runEnd";
 import { recordStageResult, runReport, stageResult } from "../runReport";
 import { seatMemories } from "../seatMemory";
-import { grantTools } from "../startRun";
 import { character, game, hero, progress, setCharacter } from "../state";
 import { drawMark } from "./drawMark";
 import { drawTag, stackTags, type TagSpot, tagSpot } from "./drawTag";

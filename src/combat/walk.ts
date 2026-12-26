@@ -1,3 +1,4 @@
+import { PACT_POWER } from "../constants/pacts";
 import { WALK } from "../constants/walk";
 import { stageAirPull } from "../game/adventure";
 import { isHeld, peek, take } from "../game/input";
@@ -5,6 +6,7 @@ import { hero, progress } from "../game/state";
 import { landingAt, moveHeroX, oneWayAt } from "../game/terrain";
 import { dust } from "../game/world";
 import { sfx } from "../services/audio";
+import { hasTrait } from "../store/bonds";
 import type { MoveRun } from "../types/moves";
 import { approach } from "../utils/math";
 import { form, kit } from "./form";
@@ -19,7 +21,7 @@ const runSpeed = (): number => WALK.run * progress.stats.move * form().stats.spe
 
 function jump(): boolean {
   const footed = hero.ground || hero.footing > 0;
-  if (!footed && hero.jumps >= AIR_JUMPS) {
+  if (!footed && hero.jumps >= AIR_JUMPS + (hasTrait("airStep") ? PACT_POWER.airSteps : 0)) {
     return false;
   }
   cutRun();
