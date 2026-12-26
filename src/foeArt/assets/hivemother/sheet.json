@@ -1,0 +1,42 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [195, 630, 190, 179, 119, 178],
+    [226, 1156, 222, 127, 96, 126],
+    [213, 224, 202, 203, 102, 202],
+    [0, 1156, 225, 139, 96, 138],
+    [0, 224, 212, 203, 78, 202],
+    [205, 428, 208, 200, 105, 199],
+    [0, 428, 204, 201, 90, 200],
+    [0, 815, 200, 170, 63, 169],
+    [186, 0, 179, 207, 80, 206],
+    [213, 986, 217, 149, 74, 148],
+    [0, 630, 194, 184, 94, 183],
+    [0, 986, 212, 169, 101, 168],
+    [201, 815, 234, 169, 158, 168],
+    [218, 1296, 241, 80, 119, 79],
+    [0, 0, 185, 223, 102, 222],
+    [0, 1296, 217, 114, 85, 113]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 4, "loop": true },
+    "idle@2": { "frames": [14], "fps": 4, "loop": true },
+    "walk": { "frames": [1, 0], "fps": 2, "loop": true },
+    "wind": { "frames": [2], "fps": 6, "loop": false },
+    "strike": { "frames": [3], "fps": 6, "loop": false },
+    "sting/wind": { "frames": [8], "fps": 6, "loop": false },
+    "sting": { "frames": [9], "fps": 6, "loop": false },
+    "honey/wind": { "frames": [2], "fps": 6, "loop": false },
+    "honey": { "frames": [11], "fps": 6, "loop": false },
+    "lay/wind": { "frames": [10], "fps": 6, "loop": false },
+    "lay": { "frames": [10], "fps": 6, "loop": false },
+    "drop/wind": { "frames": [4], "fps": 6, "loop": false },
+    "drop": { "frames": [6, 6, 6, 13], "fps": 5, "loop": false },
+    "drop/recover": { "frames": [13], "fps": 6, "loop": false },
+    "summon": { "frames": [5], "fps": 6, "loop": false },
+    "volley": { "frames": [12], "fps": 6, "loop": false },
+    "charge": { "frames": [4], "fps": 6, "loop": false },
+    "recover": { "frames": [15], "fps": 6, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

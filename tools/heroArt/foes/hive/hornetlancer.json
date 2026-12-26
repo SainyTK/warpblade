@@ -1,0 +1,27 @@
+{
+  "look": "a big hornet knight in the air, polished steel-blue plate armour over a dark body, a burning orange striped abdomen, a crested tournament helmet with one glowing white slit, four sharp glassy wings, and a long white and blue striped jousting lance held under one arm.",
+  "height": 72,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering upright, wings up, lance pointing up"],
+      ["fly2", "hovering upright, wings down, lance pointing up"],
+      ["wind", "reared back in the air, lance lowered level under the arm, wings raised high, about to charge"],
+      ["charge", "flying flat out, body horizontal, lance straight ahead, wings swept back"],
+      ["divewind", "high and curled, lance raised overhead with the point down"],
+      ["dive", "plunging diagonally down to the right behind the lance point, wings folded back"],
+      ["recover", "hanging in the air out of breath, lance drooping"],
+      ["hurt", "thrown backward in the air, lance slipping from its hands"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["charge"] },
+    "dive/wind": { "frames": ["divewind"] },
+    "dive": { "frames": ["dive"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

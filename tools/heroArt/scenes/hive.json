@@ -1,0 +1,15 @@
+{
+  "look": "the inside of a colossal ancient beehive as large as a cathedral, walls of golden wax honeycomb, warm light glowing through thousands of see-through amber cells from behind, honey running down in slow threads, deep brown shadow between the combs.",
+  "layers": {
+    "sky": "the far wall of an enormous hollow hall of honeycomb: very dark honey brown at both sides and along the bottom, a soft amber glow in the upper middle where sunlight comes through thousands of tiny see-through six-sided cells, slanting shafts of dusty golden light, faint hanging combs like curtains in the haze. The lower third is calm dark brown haze.",
+    "far": "distant hanging comb curtains, slender wax towers with small lit cells like windows, thin arched wax bridges between them, in hazy dull gold and brown, tall in places and low in others, reaching at most two thirds of the strip.",
+    "mid": "huge twisted wax pillars covered in six-sided cells, some cells sealed, some open and dark, a few filled with glowing orange honey, a grand arch of carved wax with a crown of hexagons, thick ropes of dripping honey, sleeping pale larvae behind amber windows, all in deep brown shade.",
+    "near": "separate clumps with wide gaps between them: a broken slab of honeycomb leaning, a drip mound of wax, a cluster of round brood cells, a toppled clay honey pot with honey running out, a curled wax leaf, all low, at most a third of the strip, very dark brown. Nothing touches the left or right edge."
+  },
+  "tones": {
+    "sky": 0.8,
+    "far": 0.72,
+    "mid": 0.5,
+    "near": 0.3
+  }
+}

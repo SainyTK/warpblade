@@ -1,0 +1,25 @@
+{
+  "look": "a slim wasp foot soldier standing upright on two legs, glossy black and bright crimson armour plates, a pinched wasp waist, narrow masked helmet with white slit eyes and one long crimson plume, smoky folded wings on the back, holding a very long thin ivory needle lance in both hands.",
+  "height": 82,
+  "sheets": {
+    "main": [
+      ["idle", "standing at attention, lance upright beside it"],
+      ["walk1", "marching, left leg forward, lance held low across the body"],
+      ["walk2", "marching, right leg forward, lance held low across the body"],
+      ["wind", "crouched deep, lance drawn far back behind the hip, point low, eyes on the target"],
+      ["thrust", "a full fencing lunge, front knee bent, lance held straight out horizontally in front"],
+      ["again", "half risen, lance pulled back level at the cheek with both hands, ready to stab a second time"],
+      ["recover", "leaning on the lance planted in the floor, head hanging"],
+      ["hurt", "thrown backward, lance flung up, one leg off the floor"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 7, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "second/wind": { "frames": ["again"] },
+    "strike": { "frames": ["thrust"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

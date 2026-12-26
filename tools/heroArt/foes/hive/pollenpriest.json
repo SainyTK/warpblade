@@ -1,0 +1,27 @@
+{
+  "look": "a moth priest floating above the floor, two huge feathery antennae, a white fur collar, wide pale lilac moth wings with eye markings worn folded like a bishop's cape, a deep violet robe with gold hem that ends in soft tatters with no feet, small glowing pink eyes, and a round gold censer on a long chain glowing with rose-pink pollen.",
+  "height": 68,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating upright, wings folded, censer hanging low"],
+      ["fly2", "floating upright, wings slightly open, censer swinging back"],
+      ["wind", "censer swung far back behind it on its chain, body leaning back"],
+      ["cast", "censer swung forward and up on a straight chain, robe streaming back"],
+      ["pray", "both hands pressed together, head bowed, wings half open, pink light in the censer"],
+      ["bless", "wings spread to their full width, both arms raised to the sky, censer blazing pink above its head"],
+      ["recover", "wings drooping, head low, censer dim"],
+      ["hurt", "tumbling backward, wings crumpled, censer flying up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cast"] },
+    "bless/wind": { "frames": ["pray"] },
+    "bless": { "frames": ["bless"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

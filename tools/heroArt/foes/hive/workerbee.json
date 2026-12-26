@@ -1,0 +1,25 @@
+{
+  "look": "a small chubby fuzzy bee with navy blue and cream stripes, a big round head with large angry white eyes, four short bright turquoise wings, a dented tin bucket worn as a helmet, and one thick ivory stinger.",
+  "height": 32,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering, wings raised up, legs dangling"],
+      ["fly2", "hovering, wings swept down, legs dangling"],
+      ["wind", "reared back, body curled, stinger pulled in under it, wings high, glaring"],
+      ["sting", "diving forward, body bent so the ivory stinger points straight ahead to the right"],
+      ["sting2", "stretched fully forward behind the stinger, wings swept back flat"],
+      ["recover", "wobbling, bucket helmet over its eyes, wings drooping"],
+      ["hurt", "spinning backward, helmet flying off, eyes shut"],
+      ["look", "hovering, looking up, wings half raised"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sting", "sting2"], "fps": 9 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

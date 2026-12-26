@@ -1,24 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { HIVE_LIGHT } from "../colors";
 
 export const workerbee = paintedFoe({
-  body: { half: 8, tall: 12 },
+  body: { half: 7, tall: 13 },
   role: "flyer",
-  light: hex("#ffc23d"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: HIVE_LIGHT,
+  gait: { style: "float", speed: 84, height: 18, orbit: 48, bob: 9 },
   attacks: [
     {
-      id: "strike",
+      id: "sting",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
+      reach: [0, 72],
+      lift: 84,
+      wind: 0.52,
       lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-8, -6, 8, 6], hit: 11 }],
+      rest: 0.7,
+      cool: [1.4, 2.4],
+      lean: -30,
+      pushes: [{ from: 0, to: 0.3, home: 215 }],
+      strikes: [{ from: 0, to: 0.3, box: [-4, -6, 10, 7], hit: 8 }],
     },
   ],
 });

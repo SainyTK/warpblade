@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
-import { hex } from "../../utils/color";
 import { rung } from "../geometry";
+import { ROYAL_LIGHT } from "./colors";
 import { hiveDevice } from "./device";
 import { hiveField } from "./layout";
 
@@ -24,7 +24,7 @@ export const hive: StageDef = {
     name: "Royal Guard",
     epithet: "Sworn to the Brood",
     base: "royalguard",
-    light: hex("#ffc23d"),
+    light: ROYAL_LIGHT,
     power: 1,
     adds: ["stingersoldier", "workerbee"],
   },

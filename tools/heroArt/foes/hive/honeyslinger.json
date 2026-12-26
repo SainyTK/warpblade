@@ -1,0 +1,26 @@
+{
+  "look": "a lanky honeypot ant standing upright on two thin legs, glossy teal blue shell, long bent antennae, round goggly eyes, and behind it an enormous round see-through belly full of glowing orange honey as big as the rest of its body, holding a long wooden ladle like a catapult in both hands.",
+  "height": 70,
+  "sheets": {
+    "main": [
+      ["idle", "standing, belly resting behind it, ladle over the shoulder"],
+      ["walk1", "waddling, left leg forward, belly swinging"],
+      ["walk2", "waddling, right leg forward, belly swinging"],
+      ["wind", "leaning far back, ladle pulled back over the head with a glob of honey in it"],
+      ["fling", "ladle swung forward and down, body bent forward, ladle empty"],
+      ["squeeze", "both arms pressing its own swollen belly, cheeks puffed out, honey bubbling, belly shining bright"],
+      ["recover", "panting, belly shrunk to half its size, ladle on the floor"],
+      ["hurt", "falling backward over its own belly, legs up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["fling"] },
+    "flood/wind": { "frames": ["squeeze"] },
+    "flood": { "frames": ["fling"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
