@@ -1,5 +1,5 @@
 import { heal } from "../../combat";
-import { EXPEDITION, LORDS } from "../../constants/journey";
+import { EXPEDITION, LORDS, SECRET_AFTER, SECRET_LORD } from "../../constants/journey";
 import { PACTS } from "../../constants/pacts";
 import { STAGE_ORDER } from "../../constants/stageGraph";
 import { CHARACTERS } from "../../heroes/roster";
@@ -31,8 +31,6 @@ import { currentJourney, setJourney, updateJourney } from "./state";
 
 const PACT_CHOICES = 3;
 const TOP_LEVEL = 30;
-const SECRET_LORD: EnemyType = "unblinking";
-const SECRET_AFTER = 10;
 
 const fresh = (mode: JourneyMode): Journey => ({
   mode,
@@ -179,6 +177,11 @@ function lordFelled(journey: Journey): boolean {
   openPicks();
   return true;
 }
+
+export const secretLordFelled = (): boolean => {
+  const journey = currentJourney();
+  return journey?.lords.at(-1) === SECRET_LORD && journey.cleared >= journey.lords.length;
+};
 
 export type LegAfter = "resting" | "fighting" | "over";
 

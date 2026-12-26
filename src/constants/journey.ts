@@ -1,3 +1,4 @@
+import type { EnemyType } from "../types/enemy";
 import type { LegKind, LegPay } from "../types/journey";
 
 export const EXPEDITION = {
@@ -23,6 +24,10 @@ export const LORDS = {
   draft: ["class", "technique", "technique", "technique", "ascension", "technique", "technique", "technique"],
   perLord: 0.05,
 } as const;
+
+export const SECRET_LORD: EnemyType = "unblinking";
+
+export const SECRET_AFTER = 10;
 
 export const LEG_CALLS = { elite: 0.5, mini: 0.12, boss: 0.08 } as const;
 

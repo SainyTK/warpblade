@@ -10,6 +10,7 @@ export {
   lordsOpen,
   metLords,
   resumeExpedition,
+  secretLordFelled,
   startExpedition,
   startLords,
 } from "./flow";

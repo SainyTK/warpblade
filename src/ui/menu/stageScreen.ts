@@ -100,7 +100,8 @@ export function stageScreen(): MenuView {
   roster.append(...tiles);
   const back = menuItem("Back", () => showScreen(hostsRoom() ? "coop" : "hero"));
   back.classList.add("menu-back");
-  content.append(roster, panel, modes.root, vows, back);
+  modes.root.append(vows);
+  content.append(roster, panel, modes.root, back);
   show(firstShown());
   const keys = matchMedia("(any-pointer: fine)").matches
     ? "A D or arrows to look, J or Enter to begin"

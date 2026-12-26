@@ -9,7 +9,7 @@ import { currentStage, stageLookShare, stageProgress, stageWon } from "./adventu
 import { bankCoins } from "./coins";
 import { coop } from "./coopHooks";
 import { feat } from "./feat";
-import { inJourney, journeyResult, legEnded } from "./journey";
+import { inJourney, journeyResult, legEnded, secretLordFelled } from "./journey";
 import { setJourney } from "./journey/state";
 import { restoreHeroChoice, startPractice } from "./practice";
 import { resetRun } from "./run";
@@ -92,7 +92,7 @@ export function endRun(fate: RunOutcome): void {
   const stage = currentStage();
   if (isTraining()) return startPractice();
   if (!stage) return startRun("Rise again");
-  const outcome = stageOutcome(fate);
+  const outcome = secretLordFelled() ? "beyond" : stageOutcome(fate);
   feat({ kind: "runEnd", outcome, wave: game.wave, hero: character.id });
   if (outcome === "clear" && !inJourney())
     feat({ kind: "stageCleared", stage: stage.id, hyper: stageProgress().hyper, hero: character.id });

@@ -109,11 +109,11 @@
 }
 @media (max-width: 600px) and (min-height: 521px) {
   .stage-roster {
-    gap: 6px;
+    gap: 5px;
   }
   .stage-tile {
     width: 60px;
-    height: 44px;
+    height: 32px;
   }
   .stage-page {
     grid-template-columns: minmax(0, 1fr);
@@ -130,15 +130,19 @@
   }
 }
 @media (max-height: 520px) {
+  .stage-roster {
+    max-width: 700px;
+    gap: 5px;
+  }
   .stage-tile {
-    width: 62px;
-    height: 38px;
+    width: 64px;
+    height: 26px;
   }
   .stage-page {
     grid-template-columns: 300px minmax(0, 1fr);
   }
   .stage-art {
-    min-height: 168px;
+    min-height: 160px;
   }
   .stage-picture {
     width: 320px;

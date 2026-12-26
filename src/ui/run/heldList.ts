@@ -1,6 +1,8 @@
 import "./heldList.css";
 import { form } from "../../combat";
 import { character, progress } from "../../game/state";
+import { heldPacts, pactById, swornVows, vowById } from "../../store/bonds";
+import { bondIcon } from "../bondIcon";
 import { el } from "../dom";
 import { ascensionIcon } from "../menu/formIcon";
 import { techniqueBadge } from "../techniqueBadge";
@@ -37,10 +39,21 @@ function ascensionRow(): HTMLElement[] {
   return [row];
 }
 
+function bondRow(id: string, name: string, mark: string): HTMLElement {
+  const row = el("li", "held-entry");
+  row.append(bondIcon(id), el("span", "held-name", name), el("span", "held-mark", mark));
+  return row;
+}
+
+const bondRows = (): HTMLElement[] => [
+  ...heldPacts().map((id) => bondRow(id, pactById(id)?.name ?? id, "Pact")),
+  ...swornVows().map((id) => bondRow(id, vowById(id)?.name ?? id, "Vow")),
+];
+
 export function heldList(): HTMLElement {
   const box = el("section", "held-list");
   box.setAttribute("aria-label", "Held this run");
-  const rows = [...ascensionRow(), ...techniqueRows()];
+  const rows = [...ascensionRow(), ...techniqueRows(), ...bondRows()];
   const list = el("ul", "held-group");
   list.append(...rows);
   box.append(el("h3", "held-title", form().name), list);

@@ -6,6 +6,8 @@ import {
   THIN_FIELD_HASTE,
 } from "../../constants/defense";
 import { ENEMIES } from "../../constants/enemies";
+import { SECRET_LORD } from "../../constants/journey";
+import { STAGE_WAVES } from "../../constants/waves";
 import { sfx } from "../../services/audio";
 import { runRates } from "../../store/meta";
 import type { BossCard } from "../../types/bossFight";
@@ -16,6 +18,7 @@ import { showBanner } from "../banners";
 import { bossArrived, bossFightSettled, bossProfile, openBossFight } from "../bossFight";
 import { coop } from "../coopHooks";
 import { createRift } from "../effects/rift";
+import { makeEnemy } from "../enemies/enemy";
 import { kindOf } from "../enemies/kinds";
 import { feat } from "../feat";
 import { miniProfile } from "../miniBoss";
@@ -61,11 +64,14 @@ function callBigFoe(run: Defense, call: BigFoeCall): void {
   game.fx.push(
     createRift(x, rift.riftY(y), rift.height, 0, () => {
       const elite = call.kind === "elite";
-      const foe = claimFoe(stageFoe(type, x, y, level, Math.max(0, xp), elite));
+      const foe = claimFoe(
+        type === SECRET_LORD ? makeEnemy(type, x, y, STAGE_WAVES) : stageFoe(type, x, y, level, Math.max(0, xp), elite),
+      );
       run.bigFoeArriving = false;
       run.bigFoes.push({ foe, kind: call.kind });
       if (call.kind === "mini") foe.rank = "mini";
-      const soloHp = Math.round(bigFoeHp(level, call.kind, run.mods) * runRates().bigHp);
+      const usualHp = type === SECRET_LORD ? foe.max : bigFoeHp(level, call.kind, run.mods);
+      const soloHp = Math.round(usualHp * runRates().bigHp);
       const hp = coop()?.scaleFoeHp(foe.rank, soloHp) ?? soloHp;
       if (epic) bossArrived(foe, name, hp);
       else Object.assign(foe, { max: hp, hp, title: name });
