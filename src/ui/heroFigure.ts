@@ -40,7 +40,7 @@ async function cutFrame(
 
 function figureUrl(hero: string, form: FormId, frame: string): Promise<string | undefined> {
   const dye = masterDye(hero, form);
-  const key = `${hero}/${form}/${frame}/${dye ? "master" : "own"}`;
+  const key = `${hero}/${form}/${frame}/${dye?.turn ?? "own"}`;
   const hit = cut.get(key);
   if (hit) {
     return hit;

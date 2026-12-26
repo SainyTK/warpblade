@@ -617,3 +617,13 @@
     font-size: 13px;
   }
 }
+.class-box {
+  display: grid;
+  gap: 10px;
+}
+.class-colours {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

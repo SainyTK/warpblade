@@ -10,6 +10,7 @@ import { STAGES } from "../../stages";
 import { goalSource, startRunAchievements } from "../../store/achievements";
 import { clearBonds, setDepthRates, swearVows, takePact } from "../../store/bonds";
 import { journeyBest, noteJourney } from "../../store/journeyRecords";
+import { noteSeen } from "../../store/seen";
 import { foundTools, isStageOpen, startRunUnlocks } from "../../store/unlocks";
 import type { PactId } from "../../types/bond";
 import type { EnemyType } from "../../types/enemy";
@@ -19,6 +20,7 @@ import { BASE_FORM } from "../../utils/forms";
 import { dealDoors, expeditionLeg, isDeep, lordLeg } from "../../utils/journeyPlan";
 import { parseJourney } from "../../utils/journeySave";
 import { xpToReach } from "../../utils/progression";
+import { pactSeenId } from "../../utils/seen";
 import { feat } from "../feat";
 import { beginForm, grantTools } from "../formStart";
 import { gainXp, openPicks } from "../progress";
@@ -199,6 +201,7 @@ export function choosePact(id: PactId): void {
     return;
   }
   takePact(id);
+  noteSeen(pactSeenId(id));
   feat({ kind: "pactTaken" });
   rest(updateJourney({ pacts: [...journey.pacts, id], pactChoices: [] }));
   keep();

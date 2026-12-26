@@ -14,6 +14,7 @@ const emptyMeta = (): MetaSave => ({
   seen: [],
   mastery: {},
   startForms: {},
+  colours: {},
 });
 
 const knownIds = (raw: unknown, known: readonly string[]): string[] =>
@@ -49,6 +50,11 @@ function startForms(raw: unknown, mastery: readonly string[]): Record<string, st
   return kept;
 }
 
+function knownTexts(raw: unknown, keys: readonly string[]): Record<string, string> {
+  const saved = isRecord(raw) ? raw : {};
+  return Object.fromEntries(keys.flatMap((key) => (typeof saved[key] === "string" ? [[key, saved[key]]] : [])));
+}
+
 function ownedLevels(raw: unknown, items: readonly ArmoryItem[]): Record<string, number> {
   const saved = isRecord(raw) ? raw : {};
   const owned: Record<string, number> = {};
@@ -80,5 +86,6 @@ export function parseMeta(raw: unknown, items: readonly ArmoryItem[], known: Kno
     seen: knownIds(raw.seen, known.seen),
     mastery: knownPoints(raw.mastery, known.masteryKeys),
     startForms: startForms(raw.startForms, known.masteryKeys),
+    colours: knownTexts(raw.colours, known.masteryKeys),
   };
 }

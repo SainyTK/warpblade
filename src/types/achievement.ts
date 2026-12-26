@@ -90,7 +90,7 @@ export type Goal =
   | { kind: "stageClears"; stage: StageId; hyper?: boolean; need: number }
   | { kind: "goalsMet"; of: readonly Goal[]; need: number };
 
-export type AchievementGroup = "Waves" | "Heroes" | "Foes" | "Skill" | "Coins";
+export type AchievementGroup = "Stages" | "Journeys" | "Heroes" | "Foes" | "Skill" | "Coins";
 
 export interface Achievement {
   id: string;

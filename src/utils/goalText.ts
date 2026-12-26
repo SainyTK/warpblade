@@ -20,11 +20,23 @@ const COUNT_TEXT: Readonly<Partial<Record<CountStat, (n: number) => string>>> = 
   breaks: (n) => `Break ${plural(n, "foe", "foes")}`,
   classes: (n) => (n === 1 ? "Advance into a class" : `Advance into a class in ${n} runs`),
   ascensions: (n) => (n === 1 ? "Ascend a class" : `Ascend a class in ${n} runs`),
+  chests: (n) => `Open ${plural(n, "chest", "chests")}`,
+  bigBreaks: (n) => `Break ${plural(n, "big foe", "big foes")}`,
+  expeditions: (n) => (n === 1 ? "Complete an Expedition" : `Complete ${n} Expeditions`),
+  pacts: (n) => `Make ${plural(n, "Pact", "Pacts")}`,
+  vowClears: (n) => (n === 1 ? "Clear a stage under a Vow" : `Clear ${n} stages under Vows`),
+  events: (n) => `See ${plural(n, "rift event", "rift events")} through`,
+  dailies: (n) => (n === 1 ? "Hold a Daily Rift" : `Hold ${n} Daily Rifts`),
+  devices: (n) => `Strike ${plural(n, "stage device", "stage devices")}`,
 };
 
 const BEST_TEXT: Readonly<Partial<Record<BestStat, (n: number) => string>>> = {
   level: (n) => `Reach level ${n}`,
   rank: (n) => `Reach rank ${RANKS[n]}`,
+  legs: (n) => `Clear ${plural(n, "leg", "legs")} of one Expedition`,
+  lords: (n) => `Fell ${plural(n, "lord", "lords")} in one Hall of Lords`,
+  vows: (n) => `Clear a stage under ${plural(n, "Vow", "Vows")}`,
+  streak: (n) => `Hold ${plural(n, "Daily Rift", "Daily Rifts")} in a row`,
 };
 
 const HERO_TEXT: Readonly<Record<HeroStat, (n: number, hero: string) => string>> = {

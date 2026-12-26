@@ -1,6 +1,17 @@
 import { FACE_PIXELS } from "../../constants/portrait";
 import { sfx } from "../../services/audio";
-import { chooseStartForm, MASTERY_START, mastered, masteryRank, mayStartIn, startForm } from "../../store/mastery";
+import {
+  type Colours,
+  chooseStartForm,
+  coloursOpen,
+  MASTERY_START,
+  mastered,
+  masteryRank,
+  mayStartIn,
+  startForm,
+  wearColours,
+  wornColours,
+} from "../../store/mastery";
 import type { CharacterDef } from "../../types/character";
 import type { FormDef } from "../../types/form";
 import { BASE_FORM } from "../../utils/forms";
@@ -69,6 +80,37 @@ function node(c: CharacterDef, f: FormDef, focus: (f: FormDef) => void, locked: 
   return box;
 }
 
+const COLOURS_NAME: Readonly<Record<Colours, string>> = { first: "First", master: "Master", grand: "Grand" };
+
+function coloursRow(c: CharacterDef, wear: (f: FormDef) => void): HTMLElement | null {
+  const forms = [c.forms.base, ...c.forms.classes].filter((f) => coloursOpen(c.id, f.id).length > 1);
+  if (!forms.length) {
+    return null;
+  }
+  const row = el("div", "class-colours");
+  row.append(
+    ...forms.map((f) => {
+      const chip = el("button", "hero-job stage-mode");
+      chip.type = "button";
+      chip.dataset.nav = "";
+      chip.style.setProperty("--job", f.look.accent);
+      const show = (): void => {
+        chip.textContent = `${f.name}: ${COLOURS_NAME[wornColours(c.id, f.id)]} colours`;
+      };
+      chip.addEventListener("click", () => {
+        const open = coloursOpen(c.id, f.id);
+        const next = open[(open.indexOf(wornColours(c.id, f.id)) + 1) % open.length];
+        wearColours(c.id, f.id, next);
+        show();
+        wear(f);
+      });
+      show();
+      return chip;
+    }),
+  );
+  return row;
+}
+
 export function classTree(c: CharacterDef, focus: (f: FormDef) => void, locked: boolean): ClassTree {
   const root = el("div", "class-tree");
   root.setAttribute("role", "group");
@@ -76,5 +118,11 @@ export function classTree(c: CharacterDef, focus: (f: FormDef) => void, locked: 
   const [left, right] = c.forms.classes;
   const nodes = [node(c, left, focus, locked), node(c, c.forms.base, focus, locked), node(c, right, focus, locked)];
   root.append(nodes[0], el("i", "class-link"), nodes[1], el("i", "class-link"), nodes[2]);
-  return { root, nodes };
+  const colours = coloursRow(c, focus);
+  if (!colours) {
+    return { root, nodes };
+  }
+  const box = el("div", "class-box");
+  box.append(root, colours);
+  return { root: box, nodes };
 }

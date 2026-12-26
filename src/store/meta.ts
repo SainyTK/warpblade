@@ -1,5 +1,6 @@
 import { ACHIEVEMENTS } from "../constants/achievements";
 import { ARMORY_ITEMS } from "../constants/armory";
+import { PACTS } from "../constants/pacts";
 import { heroUnlockId, itemUnlockId, UNLOCKS } from "../constants/unlocks";
 import { CHARACTERS } from "../heroes/roster";
 import { loadLegacyMeta, loadMeta, loadMetaV2, saveMeta } from "../services/metaStorage";
@@ -14,7 +15,7 @@ import { armoryRates, armoryStats, armoryTools, type Levels, levelsBought, nextP
 import { upgradeLegacyMeta, upgradeMetaV2 } from "../utils/legacyMeta";
 import { classesMastered } from "../utils/mastery";
 import { parseMeta } from "../utils/metaSave";
-import { masteryKeysOf, seenIdsOf } from "../utils/seen";
+import { masteryKeysOf, pactSeenId, seenIdsOf } from "../utils/seen";
 import { bondRates, onBondsChange } from "./bonds";
 
 function olderSave(): Record<string, unknown> | null {
@@ -26,7 +27,7 @@ const older = saved === null ? olderSave() : null;
 const meta: MetaSave = parseMeta(saved ?? older, ARMORY_ITEMS, {
   achievements: ACHIEVEMENTS.map((a) => a.id),
   unlocks: UNLOCKS.map((u) => u.id),
-  seen: CHARACTERS.flatMap(seenIdsOf),
+  seen: [...CHARACTERS.flatMap(seenIdsOf), ...PACTS.map((pact) => pactSeenId(pact.id))],
   masteryKeys: CHARACTERS.flatMap(masteryKeysOf),
   heroUnlockId,
 });
@@ -176,6 +177,13 @@ export function saveMastery(points: MasteryPoints): void {
 export function saveStartForm(hero: string, form: FormId | null): void {
   const { [hero]: _, ...rest } = meta.startForms;
   meta.startForms = form === null ? rest : { ...rest, [hero]: form };
+  changed();
+}
+
+export const savedColours = (): Readonly<Record<string, string>> => meta.colours;
+
+export function saveColours(form: string, colours: string): void {
+  meta.colours = { ...meta.colours, [form]: colours };
   changed();
 }
 

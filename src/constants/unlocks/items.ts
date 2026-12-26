@@ -28,6 +28,21 @@ const ITEM_GOALS: Readonly<Record<string, { goal: Goal; secret?: boolean }>> = {
   growth: { goal: { kind: "count", stat: "classes", need: 5 } },
   greed: { goal: { kind: "count", stat: "coinsBanked", need: 2500 } },
   curse: { goal: stagesCleared(3), secret: true },
+  kindled: { goal: { kind: "best", stat: "level", need: 15 } },
+  emberheart: { goal: { kind: "count", stat: "executions", need: 60 } },
+  steadyhands: { goal: { kind: "count", stat: "perfects", need: 150 } },
+  paddedmail: { goal: { kind: "count", stat: "falls", need: 3 } },
+  rankkeeper: { goal: { kind: "best", stat: "rank", need: 3 } },
+  keenfinish: { goal: { kind: "count", stat: "executions", need: 400 } },
+  longbreak: { goal: { kind: "count", stat: "bigBreaks", need: 15 } },
+  widehand: { goal: { kind: "classesMastered", need: 1 } },
+  crystallens: { goal: stagesCleared(5) },
+  crystalbell: { goal: { kind: "count", stat: "events", need: 5 } },
+  quickrise: { goal: { kind: "count", stat: "falls", need: 8 } },
+  treasurenose: { goal: { kind: "count", stat: "chests", need: 40 } },
+  patron: { goal: { kind: "count", stat: "classes", need: 15 } },
+  starchart: { goal: { kind: "count", stat: "events", need: 12 } },
+  vowkeeper: { goal: { kind: "count", stat: "vowClears", need: 3 } },
 };
 
 export const ITEM_UNLOCKS: readonly UnlockDef[] = ARMORY_ITEMS.map((item) => {

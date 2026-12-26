@@ -70,3 +70,5 @@ export const STAGE_TIER: Readonly<Record<StageId, StageTier>> = {
   hive: 6,
   firstrift: 6,
 };
+
+export const FAR_STAGE_ORDER: readonly StageId[] = STAGE_ORDER.slice(STAGE_ORDER.indexOf("citadel") + 1);

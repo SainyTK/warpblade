@@ -13,3 +13,5 @@ export const seenIdsOf = (c: CharacterDef): string[] => [
 
 export const masteryKeysOf = (c: CharacterDef): string[] =>
   [c.forms.base, ...c.forms.classes].map((f) => masteryKey(c.id, f.id));
+
+export const pactSeenId = (pact: string): string => `pact:${pact}`;

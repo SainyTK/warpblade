@@ -1,3 +1,4 @@
+import { GRAND_DYES } from "../constants/grandDyes";
 import { MASTER_DYES } from "../constants/masterDyes";
 import { isPlaytestSession } from "../services/playtestStart";
 import type { FormId } from "../types/heroSheet";
@@ -5,7 +6,7 @@ import type { MasterDye } from "../types/masterDye";
 import type { MasteryGain } from "../types/mastery";
 import { BASE_FORM } from "../utils/forms";
 import { type MasteryRun, masteryEarned, masteryKey, rankOfPoints } from "../utils/mastery";
-import { runRates, savedMastery, savedStartForms, saveMastery, saveStartForm } from "./meta";
+import { runRates, saveColours, savedColours, savedMastery, savedStartForms, saveMastery, saveStartForm } from "./meta";
 
 export const MASTERY_SECRET = 2;
 export const MASTERY_DEEP = 6;
@@ -60,8 +61,34 @@ export const masteryRerolls = (heroId: string, formId: FormId): number =>
 export const mastered = (heroId: string, formId: FormId): boolean =>
   !isPlaytestSession() && masteryRank(heroId, formId) >= MASTERY_COLOURS;
 
-export const masterDye = (heroId: string, formId: FormId): MasterDye | null =>
-  mastered(heroId, formId) ? (MASTER_DYES[masteryKey(heroId, formId)] ?? null) : null;
+export type Colours = "first" | "master" | "grand";
+
+export function coloursOpen(heroId: string, formId: FormId): readonly Colours[] {
+  const rank = isPlaytestSession() ? 1 : masteryRank(heroId, formId);
+  return [
+    "first",
+    ...(rank >= MASTERY_COLOURS ? (["master"] as const) : []),
+    ...(rank >= MASTERY_GRAND ? (["grand"] as const) : []),
+  ];
+}
+
+export function wornColours(heroId: string, formId: FormId): Colours {
+  const open = coloursOpen(heroId, formId);
+  const chosen = savedColours()[masteryKey(heroId, formId)];
+  return open.find((colours) => colours === chosen) ?? open[open.length - 1];
+}
+
+export function wearColours(heroId: string, formId: FormId, colours: Colours): void {
+  if (coloursOpen(heroId, formId).includes(colours)) {
+    saveColours(masteryKey(heroId, formId), colours);
+  }
+}
+
+export function masterDye(heroId: string, formId: FormId): MasterDye | null {
+  const worn = wornColours(heroId, formId);
+  const dyes = worn === "grand" ? GRAND_DYES : MASTER_DYES;
+  return worn === "first" ? null : (dyes[masteryKey(heroId, formId)] ?? null);
+}
 
 export function startForm(heroId: string): FormId {
   const chosen = savedStartForms()[heroId];

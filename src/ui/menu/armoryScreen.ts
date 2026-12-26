@@ -1,6 +1,6 @@
 import "./listRows.css";
 import "../armory/armory.css";
-import { ARMORY_ITEMS, ARMORY_SECTION_OF, ARMORY_SECTIONS } from "../../constants/armory";
+import { ARMORY_ITEMS, ARMORY_SECTIONS, sectionOf } from "../../constants/armory";
 import { sfx } from "../../services/audio";
 import { bank, refundAll, refundValue } from "../../store/meta";
 import { itemShown } from "../../store/unlocks";
@@ -43,7 +43,7 @@ export function armoryScreen(): MenuView {
   const shown = ARMORY_ITEMS.filter((item) => itemShown(item.id));
   const scroll = el("div", "menu-scroll rows");
   for (const heading of ARMORY_SECTIONS) {
-    const items = shown.filter((item) => ARMORY_SECTION_OF[item.kind] === heading);
+    const items = shown.filter((item) => sectionOf(item) === heading);
     if (items.length) scroll.append(section(heading, items.map(armoryRow)));
   }
   const hidden = ARMORY_ITEMS.length - shown.length;

@@ -1,6 +1,7 @@
 import { CHARACTERS } from "../heroes/roster";
 import type { Achievement, AchievementGroup } from "../types/achievement";
 import type { CharacterDef } from "../types/character";
+import { COIN_FEATS, FOE_FEATS, HERO_FEATS, JOURNEY_FEATS, SKILL_FEATS, STAGE_FEATS } from "./feats";
 
 /** clear wave 10 with a hero: every hero in the roster has one, with the same reward */
 function heroTrial(c: CharacterDef): Achievement {
@@ -23,7 +24,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     id: "wave-5",
     name: "Into the Rift",
     text: "Reach Oakheart.",
-    group: "Waves",
+    group: "Stages",
     goal: { kind: "best", stat: "wave", need: 5 },
     reward: 15,
   },
@@ -31,7 +32,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     id: "wave-10",
     name: "Night Watch",
     text: "Reach the Bog Hulk.",
-    group: "Waves",
+    group: "Stages",
     goal: { kind: "best", stat: "wave", need: 10 },
     reward: 30,
   },
@@ -39,7 +40,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     id: "wave-15",
     name: "Deep Rift",
     text: "Reach the Gloam Shepherd.",
-    group: "Waves",
+    group: "Stages",
     goal: { kind: "best", stat: "wave", need: 15 },
     reward: 60,
   },
@@ -47,20 +48,23 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     id: "wave-20",
     name: "Last Era",
     text: "Reach the Rift Warden.",
-    group: "Waves",
+    group: "Stages",
     goal: { kind: "best", stat: "wave", need: 20 },
     reward: 100,
   },
   {
     id: "stage-clear",
     name: "Warpblade",
-    text: "Clear the stage.",
-    group: "Waves",
+    text: "Clear a stage.",
+    group: "Stages",
     goal: { kind: "count", stat: "clears", need: 1 },
     reward: 300,
     hiddenUntil: "wave-20",
   },
+  ...STAGE_FEATS,
+  ...JOURNEY_FEATS,
   ...CHARACTERS.map(heroTrial),
+  ...HERO_FEATS,
   {
     id: "kills-100",
     name: "Culling",
@@ -226,6 +230,8 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     goal: { kind: "classesMastered", need: 1 },
     reward: 150,
   },
+  ...FOE_FEATS,
+  ...SKILL_FEATS,
   ...CHARACTERS.flatMap((c) => c.achievements),
   {
     id: "banked-500",
@@ -260,7 +266,15 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     goal: { kind: "heroesBought", need: 1 },
     reward: 50,
   },
+  ...COIN_FEATS,
 ];
 
 /** the groups in the order the Achievements page shows them */
-export const ACHIEVEMENT_GROUPS: readonly AchievementGroup[] = ["Waves", "Heroes", "Foes", "Skill", "Coins"];
+export const ACHIEVEMENT_GROUPS: readonly AchievementGroup[] = [
+  "Stages",
+  "Journeys",
+  "Heroes",
+  "Foes",
+  "Skill",
+  "Coins",
+];

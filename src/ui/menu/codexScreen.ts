@@ -2,17 +2,21 @@ import "./listRows.css";
 import "../achievements/achievements.css";
 import "../unlocks/unlocks.css";
 import { ARMORY_ITEMS } from "../../constants/armory";
+import { ENDING_IDS, ENDINGS } from "../../constants/ending";
+import { PACTS } from "../../constants/pacts";
 import { CHARACTERS } from "../../heroes/roster";
-import { endingRecord } from "../../store/ending";
-import { MASTERY_SECRET } from "../../store/mastery";
+import { endingRecord, lookAtEnding } from "../../store/ending";
+import { MASTERY_DEEP, MASTERY_SECRET } from "../../store/mastery";
 import { hasSeen } from "../../store/seen";
 import { itemUnlock } from "../../store/unlocks";
 import type { ArmoryItem } from "../../types/armory";
+import type { PactDef } from "../../types/bond";
 import type { CharacterDef } from "../../types/character";
+import type { EndingId } from "../../types/ending";
 import type { AscensionDef, FormDef, TechniqueDef } from "../../types/form";
 import type { MenuView } from "../../types/menu";
 import { BASE_FORM, formOf } from "../../utils/forms";
-import { ascensionSeenId, formSeenId, techniqueSeenId } from "../../utils/seen";
+import { ascensionSeenId, formSeenId, pactSeenId, techniqueSeenId } from "../../utils/seen";
 import { atlasIconUrl } from "../atlasIcon";
 import { techniqueBadge } from "../techniqueBadge";
 import { type CodexEntry, codexRow } from "../unlocks/codexRow";
@@ -43,6 +47,14 @@ function formEntry(c: CharacterDef, f: FormDef): CodexEntry {
   return { state: "locked", icon, name: f.name, hint: "Advance into it at level 8" };
 }
 
+function techniqueHint(c: CharacterDef, t: TechniqueDef): string {
+  if (t.secret) {
+    return `Opens at Mastery ${t.deep ? MASTERY_DEEP : MASTERY_SECRET}`;
+  }
+  const needs = t.needs?.map((id) => c.forms.techniques.find((other) => other.id === id)?.name ?? id);
+  return needs ? `Hold ${needs.join(" and ")}` : "Take it in a run";
+}
+
 function techniqueEntry(c: CharacterDef, t: TechniqueDef): CodexEntry {
   const accent = formOf(c, t.form ?? BASE_FORM).look.accent;
   const icon = techniqueBadge(c.id, t, 2, accent);
@@ -50,7 +62,7 @@ function techniqueEntry(c: CharacterDef, t: TechniqueDef): CodexEntry {
   if (hasSeen(techniqueSeenId(t.id))) {
     return { state: "found", icon, name: t.name, text: `${owner}${t.target}: ${t.ranks.join(" ")}` };
   }
-  const hint = t.secret ? `${owner}Opens at Mastery ${MASTERY_SECRET}` : `${owner}Take it in a run`;
+  const hint = `${owner}${techniqueHint(c, t)}`;
   return { state: "locked", icon, name: t.secret ? undefined : t.name, hint };
 }
 
@@ -71,10 +83,21 @@ function heroRows(c: CharacterDef): HTMLElement[] {
   ];
 }
 
-function endingEntry(): HTMLElement {
-  const item = menuItem("The ending", () => showScreen("ending"));
+function endingItem(id: EndingId): HTMLElement {
+  const item = menuItem(ENDINGS[id].title, () => {
+    lookAtEnding(id);
+    showScreen("ending");
+  });
   item.dataset.opens = "ending";
-  return section("Story", [item]);
+  return item;
+}
+
+function pactEntry(pact: PactDef): CodexEntry {
+  const icon = iconImage(atlasIconUrl(pact.id));
+  if (hasSeen(pactSeenId(pact.id))) {
+    return { state: "found", icon, name: pact.name, text: `${pact.gift} ${pact.cost}` };
+  }
+  return { state: "locked", icon, name: pact.name, hint: "Make it on an Expedition" };
 }
 
 export function codexScreen(): MenuView {
@@ -83,10 +106,13 @@ export function codexScreen(): MenuView {
   const scroll = document.createElement("div");
   scroll.className = "menu-scroll rows";
   scroll.append(section("Armory", items), ...heroes.map(({ c, rows }) => section(c.name, rows)));
-  if (endingRecord()) {
-    scroll.prepend(endingEntry());
+  const pacts = PACTS.map((pact) => codexRow(pactEntry(pact)));
+  scroll.append(section("Pacts", pacts));
+  const endings = ENDING_IDS.filter((id) => endingRecord(id));
+  if (endings.length) {
+    scroll.prepend(section("Story", endings.map(endingItem)));
   }
-  const counted = [...items, ...heroes.flatMap(({ rows }) => rows)];
+  const counted = [...items, ...pacts, ...heroes.flatMap(({ rows }) => rows)];
   const count = counted.filter((row) => row.dataset.state === "found").length;
   const content = document.createElement("div");
   content.className = "menu-sub";

@@ -354,3 +354,8 @@
 .run-mastery-head .run-mastery-up {
   color: var(--heal);
 }
+.run-mastery-next {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--mist);
+}

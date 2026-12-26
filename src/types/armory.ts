@@ -4,7 +4,7 @@ import type { FormId } from "./heroSheet";
 import type { MasteryPoints } from "./mastery";
 import type { StatKey } from "./stats";
 
-export type ArmorySection = "Stats" | "Picks" | "Gear" | "Fortune";
+export type ArmorySection = "Stats" | "Picks" | "Crystal" | "Gear" | "Fortune";
 
 interface ItemBase {
   id: string;
@@ -12,6 +12,7 @@ interface ItemBase {
   levelText: string;
   levels: number;
   firstPrice: number;
+  section?: ArmorySection;
 }
 
 export interface StatItem extends ItemBase {
@@ -88,6 +89,7 @@ export interface MetaSave {
   seen: string[];
   mastery: MasteryPoints;
   startForms: Record<string, FormId>;
+  colours: Record<string, string>;
 }
 
 export interface LegacyShopPrice {

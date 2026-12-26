@@ -1,3 +1,4 @@
+import { MASTERY_REWARDS } from "../../constants/masteryRewards";
 import { CHARACTERS } from "../../heroes/roster";
 import type { MasteryGain } from "../../types/mastery";
 import { formOf } from "../../utils/forms";
@@ -21,5 +22,6 @@ export function masteryGain(gain: MasteryGain): HTMLElement {
   }
   const gained = Math.min(gain.gained, gain.after - span.from);
   box.append(goalBar(gain.after - span.from, span.to - span.from, gained));
+  box.append(el("p", "run-mastery-next", `Mastery ${rank + 1}: ${MASTERY_REWARDS[rank + 1]}`));
   return box;
 }

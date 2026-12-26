@@ -1,1 +1,36 @@
-{ "size": 64, "columns": 6, "icons": [] }
+{
+  "size": 64,
+  "columns": 6,
+  "icons": [
+    "heavyblows",
+    "thickhides",
+    "quickfeet",
+    "fullfield",
+    "gildedhost",
+    "thincrystal",
+    "nohearts",
+    "glassoath",
+    "silentcrystal",
+    "fewwords",
+    "longfall",
+    "angrylords",
+    "kindled",
+    "emberheart",
+    "steadyhands",
+    "paddedmail",
+    "rankkeeper",
+    "keenfinish",
+    "longbreak",
+    "widehand",
+    "crystallens",
+    "crystalbell",
+    "quickrise",
+    "treasurenose",
+    "patron",
+    "starchart",
+    "vowkeeper",
+    "expedition",
+    "lords",
+    "daily"
+  ]
+}
