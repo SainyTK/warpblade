@@ -28,7 +28,7 @@ export const dunetyrant = paintedFoe({
     {
       id: "bite",
       color: "gold",
-      reach: [0, 100],
+      reach: [0, 78],
       wind: 0.68,
       lasts: 0.46,
       rest: 0.8,

@@ -25,7 +25,7 @@ export const cactusidol = paintedFoe({
     {
       id: "punch",
       color: "gold",
-      reach: [0, 44],
+      reach: [0, 38],
       wind: 0.62,
       lasts: 0.4,
       rest: 0.85,

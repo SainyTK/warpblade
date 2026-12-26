@@ -10,7 +10,7 @@ const QUAKE_AHEAD = 28;
 const SKULL: ShotSpec = {
   look: { style: "bone", ramp: BONE_RAMP, size: 7 },
   speed: 0,
-  hit: 13,
+  hit: 11,
   gravity: 420,
   bounces: 1,
 };
@@ -31,7 +31,7 @@ export const charnelgiant = paintedFoe({
     {
       id: "punch",
       color: "gold",
-      reach: [0, 72],
+      reach: [0, 66],
       wind: 0.72,
       lasts: 0.45,
       rest: 0.95,

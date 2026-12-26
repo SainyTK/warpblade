@@ -35,7 +35,7 @@ export const marrowking = paintedFoe({
     {
       id: "sweep",
       color: "gold",
-      reach: [0, 92],
+      reach: [0, 80],
       wind: 0.66,
       lasts: 0.46,
       rest: 0.75,
@@ -69,7 +69,7 @@ export const marrowking = paintedFoe({
     {
       id: "call",
       color: "gold",
-      reach: [0, 62],
+      reach: [0, 52],
       weight: 0.6,
       phase: 2,
       wind: 0.8,

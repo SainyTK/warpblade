@@ -10,7 +10,7 @@ export const rattlepup = paintedFoe({
     {
       id: "nip",
       color: "gold",
-      reach: [0, 36],
+      reach: [0, 30],
       wind: 0.5,
       lasts: 0.32,
       rest: 0.7,

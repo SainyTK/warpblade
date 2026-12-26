@@ -18,7 +18,7 @@ export const skullbat = paintedFoe({
       cool: [2.4, 3.8],
       lean: -26,
       pushes: [{ from: 0, to: 0.32, home: 205 }],
-      strikes: [{ from: 0, to: 0.32, box: [-6, -7, 11, 8], hit: 7 }],
+      strikes: [{ from: 0, to: 0.32, box: [-6, -7, 11, 8], hit: 5 }],
     },
   ],
 });

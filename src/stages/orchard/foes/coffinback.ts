@@ -14,7 +14,7 @@ export const coffinback = paintedFoe({
     {
       id: "shovel",
       color: "gold",
-      reach: [0, 52],
+      reach: [0, 46],
       wind: 0.62,
       lasts: 0.4,
       rest: 0.85,
@@ -26,7 +26,7 @@ export const coffinback = paintedFoe({
     {
       id: "ram",
       color: "red",
-      reach: [60, 134],
+      reach: [50, 116],
       weight: 0.8,
       wind: 0.78,
       lasts: 0.62,

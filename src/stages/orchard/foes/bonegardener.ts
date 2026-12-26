@@ -5,7 +5,7 @@ import type { FloorBlast, FloorPool, ShotSpec } from "../../../types/foeMoves";
 import { BONE_RAMP, BRIAR_RAMP, GRAVE_LIGHT } from "../colors";
 
 const SEED: ShotSpec = { look: { style: "stone", ramp: BONE_RAMP, size: 2.6 }, speed: 0, hit: 5, gravity: 460 };
-const SPROUT: FloorBlast = { half: 11, tall: 32, warn: 0.65, live: 0.16, hit: 11, ramp: BONE_RAMP };
+const SPROUT: FloorBlast = { half: 11, tall: 32, warn: 0.65, live: 0.16, hit: 10, ramp: BONE_RAMP };
 const BRIAR: FloorPool = { half: 20, seconds: 4.2, every: 0.9, hit: 5, ramp: BRIAR_RAMP };
 const ROWS = [-34, 0, 34] as const;
 const FLIGHT = 0.6;

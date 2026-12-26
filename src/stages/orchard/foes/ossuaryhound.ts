@@ -31,13 +31,13 @@ export const ossuaryhound = paintedFoe({
     {
       id: "snap",
       color: "gold",
-      reach: [0, 76],
+      reach: [0, 66],
       wind: 0.6,
       lasts: 0.42,
       rest: 0.7,
       cool: [1, 1.7],
       lean: -16,
-      pushes: [{ from: 0, to: 0.12, vx: 140 }],
+      pushes: [{ from: 0, to: 0.12, vx: 220 }],
       strikes: [{ from: 0.02, to: 0.18, box: [8, -38, 45, -2], hit: 16 }],
     },
     {

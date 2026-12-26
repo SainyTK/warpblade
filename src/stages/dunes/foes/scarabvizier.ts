@@ -10,18 +10,18 @@ export const scarabvizier = paintedFoe({
   body: { half: 13, tall: 60 },
   role: "brute",
   light: NOON,
-  gait: { style: "march", speed: 30, keep: 64, back: 26 },
+  gait: { style: "march", speed: 30, keep: 58, back: 26 },
   attacks: [
     {
       id: "sweep",
       color: "gold",
-      reach: [0, 74],
+      reach: [0, 66],
       wind: 0.64,
       lasts: 0.44,
       rest: 0.7,
       cool: [1, 1.7],
       lean: -14,
-      pushes: [{ from: 0, to: 0.12, vx: 130 }],
+      pushes: [{ from: 0, to: 0.12, vx: 200 }],
       strikes: [{ from: 0.03, to: 0.2, box: [2, -30, 46, 0], hit: 15 }],
     },
     {
@@ -37,7 +37,7 @@ export const scarabvizier = paintedFoe({
     {
       id: "wings",
       color: "red",
-      reach: [40, 200],
+      reach: [40, 168],
       phase: 2,
       wind: 0.85,
       lasts: 0.6,
@@ -50,7 +50,7 @@ export const scarabvizier = paintedFoe({
     {
       id: "brood",
       color: "gold",
-      reach: [0, 52],
+      reach: [0, 40],
       weight: 0.7,
       phase: 2,
       wind: 0.7,

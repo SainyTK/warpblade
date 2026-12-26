@@ -10,7 +10,7 @@ export const bonereaper = paintedFoe({
     {
       id: "reap",
       color: "gold",
-      reach: [0, 56],
+      reach: [0, 52],
       wind: 0.66,
       lasts: 0.42,
       rest: 0.9,
@@ -22,7 +22,7 @@ export const bonereaper = paintedFoe({
     {
       id: "hook",
       color: "red",
-      reach: [16, 62],
+      reach: [16, 58],
       weight: 0.6,
       wind: 0.82,
       lasts: 0.45,

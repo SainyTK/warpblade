@@ -16,7 +16,7 @@ export const sandshade = paintedFoe({
     {
       id: "cross",
       color: "gold",
-      reach: [0, 50],
+      reach: [0, 48],
       wind: 0.58,
       lasts: 0.36,
       rest: 0.75,

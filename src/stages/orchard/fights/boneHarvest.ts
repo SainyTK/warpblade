@@ -53,7 +53,7 @@ export const boneHarvest: BossScript = {
   every: [7, 5.5],
   matter: "rift",
   roar: "shoot",
-  hit: 18,
+  hit: 16,
   beats: (phase) => {
     const season = SEASONS[phase === 1 ? 1 : phase === 2 ? 2 : 3];
     const grove: BoneTree[] = [];

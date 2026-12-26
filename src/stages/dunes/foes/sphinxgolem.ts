@@ -22,7 +22,7 @@ export const sphinxgolem = paintedFoe({
     {
       id: "swat",
       color: "gold",
-      reach: [0, 66],
+      reach: [0, 60],
       wind: 0.68,
       lasts: 0.45,
       rest: 0.9,

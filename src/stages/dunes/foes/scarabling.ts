@@ -11,7 +11,7 @@ export const scarabling = paintedFoe({
     {
       id: "butt",
       color: "gold",
-      reach: [0, 32],
+      reach: [0, 28],
       wind: 0.5,
       lasts: 0.32,
       rest: 0.7,

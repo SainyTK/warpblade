@@ -15,7 +15,7 @@ const GAZE: Beam = {
   half: 2.5,
   warn: GAZE_WARN,
   live: 0.5,
-  hit: 14,
+  hit: 12,
   ramp: VENOM_RAMP,
   sweep: [0, 0],
 };

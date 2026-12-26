@@ -19,7 +19,7 @@ export const sandgnat = paintedFoe({
       cool: [2.6, 4.2],
       lean: -30,
       pushes: [{ from: 0, to: 0.3, home: 220 }],
-      strikes: [{ from: 0, to: 0.3, box: [-4, -5, 13, 5], hit: 7 }],
+      strikes: [{ from: 0, to: 0.3, box: [-4, -5, 13, 5], hit: 5 }],
     },
   ],
   more: { takes: shadedByNoon },
