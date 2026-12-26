@@ -1,0 +1,98 @@
+{
+  "look": "a jolly round badger drummer: thick dark brown and grey fur with a white striped face, an enormous round bare cream belly painted with one bold blue swirl, an open teal festival jacket with white waves, a rolled white headband, and a short fat drumstick in each paw.",
+  "height": 64,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing proud with the belly pushed out, drumsticks resting on the shoulders"
+      ],
+      [
+        "walk1",
+        "waddling forward, left foot ahead, belly swinging"
+      ],
+      [
+        "walk2",
+        "waddling forward, right foot ahead, belly swinging"
+      ],
+      [
+        "wind",
+        "leaning far back, belly sucked in, arms pulled back, cheeks puffed"
+      ],
+      [
+        "bump",
+        "belly thrust far forward like a battering ram, arms flung back, feet off balance"
+      ],
+      [
+        "raise",
+        "both drumsticks raised high above his head, belly swollen round, eyes shut"
+      ],
+      [
+        "boom",
+        "both drumsticks smacked down on his own belly, belly rippling, mouth wide open"
+      ],
+      [
+        "hurt",
+        "tipped over backward, sitting down, dazed, drumsticks dropped"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "bump/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "bump": {
+      "frames": [
+        "bump"
+      ]
+    },
+    "boom/wind": {
+      "frames": [
+        "raise"
+      ]
+    },
+    "boom": {
+      "frames": [
+        "boom"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "bump",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "boom/recover": {
+      "frames": [
+        "boom",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

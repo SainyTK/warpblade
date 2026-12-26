@@ -1,0 +1,97 @@
+{
+  "look": "a stooped sly mask seller: hidden under a long plum purple hooded cloak with only two glowing yellow eyes and a long crooked nose showing, thin grey hands with long fingers, and a tall wooden rack strapped to the back hung with many small festival masks in white, red, blue, gold and green.",
+  "height": 78,
+  "key": "magenta",
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "stooped, rubbing the hands together, rack of masks towering behind"
+      ],
+      [
+        "walk1",
+        "shuffling forward, left foot ahead, leaning on a short cane"
+      ],
+      [
+        "walk2",
+        "shuffling forward, right foot ahead, leaning on a short cane"
+      ],
+      [
+        "wind",
+        "one hand drawn back behind the head holding a white mask by its edge, leaning back"
+      ],
+      [
+        "throw",
+        "arm flung forward after a throw, fingers spread, cloak swinging"
+      ],
+      [
+        "raise",
+        "cloak thrown wide open with both arms, dozens of masks glowing inside, eyes blazing"
+      ],
+      [
+        "laugh",
+        "both hands raised to the sky, head back, cackling, masks rattling on the rack"
+      ],
+      [
+        "hurt",
+        "stumbling back, hood slipping, masks falling off the rack"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "walk2"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "throw/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "throw": {
+      "frames": [
+        "throw"
+      ]
+    },
+    "sale/wind": {
+      "frames": [
+        "raise"
+      ]
+    },
+    "sale": {
+      "frames": [
+        "laugh"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "throw",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "sale/recover": {
+      "frames": [
+        "laugh",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

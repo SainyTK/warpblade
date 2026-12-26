@@ -1,0 +1,101 @@
+{
+  "look": "a lanky reveler walking on two very tall thin bamboo stilts that are more than half of the whole height: baggy patchwork trousers in turquoise and lemon yellow, a striped white shirt, a long beaked bird mask in white with black eye rings, a tall feathered hat, and a long paper streamer tied to each wrist.",
+  "height": 112,
+  "air": [
+    "vault"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "balancing upright on both stilts, arms out for balance"
+      ],
+      [
+        "walk1",
+        "a long stride, left stilt far forward, body leaning"
+      ],
+      [
+        "walk2",
+        "a long stride, right stilt far forward, body leaning"
+      ],
+      [
+        "wind",
+        "standing on the rear stilt, the front stilt pulled up and back, knee to the chest"
+      ],
+      [
+        "kick",
+        "the front stilt kicked out long and straight to the right near the floor, body leaning back"
+      ],
+      [
+        "crouch",
+        "bent low, both knees folded over the stilts, arms swept back, about to spring"
+      ],
+      [
+        "vault",
+        "high in the air, both stilts together pointing straight down like two spears, arms up, streamers trailing"
+      ],
+      [
+        "hurt",
+        "tipping over backward, stilts splayed, hat flying off"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "kick/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "kick": {
+      "frames": [
+        "kick"
+      ]
+    },
+    "vault/wind": {
+      "frames": [
+        "crouch"
+      ]
+    },
+    "vault": {
+      "frames": [
+        "vault"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "kick",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "vault/recover": {
+      "frames": [
+        "crouch",
+        "idle"
+      ],
+      "fps": 2
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

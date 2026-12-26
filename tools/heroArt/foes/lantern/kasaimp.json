@@ -1,0 +1,100 @@
+{
+  "look": "a mischievous barefoot imp with bright sky blue skin, a wide fanged smirk, one small curved horn and spiky black hair, wearing a short yellow festival coat with a black sash, carrying a big oil-paper umbrella in deep violet with white rings and a sharp steel tip.",
+  "height": 62,
+  "air": [
+    "leap",
+    "float"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "crouched on its toes, closed umbrella resting on the shoulder like a spear"
+      ],
+      [
+        "walk1",
+        "skipping forward, left leg up, closed umbrella behind"
+      ],
+      [
+        "walk2",
+        "skipping forward, right leg up, closed umbrella behind"
+      ],
+      [
+        "wind",
+        "closed umbrella pulled far back at the hip with both hands like a spear, leaning back"
+      ],
+      [
+        "strike",
+        "a long low lunge, the closed umbrella stabbed straight forward, steel tip first"
+      ],
+      [
+        "leap",
+        "squatting deep on the floor, open umbrella held low behind it, looking up, about to jump"
+      ],
+      [
+        "float",
+        "falling feet together through the air, holding the wide open umbrella overhead, grinning down"
+      ],
+      [
+        "hurt",
+        "knocked back, umbrella turned inside out, tongue out"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "stab/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "stab": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "drop/wind": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "drop": {
+      "frames": [
+        "float"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "strike",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "drop/recover": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

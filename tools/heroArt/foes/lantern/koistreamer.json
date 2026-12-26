@@ -1,0 +1,89 @@
+{
+  "look": "a living carp streamer, a long flowing cloth fish that swims through the air: a tube body of cobalt blue and white silk scales with orange fins, a big round open mouth ringed with gold, huge round white eyes, and long torn silk ribbons for a tail.",
+  "height": 40,
+  "floats": true,
+  "sheets": {
+    "main": [
+      [
+        "fly1",
+        "swimming level, body in a gentle S curve, tail ribbons up"
+      ],
+      [
+        "fly2",
+        "swimming level, body in the opposite S curve, tail ribbons down"
+      ],
+      [
+        "wind",
+        "bunched up short and fat like a spring, mouth closed, eyes narrowed"
+      ],
+      [
+        "dash",
+        "stretched out long and perfectly straight, mouth wide open, tail ribbons streaming straight behind"
+      ],
+      [
+        "coil",
+        "body curled into a tight ring, tail near the mouth"
+      ],
+      [
+        "whirl",
+        "uncurling, tail ribbons whipped around in front in a wide arc"
+      ],
+      [
+        "recover",
+        "drooping like wet cloth, both ends hanging down"
+      ],
+      [
+        "hurt",
+        "twisted and folded, eyes spinning"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "drift": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "dash/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "dash": {
+      "frames": [
+        "dash"
+      ]
+    },
+    "whirl/wind": {
+      "frames": [
+        "coil"
+      ]
+    },
+    "whirl": {
+      "frames": [
+        "whirl"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "recover"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

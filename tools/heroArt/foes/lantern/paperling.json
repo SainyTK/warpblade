@@ -1,0 +1,79 @@
+{
+  "look": "a tiny living paper doll folded from crisp white origami paper with sharp creases: a square flat head wearing a folded paper samurai helmet with two pointed horns, two dots for eyes and one bold red brush stroke for a mouth, a cobalt blue wave pattern printed on its paper coat, thin folded arms and legs, a little paper sword.",
+  "height": 36,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing at attention, paper sword on the shoulder"
+      ],
+      [
+        "walk1",
+        "marching stiffly, left leg kicked out straight, arm swinging"
+      ],
+      [
+        "walk2",
+        "marching stiffly, right leg kicked out straight, arm swinging"
+      ],
+      [
+        "wind",
+        "leaning far back, paper sword raised behind its head in both hands"
+      ],
+      [
+        "strike",
+        "lunging forward, body bent flat, paper sword chopped down in front"
+      ],
+      [
+        "recover",
+        "crumpled and bent at the waist, helmet askew, sword drooping"
+      ],
+      [
+        "hurt",
+        "blown backward like a loose sheet, body curved, limbs fluttering"
+      ],
+      [
+        "bow",
+        "bowing politely"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 9,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "recover"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}
