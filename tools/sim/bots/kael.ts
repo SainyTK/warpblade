@@ -4,6 +4,7 @@ import type { Bot, Pad, Seen } from "./types.ts";
 
 const REACTION = 0.17;
 const WARD_REACH = 62;
+const WORTH_A_WARD = 2;
 const SWORD_REACH = 120;
 const SKILL_ENERGY = 40;
 const THROW_EVERY = 14;
@@ -53,7 +54,8 @@ function dance(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
 function ward(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
   const warding = game.state.hero.run?.id === "ward";
   const threat = seen.find((s) => s.gap < WARD_REACH && s.foe.duel.tell && s.foe.duel.tellFor > REACTION);
-  if (threat?.foe.duel.tell === "gold" && threat.ahead && threat.foe.duel.broken <= 0) {
+  const golds = seen.filter((s) => s.gap < WARD_REACH && s.ahead && s.foe.duel.tell === "gold").length;
+  if (threat?.foe.duel.tell === "gold" && threat.ahead && threat.foe.duel.broken <= 0 && golds >= WORTH_A_WARD) {
     pad.walk(0);
     pad.hold("core", true);
     return true;
