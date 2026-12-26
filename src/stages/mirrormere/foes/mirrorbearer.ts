@@ -6,11 +6,11 @@ import { SILVER } from "../colors";
 const FLASH_WIND = 0.85;
 const GLARE: Beam = {
   from: [23, 17],
-  length: 92,
+  length: 78,
   half: 8,
   warn: FLASH_WIND,
   live: 0.32,
-  hit: 10,
+  hit: 8,
   ramp: SILVER,
   sweep: [0, 0],
 };
@@ -37,12 +37,12 @@ export const mirrorbearer = paintedFoe({
     {
       id: "flash",
       color: "red",
-      reach: [30, 100],
-      weight: 0.4,
+      reach: [30, 86],
+      weight: 0.3,
       wind: FLASH_WIND,
       lasts: 0.5,
       rest: 1,
-      cool: [6.6, 8.4],
+      cool: [8, 10],
       warns: [{ at: 0, play: (e) => fireBeam(e, GLARE) }],
     },
   ],

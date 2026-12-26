@@ -10,7 +10,7 @@ const RAY: Beam = {
   half: 3,
   warn: RAY_WIND,
   live: 0.5,
-  hit: 9,
+  hit: 8,
   ramp: PRISM,
   sweep: [-1.25, -0.2],
 };
@@ -42,7 +42,7 @@ export const prismdragonfly = paintedFoe({
       wind: RAY_WIND,
       lasts: 0.6,
       rest: 1,
-      cool: [7, 9],
+      cool: [8, 10],
       warns: [{ at: 0, play: (e) => fireBeam(e, RAY) }],
     },
   ],

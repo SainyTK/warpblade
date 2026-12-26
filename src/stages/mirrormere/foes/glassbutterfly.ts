@@ -3,7 +3,7 @@ import type { ShotSpec } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { AMBER } from "../colors";
 
-const PANE: ShotSpec = { look: { style: "needle", ramp: AMBER, size: 3.4 }, speed: 118, hit: 7, life: 1.9 };
+const PANE: ShotSpec = { look: { style: "needle", ramp: AMBER, size: 3.4 }, speed: 118, hit: 6, life: 1.9 };
 
 export const glassbutterfly = paintedFoe({
   body: { half: 9, tall: 14 },
@@ -14,12 +14,12 @@ export const glassbutterfly = paintedFoe({
     {
       id: "strike",
       color: "gold",
-      reach: [24, 130],
+      reach: [24, 112],
       lift: 100,
       wind: 0.6,
       lasts: 0.36,
       rest: 0.7,
-      cool: [3, 4.4],
+      cool: [4.6, 6.6],
       lean: -14,
       cues: [{ at: 0.02, play: (e) => shoot(e, PANE, [8, 0]) }],
     },

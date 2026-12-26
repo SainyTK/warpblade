@@ -7,9 +7,9 @@ const never = (): boolean => false;
 const DASH = {
   color: "gold",
   lasts: 0.4,
-  cool: [1.5, 2.3],
+  cool: [1.9, 2.8],
   pushes: [{ from: 0, to: 0.22, vx: 400 }],
-  strikes: [{ from: 0, to: 0.22, box: [-12, -26, 26, 0], hit: 11 }],
+  strikes: [{ from: 0, to: 0.22, box: [-12, -26, 26, 0], hit: 10 }],
 } as const satisfies Partial<FoeAttack>;
 
 export const rippleblade = paintedFoe({
