@@ -11,7 +11,7 @@ import { muzzleAt } from "../shared/shot";
 import { applyShell, everyShell, readyShells, type Shell, shellRamp } from "./shells";
 
 const SPOTS = { first: 70, apart: 45, close: 30, count: 3, more: 2 } as const;
-const BATTERY = { power: 0.75, first: 38 } as const;
+const BATTERY = { power: 0.85, first: 38 } as const;
 const HIGH = 150;
 const FALL = 520;
 const FIRST = 0.3;

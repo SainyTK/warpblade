@@ -127,6 +127,7 @@ function inLine(game: Game, seen: readonly Seen[]): Seen[] {
 
 const FIRING = new Set(["beamFull", "beamHold"]);
 const BATTERY_ROUNDS = 4;
+const CALM_REACH = 100;
 
 const heldRank = (game: Game, id: string): number => game.state.progress.build.techniques[id] ?? 0;
 
@@ -164,7 +165,8 @@ function siege(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crowd: n
     return;
   }
   const battery = chose(game, "ca_battery");
-  if (battery ? own.rounds >= BATTERY_ROUNDS && line.length >= 2 : hero.energy >= 40 && crowd >= 3) {
+  const calm = !seen.some((s) => s.foe.duel.tell && s.gap < CALM_REACH);
+  if (battery ? calm && own.rounds >= BATTERY_ROUNDS && line.length >= 2 : hero.energy >= 40 && crowd >= 3) {
     tap(pad, "skill");
     return;
   }
