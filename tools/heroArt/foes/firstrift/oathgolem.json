@@ -1,0 +1,26 @@
+{
+  "look": "a giant built of broken dark grey tombstones bound together with black chains, a dozen old rusty swords stuck in its back and shoulders like spines, a small square stone head with a cracked iron crown, one big glowing red rune in its chest, and huge stone fists.",
+  "height": 118,
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, fists resting on the floor like an ape"],
+      ["walk1", "a heavy step, left fist forward on the floor"],
+      ["walk2", "a heavy step, right fist forward on the floor"],
+      ["wind", "one huge fist drawn far back behind its head, chest rune bright"],
+      ["punch", "fist driven forward and down into the floor ahead, body leaning after it"],
+      ["raise", "standing tall, both fists raised together high overhead, swords on its back shaking"],
+      ["bury", "bent over with both arms sunk into the floor up to the elbows, red light in the cracks"],
+      ["hurt", "tilting back, stones coming loose, one arm hanging by its chain"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["punch"] },
+    "swords/wind": { "frames": ["raise", "bury"], "fps": 2 },
+    "swords": { "frames": ["bury"] },
+    "recover": { "frames": ["bury"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "look": "a veiled blade dancer with a long black braid, flowing magenta and black silk trousers and sash, gold bangles, a gold veil over the lower face, bare feet, holding two curved crescent moon swords, one in each hand.",
+  "height": 80,
+  "sheets": {
+    "main": [
+      ["idle", "poised on one toe, one sword overhead, one held low, hips turned"],
+      ["run1", "running lightly, left leg forward, swords trailing behind"],
+      ["run2", "running lightly, right leg forward, swords trailing behind"],
+      ["wind", "crouched and twisted, both swords crossed behind her back, eyes over the shoulder"],
+      ["cut", "a wide step forward, both swords cut out in front one above the other, silks streaming back"],
+      ["spin", "spinning on one foot, both arms out wide with the swords level, silks in a circle"],
+      ["vanish", "sinking low on one knee, half of her body breaking into magenta shards"],
+      ["hurt", "bent backward, braid flying, one sword dropped"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["run1", "idle", "run2", "idle"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cut"] },
+    "behind/wind": { "frames": ["vanish", "wind"], "fps": 4 },
+    "behind": { "frames": ["cut"] },
+    "spin/wind": { "frames": ["idle"] },
+    "spin": { "frames": ["spin", "cut"], "fps": 10, "loop": true },
+    "recover": { "frames": ["vanish"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

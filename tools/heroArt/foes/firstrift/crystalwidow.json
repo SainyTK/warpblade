@@ -1,0 +1,27 @@
+{
+  "look": "a giant spider with a round glossy black body whose back is split open like a geode full of rose-pink crystals, eight long legs made of sharp rose-pink crystal shards, and a pale porcelain mask of a sleeping woman for a face.",
+  "height": 64,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing on all legs, body low, mask calm"],
+      ["walk1", "crawling, front legs reaching ahead"],
+      ["walk2", "crawling, front legs drawn in, rear legs stretched"],
+      ["wind", "reared up on its back legs, two long front legs raised high like spears, mask tilted"],
+      ["stab", "both front legs stabbed forward and down into the floor ahead, body stretched"],
+      ["leap", "in the air, legs gathered beneath it pointing down like a crown of blades"],
+      ["recover", "body flat on the floor, legs splayed wide, crystals dim"],
+      ["hurt", "flipped back, legs curled in, crystal pieces breaking off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["stab"] },
+    "leap/wind": { "frames": ["recover", "idle"], "fps": 2 },
+    "leap": { "frames": ["leap", "stab"], "fps": 2 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

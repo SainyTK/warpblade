@@ -1,0 +1,27 @@
+{
+  "look": "a small slender dragon in flight, dark sapphire scales, a chest and throat of glowing molten gold crystal, wings like broken stained glass in gold and orange, a crown of short horns, a long tail ending in a crystal spike.",
+  "height": 78,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering, wings raised, legs tucked, looking ahead"],
+      ["fly2", "hovering, wings swept down, legs tucked"],
+      ["wind", "neck drawn back in an S, chest and throat blazing gold, mouth closed"],
+      ["breath", "neck stretched forward to the right, jaws wide open, gold light in the mouth, no flame"],
+      ["clawwind", "body reared up in the air, wings high, hind claws spread forward"],
+      ["claw", "swooping forward to the right, hind claws stretched out ahead, wings swept back"],
+      ["recover", "sagging in the air, smoke from the nose, chest dim"],
+      ["hurt", "thrown backward, wings crumpled, neck bent"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "wind": { "frames": ["clawwind"] },
+    "strike": { "frames": ["claw"] },
+    "breath/wind": { "frames": ["wind"] },
+    "breath": { "frames": ["breath"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

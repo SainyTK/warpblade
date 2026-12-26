@@ -1,24 +1,37 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { hero } from "../../../game/state";
+import type { Enemy } from "../../../types/enemy";
+import { RAMPS } from "../../../vfx";
+import { SHADE_LIGHT } from "../colors";
+import { warpFoe } from "../warp";
+
+const SLIPS_AT = 0.16;
+const BEHIND = 74;
+const ABOVE = 62;
+
+function slip(e: Enemy): void {
+  const side = Math.sign(hero.x - e.x) || e.face;
+  warpFoe(e, hero.x + side * BEHIND, hero.y - ABOVE, 0, RAMPS.violet);
+}
 
 export const riftraven = paintedFoe({
-  body: { half: 11, tall: 18 },
+  body: { half: 10, tall: 18 },
   role: "flyer",
-  light: hex("#9fd8ff"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: SHADE_LIGHT,
+  gait: { style: "float", speed: 88, height: 34, orbit: 74, bob: 8 },
   attacks: [
     {
-      id: "strike",
+      id: "slip",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
-      lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-11, -9, 11, 9], hit: 11 }],
+      reach: [0, 130],
+      lift: 120,
+      wind: 0.74,
+      lasts: 0.44,
+      rest: 0.75,
+      cool: [2.1, 3.3],
+      warns: [{ at: SLIPS_AT, play: slip }],
+      pushes: [{ from: 0, to: 0.36, home: 270 }],
+      strikes: [{ from: 0, to: 0.36, box: [-6, -7, 16, 8], hit: 9 }],
     },
   ],
 });

@@ -1,24 +1,49 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { fireBeam, paintedFoe } from "../../../game/enemies/moveset";
+import type { Beam } from "../../../types/foeMoves";
+import { EMBER, EMBER_LIGHT } from "../colors";
+
+const WIND = 0.94;
+const BREATH: Beam = {
+  from: [20, 1],
+  length: 230,
+  half: 5,
+  warn: WIND - 0.04,
+  live: 0.46,
+  hit: 7,
+  ramp: EMBER,
+  sweep: [-1.25, -0.42],
+};
 
 export const crystaldrake = paintedFoe({
-  body: { half: 18, tall: 24 },
+  body: { half: 15, tall: 28 },
   role: "flyer",
-  light: hex("#9fd8ff"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: EMBER_LIGHT,
+  gait: { style: "float", speed: 66, height: 44, orbit: 96, bob: 6 },
   attacks: [
     {
-      id: "strike",
+      id: "claw",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
-      lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-18, -12, 18, 12], hit: 11 }],
+      reach: [0, 120],
+      lift: 130,
+      wind: 0.56,
+      lasts: 0.46,
+      rest: 0.8,
+      cool: [1.9, 2.8],
+      lean: -26,
+      pushes: [{ from: 0, to: 0.36, home: 260 }],
+      strikes: [{ from: 0, to: 0.36, box: [-6, -8, 22, 16], hit: 8 }],
+    },
+    {
+      id: "breath",
+      color: "red",
+      weight: 0.6,
+      reach: [40, 180],
+      lift: 140,
+      wind: WIND,
+      lasts: 0.8,
+      rest: 1,
+      cool: [4.4, 6],
+      warns: [{ at: 0.04, play: (e) => fireBeam(e, BREATH) }],
     },
   ],
 });

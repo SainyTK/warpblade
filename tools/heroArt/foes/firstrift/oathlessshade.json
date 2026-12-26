@@ -1,0 +1,48 @@
+{
+  "look": "the living shadow of a tall knight, a slender body of black smoke with deep violet light inside, an empty ragged hood with two white slanted eyes, a very long torn scarf of smoke, legs that fade into ribbons, and a right arm that ends in a long jagged blade of glowing violet crystal.",
+  "height": 96,
+  "air": ["fall", "rise"],
+  "sheets": {
+    "main": [
+      ["idle", "standing still, blade arm hanging, scarf drifting behind"],
+      ["walk", "gliding forward, leaning, ribbons trailing"],
+      ["wind", "blade arm drawn back across the body behind the left shoulder, crouched"],
+      ["slash", "blade arm swept out in a wide cut in front at chest height, scarf streaming back"],
+      ["aim", "blade arm pulled back level beside the head like a spear, other hand pointing ahead"],
+      ["thrust", "stretched far forward behind the blade arm, blade pointing straight ahead to the right, body almost flat"],
+      ["sink", "melting down into a pool of shadow on the floor, only hood, shoulders and blade still above it"],
+      ["hurt", "torn backward, smoke breaking up, eyes narrowed"]
+    ],
+    "second": [
+      ["rise", "bursting up out of the floor, blade arm thrust straight up overhead, ribbons spiralling below"],
+      ["call", "arms spread wide, head thrown back, scarf rising in two wings"],
+      ["fall", "in the air, body curled, blade pointing straight down below it"],
+      ["plunge", "crouched on one knee, blade arm driven down into the floor in front"],
+      ["guard", "blade held upright before the hood, other hand flat against it"],
+      ["split", "leaning forward with a second paler copy of its hood and shoulder peeling off behind it"],
+      ["laugh", "bent back laughing, blade resting on the shoulder"],
+      ["weary", "bent low, blade tip on the floor, smoke thin, holes in the body"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk"] },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["slash"] },
+    "lance/wind": { "frames": ["aim"] },
+    "lance": { "frames": ["thrust"] },
+    "under/wind": { "frames": ["sink"] },
+    "under": { "frames": ["rise"] },
+    "drop/wind": { "frames": ["guard"] },
+    "drop": { "frames": ["fall", "plunge"], "fps": 2 },
+    "burrow": { "frames": ["sink"] },
+    "leap": { "frames": ["rise"] },
+    "summon": { "frames": ["call"] },
+    "volley": { "frames": ["plunge"] },
+    "charge": { "frames": ["split"] },
+    "shoot": { "frames": ["slash"] },
+    "hop": { "frames": ["laugh"] },
+    "recover": { "frames": ["weary"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

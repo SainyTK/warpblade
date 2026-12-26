@@ -1,0 +1,25 @@
+{
+  "look": "a big raven with ink-black feathers, violet light burning between them like embers, three glowing violet eyes, a long silver beak like a dagger, and a torn strip of gold banner tied to one leg.",
+  "height": 52,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flapping, wings raised high"],
+      ["fly2", "flapping, wings swept down"],
+      ["wind", "folded up small and tight in the air, wings wrapped round it, violet light leaking out, eyes blazing"],
+      ["dive", "shooting forward, wings folded back, silver beak pointing straight ahead to the right"],
+      ["fade", "half of the body breaking up into violet shards and loose feathers"],
+      ["glide", "gliding, wings stretched wide, looking back"],
+      ["recover", "flapping clumsily, feathers ruffled, tongue out"],
+      ["hurt", "tumbling backward, wings bent, feathers flying off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "glide", "fly2", "glide"], "fps": 8, "loop": true },
+    "drift": { "frames": ["fly1", "glide", "fly2", "glide"], "fps": 8, "loop": true },
+    "wind": { "frames": ["fade", "wind"], "fps": 6 },
+    "strike": { "frames": ["dive"] },
+    "recover": { "frames": ["recover", "fly2"], "fps": 7, "loop": true },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

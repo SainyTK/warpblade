@@ -1,0 +1,81 @@
+{
+  "look": "The First Knight awakened, the same tall lean swordsman as in the attached pictures but changed: his silver mask is gone and shows the calm pale face of a young man with glowing ice-blue eyes, his long silver-white hair streams upward, his black plate armour is cracked with pale blue light in the cracks, his torn white cloak has turned to burning white and pale blue light at its edges, his long crimson scarf is bright, and he holds a magnificent long sword with a broad blazing blade of pale blue crystal and a gold crossguard.",
+  "height": 94,
+  "air": [
+    "true-leap"
+  ],
+  "refs": [
+    "foes/firstrift/firstknight/main"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "true-idle",
+        "standing tall and calm, sword held low at his side pointing down and forward, cloak hanging"
+      ],
+      [
+        "true-walk",
+        "a long unhurried stride, sword trailing low behind him"
+      ],
+      [
+        "true-wind",
+        "sword drawn back over the right shoulder with both hands, front foot forward, cloak swinging"
+      ],
+      [
+        "true-slash",
+        "a wide slash finished in front, both arms stretched forward, blade level pointing ahead, cloak flying back"
+      ],
+      [
+        "true-aim",
+        "low stance, sword pulled back level beside the hip in one hand, other hand reaching forward"
+      ],
+      [
+        "true-thrust",
+        "a long fencing lunge, sword arm straight out, blade pointing straight ahead, back leg straight"
+      ],
+      [
+        "true-guard",
+        "standing side on, sword held upright close before the mask with both hands, perfectly still"
+      ],
+      [
+        "true-hurt",
+        "knocked back a step, head thrown back, sword arm wide, cloak and scarf flying"
+      ]
+    ],
+    "warp": [
+      [
+        "true-load",
+        "leaning far back on the rear leg, sword held high behind his head like a spear about to be thrown"
+      ],
+      [
+        "true-throw",
+        "bent forward after a throw, right arm stretched out ahead with an open empty hand, no sword anywhere"
+      ],
+      [
+        "true-arrive",
+        "crouched low on one knee, one hand on the grip of his sword stuck upright in the floor in front of him, cloak blown upward"
+      ],
+      [
+        "true-leap",
+        "high in the air, knees bent, sword raised overhead with both hands, cloak spread like wings"
+      ],
+      [
+        "true-plunge",
+        "landed on one knee, sword driven straight down into the floor before him, both hands on the grip, cloak settling"
+      ],
+      [
+        "true-rise",
+        "a rising cut, sword arm stretched straight up overhead, one knee up, body stretched tall"
+      ],
+      [
+        "true-call",
+        "feet apart, sword lifted straight up to the sky in one hand, other arm open to the side, hair rising"
+      ],
+      [
+        "true-weary",
+        "bent over, leaning on the sword planted in the floor, one hand on his knee, breathing hard"
+      ]
+    ]
+  },
+  "clips": {}
+}
