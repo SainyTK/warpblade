@@ -107,7 +107,7 @@ const masquerade = (wind: number, places: readonly number[]): ScriptBeat => ({
 const shardTide = (wind: number): ScriptBeat => ({
   wind,
   hold: 0.25,
-  poses: ["charge", "swipe"],
+  poses: ["charge", "hop"],
   aim: (e) => ({ zones: bothSides(e.x, { near: 6, far: 160, shape: "low", ripple: 0.5 }) }),
 });
 

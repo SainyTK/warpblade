@@ -15,10 +15,10 @@ export const meteormite = paintedFoe({
       wind: 0.52,
       lasts: 0.42,
       rest: 0.7,
-      cool: [1.5, 2.4],
+      cool: [2.2, 3.4],
       lean: -22,
       pushes: [{ from: 0, to: 0.32, home: 205 }],
-      strikes: [{ from: 0, to: 0.32, box: [-6, -6, 10, 6], hit: 9 }],
+      strikes: [{ from: 0, to: 0.32, box: [-6, -6, 10, 6], hit: 7 }],
     },
   ],
 });

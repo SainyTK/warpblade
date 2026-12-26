@@ -10,7 +10,7 @@ import { PK } from "../../../../types/particle";
 import { TAU } from "../../../../utils/math";
 import { BRASS } from "../../colors";
 
-export const RING = { seconds: 1.5, reach: 138, tall: 12, half: 11, lift: 6, hit: 13 } as const;
+export const RING = { seconds: 1.5, reach: 96, tall: 12, half: 11, lift: 6, hit: 7, homeShare: 0.6 } as const;
 
 function drawRing(x: number, dir: number, t: number): void {
   place(x, GROUND - RING.lift);
@@ -49,7 +49,7 @@ export function throwRing(e: Enemy): void {
         const box = [x - RING.half, GROUND - RING.tall, x + RING.half, GROUND] as const;
         if (!met.has(heroSlot()) && boxHit(box, heroBox())) {
           met.add(heroSlot());
-          hurtHero(damage, back ? x + dir * RING.half : x - dir * RING.half);
+          hurtHero(back ? damage * RING.homeShare : damage, back ? x + dir * RING.half : x - dir * RING.half);
         }
       });
       if (fxRng.chance(dt * 30)) {

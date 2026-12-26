@@ -6,8 +6,8 @@ import { hex } from "../../../utils/color";
 import { STAR } from "../colors";
 
 const AIRTIME = 0.72;
-const SLAM: FloorBlast = { half: 17, tall: 16, warn: AIRTIME, live: 0.1, hit: 17, ramp: STAR };
-const QUAKE: FloorWave = { speed: 150, reach: 46, tall: 10, half: 5, hit: 9, ramp: STAR };
+const SLAM: FloorBlast = { half: 17, tall: 16, warn: AIRTIME, live: 0.1, hit: 14, ramp: STAR };
+const QUAKE: FloorWave = { speed: 150, reach: 46, tall: 10, half: 5, hit: 7, ramp: STAR };
 
 function quake(e: Enemy): void {
   floorWave(e, QUAKE, 1, 18);
@@ -30,17 +30,17 @@ export const moonhopper = paintedFoe({
       cool: [1.3, 2.2],
       lean: -8,
       pushes: [{ from: 0, to: 0.12, vx: 150 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -28, 31, -4], hit: 14 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -28, 31, -4], hit: 12 }],
     },
     {
       id: "drop",
       color: "red",
       reach: [44, 150],
-      weight: 1.3,
+      weight: 1,
       wind: 0.55,
       lasts: 0.9,
       rest: 1.1,
-      cool: [2.4, 3.6],
+      cool: [3.8, 5.2],
       leap: { height: 118, until: AIRTIME, ahead: -10 },
       cues: [
         { at: 0, play: (e) => floorBlast(e, hero.x, SLAM) },

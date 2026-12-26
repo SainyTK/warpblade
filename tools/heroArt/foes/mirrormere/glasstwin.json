@@ -29,7 +29,6 @@
     "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 9, "loop": true },
     "wind": { "frames": ["wind"] },
     "strike": { "frames": ["cut1", "cut2"], "fps": 4 },
-    "swipe": { "frames": ["cut1"] },
     "charge": { "frames": ["thrustwind"] },
     "lunge": { "frames": ["thrust"] },
     "leap": { "frames": ["leap"] },

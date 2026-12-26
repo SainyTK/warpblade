@@ -4,7 +4,7 @@ import { hex } from "../../../utils/color";
 import { STAR } from "../colors";
 import { markChart, openChart } from "./effects/starChart";
 
-const SPARK: ShotSpec = { look: { style: "star", ramp: STAR, size: 3.6 }, speed: 165, hit: 10, life: 1.5 };
+const SPARK: ShotSpec = { look: { style: "star", ramp: STAR, size: 3.6 }, speed: 165, hit: 8, life: 1.5 };
 
 export const starreader = paintedFoe({
   body: { half: 9, tall: 34 },
@@ -20,7 +20,7 @@ export const starreader = paintedFoe({
       wind: 0.6,
       lasts: 0.4,
       rest: 0.8,
-      cool: [1.8, 2.8],
+      cool: [2.2, 3.2],
       cues: [{ at: 0.03, play: (e) => shootFan(e, SPARK, [14, 24], 3, 0.62) }],
     },
     {
@@ -31,7 +31,7 @@ export const starreader = paintedFoe({
       wind: 0.6,
       lasts: 1.9,
       rest: 1,
-      cool: [3.2, 4.6],
+      cool: [6, 7.6],
       cues: [
         { at: 0, play: openChart },
         { at: 0.02, play: markChart },

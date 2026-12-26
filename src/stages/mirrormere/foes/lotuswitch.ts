@@ -48,7 +48,7 @@ export const lotuswitch = paintedFoe({
       wind: 0.7,
       lasts: 0.8,
       rest: 1,
-      cool: [3.4, 4.8],
+      cool: [4.4, 6],
       cues: [
         { at: 0.02, play: seed(0) },
         { at: 0.16, play: seed(APART) },

@@ -4,7 +4,7 @@ import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { MOLTEN } from "../colors";
 
-const QUAKE: FloorWave = { speed: 165, reach: 120, tall: 12, half: 7, hit: 13, ramp: MOLTEN };
+const QUAKE: FloorWave = { speed: 165, reach: 92, tall: 12, half: 7, hit: 8, ramp: MOLTEN };
 
 function quake(e: Enemy): void {
   floorWave(e, QUAKE, e.face, 34);
@@ -27,18 +27,18 @@ export const meteorgolem = paintedFoe({
       cool: [1.4, 2.2],
       lean: -8,
       pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.03, to: 0.18, box: [4, -34, 48, -2], hit: 18 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [4, -34, 48, -2], hit: 15 }],
     },
     {
       id: "slam",
       color: "red",
-      reach: [0, 120],
+      reach: [0, 100],
       wind: 0.98,
       lasts: 0.5,
       rest: 1.2,
-      cool: [2.6, 3.8],
+      cool: [3.8, 5.2],
       lean: -4,
-      strikes: [{ from: 0, to: 0.14, box: [2, -44, 40, 0], hit: 21 }],
+      strikes: [{ from: 0, to: 0.14, box: [2, -44, 40, 0], hit: 15 }],
       cues: [{ at: 0.02, play: quake }],
     },
   ],

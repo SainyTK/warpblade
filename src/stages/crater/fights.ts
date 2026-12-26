@@ -11,7 +11,7 @@ const STREAK = 140;
 const comet = (wind: number): ScriptBeat => ({
   wind,
   hold: 0.22,
-  poses: ["charge", "swipe"],
+  poses: ["charge", "hop"],
   leap: { seconds: 0.52, height: 150, pose: "leap" },
   aim: () => {
     const x = heroSpot(FALL_HALF);
@@ -28,7 +28,7 @@ const comet = (wind: number): ScriptBeat => ({
 const streak = (wind: number): ScriptBeat => ({
   wind,
   hold: 0.25,
-  poses: ["wind", "shoot"],
+  poses: ["burrow", "shoot"],
   aim: (e) => ({
     rushTo: e.x + e.face * STREAK,
     zones: [{ from: e.x + e.face * 8, to: e.x + e.face * (STREAK + 12), shape: "low", ripple: 0.4 }],

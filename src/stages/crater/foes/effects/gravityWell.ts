@@ -19,7 +19,7 @@ const WELL = {
   drag: 62,
   half: 21,
   burst: 46,
-  hit: 16,
+  hit: 13,
   live: 0.14,
   fade: 0.25,
 } as const;

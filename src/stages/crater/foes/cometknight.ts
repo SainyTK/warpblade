@@ -9,7 +9,7 @@ const SPARK: ShotSpec = {
   look: { style: "flame", ramp: COMET, size: 4.6 },
   speed: 0,
   gravity: 260,
-  hit: 12,
+  hit: 8,
 };
 const SCATTER = 34;
 
@@ -28,23 +28,23 @@ export const cometknight = paintedFoe({
       id: "strike",
       color: "gold",
       reach: [20, 92],
-      wind: 0.62,
+      wind: 0.7,
       lasts: 0.4,
       rest: 0.7,
-      cool: [1, 1.7],
+      cool: [1.3, 2],
       lean: -14,
       pushes: [{ from: 0, to: 0.14, vx: 290 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [8, -38, 48, -14], hit: 16 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [8, -38, 48, -14], hit: 10 }],
     },
     {
       id: "sweep",
       color: "gold",
-      reach: [0, 52],
+      reach: [0, 46],
       wind: 0.66,
       lasts: 0.36,
       rest: 0.75,
-      cool: [1, 1.8],
-      strikes: [{ from: 0.03, to: 0.18, box: [-6, -18, 43, 0], hit: 15 }],
+      cool: [1.4, 2.2],
+      strikes: [{ from: 0.03, to: 0.18, box: [-6, -18, 43, 0], hit: 9 }],
     },
     {
       id: "volley",

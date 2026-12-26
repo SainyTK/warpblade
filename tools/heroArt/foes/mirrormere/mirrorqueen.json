@@ -29,7 +29,7 @@
     "walk": { "frames": ["glide", "idle"], "fps": 3, "loop": true },
     "wind": { "frames": ["wind"] },
     "strike": { "frames": ["sweep"] },
-    "swipe": { "frames": ["slam"] },
+    "hop": { "frames": ["slam"] },
     "lunge": { "frames": ["sweep"] },
     "summon": { "frames": ["call"] },
     "shoot": { "frames": ["cast"] },

@@ -9,7 +9,7 @@ const DASH = {
   lasts: 0.4,
   cool: [1.5, 2.3],
   pushes: [{ from: 0, to: 0.22, vx: 400 }],
-  strikes: [{ from: 0, to: 0.22, box: [-12, -26, 26, 0], hit: 13 }],
+  strikes: [{ from: 0, to: 0.22, box: [-12, -26, 26, 0], hit: 11 }],
 } as const satisfies Partial<FoeAttack>;
 
 export const rippleblade = paintedFoe({

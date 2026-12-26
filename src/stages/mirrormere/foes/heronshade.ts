@@ -11,7 +11,7 @@ export const heronshade = paintedFoe({
     {
       id: "strike",
       color: "gold",
-      reach: [0, 15],
+      reach: [0, 11],
       lift: 120,
       wind: 0.6,
       lasts: 0.42,
@@ -19,7 +19,7 @@ export const heronshade = paintedFoe({
       cool: [1.6, 2.6],
       warns: [{ at: 0, play: dropLine }],
       pushes: [{ from: 0, to: 0.3, vy: 350 }],
-      strikes: [{ from: 0, to: 0.32, box: [-7, -6, 7, 17], hit: 13 }],
+      strikes: [{ from: 0, to: 0.32, box: [-9, -6, 9, 18], hit: 11 }],
     },
   ],
 });

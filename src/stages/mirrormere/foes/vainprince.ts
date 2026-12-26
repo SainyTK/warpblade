@@ -17,7 +17,7 @@ export const vainprince = paintedFoe({
     {
       id: "strike",
       color: "gold",
-      reach: [0, 56],
+      reach: [0, 52],
       wind: 0.56,
       lasts: 0.86,
       rest: 1.5,
@@ -42,7 +42,7 @@ export const vainprince = paintedFoe({
       lasts: 0.36,
       rest: 1.6,
       cool: [2.2, 3.4],
-      strikes: [{ from: 0, to: 0.14, box: [2, -46, 66, 0], hit: 16 }],
+      strikes: [{ from: 0, to: 0.14, box: [2, -46, 66, 0], hit: 13 }],
       cues: [{ at: 0, play: dazzle }],
     },
   ],

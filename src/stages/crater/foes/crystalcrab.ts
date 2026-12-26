@@ -18,7 +18,7 @@ export const crystalcrab = paintedFoe({
       rest: 0.5,
       cool: [1.2, 2],
       pushes: [{ from: 0, to: 0.12, vx: 160 }],
-      strikes: [{ from: 0.02, to: 0.14, box: [4, -15, 26, 0], hit: 11 }],
+      strikes: [{ from: 0.02, to: 0.14, box: [4, -15, 26, 0], hit: 9 }],
       then: "uppercut",
     },
     {
@@ -29,10 +29,10 @@ export const crystalcrab = paintedFoe({
       wind: 0.62,
       lasts: 0.3,
       rest: 0.95,
-      cool: [1.6, 2.4],
+      cool: [1.8, 2.8],
       tracks: true,
       pushes: [{ from: 0, to: 0.12, vx: 130 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -38, 22, 0], hit: 13 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -38, 22, 0], hit: 11 }],
     },
   ],
 });

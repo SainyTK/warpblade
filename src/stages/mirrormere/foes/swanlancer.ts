@@ -17,7 +17,7 @@ export const swanlancer = paintedFoe({
       cool: [1.3, 2.1],
       lean: -10,
       pushes: [{ from: 0, to: 0.12, vx: 270 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [10, -32, 37, -12], hit: 14 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [10, -32, 37, -12], hit: 12 }],
     },
     {
       id: "charge",
@@ -26,10 +26,10 @@ export const swanlancer = paintedFoe({
       wind: 0.8,
       lasts: 0.75,
       rest: 1.1,
-      cool: [2.6, 3.8],
+      cool: [3.2, 4.6],
       lean: -18,
       pushes: [{ from: 0, to: 0.62, vx: 290 }],
-      strikes: [{ from: 0, to: 0.62, box: [-4, -32, 33, -2], hit: 18 }],
+      strikes: [{ from: 0, to: 0.62, box: [-4, -32, 33, -2], hit: 15 }],
     },
   ],
 });

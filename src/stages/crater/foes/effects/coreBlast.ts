@@ -8,7 +8,7 @@ import type { Enemy } from "../../../../types/enemy";
 import type { FloorBlast } from "../../../../types/foeMoves";
 import { MOLTEN } from "../../colors";
 
-const BLAST: FloorBlast = { half: 42, tall: 46, warn: 1.15, live: 0.16, hit: 18, ramp: MOLTEN };
+const BLAST: FloorBlast = { half: 42, tall: 46, warn: 1.15, live: 0.16, hit: 14, ramp: MOLTEN };
 const FOES = { power: 3, breaks: 3, push: 190, launch: -220 } as const;
 const HEIGHT = 12;
 

@@ -6,7 +6,7 @@ import { SILVER } from "../colors";
 import { bounceLight, LAKE_RAY } from "./effects/bounceLight";
 import { WHIRL, whirlBlades } from "./effects/whirl";
 
-const SHARD: ShotSpec = { look: { style: "needle", ramp: SILVER, size: 4.6 }, speed: 165, hit: 12, life: 2 };
+const SHARD: ShotSpec = { look: { style: "needle", ramp: SILVER, size: 4.6 }, speed: 165, hit: 10, life: 2 };
 const RAY_WIND = 0.95;
 const RAY: Beam = {
   from: [LAKE_RAY.lands, LAKE_RAY.up],
@@ -14,7 +14,7 @@ const RAY: Beam = {
   half: 4,
   warn: RAY_WIND,
   live: 0.4,
-  hit: 18,
+  hit: 15,
   ramp: SILVER,
   sweep: [0, 0],
 };
@@ -37,10 +37,10 @@ export const mirrorqueen = paintedFoe({
       wind: 0.68,
       lasts: 0.42,
       rest: 0.8,
-      cool: [1, 1.8],
+      cool: [1.4, 2.2],
       lean: -6,
       pushes: [{ from: 0, to: 0.14, vx: 190 }],
-      strikes: [{ from: 0.03, to: 0.19, box: [6, -50, 54, -12], hit: 17 }],
+      strikes: [{ from: 0.03, to: 0.19, box: [6, -50, 54, -12], hit: 14 }],
     },
     {
       id: "volley",
@@ -59,7 +59,7 @@ export const mirrorqueen = paintedFoe({
     {
       id: "whirl",
       color: "red",
-      reach: [0, 74],
+      reach: [0, 66],
       lift: 60,
       phase: 2,
       weight: 0.8,
@@ -67,7 +67,7 @@ export const mirrorqueen = paintedFoe({
       lasts: WHIRL.seconds,
       rest: 1.1,
       cool: [2, 3],
-      strikes: [{ from: 0.04, to: 0.5, box: [-WHIRL.reach, -44, WHIRL.reach, 0], hit: 18 }],
+      strikes: [{ from: 0.04, to: 0.5, box: [-WHIRL.reach, -44, WHIRL.reach, 0], hit: 15 }],
       cues: [{ at: 0, play: whirlBlades }],
     },
     {

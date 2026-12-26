@@ -3,7 +3,7 @@ import type { ShotSpec } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { GLASS } from "../colors";
 
-const SHARD: ShotSpec = { look: { style: "needle", ramp: GLASS, size: 4 }, speed: 190, hit: 11, life: 1.6 };
+const SHARD: ShotSpec = { look: { style: "needle", ramp: GLASS, size: 4 }, speed: 190, hit: 9, life: 1.6 };
 
 export const glasstwin = paintedFoe({
   body: { half: 9, tall: 44 },
@@ -25,8 +25,8 @@ export const glasstwin = paintedFoe({
         { from: 0.27, to: 0.38, vx: 170 },
       ],
       strikes: [
-        { from: 0.02, to: 0.14, box: [2, -34, 34, 0], hit: 13 },
-        { from: 0.28, to: 0.42, box: [0, -56, 30, -8], hit: 14 },
+        { from: 0.02, to: 0.14, box: [2, -34, 34, 0], hit: 11 },
+        { from: 0.28, to: 0.42, box: [0, -56, 30, -8], hit: 11 },
       ],
     },
     {
@@ -38,7 +38,7 @@ export const glasstwin = paintedFoe({
       rest: 0.8,
       cool: [1.2, 2],
       pushes: [{ from: 0, to: 0.26, vx: 400 }],
-      strikes: [{ from: 0, to: 0.26, box: [-8, -36, 44, -14], hit: 15 }],
+      strikes: [{ from: 0, to: 0.26, box: [-8, -36, 44, -14], hit: 12 }],
     },
     {
       id: "shards",

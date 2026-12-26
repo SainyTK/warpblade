@@ -7,7 +7,7 @@ import { gravityWell } from "./effects/gravityWell";
 const SPHERE: ShotSpec = {
   look: { style: "orb", ramp: VOID, size: 5 },
   speed: 82,
-  hit: 12,
+  hit: 10,
   life: 3,
   homing: 1.1,
 };
@@ -38,7 +38,7 @@ export const gravitymonk = paintedFoe({
       wind: 0.7,
       lasts: 1.3,
       rest: 1,
-      cool: [3, 4.4],
+      cool: [3.8, 5.2],
       cues: [{ at: 0, play: gravityWell }],
     },
   ],

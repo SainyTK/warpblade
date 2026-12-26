@@ -6,11 +6,11 @@ import { PRISM } from "../colors";
 const RAY_WIND = 0.85;
 const RAY: Beam = {
   from: [12, 10],
-  length: 210,
+  length: 170,
   half: 3,
   warn: RAY_WIND,
-  live: 0.62,
-  hit: 15,
+  live: 0.5,
+  hit: 9,
   ramp: PRISM,
   sweep: [-1.25, -0.2],
 };
@@ -40,9 +40,9 @@ export const prismdragonfly = paintedFoe({
       reach: [40, 150],
       lift: 90,
       wind: RAY_WIND,
-      lasts: 0.7,
+      lasts: 0.6,
       rest: 1,
-      cool: [3, 4.4],
+      cool: [5.4, 7],
       warns: [{ at: 0, play: (e) => fireBeam(e, RAY) }],
     },
   ],

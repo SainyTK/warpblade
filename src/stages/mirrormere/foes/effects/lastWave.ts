@@ -10,7 +10,7 @@ import { grain } from "../../../../utils/grain";
 import { WATER } from "../../colors";
 
 const SWELL = { seconds: 1, half: 26, rise: 13, steps: 14 } as const;
-const WAVE: FloorWave = { speed: 185, reach: 170, tall: 13, half: 9, hit: 15, ramp: WATER };
+const WAVE: FloorWave = { speed: 185, reach: 170, tall: 13, half: 9, hit: 11, ramp: WATER };
 
 function drawSwell(x: number, k: number, t: number): void {
   const half = SWELL.half * (0.6 + 0.4 * k);

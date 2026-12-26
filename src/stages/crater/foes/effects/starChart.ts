@@ -8,7 +8,7 @@ import { grain } from "../../../../utils/grain";
 import { clamp } from "../../../../utils/math";
 import { STAR } from "../../colors";
 
-const PILLAR: FloorBlast = { half: 13, tall: 78, warn: 0.9, live: 0.14, hit: 14, ramp: STAR };
+const PILLAR: FloorBlast = { half: 13, tall: 78, warn: 0.9, live: 0.14, hit: 10, ramp: STAR };
 const SKY = { from: 74, spread: 26 } as const;
 const LIFE = PILLAR.warn + 0.3;
 

@@ -14,10 +14,10 @@ export const starblob = paintedFoe({
       wind: 0.55,
       lasts: 0.38,
       rest: 0.7,
-      cool: [1.5, 2.4],
+      cool: [1.9, 2.9],
       lean: -10,
       pushes: [{ from: 0, to: 0.2, vx: 150 }],
-      strikes: [{ from: 0.02, to: 0.2, box: [-2, -13, 14, 0], hit: 9 }],
+      strikes: [{ from: 0.02, to: 0.2, box: [-2, -13, 14, 0], hit: 7 }],
     },
   ],
 });
