@@ -9,6 +9,21 @@ import { enterEclipse } from "./halo";
 
 const JOIN_AT = 1.3;
 
+const CORONA: MoveDef = {
+  name: "Corona",
+  button: "skill",
+  energy: 40,
+  time: 0.5,
+  cancel: 0.32,
+  gravity: 0.3,
+  always: true,
+  frames: [
+    { at: 0, frame: "coronaA", squash: [1.08, 0.92] },
+    { at: 0.14, frame: "coronaB", squash: [0.9, 1.12] },
+  ],
+  cues: [doAt(0.15, corona)],
+};
+
 export const ECLIPSE_TOOLS: Readonly<Record<string, MoveDef>> = {
   evade: {
     name: "Eclipse Step",
@@ -28,20 +43,8 @@ export const ECLIPSE_TOOLS: Readonly<Record<string, MoveDef>> = {
       slashAt(0.1, { radius: 28, from: 180, to: 535, width: 6, squash: 0.4, ramp: RAMPS.dawn }),
     ],
   },
-  corona: {
-    name: "Corona",
-    button: "skill",
-    energy: 40,
-    time: 0.5,
-    cancel: 0.32,
-    gravity: 0.3,
-    always: true,
-    frames: [
-      { at: 0, frame: "coronaA", squash: [1.08, 0.92] },
-      { at: 0.14, frame: "coronaB", squash: [0.9, 1.12] },
-    ],
-    cues: [doAt(0.15, corona)],
-  },
+  corona: CORONA,
+  crown: { ...CORONA, energy: 0 },
   burst: {
     ...BASE_TOOLS.burst,
     time: 1.6,

@@ -103,6 +103,96 @@
         "ve_ed_sun",
         "a black sun hanging over a dark horizon, a gold hourglass in front of it"
       ]
+    ],
+    "sheet2": [
+      [
+        "ve_air",
+        "a twin blade fighter high in the air against a big pale moon, spinning a long dark blade below the feet"
+      ],
+      [
+        "ve_hour",
+        "a cracked hourglass with violet sand flying upward, a short bright blade cutting across it"
+      ],
+      [
+        "ve_rite",
+        "a swirling pit of darkness pulling three small foe silhouettes inward, a pale blade standing in its middle"
+      ],
+      [
+        "ve_back",
+        "a hulking foe seen from behind, a violet crescent mark and a gold sun mark glowing side by side on its back"
+      ],
+      [
+        "ve_lure",
+        "a dark shadow puppet of a twin blade fighter held out on strings, two pairs of claws reaching for it"
+      ],
+      [
+        "ve_duel",
+        "two small duellist silhouettes facing each other, blades drawn, a huge setting sun on the horizon between them"
+      ],
+      [
+        "ve_ed_fall",
+        "a burning gold sun falling onto a dark floor, a flat ring of light bursting out where it lands"
+      ],
+      [
+        "ve_ed_long",
+        "a curved trail of nine glowing footprints on a dark floor, each one brighter gold than the one before"
+      ],
+      [
+        "ve_ed_break",
+        "a short gold blade shattering a round iron shield into flying pieces, sunrise light behind it"
+      ],
+      [
+        "ve_ed_trade",
+        "a gold dancer silhouette and a black dancer silhouette passing through each other, a bright line of light joining them"
+      ],
+      [
+        "ve_ed_second",
+        "two black suns with flaring gold crowns, their rings of light overlapping in the middle"
+      ],
+      [
+        "ve_ed_flawless",
+        "a perfect smooth black pearl floating inside three thin unbroken gold rings"
+      ],
+      [
+        "ve_ns_smoke",
+        "a thick rolling cloud of yellow-green smoke with the shape of a skull inside it"
+      ],
+      [
+        "ve_ns_pierce",
+        "one long thin throwing needle flying straight through two dark foe silhouettes, a green streak behind it"
+      ],
+      [
+        "ve_ns_rain",
+        "a puff of dark smoke high in the air with three daggers dropping point down out of it"
+      ],
+      [
+        "ve_ns_rot",
+        "a thick iron breastplate eaten away by yellow-green rot, a cracked hole in its middle"
+      ],
+      [
+        "ve_ns_harvest",
+        "a curved black sickle cutting through a tall bunch of glowing green poison flowers, drops flying"
+      ],
+      [
+        "ve_ns_edge",
+        "a hooded face half dissolved into smoke, one single bright green eye open, a thin blade edge below it"
+      ],
+      [
+        "ve_leaning",
+        "a set of gold scales tipped all the way to one side, a heavy black moon weighing it down"
+      ],
+      [
+        "ve_crown",
+        "a royal crown made of black sun fire and gold flames, burning over a dark silhouette"
+      ],
+      [
+        "ve_long_night",
+        "a hooded assassin made of night sky and stars, two daggers glowing green, three moons in a row above"
+      ],
+      [
+        "ve_slow_death",
+        "a tall hourglass filled with glowing yellow-green venom, a skull lying at its bottom"
+      ]
     ]
   }
 }

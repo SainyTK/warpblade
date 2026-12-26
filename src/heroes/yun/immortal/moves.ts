@@ -60,6 +60,7 @@ export const IMMORTAL_MOVES: Readonly<Record<string, MoveDef>> = {
     frames: [{ at: 0, frame: "plant", squash: [1.12, 0.9] }],
     cues: [doAt(0.06, () => plantAtFeet()), dustAt(0.06, 3, 8)],
   },
+  lotus: SWORD_HAND_MOVES.leap,
   guard: SWORD_HAND_MOVES.guard,
   guardRide: { ...SWORD_HAND_MOVES.guard, gravity: 0, frames: [{ at: 0, frame: "rideGuard", squash: [1.06, 0.95] }] },
   recallAir: {

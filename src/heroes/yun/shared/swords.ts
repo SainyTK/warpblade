@@ -1,5 +1,5 @@
 import { own } from "../../../combat";
-import type { FlyingSword } from "./flyingSword";
+import type { FlyingSword } from "./swordTypes";
 
 export interface SwordState {
   swords: FlyingSword[];

@@ -89,6 +89,96 @@
         "yu_yinyang",
         "a white sword and a black sword spinning around a blazing yin and yang"
       ]
+    ],
+    "sheet2": [
+      [
+        "yu_stair",
+        "three small curled clouds rising like stairs, a robed figure stepping up from the highest one"
+      ],
+      [
+        "yu_still",
+        "a seated sage with closed eyes, a full bright circle of jade light behind the head"
+      ],
+      [
+        "yu_high",
+        "a white crane with wide wings diving, a long thin sword held in its feet"
+      ],
+      [
+        "yu_robe",
+        "an empty flowing robe standing upright on its own, claws tearing through it, no one inside"
+      ],
+      [
+        "yu_pine",
+        "an old twisted pine tree with thick roots on a rock, a thin round shield of jade light around it"
+      ],
+      [
+        "yu_door",
+        "a heavy stone temple gate cracked open, bright jade light pouring through the gap"
+      ],
+      [
+        "yu_im_leap",
+        "a shoal of five flying swords leaping together out of water like fish"
+      ],
+      [
+        "yu_im_lotus",
+        "eight swords pointing outward in a circle like the petals of an opening lotus, sky-blue light in the middle"
+      ],
+      [
+        "yu_im_cross",
+        "five streaks of sky-blue light with sword tips crossing at one single bright point"
+      ],
+      [
+        "yu_im_nail",
+        "a giant armoured foe silhouette with four glowing swords stuck deep in its chest and back"
+      ],
+      [
+        "yu_im_heaven",
+        "a sword falling point down from bright clouds and a sword rising from the ground, their tips meeting in a flash"
+      ],
+      [
+        "yu_im_chime",
+        "a sword planted upright ringing like a bell, thin circles of sound spreading from its blade"
+      ],
+      [
+        "yu_mi_fall",
+        "a white sword plunging straight down inside a crashing waterfall, spray flying to both sides"
+      ],
+      [
+        "yu_mi_spend",
+        "five small bright beads set around a circle, all of them flowing into one heavy black and white sword"
+      ],
+      [
+        "yu_mi_ripple",
+        "a sword cut on still water with a second fainter copy of the same cut following behind it"
+      ],
+      [
+        "yu_mi_mount",
+        "an open palm pressed against a huge dark mountain, the rock cracking under the hand"
+      ],
+      [
+        "yu_mi_drown",
+        "a deep whirlpool of black and white water seen from above, foe silhouettes crashing together in its middle"
+      ],
+      [
+        "yu_mi_centre",
+        "a plain empty silver ring hanging in the dark, a huge fist stopped dead right in front of it"
+      ],
+      [
+        "yu_great",
+        "one gigantic glowing sky-blue sword towering over a tiny robed figure"
+      ],
+      [
+        "yu_array",
+        "a robed sage walking forward, eight upright swords gliding along in a wide formation around him"
+      ],
+      [
+        "yu_long_mirror",
+        "a tall blazing silver mirror held up in both hands, three different blows bouncing off it at once"
+      ],
+      [
+        "yu_skip",
+        "a dark foe silhouette skipping across still black water like a flat stone, bright splashes behind it"
+      ]
     ]
   }
 }

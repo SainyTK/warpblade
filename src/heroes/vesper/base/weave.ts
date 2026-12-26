@@ -1,6 +1,7 @@
 import { endString, own, start, tech } from "../../../combat";
 import { LINK_SECONDS } from "../../../constants/walk";
 import { hero } from "../../../game/state";
+import { airBlowsIn } from "../shared/arts";
 import { leaning, tip } from "../shared/balance";
 import type { Blade } from "../shared/blades";
 import { FEEBLE_RUN } from "../shared/blows";
@@ -44,7 +45,7 @@ function pressStep(blade: Blade, id: string): boolean {
 
 export function pressWeave(blade: Blade): boolean {
   if (!hero.ground) {
-    if (hero.airBlows >= AIR_BLOWS || !pressStep(blade, AIR_MOVES[blade])) {
+    if (hero.airBlows >= airBlowsIn(AIR_BLOWS) || !pressStep(blade, AIR_MOVES[blade])) {
       return false;
     }
     hero.airBlows++;

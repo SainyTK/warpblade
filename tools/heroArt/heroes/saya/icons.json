@@ -89,6 +89,96 @@
         "sa_asc_gather",
         "a towering storm cloud gathering, lightning bolts raining down all around"
       ]
+    ],
+    "sheet2": [
+      [
+        "sa_high",
+        "a swordswoman high in the air drawing her katana across a huge full moon"
+      ],
+      [
+        "sa_petals",
+        "a five petalled flower of pale blue light, one petal breaking off into a thin blade"
+      ],
+      [
+        "sa_breath",
+        "a kneeling swordswoman with a hand on her sheathed katana, a heavy club bouncing off the air around her"
+      ],
+      [
+        "sa_row",
+        "a perfectly still drop of water above a mirror pool, five thin sword cuts of light stacked behind it"
+      ],
+      [
+        "sa_end",
+        "a katana clicking home into its scabbard, a dark foe silhouette behind it falling in two halves"
+      ],
+      [
+        "sa_reed",
+        "a tall river reed bent low by the wind, a blade passing just over it"
+      ],
+      [
+        "sa_pb_air",
+        "a column of wind full of pink petals throwing a dark foe silhouette upward"
+      ],
+      [
+        "sa_pb_full",
+        "a big five petalled blossom opening so hard that it cracks an iron shield in pieces"
+      ],
+      [
+        "sa_pb_lone",
+        "a single pink flower growing alone from a giant horned skull"
+      ],
+      [
+        "sa_pb_garden",
+        "a glowing crystal inside a ring wall made of whirling pink petals"
+      ],
+      [
+        "sa_pb_chain",
+        "a row of pink blossoms bursting open one after another along a dark branch, sparks leaping between them"
+      ],
+      [
+        "sa_pb_last",
+        "one last pink petal cut exactly in half by a thin blade edge, a bright spark at the cut"
+      ],
+      [
+        "sa_rn_chop",
+        "a katana slammed into dark ground, a jagged blue lightning crack running along the floor away from it"
+      ],
+      [
+        "sa_rn_walk",
+        "a running figure stretched into a streak of blue lightning, two foes cut behind it"
+      ],
+      [
+        "sa_rn_end",
+        "a ring of blue lightning bolts striking the ground around a lone standing samurai"
+      ],
+      [
+        "sa_rn_three",
+        "three lightning bolts striking one big horned foe silhouette at the same point"
+      ],
+      [
+        "sa_rn_running",
+        "a zigzag path of blue sword cuts across the dark, a lightning bolt falling on every corner of it"
+      ],
+      [
+        "sa_rn_red",
+        "a katana half drawn, a small star of red light on its guard, a red claw split in two in front of it"
+      ],
+      [
+        "sa_asc_single",
+        "one enormous radiant pink lotus with twelve petals, a katana standing upright in its heart"
+      ],
+      [
+        "sa_asc_wind",
+        "a great flying crescent made of pink petals racing across the dark, light streaming off its edge"
+      ],
+      [
+        "sa_asc_bare",
+        "a bare katana blazing with blue lightning, its broken scabbard lying in pieces below"
+      ],
+      [
+        "sa_asc_patient",
+        "a calm seated samurai under a huge blazing storm cloud, one lightning bolt frozen in the air above"
+      ]
     ]
   }
 }

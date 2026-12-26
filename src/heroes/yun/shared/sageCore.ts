@@ -16,7 +16,7 @@ export function pressSageCore(held: number, stance = "guard"): boolean {
   return true;
 }
 
-export function releaseSageCore(button: Button): void {
+export function releaseSageCore(button: Button, letGo?: () => void): void {
   const run = hero.run;
   if (button !== "core" || !guarding()) {
     return;
@@ -26,5 +26,7 @@ export function releaseSageCore(button: Button): void {
   hero.state = hero.ground ? "idle" : "air";
   if (tapped) {
     leapPlanted();
+    return;
   }
+  letGo?.();
 }
