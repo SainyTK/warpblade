@@ -1,11 +1,16 @@
 import { DEPTH, type Depth } from "../../../constants/depth";
 import { GROUND, W } from "../../../constants/stage";
-import { fleck, glow, glowLine, haze, place, sparkle, viewX } from "../../../engine/frame";
+import { disc, fleck, glow, glowLine, haze, place, sparkle, viewX } from "../../../engine/frame";
 import { hex, WHITE } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { TAU } from "../../../utils/math";
 
-const SUN = { x: 163, y: 2, reach: 84 } as const;
+const SUN = { x: 163, y: 15, reach: 88 } as const;
+const CORONA = [
+  { r: 46, strength: 0.85 },
+  { r: 32, strength: 0.95 },
+] as const;
+const DISC = { rim: 15.5, body: 14, heart: 11 } as const;
 const HOT = hex("#fff0c0");
 const HONEY = hex("#ffce70");
 const DUST = hex("#e8bc78");
@@ -39,8 +44,13 @@ const SHIMMER = { rows: 6, from: 112, gap: 7, wide: 62, tall: 3.4, most: 0.2 } a
 const wrap = (v: number, span: number): number => ((v % span) + span) % span;
 
 function drawSun(t: number): void {
-  glow(SUN.x, SUN.y, SUN.reach + Math.sin(t * 0.7) * 3, HONEY, 0.34);
-  glow(SUN.x, SUN.y, 26, HOT, 0.4);
+  for (const { r, strength } of CORONA) {
+    haze(SUN.x, SUN.y, r, r, HONEY, strength);
+  }
+  disc(SUN.x, SUN.y, DISC.rim, HONEY, 1);
+  disc(SUN.x, SUN.y, DISC.body, HOT, 1);
+  disc(SUN.x, SUN.y, DISC.heart, WHITE, 1);
+  glow(SUN.x, SUN.y, SUN.reach + Math.sin(t * 0.7) * 3, HONEY, 0.3);
   for (let i = 0; i < RAYS; i++) {
     const angle = 0.35 + (i / (RAYS - 1)) * (Math.PI - 0.7);
     const beat = 0.5 + 0.5 * Math.sin(t * 0.5 + i * 1.9);
