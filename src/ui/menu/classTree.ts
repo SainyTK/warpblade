@@ -83,7 +83,9 @@ function node(c: CharacterDef, f: FormDef, focus: (f: FormDef) => void, locked: 
 const COLOURS_NAME: Readonly<Record<Colours, string>> = { first: "First", master: "Master", grand: "Grand" };
 
 function coloursRow(c: CharacterDef, wear: (f: FormDef) => void): HTMLElement | null {
-  const forms = [c.forms.base, ...c.forms.classes].filter((f) => coloursOpen(c.id, f.id).length > 1);
+  const [left, right] = c.forms.classes;
+  const inCardOrder = [left, c.forms.base, right];
+  const forms = inCardOrder.filter((f) => coloursOpen(c.id, f.id).length > 1);
   if (!forms.length) {
     return null;
   }
@@ -94,7 +96,8 @@ function coloursRow(c: CharacterDef, wear: (f: FormDef) => void): HTMLElement | 
       chip.type = "button";
       chip.dataset.nav = "";
       chip.style.setProperty("--job", f.look.accent);
-      chip.textContent = `${f.name}: ${COLOURS_NAME[wornColours(c.id, f.id)]} colours`;
+      chip.style.setProperty("--card", String(inCardOrder.indexOf(f) + 1));
+      chip.append(el("span", "class-colours-of", `${f.name}: `), `${COLOURS_NAME[wornColours(c.id, f.id)]} colours`);
       chip.addEventListener("focus", () => wear(f));
       chip.addEventListener("pointerenter", () => wear(f));
       chip.addEventListener("click", () => {

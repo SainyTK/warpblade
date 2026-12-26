@@ -627,3 +627,30 @@
   justify-content: center;
   gap: 8px;
 }
+@media (max-width: 600px) and (min-height: 521px) {
+  .hero-screen:has(.class-colours) .hero-art {
+    min-height: 0;
+    height: 104px;
+  }
+  .hero-screen:has(.class-colours) .hero-figure {
+    height: 100px;
+  }
+}
+@media (max-width: 600px), (max-height: 520px) {
+  .class-box {
+    gap: 5px;
+  }
+  .class-colours {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+  }
+  .class-colours > * {
+    grid-column: var(--card);
+    padding: 1px 6px;
+    font-size: 13px;
+  }
+  .class-colours-of {
+    display: none;
+  }
+}
