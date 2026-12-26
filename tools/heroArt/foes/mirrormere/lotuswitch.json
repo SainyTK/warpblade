@@ -1,0 +1,26 @@
+{
+  "look": "a sly young witch who sits in a huge open pink lotus flower that slides along the floor: long plum purple hair, warm brown skin, a wide round dark violet hat shaped like a lily pad with a white water lily on it, a white dress with wide sleeves, gold earrings, and a long gold pipe in one hand.",
+  "height": 72,
+  "sheets": {
+    "main": [
+      ["idle", "sitting with legs crossed in the open lotus, chin in hand, pipe up"],
+      ["glide", "leaning forward in the lotus as it slides, hair and sleeves trailing"],
+      ["wind", "arm drawn back behind her head, sleeve full of pink petals, smiling"],
+      ["throw", "sleeve swept forward to the right, arm stretched, petals leaving her hand"],
+      ["seedwind", "blowing into the long pipe, cheeks full, pipe pointing up, lotus petals half closed around her"],
+      ["seed", "pipe swung forward, laughing, lotus petals burst wide open"],
+      ["recover", "yawning, slumped on one elbow in the lotus, hat tilted"],
+      ["hurt", "thrown back in the lotus, legs up, hat flying off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["glide", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["throw"] },
+    "seed/wind": { "frames": ["seedwind"] },
+    "seed": { "frames": ["seed"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

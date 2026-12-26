@@ -1,0 +1,25 @@
+{
+  "look": "a butterfly made of stained glass: four broad wings of ruby red, amber and rose glass panes held by thick dark lead lines, a slim gold body, two thin curled gold antennae and small white eyes.",
+  "height": 36,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "side view, wings raised high together over its back"],
+      ["fly2", "side view, wings spread down below its body"],
+      ["wind", "wings folded tight back like a dart, body tilted up, panes shining bright"],
+      ["dive", "darting forward head first, wings swept straight back"],
+      ["cut", "wings snapped open wide mid flight, sharp edges forward"],
+      ["recover", "fluttering weakly, wings half open, one pane cracked"],
+      ["hurt", "tumbling backward, wings bent, small glass pieces breaking off"],
+      ["turn", "side view, wings level"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "turn", "fly2", "turn"], "fps": 10, "loop": true },
+    "drift": { "frames": ["fly1", "turn", "fly2", "turn"], "fps": 10, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dive", "cut"], "fps": 7 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

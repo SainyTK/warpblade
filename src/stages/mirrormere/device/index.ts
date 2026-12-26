@@ -1,6 +1,32 @@
 import type { StageHazard } from "../../../types/campaign";
+import { inView } from "../../../utils/views";
+import { drawHeroReflections } from "../lake/heroReflection";
+import { drawReflection } from "../lake/reflection";
+import { drawRipples, resetRipples, updateRipples } from "../lake/ripples";
+import { drawMirror } from "./drawMirror";
+import { resetMirrors, standingMirrors, updateMirrors } from "./mirrors";
+
+const MARGIN = 50;
 
 export const mirrormereDevice: StageHazard = {
-  reset() {},
-  update() {},
+  reset() {
+    resetMirrors();
+    resetRipples();
+  },
+  update(dt) {
+    updateMirrors(dt);
+    updateRipples(dt);
+  },
+  drawBack(cameraX, t) {
+    for (const m of standingMirrors()) {
+      if (inView(cameraX, m.x, MARGIN)) {
+        drawMirror(m, t);
+      }
+    }
+  },
+  drawFront(cameraX, t) {
+    drawReflection(cameraX, t);
+    drawHeroReflections(cameraX, t);
+    drawRipples(cameraX);
+  },
 };

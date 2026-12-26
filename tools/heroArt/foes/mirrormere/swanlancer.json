@@ -1,0 +1,26 @@
+{
+  "look": "a proud swan knight woman: a gold breastplate, a white helmet shaped like a swan's head with a black and orange beak as visor, a big cape of white swan wings folded on her back, a crimson sash, white boots, and a very long slender silver lance with a small crimson flag near the tip.",
+  "height": 94,
+  "sheets": {
+    "main": [
+      ["idle", "standing straight, lance upright, wings folded"],
+      ["walk1", "marching, left leg forward, lance level"],
+      ["walk2", "marching, right leg forward, lance level"],
+      ["wind", "leaning back, lance pulled far behind at shoulder height, wings half open"],
+      ["thrust", "deep lunge, lance stretched straight out to the right with one arm, back leg straight"],
+      ["chargewind", "low crouch, lance couched under the arm, both wings spread wide and high behind her"],
+      ["charge", "gliding forward just above the floor bent behind her lance, wings swept straight back"],
+      ["hurt", "stumbling backward, wings crumpled, lance dropping"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["thrust"] },
+    "charge/wind": { "frames": ["chargewind"] },
+    "charge": { "frames": ["charge"] },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

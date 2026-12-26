@@ -1,0 +1,47 @@
+{
+  "look": "a slender young swordswoman made entirely of cut glass: a faceted clear pale ice blue body with rose pink light glowing inside, a short sharp bob of glass hair, a short glass coat with long tails, tall boots, silver edges, a crack across her left cheek, a calm small smile, and one long straight crystal sword.",
+  "height": 94,
+  "air": ["leap", "thrust"],
+  "sheets": {
+    "main": [
+      ["idle", "standing relaxed in profile, sword held low to the side"],
+      ["walk1", "running step, left leg forward, sword trailing behind"],
+      ["walk2", "running step, right leg forward, sword trailing behind"],
+      ["wind", "sword drawn back over the shoulder with both hands, weight on the back leg"],
+      ["cut1", "a wide downward cut finished in front, sword stretched low to the right, front knee bent"],
+      ["cut2", "a rising cut finished high, sword stretched to the upper right, body stretched"],
+      ["thrustwind", "crouched, sword held level at her hip pointing right, other palm on the blade"],
+      ["thrust", "a flying lunge, sword stretched straight ahead to the right, body long and flat, coat tails streaming back"]
+    ],
+    "more": [
+      ["leap", "in the air, sword raised overhead with both hands, legs tucked, coat tails up"],
+      ["land", "landed on one knee, sword driven down into the floor in front"],
+      ["mirror", "standing with one palm raised flat to the right as if touching a pane of glass, head tilted"],
+      ["throwwind", "arm drawn back with three glass shards between her fingers"],
+      ["throw", "arm flung forward to the right, fingers open, leaning in"],
+      ["spin", "spinning low, sword held out flat to the right, coat tails in a circle"],
+      ["recover", "leaning on her sword, cracks glowing pink across her chest"],
+      ["hurt", "knocked backward, small glass chips breaking off, arm flung out"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 9, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cut1", "cut2"], "fps": 4 },
+    "swipe": { "frames": ["cut1"] },
+    "charge": { "frames": ["thrustwind"] },
+    "lunge": { "frames": ["thrust"] },
+    "leap": { "frames": ["leap"] },
+    "beam": { "frames": ["land"] },
+    "summon": { "frames": ["mirror"] },
+    "shards/wind": { "frames": ["throwwind"] },
+    "shards": { "frames": ["throw"] },
+    "pierce/wind": { "frames": ["thrustwind"] },
+    "pierce": { "frames": ["thrust"] },
+    "volley": { "frames": ["spin"] },
+    "shoot": { "frames": ["throw"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

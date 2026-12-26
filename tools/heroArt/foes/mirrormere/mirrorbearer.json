@@ -1,0 +1,27 @@
+{
+  "look": "a stout broad soldier in dark plum lacquered plate armour with gold cords, a wide flat straw hat that hides his eyes, a grey moustache, carrying on his front arm a tall oval silver mirror in a heavy ornate gold frame, as tall as his body and held like a tower shield, and a short bronze hammer in his other hand.",
+  "height": 76,
+  "sheets": {
+    "main": [
+      ["idle", "standing guard behind the mirror held in front, hammer low behind"],
+      ["walk1", "marching behind the mirror, left leg forward"],
+      ["walk2", "marching behind the mirror, right leg forward"],
+      ["wind", "hammer raised high behind the head, mirror pulled to his side, leaning back"],
+      ["strike", "hammer smashed down in front, body bent forward, mirror behind him"],
+      ["flashwind", "kneeling behind the mirror, both hands on its frame, the glass glowing bright white"],
+      ["flash", "pushing the mirror forward with both arms, the whole glass blazing white, body leaning into it"],
+      ["hurt", "knocked back, mirror swinging away, hat flying up, off balance"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "flash/wind": { "frames": ["flashwind"] },
+    "flash": { "frames": ["flash"] },
+    "recover": { "frames": ["strike"] },
+    "flash/recover": { "frames": ["flashwind"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
