@@ -6,6 +6,7 @@ import { inRoom } from "../../store/coop";
 import { bank } from "../../store/meta";
 import { keepsStageRecords, stageBest } from "../../store/stageRecords";
 import { closestGoals, unlockedThisRun } from "../../store/unlocks";
+import type { JourneyMode } from "../../types/journey";
 import type { MenuView } from "../../types/menu";
 import type { RunOutcome, RunResult, StageResult } from "../../types/run";
 import { el } from "../dom";
@@ -94,7 +95,7 @@ function resultBody(run: RunResult): HTMLElement {
   const summary = el("div", "result-summary");
   const best = keepsStageRecords() ? stageBest(stage.stage, stage.hyper) : null;
   summary.append(
-    runHero(report, stage),
+    runHero(report, stage, !run.journey),
     run.journey ? journeyFacts(report, stage, run.journey) : runFacts(report, stage, best),
   );
   if (!keepsStageRecords()) {
@@ -118,6 +119,11 @@ function resultBody(run: RunResult): HTMLElement {
 
 const JOURNEY_NAMES = { expedition: "Expedition", lords: "Hall of Lords" } as const;
 
+const JOURNEY_LINE: Readonly<Record<JourneyMode, (done: number, goal: number) => string>> = {
+  expedition: (done, goal) => (done > goal ? `${done} legs, ${done - goal} past home` : `${done} of ${goal} legs`),
+  lords: (done, goal) => `${done} of ${goal} lords felled`,
+};
+
 function resultTitle({ journey, daily, outcome }: RunResult): string {
   if (journey) {
     return `${JOURNEY_NAMES[journey.mode]} ${journey.legs >= journey.goal ? "complete" : "over"}`;
@@ -127,7 +133,7 @@ function resultTitle({ journey, daily, outcome }: RunResult): string {
 
 function resultSubtitle({ journey, stage, vows }: RunResult): string {
   if (journey) {
-    return stage.where;
+    return JOURNEY_LINE[journey.mode](journey.legs, journey.goal);
   }
   const place = stage.cleared ? stageName(stage) : stage.where;
   return vows?.length ? `${place}, ${vows.length} ${vows.length === 1 ? "Vow" : "Vows"}` : place;

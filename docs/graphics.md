@@ -69,7 +69,8 @@ Every hero class is one sheet of drawings, `src/heroes/<hero>/art/<class>.webp`,
 `tools/heroArt` draws, cuts, scales and packs them.
 Which frame shows is decided in `src/combat/view.ts` from the move under way, and `src/view/sprites` draws it.
 A class at Mastery 5 wears its master colours: `src/utils/dyePixels.ts` turns the sheet's colours once, when it loads, by the dye in `src/constants/masterDyes.ts`, and leaves skin alone.
-Foes are built from parts each time they are drawn, on a `detailCanvas` at image pixel detail (`src/engine/sprite.ts`).
+The foes of the first ten stages are built from parts each time they are drawn, on a `detailCanvas` at image pixel detail (`src/engine/sprite.ts`), and some of them, with every foe of the far side, are painted sheets in `src/foeArt/assets/<foe>/`.
+A painted foe is described in `tools/heroArt/foes/<stage>/<foe>.json`, drawn, cut and packed by `uv run cli.py foe`, and loaded when a run needs it (`loadFoeArt`, `src/scene/prepareStage.ts`).
 A foe keeps its picture for about a thirtieth of a second of game time (`src/scene/foeSprites.ts`), and redraws at once when its state changes.
 A foe's draw function must not change game state, spawn particles or read the play generator `rng`.
 The game keeps two seeded generators in `src/game/state.ts`.
@@ -78,6 +79,13 @@ The game keeps two seeded generators in `src/game/state.ts`.
 So adding, removing or repainting an effect never changes a fight, and the screen's frame rate never changes what a foe does.
 `npm run lint` forbids importing `rng` anywhere under `src/scene/`, and forbids namespace imports (`import * as`) there so no import can reach it another way.
 `drawShadows` puts a soft shadow under every foe and hero on the floor below it.
+
+## Painted backdrops
+
+The far side stages paint their sky, far, mid and near layers as pictures (`SceneDef.painted`, `src/scene/world/painted.ts`), 1280 by 360 image pixels each, in `src/stages/<id>/scene/art/`.
+`tools/heroArt/scenes/<stage>.json` describes them, and `uv run cli.py scene` draws two pictures of two strips, cuts the strips, darkens the nearer ones and reduces their colours.
+The floor and what grows on it are still drawn in code from the palette (`paintedPalette`).
+The pictures load before the stage begins; without them the scene falls back to its palette.
 
 ## Drawing tools
 

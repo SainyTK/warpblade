@@ -1,9 +1,8 @@
-import { DEPTH, PLATE_FW } from "../../constants/depth";
+import { PLATE_FW } from "../../constants/depth";
 import { FH, FW, H, W } from "../../constants/stage";
-import { buildBackground } from "../../scene/background";
 import { SCENES } from "../../scene/eras";
-import { loadPainted, paintedPixels } from "../../scene/paintedLayers";
-import { paintedPlate } from "../../scene/world";
+import { loadPainted } from "../../scene/paintedLayers";
+import { buildWorld } from "../../scene/world";
 import { STAGES } from "../../stages";
 import type { StageId } from "../../types/campaign";
 import { cb, cg, cr } from "../../utils/color";
@@ -19,8 +18,13 @@ async function plateOf(id: StageId): Promise<Uint32Array> {
   if (def.painted) {
     await loadPainted(def.painted);
   }
-  const art = paintedPixels(def.painted);
-  return art ? paintedPlate(def, LOOK_SHARE, art) : buildBackground(def, LOOK_SHARE, false, DEPTH.floor).plate;
+  const steps = buildWorld(def, LOOK_SHARE, false);
+  let step = steps.next();
+  while (!step.done) {
+    await breath();
+    step = steps.next();
+  }
+  return step.value.plate;
 }
 
 async function draw(id: StageId): Promise<string> {

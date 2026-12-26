@@ -137,6 +137,7 @@ The pause menu in a room has Resume, Controls, Options and Leave room, and the g
 
 ## Known limits and what is left for later
 
+- The Expedition, the Hall of Lords, the Daily Rift, Vows and rift events are for solo play; a room plays stages, near side and far, in Normal or Hyper.
 - The public PeerJS broker can be slow or down, and it only introduces players; a self-hosted PeerServer or the reference's Worker would remove that dependency.
 - There is no TURN relay, so two players behind strict NATs (some mobile carriers) cannot connect; the reference relays through its Worker for that case.
 - Guests feel about one round trip of input delay, since their hero moves on the host. Client-side prediction for the guest's own hero would hide it.

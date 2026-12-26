@@ -63,7 +63,7 @@ export const journeyFacts = (report: RunReport, stage: StageResult, journey: Jou
     {
       label: JOURNEY_STEP[journey.mode],
       value: String(journey.legs),
-      best: `Best ${journey.best}`,
+      best: journey.best > 0 ? `Best ${journey.best}` : undefined,
       record: journey.record,
     },
     { label: "Pacts", value: String(journey.pacts.length) },

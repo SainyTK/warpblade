@@ -10,13 +10,16 @@ Numbers here are starting values; balance changes them in the constants files an
   A class has its own costume, its own kit (Core, strings, Skill) and its own HP share (`FormDef.stats.hp`).
 - **Technique**: a pick that changes one named move, in two ranks (`TechniqueDef`).
   A technique without a `form` can be held in every class of its hero; one with a `form` belongs to that class.
-  A `secret` technique opens at Class Mastery 2.
-- **Ascension**: one of the two rule changes of an advanced class, taken at level 22 (`AscensionDef`).
+  A `secret` technique opens at Class Mastery 2, and one that is also `deep` at Class Mastery 6.
+- **Keystone**: a technique with `needs`, two others that must both be held before it is dealt.
+- **Ascension**: one of the four rule changes of an advanced class, taken at level 22 (`AscensionDef`).
 - **Card**: one choice in a pick: a technique at its next rank, a class, an ascension, or a rest.
 - **Build**: the techniques, ascension and pick tools a hero holds in a run (`progress.build`, `src/types/build.ts`); it resets with the run.
 - **Chest**: dropped by mini bosses, bosses and some elites; it raises one held technique to rank 2.
 - **Source**: what dealt a hit, for the end of run screen: `attacks`, `heavies`, `core`, `skill`, `burst` and `executions` (`HERO_SOURCES`, `SOURCE_OF_BLOW` in `src/constants/damageSources.ts`).
-- **Class Mastery**: points kept between runs for each hero and class, in five ranks (`MASTERY` in `src/constants/growth.ts`).
+- **Vow**: a handicap sworn on the stage screen that pays more gold and Mastery (`VowDef` in `src/types/bond.ts`).
+- **Pact**: a gift with a cost, made on an Expedition and held until it ends (`PactDef`).
+- **Class Mastery**: points kept between runs for each hero and class, in ten ranks (`MASTERY` in `src/constants/growth.ts`).
 
 Kits read a run's techniques through `tech(id)` and its ascension through `ascended(id)` from `src/combat`; growth only deals the cards and writes `progress.build`.
 
@@ -26,12 +29,14 @@ The levels that give a choice are `PICK_SCHEDULE` in `src/constants/growth.ts`: 
 `picksBetween` in `src/utils/cardSupply.ts` turns a level up into the kinds it owes, and `progress.picks` holds them, oldest first.
 
 - A technique pick deals three cards from `techniquesOf(hero, class)`, by weight and never the same technique twice (`dealTechniques` in `src/utils/cards.ts`).
-  A technique not held is dealt at rank 1, weight `CARD_WEIGHT.fresh` (10) or `CARD_WEIGHT.ownClass` (13) when it belongs to the class; a held one at rank 1 is dealt at rank 2, weight `CARD_WEIGHT.second` (9).
-  Banished techniques and techniques at rank 2 are left out, and secrets only show at Class Mastery 2 (`secretOpen` in `src/store/mastery.ts`).
-  With fewer than three techniques left, one rest card fills the hand: HP +50% and Energy filled (`REST`).
+  A technique not held is dealt at rank 1, weight `CARD_WEIGHT.fresh` (10) or `CARD_WEIGHT.ownClass` (13) when it belongs to the class; a held one at rank 1 is dealt at rank 2, weight `CARD_WEIGHT.second` (16), and a keystone whose two techniques are held has weight `CARD_WEIGHT.keystone` (34).
+  Banished techniques and techniques at rank 2 are left out, and secrets only show at Class Mastery 2 or 6 (`secretOpen` and `deepOpen` in `src/store/mastery.ts`).
+  A class has 24 techniques to draw from and a run ten picks, so two runs in one class rarely end the same.
+  The hand is three cards, two under the Vow Few Words and four with Wide Hand or Scholar (`CARDS_SHOWN`).
+  With fewer techniques left than cards, one rest card fills the hand: HP +50% and Energy filled (`REST`).
 - The class pick shows both advanced classes on a full-screen choice.
   Taking one calls `takeForm(id)` (the class-up blast in the world), refills HP, shows the class name as a banner and closes the screen at once so the blast is seen.
-- The ascension pick shows the class's two ascensions with the same weight; taking one sets `progress.build.ascension` and calls `ascend()`.
+- The ascension pick shows three of the class's four ascensions with the same weight; taking one sets `progress.build.ascension` and calls `ascend()`.
 - A run that starts in a class (Mastery 3) turns its class pick into a technique pick, and an ascension pick in the base class does the same (`pickKindOf`).
 - Reroll, skip and banish work on technique picks only: reroll deals three new cards without the ones shown, skip spends the pick for nothing, banish removes a technique from the run and deals again.
   Every run starts with 2 rerolls, 2 skips and 1 banish (`PICK_TOOLS`), plus the Armory's and Hyper rewards.
@@ -255,6 +260,16 @@ Each stage has one twist (`StageDef.twist`) that changes one rule for the whole 
 | Veil Spires | Torn Veil | an elite every 10th foe |
 | Blightroot Hollow | Rot Bloom | no hearts |
 | Abyss Citadel | Black Sun | foes act x1.2 faster |
+| Sunken Court | Deep Water | a hero in the air falls x0.72 as hard, blows throw foes x1.25 |
+| Lantern Market | Festival Night | x1.2 foes a second, gold x1.5 |
+| Glass Dunes | Long Noon | foes HP x0.82, damage x1.2 |
+| Bone Orchard | Restless Dead | 22% of slain minions stand up once more at x0.45 HP, foes HP x0.9 |
+| Brass Meridian | Winding Up | foes act up to x1.35 faster toward the end of each minute |
+| Hollow Theatre | Full House | an elite every 10th foe, gold x1.3 |
+| Starfall Crater | Thin Air | a hero in the air falls x0.8 as hard, blows throw foes x1.6 |
+| Mirrormere | Two of Each | elites come two at a time |
+| Amber Hive | The Swarm | x1.55 foes a second, HP x0.7, damage x0.88 |
+| The First Rift | No Quarter | foes act x1.15 faster, no hearts |
 
 A Hyper stage plays the same clock with foes acting x1.25 faster and x2 gold (`HYPER`).
 Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), since a stage has about 800 foes.
@@ -501,24 +516,79 @@ The levers, in the order they moved the result: the thin field floor (presses he
 `MASTERY` in `src/constants/growth.ts`, the points in `src/utils/mastery.ts`, the store `src/store/mastery.ts`, kept in the save's `mastery`.
 
 - A run earns points for the hero and the class it ended in: 60 for the whole stage survived (shared by the time held), 60 more for a clear, 0.5 per execution, all times 1.5 on a Hyper stage (`masteryEarned`).
-- Ranks 2 to 5 need 120, 350, 750 and 1,400 points.
+- Ranks 2 to 10 need 120, 350, 750, 1,400, 2,200, 3,200, 4,400, 5,800 and 7,500 points.
 - Rank 2 opens the class's secret technique.
 - Rank 3 lets a run start in the class: the hero screen's class tree sets the start class (`chooseStartForm`), and the run calls `resetForm` with it, with no blast.
 - Rank 4 starts every run in the class with one of the class's techniques at random (`beginForm` in `src/game/startRun.ts`).
 - Rank 5 gives a gold name plate and the class's master colours; the view reads `mastered(heroId, formId)`.
+- Rank 6 opens the class's deep secret, rank 7 gives one more reroll in every run started in the class, rank 8 the grand colours, rank 9 raises the technique of rank 4 to its second rank, and rank 10 is Grand Master.
+- The colours a class wears are chosen on the hero screen (`wearColours`); the newest are worn until the player chooses.
 - A co-op guest earns Mastery in its own save from the end-of-run message (`withGuestMastery` in `src/game/runReport.ts`), and the host deals a guest's secrets from the guest's loadout (`wearSecrets`).
+
+## Vows
+
+`VOWS` in `src/constants/vows.ts`, sworn on the stage screen of a cleared stage, at most five at once (`MOST_VOWS`).
+Each Vow changes one of the run's rates and pays 10 to 25% more gold and Class Mastery; the pays add up.
+The Vow Keeper in the Armory raises the pay by a tenth a level.
+
+## Run rates
+
+Everything outside a hero's kit that makes a run easier or harder is one number in `RunRates` (`src/types/armory.ts`), read by `runRates()` where that number is used.
+The Armory adds its levels, and Vows, Pacts and the depth of an Expedition multiply on top (`bondRates` in `src/store/bonds.ts`).
+A Pact or Vow that needs more than a number names a `trait`, and its code sits in `src/combat/bonds/`.
+
+## Rift events
+
+Two events come up in every stage run and three with the Star Chart, at random moments between 19% and 60% of the clock and never beside a big foe (`EVENT_SHARES` in `src/constants/riftEvents.ts`, `src/game/events/`).
+An Expedition leg has an event half of the time.
+Rooms have none yet.
+
+| Event | What happens |
+| --- | --- |
+| A star falls | three blows break it: Energy and Burst fill and it bursts over the foes around it |
+| A gold thief | it runs from edge to edge for 15 s and drops gold when hit |
+| A bounty | a crowned elite to fell within 24 s for a chest and gold |
+| The red hour | 16 s of faster foes and twice the gold |
+| The still hour | foes at a third of their pace for 9 s |
+| Crystal rain | nine shards, each a tenth of a Crystal Surge |
+| Rift storm | 9 s of bolts that warn for 0.95 s and strike foes and hero alike |
+| A war banner | foes near it take half until it is cut down |
+| Twin rivals | an elite on each side, and a chest when both fall |
+| An anvil | a blow on it spends 40 of the run's gold and raises a technique to rank 2 |
+
+## Journeys
+
+`src/game/journey/` runs both, with the legs planned in `src/utils/journeyPlan.ts` and the numbers in `src/constants/journey.ts`.
+A leg is a stretch of the stage clock played on any open stage (`LegPlan`): it starts at `from`, moves at `rate` and ends when its goal is met.
+
+- **Expedition**: six legs of 50 s of clock each, played at x0.62 so a leg lasts about 80 s and the hero grows from level 1 to 30 over the journey.
+  The goals are Hold (the clock), Hunt (three Rift gates), Duel (the mini boss) and Lord (the boss, always the sixth leg).
+  Each door shows its stage, its goal and what it pays: a Pact, two techniques, mending or gold.
+  The hero heals 20% between legs and the crystal keeps its cracks.
+  After the sixth leg every further one plays the end of the clock with foes at x1.28 HP and x1.12 damage a leg.
+  A journey is saved between legs and can be picked up again.
+- **Hall of Lords**: every boss the player has slain, in a random order, at level 30 with eight picks before the first door and one after each lord.
+  No other foes come. A lord heals the hero 25%, and each fall costs a third of the crystal.
+- **Daily Rift**: hero, stage and two Vows drawn from the date (`src/utils/daily.ts`), the same for everyone.
+  The first clear of the day pays 120 gold and 30 more for each day in a row, up to a week.
+
+## Practice
+
+Practice opens every hero and class at level 12 on the training ground, and nothing in it is counted (`src/game/practice.ts`).
 
 ## End of run screen
 
 - Every hit is recorded by source (`src/game/damageLedger.ts`).
 - The result screen shows the hero's portrait in the class the run ended in with the grade, then time, level, foes, best rank and damage with the best run beside each, the Mastery gained with a bar toward the next rank, what the run gained, the three unlocks closest to opening, and the sources of damage with a bar, the damage and its share.
 - Sources are named Attacks, Heavies, Core, Skill, Burst and Executions, each with its button's glyph (`src/ui/results/sourceLabel.ts`).
-- The first clear of the Abyss Citadel shows the ending before the result screen (`src/ui/menu/endingScreen.ts`); it is kept with the hero, the class and the time, and the Codex shows it again.
+- The first clear of the Abyss Citadel and of The First Rift each show an ending before the result screen (`ENDINGS` in `src/constants/ending.ts`); it is kept with the hero, the class and the time, and the Codex shows it again.
 
 ## Discovery
 
 The hero screen shows every class of a hero from the first run, with its Mastery.
-The Codex lists each hero's classes, techniques and ascensions: one held at least once shows its text, one never held shows a silhouette with how it is reached, and a secret technique only names its class and Mastery 2 (`src/ui/menu/codexScreen.ts`, the record in the save's `seen`).
+The Codex lists each hero's classes, techniques and ascensions: one held at least once shows its text, one never held shows a silhouette with how it is reached, and a secret technique only names its class and the Mastery that opens it (`src/ui/menu/codexScreen.ts`, the record in the save's `seen`).
+It lists the Pacts the same way.
+The Bestiary shows every foe of every stage, each with its picture, its role, a line about how it fights and how many the player has slain, once the first has fallen (`src/ui/menu/bestiaryScreen.ts`, `src/constants/foeNotes.ts`).
 The unlock goals and their pacing are in `docs/unlocks.md`.
 
 ## Ownership

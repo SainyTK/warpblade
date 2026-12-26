@@ -49,9 +49,6 @@ function floorOver(def: SceneDef, k: number, art: PaintedPixels): Floor {
   return { plate, layers: drawn.layers, shown };
 }
 
-export const paintedPlate = (def: SceneDef, k: number, art: PaintedPixels): Uint32Array =>
-  tinted(floorOver(def, k, art).plate, def, k);
-
 export function* buildPaintedWorld(def: SceneDef, k: number, art: PaintedPixels): Generator<void, WorldLayers> {
   const sky = fullStrip(DEPTH.sky, tinted(art.sky, def, k));
   yield;

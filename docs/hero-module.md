@@ -67,7 +67,8 @@ Strike from anywhere with `strike(box, spec, options)`, `strikeAround(x, y, radi
 ### Techniques and ascensions
 
 `tech(id)` is a technique's rank in this run (0, 1 or 2) and `ascended(id)` is whether an ascension was taken.
-A hero has six base techniques, six for each class (the last one `secret: true`), and two ascensions for each class.
+A hero has twelve base techniques, twelve for each class, and four ascensions for each class.
+Of the twelve of a class one is `secret: true`, one is `secret: true, deep: true`, and one is a keystone that `needs` two others.
 `not: ["<class>"]` hides a base technique from a class whose moves it does not touch.
 Every line on a card must be true in play, and every rank must be felt without reading numbers.
 

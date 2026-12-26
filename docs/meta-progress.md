@@ -50,6 +50,21 @@ Bought levels apply at the start of every run.
 | Greed | Foes drop 10% more gold | 3 | 120, 240, 360 |
 | Growth | Experience +5% | 3 | 120, 240, 360 |
 | Curse | Foes +10% HP and damage, +10% gold, +5% experience | 5 | 50, 100, 150, 200, 250 |
+| Kindled | Starts every run with 15 more Energy | 2 | 50, 100 |
+| Ember Heart | Blows fill Burst 6% faster | 3 | 80, 160, 240 |
+| Steady Hands | The moment for a perfect evade is 10% longer | 3 | 80, 160, 240 |
+| Padded Mail | The hero takes 3% less damage | 3 | 90, 180, 270 |
+| Rank Keeper | Rank falls 10% slower | 3 | 70, 140, 210 |
+| Keen Finish | Executions heal 1% more HP | 3 | 90, 180, 270 |
+| Long Break | Broken foes stay open 8% longer | 3 | 90, 180, 270 |
+| Wide Hand | Technique picks show a fourth card | 1 | 400 |
+| Crystal Lens | The Crystal Surge charges 10% faster | 3 | 80, 160, 240 |
+| Crystal Bell | The Warp crystal has 6% more HP | 3 | 90, 180, 270 |
+| Quick Rise | The hero stands up 8% sooner after a fall | 3 | 60, 120, 180 |
+| Treasure Nose | Elites leave chests 15% more often | 2 | 140, 280 |
+| Patron | Classes earn 8% more Mastery | 3 | 110, 220, 330 |
+| Star Chart | One more rift event in every stage | 1 | 300 |
+| Vow Keeper | Vows pay a tenth more | 3 | 100, 200, 300 |
 
 The data is `ARMORY_ITEMS` in `src/constants/armory.ts`; tuning for the gear is `src/constants/armoryTuning.ts`.
 Every run starts with 2 rerolls, 2 skips and 1 banish before the Armory (`PICK_TOOLS`).
@@ -63,7 +78,7 @@ Curse takes some of that back by design.
 
 ### Curse, Greed and Growth
 
-The run reads one set of rates from the Armory (`runRates()` in `src/store/meta.ts`):
+The run reads one set of rates (`runRates()` in `src/store/meta.ts`), which Vows, Pacts and an Expedition's depth also change (`docs/growth-design.md`, "Run rates"):
 
 - Heavies: the engine multiplies heavy blows by `runRates().heavy` (Breaker).
 - Evades: the engine divides the evade recharge by `runRates().evade` (Endurance).
@@ -78,7 +93,7 @@ In a co-op room the host's Curse applies to everyone, and each player's Greed an
 Kael and Cerise are free.
 The other seven cost 300 (Aldric), 400 (Vesper), 550 (Saya), 750 (Yun), 1,000 (Brynn), 1,350 (Zafir) and 1,800 (Calder), 6,150 gold in all, once each hero's goal is met (`docs/unlocks.md`).
 Each price is the hero's `CharacterDef.price`.
-A cleared stage's Hyper version is for sale on the stage screen for 150, 300, 450, 600 or 900 gold by tier (`HYPER_PRICE`).
+A cleared stage's Hyper version is for sale on the stage screen for 150, 300, 450, 600 or 900 gold by tier (`HYPER_PRICE`); a stage on the far side costs 1,100.
 
 ## Every Armory item helps every hero
 
@@ -92,6 +107,8 @@ A kit keeps these promises, so every item works for it on day one:
 - Walking uses `progress.stats.move` through the shared walk (Light Boots).
 - Blows on the hero go through the shared hurt, so Vitality's HP applies.
 - Gold, experience, foes and the pick tools live in shared code and need nothing from the kit (Lodestone, Greed, Growth, Curse, Reroll, Skip, Banish).
+
+Beside runs, the first clear of a Daily Rift pays 120 gold and 30 more for each day in a row, up to a week (`src/constants/daily.ts`), and a gold door of an Expedition pays 90 and 15 more a leg.
 
 Item ids are saved, so a renamed item keeps its id: Breaker is `arcana`, Endurance is `lungs` and Aftershock is `warpShock`.
 

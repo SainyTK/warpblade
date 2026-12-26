@@ -83,11 +83,11 @@ A 1.x save under `warpblade-meta-v2` and a 0.14.2 save under `warpblade-meta-v1`
 
 | Group | Name | Goal | Coins | Hidden until |
 | --- | --- | --- | --- | --- |
-| Waves | Into the Rift | Reach wave 5 | 15 | |
-| Waves | Night Watch | Reach wave 10 | 30 | |
-| Waves | Deep Rift | Reach wave 15 | 60 | |
-| Waves | Last Era | Reach wave 20 | 100 | |
-| Waves | Warpblade | Clear all 30 waves | 300 | Last Era |
+| Stages | Into the Rift | Reach wave 5 | 15 | |
+| Stages | Night Watch | Reach wave 10 | 30 | |
+| Stages | Deep Rift | Reach wave 15 | 60 | |
+| Stages | Last Era | Reach wave 20 | 100 | |
+| Stages | Warpblade | Clear a stage | 300 | Last Era |
 | Heroes | Kael's Trial | Clear wave 10 with Kael | 40 | |
 | Heroes | Cerise's Trial | Clear wave 10 with Cerise | 40 | |
 | Heroes | Aldric's Trial | Clear wave 10 with Aldric | 40 | |
@@ -121,11 +121,65 @@ A 1.x save under `warpblade-meta-v2` and a 0.14.2 save under `warpblade-meta-v1`
 | Coins | Treasury | Bank 3,000 coins from runs | 100 | Coin Purse |
 | Coins | Outfitted | Buy 10 levels in the Armory | 30 | |
 | Coins | New Blood | Unlock a hero with coins | 50 | |
+| Stages | Pathfinder | Clear 5 different stages | 60 | |
+| Stages | Ten Lands | Clear 10 different stages | 200 | |
+| Stages | One Step Beyond | Clear a stage on the far side | 100 | |
+| Stages | Twenty Lands | Clear all 20 stages | 600 | One Step Beyond |
+| Stages | Where It Began | Clear The First Rift | 400 | One Step Beyond |
+| Stages | Hot Blood | Clear a Hyper stage | 60 | |
+| Stages | Five Fires | Clear 5 different Hyper stages | 150 | |
+| Stages | All Burning | Clear all 20 Hyper stages | 900 | Five Fires |
+| Stages | Sworn | Clear a stage under a Vow | 40 | |
+| Stages | Thrice Bound | Clear a stage under 3 Vows | 120 | |
+| Stages | Five Chains | Clear a stage under 5 Vows | 400 | Thrice Bound |
+| Stages | Word Kept | Clear 20 stages under Vows | 200 | |
+| Journeys | Setting Out | Clear a leg of an Expedition | 30 | |
+| Journeys | There and Back | Complete an Expedition | 150 | |
+| Journeys | Deeper | Clear 9 legs of one Expedition | 250 | There and Back |
+| Journeys | No Way Home | Clear 12 legs of one Expedition | 600 | Deeper |
+| Journeys | Well Travelled | Complete 10 Expeditions | 400 | There and Back |
+| Journeys | Signed | Make a Pact | 30 | |
+| Journeys | In Debt | Make 40 Pacts | 150 | Signed |
+| Journeys | Three Thrones | Fell 3 lords in one Hall of Lords | 120 | |
+| Journeys | Eight Thrones | Fell 8 lords in one Hall of Lords | 400 | Three Thrones |
+| Journeys | Every Throne | Fell 20 lords in one Hall of Lords | 1200 | Eight Thrones |
+| Journeys | Day One | Hold a Daily Rift | 30 | |
+| Journeys | A Week of Rifts | Hold 7 Daily Rifts in a row | 300 | Day One |
+| Heroes | Many Roads | Ascend a class in 20 runs | 120 | Ascended |
+| Heroes | Five Masters | Master 5 classes | 400 | Master |
+| Heroes | Master of All | Master 18 classes | 1500 | Five Masters |
+| Foes | The Tide Goes Out | Slay The Drowned Queen | 60 | One Step Beyond |
+| Foes | Nine Lanterns Out | Slay the Ninetail Matron | 60 | One Step Beyond |
+| Foes | Sunset at Last | Slay The Dune Tyrant | 60 | One Step Beyond |
+| Foes | Buried Twice | Slay The Marrow King | 60 | One Step Beyond |
+| Foes | Wound Down | Slay The Grand Automaton | 60 | One Step Beyond |
+| Foes | Strings Cut | Slay The String Master | 60 | One Step Beyond |
+| Foes | Still Hungry | Slay The Star Eater | 60 | One Step Beyond |
+| Foes | Seven Years | Slay The Mirror Queen | 60 | One Step Beyond |
+| Foes | Silence in the Comb | Slay The Hive Mother | 60 | One Step Beyond |
+| Foes | His Watch Is Over | Slay The First Knight | 200 | One Step Beyond |
+| Foes | Thief Taker | Catch 5 gold thieves | 60 | |
+| Foes | Sea of Blades | Slay 60,000 foes | 600 | Endless Blade |
+| Foes | Giant Harvest | Slay 60 mini bosses | 200 | Giant Slayer |
+| Foes | Lordless | Slay 40 stage bosses | 300 | Warden's End |
+| Skill | Smoke and Air | Make 300 perfect evades | 150 | Untouchable |
+| Skill | Headsman | Execute 600 foes | 150 | Executioner |
+| Skill | Read Like a Book | Counter 300 blows | 150 | Turned Aside |
+| Skill | Shield Eater | Break 1,500 foes | 150 | Shattered Guard |
+| Skill | Untouched | Make 20 perfect evades in one run | 120 | |
+| Skill | Red Hour | Execute 40 foes in one run | 120 | |
+| Skill | Storm Chaser | See 10 rift events through | 60 | |
+| Skill | Weathered | See 80 rift events through | 250 | Storm Chaser |
+| Skill | Use What Is There | Strike 60 stage devices | 100 | |
+| Coins | Dragon Hoard | Bank 15,000 coins from runs | 300 | Treasury |
+| Coins | Fully Dressed | Buy 50 levels in the Armory | 250 | Outfitted |
+| Coins | Nine Blades | Unlock 7 heroes with coins | 400 | New Blood |
 
 The trials are built from the roster: `src/constants/achievements.ts` adds one for every hero in `CHARACTERS`, with the id `trial-<id>` and the same reward.
 Since waves stream their quota of foes (`docs/growth-design.md`), a full clear slays about 620 foes where it slew about 190, so the two larger kill goals went up from 1,000 and 5,000 to 3,000 and 15,000 to stay about as far off in runs.
 They keep their ids, `kills-1000` and `kills-5000`, so saves that earned them keep them.
-The 29 shared achievements pay 2,360 coins and each hero's trial 40, so the page lists 38 achievements that together pay 2,720 coins.
+The 82 shared achievements pay 15,370 coins and each hero's trial 40, so the page lists 91 achievements that together pay 15,730 coins.
+The achievements added in 3.0 are in `src/constants/feats/`, one file a group.
 
 ## A hero's own achievements
 

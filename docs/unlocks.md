@@ -51,11 +51,26 @@ Each item appears in the Armory when its goal is met; the prices and effects are
 | Growth | Advance into a class in 5 runs |
 | Greed | Bank 2,500 gold from runs |
 | Curse | Clear 3 different stages (???) |
+| Kindled | Reach level 15 |
+| Ember Heart | Execute 60 foes |
+| Steady Hands | Make 150 perfect evades |
+| Padded Mail | Fall in 3 runs |
+| Rank Keeper | Reach rank A |
+| Keen Finish | Execute 400 foes |
+| Long Break | Break 15 big foes |
+| Wide Hand | Master a class |
+| Crystal Lens | Clear 5 different stages |
+| Crystal Bell | See 5 rift events through |
+| Quick Rise | Fall in 8 runs |
+| Treasure Nose | Open 40 chests |
+| Patron | Advance into a class in 15 runs |
+| Star Chart | See 12 rift events through |
+| Vow Keeper | Clear 3 stages under Vows |
 
 ## Stages and Hyper stages
 
 The stage graph is `STAGE_OPENS` in `src/constants/stageGraph.ts`.
-Clearing a stage opens the stages it leads to; the Abyss Citadel needs both Veil Spires and Blightroot Hollow.
+Clearing a stage opens the stages it leads to; the Abyss Citadel needs both Veil Spires and Blightroot Hollow, and The First Rift both Mirrormere and Amber Hive.
 
 | Clear | Opens |
 | --- | --- |
@@ -67,10 +82,26 @@ Clearing a stage opens the stages it leads to; the Abyss Citadel needs both Veil
 | Drowned Archive | Moonlit Ruins, Blightroot Hollow |
 | Moonlit Ruins | Veil Spires, Blightroot Hollow |
 | Veil Spires and Blightroot Hollow | Abyss Citadel |
+| Abyss Citadel | Sunken Court, Lantern Market |
+| Sunken Court | Glass Dunes, Bone Orchard |
+| Lantern Market | Bone Orchard, Brass Meridian |
+| Glass Dunes | Hollow Theatre |
+| Bone Orchard | Hollow Theatre, Starfall Crater |
+| Brass Meridian | Starfall Crater |
+| Hollow Theatre | Mirrormere |
+| Starfall Crater | Amber Hive |
+| Mirrormere and Amber Hive | The First Rift |
 
-A stage clear puts that stage's Hyper version on sale for 150, 300, 450, 600 or 900 gold by tier (`HYPER_PRICE`).
+A stage clear puts that stage's Hyper version on sale for 150, 300, 450, 600, 900 or 1,100 gold by tier (`HYPER_PRICE`).
 Clearing a Hyper stage gives its reward once: one more reroll, skip or banish in every run (`HYPER_REWARD` in `src/constants/unlocks/stages.ts`).
 The Rift Arts that eight of them gave until 2.0 became pick tools.
+
+## Journeys, Vows and Practice
+
+- The Expedition and the Daily Rift open with the first stage clear.
+- The Hall of Lords opens once three different bosses have been slain.
+- Vows can be sworn on any stage the player has cleared.
+- Practice is open from the start, with every hero and class in it.
 
 ## Pacing
 

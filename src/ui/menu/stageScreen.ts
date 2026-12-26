@@ -34,7 +34,7 @@ const firstShown = (): number => {
 
 let preferHyper = stageChoice().hyper;
 
-const vowsOpen = (id: StageId): boolean => isPlaytestSession() || (stageBest(id)?.clears ?? 0) > 0;
+const vowsOpen = (id: StageId): boolean => !hostsRoom() && (isPlaytestSession() || (stageBest(id)?.clears ?? 0) > 0);
 
 export function stageScreen(): MenuView {
   const pages = STAGE_ORDER.map(stagePage);
