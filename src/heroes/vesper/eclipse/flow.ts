@@ -1,6 +1,7 @@
 import { ascended, kit, own, start, tech } from "../../../combat";
 import { LINK_SECONDS } from "../../../constants/walk";
 import { hero } from "../../../game/state";
+import { airBlowsIn } from "../shared/arts";
 import { leaning, tip } from "../shared/balance";
 import type { Blade, BladeMark } from "../shared/blades";
 import { FEEBLE_RUN } from "../shared/blows";
@@ -11,6 +12,8 @@ const AIR_BLOWS = 3;
 const DANCE = 3;
 const LONG_DANCE = 5;
 const MOST_CHAIN = 9;
+const PER_STEP = 0.0625;
+const TURNING_AFTER = 5;
 const AIR: Readonly<Record<Blade, string>> = { dusk: "airDusk", dawn: "airDawn" };
 const TWIN: Readonly<Record<Blade, string>> = { dusk: "twinDusk", dawn: "twinDawn" };
 const TURN: Readonly<Record<Blade, string>> = { dusk: "edDuskTurn", dawn: "edDawnTurn" };
@@ -42,7 +45,7 @@ function remember(id: string, mark: BladeMark): void {
 }
 
 function pressAir(blade: Blade): boolean {
-  if (hero.airBlows >= AIR_BLOWS) {
+  if (hero.airBlows >= airBlowsIn(AIR_BLOWS)) {
     return false;
   }
   const twin = inEclipse();
@@ -57,12 +60,16 @@ function pressAir(blade: Blade): boolean {
   return true;
 }
 
+const dancePower = (): number => (tech("ve_ed_long") > 0 ? 1 + PER_STEP * Math.min(MOST_CHAIN - 1, hero.chain) : 1);
+
+const allTurning = (): boolean => tech("ve_ed_long") > 1 && hero.chain >= TURNING_AFTER;
+
 function stepFor(blade: Blade): string {
   const state = own<FlowState>();
   if (inEclipse()) {
     return TWIN[blade];
   }
-  if (state.flowLast !== null && state.flowLast !== blade) {
+  if (allTurning() || (state.flowLast !== null && state.flowLast !== blade)) {
     return TURN[blade];
   }
   return STEPS[blade][state.flowSame % 2];
@@ -78,7 +85,7 @@ export function pressFlow(blade: Blade): boolean {
   }
   const twin = inEclipse();
   const id = stepFor(blade);
-  if (!start(id, { n: !twin && leaning(blade) ? FEEBLE_RUN : 0 })) {
+  if (!start(id, { n: !twin && leaning(blade) ? FEEBLE_RUN : 0, power: dancePower() })) {
     return false;
   }
   if (!twin) {

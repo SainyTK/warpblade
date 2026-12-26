@@ -14,6 +14,8 @@ const ASSASSIN_HEAL = 0.06;
 const BLIND_REACH = 64;
 const SEEN_ALPHA = 1;
 const HIDDEN_ALPHA = 0.32;
+const EDGE_SECONDS = 0.5;
+const EDGE_ALPHA = 0.62;
 const CHEST = 18;
 
 export interface VeilState {
@@ -21,11 +23,23 @@ export interface VeilState {
   veilIn: number;
   hidden: number;
   exposed: number;
+  vanishLeft: number;
 }
 
-export const freshVeil = (): VeilState => ({ veil: PIPS, veilIn: RETURN_EVERY, hidden: 0, exposed: 0 });
+export const freshVeil = (): VeilState => ({
+  veil: PIPS,
+  veilIn: RETURN_EVERY,
+  hidden: 0,
+  exposed: 0,
+  vanishLeft: 0,
+});
 
 export const isHidden = (): boolean => own<VeilState>().hidden > 0;
+
+export function onEdge(): boolean {
+  const { vanishLeft } = own<VeilState>();
+  return tech("ve_ns_edge") > 0 && vanishLeft > 0 && vanishLeft <= EDGE_SECONDS;
+}
 
 export function hide(seconds: number): void {
   const state = own<VeilState>();
@@ -38,6 +52,15 @@ export function giveVeil(): void {
   state.veil = Math.min(PIPS, state.veil + 1);
 }
 
+export function spendVeil(): boolean {
+  const state = own<VeilState>();
+  if (state.veil < 1) {
+    return false;
+  }
+  state.veil--;
+  return true;
+}
+
 export function vanish(): boolean {
   const state = own<VeilState>();
   if (state.veil < 1 || state.hidden > 0) {
@@ -45,7 +68,8 @@ export function vanish(): boolean {
     return false;
   }
   state.veil--;
-  hide(tech("ve_ns_veil") > 0 ? LONG_HIDE_SECONDS : HIDE_SECONDS);
+  state.vanishLeft = tech("ve_ns_veil") > 0 ? LONG_HIDE_SECONDS : HIDE_SECONDS;
+  hide(state.vanishLeft);
   sfx.dodge();
   if (tech("ve_ns_veil") > 1) {
     for (const foe of game.enemies) {
@@ -70,6 +94,7 @@ export function vanish(): boolean {
 export function reveal(): void {
   const state = own<VeilState>();
   state.hidden = 0;
+  state.vanishLeft = 0;
   state.exposed = SHORT_HIDE;
 }
 
@@ -81,9 +106,20 @@ export function killedFromHiding(): void {
   }
 }
 
+function tickEdge(dt: number): void {
+  const state = own<VeilState>();
+  const before = onEdge();
+  state.vanishLeft = Math.max(0, state.vanishLeft - dt);
+  if (!before && onEdge()) {
+    vfx({ kind: "ring", x: hero.x, y: hero.y - CHEST, ramp: SHADE_SMOKE, radius: 24, life: 0.24, bend: 0.4 });
+    sfx.chime(6);
+  }
+}
+
 export function tickVeil(dt: number): void {
   const state = own<VeilState>();
   state.hidden = Math.max(0, state.hidden - dt);
+  tickEdge(dt);
   state.exposed = Math.max(0, state.exposed - dt);
   if (state.veil >= PIPS) {
     return;
@@ -95,7 +131,12 @@ export function tickVeil(dt: number): void {
   }
 }
 
-export const veilAlpha = (): number => (isHidden() ? HIDDEN_ALPHA : SEEN_ALPHA);
+export function veilAlpha(): number {
+  if (!isHidden()) {
+    return SEEN_ALPHA;
+  }
+  return onEdge() ? EDGE_ALPHA : HIDDEN_ALPHA;
+}
 
 export const veilGauge = (): GaugeView => ({
   kind: "pips",

@@ -4,19 +4,45 @@ import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { SHADOW_MOVES } from "../base/toolMoves";
 import { AIR_STEPS } from "../base/weaveMoves";
+import {
+  type ArtsState,
+  artsBegan,
+  artsLanded,
+  duelGain,
+  freshArts,
+  hourPace,
+  landFromAir,
+  stealHour,
+  tickHour,
+} from "../shared/arts";
 import { type BalanceState, balanceGauge, freshBalance } from "../shared/balance";
 import { isBladeMark } from "../shared/blades";
 import { FEEBLE_RUN, isFeeble, landBlade, shapeBlade, weaken } from "../shared/blows";
+import { markBack } from "../shared/farSide";
 import { freshMarks, type MarkState, mark, markViews, tickMarks } from "../shared/marks";
 import { freshShadow, type ShadowState, shadowDance, shadowOut, shadowReady, tickShadow } from "../shared/shadow";
 import { FLOW_BLADES, TURNS, TWINS } from "./blades";
-import { corona } from "./corona";
+import { type BreakState, breakAtDawn, freshBreaks, watchBreaks } from "./breakingDawn";
+import { freshTrade, type TradeState, tradeCut } from "./brightTrade";
+import { corona, pressCorona } from "./corona";
+import { type FallState, freshFall, landFromSky, noteAirStep, turnsInAir } from "./fallingSuns";
+import { freshNight, type NightState, nightGain, spoilNight } from "./flawlessNight";
 import { type FlowState, freshFlow, pressFlow } from "./flow";
 import { FLOW_STEPS, TWIN_STEPS } from "./flowMoves";
 import { fillHalo, freshHalo, type HaloState, haloViews, inEclipse, tickHalo } from "./halo";
 import { ECLIPSE_TOOLS } from "./toolMoves";
 
-interface DancerState extends BalanceState, MarkState, ShadowState, FlowState, HaloState {}
+interface DancerState
+  extends ArtsState,
+    BalanceState,
+    MarkState,
+    ShadowState,
+    FlowState,
+    HaloState,
+    BreakState,
+    TradeState,
+    FallState,
+    NightState {}
 
 const STEP_WINDOW = 0.3;
 const fed = new WeakSet<MoveRun>();
@@ -42,10 +68,16 @@ function press(button: Button): boolean {
     case "core":
       return pressCore();
     case "skill":
-      return start("corona");
+      return pressCorona();
     case "burst":
       return spendBurst() && start("burst");
   }
+}
+
+function began(run: MoveRun): void {
+  weaken(run);
+  artsBegan(run);
+  noteAirStep(run);
 }
 
 function ended(run: MoveRun): void {
@@ -55,6 +87,12 @@ function ended(run: MoveRun): void {
 }
 
 function landed(hit: Landed): void {
+  artsLanded(hit);
+  landSteps(hit);
+  markBack(hit);
+}
+
+function landSteps(hit: Landed): void {
   const move = hit.move;
   if (!move) {
     return;
@@ -68,6 +106,9 @@ function landed(hit: Landed): void {
   }
   if (move === "swap" || TWINS.has(move)) {
     mark(hit.foe, "both");
+    if (move === "swap") {
+      tradeCut();
+    }
     return;
   }
   const blade = FLOW_BLADES[move];
@@ -75,10 +116,11 @@ function landed(hit: Landed): void {
     return;
   }
   landBlade(hit, blade);
+  breakAtDawn(hit);
   const run = hero.run;
   if (!isFeeble(hit) && run?.id === move && !fed.has(run)) {
     fed.add(run);
-    fillHalo(TURNS.has(move));
+    fillHalo(TURNS.has(move) || turnsInAir(move));
   }
 }
 
@@ -120,6 +162,8 @@ function turnShape(spec: HitSpec): HitSpec {
 function tick(dt: number): void {
   tickMarks(dt);
   tickShadow(dt);
+  tickHour(dt);
+  watchBreaks();
   if (tickHalo(dt) && tech("ve_ed_sun") > 1) {
     corona();
   }
@@ -127,14 +171,33 @@ function tick(dt: number): void {
 
 export const ECLIPSE_DANCER: HeroKit = {
   moves: { ...FLOW_STEPS, ...TWIN_STEPS, ...AIR_STEPS, ...SHADOW_MOVES, ...ECLIPSE_TOOLS },
-  own: (): DancerState => ({ ...freshBalance(), ...freshMarks(), ...freshShadow(), ...freshFlow(), ...freshHalo() }),
+  own: (): DancerState => ({
+    ...freshArts(),
+    ...freshBalance(),
+    ...freshMarks(),
+    ...freshShadow(),
+    ...freshFlow(),
+    ...freshHalo(),
+    ...freshBreaks(),
+    ...freshTrade(),
+    ...freshFall(),
+    ...freshNight(),
+  }),
   press,
   tick,
-  began: weaken,
+  began,
   ended,
   shape,
   landed,
   meets,
+  against: () => duelGain() * (inEclipse() ? nightGain() : 1),
+  hurt: spoilNight,
+  perfect: stealHour,
+  landedOnFloor() {
+    landFromAir();
+    landFromSky();
+  },
+  haste: hourPace,
   views: () => [...haloViews(), ...markViews()],
   gauge: () => balanceGauge(inEclipse()),
 };

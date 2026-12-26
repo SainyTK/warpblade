@@ -14,8 +14,23 @@ import { game, hero } from "../../../game/state";
 import { boxHit, heroBox } from "../../../game/world";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import {
+  type ArtsState,
+  airBlowsIn,
+  artsBegan,
+  artsLanded,
+  duelGain,
+  freshArts,
+  hourPace,
+  landFromAir,
+  stealHour,
+  tickHour,
+} from "../shared/arts";
 import { ASSASSIN_RUN, ASSASSIN_TAG, assassinBlow, assassinMark, backstab } from "./assassin";
+import { reapPoison } from "./harvest";
+import { strikeFromHiding } from "./hiding";
 import { DAGGERS, SHADE_CUTS, SHADE_TOOLS } from "./moves";
+import { vanishInAir } from "./needleRain";
 import { freshPoison, type PoisonState, poison, poisoned, poisonViews, tickPoison } from "./poison";
 import {
   freshVeil,
@@ -23,7 +38,6 @@ import {
   hide,
   isHidden,
   killedFromHiding,
-  reveal,
   tickVeil,
   type VeilState,
   vanish,
@@ -31,15 +45,17 @@ import {
   veilGauge,
 } from "./veil";
 
-interface ShadeState extends VeilState, PoisonState {}
+interface ShadeState extends ArtsState, VeilState, PoisonState {}
 
-const STRING: StringSpec = {
+const AIR_CUTS = 2;
+
+const string = (): StringSpec => ({
   lights: ["nsCut1", "nsCut2", "nsCut3", "nsCut4"],
   enders: ["fan", "flipThrow", "pin"],
   heavy: "dagger",
-  airLights: ["airCut", "airCut"],
+  airLights: Array.from({ length: airBlowsIn(AIR_CUTS) }, () => "airCut"),
   airHeavy: "airThrow",
-};
+});
 
 const PERFECT_HIDE = 1;
 const AFTER_KNIVES = 2;
@@ -49,9 +65,9 @@ const VENOM_BLIND = 0.2;
 function press(button: Button): boolean {
   switch (button) {
     case "light":
-      return pressLight(STRING);
+      return pressLight(string());
     case "heavy":
-      return pressHeavy(STRING);
+      return pressHeavy(string());
     case "evade":
       return evade();
     case "core":
@@ -63,13 +79,11 @@ function press(button: Button): boolean {
   }
 }
 
-const striking = (run: MoveRun): boolean =>
-  (run.def.button === "light" || run.def.button === "heavy") && run.def.kind !== "execute";
-
 function began(run: MoveRun): void {
-  if (isHidden() && striking(run)) {
-    run.n = ASSASSIN_RUN;
-    reveal();
+  strikeFromHiding(run);
+  artsBegan(run);
+  if (run.id === "vanish") {
+    vanishInAir(run);
   }
 }
 
@@ -94,22 +108,30 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 }
 
 function landed(hit: Landed): void {
+  artsLanded(hit);
+  if (hit.spec.tag === ASSASSIN_TAG) {
+    landAssassin(hit);
+  }
   if (hit.move === "dagger" || (hit.move === "burst" && tech("ve_ns_hundred") > 0)) {
     poison(hit.foe);
   }
   if (hit.move === "nsCut4" && tech("ve_ns_cut") > 1 && !hit.killed) {
     hit.foe.face = hero.face;
   }
-  if (hit.spec.tag !== ASSASSIN_TAG) {
-    return;
-  }
+}
+
+function landAssassin(hit: Landed): void {
   assassinMark(hit.foe);
+  if (poisoned(hit.foe)) {
+    reapPoison(hit.foe);
+  }
   if (hit.killed) {
     killedFromHiding();
   }
 }
 
 function perfect(): void {
+  stealHour();
   if (hero.run?.id !== "evade") {
     return;
   }
@@ -147,13 +169,14 @@ function blindPoisoned(): void {
 function tick(dt: number): void {
   tickVeil(dt);
   tickPoison(dt);
+  tickHour(dt);
   rollPoison();
   blindPoisoned();
 }
 
 export const NIGHTSHADE: HeroKit = {
   moves: { ...SHADE_CUTS, ...DAGGERS, ...SHADE_TOOLS },
-  own: (): ShadeState => ({ ...freshVeil(), ...freshPoison() }),
+  own: (): ShadeState => ({ ...freshArts(), ...freshVeil(), ...freshPoison() }),
   press,
   tick,
   began,
@@ -162,6 +185,9 @@ export const NIGHTSHADE: HeroKit = {
   landed,
   perfect,
   meets,
+  against: duelGain,
+  landedOnFloor: landFromAir,
+  haste: hourPace,
   views: poisonViews,
   alpha: veilAlpha,
   hidden: isHidden,

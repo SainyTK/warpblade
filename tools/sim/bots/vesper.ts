@@ -6,6 +6,8 @@ const THREAT = 62;
 const REACTION = 0.17;
 const RED_LEAD = 0.28;
 const CROWD = 3;
+const BURST_CROWD = 4;
+const SKILL_COST = 40;
 const FLYER = 40;
 const SHADOW_FAR = 70;
 const NEAR = 55;
@@ -97,11 +99,11 @@ function twinBlade(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crow
     memory.last = "heavy";
     return;
   }
-  if (game.combat.burstReady() && (crowd >= 4 || near.foe.rank !== "minion")) {
+  if (game.combat.burstReady() && (crowd >= BURST_CROWD || near.foe.rank !== "minion")) {
     pad.tap("burst");
     return;
   }
-  if (hero.energy >= 40 && (crowd >= CROWD || near.lift > FLYER || near.foe.rank !== "minion")) {
+  if (hero.energy >= SKILL_COST && (crowd >= CROWD || near.lift > FLYER || near.foe.rank !== "minion")) {
     pad.tap("skill");
     return;
   }
@@ -111,9 +113,25 @@ function twinBlade(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crow
   weave(game, pad);
 }
 
+function spendMeters(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
+  const big = near.foe.rank !== "minion";
+  if (near.gap < NEAR && game.combat.burstReady() && (crowd >= BURST_CROWD || big)) {
+    pad.tap("burst");
+    return true;
+  }
+  if (near.gap < NEAR && game.state.hero.energy >= SKILL_COST && (crowd >= CROWD || big)) {
+    pad.tap("skill");
+    return true;
+  }
+  return false;
+}
+
 function nightshade(game: Game, pad: Pad, near: Seen, crowd: number): boolean {
   const { hero } = game.state;
   const state = twin(game);
+  if (spendMeters(game, pad, near, crowd)) {
+    return true;
+  }
   if ((state.hidden ?? 0) > 0) {
     if (near.ahead && near.gap <= CLOSE + 4) {
       pad.walk(0);

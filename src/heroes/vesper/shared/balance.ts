@@ -1,4 +1,4 @@
-import { own, tech } from "../../../combat";
+import { ascended, own, tech } from "../../../combat";
 import type { GaugeView } from "../../../types/moves";
 import { clamp } from "../../../utils/math";
 import type { Blade } from "./blades";
@@ -15,7 +15,8 @@ export const freshBalance = (): BalanceState => ({ balance: 0 });
 
 const lean = (blade: Blade): number => (blade === "dusk" ? -1 : 1);
 
-export const leaning = (blade: Blade): boolean => own<BalanceState>().balance * lean(blade) >= BALANCE_END;
+export const leaning = (blade: Blade): boolean =>
+  !ascended("ve_leaning") && own<BalanceState>().balance * lean(blade) >= BALANCE_END;
 
 export const feebleShare = (): number => (tech("ve_steady") > 0 ? STEADY_FEEBLE : FEEBLE);
 
@@ -29,6 +30,8 @@ export function tip(blade: Blade): void {
 }
 
 export const balanced = (within: number): boolean => Math.abs(own<BalanceState>().balance) <= within;
+
+export const atAnEnd = (within: number): boolean => Math.abs(own<BalanceState>().balance) >= BALANCE_END - within;
 
 export const balanceGauge = (lit: boolean): GaugeView => ({
   kind: "balance",

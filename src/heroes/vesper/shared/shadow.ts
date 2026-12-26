@@ -1,37 +1,22 @@
-import {
-  addObject,
-  boxFrom,
-  formRamp,
-  type HeroObject,
-  own,
-  refuseCore,
-  strike,
-  strikeFoe,
-  tech,
-} from "../../../combat";
+import { addObject, boxFrom, formRamp, type HeroObject, own, refuseCore, strike, tech } from "../../../combat";
 import { character, hero } from "../../../game/state";
-import { safeHeroDestination } from "../../../game/terrain";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
-import type { HitSpec, Landed, MoveDef } from "../../../types/moves";
+import type { HitSpec, MoveDef } from "../../../types/moves";
 import type { SpriteView } from "../../../types/stageView";
 import { hex } from "../../../utils/color";
 import { sheetId } from "../../../utils/forms";
 import { RAMPS, vfx } from "../../../vfx";
 import type { BladeMark } from "./blades";
 import { frameAt } from "./frameAt";
-import { foesOnLine } from "./line";
+import { lureFoes } from "./lure";
 
 const SHADOW_SECONDS = 6;
 const LONG_SHADOW_SECONDS = 9;
-const SWAP_COST = 2;
 const REST_SECONDS = 0.8;
 const POWER = 0.8;
-const LINE = { power: 1.8, breaks: 1, push: 70, half: 13 } as const;
-const CHEST = 17;
 const TINT = hex("#120a26");
-const FADE_SECONDS = 0.4;
-const SHELTER = 0.3;
+export const FADE_SECONDS = 0.4;
 
 export interface ShadowStep {
   def: MoveDef;
@@ -46,6 +31,7 @@ interface Shadow extends HeroObject {
   dance: ShadowStep[];
   t: number;
   struck: Map<HitSpec, Set<Enemy>>;
+  letGo(): void;
 }
 
 export interface ShadowState {
@@ -85,6 +71,7 @@ function turnToHero(shadow: Shadow): void {
 
 function stepShadow(shadow: Shadow, dt: number): boolean {
   if (own<ShadowState>().shadow !== shadow) {
+    shadow.letGo();
     return false;
   }
   shadow.life -= dt;
@@ -106,6 +93,7 @@ function stepShadow(shadow: Shadow, dt: number): boolean {
   const state = own<ShadowState>();
   state.shadow = null;
   state.shadowRest = REST_SECONDS;
+  shadow.letGo();
   return false;
 }
 
@@ -146,10 +134,12 @@ export function placeShadow(): void {
     dance: [],
     t: 0,
     struck: new Map(),
+    letGo: () => {},
     step: (dt) => stepShadow(shadow, dt),
     views: () => [shadowView(shadow)],
   };
   state.shadow = shadow;
+  shadow.letGo = lureFoes(shadow);
   vfx({ kind: "ring", x: hero.x, y: hero.y - 4, ramp: RAMPS.dusk, radius: 22, life: 0.22, bend: 0.3 });
   sfx.cast();
   addObject(shadow);
@@ -166,53 +156,6 @@ export function shadowDance(steps: readonly ShadowStep[]): void {
     turnToHero(shadow);
   }
   shadow.dance.push(...steps);
-}
-
-export function swapShadow(): Landed[] {
-  const shadow = own<ShadowState>().shadow;
-  if (!shadow) {
-    return [];
-  }
-  const from = { x: hero.x, y: hero.y };
-  const to = safeHeroDestination(shadow.x, shadow.y);
-  const between = foesOnLine(from.x, from.y - CHEST, to.x, to.y - CHEST, LINE.half);
-  Object.assign(hero, { x: to.x, y: to.y, vx: 0, vy: 0, ground: false });
-  hero.inv = Math.max(hero.inv, SHELTER);
-  const cost = tech("ve_shadow") > 1 ? 0 : SWAP_COST;
-  Object.assign(shadow, { x: from.x, y: from.y, life: Math.max(FADE_SECONDS, shadow.life - cost) });
-  vfx({
-    kind: "line",
-    x: from.x,
-    y: from.y - CHEST,
-    toX: to.x,
-    toY: to.y - CHEST,
-    width: 10,
-    ramp: RAMPS.dusk,
-    life: 0.24,
-  });
-  vfx({
-    kind: "line",
-    x: from.x,
-    y: from.y - CHEST,
-    toX: to.x,
-    toY: to.y - CHEST,
-    width: 4,
-    ramp: RAMPS.dawn,
-    life: 0.18,
-  });
-  sfx.warp();
-  return between.flatMap((foe) => {
-    const hit = strikeFoe(
-      foe,
-      { power: LINE.power, breaks: LINE.breaks, push: LINE.push },
-      {
-        kind: "core",
-        move: "swap",
-        fromX: from.x,
-      },
-    );
-    return hit ? [hit] : [];
-  });
 }
 
 export function tickShadow(dt: number): void {

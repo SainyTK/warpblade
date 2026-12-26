@@ -2,8 +2,9 @@ import { doAt, dustAt, finishExecution, ghostAt, slashAt, soundAt } from "../../
 import { sfx } from "../../../services/audio";
 import type { MoveDef } from "../../../types/moves";
 import { RAMPS } from "../../../vfx";
-import { placeShadow, swapShadow } from "../shared/shadow";
+import { placeShadow } from "../shared/shadow";
 import { totalEclipseCues } from "../shared/totalEclipse";
+import { swapShadow } from "../shared/trade";
 import { throwWheel } from "./wheel";
 
 export const SHADOW_MOVES: Readonly<Record<string, MoveDef>> = {
