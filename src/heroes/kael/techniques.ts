@@ -100,8 +100,8 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     move: "heavy",
     target: "Enders",
     ranks: [
-      "From 20 hits in a row, enders reach farther and strike a third harder.",
-      "From 40, an ender also bursts into crystal all around you.",
+      "From 15 hits in a row, enders reach farther and strike a third harder.",
+      "From 30, an ender also bursts into crystal all around you.",
     ],
   },
   {
@@ -283,7 +283,7 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     move: "core",
     target: "Prism Ward",
     ranks: [
-      "Let the ward go and it bursts ahead, harder the longer you held it.",
+      "The ward bursts ahead when it turns a blow or you let it go, harder the longer you held it.",
       "The burst lodges two shards in all it strikes.",
     ],
   },
@@ -305,8 +305,8 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     move: "all",
     target: "Armour",
     ranks: [
-      "A gold blow taken on your armour lodges two shards in the striker.",
-      "Your armour lets only a quarter of the blow through.",
+      "Every cut is armoured, and a gold blow taken on armour lodges three shards in the striker.",
+      "Your armour lets less than a third of the blow through.",
     ],
   },
   {

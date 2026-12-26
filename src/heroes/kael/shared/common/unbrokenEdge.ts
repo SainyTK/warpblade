@@ -11,8 +11,8 @@ export interface EdgeState {
 export const freshEdge = (): EdgeState => ({ ringRun: null });
 
 const ENDERS: ReadonlySet<string> = new Set(["lift", "crescent", "riftbreaker"]);
-const KEEN = { from: 20, reach: 1.3, power: 1.35 } as const;
-const RING = { from: 40, radius: 74, power: 1.5, push: 120, up: 16 } as const;
+const KEEN = { from: 15, reach: 1.3, power: 1.35 } as const;
+const RING = { from: 30, radius: 74, power: 1.5, push: 120, up: 16 } as const;
 
 export function edgeShape(spec: HitSpec, run: MoveRun): HitSpec {
   if (tech("k_edge") === 0 || !ENDERS.has(run.id) || hero.hitCount < KEEN.from) {

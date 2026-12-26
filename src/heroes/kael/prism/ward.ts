@@ -45,10 +45,9 @@ export function pressWard(): boolean {
 }
 
 function pushOut(run: MoveRun): void {
-  if (tech("k_prism_push") === 0 || run.t < PUSH.least) {
+  if (tech("k_prism_push") === 0) {
     return;
   }
-  start("push");
   const share = Math.min(1, run.t / PUSH.longest);
   const x = hero.x + hero.face * 36;
   const y = hero.y - 20;
@@ -73,7 +72,10 @@ function pushOut(run: MoveRun): void {
 function dropWard(run: MoveRun): void {
   cutRun();
   hero.state = hero.ground ? "idle" : "air";
-  pushOut(run);
+  if (tech("k_prism_push") > 0 && run.t >= PUSH.least) {
+    start("push");
+    pushOut(run);
+  }
   if (ascended("k_standing")) {
     leaveWard();
   }
@@ -122,6 +124,10 @@ export function wardMeets(blow: FoeBlow): BlowAnswer {
   if (flawless && tech("k_prism_flawless") > 1) {
     sparkle(blow.foe);
   }
+  const held = hero.run;
   start("refract");
+  if (held) {
+    pushOut(held);
+  }
   return { kind: "counter" };
 }

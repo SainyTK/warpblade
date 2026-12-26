@@ -3,12 +3,15 @@ import { hero } from "../../../game/state";
 import type { BlowAnswer, FoeBlow } from "../../../types/moves";
 import { lodge } from "./shards";
 
-const PLATE = { shards: 2, share: 0.5, better: 0.25 } as const;
+const PLATE = { shards: 3, share: 0.5, better: 0.3 } as const;
 
 function armoured(): boolean {
   const run = hero.run;
-  const span = run?.def.armor;
-  return run !== null && span !== undefined && run.t >= span[0] && run.t <= span[1];
+  if (!run) {
+    return false;
+  }
+  const span = run.def.armor;
+  return run.def.button === "light" || (span !== undefined && run.t >= span[0] && run.t <= span[1]);
 }
 
 export function plateMeets(blow: FoeBlow): BlowAnswer {
