@@ -1,7 +1,7 @@
 import type { EnemyKind } from "../../../../game/enemies/kinds/kind";
 import { shielded } from "./store";
 
-const SHIELD_SHARE = 0.35;
+const SHIELD_SHARE = 0.5;
 
 function behindShield(kind: EnemyKind): EnemyKind {
   return {

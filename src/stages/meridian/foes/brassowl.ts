@@ -11,7 +11,7 @@ export const brassowl = paintedFoe({
     {
       id: "drop",
       color: "gold",
-      reach: [0, 20],
+      reach: [0, 14],
       lift: 120,
       weight: 2,
       wind: 0.6,

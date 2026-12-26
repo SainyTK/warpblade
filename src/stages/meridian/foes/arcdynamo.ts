@@ -9,10 +9,10 @@ const BALL: ShotSpec = {
   speed: 112,
   homing: 1,
   life: 2.4,
-  hit: 11,
+  hit: 9,
 };
 const SURGE = { bolts: 5, start: 26, gap: 27, beat: 0.13 } as const;
-const BOLT: FloorBlast = { half: 11, tall: 46, warn: 0.34, live: 0.14, hit: 14, ramp: SPARK };
+const BOLT: FloorBlast = { half: 11, tall: 46, warn: 0.34, live: 0.14, hit: 12, ramp: SPARK };
 
 function surge(e: Enemy): void {
   for (let i = 0; i < SURGE.bolts; i++) {
@@ -44,7 +44,7 @@ export const arcdynamo = paintedFoe({
       wind: 0.8,
       lasts: 0.7,
       rest: 0.8,
-      cool: [2.4, 3.4],
+      cool: [3, 4.2],
       cues: [{ at: 0, play: surge }],
     },
   ],

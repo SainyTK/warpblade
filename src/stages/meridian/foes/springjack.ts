@@ -35,7 +35,7 @@ export const springjack = paintedFoe({
       rest: 0.9,
       cool: [2.8, 4],
       leap: { height: 66, until: 0.5 },
-      strikes: [{ from: 0.4, to: 0.58, box: [-15, -30, 15, 0], hit: 14 }],
+      strikes: [{ from: 0.4, to: 0.58, box: [-15, -30, 15, 0], hit: 13 }],
       cues: [{ at: 0.5, play: thud }],
     },
   ],

@@ -6,7 +6,7 @@ import { onFall } from "./onFall";
 import { steamCloud } from "./steam";
 
 const VENT_REACH = 34;
-const BOILER_BLAST: FloorBlast = { half: 30, tall: 44, warn: 1, live: 0.2, hit: 16, ramp: FURNACE };
+const BOILER_BLAST: FloorBlast = { half: 30, tall: 44, warn: 1, live: 0.2, hit: 12, ramp: FURNACE };
 
 const boilerBlows = (e: Enemy): void => floorBlast(e, e.x, BOILER_BLAST);
 
@@ -24,10 +24,10 @@ export const boilerguard = paintedFoe({
       wind: 0.66,
       lasts: 0.36,
       rest: 0.8,
-      cool: [1.3, 2.2],
+      cool: [1.6, 2.6],
       lean: -8,
       pushes: [{ from: 0, to: 0.12, vx: 140 }],
-      strikes: [{ from: 0.03, to: 0.18, box: [0, -30, 23, 0], hit: 15 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [0, -30, 23, 0], hit: 13 }],
     },
     {
       id: "vent",

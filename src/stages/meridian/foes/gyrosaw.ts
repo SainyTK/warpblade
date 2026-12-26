@@ -57,7 +57,7 @@ export const gyrosaw = paintedFoe({
         { from: 0, to: GRIND.drop, vy: 360 },
         { from: GRIND.drop, to: GRIND.until, vx: 230, vy: 80 },
       ],
-      strikes: [{ from: 0.08, to: GRIND.until, box: [-11, -10, 11, 10], hit: 17 }],
+      strikes: [{ from: 0.08, to: GRIND.until, box: [-11, -10, 11, 10], hit: 15 }],
     },
   ],
   always: grindSparks,

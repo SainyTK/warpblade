@@ -26,7 +26,7 @@ const clockduelist: BossScript = {
   every: [6.5, 5],
   matter: "ice",
   roar: "charge",
-  hit: 12,
+  hit: 10,
   beats: (phase) => {
     if (phase === 1) {
       return [tick(1.05, 1), tick(0.85, 0)];
@@ -64,7 +64,7 @@ const grandautomaton: BossScript = {
   every: [7, 5.5],
   matter: "storm",
   roar: "summon",
-  hit: 18,
+  hit: 15,
   beats: (phase) => {
     if (phase === 1) {
       return [sweep(1, 1, 1)];
