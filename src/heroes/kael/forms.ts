@@ -48,7 +48,7 @@ export const KAEL_FORMS: HeroForms = {
         burst: "Prism Nova: fills every foe with shards and breaks them.",
       },
       look: { ramp: RAMPS.violet, accent: "#b9a2ff" },
-      stats: { hp: 1.45, attack: 1.38, speed: 0.94 },
+      stats: { hp: 1.75, attack: 1.5, speed: 0.96 },
     },
   ],
   techniques: KAEL_TECHNIQUES,

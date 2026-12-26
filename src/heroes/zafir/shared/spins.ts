@@ -60,10 +60,10 @@ export function pressSpin(hooks: SpinHooks): boolean {
   if (!start(floorSpin(dir, turning))) {
     return false;
   }
-  noteSpin(dir);
-  if (turning) {
+  if (noteSpin(dir)) {
     hooks.turned?.(dir);
-  } else {
+  }
+  if (!turning) {
     state.flip = !state.flip;
   }
   return true;

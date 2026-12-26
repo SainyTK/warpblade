@@ -15,6 +15,9 @@ export const MOMENTUM = {
   stillDrain: 75,
   repeatsAllowed: 2,
   repeatLoss: 20,
+  dizzyAfter: 6,
+  roadDizzyAfter: 9,
+  dizzyLoss: 24,
   hurtLoss: 30,
   marks: [40, 75],
 } as const;
@@ -29,6 +32,7 @@ export interface MomentumState {
   lastX: number;
   lastDir: number;
   sameDir: number;
+  spins: number;
   turnX: number;
   spending: boolean;
 }
@@ -39,6 +43,7 @@ export const freshMomentum = (): MomentumState => ({
   lastX: 0,
   lastDir: 0,
   sameDir: 0,
+  spins: 0,
   turnX: 0,
   spending: false,
 });
@@ -82,11 +87,15 @@ export function setSpending(on: boolean): void {
 
 export const nextInRow = (dir: number): number => (dir === state().lastDir ? state().sameDir + 1 : 1);
 
+export const dizzy = (): boolean =>
+  state().spins > (tech("za_road") > 0 ? MOMENTUM.roadDizzyAfter : MOMENTUM.dizzyAfter);
+
 export function noteSpin(dir: number): boolean {
   const s = state();
   const turned = s.lastDir !== 0 && dir !== s.lastDir;
   s.sameDir = nextInRow(dir);
   s.lastDir = dir;
+  s.spins++;
   if (turned) {
     giveMomentum(MOMENTUM.turn * Math.min(1, Math.abs(hero.x - s.turnX) / MOMENTUM.fullTurnAfter));
     s.turnX = hero.x;
@@ -94,7 +103,14 @@ export function noteSpin(dir: number): boolean {
   if (s.sameDir > MOMENTUM.repeatsAllowed && tech("za_road") === 0) {
     giveMomentum(-MOMENTUM.repeatLoss);
   }
-  return turned;
+  if (dizzy()) {
+    giveMomentum(-MOMENTUM.dizzyLoss);
+  }
+  return turned && !dizzy();
+}
+
+export function restFromSpins(): void {
+  state().spins = 0;
 }
 
 export const wouldTurn = (dir: number): boolean => state().lastDir !== 0 && dir !== state().lastDir;

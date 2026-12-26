@@ -79,7 +79,7 @@ export const ZAFIR_TECHNIQUES: readonly TechniqueDef[] = [
     move: "light",
     target: "Spins",
     ranks: [
-      "Spinning on the same way never costs Momentum.",
+      "Spinning on the same way costs no Momentum, and you get dizzy later.",
       "Every third spin the same way goes twice as far and strikes twice.",
     ],
   },

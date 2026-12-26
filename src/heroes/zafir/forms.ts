@@ -8,7 +8,7 @@ export const ZAFIR_FORMS: HeroForms = {
     name: "Dervish",
     blurb: "Every spin carries you. Change direction to build Momentum, then spend it in a Whirl.",
     buttons: {
-      light: "Spin the way you hold. In the air it bounces off foes.",
+      light: "Spin the way you hold. More than six in a row make you dizzy.",
       heavy: "Tap to kick. Hold to Whirl, and let go to fling.",
       evade: "A cartwheel. Momentum pays for the next ones.",
       core: "Vault over the foe ahead and leave a mirage it strikes.",

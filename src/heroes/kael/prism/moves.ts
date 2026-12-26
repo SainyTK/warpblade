@@ -68,9 +68,9 @@ export const PRISM_MOVES: Readonly<Record<string, MoveDef>> = {
   evade: {
     ...KAEL_CORE.evade,
     name: "Armoured step",
-    time: 0.3,
-    safe: [0, 0.15],
-    armor: [0.15, 0.3],
+    time: 0.32,
+    safe: [0, 0.23],
+    armor: [0.23, 0.32],
     motion: [{ at: 0, until: 0.16, vx: 300 }],
     cues: [dustAt(0, 5), soundAt(0, () => sfx.block())],
   },

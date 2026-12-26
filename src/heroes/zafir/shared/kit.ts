@@ -11,6 +11,7 @@ import {
   momentumGauge,
   momentumHaste,
   momentumPace,
+  restFromSpins,
   tickMomentum,
 } from "./momentum";
 import { spinFlourish } from "./spinLook";
@@ -74,6 +75,9 @@ export function dervishKit(c: DervishClass): HeroKit {
       c.tick?.(dt);
     },
     began(run) {
+      if (run.def.button !== "light" || run.id === "bounce") {
+        restFromSpins();
+      }
       spinFlourish(run);
       c.began?.(run);
     },
