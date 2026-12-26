@@ -12,7 +12,7 @@ import { lockIcon } from "./lockIcon";
 import { shakeNode } from "./shakeNode";
 import { showStagePicture } from "./stagePicture";
 
-const BOSS = { width: 230, height: 170, most: 2 } as const;
+const BOSS = { width: 230, height: 190, most: 2 } as const;
 
 export interface StagePage {
   root: HTMLElement;

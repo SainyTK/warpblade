@@ -185,7 +185,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
       counts.lostNear += lost;
     }
     for (const foe of state.game.enemies) {
-      if (foe.rank !== "minion" && foe.title && !bigSince.has(foe)) {
+      if (foe.hp > 0 && foe.rank !== "minion" && foe.title && !bigSince.has(foe)) {
         bigSince.set(foe, { rank: foe.rank, from: state.game.t });
       }
     }
