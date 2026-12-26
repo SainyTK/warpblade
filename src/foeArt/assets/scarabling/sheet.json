@@ -1,0 +1,21 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [146, 0, 51, 39, 20, 38],
+    [306, 0, 56, 33, 26, 32],
+    [96, 0, 49, 46, 21, 45],
+    [0, 0, 48, 57, 20, 56],
+    [363, 0, 57, 29, 28, 28],
+    [198, 0, 50, 38, 23, 37],
+    [249, 0, 56, 37, 28, 36],
+    [49, 0, 46, 46, 21, 44]
+  ],
+  "clips": {
+    "idle": { "frames": [0, 7], "fps": 2, "loop": true },
+    "walk": { "frames": [1, 0, 2, 0], "fps": 10, "loop": true },
+    "wind": { "frames": [3], "fps": 6, "loop": false },
+    "strike": { "frames": [4], "fps": 6, "loop": false },
+    "recover": { "frames": [5], "fps": 6, "loop": false },
+    "hurt": { "frames": [6], "fps": 6, "loop": false }
+  }
+}

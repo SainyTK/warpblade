@@ -1,0 +1,28 @@
+{
+  "look": "a lean long-legged jackal the size of a wolf: jet black short fur with bold turquoise stripes across the ribs and legs, very tall pointed ears, a broad gold collar and gold ankle rings, a torn crimson sash trailing from the collar, burning yellow eyes.",
+  "height": 56,
+  "air": ["pounce"],
+  "sheets": {
+    "main": [
+      ["idle", "standing alert on four legs, ears up, head level"],
+      ["run1", "running, legs gathered under the body, back arched"],
+      ["run2", "running, legs stretched far out front and back, body long and low"],
+      ["crouch", "crouched very low, chest on the ground, haunches raised, ready to spring"],
+      ["pounce", "leaping forward through the air, forelegs stretched out with claws open, jaws wide, all feet off the floor"],
+      ["snarl", "head drawn back over its shoulders, teeth bared, one forepaw lifted"],
+      ["snap", "neck stretched far forward, jaws snapping shut, weight on the front legs"],
+      ["hurt", "knocked sideways, legs buckling, ears flat"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["run1", "run2"], "fps": 7, "loop": true },
+    "wind": { "frames": ["snarl"] },
+    "pounce/wind": { "frames": ["crouch"] },
+    "pounce": { "frames": ["pounce"] },
+    "strike": { "frames": ["snap"] },
+    "recover": { "frames": ["snap", "idle"], "fps": 4 },
+    "pounce/recover": { "frames": ["crouch"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

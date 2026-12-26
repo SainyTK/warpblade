@@ -1,22 +1,47 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { floorBlast, paintedFoe, shoot } from "../../../game/enemies/moveset";
+import { hero } from "../../../game/state";
+import type { Enemy } from "../../../types/enemy";
+import type { FloorBlast, ShotSpec } from "../../../types/foeMoves";
+import { NOON, NOON_RAMP } from "../colors";
+
+const DISC: ShotSpec = { look: { style: "ring", ramp: NOON_RAMP, size: 5 }, speed: 150, hit: 12 };
+const PILLAR: FloorBlast = { half: 13, tall: 110, warn: 0.75, live: 0.16, hit: 15, ramp: NOON_RAMP };
+const NEXT_PILLAR: FloorBlast = { ...PILLAR, warn: 0.6 };
+
+const callPillar =
+  (spec: FloorBlast) =>
+  (e: Enemy): void =>
+    floorBlast(e, hero.x, spec);
 
 export const sunpriest = paintedFoe({
-  body: { half: 9, tall: 32 },
+  body: { half: 9, tall: 36 },
   role: "caster",
-  light: hex("#ffd45a"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: NOON,
+  gait: { style: "march", speed: 28, keep: 112, back: 66 },
   attacks: [
     {
-      id: "strike",
+      id: "disc",
       color: "gold",
-      reach: [0, 39],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -32, 35, 0], hit: 14 }],
+      reach: [20, 180],
+      wind: 0.62,
+      lasts: 0.4,
+      rest: 0.8,
+      cool: [1.8, 2.8],
+      cues: [{ at: 0.03, play: (e) => shoot(e, DISC, [22, 26]) }],
+    },
+    {
+      id: "noon",
+      color: "red",
+      reach: [0, 200],
+      wind: 0.8,
+      lasts: 0.9,
+      rest: 1,
+      cool: [2.8, 4],
+      warns: [{ at: 0.05, play: callPillar(PILLAR) }],
+      cues: [
+        { at: 0.05, play: callPillar(NEXT_PILLAR) },
+        { at: 0.5, play: callPillar(NEXT_PILLAR) },
+      ],
     },
   ],
 });

@@ -1,0 +1,27 @@
+{
+  "look": "a gaunt vulture whose feathers are shards of stained glass in deep violet, teal and crimson held by thin black lead lines, a bare pale pink neck with a ruff of white down, a heavy hooked gold beak, a stern yellow eye, long black talons.",
+  "height": 68,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying, wings raised high"],
+      ["fly2", "flying, wings pressed down"],
+      ["wind", "wings folded back against the body, beak aimed down and forward, about to dive"],
+      ["strike", "diving forward talons first, wings swept back, talons open wide"],
+      ["shake", "hanging upright in the air, wings spread to their widest, every glass feather standing on end"],
+      ["shed", "both wings beaten hard downward, body lifted, feathers missing at the wing tips"],
+      ["recover", "flapping clumsily, neck hanging, beak open"],
+      ["hurt", "thrown backward, wings crumpled, head twisted"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "shed/wind": { "frames": ["shake"] },
+    "shed": { "frames": ["shed"] },
+    "recover": { "frames": ["recover", "fly2"], "fps": 4 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "look": "a squat walking cactus carved like a temple idol: a thick deep green column body with pale yellow thorns in neat rows, a grim square sandstone mask with a big blue painted nose and square teeth strapped to its front, two bent cactus arms ending in round thorny fists, stubby stone feet, a crown of bright orange flowers on top.",
+  "height": 72,
+  "key": "magenta",
+  "sheets": {
+    "main": [
+      ["idle", "standing guard, both thorny fists held together in front of the mask"],
+      ["walk1", "waddling, left foot forward, fists in front"],
+      ["walk2", "waddling, right foot forward, fists in front"],
+      ["wind", "one thorny fist raised high behind the head, leaning back"],
+      ["strike", "the fist smashed down in front at full reach, body bent forward"],
+      ["squeeze", "both arms wrapped tight around itself, body squeezed short and fat, thorns standing far out"],
+      ["burst", "arms flung wide open, body stretched tall, the mask's mouth gaping, thorns gone"],
+      ["hurt", "tipping backward on one foot, mask crooked, arms flailing"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "needles/wind": { "frames": ["squeeze"] },
+    "needles": { "frames": ["burst"] },
+    "recover": { "frames": ["strike", "idle"], "fps": 2 },
+    "needles/recover": { "frames": ["burst"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

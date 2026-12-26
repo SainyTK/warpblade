@@ -1,0 +1,48 @@
+{
+  "look": "The Dune Tyrant, a colossal sand worm rising out of a mound of golden sand: a thick curved body armoured with overlapping plates of dark lapis blue glass edged in gold, molten orange light glowing in the seams between the plates, a giant round maw made of three hooked jaw petals with rings of ivory teeth around a furnace orange throat, small burning eyes along the side of the head, and the broken golden crown of a swallowed king jammed around its neck as a collar.",
+  "height": 172,
+  "air": ["arch"],
+  "sheets": {
+    "main": [
+      ["idle", "reared upright out of its mound of sand in an S curve, jaws half closed, head facing right"],
+      ["sway", "leaning forward out of its mound, neck lower, jaws closed"],
+      ["wind", "neck drawn far back, head high, all three jaws wide open"],
+      ["bite", "lunging far forward and down, neck stretched, jaws snapped shut at floor level in front"],
+      ["roar", "stretched straight up to its full height, jaw petals spread wide open to the sky"],
+      ["spew", "head thrust forward level, neck straight, jaws wide open, throat blazing"],
+      ["down", "collapsed forward, head lying on the sand, jaws hanging open, eyes dim"],
+      ["hurt", "neck bent backward, jaws clenched, plates cracked"]
+    ],
+    "dive": [
+      ["sink", "neck bent over like a hook, head first into the sand, half the body already gone"],
+      ["plough1", "all hidden but a row of blue armoured back plates like fins cutting through a long low heap of sand"],
+      ["plough2", "all hidden but the gold crown and a few blue plates pushing up a long low heap of sand"],
+      ["burst", "shooting straight up out of an exploding heap of sand, jaws open to the sky, body like a pillar"],
+      ["arch", "the whole body in the air, bent in a bow like a leaping dolphin, jaws first to the right, spiked tail trailing behind, no sand under it"],
+      ["plunge", "diving head first into a heap of sand, body and spiked tail standing up in the air"],
+      ["gulp", "head low at floor level facing right, jaw petals opened to an enormous round mouth, throat blazing"],
+      ["tail", "only its spiked tail standing up out of a heap of sand, curled like a whip"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["sway", "idle"], "fps": 2, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["bite"] },
+    "summon": { "frames": ["roar"] },
+    "spew/wind": { "frames": ["wind"] },
+    "spew": { "frames": ["spew"] },
+    "surface/wind": { "frames": ["sink"] },
+    "surface": { "frames": ["plough1", "plough2", "plough1", "burst"], "fps": 4 },
+    "surface/recover": { "frames": ["idle"] },
+    "gulp/wind": { "frames": ["roar"] },
+    "gulp": { "frames": ["gulp", "gulp", "gulp", "gulp", "bite"], "fps": 5 },
+    "burrow": { "frames": ["sink"] },
+    "charge": { "frames": ["plough1", "plough2"], "fps": 8, "loop": true },
+    "hop": { "frames": ["burst"] },
+    "leap": { "frames": ["arch"] },
+    "dive": { "frames": ["plunge"] },
+    "recover": { "frames": ["down"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
