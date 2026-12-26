@@ -48,6 +48,63 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     ranks: ["Palms strike twice as hard.", "Every third palm gives an anchor back."],
   },
   {
+    id: "k_sky",
+    name: "Sky Steps",
+    move: "air",
+    target: "Air cuts",
+    ranks: [
+      "An air cut that strikes gives your air jump back.",
+      "Each air cut that strikes makes your next air blow stronger, until you land.",
+    ],
+  },
+  {
+    id: "k_ground",
+    name: "Breaking Ground",
+    move: "heavy",
+    target: "Riftbreaker",
+    ranks: [
+      "Riftbreaker sends a line of crystal along the floor through every foe ahead.",
+      "The crystal takes two break and throws foes up.",
+    ],
+  },
+  {
+    id: "k_rush",
+    name: "Warp Rush",
+    move: "heavy",
+    target: "Execution",
+    ranks: [
+      "After an execution you move and strike a fifth faster for four seconds.",
+      "Every foe you fell in that time makes it last longer.",
+    ],
+  },
+  {
+    id: "k_cleave",
+    name: "Drawn Cleave",
+    move: "heavy",
+    target: "Cleave",
+    ranks: [
+      "Hold K alone to draw the cleave back. A full draw strikes more than twice as hard.",
+      "A full draw takes three break, and gold blows do not stop you while you draw.",
+    ],
+  },
+  {
+    id: "k_image",
+    name: "Afterimage",
+    move: "evade",
+    target: "Evade",
+    ranks: ["After an evade, your image repeats your next cut or heavy.", "It repeats it twice."],
+  },
+  {
+    id: "k_edge",
+    name: "Unbroken Edge",
+    move: "heavy",
+    target: "Enders",
+    ranks: [
+      "From 20 hits in a row, enders reach farther and strike a third harder.",
+      "From 40, an ender also bursts into crystal all around you.",
+    ],
+  },
+  {
     id: "k_rift_linger",
     name: "Open Rift",
     form: "riftdancer",
@@ -95,6 +152,69 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     target: "Warp",
     ranks: ["Each warp soon after another deals a quarter more.", "The third in a row costs no anchor."],
     secret: true,
+  },
+  {
+    id: "k_rift_bury",
+    name: "Buried Blade",
+    form: "riftdancer",
+    move: "core",
+    target: "Sword Throw",
+    ranks: [
+      "A foe with your sword in it takes a quarter more from your blows.",
+      "Warping to that sword takes two more break from the foe.",
+    ],
+  },
+  {
+    id: "k_rift_threads",
+    name: "Rift Threads",
+    form: "riftdancer",
+    move: "skill",
+    target: "Rift Cross",
+    ranks: ["Rift Cross also opens a rift from you to each sword.", "It gives an anchor back for each sword."],
+  },
+  {
+    id: "k_rift_gyre",
+    name: "Rift Gyre",
+    form: "riftdancer",
+    move: "heavy",
+    target: "Crescent",
+    ranks: ["Crescent drags foes in as it spins.", "It ends with a rift on each side of you."],
+  },
+  {
+    id: "k_rift_skate",
+    name: "Rift Skater",
+    form: "riftdancer",
+    move: "evade",
+    target: "Blink",
+    ranks: [
+      "Warp rifts stay open twice as long, and a blink through one costs nothing.",
+      "That rift bursts at once, twice as hard.",
+    ],
+  },
+  {
+    id: "k_rift_reap",
+    name: "Rift Reaping",
+    form: "riftdancer",
+    move: "heavy",
+    target: "Enders",
+    ranks: [
+      "A rift that bursts leaves a scar. Your enders draw every scar in, and each one strikes.",
+      "Scars last twice as long, and each takes one break.",
+    ],
+    needs: ["k_rift_linger", "k_rift_fangs"],
+  },
+  {
+    id: "k_rift_vanish",
+    name: "Vanishing Point",
+    form: "riftdancer",
+    move: "core",
+    target: "Warp",
+    ranks: [
+      "A warp made just as a blow lands counts as a perfect blink.",
+      "After a perfect blink your next crossing costs no anchors and strikes twice as hard.",
+    ],
+    secret: true,
+    deep: true,
   },
   {
     id: "k_prism_facets",
@@ -145,6 +265,75 @@ export const KAEL_TECHNIQUES: readonly TechniqueDef[] = [
     ranks: ["Breaking a full set of shards gives Burst.", "It also gives back a little HP."],
     secret: true,
   },
+  {
+    id: "k_prism_return",
+    name: "Returning Light",
+    form: "prism",
+    move: "skill",
+    target: "Prism Lance",
+    ranks: [
+      "The lance flies back and strikes everything on the line again.",
+      "On the way back it shatters every shard it crosses.",
+    ],
+  },
+  {
+    id: "k_prism_push",
+    name: "Breaking Ward",
+    form: "prism",
+    move: "core",
+    target: "Prism Ward",
+    ranks: [
+      "Let the ward go and it bursts ahead, harder the longer you held it.",
+      "The burst lodges two shards in all it strikes.",
+    ],
+  },
+  {
+    id: "k_prism_crown",
+    name: "Crystal Crown",
+    form: "prism",
+    move: "air",
+    target: "Plunge",
+    ranks: [
+      "Plunge throws up crystal on both sides that lodges two shards.",
+      "The crystal reaches much farther and takes one more break.",
+    ],
+  },
+  {
+    id: "k_prism_plate",
+    name: "Crystal Plate",
+    form: "prism",
+    move: "all",
+    target: "Armour",
+    ranks: [
+      "A gold blow taken on your armour lodges two shards in the striker.",
+      "Your armour lets only a quarter of the blow through.",
+    ],
+  },
+  {
+    id: "k_prism_chain",
+    name: "Glass Chain",
+    form: "prism",
+    move: "heavy",
+    target: "Shatter",
+    ranks: [
+      "A foe struck by splinters shatters too, and so on through the crowd.",
+      "Each foe in the chain shatters harder than the last.",
+    ],
+    needs: ["k_prism_facets", "k_prism_splinter"],
+  },
+  {
+    id: "k_prism_flawless",
+    name: "Flawless Ward",
+    form: "prism",
+    move: "core",
+    target: "Prism Ward",
+    ranks: [
+      "A ward raised just as a red blow lands turns it too.",
+      "A blow turned in that moment fills every foe near you with shards.",
+    ],
+    secret: true,
+    deep: true,
+  },
 ];
 
 export const KAEL_ASCENSIONS: readonly AscensionDef[] = [
@@ -161,6 +350,18 @@ export const KAEL_ASCENSIONS: readonly AscensionDef[] = [
     text: "Where two rifts cross, a vortex opens that drags in the crowd and breaks it.",
   },
   {
+    id: "k_second",
+    form: "riftdancer",
+    name: "Second Self",
+    text: "An image of you stands at every sword in the world and strikes whenever you strike.",
+  },
+  {
+    id: "k_walk",
+    form: "riftdancer",
+    name: "Rift Walk",
+    text: "Your blink goes twice as far, cuts all it crosses and leaves a rift along the whole way.",
+  },
+  {
     id: "k_lightbringer",
     form: "prism",
     name: "Lightbringer",
@@ -171,5 +372,17 @@ export const KAEL_ASCENSIONS: readonly AscensionDef[] = [
     form: "prism",
     name: "Living Crystal",
     text: "A foe with a full set of shards turns to crystal, and breaks for everyone around it.",
+  },
+  {
+    id: "k_standing",
+    form: "prism",
+    name: "Standing Ward",
+    text: "Let the ward go and it stands on its own for four seconds, turning up to three gold blows.",
+  },
+  {
+    id: "k_mantle",
+    form: "prism",
+    name: "Shard Mantle",
+    text: "Every full set you shatter leaves a shard circling you, up to three. Each one stops a gold blow.",
   },
 ];

@@ -23,6 +23,30 @@
       ["k_horizon", "a swirling vortex where two rift tears cross, dragging everything inward"],
       ["k_lightbringer", "a broad crystal greatblade held upright, firing straight beams of light outward in every direction"],
       ["k_living", "a foe silhouette turned completely to glowing faceted crystal, cracking apart"]
+    ],
+    "sheet2": [
+      ["k_sky", "a knight silhouette leaping in the air above three small floating crystal discs like stepping stones, sword sweeping below"],
+      ["k_ground", "a row of tall jagged ice blue crystal spikes bursting up out of a cracked stone floor, running from left to right"],
+      ["k_rush", "a running knight silhouette leaning far forward with three pale blue ghost copies streaming behind it"],
+      ["k_cleave", "a crystal greatsword drawn far back over a shoulder, a blinding ball of light gathered at the tip of the blade"],
+      ["k_image", "two identical sword arms swinging in parallel, the second one a pale see-through crystal ghost of the first"],
+      ["k_edge", "one long unbroken crystal sword blade seen from the side, its edge burning white, a chain of small bright sparks running along it"],
+      ["k_rift_bury", "a violet crystal sword buried to the hilt in the back of a dark hulking foe silhouette, light leaking from the wound"],
+      ["k_rift_threads", "three bright violet threads of torn light stretched tight from one open hand to three planted swords"],
+      ["k_rift_gyre", "a spinning violet whirl of two sword blades seen from above, small dark foe silhouettes dragged into its middle"],
+      ["k_rift_skate", "a boot sliding along a glowing violet tear in the air like a skate on ice, sparks flying off the heel"],
+      ["k_rift_reap", "a violet crystal sword crashing down with six torn slits of light bending into its blade from all sides"],
+      ["k_rift_vanish", "a claw closing on empty air, only a violet outline of a knight left where the body was"],
+      ["k_prism_return", "a thick beam of white light striking a crystal mirror and folding back on itself into a second beam"],
+      ["k_prism_push", "a tall faceted crystal shield bursting apart forward into a fan of flying shards"],
+      ["k_prism_crown", "a ring of tall crystal spikes standing up from the ground in the shape of a crown, a greatblade stuck in its centre"],
+      ["k_prism_plate", "a heavy steel breastplate grown over with sharp violet crystals, a broken claw stuck in it"],
+      ["k_prism_chain", "a line of three glass foe figures, each cracking and shattering into the next like falling dominoes"],
+      ["k_prism_flawless", "a flawless round cut diamond splitting a red lightning bolt in two"],
+      ["k_second", "a knight with a violet sword and two glowing violet mirror images of the same knight, all three striking the same pose"],
+      ["k_walk", "a long violet tear ripped across the whole picture with a knight silhouette bursting out of its far end"],
+      ["k_standing", "a tall crystal wall of three great shards standing alone on the ground, a red-hot arrow snapping against it"],
+      ["k_mantle", "a knight's helmet and shoulders ringed by three huge glowing violet crystal shards floating around them"]
     ]
   }
 }

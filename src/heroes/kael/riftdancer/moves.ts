@@ -1,6 +1,9 @@
 import { doAt, dustAt, finishExecution, ghostAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
 import { KAEL_AIR, KAEL_CORE, KAEL_HEAVIES } from "../base/moves";
+import { breakGround } from "../shared/common";
+
+const BREAKER_AT = 0.31;
 
 const cross = (at: number, radius: number, width: number) => [
   slashAt(at, { radius, from: 120, to: -50, width }),
@@ -103,7 +106,7 @@ const RIFT_STRINGS: Readonly<Record<string, MoveDef>> = {
     time: 0.66,
     cancel: 0.46,
     hits: [{ at: 0.3, until: 0.35, box: [-14, -52, 52, 6], power: 4, breaks: 3, push: 150, weight: "crush" }],
-    cues: [...cross(0.25, 50, 22), ...ghostAt(0.12, 0.2), dustAt(0.3, 9, 24)],
+    cues: [...cross(0.25, 50, 22), ...ghostAt(0.12, 0.2), dustAt(0.3, 9, 24), doAt(BREAKER_AT, breakGround)],
   },
 };
 
@@ -111,6 +114,13 @@ export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
   ...RIFT_STRINGS,
   ...KAEL_AIR,
   ...KAEL_CORE,
+  riftwalk: {
+    ...KAEL_CORE.evade,
+    name: "Rift Walk",
+    through: true,
+    motion: [{ at: 0, until: 0.18, vx: 700 }],
+    hits: [{ at: 0, until: 0.18, box: [-14, -36, 14, 0], power: 1.4, breaks: 1, kind: "core", push: 40, around: true }],
+  },
   execute: {
     ...KAEL_CORE.execute,
     cues: [

@@ -1,10 +1,12 @@
 import { bookAt, doAt, dustAt, finishExecution, ghostAt, slashAt } from "../../../combat";
 import type { MoveDef } from "../../../types/moves";
+import { breakGround } from "../shared/common";
 import { throwSword } from "../shared/sword";
 import { thousandBladesCues } from "../shared/thousandBlades";
 
 const THROW_AT = 0.09;
 const PLANT_AT = 0.08;
+const BREAKER_AT = 0.33;
 
 export const KAEL_STRING: Readonly<Record<string, MoveDef>> = {
   cut1: {
@@ -134,6 +136,7 @@ export const KAEL_HEAVIES: Readonly<Record<string, MoveDef>> = {
       slashAt(0.27, { radius: 48, from: 165, to: -70, width: 24, life: 0.24 }),
       bookAt(0.32, { book: "smash", ahead: 24, up: 8, size: 74, life: 0.28 }),
       dustAt(0.32, 9, 24),
+      doAt(BREAKER_AT, breakGround),
     ],
   },
 };

@@ -95,6 +95,16 @@ export const PRISM_MOVES: Readonly<Record<string, MoveDef>> = {
     safe: [0, 0.3],
     frames: [{ at: 0, frame: "refract", squash: [1.2, 0.86] }],
   },
+  push: {
+    name: "Breaking Ward",
+    button: "core",
+    time: 0.3,
+    cancel: 0.1,
+    link: 0.1,
+    turns: false,
+    always: true,
+    frames: [{ at: 0, frame: "refract", squash: [1.22, 0.86] }],
+  },
   lance: {
     name: "Prism Lance",
     button: "skill",
