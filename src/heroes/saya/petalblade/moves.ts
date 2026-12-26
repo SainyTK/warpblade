@@ -7,8 +7,10 @@ import { executeMove } from "../shared/execute";
 import { makeReady } from "../shared/focus";
 import { beginStillness, landCuts } from "../shared/stillness";
 import { openWound } from "../shared/wounds";
+import { FULL_WOUNDS, petalCap } from "./cap";
 import { petalClick, petalCut, petalScatter } from "./cut";
-import { PETAL_BURST, PETAL_CAP } from "./spread";
+import { beginSheathe } from "./loneBlossom";
+import { PETAL_BURST } from "./spread";
 import { petalStorm } from "./storm";
 
 export const PETAL_DRAW: DrawSpec = {
@@ -24,15 +26,16 @@ const STILL_MORE = 1;
 
 function sheathe(): void {
   petalClick();
+  beginSheathe();
   if (burstWounds(PETAL_BURST) > 0 && tech("sa_sheathe") > 1) {
     makeReady();
   }
 }
 
 function bloom(): void {
-  const wounds = tech("sa_pb_secret") > 1 ? PETAL_CAP : 2;
+  const wounds = tech("sa_pb_secret") > 1 ? FULL_WOUNDS : 2;
   for (const { foe } of landCuts()) {
-    openWound(foe, wounds, PETAL_CAP);
+    openWound(foe, wounds, petalCap());
   }
   burstWounds(PETAL_BURST);
 }

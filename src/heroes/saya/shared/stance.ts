@@ -7,7 +7,9 @@ import { type Glint, type Grade, gradeOf } from "./timing";
 const STANCES: ReadonlySet<string> = new Set(["stance", "airStance"]);
 const GLINTED = 1;
 
-export const stanceRun = (): MoveRun | null => (hero.run && STANCES.has(hero.run.id) ? hero.run : null);
+export const isStance = (run: MoveRun): boolean => STANCES.has(run.id);
+
+export const stanceRun = (): MoveRun | null => (hero.run && isStance(hero.run) ? hero.run : null);
 
 export const beginStance = (): boolean => start(hero.ground ? "stance" : "airStance");
 

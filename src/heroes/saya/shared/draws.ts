@@ -1,8 +1,9 @@
 import { downHeld, own, start } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { Landed, MoveRun } from "../../../types/moves";
+import { drawsAgain } from "./arts/highMoon";
 import { drawId, PERFECT_DRAWS } from "./drawMoves";
-import { spendFocus, takeReady } from "./focus";
+import { petalGain, spendFocus, takeReady } from "./focus";
 import { beginStance, letGo } from "./stance";
 import { tapString } from "./taps";
 import type { Glint } from "./timing";
@@ -19,15 +20,23 @@ export type Taps = readonly [first: string, second: string];
 
 export const freshAirDraw = (): AirDrawState => ({ airDrawn: false });
 
-export const freeDraw = (): boolean => takeReady() || (downHeld() && spendFocus());
+export type DrawPrice = "free" | "petal" | null;
 
-export function startFreeDraw(): boolean {
-  return start(drawId("perfect", hero.ground), { n: FREE });
+export function drawPrice(asked = downHeld()): DrawPrice {
+  if (takeReady()) {
+    return "free";
+  }
+  return asked && spendFocus() ? "petal" : null;
 }
 
-export function pressDraw(taps: Taps, free = freeDraw): boolean {
-  if (free()) {
-    return startFreeDraw();
+export function startFreeDraw(power = 1): boolean {
+  return start(drawId("perfect", hero.ground), { n: FREE, power });
+}
+
+export function pressDraw(taps: Taps, price = drawPrice): boolean {
+  const paid = price();
+  if (paid) {
+    return startFreeDraw(paid === "petal" ? petalGain() : 1);
   }
   if (!hero.ground && own<AirDrawState>().airDrawn) {
     return tapString(...taps);
@@ -59,7 +68,7 @@ export function paidPerfect(hit: Landed): boolean {
 export const isPerfect = (hit: Landed): boolean => hit.move !== null && PERFECT_DRAWS.has(hit.move);
 
 export function noteAirDraw(run: MoveRun): void {
-  if (AIR_DRAWS.has(run.id)) {
+  if (AIR_DRAWS.has(run.id) && !drawsAgain(run)) {
     own<AirDrawState>().airDrawn = true;
   }
 }

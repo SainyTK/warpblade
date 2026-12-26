@@ -5,6 +5,7 @@ import { executeMove } from "../shared/execute";
 import { stormCut, stormFlick } from "./cut";
 import { RAIJIN_SECONDS, raijinCues } from "./raijin";
 import { thunderOnWounds } from "./thunder";
+import { thunderRoad } from "./thunderRoad";
 
 export const STORM_DRAW: DrawSpec = {
   glint: { at: 0.28, span: 0.12 },
@@ -56,7 +57,7 @@ export const STORM_MOVES: Readonly<Record<string, MoveDef>> = {
     ],
     motion: [{ at: 0.1, until: 0.18, vx: 160, settle: true }],
     hits: [{ at: 0.15, until: 0.19, box: [-4, -48, 38, 4], power: 2.2, breaks: 1, push: 60 }],
-    cues: [slashAt(0.12, { radius: 36, from: 110, to: -70, width: 13 }), dustAt(0.15, 3, 14)],
+    cues: [slashAt(0.12, { radius: 36, from: 110, to: -70, width: 13 }), dustAt(0.15, 3, 14), doAt(0.15, thunderRoad)],
   },
   call: {
     name: "Thunder",

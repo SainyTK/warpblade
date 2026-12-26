@@ -1,6 +1,17 @@
 import { ascended, evade, formRamp, spendBurst, start, tech } from "../../../combat";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import {
+  type ArtsState,
+  artsBegan,
+  artsEnded,
+  breathMeets,
+  endQuietly,
+  freshArts,
+  lowerMoon,
+  readyAfterDodge,
+  springBack,
+} from "../shared/arts";
 import { burstWounds } from "../shared/burstWounds";
 import { PERFECT_DRAWS } from "../shared/drawMoves";
 import {
@@ -18,23 +29,34 @@ import { type FlowState, flowMeets, freshFlow, pressFlow, readyStep, tickFlow } 
 import { type FocusState, freshFocus, giveFocus, tickFocus } from "../shared/focus";
 import { focusGauge } from "../shared/focusGauge";
 import { glintViews } from "../shared/glint";
-import { bothWays, perfectReach } from "../shared/reach";
+import { shapePerfect } from "../shared/reach";
 import { hoverStance, landStance, stanceRun, tickStance } from "../shared/stance";
 import { freshStill, pressStill, type StillState, stilled, tickStill } from "../shared/stillness";
 import { freshTaps, type TapState, tickTaps } from "../shared/taps";
 import type { Glint } from "../shared/timing";
 import { anyWound, freshWounds, openWound, tickWounds, type WoundState, woundsOn } from "../shared/wounds";
+import { petalCap } from "./cap";
+import { lastPetal } from "./lastPetal";
+import { freshLone, type LoneState } from "./loneBlossom";
 import { PETAL_DRAW, PETAL_MOVES } from "./moves";
-import { PETAL_BURST, PETAL_CAP, passWounds } from "./spread";
+import { petalWind } from "./petalWind";
+import { PETAL_BURST, passWounds } from "./spread";
 
-interface PetalState extends FocusState, WoundState, FlowState, StillState, TapState, AirDrawState {}
+interface PetalState
+  extends ArtsState,
+    FocusState,
+    WoundState,
+    FlowState,
+    StillState,
+    TapState,
+    AirDrawState,
+    LoneState {}
 
 const TAPS: Taps = ["tap1", "tap2"];
 const STEP_EVERY = { plain: 0.8, quick: 0.4 } as const;
 const GATHER_FAR = 1.6;
 const DRAW_WOUNDS = { perfect: 2, deep: 3, other: 1 } as const;
 const OTHER_DRAWS: ReadonlySet<string> = new Set(["hastyDraw", "airHasty", "tiredDraw", "airTired"]);
-const NO_ONE: ReadonlySet<never> = new Set();
 
 export function petalGlint(): Glint {
   const { at, span } = PETAL_DRAW.glint;
@@ -65,15 +87,21 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (!run) {
     return spec;
   }
-  const [x0, y0, x1, y1] = spec.box;
   if (PERFECT_DRAWS.has(run.id)) {
-    const far = perfectReach(x1);
-    return { ...spec, box: [bothWays() ? -far : x0, y0, far, y1], around: bothWays() };
+    return shapePerfect(spec);
   }
   if ((run.id === "tap1" || run.id === "tap2") && tech("sa_pb_tap") > 0) {
+    const [x0, y0, x1, y1] = spec.box;
     return { ...spec, box: [x0, y0, x1 * GATHER_FAR, y1] };
   }
   return spec;
+}
+
+function began(run: MoveRun): void {
+  artsBegan(run);
+  if (PERFECT_DRAWS.has(run.id)) {
+    petalWind();
+  }
 }
 
 function drawWounds(hit: Landed): number {
@@ -90,10 +118,11 @@ function drawWounds(hit: Landed): number {
 }
 
 function landed(hit: Landed): void {
-  if (isPerfect(hit) && woundsOn(hit.foe) >= PETAL_CAP && tech("sa_pb_draw") > 1) {
+  endQuietly(hit, petalCap());
+  if (isPerfect(hit) && woundsOn(hit.foe) >= petalCap() && tech("sa_pb_draw") > 1) {
     burstWounds(PETAL_BURST, hit.foe);
   }
-  openWound(hit.foe, drawWounds(hit), PETAL_CAP);
+  openWound(hit.foe, drawWounds(hit), petalCap());
   if (paidPerfect(hit)) {
     giveFocus();
   }
@@ -101,19 +130,21 @@ function landed(hit: Landed): void {
 
 function felled(hit: Landed): void {
   if (ascended("sa_asc_fall")) {
-    passWounds(hit.foe, woundsOn(hit.foe), NO_ONE);
+    passWounds(hit.foe, woundsOn(hit.foe));
   }
 }
 
 function meets(blow: FoeBlow): BlowAnswer {
-  return flowMeets(() => {
+  const passed = flowMeets(() => {
+    lastPetal(blow);
     if (tech("sa_pb_step") > 1) {
       readyStep();
     }
     if (blow.foe && tech("sa_step") > 1) {
-      openWound(blow.foe, 1, PETAL_CAP);
+      openWound(blow.foe, 1, petalCap());
     }
   });
+  return passed ?? breathMeets(blow, petalGlint());
 }
 
 function tick(dt: number): void {
@@ -121,6 +152,7 @@ function tick(dt: number): void {
   tickFlow(dt);
   tickTaps(dt);
   tickWounds(dt, formRamp(), ascended("sa_asc_spring"));
+  springBack(petalGlint());
   tickStance(petalGlint());
   unleashDraw(petalGlint(), TAPS);
   hoverStance();
@@ -130,22 +162,30 @@ function tick(dt: number): void {
 export const PETALBLADE: HeroKit = {
   moves: PETAL_MOVES,
   own: (): PetalState => ({
+    ...freshArts(),
     ...freshFocus(),
     ...freshWounds(),
     ...freshFlow(),
     ...freshStill(),
     ...freshTaps(),
     ...freshAirDraw(),
+    ...freshLone(),
   }),
   press,
   tick,
-  ended: noteAirDraw,
+  began,
+  ended(run) {
+    artsEnded(run);
+    noteAirDraw(run);
+  },
+  perfect: readyAfterDodge,
   shape,
   landed,
   felled,
   meets,
   landedOnFloor() {
     clearAirDraw();
+    lowerMoon();
     landStance();
   },
   views() {

@@ -2,6 +2,17 @@ import { evade, formRamp, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import {
+  type ArtsState,
+  artsBegan,
+  artsEnded,
+  breathMeets,
+  endQuietly,
+  freshArts,
+  lowerMoon,
+  readyAfterDodge,
+  springBack,
+} from "../shared/arts";
 import { PERFECT_DRAWS } from "../shared/drawMoves";
 import {
   type AirDrawState,
@@ -18,7 +29,7 @@ import { type FlowState, flowMeets, freshFlow, pressFlow, tickFlow } from "../sh
 import { type FocusState, freshFocus, giveFocus, tickFocus } from "../shared/focus";
 import { focusGauge } from "../shared/focusGauge";
 import { glintViews } from "../shared/glint";
-import { bothWays, perfectReach } from "../shared/reach";
+import { shapePerfect } from "../shared/reach";
 import { hoverStance, landStance, stanceRun, tickStance } from "../shared/stance";
 import { freshStill, pressStill, type StillState, stilled, tickStill } from "../shared/stillness";
 import { freshTaps, type TapState, tickTaps } from "../shared/taps";
@@ -26,7 +37,7 @@ import type { Glint } from "../shared/timing";
 import { anyWound, freshWounds, openWound, tickWounds, type WoundState } from "../shared/wounds";
 import { QUICKDRAW_DRAW, QUICKDRAW_MOVES } from "./moves";
 
-interface QuickdrawState extends FocusState, WoundState, FlowState, StillState, TapState, AirDrawState {}
+interface QuickdrawState extends ArtsState, FocusState, WoundState, FlowState, StillState, TapState, AirDrawState {}
 
 const TAPS: Taps = ["tap1", "tap2"];
 const WOUND_CAP = 1;
@@ -65,15 +76,14 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (!run) {
     return spec;
   }
-  const [x0, y0, x1, y1] = spec.box;
   if (PERFECT_DRAWS.has(run.id)) {
-    const far = perfectReach(x1);
-    return { ...spec, box: [bothWays() ? -far : x0, y0, far, y1], around: bothWays() };
+    return shapePerfect(spec);
   }
   if (run.id === "tap2" && tech("sa_scabbard") > 0) {
     return { ...spec, stun: KNOCKED_DOWN };
   }
   if (run.id === "ring" && tech("sa_ring") > 0) {
+    const [x0, y0, x1, y1] = spec.box;
     const lift = tech("sa_ring") > 1 ? { launch: RING_LIFT } : {};
     return { ...spec, box: [x0 * RING_WIDE, y0, x1 * RING_WIDE, y1], ...lift };
   }
@@ -81,6 +91,7 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 }
 
 function landed(hit: Landed): void {
+  endQuietly(hit, WOUND_CAP);
   if (isPerfect(hit)) {
     openWound(hit.foe, 1, WOUND_CAP);
   }
@@ -98,11 +109,12 @@ function meets(blow: FoeBlow): BlowAnswer {
   if (tapping && run && run.t < TAP_TURNS_ASIDE && !blow.red && tech("sa_scabbard") > 1) {
     return { kind: "counter", breaks: 1 };
   }
-  return flowMeets(() => {
+  const passed = flowMeets(() => {
     if (blow.foe && tech("sa_step") > 1) {
       openWound(blow.foe, 1, WOUND_CAP);
     }
   });
+  return passed ?? breathMeets(blow, quickdrawGlint());
 }
 
 function tick(dt: number): void {
@@ -110,6 +122,7 @@ function tick(dt: number): void {
   tickFlow(dt);
   tickTaps(dt);
   tickWounds(dt, formRamp());
+  springBack(quickdrawGlint());
   tickStance(quickdrawGlint());
   unleashDraw(quickdrawGlint(), TAPS);
   hoverStance();
@@ -119,6 +132,7 @@ function tick(dt: number): void {
 export const QUICKDRAW: HeroKit = {
   moves: QUICKDRAW_MOVES,
   own: (): QuickdrawState => ({
+    ...freshArts(),
     ...freshFocus(),
     ...freshWounds(),
     ...freshFlow(),
@@ -128,12 +142,18 @@ export const QUICKDRAW: HeroKit = {
   }),
   press,
   tick,
-  ended: noteAirDraw,
+  began: artsBegan,
+  ended(run) {
+    artsEnded(run);
+    noteAirDraw(run);
+  },
+  perfect: readyAfterDodge,
   shape,
   landed,
   meets,
   landedOnFloor() {
     clearAirDraw();
+    lowerMoon();
     landStance();
   },
   views() {
