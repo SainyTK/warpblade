@@ -2,8 +2,7 @@ import { game } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import { RAMPS, vfx } from "../../../vfx";
-
-export const PARRY = { wind: 1.3, answersIn: 0.44 } as const;
+import { PARRY } from "./parryTiming";
 
 const CHEST = 22;
 

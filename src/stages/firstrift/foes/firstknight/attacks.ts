@@ -1,6 +1,7 @@
 import { phaseOf } from "../../../../game/enemies/moveset";
 import type { FoeAttack } from "../../../../types/foeMoves";
-import { PARRY, raiseGuard } from "../../knight";
+import { raiseGuard } from "../../knight";
+import { PARRY } from "../../knight/parryTiming";
 import {
   arc,
   arriving,

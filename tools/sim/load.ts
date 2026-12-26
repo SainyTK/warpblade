@@ -16,7 +16,7 @@ const MODULES = {
   combat: "/src/combat/index.ts",
   menu: "/src/ui/menu/menuState.ts",
   roster: "/src/heroes/roster.ts",
-  forms: "/src/utils/forms.ts",
+  cards: "/src/utils/cards.ts",
   enemies: "/src/game/enemies/enemy.ts",
   hurt: "/src/combat/meet.ts",
   runEnd: "/src/game/runEnd.ts",

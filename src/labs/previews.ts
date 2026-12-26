@@ -1,3 +1,4 @@
+import "../heroes";
 import { PLATE_FW } from "../constants/depth";
 import { FH, FW } from "../constants/stage";
 import { STAGE_ORDER } from "../constants/stageGraph";

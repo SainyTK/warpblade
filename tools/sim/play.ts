@@ -103,29 +103,25 @@ export function look(game: Game): Seen[] {
 }
 
 export function takePicks(game: Game, { form, ascension = 0 }: Pick<PlayOptions, "form" | "ascension">): void {
-  const { progress, hero, game: world } = game.state;
-  const kinds = progress.picks;
-  for (const kind of kinds) {
-    if (kind === "class" && form !== "base") {
-      game.combat.takeForm(form);
-    }
-    if (kind === "technique") {
-      const known = game.forms.techniquesOf(game.state.character, hero.form).filter((t: { secret?: boolean; needs?: readonly string[] }) =>
-          !t.secret && (t.needs?.every((id) => progress.build.techniques[id] > 0) ?? true),
-      );
-      const open = known.filter((t: { id: string }) => (progress.build.techniques[t.id] ?? 0) < 2);
-      const card = open[Math.floor(open.length * ((progress.level * 0.37) % 1))];
-      if (card) {
-        const rank = (progress.build.techniques[card.id] ?? 0) + 1;
-        progress.build.techniques = { ...progress.build.techniques, [card.id]: rank };
-      }
+  const { state, progress, cards } = game;
+  const cardFor = (kind: string): unknown => {
+    if (kind === "class") {
+      return { type: "class", id: form };
     }
     if (kind === "ascension") {
-      progress.build.ascension = game.forms.ascensionsOf(game.state.character, hero.form)[ascension]?.id ?? null;
+      return cards.ascensionCards(state.character, state.hero.form)[ascension];
+    }
+    return cards.dealPick(kind, progress.cardView(), state.rng)[0];
+  };
+  while (state.progress.picks.length) {
+    const kind = progress.nextPick();
+    if (kind === "class" && form === "base") {
+      state.progress.picks = state.progress.picks.slice(1);
+    } else {
+      progress.answerPick({ t: "take", card: cardFor(kind) });
     }
   }
-  progress.picks = [];
-  world.mode = "play";
+  state.game.mode = "play";
 }
 
 export function play(game: Game, options: PlayOptions): PlayReport {
