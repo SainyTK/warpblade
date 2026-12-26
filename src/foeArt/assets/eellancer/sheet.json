@@ -1,1 +1,24 @@
-{"imagePixelsPerArtPixel": 2, "frames": [[0, 0, 64, 87, 37, 86], [211, 0, 80, 69, 48, 68], [292, 0, 76, 69, 39, 67], [65, 0, 79, 72, 54, 70], [369, 0, 88, 56, 45, 55], [0, 88, 75, 51, 33, 50], [76, 88, 101, 43, 57, 42], [145, 0, 65, 71, 44, 70]], "clips": {"idle": {"frames": [0], "fps": 4, "loop": true}, "walk": {"frames": [1, 2], "fps": 5, "loop": true}, "thrust/wind": {"frames": [3], "fps": 6, "loop": false}, "thrust": {"frames": [4], "fps": 6, "loop": false}, "charge/wind": {"frames": [5], "fps": 6, "loop": false}, "charge": {"frames": [6], "fps": 6, "loop": false}, "recover": {"frames": [4, 0], "fps": 3, "loop": false}, "charge/recover": {"frames": [5, 0], "fps": 2, "loop": false}, "hurt": {"frames": [7], "fps": 6, "loop": false}}}
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [0, 0, 64, 87, 37, 86],
+    [211, 0, 80, 69, 48, 68],
+    [292, 0, 76, 69, 39, 67],
+    [65, 0, 79, 72, 54, 70],
+    [369, 0, 88, 56, 45, 55],
+    [0, 88, 75, 51, 33, 50],
+    [76, 88, 101, 43, 57, 42],
+    [145, 0, 65, 71, 44, 70]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 4, "loop": true },
+    "walk": { "frames": [1, 2], "fps": 5, "loop": true },
+    "thrust/wind": { "frames": [3], "fps": 6, "loop": false },
+    "thrust": { "frames": [4], "fps": 6, "loop": false },
+    "charge/wind": { "frames": [5], "fps": 6, "loop": false },
+    "charge": { "frames": [6], "fps": 6, "loop": false },
+    "recover": { "frames": [4, 0], "fps": 3, "loop": false },
+    "charge/recover": { "frames": [5, 0], "fps": 2, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

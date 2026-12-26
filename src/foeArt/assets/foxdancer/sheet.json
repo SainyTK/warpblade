@@ -1,1 +1,25 @@
-{"imagePixelsPerArtPixel": 2, "frames": [[0, 0, 50, 69, 26, 68], [51, 0, 69, 68, 27, 67], [187, 0, 69, 67, 27, 66], [257, 0, 52, 63, 24, 62], [0, 70, 73, 56, 26, 55], [121, 0, 65, 67, 28, 66], [378, 0, 70, 60, 35, 59], [310, 0, 67, 61, 29, 59]], "clips": {"idle": {"frames": [0], "fps": 4, "loop": true}, "walk": {"frames": [1, 0, 2, 0], "fps": 8, "loop": true}, "one/wind": {"frames": [3], "fps": 6, "loop": false}, "one": {"frames": [4], "fps": 6, "loop": false}, "two/wind": {"frames": [4], "fps": 6, "loop": false}, "two": {"frames": [5], "fps": 6, "loop": false}, "spin/wind": {"frames": [0], "fps": 6, "loop": false}, "spin": {"frames": [6], "fps": 6, "loop": false}, "recover": {"frames": [5, 0], "fps": 3, "loop": false}, "hurt": {"frames": [7], "fps": 6, "loop": false}}}
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [0, 0, 50, 69, 26, 68],
+    [51, 0, 69, 68, 27, 67],
+    [187, 0, 69, 67, 27, 66],
+    [257, 0, 52, 63, 24, 62],
+    [0, 70, 73, 56, 26, 55],
+    [121, 0, 65, 67, 28, 66],
+    [378, 0, 70, 60, 35, 59],
+    [310, 0, 67, 61, 29, 59]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 4, "loop": true },
+    "walk": { "frames": [1, 0, 2, 0], "fps": 8, "loop": true },
+    "one/wind": { "frames": [3], "fps": 6, "loop": false },
+    "one": { "frames": [4], "fps": 6, "loop": false },
+    "two/wind": { "frames": [4], "fps": 6, "loop": false },
+    "two": { "frames": [5], "fps": 6, "loop": false },
+    "spin/wind": { "frames": [0], "fps": 6, "loop": false },
+    "spin": { "frames": [6], "fps": 6, "loop": false },
+    "recover": { "frames": [5, 0], "fps": 3, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}
