@@ -10,7 +10,7 @@ const watched = new WeakSet<Enemy>();
 const createLastBurst = (e: Enemy, spec: FloorBlast): Effect => ({
   update() {
     if (e.hp <= 0) {
-      floorBlast(e, e.x, spec);
+      asFoe(() => floorBlast(e, e.x, spec), e, "red");
       return false;
     }
     return game.enemies.includes(e);
@@ -23,5 +23,5 @@ export function burstsOnDeath(e: Enemy, spec: FloorBlast): void {
     return;
   }
   watched.add(e);
-  asFoe(() => game.fx.push(createLastBurst(e, spec)), e, "red");
+  asFoe(() => game.fx.push(createLastBurst(e, spec)), e);
 }

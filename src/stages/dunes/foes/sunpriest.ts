@@ -5,7 +5,7 @@ import type { FloorBlast, ShotSpec } from "../../../types/foeMoves";
 import { NOON, NOON_RAMP } from "../colors";
 
 const DISC: ShotSpec = { look: { style: "ring", ramp: NOON_RAMP, size: 5 }, speed: 150, hit: 10 };
-const PILLAR: FloorBlast = { half: 13, tall: 110, warn: 0.75, live: 0.16, hit: 13, ramp: NOON_RAMP };
+const PILLAR: FloorBlast = { half: 13, tall: 110, warn: 0.75, live: 0.16, hit: 12, ramp: NOON_RAMP };
 const NEXT_PILLAR: FloorBlast = { ...PILLAR, warn: 0.6 };
 
 const callPillar =

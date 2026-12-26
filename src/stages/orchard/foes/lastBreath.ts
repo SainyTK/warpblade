@@ -8,7 +8,7 @@ const watched = new WeakSet<Enemy>();
 const createLastBreath = (e: Enemy, act: (e: Enemy) => void): Effect => ({
   update() {
     if (e.hp <= 0) {
-      act(e);
+      asFoe(() => act(e), e, "red");
       return false;
     }
     return game.enemies.includes(e);
@@ -21,5 +21,5 @@ export function onLastBreath(e: Enemy, act: (e: Enemy) => void): void {
     return;
   }
   watched.add(e);
-  asFoe(() => game.fx.push(createLastBreath(e, act)), e, "red");
+  asFoe(() => game.fx.push(createLastBreath(e, act)), e);
 }

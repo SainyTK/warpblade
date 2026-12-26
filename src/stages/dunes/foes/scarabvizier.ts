@@ -2,7 +2,7 @@ import { callFoes, paintedFoe, shootFan } from "../../../game/enemies/moveset";
 import type { ShotSpec } from "../../../types/foeMoves";
 import { GLASS_RAMP, NOON } from "../colors";
 
-const SCARAB: ShotSpec = { look: { style: "petal", ramp: GLASS_RAMP, size: 4 }, speed: 155, hit: 11 };
+const SCARAB: ShotSpec = { look: { style: "petal", ramp: GLASS_RAMP, size: 4 }, speed: 155, hit: 10 };
 const SCARABS = 3;
 const FAN = 0.5;
 

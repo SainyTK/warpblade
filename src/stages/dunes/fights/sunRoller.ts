@@ -59,7 +59,7 @@ export const sunRoller: BossScript = {
   every: [6.5, 5],
   matter: "fire",
   roar: "summon",
-  hit: 16,
+  hit: 15,
   beats: (phase) => {
     if (phase === 1) {
       return [rollOut(1.05)];
