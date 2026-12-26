@@ -14,6 +14,7 @@ import { clearWards } from "./shotWards";
 import { freshHero, game, hero, progress } from "./state";
 import { clearFields } from "./timeFields";
 import { resetTraining } from "./training";
+import { clearVantages } from "./vantages";
 
 export function resetRun(banner = "Rise again"): void {
   bankCoins();
@@ -25,6 +26,7 @@ export function resetRun(banner = "Rise again"): void {
   clearChests();
   clearWards();
   clearFields();
+  clearVantages();
   Object.assign(game, {
     mode: "play",
     enemies: [],

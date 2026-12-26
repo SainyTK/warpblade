@@ -14,6 +14,14 @@ export interface TimeField {
 
 const fields = new Set<TimeField>();
 
+export function raiseField(f: TimeField): void {
+  fields.add(f);
+}
+
+export function lowerField(f: TimeField): void {
+  fields.delete(f);
+}
+
 /** a new run: no field stands */
 export function clearFields(): void {
   fields.clear();

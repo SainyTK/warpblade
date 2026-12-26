@@ -5,6 +5,7 @@ import { strikeDevices } from "../game/devices";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { countHit } from "../game/hitCount";
 import { game, hero, progress, rng } from "../game/state";
+import { vantagePower } from "../game/vantages";
 import { boxHit } from "../game/world";
 import { runRates } from "../store/meta";
 import type { Enemy } from "../types/enemy";
@@ -54,6 +55,7 @@ function crushes(e: Enemy, kind: BlowKind): boolean {
 function damageOf(e: Enemy, blow: Blow, crit: boolean, behind: boolean): number {
   let damage = progress.stats.ad * form().stats.attack * blow.spec.power * blow.fresh * blow.power * rankDamage();
   damage *= kit().against?.(e) ?? 1;
+  damage *= vantagePower(hero.x, hero.y);
   if (steeled(e) && blow.kind === "light") {
     damage *= e.rank === "minion" ? STEEL.quickTaken : STEEL.bigQuickTaken;
   }
