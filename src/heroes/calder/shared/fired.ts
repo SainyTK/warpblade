@@ -5,7 +5,7 @@ import { loadRounds, type RoundState } from "./rounds";
 
 type Blow = Omit<HitSpec, "at" | "box">;
 
-const LAST = { power: 2, breaks: 2 } as const;
+export const LAST_ROUND = { power: 2.5, breaks: 2 } as const;
 const HIGH_POWER = 1.5;
 const LANDING_ROUNDS = 2;
 
@@ -18,8 +18,8 @@ export function fired<B extends Blow>(blow: B): B {
   const high = own<RoundState>().high && tech("ca_high") > 0 ? HIGH_POWER : 1;
   return {
     ...blow,
-    power: blow.power * high * (last > 0 ? LAST.power : 1),
-    breaks: (blow.breaks ?? 0) + (last > 1 ? LAST.breaks : 0),
+    power: blow.power * high * (last > 0 ? LAST_ROUND.power : 1),
+    breaks: (blow.breaks ?? 0) + (last > 1 ? LAST_ROUND.breaks : 0),
   };
 }
 

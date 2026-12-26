@@ -19,7 +19,7 @@ const OUT_OF_REACH = -20;
 const CATCH_AFTER = 0.2;
 const GUN_LINE = 15;
 const GLINT_EVERY = 0.06;
-const JUGGLE = { most: 4, harder: 0.25 } as const;
+const JUGGLE = { most: 5, harder: 0.1 } as const;
 const BREATH = { sight: 190, slow: 0.2 } as const;
 
 export interface JuggleState {

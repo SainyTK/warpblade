@@ -5,13 +5,13 @@ import { boxHit, shake, surfaceBelow } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { SpriteView } from "../../../types/stageView";
 import { vfx } from "../../../vfx";
-import { volleyPower } from "../shared/fired";
+import { LAST_ROUND, lastRound, volleyPower } from "../shared/fired";
 import { emptyRounds } from "../shared/rounds";
 import { muzzleAt } from "../shared/shot";
 import { applyShell, everyShell, readyShells, type Shell, shellRamp } from "./shells";
 
 const SPOTS = { first: 70, apart: 45, close: 30, count: 3, more: 2 } as const;
-const BATTERY = { power: 0.85, last: 2, lastBreaks: 2, first: 38 } as const;
+const BATTERY = { power: 0.75, first: 38 } as const;
 const HIGH = 150;
 const FALL = 520;
 const FIRST = 0.3;
@@ -84,14 +84,14 @@ function shellsAt(i: number): readonly Shell[] {
 }
 
 function battery(rounds: number): Falling[] {
-  const last = tech("ca_last");
+  const last = lastRound();
   const high = volleyPower();
   return Array.from({ length: rounds }, (_, i) => {
     const ends = i === rounds - 1 && last > 0;
     return {
       shells: shellsAt(i),
-      power: BURST.power * BATTERY.power * high * (ends ? BATTERY.last : 1),
-      breaks: BURST.breaks + (ends && last > 1 ? BATTERY.lastBreaks : 0),
+      power: BURST.power * BATTERY.power * high * (ends ? LAST_ROUND.power : 1),
+      breaks: BURST.breaks + (ends && last > 1 ? LAST_ROUND.breaks : 0),
     };
   });
 }

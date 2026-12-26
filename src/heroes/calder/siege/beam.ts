@@ -15,7 +15,7 @@ const LEVELS = [
   { power: 3.1, breaks: 2, half: 10, push: 110, recoil: 260 },
   { power: 4.8, breaks: 3, half: 14, push: 160, recoil: 360 },
 ] as const;
-const PULSE = { power: 2, breaks: 1, half: 9, push: 50, recoil: 50 } as const;
+const PULSE = { power: 3.4, breaks: 1.5, half: 9, push: 50, recoil: 50 } as const;
 const REACH = 360;
 const AGAIN = 0.12;
 const AHEAD = 24;

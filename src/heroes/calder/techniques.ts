@@ -53,7 +53,10 @@ export const CALDER_TECHNIQUES: readonly TechniqueDef[] = [
     name: "Last Round",
     move: "all",
     target: "Rounds",
-    ranks: ["The last round in the gun hits twice as hard.", "It takes two more break."],
+    ranks: [
+      "Fill the gun and empty it, and the last round hits two and a half times as hard.",
+      "It takes two more break.",
+    ],
   },
   {
     id: "ca_iron",
@@ -312,7 +315,7 @@ export const CALDER_TECHNIQUES: readonly TechniqueDef[] = [
     target: "Coin",
     ranks: [
       "A coin shot as it glints flies back up for another shot.",
-      "Each such shot in a row hits a quarter harder, up to twice as hard.",
+      "Each such shot in a row hits a tenth harder, up to half as hard again.",
     ],
     secret: true,
     deep: true,
