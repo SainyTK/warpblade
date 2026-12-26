@@ -5,7 +5,7 @@ import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { DRUM_SHOCK } from "../colors";
 
-const BEAT: FloorWave = { speed: 160, reach: 96, tall: 12, half: 6, hit: 12, ramp: DRUM_SHOCK };
+const BEAT: FloorWave = { speed: 160, reach: 96, tall: 12, half: 6, hit: 9, ramp: DRUM_SHOCK };
 
 function boom(e: Enemy): void {
   shake(0.2, 2);
@@ -30,17 +30,17 @@ export const bellydrummer = paintedFoe({
       cool: [1.3, 2.1],
       lean: -16,
       pushes: [{ from: 0, to: 0.16, vx: 170 }],
-      strikes: [{ from: 0, to: 0.18, box: [0, -26, 24, -2], hit: 14 }],
+      strikes: [{ from: 0, to: 0.18, box: [0, -26, 24, -2], hit: 12 }],
     },
     {
       id: "boom",
       color: "red",
-      reach: [0, 96],
-      weight: 0.9,
+      reach: [0, 76],
+      weight: 0.6,
       wind: 0.85,
       lasts: 0.4,
       rest: 1,
-      cool: [2, 3],
+      cool: [3, 4.4],
       cues: [{ at: 0.02, play: boom }],
     },
   ],

@@ -26,6 +26,7 @@ export const lantern: StageDef = {
     base: "drumoni",
     light: hex("#ff9a4a"),
     power: 1,
+    hp: 0.66,
     adds: ["kasaimp", "chochin"],
   },
   twist: {

@@ -7,11 +7,11 @@ const ONLY_AFTER_ANOTHER = [-1, -1] as const;
 const FOXFIRE: ShotSpec = {
   look: { style: "flame", ramp: FOX_FIRE, size: 4.5 },
   speed: 115,
-  hit: 11,
+  hit: 9,
   homing: 0.6,
   life: 3,
 };
-const LANDING: FloorWave = { speed: 180, reach: 110, tall: 13, half: 7, hit: 12, ramp: FOX_FIRE };
+const LANDING: FloorWave = { speed: 180, reach: 110, tall: 13, half: 7, hit: 10, ramp: FOX_FIRE };
 
 function land(e: Enemy): void {
   floorWave(e, LANDING, 1, 16);
@@ -34,7 +34,7 @@ export const ninetail = paintedFoe({
       cool: [0.9, 1.6],
       lean: -14,
       pushes: [{ from: 0, to: 0.14, vx: 200 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [0, -50, 56, -8], hit: 15 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [0, -50, 56, -8], hit: 13 }],
       then: "sweep",
     },
     {
@@ -45,7 +45,7 @@ export const ninetail = paintedFoe({
       lasts: 0.4,
       rest: 1,
       cool: [1.1, 1.8],
-      strikes: [{ from: 0.02, to: 0.2, box: [-60, -14, 84, 0], hit: 15 }],
+      strikes: [{ from: 0.02, to: 0.2, box: [-60, -14, 84, 0], hit: 12 }],
     },
     {
       id: "puff",
@@ -68,7 +68,7 @@ export const ninetail = paintedFoe({
       cool: [1.4, 2.2],
       lean: -16,
       leap: { height: 60, until: 0.58 },
-      strikes: [{ from: 0.4, to: 0.68, box: [-20, -46, 30, 0], hit: 19 }],
+      strikes: [{ from: 0.4, to: 0.68, box: [-20, -46, 30, 0], hit: 16 }],
       cues: [{ at: 0.58, play: land }],
     },
   ],

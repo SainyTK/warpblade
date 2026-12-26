@@ -1,5 +1,5 @@
 import { H, W } from "../../../constants/stage";
-import { fleck, glowLine, hairline, polygon } from "../../../engine/frame";
+import { fleck, glowLine, hairline } from "../../../engine/frame";
 import { hex } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { TAU } from "../../../utils/math";
@@ -28,7 +28,32 @@ export function drawLightShafts(t: number): void {
   }
 }
 
-const GLIDER = { every: 46, crosses: 30, span: 380, y: 44, wing: 24, flap: 1.5 } as const;
+const GLIDER = { every: 46, crosses: 30, span: 400, y: 46, sway: 7, flap: 1.5 } as const;
+const WING = {
+  half: 30,
+  squash: 0.55,
+  lift: 11,
+  nose: 12,
+  sweep: 27,
+  tail: 7,
+  hollow: 6,
+  drag: 10,
+  step: 0.5,
+} as const;
+const HORN = { apart: 3, from: 11, to: 18 } as const;
+const WHIP = { from: 9, long: 27, sway: 4 } as const;
+
+function drawWings(x: number, y: number, beat: number): void {
+  for (let across = -WING.half; across <= WING.half; across += WING.step) {
+    const out = Math.abs(across) / WING.half;
+    const rowY = y + across * WING.squash - WING.lift * beat * out ** 1.6;
+    const front = WING.nose - WING.sweep * out ** 1.5;
+    const back = -WING.tail + WING.hollow * Math.sin(Math.PI * out) - WING.drag * out ** 2;
+    if (front > back) {
+      hairline(x + back, rowY, x + front, rowY, RAY);
+    }
+  }
+}
 
 export function drawGreatRay(t: number): void {
   const u = (t % GLIDER.every) / GLIDER.crosses;
@@ -36,21 +61,12 @@ export function drawGreatRay(t: number): void {
     return;
   }
   const x = -40 + u * GLIDER.span;
-  const y = GLIDER.y + Math.sin(t * 0.4) * 7;
-  const beat = Math.sin(t * GLIDER.flap) * 9;
-  polygon(
-    [
-      [x + 20, y],
-      [x + 6, y - 5],
-      [x - 8, y - GLIDER.wing * 0.4 - beat],
-      [x - 14, y - 2],
-      [x - 12, y + 3],
-      [x - 6, y + GLIDER.wing * 0.45 + beat * 0.7],
-      [x + 6, y + 5],
-    ],
-    RAY,
-  );
-  hairline(x - 12, y, x - 34, y + Math.sin(t * 1.1) * 4, RAY);
+  const y = GLIDER.y + Math.sin(t * 0.4) * GLIDER.sway;
+  drawWings(x, y, Math.sin(t * GLIDER.flap));
+  for (const side of [-1, 1]) {
+    hairline(x + HORN.from, y + side * HORN.apart, x + HORN.to, y + side * HORN.apart * 0.7, RAY);
+  }
+  hairline(x - WHIP.from, y, x - WHIP.from - WHIP.long, y + Math.sin(t * 1.1) * WHIP.sway, RAY);
 }
 
 const SCHOOL = { count: 22, wide: 46, tall: 20, speed: 9, span: 420 } as const;

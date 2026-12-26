@@ -18,7 +18,7 @@ export const choirjelly = paintedFoe({
       rest: 1.2,
       cool: [1.6, 2.6],
       pushes: [{ from: 0, to: 0.3, vy: 300 }],
-      strikes: [{ from: 0, to: 0.34, box: [-10, -8, 10, 18], hit: 12 }],
+      strikes: [{ from: 0, to: 0.34, box: [-10, -8, 10, 18], hit: 10 }],
     },
     {
       id: "sing",
@@ -36,7 +36,7 @@ export const choirjelly = paintedFoe({
           play: (e) =>
             shoot(
               e,
-              { look: { style: "ring", ramp: CHOIR, size: 5 }, speed: 74, hit: 9, homing: 0.5, life: 2.2 },
+              { look: { style: "ring", ramp: CHOIR, size: 5 }, speed: 74, hit: 8, homing: 0.5, life: 2.2 },
               [8, 2],
             ),
         },

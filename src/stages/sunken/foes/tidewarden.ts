@@ -18,7 +18,7 @@ export const tidewarden = paintedFoe({
       cool: [1.1, 1.8],
       lean: -10,
       pushes: [{ from: 0, to: 0.14, vx: 110 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [0, -36, 66, -4], hit: 16 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [0, -36, 66, -4], hit: 13 }],
     },
     {
       id: "push",
@@ -35,7 +35,7 @@ export const tidewarden = paintedFoe({
           play: (e) =>
             shoot(
               e,
-              { look: { style: "bubble", ramp: PEARL, size: 9 }, speed: 105, hit: 13, homing: 0.35, life: 3 },
+              { look: { style: "bubble", ramp: PEARL, size: 9 }, speed: 105, hit: 10, homing: 0.35, life: 3 },
               [30, 24],
             ),
         },
@@ -49,10 +49,10 @@ export const tidewarden = paintedFoe({
       wind: 0.9,
       lasts: 0.95,
       rest: 1.2,
-      cool: [2, 3],
+      cool: [2.6, 3.6],
       lean: -20,
       pushes: [{ from: 0, to: 0.9, vx: 250 }],
-      strikes: [{ from: 0, to: 0.9, box: [-24, -30, 26, 0], hit: 19 }],
+      strikes: [{ from: 0, to: 0.9, box: [-24, -30, 26, 0], hit: 14 }],
     },
   ],
   more: { material: "armour" },

@@ -5,7 +5,7 @@ import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { TIDE } from "../colors";
 
-const WAVE: FloorWave = { speed: 165, reach: 110, tall: 13, half: 6, hit: 12, ramp: TIDE };
+const WAVE: FloorWave = { speed: 165, reach: 110, tall: 13, half: 6, hit: 9, ramp: TIDE };
 const ANCHOR_AHEAD = 34;
 
 function crash(e: Enemy): void {
@@ -30,7 +30,7 @@ export const anchorhulk = paintedFoe({
       cool: [1.4, 2.2],
       lean: -10,
       pushes: [{ from: 0, to: 0.14, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [0, -44, 62, -6], hit: 17 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [0, -44, 62, -6], hit: 15 }],
     },
     {
       id: "slam",
@@ -41,7 +41,7 @@ export const anchorhulk = paintedFoe({
       rest: 1.5,
       cool: [2, 3],
       pushes: [{ from: 0, to: 0.06, vx: 120 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [4, -50, 52, 0], hit: 22 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [4, -50, 52, 0], hit: 16 }],
       cues: [{ at: 0.04, play: crash }],
     },
   ],

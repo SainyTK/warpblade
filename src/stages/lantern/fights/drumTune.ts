@@ -3,7 +3,7 @@ import { rng } from "../../../game/state";
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
 import { type Note, showScore } from "./score";
 
-const DON = { near: 0, far: 170 } as const;
+const DON = { near: 0, far: 130 } as const;
 const KA = { half: 25, margin: 28 } as const;
 
 const FIRST_TUNES: readonly (readonly Note[])[] = [
@@ -47,7 +47,7 @@ export const drumoni: BossScript = {
   every: [6.5, 5],
   matter: "storm",
   roar: "summon",
-  hit: 15,
+  hit: 8,
   beats: (phase) => {
     const tune = tuneOf(phase);
     const { first, next, hold } = TEMPO[phase - 1];

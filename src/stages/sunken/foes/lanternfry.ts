@@ -18,7 +18,7 @@ export const lanternfry = paintedFoe({
       cool: [1.3, 2.2],
       lean: -24,
       pushes: [{ from: 0, to: 0.32, home: 200 }],
-      strikes: [{ from: 0, to: 0.32, box: [-6, -7, 9, 7], hit: 10 }],
+      strikes: [{ from: 0, to: 0.32, box: [-6, -7, 9, 7], hit: 8 }],
     },
   ],
 });

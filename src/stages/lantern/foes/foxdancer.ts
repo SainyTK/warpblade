@@ -19,7 +19,7 @@ export const foxdancer = paintedFoe({
       cool: [1.6, 2.4],
       lean: -12,
       pushes: [{ from: 0, to: 0.12, vx: 170 }],
-      strikes: [{ from: 0.02, to: 0.14, box: [0, -28, 32, -8], hit: 10 }],
+      strikes: [{ from: 0.02, to: 0.14, box: [0, -28, 32, -8], hit: 9 }],
       then: "two",
     },
     {
@@ -32,7 +32,7 @@ export const foxdancer = paintedFoe({
       cool: [1.6, 2.4],
       tracks: true,
       pushes: [{ from: 0, to: 0.12, vx: 130 }],
-      strikes: [{ from: 0.02, to: 0.14, box: [0, -38, 28, -6], hit: 10 }],
+      strikes: [{ from: 0.02, to: 0.14, box: [0, -38, 28, -6], hit: 9 }],
       then: "spin",
     },
     {
@@ -45,7 +45,7 @@ export const foxdancer = paintedFoe({
       cool: [1.8, 2.8],
       tracks: true,
       pushes: [{ from: 0, to: 0.54, vx: 245 }],
-      strikes: [{ from: 0, to: 0.54, box: [-20, -36, 24, 0], hit: 15 }],
+      strikes: [{ from: 0, to: 0.54, box: [-20, -36, 24, 0], hit: 10 }],
     },
   ],
 });

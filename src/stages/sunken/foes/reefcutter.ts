@@ -19,7 +19,7 @@ export const reefcutter = paintedFoe({
       cool: [1.4, 2.2],
       lean: -14,
       pushes: [{ from: 0, to: 0.12, vx: 170 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -30, 40, -6], hit: 12 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -30, 40, -6], hit: 11 }],
       then: "rise",
     },
     {
@@ -32,7 +32,7 @@ export const reefcutter = paintedFoe({
       cool: [1.4, 2.2],
       tracks: true,
       pushes: [{ from: 0, to: 0.12, vx: 140 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [0, -48, 36, 0], hit: 14 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [0, -48, 36, 0], hit: 12 }],
     },
   ],
 });

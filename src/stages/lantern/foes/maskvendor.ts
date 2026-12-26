@@ -7,11 +7,11 @@ import { LAMP_FIRE, MASKS } from "../colors";
 const THROWN: ShotSpec = {
   look: { style: "card", ramp: MASKS, size: 5 },
   speed: 118,
-  hit: 10,
+  hit: 7,
   homing: 0.55,
   life: 2.4,
 };
-const BARGAIN: FloorBlast = { half: 20, tall: 44, warn: 1, live: 0.2, hit: 15, ramp: LAMP_FIRE };
+const BARGAIN: FloorBlast = { half: 20, tall: 44, warn: 1, live: 0.2, hit: 10, ramp: LAMP_FIRE };
 
 export const maskvendor = paintedFoe({
   body: { half: 10, tall: 32 },

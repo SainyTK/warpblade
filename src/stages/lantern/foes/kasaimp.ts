@@ -17,7 +17,7 @@ export const kasaimp = paintedFoe({
       cool: [1.4, 2.2],
       lean: -14,
       pushes: [{ from: 0, to: 0.12, vx: 170 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [2, -24, 38, -6], hit: 12 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [2, -24, 38, -6], hit: 11 }],
     },
     {
       id: "drop",
@@ -28,7 +28,7 @@ export const kasaimp = paintedFoe({
       rest: 0.9,
       cool: [1.8, 2.8],
       leap: { height: 82, until: 0.92 },
-      strikes: [{ from: 0.66, to: 0.98, box: [-9, -18, 9, 0], hit: 14 }],
+      strikes: [{ from: 0.66, to: 0.98, box: [-9, -18, 9, 0], hit: 12 }],
     },
   ],
 });

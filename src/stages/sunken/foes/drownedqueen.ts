@@ -4,8 +4,8 @@ import type { Enemy } from "../../../types/enemy";
 import type { FloorWave, ShotSpec } from "../../../types/foeMoves";
 import { COURT_LIGHT, PEARL, TIDE } from "../colors";
 
-const SPLASH: FloorWave = { speed: 180, reach: 120, tall: 13, half: 7, hit: 13, ramp: TIDE };
-const PEARLS: ShotSpec = { look: { style: "orb", ramp: PEARL, size: 4.5 }, speed: 120, hit: 12, homing: 0.4, life: 3 };
+const SPLASH: FloorWave = { speed: 180, reach: 120, tall: 13, half: 7, hit: 11, ramp: TIDE };
+const PEARLS: ShotSpec = { look: { style: "orb", ramp: PEARL, size: 4.5 }, speed: 120, hit: 10, homing: 0.4, life: 3 };
 
 function splash(e: Enemy): void {
   shake(0.3, 3);
@@ -61,7 +61,7 @@ export const drownedqueen = paintedFoe({
       lasts: 0.95,
       rest: 1.1,
       cool: [1.6, 2.4],
-      leap: { height: 74, until: 0.66 },
+      leap: { height: 52, until: 0.66 },
       strikes: [{ from: 0.52, to: 0.78, box: [-20, -50, 20, 0], hit: 20 }],
       cues: [{ at: 0.66, play: splash }],
     },

@@ -47,7 +47,7 @@ export const ninetail: BossScript = {
   every: [7, 5.5],
   matter: "fire",
   roar: "summon",
-  hit: 18,
+  hit: 14,
   beats: (phase) => {
     if (phase === 1) {
       return [tails(1.2, 0.2, sweeping)];

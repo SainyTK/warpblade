@@ -7,9 +7,9 @@ import { hex } from "../../../utils/color";
 import { GHOST_FIRE } from "../colors";
 import { onFall } from "./lastWord";
 
-const SPILL: FloorBlast = { half: 15, tall: 24, warn: 0.85, live: 0.18, hit: 10, ramp: GHOST_FIRE };
+const SPILL: FloorBlast = { half: 15, tall: 24, warn: 0.85, live: 0.18, hit: 8, ramp: GHOST_FIRE };
 const BURNING_OIL: FloorPool = { half: 15, seconds: 3, every: 0.9, hit: 5, ramp: GHOST_FIRE };
-const FLAME: ShotSpec = { look: { style: "flame", ramp: GHOST_FIRE, size: 4 }, speed: 120, hit: 10 };
+const FLAME: ShotSpec = { look: { style: "flame", ramp: GHOST_FIRE, size: 4 }, speed: 120, hit: 8 };
 
 function spillOil(e: Enemy): void {
   const { x } = e;

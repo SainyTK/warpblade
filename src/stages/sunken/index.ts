@@ -26,6 +26,7 @@ export const sunken: StageDef = {
     base: "tidewarden",
     light: hex("#e8c8ff"),
     power: 1,
+    hp: 0.66,
     adds: ["reefcutter", "choirjelly"],
   },
   twist: {

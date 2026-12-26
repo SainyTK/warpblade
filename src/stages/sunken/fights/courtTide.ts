@@ -44,7 +44,7 @@ export const drownedqueen: BossScript = {
   every: [7, 5.5],
   matter: "fire",
   roar: "summon",
-  hit: 18,
+  hit: 12,
   beats: (phase) => {
     if (phase === 1) {
       return [trident(1), wave(0.75)];

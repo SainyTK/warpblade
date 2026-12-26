@@ -18,7 +18,7 @@ export const wickmoth = paintedFoe({
       cool: [1.3, 2.2],
       lean: -26,
       pushes: [{ from: 0, to: 0.34, home: 205 }],
-      strikes: [{ from: 0, to: 0.34, box: [-6, -7, 10, 7], hit: 9 }],
+      strikes: [{ from: 0, to: 0.34, box: [-6, -7, 10, 7], hit: 8 }],
     },
   ],
 });

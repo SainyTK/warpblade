@@ -5,7 +5,7 @@ import { hex } from "../../../utils/color";
 import { SONG, TIDE } from "../colors";
 import { mendCourt } from "./mendCourt";
 
-const GEYSER: FloorBlast = { half: 13, tall: 58, warn: 1, live: 0.22, hit: 14, ramp: TIDE };
+const GEYSER: FloorBlast = { half: 13, tall: 58, warn: 1.05, live: 0.22, hit: 9, ramp: TIDE };
 const GEYSERS = [-46, 0, 46] as const;
 
 export const tidesinger = paintedFoe({
@@ -27,7 +27,7 @@ export const tidesinger = paintedFoe({
         {
           at: 0.02,
           play: (e) =>
-            shootFan(e, { look: { style: "needle", ramp: SONG, size: 4 }, speed: 150, hit: 9 }, [14, 4], 3, 0.44),
+            shootFan(e, { look: { style: "needle", ramp: SONG, size: 4 }, speed: 150, hit: 7 }, [14, 4], 3, 0.44),
         },
       ],
     },
@@ -40,7 +40,7 @@ export const tidesinger = paintedFoe({
       wind: 1,
       lasts: 0.7,
       rest: 0.9,
-      cool: [4, 5.5],
+      cool: [5, 6.5],
       warns: [
         {
           at: 0,

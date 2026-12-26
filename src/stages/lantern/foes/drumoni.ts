@@ -4,8 +4,8 @@ import type { Enemy } from "../../../types/enemy";
 import type { FloorWave, ShotSpec } from "../../../types/foeMoves";
 import { DRUM_SHOCK, FAIR_LIGHT } from "../colors";
 
-const LANDING: FloorWave = { speed: 170, reach: 110, tall: 13, half: 7, hit: 12, ramp: DRUM_SHOCK };
-const DRUM_ROLL: ShotSpec = { look: { style: "ring", ramp: DRUM_SHOCK, size: 7 }, speed: 125, hit: 11, life: 2.4 };
+const LANDING: FloorWave = { speed: 170, reach: 110, tall: 13, half: 7, hit: 10, ramp: DRUM_SHOCK };
+const DRUM_ROLL: ShotSpec = { look: { style: "ring", ramp: DRUM_SHOCK, size: 7 }, speed: 125, hit: 9, life: 2.4 };
 
 function land(e: Enemy): void {
   shake(0.3, 3.5);
@@ -29,13 +29,13 @@ export const drumoni = paintedFoe({
       cool: [1, 1.7],
       lean: -12,
       pushes: [{ from: 0, to: 0.14, vx: 140 }],
-      strikes: [{ from: 0.02, to: 0.18, box: [0, -44, 58, -8], hit: 16 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [0, -44, 58, -8], hit: 13 }],
     },
     {
       id: "drum",
       color: "gold",
       reach: [50, 240],
-      weight: 0.8,
+      weight: 0.6,
       wind: 0.75,
       lasts: 0.45,
       rest: 0.7,
@@ -52,7 +52,7 @@ export const drumoni = paintedFoe({
       rest: 1.1,
       cool: [1.8, 2.6],
       leap: { height: 80, until: 0.68 },
-      strikes: [{ from: 0.54, to: 0.78, box: [-22, -46, 22, 0], hit: 19 }],
+      strikes: [{ from: 0.54, to: 0.78, box: [-22, -46, 22, 0], hit: 15 }],
       cues: [{ at: 0.68, play: land }],
     },
   ],

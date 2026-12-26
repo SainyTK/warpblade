@@ -17,7 +17,7 @@ export const paperling = paintedFoe({
       cool: [1.3, 2.2],
       lean: -10,
       pushes: [{ from: 0, to: 0.1, vx: 110 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -16, 22, 0], hit: 8 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -16, 22, 0], hit: 7 }],
     },
   ],
 });

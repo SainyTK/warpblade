@@ -5,14 +5,14 @@ import type { FloorBlast, FloorPool, ShotSpec } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { INK } from "../colors";
 
-const POOL: FloorPool = { half: 15, seconds: 4, every: 0.9, hit: 5, ramp: INK };
-const STROKE: FloorBlast = { half: 19, tall: 46, warn: 0.95, live: 0.2, hit: 15, ramp: INK };
+const POOL: FloorPool = { half: 15, seconds: 4, every: 0.9, hit: 4, ramp: INK };
+const STROKE: FloorBlast = { half: 19, tall: 46, warn: 0.95, live: 0.2, hit: 10, ramp: INK };
 const FLIGHT = 0.75;
 
 const blob = (e: Enemy): ShotSpec => ({
   look: { style: "orb", ramp: INK, size: 4 },
   speed: 0,
-  hit: 10,
+  hit: 8,
   gravity: 420,
   ends: (x) => floorPool(e, x, POOL),
 });
