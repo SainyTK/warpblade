@@ -26,6 +26,10 @@ export function chargeCrystal(run: Defense, share: number): void {
   sfx.chime(2);
 }
 
+export function chargeCrystalBy(share: number): void {
+  if (defense) chargeCrystal(defense, share);
+}
+
 function releaseSurge(run: Defense): void {
   run.crystal.charge = 0;
   mendCrystal(run, SURGE.mendShare);

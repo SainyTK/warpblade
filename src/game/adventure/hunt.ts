@@ -3,6 +3,7 @@ import type { Enemy } from "../../types/enemy";
 import { clamp, lerp } from "../../utils/math";
 import { isRiftGate } from "../../utils/riftGate";
 import { kindOf } from "../enemies/kinds";
+import { eventPace } from "../events/moods";
 import { game, hero } from "../state";
 import { defense, stagePace } from "./defense";
 
@@ -72,4 +73,4 @@ function marchPace(e: Enemy): number {
   return 1 + (full - 1) * clamp((gap - MARCH.from) / MARCH.ease);
 }
 
-export const stageFoePace = (e: Enemy): number => stagePace() * marchPace(e);
+export const stageFoePace = (e: Enemy): number => stagePace() * eventPace(e) * marchPace(e);

@@ -11,6 +11,7 @@ import { bandWave } from "../../utils/stageArc";
 import { showBanner } from "../banners";
 import { bossFalling, resetBossFight, stageBossFalling, updateBossFight } from "../bossFight";
 import { coop, heroSlot } from "../coopHooks";
+import { resetEvents, updateEvents } from "../events";
 import { feat } from "../feat";
 import { openPicks } from "../progress";
 import { endRun } from "../runEnd";
@@ -43,6 +44,7 @@ export function startAdventureAt(section: number, offset = 0): void {
   resetFalls();
   resetBossFight();
   resetStageHazard();
+  resetEvents(run);
   showBanner(run.hyper ? `${run.stage.name}  Hyper` : run.stage.name, BANNER, "threat");
 }
 
@@ -58,6 +60,7 @@ export function startLeg(title: string): void {
   resetFalls();
   resetBossFight();
   resetStageHazard();
+  resetEvents(run);
   showBanner(title, BANNER, "threat");
 }
 
@@ -129,6 +132,7 @@ function updateClock(run: Defense, dt: number): void {
     updateSpawns(run, dt);
   }
   updateBigFoes(run);
+  updateEvents(run);
   if (run.bossDefeated && !run.leg) {
     holdCrystal(run);
     return;

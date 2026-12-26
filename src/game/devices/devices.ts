@@ -1,5 +1,6 @@
 import type { DeviceBlow, StageDevice } from "../../types/device";
 import type { Box } from "../../types/world";
+import { feat } from "../feat";
 import { game } from "../state";
 import { boxHit } from "../world";
 
@@ -22,5 +23,6 @@ export function strikeDevices(box: Box, blow: DeviceBlow): void {
     }
     entry.at = game.t;
     entry.device.struck(blow);
+    feat({ kind: "deviceStruck" });
   }
 }

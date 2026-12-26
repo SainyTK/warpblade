@@ -36,6 +36,7 @@ export const ENEMIES: Record<EnemyType, EnemyDef> = {
   sovereign: { rank: "boss", hp: 800, xp: 300, weight: 1, launchable: false, name: "Abyss Sovereign" },
   unblinking: { rank: "boss", hp: 90000, xp: 400, weight: 1, launchable: false, name: "The Unblinking" },
   riftgate: { rank: "minion", hp: 200, xp: 0, weight: 1, launchable: false, name: "Rift gate" },
+  goldimp: { rank: "minion", hp: 60, xp: 0, weight: 0.8, launchable: false, name: "Gold Thief" },
   ...STAGE_FOE_DEFS,
 };
 

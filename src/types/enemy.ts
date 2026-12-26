@@ -40,6 +40,7 @@ export type EnemyType =
   | "sovereign"
   | "unblinking"
   | "riftgate"
+  | "goldimp"
   | StageFoeType;
 
 export type StageFoeType =

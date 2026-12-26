@@ -2,6 +2,7 @@ import { STAGE_KINDS } from "../../../stages/foeKinds";
 import type { EnemyType } from "../../../types/enemy";
 import { boghulk } from "./boghulk";
 import { eye } from "./eye";
+import { goldimp } from "./goldimp";
 import { golem } from "./golem";
 import type { EnemyKind } from "./kind";
 import { maw } from "./maw";
@@ -30,6 +31,7 @@ export const KINDS: Record<EnemyType, EnemyKind> = {
   mire,
   stormkite,
   boghulk,
+  goldimp,
   golem,
   sprite,
   stalker,

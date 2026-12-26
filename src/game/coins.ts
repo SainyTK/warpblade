@@ -12,6 +12,7 @@ import { coinDrop, coinShare } from "../utils/coins";
 import { lerp } from "../utils/math";
 import { clampStageX, stageCoinRate } from "./adventure";
 import { coop } from "./coopHooks";
+import { eventGold } from "./events/moods";
 import { feat } from "./feat";
 import { game, hero, particles, rng } from "./state";
 import { spriteTouchesHero, surfaceBelow } from "./world";
@@ -26,7 +27,7 @@ function coinBase(e: Enemy): number {
 /** a slain foe's coins burst out of it */
 export function dropCoins(e: Enemy, x: number, y: number): void {
   const bonus = COIN_BONUS + (hasGear("lodestone") ? LODESTONE_BONUS : 0);
-  const n = coinDrop(coinBase(e) * stageCoinRate() * runRates().gold, bonus, rng.next());
+  const n = coinDrop(coinBase(e) * stageCoinRate() * eventGold() * runRates().gold, bonus, rng.next());
   for (let i = 0; i < n; i++)
     game.coinDrops.push({ x, y, vx: rng.range(-60, 60), vy: rng.range(-170, -90), t: 0, rest: false });
 }

@@ -3,6 +3,7 @@ import { ENEMY_AIR, GUARD, JUGGLE_LIMIT, SKILL_FLASH_GAP } from "../constants/co
 import { ENEMIES } from "../constants/enemies";
 import { CONTACT_FLASH } from "../constants/hitFeel";
 import { SPARKS } from "../constants/palette";
+import { WAR_BANNER } from "../constants/riftEvents";
 import { sfx } from "../services/audio";
 import type { KillBlow } from "../types/body";
 import type { SourceId } from "../types/build";
@@ -18,6 +19,7 @@ import { foeSees } from "./enemies/awareness";
 import { enemyCenter } from "./enemies/enemy";
 import { kindOf } from "./enemies/kinds";
 import { staggerFoe } from "./enemies/stagger";
+import { bannerShelters } from "./events/moods";
 import { noteHit } from "./heavyShake";
 import { killEnemy } from "./kill";
 import { popNumber } from "./numbers";
@@ -147,7 +149,8 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     e.stun = Math.max(e.stun, GUARD.breakStun);
   }
   const loud = !o.dot;
-  const taken = kindOf(e.type).takes?.(e, base, loud) ?? base;
+  const dealt = bannerShelters(e) ? base * WAR_BANNER.taken : base;
+  const taken = kindOf(e.type).takes?.(e, dealt, loud) ?? dealt;
   const value = Math.max(1, Math.round(openTaken(e, taken, loud) * (isAdventure() ? pacedTaken(e) : 1)));
   recordStageDamage(e, value);
   e.hp -= value;

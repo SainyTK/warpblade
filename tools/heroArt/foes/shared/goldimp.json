@@ -1,0 +1,25 @@
+{
+  "look": "a small gleeful goblin thief made of dark purple shadow with a gold mask, round gold eyes and pointed ears, carrying a huge bulging sack of gold coins over its shoulder, a few coins spilling out, bare clawed feet, a ragged red scarf.",
+  "height": 44,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing, looking over its shoulder, sack on its back"],
+      ["run1", "sprinting forward, left leg far ahead, sack bouncing"],
+      ["run2", "sprinting forward, both feet under it, sack low"],
+      ["run3", "sprinting forward, right leg far ahead, sack bouncing"],
+      ["leap", "leaping forward with the sack flying behind, feet off the floor"],
+      ["laugh", "stopping to laugh, one hand pointing forward, sack on the ground"],
+      ["trip", "stumbling forward, coins flying from the sack"],
+      ["hurt", "knocked back, clutching the sack, mask slipping"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["run1", "run2", "run3", "run2"], "fps": 11, "loop": true },
+    "wind": { "frames": ["laugh"] },
+    "strike": { "frames": ["leap"] },
+    "recover": { "frames": ["trip"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
