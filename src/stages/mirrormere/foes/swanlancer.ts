@@ -26,10 +26,10 @@ export const swanlancer = paintedFoe({
       wind: 0.8,
       lasts: 0.75,
       rest: 1.1,
-      cool: [3.2, 4.6],
+      cool: [4, 5.6],
       lean: -18,
       pushes: [{ from: 0, to: 0.62, vx: 290 }],
-      strikes: [{ from: 0, to: 0.62, box: [-4, -32, 33, -2], hit: 15 }],
+      strikes: [{ from: 0, to: 0.62, box: [-4, -32, 33, -2], hit: 13 }],
     },
   ],
 });

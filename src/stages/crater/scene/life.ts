@@ -1,11 +1,20 @@
-import { DEPTH, type Depth, SCROLL_SHARE } from "../../../constants/depth";
+import { DEPTH, type Depth } from "../../../constants/depth";
 import { GROUND, W } from "../../../constants/stage";
 import { fleck, glow, glowLine, hairline, viewX } from "../../../engine/frame";
+import { scrollOf } from "../../../scene/world";
 import { hex } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { COMET, STAR } from "../colors";
 
 const TEAR = hex("#d060ff");
+const TEAR_LINE = [
+  [354, 16],
+  [412, 22],
+  [470, 66],
+  [546, 82],
+  [592, 78],
+  [638, 106],
+] as const;
 const DUST = [hex("#c8b0ff"), hex("#8ff0ff"), hex("#ffd890")] as const;
 const SHOOTING = { count: 3, every: 6.5, life: 0.7, length: 34, fall: 0.42 } as const;
 const TWINKLES = 20;
@@ -14,7 +23,7 @@ const RISE = 150;
 const EDGE = 20;
 
 function shootingStars(t: number): void {
-  const left = viewX() * SCROLL_SHARE[DEPTH.sky];
+  const left = scrollOf(DEPTH.sky);
   for (let i = 0; i < SHOOTING.count; i++) {
     const clock = t + i * 2.3;
     const turn = Math.floor(clock / SHOOTING.every);
@@ -32,12 +41,17 @@ function shootingStars(t: number): void {
 }
 
 function twinkles(t: number): void {
-  const left = viewX() * SCROLL_SHARE[DEPTH.sky];
+  const left = scrollOf(DEPTH.sky);
   for (let i = 0; i < TWINKLES; i++) {
     const beat = Math.max(0, Math.sin(t * (0.7 + grain(i, 4) * 1.6) + i * 1.9));
     fleck(left + grain(i, 6) * W, grain(i, 8) * 80, DUST[i % 3], beat);
   }
-  glowLine(left + 214, 6, left + 300, 62, 30, TEAR, 0.1 + 0.05 * Math.sin(t * 1.4) + 0.03 * Math.sin(t * 5.3));
+  const pulse = 0.12 + 0.05 * Math.sin(t * 1.4) + 0.04 * Math.sin(t * 5.3);
+  for (let i = 1; i < TEAR_LINE.length; i++) {
+    const [x0, y0] = TEAR_LINE[i - 1];
+    const [x1, y1] = TEAR_LINE[i];
+    glowLine(x0, y0, x1, y1, 16, TEAR, pulse);
+  }
 }
 
 export function drawCraterLife(depth: Depth, t: number): void {

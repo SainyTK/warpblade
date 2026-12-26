@@ -4,7 +4,7 @@ import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { WATER } from "../colors";
 
-const SURGE: FloorWave = { speed: 150, reach: 140, tall: 13, half: 8, hit: 11, ramp: WATER };
+const SURGE: FloorWave = { speed: 150, reach: 104, tall: 13, half: 8, hit: 9, ramp: WATER };
 
 function surge(e: Enemy): void {
   floorWave(e, SURGE, e.face, 34);
@@ -36,7 +36,7 @@ export const lakegiant = paintedFoe({
       wind: 1,
       lasts: 0.5,
       rest: 1.2,
-      cool: [3.4, 4.8],
+      cool: [4.4, 6],
       strikes: [{ from: 0, to: 0.14, box: [2, -46, 42, 0], hit: 16 }],
       cues: [{ at: 0.02, play: surge }],
     },

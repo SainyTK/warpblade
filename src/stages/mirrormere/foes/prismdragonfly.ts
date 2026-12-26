@@ -42,7 +42,7 @@ export const prismdragonfly = paintedFoe({
       wind: RAY_WIND,
       lasts: 0.6,
       rest: 1,
-      cool: [5.4, 7],
+      cool: [7, 9],
       warns: [{ at: 0, play: (e) => fireBeam(e, RAY) }],
     },
   ],

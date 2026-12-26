@@ -20,6 +20,7 @@ export const craterScene: SceneDef = {
   stars: 0,
   windows: 0,
   braziers: 0,
+  skyTravel: 250,
   mist: 0.35,
   danger: { color: hex("#b04030"), most: 0.35 },
   ground: meteorRock,

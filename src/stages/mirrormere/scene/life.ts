@@ -1,6 +1,7 @@
-import { DEPTH, type Depth, SCROLL_SHARE } from "../../../constants/depth";
+import { DEPTH, type Depth } from "../../../constants/depth";
 import { GROUND, W } from "../../../constants/stage";
 import { fleck, glow, hairline, polygon, viewX } from "../../../engine/frame";
+import { scrollOf } from "../../../scene/world";
 import { hex } from "../../../utils/color";
 import { grain } from "../../../utils/grain";
 import { SILVER } from "../colors";
@@ -15,7 +16,7 @@ const LEAVES = 7;
 const EDGE = 20;
 
 function glints(t: number): void {
-  const left = viewX() * SCROLL_SHARE[DEPTH.far];
+  const left = scrollOf(DEPTH.far);
   for (let i = 0; i < GLINTS; i++) {
     const beat = Math.sin(t * (0.8 + grain(i, 3)) + i * 2.1);
     if (beat <= 0) {
@@ -29,7 +30,7 @@ function glints(t: number): void {
 }
 
 function birds(t: number): void {
-  const left = viewX() * SCROLL_SHARE[DEPTH.far];
+  const left = scrollOf(DEPTH.far);
   const across = (t % FLOCK.every) * FLOCK.speed - EDGE;
   if (across > W + EDGE * 3) {
     return;

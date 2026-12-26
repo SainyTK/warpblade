@@ -7,7 +7,7 @@ import type { FloorBlast } from "../../../../types/foeMoves";
 import { clamp } from "../../../../utils/math";
 import { MIRROR_INK, ROSE } from "../../colors";
 
-const BLOOM: FloorBlast = { half: 20, tall: 34, warn: 1.25, live: 0.14, hit: 11, ramp: ROSE };
+const BLOOM: FloorBlast = { half: 20, tall: 34, warn: 1.25, live: 0.14, hit: 9, ramp: ROSE };
 const PETALS = [-0.95, 0.95, -0.55, 0.55, -0.18, 0.18] as const;
 
 function petal(lean: number, tall: number, open: number, back: number): void {

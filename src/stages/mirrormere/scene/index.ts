@@ -20,6 +20,7 @@ export const mirrormereScene: SceneDef = {
   stars: 0,
   windows: 0,
   braziers: 0,
+  skyTravel: 160,
   mist: 0.85,
   danger: { color: hex("#8a3060"), most: 0.35 },
   ground: stillWater,

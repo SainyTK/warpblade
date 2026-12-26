@@ -66,8 +66,8 @@ export const mirrorqueen = paintedFoe({
       wind: 0.85,
       lasts: WHIRL.seconds,
       rest: 1.1,
-      cool: [2, 3],
-      strikes: [{ from: 0.04, to: 0.5, box: [-WHIRL.reach, -44, WHIRL.reach, 0], hit: 15 }],
+      cool: [3.6, 5],
+      strikes: [{ from: 0.04, to: 0.5, box: [-WHIRL.reach, -44, WHIRL.reach, 0], hit: 12 }],
       cues: [{ at: 0, play: whirlBlades }],
     },
     {
