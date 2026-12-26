@@ -13,7 +13,7 @@ import { eventWon } from "./won";
 
 const RED = hex("#ff5a4a");
 const EASE = 0.8;
-const MOTES = 26;
+const MOTES = 40;
 
 function createHour(hour: "red" | "still", seconds: number, light: Color, drift: number, end: string): Effect {
   let t = 0;
@@ -38,9 +38,9 @@ function createHour(hour: "red" | "still", seconds: number, light: Color, drift:
         const y = GROUND - u * GROUND;
         hairline(x, y, x, y - 4 * Math.abs(drift) - 1, light, k * (0.3 + 0.5 * grain(i, 5)));
       }
-      glow(left + W / 2, GROUND, W * 0.6, light, 0.16 * k);
+      glow(left + W / 2, GROUND, W * 0.6, light, 0.3 * k);
       for (const side of [0, W]) {
-        glow(left + side, 70, 90, light, 0.2 * k);
+        glow(left + side, 90, 170, light, 0.42 * k);
       }
     },
   };
