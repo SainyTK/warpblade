@@ -1,7 +1,7 @@
 import type { StageDef } from "../../types/campaign";
-import { hex } from "../../utils/color";
 import { rung } from "../geometry";
 import { meridianDevice } from "./device";
+import { LIGHTS } from "./inks";
 import { meridianField } from "./layout";
 
 export const meridian: StageDef = {
@@ -24,7 +24,7 @@ export const meridian: StageDef = {
     name: "Clockwork Duelist",
     epithet: "Wound for One Last Dance",
     base: "clockduelist",
-    light: hex("#ffc070"),
+    light: LIGHTS.moon,
     power: 1,
     adds: ["windupsoldier", "tickfly"],
   },

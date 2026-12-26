@@ -1,0 +1,26 @@
+{
+  "look": "a tin toy soldier come to life: a bright scarlet coat with white crossed belts and gold buttons, white trousers, tall black boots, a tall black shako hat with a gold plate and a white plume, a round rosy painted face with a thin moustache, a big silver winding key sticking out of its back, holding a long musket with a very long shining bayonet.",
+  "height": 66,
+  "sheets": {
+    "main": [
+      ["idle", "standing at attention, musket held level at the hip pointing forward"],
+      ["walk1", "marching stiffly, left leg kicked straight forward, musket at the hip"],
+      ["walk2", "marching stiffly, right leg kicked straight forward, musket at the hip"],
+      ["wind", "musket pulled far back behind the body with both hands, body turned and leaning back, bayonet tip near the chest"],
+      ["jab", "a short bayonet thrust straight ahead, front knee bent"],
+      ["lunge", "a very long deep lunge, body low and stretched out, both arms straight, bayonet as far ahead as it can reach"],
+      ["recover", "slumped forward and run down, arms hanging, musket tip on the floor, eyes closed"],
+      ["hurt", "knocked stiffly backward on its heels, hat flying off, musket thrown up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 7, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "jab": { "frames": ["jab"] },
+    "lunge/wind": { "frames": ["wind"] },
+    "lunge": { "frames": ["lunge"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

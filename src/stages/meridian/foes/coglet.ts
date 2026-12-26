@@ -1,22 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { LIGHTS } from "../inks";
 
 export const coglet = paintedFoe({
-  body: { half: 7, tall: 12 },
+  body: { half: 8, tall: 16 },
   role: "fighter",
-  light: hex("#ffc070"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: LIGHTS.brass,
+  gait: { style: "march", speed: 34, keep: 30 },
   attacks: [
     {
-      id: "strike",
+      id: "roll",
       color: "gold",
-      reach: [0, 37],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -12, 33, 0], hit: 14 }],
+      reach: [0, 60],
+      wind: 0.54,
+      lasts: 0.48,
+      rest: 0.8,
+      cool: [2, 3],
+      lean: -24,
+      pushes: [{ from: 0, to: 0.4, vx: 150 }],
+      strikes: [{ from: 0, to: 0.4, box: [-8, -15, 9, 0], hit: 7 }],
     },
   ],
+  more: { material: "armour" },
 });

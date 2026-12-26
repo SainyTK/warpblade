@@ -1,0 +1,48 @@
+{
+  "look": "The Grand Automaton, a colossal walking clock tower: a broad body of teal verdigris bronze plates with bright gold gothic trim, a huge round glowing amber clock dial with black hands filling its whole chest, shoulders like cathedral spires with small lit windows, a crowned bronze king's head with a stern metal beard and glowing white eyes, thick pillar legs with gears at the knees, the right arm ends in a gigantic bronze bell shaped hammer, the left arm ends in a long gold blade shaped like an ornate clock hand.",
+  "height": 172,
+  "sheets": {
+    "main": [
+      ["idle", "standing tall, bell hammer hanging at its side, blade arm low and pointing forward, dial glowing"],
+      ["walk1", "a ponderous step, front leg forward, arms swinging"],
+      ["walk2", "a ponderous step, back leg forward, arms swinging the other way"],
+      ["hammer_wind", "bell hammer raised high behind its head, body leaning back"],
+      ["hammer", "bell hammer smashed down on the floor in front, body bent forward"],
+      ["sweep_wind", "blade arm drawn far back across its body, shoulders turned away"],
+      ["sweep", "blade arm slashed out straight ahead, gold blade fully stretched forward at waist height"],
+      ["hurt", "staggering backward, dial cracked, gears bursting from the shoulder, head thrown back"]
+    ],
+    "more": [
+      ["nine", "standing square, both arms stretched straight out to the sides like clock hands at a quarter to three, dial blazing"],
+      ["strike", "leaning forward, both arms swung down to the floor on each side, dial blazing white"],
+      ["noon", "both arms raised straight up above its head with hammer and blade together, head up, dial blazing white"],
+      ["toll", "both arms brought down together, hammer and blade driven into the floor in front, on one knee"],
+      ["open", "chest dial swung open like a round door showing a roaring white hot furnace of spinning gears, arms pulled back"],
+      ["stomp_wind", "one pillar leg lifted high, arms out for balance"],
+      ["stomp", "the leg stamped down hard, knees bent, arms low"],
+      ["down", "run down, slumped forward on both knees, arms limp on the floor, dial dark, head hanging"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["hammer_wind"] },
+    "hammer/wind": { "frames": ["hammer_wind"] },
+    "hammer": { "frames": ["hammer"] },
+    "sweep/wind": { "frames": ["sweep_wind"] },
+    "sweep": { "frames": ["sweep"] },
+    "stomp/wind": { "frames": ["stomp_wind"] },
+    "stomp": { "frames": ["stomp"] },
+    "gears/wind": { "frames": ["sweep_wind"] },
+    "gears": { "frames": ["sweep"] },
+    "furnace/wind": { "frames": ["open"] },
+    "furnace": { "frames": ["open"] },
+    "charge": { "frames": ["nine"] },
+    "volley": { "frames": ["strike"] },
+    "summon": { "frames": ["noon"] },
+    "beam": { "frames": ["toll"] },
+    "hammer/recover": { "frames": ["hammer", "idle"], "fps": 2 },
+    "recover": { "frames": ["down"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

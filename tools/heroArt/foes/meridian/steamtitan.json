@@ -1,0 +1,29 @@
+{
+  "look": "a colossal brute built from a steam locomotive: a huge round black iron boiler for a chest with crimson red bands and gold rivets, a big round yellow headlamp for a face under an iron brow, two brass smokestacks rising from the shoulders with short puffs of white steam, enormous arms with crimson forearms and black iron fists, a red cowcatcher plate at the waist, short thick piston legs.",
+  "height": 132,
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, both fists hanging near the floor, headlamp glowing"],
+      ["walk1", "a heavy step, left leg forward, right fist swinging forward"],
+      ["walk2", "a heavy step, right leg forward, left fist swinging forward"],
+      ["smash_wind", "both fists locked together and raised high above and behind its head, chest open, leaning back"],
+      ["smash", "both fists smashed down on the floor far in front, body bent double over them"],
+      ["charge_wind", "crouched very low like a sprinter, both fists on the floor, head down, headlamp blazing white, tall steam from the smokestacks"],
+      ["charge", "running flat out like a train, body leaning far forward, cowcatcher and head lamp ahead, arms pumping back, steam streaming behind"],
+      ["hurt", "rocked backward, one arm up, headlamp cracked and dim, steam bursting from its side"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["smash_wind"] },
+    "smash/wind": { "frames": ["smash_wind"] },
+    "smash": { "frames": ["smash"] },
+    "charge/wind": { "frames": ["charge_wind"] },
+    "charge": { "frames": ["charge"] },
+    "smash/recover": { "frames": ["smash", "idle"], "fps": 2 },
+    "charge/recover": { "frames": ["idle"] },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

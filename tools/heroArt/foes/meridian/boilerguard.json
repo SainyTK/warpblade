@@ -1,0 +1,29 @@
+{
+  "look": "a stout walking boiler: a great round belly of black iron with rivets and a grated furnace door glowing hot orange, short thick legs, a small domed iron helmet head with two orange slits, a stubby chimney on its back, one massive piston fist of polished steel, and on its front arm a tall curved shield of cobalt blue enamel with a gold rim.",
+  "height": 72,
+  "sheets": {
+    "main": [
+      ["idle", "standing firm behind the shield held upright in front, piston fist low"],
+      ["walk1", "stomping forward, left leg up, shield in front"],
+      ["walk2", "stomping forward, right leg up, shield in front"],
+      ["slam_wind", "piston fist raised high behind its head, shield lowered to its side, body leaning back"],
+      ["slam", "piston fist punched far forward and down to the floor, body bent over it"],
+      ["vent_wind", "hunched and swollen, belly bulging, furnace door blazing white hot, shoulders raised, thin steam leaking from the rivets"],
+      ["vent", "chest thrown out, both arms flung wide open, furnace door burst open and glowing white, head back"],
+      ["hurt", "staggering backward, shield thrown aside, one foot off the floor"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["slam_wind"] },
+    "slam/wind": { "frames": ["slam_wind"] },
+    "slam": { "frames": ["slam"] },
+    "vent/wind": { "frames": ["vent_wind"] },
+    "vent": { "frames": ["vent"] },
+    "slam/recover": { "frames": ["slam", "idle"], "fps": 2 },
+    "vent/recover": { "frames": ["vent_wind", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

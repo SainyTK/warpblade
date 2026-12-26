@@ -1,0 +1,28 @@
+{
+  "look": "a tall thin knight automaton in ivory white porcelain armour with fine gold edges and a deep burgundy sash and cape, a narrow helmet with one vertical glowing red slit, a gold metronome weight on his chest, wielding a giant clock pendulum as a weapon: a long gold rod as tall as himself that ends in a huge round crescent edged steel disc.",
+  "height": 76,
+  "sheets": {
+    "main": [
+      ["idle", "standing straight, the pendulum held in both hands with the disc hanging low in front of his feet"],
+      ["walk1", "a long measured step forward, disc trailing low behind"],
+      ["swing_wind", "both arms drawn far back, the pendulum stretched out behind him at waist height, disc far behind"],
+      ["swing", "the pendulum swung all the way forward, disc far ahead of him just above the floor, arms straight, body leaning in"],
+      ["backswing", "body twisted, the pendulum swung all the way back behind him just above the floor, head still looking ahead"],
+      ["wheel_wind", "the pendulum raised straight up over his head in both hands, disc high above, legs braced"],
+      ["wheel", "striding forward while the pendulum is smashed straight down in front of him, disc on the floor, cape flying"],
+      ["hurt", "knocked back on one heel, pendulum slipping from one hand, cape across his body"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["swing_wind"] },
+    "swing/wind": { "frames": ["swing_wind"] },
+    "swing": { "frames": ["swing", "swing", "swing", "backswing", "backswing", "backswing", "swing"], "fps": 5 },
+    "wheel/wind": { "frames": ["wheel_wind"] },
+    "wheel": { "frames": ["wheel"] },
+    "wheel/recover": { "frames": ["wheel", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
