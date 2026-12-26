@@ -12,10 +12,10 @@
   ],
   "clips": {
     "idle": { "frames": [0], "fps": 6, "loop": false },
-    "walk": { "frames": [1, 2], "fps": 4, "loop": true },
+    "walk": { "frames": [2, 0], "fps": 4, "loop": true },
     "wind": { "frames": [3], "fps": 6, "loop": false },
     "strike": { "frames": [4], "fps": 6, "loop": false },
-    "ribs/wind": { "frames": [1], "fps": 6, "loop": false },
+    "ribs/wind": { "frames": [0], "fps": 6, "loop": false },
     "ribs": { "frames": [5], "fps": 6, "loop": false },
     "rush": { "frames": [1, 2], "fps": 8, "loop": true },
     "howl/wind": { "frames": [5], "fps": 6, "loop": false },

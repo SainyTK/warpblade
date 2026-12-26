@@ -1,6 +1,7 @@
 {
   "look": "The Dune Tyrant, a colossal sand worm rising out of a mound of golden sand: a thick curved body armoured with overlapping plates of dark lapis blue glass edged in gold, molten orange light glowing in the seams between the plates, a giant round maw made of three hooked jaw petals with rings of ivory teeth around a furnace orange throat, small burning eyes along the side of the head, and the broken golden crown of a swallowed king jammed around its neck as a collar.",
   "height": 172,
+  "rooted": true,
   "air": ["arch"],
   "sheets": {
     "main": [

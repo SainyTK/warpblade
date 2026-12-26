@@ -11,6 +11,7 @@ SCENES = HERE / "scenes"
 FOE_ART = ROOT / "src/foeArt/assets"
 FOE_STYLE_REF = HERE / "foes/style.png"
 MAX_FOE_BYTES = 200_000
+FOOT_BAND = 0.06
 
 PLATE_SIZE = (1280, 360)
 SCENE_GROUND_ROW = 316

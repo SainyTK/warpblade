@@ -35,14 +35,14 @@ export const marrowking = paintedFoe({
     {
       id: "sweep",
       color: "gold",
-      reach: [0, 100],
+      reach: [0, 92],
       wind: 0.66,
       lasts: 0.46,
       rest: 0.75,
       cool: [0.9, 1.6],
       lean: -10,
       pushes: [{ from: 0, to: 0.12, vx: 130 }],
-      strikes: [{ from: 0.03, to: 0.2, box: [0, -32, 72, 0], hit: 18 }],
+      strikes: [{ from: 0.03, to: 0.2, box: [0, -34, 64, 0], hit: 18 }],
     },
     {
       id: "crown",

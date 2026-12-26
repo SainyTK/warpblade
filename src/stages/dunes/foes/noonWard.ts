@@ -2,7 +2,7 @@ import { game } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
 
 const PRIEST = "sunpriest";
-const WARD = { reach: 92, taken: 0.5 } as const;
+const WARD = { reach: 80, taken: 0.5 } as const;
 
 const holdsWard = (e: Enemy): boolean => e.type === PRIEST && e.hp > 0 && e.stun <= 0 && e.duel.broken <= 0;
 

@@ -4,9 +4,9 @@ import type { Enemy } from "../../../types/enemy";
 import type { FloorBlast, FloorPool, ShotSpec } from "../../../types/foeMoves";
 import { BONE_RAMP, BRIAR_RAMP, GRAVE_LIGHT } from "../colors";
 
-const SEED: ShotSpec = { look: { style: "stone", ramp: BONE_RAMP, size: 2.6 }, speed: 0, hit: 7, gravity: 460 };
-const SPROUT: FloorBlast = { half: 11, tall: 32, warn: 0.65, live: 0.16, hit: 13, ramp: BONE_RAMP };
-const BRIAR: FloorPool = { half: 24, seconds: 5, every: 0.8, hit: 7, ramp: BRIAR_RAMP };
+const SEED: ShotSpec = { look: { style: "stone", ramp: BONE_RAMP, size: 2.6 }, speed: 0, hit: 5, gravity: 460 };
+const SPROUT: FloorBlast = { half: 11, tall: 32, warn: 0.65, live: 0.16, hit: 11, ramp: BONE_RAMP };
+const BRIAR: FloorPool = { half: 20, seconds: 4.2, every: 0.9, hit: 5, ramp: BRIAR_RAMP };
 const ROWS = [-34, 0, 34] as const;
 const FLIGHT = 0.6;
 
@@ -29,7 +29,7 @@ export const bonegardener = paintedFoe({
       wind: 0.62,
       lasts: 0.42,
       rest: 0.8,
-      cool: [2, 3],
+      cool: [2.4, 3.6],
       cues: [{ at: 0.04, play: sowRow }],
     },
     {
@@ -51,7 +51,7 @@ export const bonegardener = paintedFoe({
       wind: 0.8,
       lasts: 0.6,
       rest: 0.7,
-      cool: [2.4, 3.6],
+      cool: [3, 4.2],
       cues: [{ at: 0.05, play: (e) => floorPool(e, hero.x, BRIAR) }],
     },
   ],

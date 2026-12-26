@@ -15,14 +15,14 @@ export const scarabvizier = paintedFoe({
     {
       id: "sweep",
       color: "gold",
-      reach: [0, 84],
+      reach: [0, 74],
       wind: 0.64,
       lasts: 0.44,
       rest: 0.7,
       cool: [1, 1.7],
       lean: -14,
       pushes: [{ from: 0, to: 0.12, vx: 130 }],
-      strikes: [{ from: 0.03, to: 0.2, box: [2, -30, 62, 0], hit: 16 }],
+      strikes: [{ from: 0.03, to: 0.2, box: [2, -30, 46, 0], hit: 15 }],
     },
     {
       id: "scarabs",
@@ -45,7 +45,7 @@ export const scarabvizier = paintedFoe({
       cool: [1.4, 2.2],
       lean: -20,
       pushes: [{ from: 0, to: 0.46, vx: 330 }],
-      strikes: [{ from: 0, to: 0.46, box: [-10, -42, 24, 0], hit: 18 }],
+      strikes: [{ from: 0, to: 0.46, box: [-10, -42, 24, 0], hit: 16 }],
     },
     {
       id: "brood",

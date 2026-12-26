@@ -29,6 +29,7 @@ class Foe:
     look: str
     height: int
     floats: bool
+    rooted: bool
     key: str
     air: list[str]
     sheets: list[FoeSheet]
@@ -52,6 +53,7 @@ def load_foe(stage: str, foe: str) -> Foe:
         look=row["look"],
         height=row["height"],
         floats=row.get("floats", False),
+        rooted=row.get("rooted", False),
         key=row.get("key", "green"),
         air=row.get("air", []),
         sheets=[FoeSheet(name, [(n, p) for n, p in poses]) for name, poses in row["sheets"].items()],

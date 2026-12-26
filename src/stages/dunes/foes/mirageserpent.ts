@@ -5,8 +5,8 @@ import type { Beam, FloorPool, ShotSpec } from "../../../types/foeMoves";
 import { NOON, VENOM_RAMP } from "../colors";
 import { shadedByNoon } from "./noonWard";
 
-const GLOB: ShotSpec = { look: { style: "orb", ramp: VENOM_RAMP, size: 4.5 }, speed: 0, hit: 11, gravity: 420 };
-const POOL: FloorPool = { half: 20, seconds: 4, every: 0.8, hit: 7, ramp: VENOM_RAMP };
+const GLOB: ShotSpec = { look: { style: "orb", ramp: VENOM_RAMP, size: 4.5 }, speed: 0, hit: 10, gravity: 420 };
+const POOL: FloorPool = { half: 17, seconds: 3.4, every: 0.9, hit: 5, ramp: VENOM_RAMP };
 const FLIGHT = 0.7;
 const GAZE_WARN = 0.85;
 const GAZE: Beam = {
@@ -15,7 +15,7 @@ const GAZE: Beam = {
   half: 2.5,
   warn: GAZE_WARN,
   live: 0.5,
-  hit: 16,
+  hit: 14,
   ramp: VENOM_RAMP,
   sweep: [0, 0],
 };
@@ -35,7 +35,7 @@ export const mirageserpent = paintedFoe({
       wind: 0.62,
       lasts: 0.4,
       rest: 0.8,
-      cool: [1.8, 2.8],
+      cool: [2.2, 3.2],
       cues: [{ at: 0.03, play: spitGlob }],
     },
     {
@@ -46,7 +46,7 @@ export const mirageserpent = paintedFoe({
       wind: GAZE_WARN,
       lasts: 0.6,
       rest: 1,
-      cool: [2.4, 3.6],
+      cool: [2.8, 4],
       warns: [{ at: 0, play: (e) => fireBeam(e, GAZE) }],
     },
   ],

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from constants import COLS, OPAQUE
+from constants import COLS, FOOT_BAND, OPAQUE
 from foe.data import Foe, FoeSheet
 from image import Frame, chroma_key, cut_cells, harden, measure_body, shrink
 from services import raw_accepted
@@ -44,7 +44,19 @@ class FoeCut:
         rows, cols = np.nonzero(self.solid[index])
         if self.foe.floats:
             return float(cols.mean()), float(rows.mean())
+        if self.foe.rooted and self.sheet.frames[index] in self.foe.air:
+            return float(cols.mean()), float(self.floor(index))
+        if self.foe.rooted:
+            left, _ = self.foot(index)
+            first_left, first_right = self.foot(0)
+            return left + (first_right - first_left) / 2, float(self.floor(index))
         return float(self.bodies[index].hip_x), float(self.floor(index))
+
+    def foot(self, index: int) -> tuple[int, int]:
+        left, top, right, bottom = solid_box(self.solid[index])
+        low = self.solid[index][bottom - int((bottom - top) * FOOT_BAND) - 1 : bottom, left:right]
+        cols = np.nonzero(low.any(axis=0))[0]
+        return left + int(cols.min()), left + int(cols.max()) + 1
 
     def floor(self, index: int) -> int:
         row = index // COLS

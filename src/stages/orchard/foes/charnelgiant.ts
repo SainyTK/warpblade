@@ -10,7 +10,7 @@ const QUAKE_AHEAD = 28;
 const SKULL: ShotSpec = {
   look: { style: "bone", ramp: BONE_RAMP, size: 7 },
   speed: 0,
-  hit: 15,
+  hit: 13,
   gravity: 420,
   bounces: 1,
 };

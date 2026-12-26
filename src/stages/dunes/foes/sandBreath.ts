@@ -9,7 +9,7 @@ import { grain } from "../../../utils/grain";
 import { clamp } from "../../../utils/math";
 import { MOLTEN_RAMP, SAND_RAMP } from "../colors";
 
-const PULL = { reach: 190, speed: 82, mouth: 34 } as const;
+const PULL = { reach: 190, speed: 82, mouth: 46 } as const;
 const STREAKS = 26;
 const HEIGHT = 46;
 const RUSH = 1.7;

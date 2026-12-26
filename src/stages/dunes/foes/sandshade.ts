@@ -5,7 +5,7 @@ import { NOON, SAND_RAMP } from "../colors";
 import { shadedByNoon } from "./noonWard";
 
 const RISE_AT = 0.5;
-const ERUPTION: FloorBlast = { half: 15, tall: 44, warn: RISE_AT, live: 0.14, hit: 16, ramp: SAND_RAMP };
+const ERUPTION: FloorBlast = { half: 15, tall: 44, warn: RISE_AT, live: 0.14, hit: 15, ramp: SAND_RAMP };
 
 export const sandshade = paintedFoe({
   body: { half: 9, tall: 32 },

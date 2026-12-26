@@ -5,8 +5,8 @@ import { NOON, THORN_RAMP } from "../colors";
 import { burstsOnDeath } from "./lastBurst";
 import { shadedByNoon } from "./noonWard";
 
-const NEEDLE: ShotSpec = { look: { style: "needle", ramp: THORN_RAMP, size: 3.6 }, speed: 165, hit: 12, life: 0.75 };
-const LAST_BLOOM: FloorBlast = { half: 27, tall: 34, warn: 0.9, live: 0.14, hit: 15, ramp: THORN_RAMP };
+const NEEDLE: ShotSpec = { look: { style: "needle", ramp: THORN_RAMP, size: 3.6 }, speed: 165, hit: 9, life: 0.75 };
+const LAST_BLOOM: FloorBlast = { half: 27, tall: 34, warn: 0.9, live: 0.14, hit: 13, ramp: THORN_RAMP };
 const NEEDLE_HEIGHT = 12;
 const LEVEL = 0;
 
@@ -43,7 +43,7 @@ export const cactusidol = paintedFoe({
       lasts: 0.5,
       rest: 1.1,
       cool: [2.4, 3.4],
-      strikes: [{ from: 0, to: 0.16, box: [-28, -38, 28, 0], hit: 16 }],
+      strikes: [{ from: 0, to: 0.16, box: [-26, -38, 26, 0], hit: 14 }],
       cues: [{ at: 0.02, play: throwNeedles }],
     },
   ],

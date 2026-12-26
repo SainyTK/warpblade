@@ -7,7 +7,7 @@ import { drawBreath } from "./sandBreath";
 
 const GLOB: ShotSpec = { look: { style: "orb", ramp: MOLTEN_RAMP, size: 5 }, speed: 0, hit: 13, gravity: 430 };
 const MELT: FloorPool = { half: 17, seconds: 3.6, every: 0.8, hit: 8, ramp: MOLTEN_RAMP };
-const SPEW = { spots: [-46, 0, 46], scatter: 8, flight: 0.78, beat: 0.09, mouth: [44, 52] } as const;
+const SPEW = { spots: [-46, 0, 46], scatter: 8, flight: 0.78, beat: 0.09, mouth: [62, 50] } as const;
 const DIVE_SECONDS = 0.78;
 const ERUPTION: FloorBlast = { half: 25, tall: 64, warn: DIVE_SECONDS, live: 0.16, hit: 20, ramp: SAND_RAMP };
 const BREATH_SECONDS = 0.8;
@@ -68,7 +68,7 @@ export const dunetyrant = paintedFoe({
       rest: 1.1,
       cool: [1.6, 2.4],
       cues: [{ at: 0, play: (e) => drawBreath(e, BREATH_SECONDS) }],
-      strikes: [{ from: BREATH_SECONDS, to: BREATH_SECONDS + 0.18, box: [0, -40, 66, 0], hit: 22 }],
+      strikes: [{ from: BREATH_SECONDS, to: BREATH_SECONDS + 0.18, box: [0, -40, 72, 0], hit: 22 }],
     },
   ],
   more: { material: "armour" },
