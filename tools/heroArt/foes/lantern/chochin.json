@@ -1,0 +1,81 @@
+{
+  "look": "a haunted round paper lantern that floats: pale ice blue ribbed paper torn into a huge jagged grin with a long curling pink tongue, one big round yellow eye and one squinting eye, black lacquer caps on top and bottom, a ragged purple tassel hanging below, and cold blue ghost fire burning inside the mouth.",
+  "height": 54,
+  "floats": true,
+  "sheets": {
+    "main": [
+      [
+        "fly1",
+        "floating, grinning, tongue curled up"
+      ],
+      [
+        "fly2",
+        "floating, tilted, tongue hanging down"
+      ],
+      [
+        "wind",
+        "swollen up round, mouth clamped shut, cheeks glowing bright blue"
+      ],
+      [
+        "strike",
+        "mouth gaping wide open toward the right, tongue whipping out, blue fire bright inside"
+      ],
+      [
+        "cackle",
+        "tilted back, laughing with both eyes squeezed shut"
+      ],
+      [
+        "flare",
+        "stretched tall, fire bursting out of the top cap"
+      ],
+      [
+        "recover",
+        "sagging and wrinkled, fire dim, tongue limp"
+      ],
+      [
+        "hurt",
+        "crushed flat like an accordion, eyes crossed"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "drift": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "cackle",
+        "recover"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

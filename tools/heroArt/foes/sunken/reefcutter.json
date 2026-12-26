@@ -1,0 +1,91 @@
+{
+  "look": "a lean shark-man corsair with a cocky toothy grin: slate blue skin with a white belly, a tall dorsal fin on his bare back, a torn crimson sash and loose cream trousers, a gold earring, and one long curved cutlass whose blade is jagged bright orange fire coral.",
+  "height": 60,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "crouched ready, cutlass held low in front, other hand open"
+      ],
+      [
+        "walk1",
+        "prowling forward, left leg ahead, cutlass low behind him"
+      ],
+      [
+        "walk2",
+        "prowling forward, right leg ahead, cutlass low behind him"
+      ],
+      [
+        "wind",
+        "cutlass drawn far back over the rear shoulder, front hand reaching out, weight on the back leg"
+      ],
+      [
+        "strike",
+        "a long lunging cut, front knee deep, arm and coral cutlass fully extended forward at chest height"
+      ],
+      [
+        "wind2",
+        "spun half around, cutlass swept low behind him near the floor, looking over his shoulder"
+      ],
+      [
+        "strike2",
+        "a rising cut, cutlass swung up high in front of him, chest open, on his toes"
+      ],
+      [
+        "hurt",
+        "knocked backward, arms flung out, teeth clenched"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 7,
+      "loop": true
+    },
+    "cut/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "cut": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "rise/wind": {
+      "frames": [
+        "wind2"
+      ]
+    },
+    "rise": {
+      "frames": [
+        "strike2"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "strike2",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

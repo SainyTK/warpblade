@@ -1,0 +1,91 @@
+{
+  "look": "a hymn-singing jellyfish: a round glossy bell body in rich violet and hot pink with a scalloped white lace collar like a choir robe, a small sweet face with closed eyes and an open round singing mouth, and a long skirt of curling pale pink tentacles tipped with glowing white stingers.",
+  "height": 56,
+  "floats": true,
+  "sheets": {
+    "main": [
+      [
+        "fly1",
+        "floating, bell wide and flat, tentacles spread"
+      ],
+      [
+        "fly2",
+        "floating, bell squeezed tall and narrow, tentacles pulled together below"
+      ],
+      [
+        "wind",
+        "swelling up huge, tentacles curled up tight under the bell, cheeks round, tips glowing bright"
+      ],
+      [
+        "drop",
+        "plunging straight down, all tentacles stretched long and stiff below like spears"
+      ],
+      [
+        "sting",
+        "bell squashed flat, tentacles splayed out wide to both sides"
+      ],
+      [
+        "sing",
+        "head tilted back, mouth wide open singing, two tentacles raised like conducting arms"
+      ],
+      [
+        "recover",
+        "limp and droopy, bell sagging, tentacles hanging loose"
+      ],
+      [
+        "hurt",
+        "tumbling sideways, eyes squeezed shut, tentacles tangled"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "drift": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "drop",
+        "sting"
+      ],
+      "fps": 6
+    },
+    "sing/wind": {
+      "frames": [
+        "sing"
+      ]
+    },
+    "sing": {
+      "frames": [
+        "sing"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "recover"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

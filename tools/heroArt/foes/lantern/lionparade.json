@@ -1,0 +1,99 @@
+{
+  "look": "a festival lion dance costume that has come alive: a huge square lion head of glossy cobalt blue lacquer with gold eyebrows, big rolling white eyes, golden clacking teeth and a wild shaggy white mane, followed by a long arched body of violet cloth with gold swirls and white fringe, and four sturdy bare grey legs with straw sandals showing under the cloth.",
+  "height": 92,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing, head low and level, body arched behind"
+      ],
+      [
+        "walk1",
+        "prancing forward, front legs lifted, head high"
+      ],
+      [
+        "walk2",
+        "prancing forward, back legs lifted, head low"
+      ],
+      [
+        "wind",
+        "head pulled far back over the body, jaws opened very wide"
+      ],
+      [
+        "bite",
+        "head thrust far forward, golden jaws snapped shut, mane flying"
+      ],
+      [
+        "rear",
+        "reared up tall on the back legs, head high, mane standing on end, pawing the air"
+      ],
+      [
+        "charge",
+        "galloping flat out, body stretched long, head down like a ram, mane streaming back"
+      ],
+      [
+        "hurt",
+        "sagging in the middle, head on the floor, eyes rolling, cloth crumpled"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "bite/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "bite": {
+      "frames": [
+        "bite"
+      ]
+    },
+    "charge/wind": {
+      "frames": [
+        "rear"
+      ]
+    },
+    "charge": {
+      "frames": [
+        "charge",
+        "walk2"
+      ],
+      "fps": 9,
+      "loop": true
+    },
+    "recover": {
+      "frames": [
+        "bite",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "charge/recover": {
+      "frames": [
+        "hurt"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "look": "the Ninetail Matron, a tall regal fox lady, hostess of the night fair, more than twice the height of a man: cream white fur on a sharp elegant fox face with narrow red painted eyes, long black hair pinned up with golden combs and a hanging crystal ornament, a trailing layered kimono of midnight purple with big pink peonies and a gold sash, bare white shoulders, a long thin golden smoking pipe in one hand, and nine huge fluffy white tails with violet tips fanned out behind her like a peacock.",
+  "height": 158,
+  "air": [
+    "leap"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing elegantly, pipe held near the lips, nine tails fanned behind"
+      ],
+      [
+        "walk",
+        "gliding forward, kimono trailing, tails flowing behind, pipe held low"
+      ],
+      [
+        "wind",
+        "both arms raised, sleeves falling back, all nine tails lifted high in a full circle, tips glowing"
+      ],
+      [
+        "strike",
+        "one arm swept down and pointing at the floor in front, tails snapped forward over her head"
+      ],
+      [
+        "clawwind",
+        "one hand drawn back beside the ear, long claws out, body coiled, eyes narrow"
+      ],
+      [
+        "claw",
+        "a long lunge, claws raked forward to full reach, sleeve and tails streaming behind"
+      ],
+      [
+        "leap",
+        "springing through the air, body arched, claws and tails spread wide"
+      ],
+      [
+        "hurt",
+        "sunk to her knees, one hand on the floor, hair loose, tails drooping"
+      ]
+    ],
+    "rage": [
+      [
+        "ragestand",
+        "furious, hair fallen loose and wild, fangs bared, tails bristling upright, claws out, pipe gone"
+      ],
+      [
+        "sweepwind",
+        "turned with her back half toward the right, all nine tails gathered low to one side, looking over her shoulder"
+      ],
+      [
+        "sweep",
+        "spinning, all nine tails swept low along the floor in front in a wide arc"
+      ],
+      [
+        "puffwind",
+        "drawing deeply on the golden pipe, eyes closed, chest full"
+      ],
+      [
+        "puff",
+        "blowing out over the pipe, lips pursed, one palm open before her mouth, tails swaying"
+      ],
+      [
+        "laugh",
+        "laughing behind a raised sleeve, eyes gleaming, tails waving"
+      ],
+      [
+        "dance",
+        "whirling on one foot, sleeves and tails flying out in a circle"
+      ],
+      [
+        "call",
+        "one hand raised high with a finger pointing up, the other sleeve spread wide, tails rising"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "idle@2": {
+      "frames": [
+        "ragestand"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk",
+        "idle"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "claw/wind": {
+      "frames": [
+        "clawwind"
+      ]
+    },
+    "claw": {
+      "frames": [
+        "claw"
+      ]
+    },
+    "sweep/wind": {
+      "frames": [
+        "sweepwind"
+      ]
+    },
+    "sweep": {
+      "frames": [
+        "sweep"
+      ]
+    },
+    "puff/wind": {
+      "frames": [
+        "puffwind"
+      ]
+    },
+    "puff": {
+      "frames": [
+        "puff"
+      ]
+    },
+    "pounce/wind": {
+      "frames": [
+        "clawwind"
+      ]
+    },
+    "pounce": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "swipe": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "summon": {
+      "frames": [
+        "laugh"
+      ]
+    },
+    "charge": {
+      "frames": [
+        "call"
+      ]
+    },
+    "shoot": {
+      "frames": [
+        "dance"
+      ]
+    },
+    "leap": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "laugh"
+      ]
+    },
+    "claw/recover": {
+      "frames": [
+        "claw",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "sweep/recover": {
+      "frames": [
+        "sweep",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "puff/recover": {
+      "frames": [
+        "puff",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "look": "a proud mermaid court singer floating upright: a long shining tail of white and gold scales with a wide sheer fin, a high collared white gown bodice with gold trim, very long wavy coral red hair, a small gold shell tiara, and a tall golden harp shaped like a seahorse held against her side.",
+  "height": 76,
+  "floats": true,
+  "sheets": {
+    "main": [
+      [
+        "fly1",
+        "floating upright, tail curled forward, plucking the harp softly, eyes closed"
+      ],
+      [
+        "fly2",
+        "floating upright, tail curled back, plucking the harp softly, hair drifting"
+      ],
+      [
+        "wind",
+        "leaning back, one arm drawn far back from the strings, fingers spread, eyes open and sharp"
+      ],
+      [
+        "strike",
+        "arm swept forward past the strings, harp thrust forward, hair blown back"
+      ],
+      [
+        "hymnwind",
+        "both arms spread wide, harp floating beside her, chin raised, taking a deep breath"
+      ],
+      [
+        "hymn",
+        "singing with full voice, head back, mouth wide open, hands lifted to the sky, hair rising like flames"
+      ],
+      [
+        "recover",
+        "slumped over the harp, out of breath, tail hanging"
+      ],
+      [
+        "hurt",
+        "knocked back, hair over her face, harp slipping from her hands"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "drift": {
+      "frames": [
+        "fly1",
+        "fly2"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "hymn/wind": {
+      "frames": [
+        "hymnwind"
+      ]
+    },
+    "hymn": {
+      "frames": [
+        "hymn"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "recover"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

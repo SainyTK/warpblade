@@ -17,6 +17,8 @@ export const actingOf = (e: Enemy): Acting | undefined => acts.get(e);
 
 export const lastAttack = (e: Enemy): string | undefined => lastIds.get(e);
 
+export const dropAttack = (e: Enemy): boolean => acts.delete(e);
+
 export function takeAttack(e: Enemy, attack: FoeAttack): Acting {
   const acting: Acting = {
     attack,

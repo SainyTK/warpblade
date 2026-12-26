@@ -11,7 +11,7 @@ import { hurtHero } from "../../hurtHero";
 import { game, hero, rng } from "../../state";
 import { boxHit, dust, heroBox } from "../../world";
 import { turnToHero } from "../facing";
-import { type Acting, actingOf, takeAttack } from "./acting";
+import { type Acting, actingOf, dropAttack, takeAttack } from "./acting";
 import { chooseAttack } from "./choose";
 import { onFeet, roam } from "./gait";
 
@@ -179,6 +179,9 @@ export function stepPaintedFoe(foe: PaintedFoe, e: Enemy, dt: number): void {
     }
   } else {
     settle(foe, e, dt);
+  }
+  if (e.state === restOf(foe)) {
+    dropAttack(e);
   }
   place(foe, e, dt);
   foe.always?.(e, dt);

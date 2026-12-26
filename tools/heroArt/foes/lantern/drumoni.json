@@ -1,0 +1,183 @@
+{
+  "look": "the Drum Oni, a gigantic muscular ogre drummer: deep indigo blue skin, a wild white mane tied up in a topknot, two short golden horns, a broad grinning tusked face with white war paint, a thick white rope belt over tiger striped black and white trousers, an enormous round festival drum of black lacquer with gold studs strapped to his back, and a drumstick as big as a club in each fist.",
+  "height": 122,
+  "air": [
+    "leap"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing wide, clubs resting on the shoulders, grinning"
+      ],
+      [
+        "walk1",
+        "swaggering forward, left foot ahead, clubs swinging"
+      ],
+      [
+        "walk2",
+        "swaggering forward, right foot ahead, clubs swinging"
+      ],
+      [
+        "wind",
+        "both clubs raised high overhead, back arched, one foot lifted"
+      ],
+      [
+        "slam",
+        "both clubs pounded into the floor in front, knees bent, mane flying"
+      ],
+      [
+        "sidewind",
+        "one club drawn far back behind him at shoulder height, other arm across the chest"
+      ],
+      [
+        "swing",
+        "one club swung forward in a wide flat arc to full reach, body turning"
+      ],
+      [
+        "hurt",
+        "down on one knee, one hand on the floor, panting, clubs dropped"
+      ]
+    ],
+    "more": [
+      [
+        "tap",
+        "right club striking the floor at his side, left club raised high, head tilted, playing a beat"
+      ],
+      [
+        "tap2",
+        "left club striking the floor at his side, right club raised high, stomping one foot"
+      ],
+      [
+        "ready",
+        "clubs crossed in front of the chest, eyes glowing, crouched"
+      ],
+      [
+        "leap",
+        "leaping high, both knees up, clubs held overhead together"
+      ],
+      [
+        "roar",
+        "arms flung wide, clubs out, mouth open in a huge roar, mane standing up"
+      ],
+      [
+        "drumwind",
+        "turned half around, big drum on the back facing right, club drawn back to strike it"
+      ],
+      [
+        "drumhit",
+        "turned half around, club striking the big drum on his back, drum skin bulging"
+      ],
+      [
+        "taunt",
+        "beckoning forward with one club, laughing"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "swing/wind": {
+      "frames": [
+        "sidewind"
+      ]
+    },
+    "swing": {
+      "frames": [
+        "swing"
+      ]
+    },
+    "leap/wind": {
+      "frames": [
+        "ready"
+      ]
+    },
+    "leap": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "drum/wind": {
+      "frames": [
+        "drumwind"
+      ]
+    },
+    "drum": {
+      "frames": [
+        "drumhit"
+      ]
+    },
+    "summon": {
+      "frames": [
+        "roar"
+      ]
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "swipe": {
+      "frames": [
+        "slam"
+      ]
+    },
+    "charge": {
+      "frames": [
+        "tap2"
+      ]
+    },
+    "shoot": {
+      "frames": [
+        "tap"
+      ]
+    },
+    "volley": {
+      "frames": [
+        "drumwind"
+      ]
+    },
+    "beam": {
+      "frames": [
+        "drumhit"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "taunt"
+      ]
+    },
+    "swing/recover": {
+      "frames": [
+        "swing",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "leap/recover": {
+      "frames": [
+        "slam"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

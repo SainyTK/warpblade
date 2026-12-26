@@ -26,9 +26,15 @@ export const lantern: StageDef = {
     base: "drumoni",
     light: hex("#ff9a4a"),
     power: 1,
+    hp: 0.66,
     adds: ["kasaimp", "chochin"],
   },
-  twist: { name: "Festival Night", text: "More foes, and they drop far more gold.", crowd: 1.2, coins: 1.5 },
+  twist: {
+    name: "Festival Night",
+    text: "More foes, and they drop far more gold. Strike a firework rack to fire it at them.",
+    crowd: 1.2,
+    coins: 1.5,
+  },
   areas: [lanternField],
   hazard: lanternDevice,
 };

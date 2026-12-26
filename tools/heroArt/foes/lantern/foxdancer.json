@@ -1,0 +1,105 @@
+{
+  "look": "an elegant fox festival dancer: slim, snow white fur, black tipped ears and one big fluffy white tail, a black half mask with gold lines over the eyes, a short jade teal kimono with a wide pink sash tied in a huge bow, white leg wraps, and a wide open pink and gold folding fan in each hand.",
+  "height": 66,
+  "key": "magenta",
+  "air": [
+    "spin"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "poised on one foot, one fan before the face, the other fan held low"
+      ],
+      [
+        "walk1",
+        "gliding step forward, left leg crossing, fans held out to the sides"
+      ],
+      [
+        "walk2",
+        "gliding step forward, right leg crossing, fans held out to the sides"
+      ],
+      [
+        "wind",
+        "body coiled backward, both fans gathered at the rear hip, looking forward"
+      ],
+      [
+        "cut",
+        "a sweeping lunge, front fan slashed out flat to its full reach, tail stretched behind"
+      ],
+      [
+        "cut2",
+        "turned through, second fan slashed upward in front, rear leg lifted"
+      ],
+      [
+        "spin",
+        "a whirling leap, arms out, both fans spread wide, tail wrapped around, one leg kicking forward"
+      ],
+      [
+        "hurt",
+        "stumbling back, mask cracked, fans dropped, ears flat"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "one/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "one": {
+      "frames": [
+        "cut"
+      ]
+    },
+    "two/wind": {
+      "frames": [
+        "cut"
+      ]
+    },
+    "two": {
+      "frames": [
+        "cut2"
+      ]
+    },
+    "spin/wind": {
+      "frames": [
+        "idle"
+      ]
+    },
+    "spin": {
+      "frames": [
+        "spin"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "cut2",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

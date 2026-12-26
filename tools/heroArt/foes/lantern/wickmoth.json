@@ -1,0 +1,85 @@
+{
+  "look": "a plump fluffy moth whose body is a melting cream white candle: broad velvety wings in turquoise and midnight blue with big round eye spots, a furry white collar, small black bead eyes, feathery antennae, and a bright burning candle wick with a small flame at the tip of its tail.",
+  "height": 38,
+  "floats": true,
+  "sheets": {
+    "main": [
+      [
+        "fly1",
+        "hovering, wings raised high"
+      ],
+      [
+        "fly2",
+        "hovering, wings swept down"
+      ],
+      [
+        "wind",
+        "pulled back in the air, wings folded up tight behind, tail flame flaring big"
+      ],
+      [
+        "strike",
+        "darting forward head first, wings swept straight back, tail flame trailing"
+      ],
+      [
+        "glide",
+        "darting forward, wings half open"
+      ],
+      [
+        "recover",
+        "sagging, wings drooping, tail flame tiny"
+      ],
+      [
+        "hurt",
+        "tumbling backward, wings crumpled, eyes shut"
+      ],
+      [
+        "turn",
+        "hovering, wings spread flat and wide"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "fly1",
+        "turn",
+        "fly2",
+        "turn"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "drift": {
+      "frames": [
+        "fly1",
+        "turn",
+        "fly2",
+        "turn"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "strike",
+        "glide"
+      ],
+      "fps": 8
+    },
+    "recover": {
+      "frames": [
+        "recover"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

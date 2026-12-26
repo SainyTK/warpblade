@@ -1,0 +1,164 @@
+{
+  "look": "the Tide Warden, a colossal ancient sea turtle standing upright like a palace gatekeeper: wrinkled pale grey-blue skin, a long white beard of sea foam, a massive domed shell on the back crowned with a small white marble gate holding one huge glowing pearl, heavy royal purple and gold ceremonial armour plates on the chest and shoulders, and a giant golden key as long as a halberd held in both flippers.",
+  "height": 124,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing guard, the giant key planted upright beside him, chin raised"
+      ],
+      [
+        "walk1",
+        "stepping forward heavily, left foot ahead, key carried across the body"
+      ],
+      [
+        "walk2",
+        "stepping forward heavily, right foot ahead, key carried across the body"
+      ],
+      [
+        "wind",
+        "key drawn far back over the shoulder with both flippers, body twisted"
+      ],
+      [
+        "swing",
+        "a wide low swing, the golden key swept forward to its full reach at waist height"
+      ],
+      [
+        "turnwind",
+        "key lifted straight up overhead, teeth pointing down, pearl on the shell blazing"
+      ],
+      [
+        "turn",
+        "key plunged into the floor in front of him and turned like in a lock, body leaning over it"
+      ],
+      [
+        "hurt",
+        "stumbling backward, shell tilting, one flipper waving for balance"
+      ]
+    ],
+    "more": [
+      [
+        "shellwind",
+        "pulling head and arms halfway into the shell, crouching low, glaring out"
+      ],
+      [
+        "shell",
+        "fully tucked into the shell, sliding on the belly, only the domed shell and pearl gate visible"
+      ],
+      [
+        "roar",
+        "arms spread wide, key in one flipper, beard flying, mouth open in a bellow"
+      ],
+      [
+        "push",
+        "one open flipper thrust forward, palm out, key held back in the other"
+      ],
+      [
+        "pushwind",
+        "one open flipper pulled back beside the hip, leaning back, gathering strength"
+      ],
+      [
+        "kneel",
+        "down on one knee, leaning on the key, exhausted, pearl dim"
+      ],
+      [
+        "point",
+        "holding the key out level in one flipper, pointing it forward like a judge"
+      ],
+      [
+        "stomp",
+        "one foot raised high, key held across the body, about to stomp"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "swing/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "swing": {
+      "frames": [
+        "swing"
+      ]
+    },
+    "shell/wind": {
+      "frames": [
+        "shellwind"
+      ]
+    },
+    "shell": {
+      "frames": [
+        "shell"
+      ]
+    },
+    "push/wind": {
+      "frames": [
+        "pushwind"
+      ]
+    },
+    "push": {
+      "frames": [
+        "push"
+      ]
+    },
+    "wind": {
+      "frames": [
+        "turnwind"
+      ]
+    },
+    "swipe": {
+      "frames": [
+        "turn"
+      ]
+    },
+    "summon": {
+      "frames": [
+        "roar"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "hurt",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "swing/recover": {
+      "frames": [
+        "swing",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "push/recover": {
+      "frames": [
+        "push",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "kneel"
+      ]
+    }
+  }
+}

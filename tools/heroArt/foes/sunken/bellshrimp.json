@@ -1,0 +1,82 @@
+{
+  "look": "a small plucky shrimp standing upright on its curled tail like a toy soldier: a glossy coral pink and orange banded shell body, a round polished bronze hand bell worn on its head like a helmet with two long whiskers poking out under the rim, big round black eyes, two tiny claws.",
+  "height": 34,
+  "air": [
+    "hop"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing upright on its curled tail, claws folded, bell straight"
+      ],
+      [
+        "crouch",
+        "squashed low like a spring, whiskers flat, about to hop"
+      ],
+      [
+        "hop",
+        "hopping forward in the air, body stretched, tail flicking under it, off the floor"
+      ],
+      [
+        "wind",
+        "leaning far back, bell head tilted behind it, claws pulled in, about to head-butt"
+      ],
+      [
+        "strike",
+        "head-butting forward, the bronze bell thrust out in front, body stretched straight behind it"
+      ],
+      [
+        "dizzy",
+        "bell slipped down over its eyes, wobbling, claws dangling"
+      ],
+      [
+        "hurt",
+        "knocked over backward, tail up, bell flying off its head"
+      ],
+      [
+        "cheer",
+        "ringing its own bell with one claw, standing tall"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle",
+        "cheer"
+      ],
+      "fps": 2,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "crouch",
+        "hop",
+        "idle"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "strike": {
+      "frames": [
+        "strike"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "dizzy"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

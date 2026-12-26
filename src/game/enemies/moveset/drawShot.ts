@@ -1,4 +1,4 @@
-import { circle, disc, fleck, glow, hairline, place, polygon } from "../../../engine/frame";
+import { disc, ellipseRing, fleck, glow, hairline, place, polygon } from "../../../engine/frame";
 import type { ShotLook, ShotStyle } from "../../../types/foeMoves";
 import { WHITE } from "../../../utils/color";
 import { TAU } from "../../../utils/math";
@@ -96,17 +96,17 @@ function stone(s: Drawn): void {
 
 function bubble(s: Drawn): void {
   const wobble = 1 + Math.sin(s.t * 9) * 0.06;
-  circle(0, 0, s.size * wobble + 0.5, INK, 0.7);
+  ellipseRing(0, 0, s.size * wobble + 0.5, s.size * wobble + 0.5, INK, 0.7);
   disc(0, 0, s.size * wobble, tone(s, 3), 0.35);
-  circle(0, 0, s.size * wobble, tone(s, 1));
+  ellipseRing(0, 0, s.size * wobble, s.size * wobble, tone(s, 1));
   hairline(-s.size * 0.5, -s.size * 0.5, -s.size * 0.1, -s.size * 0.7, WHITE);
 }
 
 function ring(s: Drawn): void {
   const beat = 1 + Math.sin(s.t * 14) * 0.08;
-  circle(0, 0, s.size * beat + 0.8, INK, 0.8);
-  circle(0, 0, s.size * beat, tone(s, 1));
-  circle(0, 0, s.size * beat * 0.6, tone(s, 2), 0.8);
+  ellipseRing(0, 0, s.size * beat + 0.8, s.size * beat + 0.8, INK, 0.8);
+  ellipseRing(0, 0, s.size * beat, s.size * beat, tone(s, 1));
+  ellipseRing(0, 0, s.size * beat * 0.6, s.size * beat * 0.6, tone(s, 2), 0.8);
 }
 
 function card(s: Drawn): void {

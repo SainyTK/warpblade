@@ -1,28 +1,220 @@
 {
   "look": "The Drowned Queen, a towering regal undead queen of a sunken palace, three times the height of a man: a long flowing gown of torn white and teal silk that ends in drifting tatters like jellyfish skirts, a tall cracked crown of pink coral and gold, pale blue skin, glowing white eyes under a veil of pearls, long dark hair floating as if underwater, one arm grown over with coral and barnacles, holding a tall golden trident staff topped with a pearl.",
   "height": 168,
-  "air": ["leap"],
+  "air": [
+    "leap",
+    "dive"
+  ],
   "sheets": {
     "main": [
-      ["idle", "standing proud, trident staff upright beside her, gown drifting"],
-      ["walk", "gliding forward, gown trailing behind, staff tilted back"],
-      ["wind", "trident drawn far back behind her with both hands, body twisted, about to thrust"],
-      ["thrust", "a long thrust forward with the trident fully extended, gown streaming back"],
-      ["call", "both arms raised high, staff overhead, pearl glowing, hair rising"],
-      ["slam", "staff driven down into the floor with both hands, body bent over it"],
-      ["leap", "leaping high with the trident raised overhead, gown spread wide, feet off the floor"],
-      ["hurt", "reeling backward, crown tilting, one arm across her face"]
+      [
+        "idle",
+        "standing proud, trident staff upright beside her, gown drifting"
+      ],
+      [
+        "walk",
+        "gliding forward, gown trailing behind, staff tilted back"
+      ],
+      [
+        "wind",
+        "trident drawn far back behind her with both hands, body twisted, about to thrust"
+      ],
+      [
+        "thrust",
+        "a long thrust forward with the trident fully extended, gown streaming back"
+      ],
+      [
+        "call",
+        "both arms raised high, staff overhead, pearl glowing, hair rising"
+      ],
+      [
+        "slam",
+        "staff driven down into the floor with both hands, body bent over it"
+      ],
+      [
+        "leap",
+        "leaping high with the trident raised overhead, gown spread wide, feet off the floor"
+      ],
+      [
+        "hurt",
+        "reeling backward, crown tilting, one arm across her face"
+      ]
+    ],
+    "rage": [
+      [
+        "ragestand",
+        "standing tall in fury, veil torn away, long hair rising in a halo around the crown, trident held low across the body in both hands"
+      ],
+      [
+        "sweepwind",
+        "bent low, trident drawn far back behind her close to the floor, one arm stretched forward"
+      ],
+      [
+        "sweep",
+        "a wide low sweep, trident swung forward along the floor to its full reach, gown whirling"
+      ],
+      [
+        "sing",
+        "head thrown back, mouth wide open in a wail, one hand on her chest, trident held away behind her"
+      ],
+      [
+        "cast",
+        "one bare hand thrust forward, palm open, trident held upright behind her, hair blown back"
+      ],
+      [
+        "dive",
+        "plunging down head first through the air, trident pointing straight down below her, gown streaming up"
+      ],
+      [
+        "kneel",
+        "on one knee, leaning on the trident with both hands, head bowed, exhausted"
+      ],
+      [
+        "glide",
+        "rushing forward low and flat, trident levelled like a lance, gown and hair streaming straight back"
+      ]
     ]
   },
   "clips": {
-    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
-    "walk": { "frames": ["walk", "idle"], "fps": 3, "loop": true },
-    "wind": { "frames": ["wind"] },
-    "lunge": { "frames": ["thrust"] },
-    "summon": { "frames": ["call"] },
-    "swipe": { "frames": ["slam"] },
-    "leap": { "frames": ["leap"] },
-    "recover": { "frames": ["slam", "idle"], "fps": 3 },
-    "hurt": { "frames": ["hurt"] }
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk",
+        "idle"
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "lunge": {
+      "frames": [
+        "thrust"
+      ]
+    },
+    "summon": {
+      "frames": [
+        "call"
+      ]
+    },
+    "swipe": {
+      "frames": [
+        "slam"
+      ]
+    },
+    "leap": {
+      "frames": [
+        "leap"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "kneel"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "kneel"
+      ]
+    },
+    "idle@2": {
+      "frames": [
+        "ragestand"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "thrust/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "thrust": {
+      "frames": [
+        "thrust"
+      ]
+    },
+    "sweep/wind": {
+      "frames": [
+        "sweepwind"
+      ]
+    },
+    "sweep": {
+      "frames": [
+        "sweep"
+      ]
+    },
+    "pearls/wind": {
+      "frames": [
+        "sing"
+      ]
+    },
+    "pearls": {
+      "frames": [
+        "cast"
+      ]
+    },
+    "dive/wind": {
+      "frames": [
+        "sweepwind"
+      ]
+    },
+    "dive": {
+      "frames": [
+        "leap",
+        "dive"
+      ],
+      "fps": 4
+    },
+    "glide/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "glide": {
+      "frames": [
+        "glide"
+      ]
+    },
+    "charge": {
+      "frames": [
+        "sing"
+      ]
+    },
+    "shoot": {
+      "frames": [
+        "cast"
+      ]
+    },
+    "thrust/recover": {
+      "frames": [
+        "thrust",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "sweep/recover": {
+      "frames": [
+        "sweep",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "pearls/recover": {
+      "frames": [
+        "cast",
+        "idle"
+      ],
+      "fps": 3
+    }
   }
 }

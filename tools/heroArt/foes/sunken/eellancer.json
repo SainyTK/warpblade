@@ -1,0 +1,96 @@
+{
+  "look": "a tiny proud knight riding a big electric eel like a horse: the eel has a thick S-shaped glossy black body with bright yellow lightning stripes, a wide snarling jaw and glowing yellow eyes; the rider is a small seahorse-helmeted knight in white and cobalt blue plate with a red plume and a very long striped jousting lance.",
+  "height": 84,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "eel coiled upright on the floor, rider sitting tall, lance held upright"
+      ],
+      [
+        "walk1",
+        "eel slithering forward, body in a wide curve, lance tilted up"
+      ],
+      [
+        "walk2",
+        "eel slithering forward, body bunched up, lance tilted up"
+      ],
+      [
+        "wind",
+        "eel reared back, rider leaning back with the lance pulled far behind and levelled forward"
+      ],
+      [
+        "thrust",
+        "eel stretched forward, rider leaning out, lance thrust forward to its full length"
+      ],
+      [
+        "couch",
+        "eel pressed low and tight like a spring, lance couched under the arm, yellow stripes blazing"
+      ],
+      [
+        "charge",
+        "eel racing flat along the floor, body stretched out long, lance straight ahead, plume streaming back"
+      ],
+      [
+        "hurt",
+        "eel recoiling, rider hanging on to its neck, lance pointing up askew"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "walk2"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "thrust/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "thrust": {
+      "frames": [
+        "thrust"
+      ]
+    },
+    "charge/wind": {
+      "frames": [
+        "couch"
+      ]
+    },
+    "charge": {
+      "frames": [
+        "charge"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "thrust",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "charge/recover": {
+      "frames": [
+        "couch",
+        "idle"
+      ],
+      "fps": 2
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}
