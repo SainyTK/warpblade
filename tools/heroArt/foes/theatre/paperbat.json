@@ -1,0 +1,25 @@
+{
+  "look": "a bat folded from old sheet music like origami: sharp folded wings of cream white paper printed with black music notes and lines, a small pointed paper head with two violet glowing eyes, crisp creases, a torn paper tail.",
+  "height": 32,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying, both folded wings raised high in a sharp V"],
+      ["fly2", "flying, both folded wings swept down"],
+      ["wind", "hovering, wings wrapped around its body like a closed paper cone, eyes glaring"],
+      ["dive", "gliding forward fast like a paper dart, wings flat and swept back, sharp nose ahead"],
+      ["snap", "gliding forward fast like a paper dart, wings tilted, sharp nose ahead"],
+      ["recover", "crumpled and drooping, wings creased"],
+      ["hurt", "crumpled into a half ball, torn corners, eyes shut"],
+      ["turn", "flying, wings level, looking up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "turn", "fly2", "turn"], "fps": 8, "loop": true },
+    "drift": { "frames": ["fly1", "turn", "fly2", "turn"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "dart": { "frames": ["dive", "snap"], "fps": 8, "loop": true },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

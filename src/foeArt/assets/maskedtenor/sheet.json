@@ -1,0 +1,40 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [316, 0, 109, 118, 56, 117],
+    [224, 133, 108, 115, 44, 114],
+    [333, 133, 107, 115, 42, 114],
+    [108, 133, 115, 115, 49, 114],
+    [0, 363, 132, 103, 62, 102],
+    [107, 0, 103, 127, 49, 126],
+    [377, 250, 117, 105, 45, 104],
+    [125, 250, 120, 112, 59, 111],
+    [0, 133, 107, 116, 54, 115],
+    [0, 0, 106, 132, 50, 131],
+    [358, 363, 100, 92, 51, 91],
+    [0, 250, 124, 112, 62, 111],
+    [254, 363, 103, 92, 40, 91],
+    [133, 363, 120, 97, 58, 95],
+    [211, 0, 104, 119, 46, 118],
+    [246, 250, 130, 106, 51, 105]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 3, "loop": true },
+    "walk": { "frames": [1, 0, 2, 0], "fps": 4, "loop": true },
+    "wind": { "frames": [5], "fps": 6, "loop": false },
+    "cape/wind": { "frames": [3], "fps": 6, "loop": false },
+    "cape": { "frames": [4], "fps": 6, "loop": false },
+    "cane/wind": { "frames": [5], "fps": 6, "loop": false },
+    "cane": { "frames": [6], "fps": 6, "loop": false },
+    "rose/wind": { "frames": [14], "fps": 6, "loop": false },
+    "rose": { "frames": [15], "fps": 6, "loop": false },
+    "charge": { "frames": [8], "fps": 6, "loop": false },
+    "volley": { "frames": [9], "fps": 6, "loop": false },
+    "lunge": { "frames": [10], "fps": 6, "loop": false },
+    "beam": { "frames": [11], "fps": 6, "loop": false },
+    "summon": { "frames": [11], "fps": 6, "loop": false },
+    "leap": { "frames": [13], "fps": 6, "loop": false },
+    "recover": { "frames": [12], "fps": 6, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

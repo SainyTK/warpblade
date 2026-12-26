@@ -1,0 +1,28 @@
+{
+  "look": "a ghost that wears a stage curtain: a floating figure of heavy royal violet velvet drapery with deep folds, gold tasselled fringe along the hem, a gold rope tied at the neck, a white porcelain theatre mask with a sad face under the hood, two long thin glowing pale cyan ghost hands, no legs.",
+  "height": 62,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating, drapery hanging, hands folded, hem swaying forward"],
+      ["fly2", "floating, drapery hanging, hands folded, hem swaying back"],
+      ["sweep_wind", "leaning back, one long cyan hand raised high behind it, drapery pulled open"],
+      ["sweep", "leaning forward, one long cyan hand clawing far ahead, drapery streaming back"],
+      ["drop_wind", "drawn up tight and narrow like a curtain pulled up on a rope, mask looking straight down, hands gripping the rope"],
+      ["drop", "falling straight down, velvet drapery spread out wide below like a huge bell, gold fringe flared, mask above it looking down"],
+      ["recover", "sagging low, drapery crumpled, mask tilted"],
+      ["hurt", "blown backward, drapery torn, mask half off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "wind": { "frames": ["sweep_wind"] },
+    "sweep/wind": { "frames": ["sweep_wind"] },
+    "sweep": { "frames": ["sweep"] },
+    "drop/wind": { "frames": ["drop_wind"] },
+    "drop": { "frames": ["drop"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "look": "a tall tin toy grenadier with a stiff square build: shiny silver tin skin with visible seams, a royal blue tunic with white lapels, a huge black bearskin hat with an orange feather, a square painted jaw, a round white and blue striped drum strapped to its front arm as a shield, a curved bright sabre in the other hand, round black bombs hanging from its belt.",
+  "height": 74,
+  "sheets": {
+    "main": [
+      ["idle", "standing to attention behind the drum shield held in front, sabre low"],
+      ["walk1", "marching, left leg kicked forward, drum shield in front"],
+      ["walk2", "marching, right leg kicked forward, drum shield in front"],
+      ["sabre_wind", "sabre raised high behind the hat, drum lowered to the side, body leaning back"],
+      ["sabre", "sabre slashed down and far ahead, front knee bent, body leaning in"],
+      ["bomb_wind", "sabre hanging, front arm drawn back behind the head holding a round black bomb with a sparking fuse"],
+      ["bomb", "front arm flung forward and up with an open empty hand after the throw, body leaning forward"],
+      ["hurt", "tipped stiffly backward, hat over its eyes, drum thrown aside"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["sabre_wind"] },
+    "sabre/wind": { "frames": ["sabre_wind"] },
+    "sabre": { "frames": ["sabre"] },
+    "bomb/wind": { "frames": ["bomb_wind"] },
+    "bomb": { "frames": ["bomb"] },
+    "sabre/recover": { "frames": ["sabre", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

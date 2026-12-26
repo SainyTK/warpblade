@@ -1,0 +1,25 @@
+{
+  "look": "a small wooden marionette come to life: pale birch wood limbs with round ball joints, an egg shaped wooden head with two black button eyes and a square hinged jaw, a tiny sky blue waistcoat with gold buttons, a few short cut white strings trailing from its wrists and head.",
+  "height": 36,
+  "air": ["hop"],
+  "sheets": {
+    "main": [
+      ["idle", "standing loosely, knees turned in, arms dangling, head tilted"],
+      ["hop", "jerked up into the air as if pulled by strings, arms and legs dangling, feet off the floor"],
+      ["walk", "a stiff high knee step, one arm swung up"],
+      ["wind", "both wooden arms swung up behind its head, body bent backward, jaw open"],
+      ["swat", "both wooden arms slapped down far in front, body thrown forward, jaw shut"],
+      ["recover", "collapsed in a heap, sitting on the floor, limbs tangled, head hanging"],
+      ["hurt", "flung backward, limbs flying in every direction, jaw open"],
+      ["jig", "dancing on one foot, the other foot kicked out, arms out to the sides"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle", "jig"], "fps": 4, "loop": true },
+    "walk": { "frames": ["hop", "idle", "walk", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "swat": { "frames": ["swat"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

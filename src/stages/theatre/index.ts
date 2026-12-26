@@ -1,7 +1,7 @@
 import type { StageDef } from "../../types/campaign";
-import { hex } from "../../utils/color";
 import { rung } from "../geometry";
 import { theatreDevice } from "./device";
+import { LIGHTS } from "./inks";
 import { theatreField } from "./layout";
 
 export const theatre: StageDef = {
@@ -24,8 +24,9 @@ export const theatre: StageDef = {
     name: "Masked Tenor",
     epithet: "He Holds the Last Note",
     base: "maskedtenor",
-    light: hex("#e8708a"),
+    light: LIGHTS.tenor,
     power: 1,
+    hp: 0.65,
     adds: ["harlequin", "paperbat"],
   },
   twist: { name: "Full House", text: "Three times the elites, and more gold.", eliteEvery: 6, coins: 1.3 },

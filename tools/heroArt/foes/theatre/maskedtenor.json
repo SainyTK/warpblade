@@ -1,0 +1,46 @@
+{
+  "look": "The Masked Tenor, a giant ghostly opera singer twice the height of a man: a barrel chested man in a black tailcoat with a white ruffled shirt front and a white bow tie, a floor length black cape lined with bright teal silk, a smooth white full face mask with hollow dark eyes and an open round singing mouth glowing teal, long swept back silver hair, white gloves, a red rose on his lapel, a silver cane.",
+  "height": 116,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing grandly, one gloved hand on his chest, cape hanging, cane low at his side"],
+      ["walk1", "a proud stride, front leg forward, cape sweeping behind"],
+      ["walk2", "a proud stride, back leg forward, cape sweeping behind"],
+      ["cape_wind", "body turned away, one arm holding the edge of the cape far back behind him, teal lining showing"],
+      ["cape", "the cape lashed out flat and far ahead of him like a wide black and teal blade, arm stretched"],
+      ["cane_wind", "silver cane raised high behind his head in both hands, leaning back"],
+      ["cane", "silver cane brought down hard on the floor far in front, body bent forward"],
+      ["hurt", "reeling backward, mask cracked, one hand on his throat, cape flying"]
+    ],
+    "more": [
+      ["breath", "drawing a huge breath, chest swollen, shoulders raised, both hands on his chest, mouth closed"],
+      ["high", "singing a high note, head thrown back, one arm raised to the sky, mouth wide open and glowing"],
+      ["low", "singing a deep low note, bent forward with knees bent, both arms pushed down toward the floor, mouth wide open and glowing"],
+      ["held", "singing a mighty held note, feet planted wide, both arms spread wide open, cape billowing on both sides, mouth and chest blazing teal"],
+      ["bow", "a deep theatrical bow, one arm across his waist, the other swept back holding the cape"],
+      ["leap", "high in the air, cape spread out like two wide wings, knees tucked, feet off the floor"],
+      ["rose_wind", "one arm drawn back over his shoulder holding several red roses, leaning back"],
+      ["rose", "one arm flung ahead with an open empty hand, leaning forward, cape swinging"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["cane_wind"] },
+    "cape/wind": { "frames": ["cape_wind"] },
+    "cape": { "frames": ["cape"] },
+    "cane/wind": { "frames": ["cane_wind"] },
+    "cane": { "frames": ["cane"] },
+    "rose/wind": { "frames": ["rose_wind"] },
+    "rose": { "frames": ["rose"] },
+    "charge": { "frames": ["breath"] },
+    "volley": { "frames": ["high"] },
+    "lunge": { "frames": ["low"] },
+    "beam": { "frames": ["held"] },
+    "summon": { "frames": ["held"] },
+    "leap": { "frames": ["leap"] },
+    "recover": { "frames": ["bow"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
