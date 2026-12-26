@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { bothSides, heroSpot, march, spot } from "./aims";
+import { bothSides, heroSpot, march, spot } from "../aims";
 
 const CHOIR = { count: 5, width: 28 } as const;
 

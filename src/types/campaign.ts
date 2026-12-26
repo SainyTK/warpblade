@@ -13,7 +13,20 @@ export type StageId =
   | "skyway"
   | "blight"
   | "archive"
-  | "citadel";
+  | "citadel"
+  | FarStageId;
+
+export type FarStageId =
+  | "sunken"
+  | "lantern"
+  | "dunes"
+  | "orchard"
+  | "meridian"
+  | "theatre"
+  | "crater"
+  | "mirrormere"
+  | "hive"
+  | "firstrift";
 
 export type ArtId =
   | "mirespit"
@@ -41,7 +54,7 @@ export interface LadderFoe {
   level: number;
 }
 
-export type StageTier = 1 | 2 | 3 | 4 | 5;
+export type StageTier = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface StageTwist {
   name: string;
@@ -53,6 +66,11 @@ export interface StageTwist {
   foePace?: number;
   eliteEvery?: number;
   coins?: number;
+  heroGravity?: number;
+  throws?: number;
+  rises?: number;
+  elitePairs?: boolean;
+  quickens?: number;
 }
 
 export type MiniMove = "pillars" | "spikes" | "call" | "thorns";
@@ -98,6 +116,7 @@ export interface StageDef {
   mini: MiniBossDef;
   twist: StageTwist;
   weakTo?: ArtId;
+  calls?: readonly EnemyType[];
   areas: readonly [Approach, ...Approach[]];
   hazard?: StageHazard;
 }

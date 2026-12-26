@@ -49,7 +49,9 @@ function navigation(stage: StageResult): HTMLElement {
     );
     return list;
   }
-  const again = (): void => startStage({ stage: stage.stage, hyper: stage.hyper });
+  const again = (): void => {
+    void startStage({ stage: stage.stage, hyper: stage.hyper });
+  };
   const choose = menuItem("Choose stage", () => showScreen("stage"));
   choose.dataset.opens = "stage";
   list.append(

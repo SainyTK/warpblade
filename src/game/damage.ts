@@ -9,7 +9,7 @@ import type { SourceId } from "../types/build";
 import type { Enemy } from "../types/enemy";
 import type { DamageTag } from "../types/game";
 import type { HitWeight } from "../types/hit";
-import { isAdventure, recordStageDamage } from "./adventure";
+import { isAdventure, recordStageDamage, stageThrows } from "./adventure";
 import { bossDeflects, openTaken, pacedTaken } from "./bossFight";
 import { recordDamage } from "./damageLedger";
 import { createImpact } from "./effects/impact";
@@ -113,7 +113,7 @@ const weightOf = (o: HitOptions): HitWeight => (o.crit ? "crit" : o.heavy ? "hea
 
 function knock(e: Enemy, o: HitOptions): void {
   const def = ENEMIES[e.type];
-  e.vx += (o.kx ?? 0) * (1 - def.weight);
+  e.vx += (o.kx ?? 0) * (1 - def.weight) * stageThrows();
   if (o.spike && e.air) {
     e.vy = ENEMY_AIR.spike;
   } else if (o.launch && def.launchable) {
@@ -157,7 +157,7 @@ export function dealDamage(e: Enemy, base: number, o: HitOptions = {}): HitResul
     noteHit(source, value);
     flashFoe(e);
     e.struck = weightOf(o);
-    sfx.strike(FOE_MATERIAL[e.type] ?? "flesh", !!o.heavy, !!o.crit);
+    sfx.strike(kindOf(e.type).material ?? FOE_MATERIAL[e.type] ?? "flesh", !!o.heavy, !!o.crit);
   }
   knock(e, o);
   if (loud && o.stagger) {

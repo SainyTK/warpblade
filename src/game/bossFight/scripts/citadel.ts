@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { ahead, bothSides, heroSpot, spot } from "./aims";
+import { ahead, bothSides, heroSpot, spot } from "../aims";
 
 const surface = (wind: number): ScriptBeat => ({
   wind,

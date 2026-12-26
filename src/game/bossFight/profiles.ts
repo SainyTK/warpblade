@@ -1,3 +1,4 @@
+import { FAR_FIGHTS } from "../../stages/farFights";
 import { ingotVolley } from "../../stages/foundry/foes/cindersmith/behavior";
 import type { BossProfile } from "../../types/bossFight";
 import type { EnemyType } from "../../types/enemy";
@@ -86,6 +87,8 @@ const buildTable = (): ProfileTable => ({
 let table: ProfileTable | null = null;
 
 export function bossProfile(type: EnemyType): BossProfile | null {
+  const far = FAR_FIGHTS.find((fights) => fights.boss.type === type);
+  if (far) return far.boss.profile;
   table ??= buildTable();
   const profile = table[type];
   return profile ? { ...profile, script: bossScript(type) } : null;

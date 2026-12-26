@@ -1,3 +1,4 @@
+import type { HitMaterial } from "../../../types/audio";
 import type { CalloutWord } from "../../../types/callout";
 import type { Color } from "../../../types/color";
 import type { Tell } from "../../../types/duel";
@@ -72,6 +73,8 @@ export interface EnemyKind {
   orbs?: number;
   /** chance of a heal orb, when not the usual 6% */
   heartChance?: number;
+  material?: HitMaterial;
+  artClips?(e: Enemy): readonly string[];
   artVariant?(e: Enemy): string | null;
   artState?(e: Enemy): EnemyState;
   artAge?(e: Enemy): number;

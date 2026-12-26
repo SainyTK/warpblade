@@ -2,12 +2,14 @@ import { DEPTH, type Depth, FOREGROUND, PLATE_FN, PLATE_FW, PLATE_N, PLATE_W } f
 import { GROUND, RES } from "../../constants/stage";
 import type { FrontStrip, Strip, WorldLayers } from "../../types/worldLayers";
 import { buildBackground, detailStream } from "../background";
-import { tintForDanger } from "../danger";
 import type { SceneDef } from "../eras/sceneDef";
+import { paintedPixels } from "../paintedLayers";
 import { LAYER } from "../plate";
 import { PlatePaint } from "../platePaint";
 import { cutStrip, fullStrip, sheetStrip } from "./cut";
+import { buildPaintedWorld } from "./painted";
 import { findRuns } from "./runs";
+import { tinted } from "./tinted";
 
 const SOLID = 255;
 const EDGE = 150;
@@ -27,13 +29,6 @@ function paintOver(def: SceneDef, k: number, depth: Depth, behind: Uint32Array |
 
 const paintUpTo = (def: SceneDef, k: number, arena: boolean, depth: Depth, behind: Uint32Array | null): Picture =>
   def.solid ? paintOver(def, k, depth, behind) : buildBackground(def, k, arena, depth);
-
-function tinted(pixels: Uint32Array, def: SceneDef, k: number): Uint32Array {
-  if (!def.danger || k <= 0) return pixels;
-  const out = pixels.slice();
-  tintForDanger(out, def.danger, k);
-  return out;
-}
 
 const blankSheet = (): PlatePaint => new PlatePaint(new Uint32Array(PLATE_FN), new Uint8Array(PLATE_N), false);
 
@@ -63,6 +58,8 @@ function frontStrip(def: SceneDef, k: number): FrontStrip | null {
 }
 
 export function* buildWorld(def: SceneDef, k: number, arena: boolean): Generator<void, WorldLayers> {
+  const art = arena ? null : paintedPixels(def.painted);
+  if (art) return { ...(yield* buildPaintedWorld(def, k, art)), front: frontStrip(def, k) };
   const sky = paintUpTo(def, k, arena, DEPTH.sky, null);
   yield;
   const skyStrip = fullStrip(DEPTH.sky, tinted(sky.plate, def, k));

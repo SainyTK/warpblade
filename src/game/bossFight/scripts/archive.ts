@@ -1,6 +1,6 @@
 import type { BossScript, ScriptBeat, StrikeShape } from "../../../types/bossFight";
 import { rng } from "../../state";
-import { bothSides, heroSpot, spot } from "./aims";
+import { bothSides, heroSpot, spot } from "../aims";
 
 const inkLine = (shape: StrikeShape, wind: number): ScriptBeat => ({
   wind,

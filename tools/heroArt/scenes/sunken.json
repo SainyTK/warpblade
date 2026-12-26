@@ -1,0 +1,9 @@
+{
+  "look": "the throne city of a drowned kingdom on the sea floor, lit from far above by shafts of pale green light: broken marble colonnades, coral towers, giant shells, sunken statues of queens, drifting kelp.",
+  "layers": {
+    "sky": "open deep water, dark blue at the top corners and glowing teal green where shafts of light come down from the surface, faint silhouettes of far coral mountains and a sleeping palace, tiny drifting motes and far schools of fish.",
+    "far": "distant ruined palace domes, coral spires and broken arches in hazy blue green, tall in places and low in others, reaching at most two thirds of the strip.",
+    "mid": "marble colonnades with cracked capitals, a toppled colossal statue of a crowned queen, tall coral trees in muted pink and violet, hanging chains with rusted lamps, in dark teal shade.",
+    "near": "separate clumps with wide gaps between them: swaying dark kelp, brain coral, a half buried giant clam, a broken column stump, a treasure chest, all low, at most a third of the strip, very dark blue green. Nothing touches the left or right edge."
+  }
+}

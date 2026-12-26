@@ -161,4 +161,6 @@ export const CRYSTAL_WARD = { seconds: 0.25, gap: 2, alpha: 0.9, flecks: 3, drif
 
 export const REVIVE = { firstSeconds: 6, growth: 1.35, mostSeconds: 16, guardSeconds: 2 } as const;
 
+export const RISEN = { after: 1.3, toughness: 0.45 } as const;
+
 export const PICK_DELAY_SECONDS = 0.35;

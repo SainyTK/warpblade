@@ -18,6 +18,18 @@ export const flyer = (x: number, y: number, type?: EnemyType): Patrol => ({ x, y
 export const pack = (hold: number, ...foes: [Patrol, ...Patrol[]]): Pack => ({ hold, foes });
 export const cropOf = (approach: Approach): number => Math.max(0, Math.round(approach.length / 2) - FIELD.half);
 
+export const field = (length: number, slabs: readonly Platform[]): Approach => ({
+  roomCap: 0,
+  parSeconds: 0,
+  length,
+  slabs,
+  walls: [],
+  arenaSlabs: [],
+  packs: [],
+  mentorSites: [site(length / 2)],
+  spikes: [],
+});
+
 export type RungStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export const rung = (step: RungStep, ...foes: EnemyType[]): LadderFoe[] =>

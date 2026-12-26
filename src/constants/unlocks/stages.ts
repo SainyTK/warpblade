@@ -3,7 +3,7 @@ import type { StageId, StageTier } from "../../types/campaign";
 import type { UnlockDef, UnlockReward } from "../../types/unlock";
 import { OPENS_WITH_ALL, STAGE_OPENS, STAGE_ORDER, STAGE_TIER } from "../stageGraph";
 
-export const HYPER_PRICE: Readonly<Record<StageTier, number>> = { 1: 150, 2: 300, 3: 450, 4: 600, 5: 900 };
+export const HYPER_PRICE: Readonly<Record<StageTier, number>> = { 1: 150, 2: 300, 3: 450, 4: 600, 5: 900, 6: 1100 };
 
 const HYPER_REWARD: Readonly<Record<StageId, UnlockReward>> = {
   prologue: { kind: "pickTool", tool: "rerolls", amount: 1 },
@@ -16,6 +16,16 @@ const HYPER_REWARD: Readonly<Record<StageId, UnlockReward>> = {
   veil: { kind: "pickTool", tool: "rerolls", amount: 1 },
   blight: { kind: "pickTool", tool: "banishes", amount: 1 },
   citadel: { kind: "pickTool", tool: "banishes", amount: 1 },
+  sunken: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  lantern: { kind: "pickTool", tool: "skips", amount: 1 },
+  dunes: { kind: "pickTool", tool: "banishes", amount: 1 },
+  orchard: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  meridian: { kind: "pickTool", tool: "skips", amount: 1 },
+  theatre: { kind: "pickTool", tool: "banishes", amount: 1 },
+  crater: { kind: "pickTool", tool: "rerolls", amount: 1 },
+  mirrormere: { kind: "pickTool", tool: "skips", amount: 1 },
+  hive: { kind: "pickTool", tool: "banishes", amount: 1 },
+  firstrift: { kind: "pickTool", tool: "rerolls", amount: 1 },
 };
 
 const cleared = (stage: StageId, hyper = false): Goal => ({ kind: "stageClears", stage, hyper, need: 1 });

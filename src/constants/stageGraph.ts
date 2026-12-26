@@ -11,6 +11,16 @@ export const STAGE_ORDER: readonly StageId[] = [
   "veil",
   "blight",
   "citadel",
+  "sunken",
+  "lantern",
+  "dunes",
+  "orchard",
+  "meridian",
+  "theatre",
+  "crater",
+  "mirrormere",
+  "hive",
+  "firstrift",
 ];
 
 export const STAGE_OPENS: Readonly<Record<StageId, readonly StageId[]>> = {
@@ -23,10 +33,20 @@ export const STAGE_OPENS: Readonly<Record<StageId, readonly StageId[]>> = {
   moonlit: ["veil", "blight"],
   veil: ["citadel"],
   blight: ["citadel"],
-  citadel: [],
+  citadel: ["sunken", "lantern"],
+  sunken: ["dunes", "orchard"],
+  lantern: ["orchard", "meridian"],
+  dunes: ["theatre"],
+  orchard: ["theatre", "crater"],
+  meridian: ["crater"],
+  theatre: ["mirrormere"],
+  crater: ["hive"],
+  mirrormere: ["firstrift"],
+  hive: ["firstrift"],
+  firstrift: [],
 };
 
-export const OPENS_WITH_ALL: readonly StageId[] = ["citadel"];
+export const OPENS_WITH_ALL: readonly StageId[] = ["citadel", "firstrift"];
 
 export const STAGE_TIER: Readonly<Record<StageId, StageTier>> = {
   prologue: 1,
@@ -39,4 +59,14 @@ export const STAGE_TIER: Readonly<Record<StageId, StageTier>> = {
   veil: 4,
   blight: 4,
   citadel: 5,
+  sunken: 6,
+  lantern: 6,
+  dunes: 6,
+  orchard: 6,
+  meridian: 6,
+  theatre: 6,
+  crater: 6,
+  mirrormere: 6,
+  hive: 6,
+  firstrift: 6,
 };

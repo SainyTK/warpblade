@@ -1,6 +1,6 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
 import { clampStageX } from "../../adventure";
-import { ahead, bothSides, heroSpot, spot } from "./aims";
+import { ahead, bothSides, heroSpot, spot } from "../aims";
 
 const hop: ScriptBeat = {
   wind: 0.7,

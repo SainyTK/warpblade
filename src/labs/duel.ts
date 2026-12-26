@@ -3,7 +3,6 @@ import { ascend, kit, rankStep, resetForm, takeForm } from "../combat";
 import { RANKS } from "../constants/duel";
 import { KEYMAP } from "../constants/input";
 import { MAX_FRAME, STEP } from "../constants/stage";
-import { preloadFoeArt } from "../foeArt";
 import { beginAdventure, heroCameraX, startAdventureAt } from "../game/adventure";
 import { press, release } from "../game/input";
 import { gainXp } from "../game/progress";
@@ -12,6 +11,7 @@ import { game, hero, progress, setCharacter } from "../game/state";
 import { stepGame } from "../game/step";
 import { beginTraining } from "../game/training";
 import { CHARACTERS } from "../heroes/roster";
+import { prepareStage } from "../scene/prepareStage";
 import type { StageId } from "../types/campaign";
 import type { InputAction } from "../types/input";
 import { byId } from "../ui/dom";
@@ -90,7 +90,9 @@ addEventListener("keyup", (ev) => {
   }
 });
 
-await preloadFoeArt();
+if (stage) {
+  await prepareStage(stage);
+}
 begin();
 paint();
 lab.ready = true;

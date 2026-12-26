@@ -263,7 +263,19 @@ export function eliteLeavesChest(enemy: Enemy): boolean {
   return defense.elitesDefeated % STAGE_CHEST.eliteEvery === 0;
 }
 
-const NO_MODS: Pick<StageMods, "pace" | "coins" | "heartChance"> = { pace: 1, coins: 1, heartChance: 1 };
-export const stagePace = (): number => (defense?.mods ?? NO_MODS).pace;
+const MINUTE = 60;
+const NO_MODS: Pick<StageMods, "coins" | "heartChance" | "heroGravity" | "throws"> = {
+  coins: 1,
+  heartChance: 1,
+  heroGravity: 1,
+  throws: 1,
+};
+export function stagePace(): number {
+  if (!defense) return 1;
+  const { pace, quickens } = defense.mods;
+  return pace * (1 + quickens * ((defense.elapsed % MINUTE) / MINUTE));
+}
+export const stageAirPull = (): number => (defense?.mods ?? NO_MODS).heroGravity;
+export const stageThrows = (): number => (defense?.mods ?? NO_MODS).throws;
 export const stageCoinRate = (): number => (defense?.mods ?? NO_MODS).coins;
 export const stageHeartRate = (): number => (defense?.mods ?? NO_MODS).heartChance;

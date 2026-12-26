@@ -1,0 +1,25 @@
+{
+  "look": "a stout armoured crab knight standing upright on two legs: a domed teal and gold shell helmet, a heavy round shield made of one giant scallop shell with a pearl at its centre, a short thick coral mace in the other claw, barnacles on the shoulders, small glowing yellow eyes in the dark of the helmet.",
+  "height": 62,
+  "sheets": {
+    "main": [
+      ["idle", "standing guard, shell shield held in front, mace low"],
+      ["walk1", "marching, left leg forward, shield in front"],
+      ["walk2", "marching, right leg forward, shield in front"],
+      ["wind", "mace raised high behind the head, shield lowered, leaning back"],
+      ["strike", "mace smashed down on the floor in front, body bent forward"],
+      ["bash", "charging forward behind the shell shield, leaning hard"],
+      ["recover", "panting, mace resting on the floor, shield hanging low"],
+      ["hurt", "knocked back, shield flung aside, off balance"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "bash": { "frames": ["bash"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

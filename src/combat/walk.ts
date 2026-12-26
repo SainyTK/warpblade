@@ -1,4 +1,5 @@
 import { WALK } from "../constants/walk";
+import { stageAirPull } from "../game/adventure";
 import { isHeld, peek, take } from "../game/input";
 import { hero, progress } from "../game/state";
 import { landingAt, moveHeroX, oneWayAt } from "../game/terrain";
@@ -97,7 +98,7 @@ function land(y: number): void {
 }
 
 function gravity(): number {
-  const share = hero.run?.def.gravity ?? 1;
+  const share = (hero.run?.def.gravity ?? 1) * stageAirPull();
   if (hero.vy < 0) {
     return WALK.riseGravity * share;
   }

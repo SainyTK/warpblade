@@ -4,12 +4,16 @@ from pathlib import Path
 from constants import ICON_FORM
 from contact import contact
 from draw import draw
+from foe import contact_foe, draw_foe, pack_foe
+from foe.data import load_foe
 from icons import contact_icons, draw_icons, icon_prompt, load_icon_sheet, missing, pack_icons
 from models import load_design, load_sheet
 from pack import pack
 from prompts import prompt_for
 from scaffold import new_sheet
-from services import accept, drafts
+from scene import draw_scene, pack_scene
+from scene.data import load_scene
+from services import accept, accept_at, drafts
 
 
 def run_icons(args: argparse.Namespace) -> None:
@@ -25,6 +29,29 @@ def run_icons(args: argparse.Namespace) -> None:
         pack_icons(args.hero)
     if args.action == "contact":
         print(contact_icons(args.hero))
+
+
+def run_foe(args: argparse.Namespace) -> None:
+    if args.action == "draw":
+        draw_foe(args.stage, args.foes, args.sheet)
+    if args.action == "accept":
+        for name in args.foes:
+            foe = load_foe(args.stage, name)
+            for sheet in args.sheet or [foe.sheets[0].name]:
+                print(accept_at(foe.folder, sheet, args.draft))
+    if args.action == "pack":
+        pack_foe(args.stage, args.foes)
+    if args.action == "contact":
+        print(contact_foe(args.stage, args.foes))
+
+
+def run_scene(args: argparse.Namespace) -> None:
+    if args.action == "draw":
+        draw_scene(args.stage, args.sheets, args.times)
+    if args.action == "accept":
+        print("\n".join(str(accept_at(load_scene(args.stage).folder, name, args.draft)) for name in args.sheets))
+    if args.action == "pack":
+        pack_scene(args.stage)
 
 
 def main() -> None:
@@ -74,7 +101,25 @@ def main() -> None:
     icons_cmd.add_argument("--times", type=int, default=1)
     icons_cmd.add_argument("--draft", type=Path, help="the draft to accept, the newest by default")
 
+    foe_cmd = commands.add_parser("foe", help="draw, accept, pack or look at painted foes")
+    foe_cmd.add_argument("action", choices=["draw", "accept", "pack", "contact"])
+    foe_cmd.add_argument("stage")
+    foe_cmd.add_argument("foes", nargs="+")
+    foe_cmd.add_argument("--sheet", action="append", default=[], help="a sheet name, the first sheet by default")
+    foe_cmd.add_argument("--draft", type=Path)
+
+    scene_cmd = commands.add_parser("scene", help="draw, accept or pack the painted layers behind a stage")
+    scene_cmd.add_argument("action", choices=["draw", "accept", "pack"])
+    scene_cmd.add_argument("stage")
+    scene_cmd.add_argument("sheets", nargs="*", help="far or near, both by default")
+    scene_cmd.add_argument("--times", type=int, default=1)
+    scene_cmd.add_argument("--draft", type=Path)
+
     args = parser.parse_args()
+    if args.command == "foe":
+        run_foe(args)
+    if args.command == "scene":
+        run_scene(args)
     if args.command == "icons":
         run_icons(args)
     if args.command == "draw":

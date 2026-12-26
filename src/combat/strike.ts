@@ -1,6 +1,7 @@
 import { SOURCE_OF_BLOW } from "../constants/damageSources";
 import { BREAKS, BROKEN, BURST, HERO_DAMAGE, RANK, STEEL } from "../constants/duel";
 import { dealDamage, isBehind } from "../game/damage";
+import { strikeDevices } from "../game/devices";
 import { enemyBox, enemyCenter } from "../game/enemies/enemy";
 import { countHit } from "../game/hitCount";
 import { game, hero, progress, rng } from "../game/state";
@@ -155,8 +156,10 @@ function strikeBox(box: Box, blow: Blow, ready: (foe: Enemy) => boolean): Landed
 
 export function throwBlow(spec: HitSpec, run: MoveRun, ready: (foe: Enemy) => boolean): void {
   const shaped = kit().shape?.(spec, run) ?? spec;
+  const box = boxFrom(hero.x, hero.y, hero.face, shaped.box);
+  strikeDevices(box, { kind: blowKind(shaped, run), face: hero.face });
   const landed = strikeBox(
-    boxFrom(hero.x, hero.y, hero.face, shaped.box),
+    box,
     {
       spec: shaped,
       kind: blowKind(shaped, run),
@@ -184,6 +187,7 @@ export interface StrikeOptions {
 export function strike(box: Box, spec: Omit<HitSpec, "at" | "box">, options: StrikeOptions): Landed[] {
   const full: HitSpec = { ...spec, at: 0, box };
   const shaped = kit().shape?.(full, hero.run) ?? full;
+  strikeDevices(box, { kind: options.kind, face: hero.face });
   return strikeBox(
     box,
     {

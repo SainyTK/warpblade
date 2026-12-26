@@ -6,6 +6,23 @@ DATA = HERE / "heroes"
 RAW = HERE / "raw"
 SHARED = Path.home() / "orca/workspaces/warpblade/art-raw"
 GENERATED = Path.home() / ".codex/generated_images"
+FOES = HERE / "foes"
+SCENES = HERE / "scenes"
+FOE_ART = ROOT / "src/foeArt/assets"
+FOE_STYLE_REF = HERE / "foes/style.png"
+MAX_FOE_BYTES = 200_000
+
+PLATE_SIZE = (1280, 360)
+SCENE_GROUND_ROW = 316
+SCENE_SHEETS = {"far": ("sky", "far"), "near": ("mid", "near")}
+SCENE_SPECK = 60
+SCENE_TONES = {"sky": 1.0, "far": 0.9, "mid": 0.62, "near": 0.34}
+SCENE_FRINGE = 2
+STRIP_TRIM = 0.008
+WRAP_EDGE = 2
+MAX_LAYER_BYTES = 420_000
+
+KEY_COLOURS = {"green": "green (#00FF00)", "magenta": "magenta (#FF00FF)"}
 
 COLS = 4
 ROWS = 2
@@ -24,7 +41,7 @@ PORTRAIT_SIZE = 672
 
 ICON_FORM = "icons"
 ICON_SIZE = 64
-MAX_ICON_BYTES = 60_000
+MAX_ICON_BYTES = 130_000
 ICON_HUD_SIZE = 28
 ICON_COLS = 6
 ICON_LAYOUTS = ((6, 3, 2), (24, 6, 4))
@@ -106,4 +123,22 @@ ICON_STYLE = (
 
 ICON_ASCENSION = (
     "is an ascension: make it more dramatic than the others, the subject blazing with light, a radiant burst behind it"
+)
+
+FOE_LAYOUT = (
+    "Layout: landscape 3:2, perfectly flat pure {colour} background, a strict grid of 4 columns and 2 rows, 8 poses, "
+    "one full body per cell, every pose facing RIGHT, the same body scale in every cell, {stance}, wide empty space "
+    "between poses, nothing touching or crossing a cell border."
+)
+
+FOE_STYLE = (
+    "Style: crisp high-detail pixel-art look with hard-edged cel shading, a clean dark outline and a strong readable "
+    "silhouette, JRPG action-game monster, original design. No pure {name} anywhere on the monster. No motion lines, "
+    "no slash effects, no projectiles unless a pose asks for one, no ground shadow, no text, no numbers, no grid lines."
+)
+
+SCENE_STYLE = (
+    "Style: very fine, high-resolution pixel art drawn at one pixel per image pixel, tiny crisp details, no large "
+    "square blocks, hard-edged shading with few colours per surface, strong depth, soft light from one source, low contrast far away and darker shapes nearer, so bright characters read in front. No characters, "
+    "no creatures, no text, no interface, no frame, no floor in the foreground."
 )

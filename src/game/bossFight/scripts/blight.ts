@@ -1,6 +1,6 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
 import { rng } from "../../state";
-import { bothSides, heroSpot } from "./aims";
+import { bothSides, heroSpot } from "../aims";
 
 const pulse = (wind: number): ScriptBeat => ({
   wind,

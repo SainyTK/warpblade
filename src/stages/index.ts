@@ -2,6 +2,7 @@ import type { StageDef, StageId } from "../types/campaign";
 import { archive } from "./archive";
 import { blight } from "./blight";
 import { citadel } from "./citadel";
+import { FAR_STAGES } from "./farStages";
 import { foundry } from "./foundry";
 import { glacier } from "./glacier";
 import { marsh } from "./marsh";
@@ -21,4 +22,5 @@ export const STAGES: Readonly<Record<StageId, StageDef>> = {
   blight,
   archive,
   citadel,
+  ...FAR_STAGES,
 };

@@ -13,6 +13,8 @@ export interface TechniqueDef {
   target: string;
   ranks: readonly [string, string];
   secret?: boolean;
+  deep?: boolean;
+  needs?: readonly [string, string];
 }
 
 export interface AscensionDef {

@@ -32,7 +32,7 @@ export type Game = Record<keyof typeof MODULES, any>;
 
 export async function loadGame(query: string): Promise<{ game: Game; server: ViteDevServer }> {
   await takeSlot();
-  installShims(query);
+  installShims(`${query}&foeart=off`);
   const server = await createServer({
     root: ROOT,
     configFile: false,

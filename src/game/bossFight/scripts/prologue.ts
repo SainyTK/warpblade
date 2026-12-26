@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { ahead, bothSides } from "./aims";
+import { ahead, bothSides } from "../aims";
 
 const rootLine: ScriptBeat = {
   wind: 0.95,

@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { bothSides, heroSpot, spot, tilesAt } from "./aims";
+import { bothSides, heroSpot, spot, tilesAt } from "../aims";
 
 const BRIDGE = { count: 7, width: 27 } as const;
 

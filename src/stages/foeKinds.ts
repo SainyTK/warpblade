@@ -3,6 +3,7 @@ import type { StageFoeType } from "../types/enemy";
 import { ARCHIVE_KINDS } from "./archive/foes";
 import { BLIGHT_KINDS } from "./blight/foes";
 import { CITADEL_KINDS } from "./citadel/foes";
+import { FAR_KINDS } from "./farKinds";
 import { FOUNDRY_KINDS } from "./foundry/foes";
 import { GLACIER_KINDS } from "./glacier/foes";
 import { MARSH_KINDS } from "./marsh/foes";
@@ -22,4 +23,5 @@ export const STAGE_KINDS: Record<StageFoeType, EnemyKind> = {
   ...BLIGHT_KINDS,
   ...ARCHIVE_KINDS,
   ...CITADEL_KINDS,
+  ...FAR_KINDS,
 };

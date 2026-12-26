@@ -21,7 +21,7 @@ export const PICK_SCHEDULE: Readonly<Record<number, PickKind>> = {
 
 export const PICK_COUNT = 3;
 export const TECHNIQUE_RANKS = 2;
-export const CARD_WEIGHT = { fresh: 10, second: 9, ownClass: 13 } as const;
+export const CARD_WEIGHT = { fresh: 10, second: 16, ownClass: 13, keystone: 34 } as const;
 export const PICK_TOOLS = { rerolls: 2, skips: 2, banishes: 1 } as const;
 export const REST = { hp: 0.5, energy: 1 } as const;
 

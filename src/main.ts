@@ -1,7 +1,6 @@
 import "./ui/notice";
 import "./heroes";
 import { MAX_FRAME, STEP } from "./constants/stage";
-import { preloadFoeArt } from "./foeArt";
 import { heroCameraX } from "./game/adventure";
 import { frameDriver } from "./game/frameDriver";
 import { musicTrack } from "./game/musicTrack";
@@ -32,7 +31,7 @@ import { preventZoom } from "./ui/preventZoom";
 import { bindTouch, syncTouch } from "./ui/touch/bindTouch";
 import { bindDiscoveryToasts } from "./ui/unlocks/discoveryToast";
 
-await Promise.all([preloadFoeArt(), preloadMentorArt(), preloadSkillArt()]);
+await Promise.all([preloadMentorArt(), preloadSkillArt()]);
 startAnalytics();
 const trainingHero = CHARACTERS.find((c) => c.id === readTrainingHero());
 const firstHero =

@@ -38,6 +38,9 @@ function keep(to: Held["image"], from: SpriteImage): void {
   to.box = { ...box };
 }
 
+const sameSize = (a: SpriteImage, b: SpriteImage): boolean =>
+  a.w === b.w && a.h === b.h && a.ox === b.ox && a.oy === b.oy;
+
 const poseOf = (e: Enemy): string =>
   `${e.state}:${e.stun > 0}:${Boolean(e.air)}:${e.frozen > 0}:${e.stagger > 0}:${e.phase}`;
 
@@ -48,11 +51,11 @@ export function foeSprite(e: Enemy): SpriteImage {
   const pose = poseOf(e);
   if (h && h.pose === pose && t >= h.at && t - h.at < holdFor(game.enemies.length)) return h.image;
   const drawn = foeArtImage(e) ?? kindOf(e.type).draw(e, t);
-  if (!h) {
+  if (!h || !sameSize(h.image, drawn)) {
     const empty = { x0: 0, y0: 0, x1: -1, y1: -1 };
     h = {
       image: { ...drawn, d: new Uint32Array(drawn.d.length), box: empty },
-      at: t - (made++ % PHASES) * STEP,
+      at: h ? t : t - (made++ % PHASES) * STEP,
       pose,
     };
     held.set(e, h);

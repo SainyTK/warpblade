@@ -6,6 +6,7 @@ import { clearChests } from "./chests";
 import { bankCoins } from "./coins";
 import { resetLedger } from "./damageLedger";
 import { clearDecoys } from "./decoys";
+import { clearDevices } from "./devices";
 import { resetHeavyShake } from "./heavyShake";
 import { resetDanger } from "./lowHealth";
 import { resetProgress } from "./progress";
@@ -45,6 +46,7 @@ export function resetRun(banner = "Rise again"): void {
   Object.assign(hero, freshHero(progress.stats), { face: hero.face, inv: 1.5 });
   clearObjects();
   clearDecoys();
+  clearDevices();
   resetForm(BASE_FORM);
   resetDanger();
   clearBanners();

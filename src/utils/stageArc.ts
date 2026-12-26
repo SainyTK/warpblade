@@ -24,6 +24,11 @@ export interface StageMods {
   heartChance: number;
   crowd: number;
   eliteEvery: number;
+  heroGravity: number;
+  throws: number;
+  rises: number;
+  elitePairs: boolean;
+  quickens: number;
 }
 
 export function stageMods(
@@ -40,6 +45,11 @@ export function stageMods(
     heartChance: twist.heartChance ?? 1,
     crowd: twist.crowd ?? 1,
     eliteEvery: Math.round((twist.eliteEvery ?? ELITE_EVERY) * PACK_ELITE.spacing),
+    heroGravity: twist.heroGravity ?? 1,
+    throws: twist.throws ?? 1,
+    rises: twist.rises ?? 0,
+    elitePairs: twist.elitePairs ?? false,
+    quickens: twist.quickens ?? 0,
   };
 }
 

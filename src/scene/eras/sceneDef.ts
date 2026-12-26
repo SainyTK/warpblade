@@ -1,5 +1,6 @@
 import type { Depth } from "../../constants/depth";
 import type { Color, Ramp } from "../../types/color";
+import type { PaintedUrls } from "../../types/paintedScene";
 import type { Rng } from "../../utils/rng";
 import type { DangerTint } from "../danger";
 import type { GroundPaint } from "../grounds";
@@ -76,6 +77,7 @@ export interface SceneDef {
    * and paints only what stands at that depth. A pixel that happens to match what is behind still belongs to its layer
    */
   solid?: boolean;
+  painted?: PaintedUrls;
   /** the towers of the mid layer, when the scene stands its own in place of the ruins */
   towers?: readonly Tower[];
   /** static: the layer between the towers and the floor, painted alone on a clear sheet */

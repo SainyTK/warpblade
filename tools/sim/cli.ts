@@ -11,6 +11,8 @@ const { values } = parseArgs({
     bot: { type: "string", default: "thinker" },
     seconds: { type: "string", default: "480" },
     seed: { type: "string", default: "1" },
+    techniques: { type: "string", default: "" },
+    ascension: { type: "string", default: "0" },
     brief: { type: "boolean", default: false },
   },
 });
@@ -25,6 +27,8 @@ const report = play(game, {
   seconds: Number(values.seconds),
   seed: Number(values.seed),
   bot,
+  techniques: values.techniques.split(",").filter(Boolean),
+  ascension: Number(values.ascension),
 });
 const wall = Math.round(performance.now() - started) / 1000;
 if (values.brief) {

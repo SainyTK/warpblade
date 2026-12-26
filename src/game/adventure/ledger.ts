@@ -4,6 +4,7 @@ import { isRiftGate } from "../../utils/riftGate";
 import { defense } from "./defense";
 import { breakGate } from "./gates";
 import { provoke } from "./hunt";
+import { mayRise } from "./risen";
 import { chargeCrystal } from "./surge";
 
 export function recordStageDamage(enemy: Enemy, amount: number): void {
@@ -21,4 +22,5 @@ export function recordStageKill(enemy: Enemy): void {
   }
   chargeCrystal(defense, enemy.elite ? SURGE.perElite : SURGE.perKill);
   if (defense.authored.delete(enemy)) defense.foesDefeated++;
+  mayRise(defense, enemy);
 }

@@ -1,3 +1,4 @@
+import { prepareStage } from "../../scene/prepareStage";
 import { resetRoom } from "../../store/coop";
 import type { StageChoice } from "../../types/campaign";
 import { GuestSession } from "./guestSession";
@@ -40,7 +41,8 @@ export async function joinRoomByCode(code: string): Promise<void> {
   }
 }
 
-export function startRoomRun(choice: StageChoice): void {
+export async function startRoomRun(choice: StageChoice): Promise<void> {
+  await prepareStage(choice.stage);
   host?.start(choice);
 }
 

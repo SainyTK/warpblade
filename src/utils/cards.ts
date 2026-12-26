@@ -26,12 +26,16 @@ function techniqueWeight(t: TechniqueDef, held: number): number {
   if (held) {
     return CARD_WEIGHT.second;
   }
+  if (t.needs) {
+    return CARD_WEIGHT.keystone;
+  }
   return t.form === undefined ? CARD_WEIGHT.fresh : CARD_WEIGHT.ownClass;
 }
 
 const dealable = (v: CardView, t: TechniqueDef): boolean =>
   (v.build.techniques[t.id] ?? 0) < TECHNIQUE_RANKS &&
   !v.build.banished.includes(t.id) &&
+  (t.needs?.every((id) => (v.build.techniques[id] ?? 0) > 0) ?? true) &&
   (!t.secret || v.secretOpen(t.form ?? v.form));
 
 function techniquePool(v: CardView): Weighted[] {
@@ -89,7 +93,7 @@ export function dealPick(kind: PickKind, v: CardView, rng: Rng, without: readonl
     return classCards(v.hero);
   }
   if (shown === "ascension") {
-    return ascensionCards(v.hero, v.form);
+    return rng.shuffle(ascensionCards(v.hero, v.form)).slice(0, PICK_COUNT);
   }
   return dealTechniques(v, rng, without);
 }

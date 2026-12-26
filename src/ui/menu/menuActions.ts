@@ -2,6 +2,7 @@ import { clearPresses, releaseAll } from "../../game/input";
 import { resetRun } from "../../game/run";
 import { startRun } from "../../game/startRun";
 import { game, hero } from "../../game/state";
+import { prepareStage } from "../../scene/prepareStage";
 import { inRoom } from "../../store/coop";
 import { endingIsFresh, endingSeen } from "../../store/ending";
 import type { StageChoice } from "../../types/campaign";
@@ -22,9 +23,20 @@ export function startGame(): void {
   leaveMenu();
 }
 
-export function startStage(choice: StageChoice): void {
-  startRun("", choice);
-  leaveMenu();
+let entering = false;
+
+export async function startStage(choice: StageChoice): Promise<void> {
+  if (entering) return;
+  entering = true;
+  document.body.dataset.entering = "";
+  try {
+    await prepareStage(choice.stage);
+    startRun("", choice);
+    leaveMenu();
+  } finally {
+    entering = false;
+    delete document.body.dataset.entering;
+  }
 }
 export function restartRun(): void {
   startRun("Run restarted");

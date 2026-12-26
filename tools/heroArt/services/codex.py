@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from constants import GENERATED
+from services.slots import codex_slot
 
 SESSION = re.compile(r"session id:\s*(\S+)")
 LIMIT = re.compile(r"usage limit|rate limit|quota", re.IGNORECASE)
@@ -19,7 +20,7 @@ def generate(prompt: str, images: list[Path], target: Path) -> Path:
     command = ["codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check"]
     command += [f"--image={image}" for image in images]
     command.append(prompt)
-    with tempfile.TemporaryDirectory() as work, log.open("w") as out:
+    with codex_slot(), tempfile.TemporaryDirectory() as work, log.open("w") as out:
         subprocess.run(command, cwd=work, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, check=False)
     text = log.read_text()
     session = SESSION.search(text)

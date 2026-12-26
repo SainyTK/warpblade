@@ -207,8 +207,11 @@ function sendPack(
   const level = levelAtSecond(run.elapsed);
   const back = rungsBack ?? style.rungsBack;
   const solo = Array.from({ length: soloSize }, () => ladderFoeFor(run, level, style.flies, back));
-  const foes = coop()?.scaleFoes(solo) ?? solo;
-  const elites = foes.map(() => eliteNext(run, side));
+  const sent = coop()?.scaleFoes(solo) ?? solo;
+  const chosen = sent.map(() => eliteNext(run, side));
+  const twins = run.mods.elitePairs ? sent.filter((_, i) => chosen[i]) : [];
+  const foes = [...sent, ...twins];
+  const elites = [...chosen, ...twins.map(() => true)];
   const xp = xpBudget(
     xpTotal,
     foes.map((type, i) => foeStrength(stageFoeHp(type, level, elites[i], run.mods, toughness), level, run.mods)),

@@ -1,0 +1,25 @@
+{
+  "look": "a small round deep sea anglerfish that floats in the air: a chubby dark blue body, huge toothy grin, big pale eyes, tiny fins, and a glowing warm yellow lantern bulb hanging in front of its head on a bent stalk.",
+  "height": 34,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating, fins up, mouth closed"],
+      ["fly2", "floating, fins down, mouth closed"],
+      ["wind", "swelling up, cheeks puffed, lantern blazing bright"],
+      ["bite", "lunging forward with its huge jaws wide open"],
+      ["snap", "jaws snapped shut, body stretched forward"],
+      ["recover", "dizzy, drooping fins, lantern dim"],
+      ["hurt", "spinning backward, eyes shut"],
+      ["turn", "floating, looking up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["bite", "snap"], "fps": 8 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

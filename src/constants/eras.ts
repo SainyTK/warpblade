@@ -1,7 +1,8 @@
+import type { FarStageId } from "../types/campaign";
 import type { EnemyType } from "../types/enemy";
 
 export type MenuEraId = "day" | "rain" | "night" | "twilight" | "abyss";
-export type EraId = MenuEraId | "foundry" | "glacier" | "skyway" | "blight" | "archive";
+export type EraId = MenuEraId | "foundry" | "glacier" | "skyway" | "blight" | "archive" | FarStageId;
 
 export interface Era {
   id: MenuEraId;

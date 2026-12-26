@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { bothSides, heroSpot, spot } from "./aims";
+import { bothSides, heroSpot, spot } from "../aims";
 
 const CELL = 18;
 

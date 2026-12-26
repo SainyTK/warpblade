@@ -1,3 +1,4 @@
+import { FAR_FIGHTS } from "../../../stages/farFights";
 import type { BossScript } from "../../../types/bossFight";
 import type { EnemyType } from "../../../types/enemy";
 import { grandTomeguard, pagewyrm } from "./archive";
@@ -29,4 +30,7 @@ const SCRIPTS: Partial<Record<EnemyType, BossScript>> = {
   sovereign: abyssSovereign,
 };
 
-export const bossScript = (type: EnemyType): BossScript | undefined => SCRIPTS[type];
+const farScript = (type: EnemyType): BossScript | undefined =>
+  FAR_FIGHTS.find((fights) => fights.mini.type === type)?.mini.script;
+
+export const bossScript = (type: EnemyType): BossScript | undefined => SCRIPTS[type] ?? farScript(type);

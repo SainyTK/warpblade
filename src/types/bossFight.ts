@@ -74,6 +74,11 @@ export interface BossProfile {
   drivesPhase?: boolean;
 }
 
+export interface StageFights {
+  mini: { type: EnemyType; script: BossScript };
+  boss: { type: EnemyType; profile: BossProfile };
+}
+
 export type BossMoment = "gather" | "entrance" | "fight" | "shift" | "finale" | "over";
 
 export type BossCardTone = "boss" | "art" | "fallen";

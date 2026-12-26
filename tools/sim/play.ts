@@ -19,6 +19,8 @@ export interface PlayOptions {
   seconds: number;
   seed: number;
   bot: Bot;
+  techniques?: readonly string[];
+  ascension?: number;
 }
 
 export interface PlayReport {
@@ -99,7 +101,7 @@ function look(game: Game): Seen[] {
   return seen.sort((a, b) => worry(a) - worry(b));
 }
 
-function takePicks(game: Game, form: string): void {
+function takePicks(game: Game, { form, ascension = 0 }: PlayOptions): void {
   const { progress, hero, game: world } = game.state;
   const kinds = progress.picks;
   for (const kind of kinds) {
@@ -107,7 +109,9 @@ function takePicks(game: Game, form: string): void {
       game.combat.takeForm(form);
     }
     if (kind === "technique") {
-      const known = game.forms.techniquesOf(game.state.character, hero.form).filter((t: { secret?: boolean }) => !t.secret);
+      const known = game.forms.techniquesOf(game.state.character, hero.form).filter((t: { secret?: boolean; needs?: readonly string[] }) =>
+          !t.secret && (t.needs?.every((id) => progress.build.techniques[id] > 0) ?? true),
+      );
       const open = known.filter((t: { id: string }) => (progress.build.techniques[t.id] ?? 0) < 2);
       const card = open[Math.floor(open.length * ((progress.level * 0.37) % 1))];
       if (card) {
@@ -116,7 +120,7 @@ function takePicks(game: Game, form: string): void {
       }
     }
     if (kind === "ascension") {
-      progress.build.ascension = game.forms.ascensionsOf(game.state.character, hero.form)[0]?.id ?? null;
+      progress.build.ascension = game.forms.ascensionsOf(game.state.character, hero.form)[ascension]?.id ?? null;
     }
   }
   progress.picks = [];
@@ -137,6 +141,9 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   options.bot.start?.(options.seed);
   adventure.beginAdventure(options.stage, false);
   adventure.startAdventureAt(1);
+  for (const id of options.techniques ?? []) {
+    game.progress.learnTechnique(id, 2);
+  }
   const { pad, age } = makePad(game);
   const counts: Record<string, number> = { crush: 0, broken: 0, execute: 0, perfect: 0, parry: 0, hurt: 0, asked: 0, askedEarly: 0, crowded: 0, down: 0, lostAlone: 0, lostNear: 0, lostDown: 0 };
   let crystalBefore = 1;
@@ -155,7 +162,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
   const most = options.seconds * STEPS_PER_SECOND;
   while (steps < most && state.game.mode !== "clear" && !adventure.crystalShattered() && !adventure.stageWon()) {
     if (state.progress.picks.length || state.game.mode === "pick") {
-      takePicks(game, options.form);
+      takePicks(game, options);
     }
     if (steps % THINK_EVERY === 0 && state.hero.state !== "dead") {
       options.bot.think(game, pad, look(game));

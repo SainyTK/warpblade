@@ -1,12 +1,22 @@
 import type { ArchiveFoe } from "../stages/archive/foes/ids";
 import type { BlightFoe } from "../stages/blight/foes/ids";
 import type { CitadelFoe } from "../stages/citadel/foes/ids";
+import type { CraterFoe } from "../stages/crater/foes/ids";
+import type { DunesFoe } from "../stages/dunes/foes/ids";
+import type { FirstriftFoe } from "../stages/firstrift/foes/ids";
 import type { FoundryFoe } from "../stages/foundry/foes/ids";
 import type { GlacierFoe } from "../stages/glacier/foes/ids";
+import type { HiveFoe } from "../stages/hive/foes/ids";
+import type { LanternFoe } from "../stages/lantern/foes/ids";
 import type { MarshFoe } from "../stages/marsh/foes/ids";
+import type { MeridianFoe } from "../stages/meridian/foes/ids";
+import type { MirrormereFoe } from "../stages/mirrormere/foes/ids";
 import type { MoonlitFoe } from "../stages/moonlit/foes/ids";
+import type { OrchardFoe } from "../stages/orchard/foes/ids";
 import type { PrologueFoe } from "../stages/prologue/foes/ids";
 import type { SkywayFoe } from "../stages/skyway/foes/ids";
+import type { SunkenFoe } from "../stages/sunken/foes/ids";
+import type { TheatreFoe } from "../stages/theatre/foes/ids";
 import type { VeilFoe } from "../stages/veil/foes/ids";
 import type { Duel } from "./duel";
 import type { HitWeight } from "./hit";
@@ -42,7 +52,20 @@ export type StageFoeType =
   | SkywayFoe
   | BlightFoe
   | ArchiveFoe
-  | CitadelFoe;
+  | CitadelFoe
+  | FarFoeType;
+
+export type FarFoeType =
+  | SunkenFoe
+  | LanternFoe
+  | DunesFoe
+  | OrchardFoe
+  | MeridianFoe
+  | TheatreFoe
+  | CraterFoe
+  | MirrormereFoe
+  | HiveFoe
+  | FirstriftFoe;
 export type EnemyState =
   | "drift"
   | "walk"

@@ -72,7 +72,7 @@ export function stageScreen(): MenuView {
     sfx.mapSelect();
     const choice = { stage: id, hyper: modes.isHyper() };
     if (hostsRoom()) startRoomRun(choice);
-    else startStage(choice);
+    else void startStage(choice);
   };
   onAdjust(panel, (step) => show((at + step + STAGE_ORDER.length) % STAGE_ORDER.length));
   panel.addEventListener("click", act);

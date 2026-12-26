@@ -1,7 +1,7 @@
-import type { StrikeShape, StrikeZone } from "../../../types/bossFight";
-import type { Enemy } from "../../../types/enemy";
-import { clampStageX } from "../../adventure";
-import { hero } from "../../state";
+import type { StrikeShape, StrikeZone } from "../../types/bossFight";
+import type { Enemy } from "../../types/enemy";
+import { clampStageX } from "../adventure";
+import { hero } from "../state";
 
 type Reach = Pick<StrikeZone, "delay" | "ripple"> & { near: number; far: number; shape: StrikeShape };
 

@@ -1,5 +1,5 @@
 import type { BossScript, ScriptBeat } from "../../../types/bossFight";
-import { ahead, bothSides, closingIn } from "./aims";
+import { ahead, bothSides, closingIn } from "../aims";
 
 const graveSweep = (wind: number): ScriptBeat => ({
   wind,

@@ -22,6 +22,7 @@ export {
   inStageView,
   isAdventure,
   resetAdventure,
+  stageAirPull,
   stageAreaShare,
   stageBand,
   stageBoss,
@@ -34,6 +35,7 @@ export {
   stageSeconds,
   stageSecondsLeft,
   stageStatus,
+  stageThrows,
   stageViews,
   stageWhere,
   stageWon,
@@ -43,5 +45,6 @@ export { drawStageHazardBack, drawStageHazardFront } from "./hazard";
 export { provoke, stageFoePace } from "./hunt";
 export { recordStageDamage, recordStageKill } from "./ledger";
 export { heroLiesFallen, reviveLeft } from "./revive";
+export { fellRisen, isRisen } from "./risen";
 export { nextSides, openSides } from "./spawner";
 export { claimSurge } from "./surge";
