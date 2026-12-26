@@ -32,10 +32,8 @@ export const objectsTagged = (tag: string): readonly HeroObject[] => objects.fil
 export const heroObjects = (): readonly HeroObject[] => objects;
 
 export function stepObjects(dt: number): void {
-  const running = objects;
-  objects = [];
-  const kept = running.filter((o) => o.step(dt));
-  objects = [...kept, ...objects];
+  const over = new Set([...objects].filter((o) => !o.step(dt)));
+  objects = objects.filter((o) => !over.has(o));
 }
 
 export function clearObjects(): void {

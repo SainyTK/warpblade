@@ -119,12 +119,13 @@ function timesOf(run: MoveRun, spec: HitSpec): Map<object, number> {
 }
 
 function playHits(run: MoveRun, before: number): void {
-  for (const spec of run.def.hits ?? []) {
+  for (const drawn of run.def.hits ?? []) {
+    const spec = kit().shape?.(drawn, run) ?? drawn;
     const until = spec.until ?? spec.at;
     if (run.t < spec.at || before > until) {
       continue;
     }
-    const times = timesOf(run, spec);
+    const times = timesOf(run, drawn);
     throwBlow(spec, run, (foe) => {
       const last = times.get(foe);
       const ready = last === undefined || (spec.every !== undefined && run.t - last >= spec.every);
