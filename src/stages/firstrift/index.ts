@@ -32,7 +32,7 @@ export const firstrift: StageDef = {
   twist: {
     name: "No Quarter",
     text: "Faster foes, and no hearts. Strike a planted sword to send it through them.",
-    foePace: 1.1,
+    foePace: 1.16,
     heartChance: 0,
   },
   areas: [firstriftField],

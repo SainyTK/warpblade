@@ -261,15 +261,15 @@ Each stage has one twist (`StageDef.twist`) that changes one rule for the whole 
 | Blightroot Hollow | Rot Bloom | no hearts |
 | Abyss Citadel | Black Sun | foes act x1.2 faster |
 | Sunken Court | Deep Water | a hero in the air falls x0.72 as hard, blows throw foes x1.25 |
-| Lantern Market | Festival Night | x1.2 foes a second, gold x1.5 |
+| Lantern Market | Festival Night | x1.3 foes a second, gold x1.5 |
 | Glass Dunes | Long Noon | foes HP x0.82, damage x1.2 |
 | Bone Orchard | Restless Dead | 22% of slain minions stand up once more at x0.45 HP, foes HP x0.9 |
-| Brass Meridian | Winding Up | foes act up to x1.35 faster toward the end of each minute |
+| Brass Meridian | Winding Up | foes act up to x1.3 faster toward the end of each minute |
 | Hollow Theatre | Full House | an elite every 10th foe, gold x1.3 |
-| Starfall Crater | Thin Air | a hero in the air falls x0.8 as hard, blows throw foes x1.6 |
+| Starfall Crater | Thin Air | a hero in the air falls x0.8 as hard, blows throw foes x1.45 |
 | Mirrormere | Two of Each | elites come two at a time |
-| Amber Hive | The Swarm | x1.55 foes a second, HP x0.7, damage x0.88 |
-| The First Rift | No Quarter | foes act x1.15 faster, no hearts |
+| Amber Hive | The Swarm | x1.55 foes a second, HP x0.7 |
+| The First Rift | No Quarter | foes act x1.16 faster, no hearts |
 
 A Hyper stage plays the same clock with foes acting x1.25 faster and x2 gold (`HYPER`).
 Gold per foe is x0.4 of the wave-mode drop in stages (`FOE_BAND.goldShare`), since a stage has about 800 foes.

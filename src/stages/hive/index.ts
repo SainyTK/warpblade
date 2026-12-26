@@ -33,7 +33,7 @@ export const hive: StageDef = {
     text: "Far more foes, each one weaker. Strike a honeycomb to slow them in honey.",
     crowd: 1.55,
     foeHp: 0.7,
-    foeDamage: 0.88,
+    foeDamage: 1,
   },
   areas: [hiveField],
   hazard: hiveDevice,

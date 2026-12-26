@@ -32,7 +32,7 @@ export const lantern: StageDef = {
   twist: {
     name: "Festival Night",
     text: "More foes, and they drop far more gold. Strike a firework rack to fire it at them.",
-    crowd: 1.2,
+    crowd: 1.3,
     coins: 1.5,
   },
   areas: [lanternField],
