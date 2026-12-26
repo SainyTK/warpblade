@@ -1,35 +1,46 @@
-import { buttonHeld, formRamp, heldDirection, own, pressLag, start } from "../../../combat";
+import { buttonHeld, formRamp, freeFrom, heldDirection, own, start } from "../../../combat";
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { vfx } from "../../../vfx";
 import { markTiers } from "./tierMarks";
 
 const CHEST = 18;
-const NONE = -1;
-const TRUE_MARK = 1;
 const LIFT = "lift";
+export const NO_CHARGE = -1;
+
+interface KeptCharge {
+  t: number;
+  tier: number;
+}
 
 export interface ChargeState {
   chargeT: number;
   tier: number;
   pulseAt: number;
   primed: number;
+  free: number;
+  kept: KeptCharge | null;
 }
 
 export interface ChargePlan {
   swings: readonly string[];
   holdFrom: number;
-  stances: readonly [string, string, string, string];
-  releases: readonly [string, string, string, string];
-  tiers: readonly [number, number, number];
-  trueWindow(): number;
+  stances: readonly string[];
+  releases: readonly string[];
+  tiers: readonly number[];
+  trueWindow(tier: number): number;
   overhold: number | null;
   pay?(tier: number): boolean;
 }
 
-export const freshCharge = (): ChargeState => ({ chargeT: NONE, tier: 0, pulseAt: 0, primed: 0 });
-
-export const isTrue = (n: number): boolean => n === TRUE_MARK;
+export const freshCharge = (): ChargeState => ({
+  chargeT: NO_CHARGE,
+  tier: 0,
+  pulseAt: 0,
+  primed: 0,
+  free: 0,
+  kept: null,
+});
 
 export const charging = (plan: ChargePlan): boolean => {
   const id = hero.run?.id;
@@ -38,9 +49,10 @@ export const charging = (plan: ChargePlan): boolean => {
 
 export const lifting = (): boolean => hero.run?.id === LIFT;
 
-export function primeCharge(tier: number): void {
+export function primeCharge(tier: number, free = false): void {
   const state = own<ChargeState>();
   state.primed = Math.max(state.primed, tier);
+  state.free = free ? Math.max(state.free, tier) : state.free;
 }
 
 function pulse(tier: number): void {
@@ -59,7 +71,7 @@ function pulse(tier: number): void {
   });
 }
 
-function reach(plan: ChargePlan, tier: number): void {
+export function reach(plan: ChargePlan, tier: number): void {
   const state = own<ChargeState>();
   state.tier = tier;
   state.pulseAt = state.chargeT;
@@ -70,7 +82,8 @@ function reach(plan: ChargePlan, tier: number): void {
 function climb(plan: ChargePlan): void {
   const state = own<ChargeState>();
   while (state.tier < plan.tiers.length && state.chargeT >= plan.tiers[state.tier]) {
-    if (plan.pay && !plan.pay(state.tier + 1)) {
+    const free = state.tier < state.free;
+    if (plan.pay && !free && !plan.pay(state.tier + 1)) {
       state.chargeT = plan.tiers[state.tier];
       return;
     }
@@ -86,16 +99,47 @@ function begin(plan: ChargePlan, heldFor: number): void {
   state.primed = 0;
   start(plan.stances[0]);
   climb(plan);
+  state.free = 0;
 }
 
 function overheld(plan: ChargePlan): boolean {
   const state = own<ChargeState>();
-  return plan.overhold !== null && state.tier === 3 && state.chargeT >= plan.tiers[2] + plan.overhold;
+  const top = plan.tiers.length;
+  return plan.overhold !== null && state.tier === top && state.chargeT >= plan.tiers[top - 1] + plan.overhold;
+}
+
+export function raiseCharge(plan: ChargePlan): void {
+  const state = own<ChargeState>();
+  if (state.tier < plan.tiers.length) {
+    state.chargeT = plan.tiers[state.tier];
+    reach(plan, state.tier + 1);
+  }
+}
+
+function takeUpKept(plan: ChargePlan): boolean {
+  const state = own<ChargeState>();
+  const run = hero.run;
+  const evading = run?.def.button === "evade";
+  if (!state.kept || (evading && run.t < freeFrom(run.def))) {
+    return false;
+  }
+  const { t, tier } = state.kept;
+  state.kept = null;
+  if (!buttonHeld("light") || hero.state === "hurt" || (run && !evading)) {
+    return false;
+  }
+  state.free = tier;
+  begin(plan, t);
+  state.pulseAt = NO_CHARGE;
+  return true;
 }
 
 export function tickCharge(plan: ChargePlan, dt: number): void {
   const state = own<ChargeState>();
   const run = hero.run;
+  if (takeUpKept(plan)) {
+    return;
+  }
   if (run && plan.swings.includes(run.id) && run.held && run.t >= plan.holdFrom) {
     begin(plan, run.t);
     return;
@@ -106,7 +150,7 @@ export function tickCharge(plan: ChargePlan, dt: number): void {
   markTiers(state.tier, dt);
   if (!charging(plan)) {
     if (!lifting()) {
-      state.chargeT = NONE;
+      state.chargeT = NO_CHARGE;
     }
     return;
   }
@@ -122,38 +166,6 @@ export function tickCharge(plan: ChargePlan, dt: number): void {
     return;
   }
   climb(plan);
-}
-
-export function letGo(plan: ChargePlan): boolean {
-  if (!charging(plan)) {
-    return false;
-  }
-  const state = own<ChargeState>();
-  const window = plan.trueWindow();
-  const clean = state.tier > 0 && window > 0 && state.chargeT - state.pulseAt - pressLag() <= window;
-  const tier = state.tier;
-  state.chargeT = NONE;
-  return start(plan.releases[tier], { n: clean ? TRUE_MARK : 0 });
-}
-
-export function liftCharge(plan: ChargePlan): boolean {
-  return charging(plan) && start(LIFT);
-}
-
-export function endLift(plan: ChargePlan, cut: boolean): void {
-  const state = own<ChargeState>();
-  if (cut || state.chargeT < 0) {
-    state.chargeT = NONE;
-    return;
-  }
-  const tier = Math.min(3, state.tier + 1);
-  if (!buttonHeld("light")) {
-    state.chargeT = NONE;
-    start(plan.releases[tier]);
-    return;
-  }
-  state.chargeT = plan.tiers[tier - 1];
-  reach(plan, tier);
 }
 
 export function chargeNow(plan: ChargePlan): void {

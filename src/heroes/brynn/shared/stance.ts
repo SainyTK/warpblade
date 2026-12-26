@@ -1,7 +1,7 @@
 import type { MoveDef } from "../../../types/moves";
 
 const HELD = 60;
-const CRAWL = 0.22;
+export const CRAWL = 0.22;
 
 export const stanceMove = (frame: string, squash: readonly [number, number], steer = CRAWL): MoveDef => ({
   name: "Charge",

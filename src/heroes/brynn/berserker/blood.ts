@@ -12,9 +12,11 @@ export interface BloodState {
   roarFor: number;
   redFor: number;
   undyingIn: number;
+  debt: number;
+  debtFor: number;
 }
 
-export const freshBlood = (): BloodState => ({ roarFor: 0, redFor: 0, undyingIn: 0 });
+export const freshBlood = (): BloodState => ({ roarFor: 0, redFor: 0, undyingIn: 0, debt: 0, debtFor: 0 });
 
 export const hpShare = (): number => hero.hp / progress.stats.hp;
 
@@ -67,4 +69,6 @@ export function tickBlood(dt: number): void {
   state.roarFor = Math.max(0, state.roarFor - dt);
   state.redFor = Math.max(0, state.redFor - dt);
   state.undyingIn = Math.max(0, state.undyingIn - dt);
+  state.debtFor = Math.max(0, state.debtFor - dt);
+  state.debt = state.debtFor > 0 ? state.debt : 0;
 }

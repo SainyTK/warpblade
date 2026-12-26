@@ -13,6 +13,7 @@ const STUCK_HOLD = 0.35;
 const SLAB_NEAR = 34;
 const HP_SAFE = 0.55;
 const HP_LOW = 0.3;
+const CYCLONE = "cyclone";
 
 interface Grip {
   holding: boolean;
@@ -46,13 +47,19 @@ function hold(game: Game, pad: Pad, want: number): void {
     return;
   }
   const run = game.state.hero.run;
-  if (!run || (!stances.test(run.id) && clock - grip.since > STUCK_HOLD && run.id !== "lift")) {
+  if (!run || (!stances.test(run.id) && run.id !== CYCLONE && clock - grip.since > STUCK_HOLD && run.id !== "lift")) {
     letGo(pad);
   }
 }
 
-function steerCharge(game: Game, pad: Pad): boolean {
+function steerCharge(game: Game, pad: Pad, crowd: number): boolean {
   const run = game.state.hero.run;
+  if (grip.holding && run?.id === CYCLONE) {
+    if (crowd === 0 || hpShare(game) < HP_LOW) {
+      letGo(pad);
+    }
+    return true;
+  }
   if (!grip.holding || !run || !stances.test(run.id)) {
     return false;
   }
@@ -196,7 +203,7 @@ export const brynn: Bot = {
     }
     const broken = seen.find((s) => s.foe.duel.broken > 0 && s.gap < 90);
     const target = broken ?? near;
-    if (steerCharge(game, pad)) {
+    if (steerCharge(game, pad, crowd)) {
       pad.walk(target.ahead ? 0 : toward(target, hero.face));
       return;
     }

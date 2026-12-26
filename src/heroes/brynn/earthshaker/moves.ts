@@ -3,7 +3,8 @@ import type { MoveDef } from "../../../types/moves";
 import { stanceMove } from "../shared/stance";
 import { WORLD_SPLITTER_FRAMES, WORLD_SPLITTER_MOTION, worldSplitterCues } from "../shared/worldSplitter";
 import { aftershocks } from "./aftershocks";
-import { fault, heave, releaseWave, roarSlabs } from "./blows";
+import { fault, heave, releaseWave } from "./blows";
+import { roarSlabs } from "./slabPlay";
 
 export const EARTH_SWINGS: Readonly<Record<string, MoveDef>> = {
   pound1: {
@@ -42,6 +43,7 @@ export const EARTH_STANCES: Readonly<Record<string, MoveDef>> = {
   brace1: stanceMove("braceA", [1.1, 0.92]),
   brace2: stanceMove("braceB", [1.12, 0.9]),
   brace3: stanceMove("braceB", [1.18, 0.86]),
+  brace4: stanceMove("braceB", [1.28, 0.78]),
 };
 
 export const EARTH_RELEASES: Readonly<Record<string, MoveDef>> = {
@@ -92,8 +94,27 @@ export const EARTH_RELEASES: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.17, until: 0.22, box: [-8, -62, 68, 8], power: 5.5, breaks: 3, push: 140, weight: "crush" }],
     cues: [
       slashAt(0.13, { radius: 66, from: 120, to: -80, width: 32, life: 0.24 }),
-      doAt(0.18, fault),
+      doAt(0.18, (run) => fault(run)),
       doAt(0.18, (run) => releaseWave(3, run)),
+    ],
+  },
+  cataclysm: {
+    name: "Cataclysm",
+    button: "heavy",
+    time: 0.94,
+    cancel: 0.66,
+    armor: [0, 0.3],
+    frames: [
+      { at: 0, frame: "faultA", squash: [0.86, 1.18] },
+      { at: 0.2, frame: "faultB", squash: [1.4, 0.7] },
+      { at: 0.62, frame: "faultC", squash: [0.94, 1.06] },
+    ],
+    motion: [{ at: 0.12, until: 0.22, vx: 160, settle: true }],
+    hits: [{ at: 0.21, until: 0.27, box: [-20, -78, 88, 8], power: 10, breaks: 5, push: 200, weight: "crush" }],
+    cues: [
+      slashAt(0.16, { radius: 84, from: 130, to: -90, width: 42, life: 0.3 }),
+      doAt(0.22, (run) => fault(run, 4)),
+      doAt(0.22, (run) => releaseWave(4, run)),
     ],
   },
 };
