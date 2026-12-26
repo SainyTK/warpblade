@@ -26,7 +26,7 @@ export const mirrormere: StageDef = {
     base: "glasstwin",
     light: hex("#c0e4ff"),
     power: 1,
-    hp: 0.6,
+    hp: 0.72,
     adds: ["rippleblade", "glassbutterfly"],
   },
   twist: { name: "Two of Each", text: "Elites always come in pairs.", elitePairs: true },

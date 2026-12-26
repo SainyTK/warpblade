@@ -26,7 +26,7 @@ export const crater: StageDef = {
     base: "cometknight",
     light: hex("#b090ff"),
     power: 1,
-    hp: 0.65,
+    hp: 0.74,
     adds: ["crystalcrab", "cometwisp"],
   },
   twist: { name: "Thin Air", text: "Everyone jumps higher and flies farther.", heroGravity: 0.8, throws: 1.45 },
