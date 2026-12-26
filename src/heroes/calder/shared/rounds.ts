@@ -4,6 +4,9 @@ import { hero } from "../../../game/state";
 export interface RoundState {
   rounds: number;
   hot: number;
+  last: boolean;
+  high: boolean;
+  airShot: boolean;
 }
 
 export type Round = "hot" | "plain";
@@ -13,7 +16,13 @@ const HOT_POWER = 1.5;
 
 export const roundCap = (): number => CAPS[hero.form] ?? CAPS.base;
 
-export const freshRounds = (): RoundState => ({ rounds: roundCap(), hot: 0 });
+export const freshRounds = (): RoundState => ({
+  rounds: roundCap(),
+  hot: 0,
+  last: false,
+  high: false,
+  airShot: false,
+});
 
 export const roundsLeft = (): number => own<RoundState>().rounds;
 
@@ -25,6 +34,9 @@ export function takeRound(): Round | null {
     return null;
   }
   state.rounds--;
+  state.last = state.rounds === 0;
+  state.high = !hero.ground;
+  state.airShot = state.airShot || state.high;
   if (state.hot > 0) {
     state.hot--;
     return "hot";

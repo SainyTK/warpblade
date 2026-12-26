@@ -4,6 +4,7 @@ import { sfx } from "../../../services/audio";
 import { RAMPS, vfx } from "../../../vfx";
 import { CHEST } from "../shared/aim";
 import { emptyRounds, hotLeft, loadRounds, roundCap, roundsLeft } from "../shared/rounds";
+import { blowSmoke } from "../shared/smoke";
 import { hammer, loaded } from "../shared/sounds";
 
 interface Reload {
@@ -36,6 +37,7 @@ export function startReload(): boolean {
   emptyRounds();
   state.reload = { t: 0, spot: rng.range(SPOT.earliest, SPOT.latest), missed: false };
   hammer();
+  blowSmoke();
   return true;
 }
 

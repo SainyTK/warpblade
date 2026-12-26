@@ -89,6 +89,96 @@
         "ca_ricochet",
         "a bullet ricocheting between targets, bright red trails"
       ]
+    ],
+    "sheet2": [
+      [
+        "ca_last",
+        "one single glowing brass round standing alone in an empty revolver cylinder"
+      ],
+      [
+        "ca_iron",
+        "the heavy iron butt of a gun sword smashing forward, a burst of sparks"
+      ],
+      [
+        "ca_shell",
+        "a brass shell dropped on the floor bursting, a boot sliding away from it"
+      ],
+      [
+        "ca_chamber",
+        "an open revolver cylinder with six empty holes, a bright sword edge crossing it"
+      ],
+      [
+        "ca_high",
+        "a gunner high in the air firing downward, long tracer lines"
+      ],
+      [
+        "ca_smoke",
+        "a dark figure half hidden in a thick cloud of grey powder smoke, two glowing eyes"
+      ],
+      [
+        "ca_si_barrage",
+        "five mortar shells falling in a row from the sky, red, blue and yellow"
+      ],
+      [
+        "ca_si_steam",
+        "fire and ice meeting in a burst of white steam"
+      ],
+      [
+        "ca_si_step",
+        "a heavy boot stepping back, a wide cannon blast in front of it"
+      ],
+      [
+        "ca_si_charge",
+        "a sticky bomb with a blinking light fixed to a dark armoured foe"
+      ],
+      [
+        "ca_si_engine",
+        "a huge siege cannon on wheels firing one endless thick beam, hot barrel"
+      ],
+      [
+        "ca_si_counter",
+        "an olive shield turning back a golden blade while a cannon muzzle flashes behind it"
+      ],
+      [
+        "ca_de_skip",
+        "a bullet skipping off the floor and splitting to the left and the right"
+      ],
+      [
+        "ca_de_cash",
+        "three red crosshair marks turning into a pile of gold coins under crossed guns"
+      ],
+      [
+        "ca_de_long",
+        "a long rifle sight line reaching a tiny far target, a scope ring"
+      ],
+      [
+        "ca_de_hand",
+        "a bullet knocking a sword out of a dark hand, golden sparks"
+      ],
+      [
+        "ca_de_double",
+        "two red dice and a gold coin with a bullet path looping around them twice"
+      ],
+      [
+        "ca_de_juggle",
+        "three gold coins juggled in an arc above a smoking revolver barrel"
+      ],
+      [
+        "ca_mixed",
+        "a revolver cylinder with fire, ice and lightning rounds glowing together, radiant"
+      ],
+      [
+        "ca_battery",
+        "a row of six mortars firing together, a blazing sky full of shells"
+      ],
+      [
+        "ca_akimbo",
+        "two revolvers firing in opposite directions, left and right, blazing muzzle flashes"
+      ],
+      [
+        "ca_breath",
+        "a gold coin hanging still in the air inside a ring of frozen time, dark figures stopped"
+      ]
     ]
   }
 }

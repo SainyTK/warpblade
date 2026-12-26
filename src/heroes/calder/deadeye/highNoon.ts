@@ -9,8 +9,8 @@ import { vfx } from "../../../vfx";
 import { chestY, muzzleX } from "../shared/aim";
 import { muzzleAt } from "../shared/shot";
 import { gunshot } from "../shared/sounds";
-import { ricochet } from "./coin";
 import { FULL_MARKS, markFoe } from "./marks";
+import { ricochet } from "./ricochet";
 
 const SIGHT = 220;
 const MARK_AT = 0.24;
@@ -44,7 +44,7 @@ function fire(): void {
   muzzleAt(x, y, hero.face, 0, 48);
   vfx({ kind: "impactFrame", life: 0.06 });
   vfx({ kind: "speedLines", x: hero.x, y, life: 0.3, color: formRamp()[1] });
-  ricochet(x, y, POWER);
+  ricochet(x, y, { power: POWER });
   shake(0.3, 4);
   gunshot(0.6);
 }

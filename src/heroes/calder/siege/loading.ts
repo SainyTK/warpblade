@@ -4,8 +4,9 @@ import { vfx } from "../../../vfx";
 import { chestY, muzzleX } from "../shared/aim";
 import { emptyRounds, loadRounds, roundCap } from "../shared/rounds";
 import { muzzleAt } from "../shared/shot";
+import { blowSmoke } from "../shared/smoke";
 import { cannon, hammer, loaded } from "../shared/sounds";
-import { applyShell, shellRamp, turnShell } from "./shells";
+import { applyShell, mixed, readyShells, shellRamp, turnShell } from "./shells";
 
 export interface LoadingState {
   loading: number | null;
@@ -38,6 +39,7 @@ function purge(rounds: number): void {
   applyShell(
     hits.map((h) => h.foe),
     2,
+    readyShells(),
   );
   cannon();
 }
@@ -50,6 +52,7 @@ export function startLoading(): boolean {
   purge(emptyRounds());
   state.loading = 0;
   hammer();
+  blowSmoke();
   return true;
 }
 
@@ -63,7 +66,9 @@ export function tickLoading(dt: number): void {
     return;
   }
   state.loading = null;
-  turnShell();
+  if (!mixed()) {
+    turnShell();
+  }
   loadRounds(roundCap());
   loaded(false);
   vfx({ kind: "ring", x: hero.x, y: hero.y - 18, ramp: shellRamp(), radius: 26, life: 0.24, bend: 0.3 });

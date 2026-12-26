@@ -2,6 +2,7 @@ import { tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { MoveRun } from "../../../types/moves";
 import { chestY, muzzleX } from "../shared/aim";
+import { fired } from "../shared/fired";
 import { roundPower, takeRound } from "../shared/rounds";
 import { fireShot, muzzleAt } from "../shared/shot";
 import { gunshot } from "../shared/sounds";
@@ -24,7 +25,7 @@ export function fireAhead(): void {
     dy: 0,
     reach: AHEAD.reach,
     half: AHEAD.half,
-    blow: { power: AHEAD.power, breaks: 0, push: AHEAD.push },
+    blow: fired({ power: AHEAD.power, breaks: 0, push: AHEAD.push }),
     kind: "core",
     move: "shot",
     power: roundPower(round),
@@ -45,7 +46,7 @@ export function fireDown(): void {
     dy: 1,
     reach: DOWN.reach,
     half: DOWN.half,
-    blow: { power: AHEAD.power, breaks: 0, push: 0 },
+    blow: fired({ power: AHEAD.power, breaks: 0, push: 0 }),
     kind: "core",
     move: "shot",
     power: roundPower(round),

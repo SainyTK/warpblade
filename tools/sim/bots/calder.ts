@@ -125,16 +125,29 @@ function inLine(game: Game, seen: readonly Seen[]): Seen[] {
   return seen.filter((s) => s.ahead && s.gap < BEAM_REACH && Math.abs(s.lift) < 24);
 }
 
+const FIRING = new Set(["beamFull", "beamHold"]);
+const BATTERY_ROUNDS = 4;
+
+const heldRank = (game: Game, id: string): number => game.state.progress.build.techniques[id] ?? 0;
+
+const chose = (game: Game, id: string): boolean => game.state.progress.build.ascension === id;
+
 function siegeBrace(game: Game, pad: Pad, seen: readonly Seen[]): boolean {
   const run = game.state.hero.run;
+  const line = inLine(game, seen);
+  const engine = heldRank(game, "ca_si_engine") > 0;
+  if (engine && FIRING.has(run?.id)) {
+    pad.hold("core", line.length > 0);
+    return true;
+  }
   if (run?.id !== "brace") {
     return false;
   }
-  const line = inLine(game, seen);
   const big = line.some((s) => s.foe.rank !== "minion" || s.foe.duel.steel > 0);
   const threat = seen.some((s) => s.foe.duel.tell === "gold" && s.ahead && s.gap < THREAT);
   const enough = line.length >= 3 || big ? run.n >= 3 : run.n >= 2;
-  pad.hold("core", threat || !enough);
+  const goesOn = engine && enough && line.length > 0;
+  pad.hold("core", threat || !enough || goesOn);
   return true;
 }
 
@@ -150,7 +163,8 @@ function siege(game: Game, pad: Pad, near: Seen, seen: readonly Seen[], crowd: n
     tap(pad, "burst");
     return;
   }
-  if (hero.energy >= 40 && crowd >= 3) {
+  const battery = chose(game, "ca_battery");
+  if (battery ? own.rounds >= BATTERY_ROUNDS && line.length >= 2 : hero.energy >= 40 && crowd >= 3) {
     tap(pad, "skill");
     return;
   }
@@ -228,7 +242,7 @@ export const calder: Bot = {
     const { hero } = game.state;
     const own: Own = game.combat.own();
     pad.hold("down", false);
-    if (hero.form === "base" || (hero.form === "siege" && hero.run?.id !== "brace")) {
+    if (hero.form === "base" || (hero.form === "siege" && hero.run?.id !== "brace" && !FIRING.has(hero.run?.id))) {
       pad.hold("core", false);
     }
     if (hero.form === "deadeye" && coinInBand(game) && own.rounds > 0) {

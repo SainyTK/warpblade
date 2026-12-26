@@ -1,5 +1,6 @@
 import { boxFrom, strike, tech } from "../../../combat";
 import { hero } from "../../../game/state";
+import { fired } from "../shared/fired";
 import { muzzleAt } from "../shared/shot";
 import { markFoe } from "./marks";
 
@@ -15,7 +16,7 @@ export function crossBehind(): void {
   muzzleAt(hero.x - hero.face * 22, hero.y - 20, -hero.face, 0, 30);
   const hits = strike(
     boxFrom(hero.x, hero.y, hero.face, BEHIND),
-    { power: POWER, breaks: 1, push: 120, around: true },
+    fired({ power: POWER, breaks: 1, push: 120, around: true }),
     { kind: "heavy", move: "crossed" },
   );
   for (const { foe } of hits) {

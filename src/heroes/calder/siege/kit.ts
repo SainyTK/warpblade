@@ -6,34 +6,40 @@ import {
   pressLight,
   refuseCore,
   type StringSpec,
-  slam,
   spendBurst,
   start,
-  strikeAround,
-  strikeFoe,
-  tech,
 } from "../../../combat";
-import { ignite } from "../../../game/enemies/burn";
-import { enemyCenter } from "../../../game/enemies/enemy";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
-import type { Button, Landed, MoveRun } from "../../../types/moves";
-import { vfx } from "../../../vfx";
+import type { Button, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import { landWithRounds } from "../shared/fired";
+import { gunnerBegan, gunnerLanded, gunnerShape } from "../shared/gunner";
 import { riteRounds } from "../shared/rites";
 import { freshRounds, type RoundState, roundCap, roundsLeft, takeRound } from "../shared/rounds";
-import { fireBeam } from "./beam";
-import { BRACE_FULL, beginBrace, bracedPace, braceMeets, bracing, tickBrace } from "./brace";
+import { freshSmoke, type SmokeState, smokeAlpha, smoked, tickSmoke } from "../shared/smoke";
+import { fireBeam, firePulse } from "./beam";
+import {
+  BRACE_FULL,
+  type BraceState,
+  beginBrace,
+  bracedPace,
+  braceMeets,
+  bracing,
+  freshBrace,
+  tickBrace,
+} from "./brace";
+import { type ChargeState, chargeViews, freshCharges, tickCharges } from "./charges";
+import { endPulse, feedEngine, firingOn, tickEngine } from "./engine";
+import { crash, pyre, shellLanded, stepBlast } from "./heavyShells";
 import { freshLoading, type LoadingState, loadingFor, loadTime, startLoading, tickLoading } from "./loading";
+import { batteryStands } from "./mortar";
 import { SIEGE_MOVES } from "./moves";
-import { applyShell, freshShells, type ShellState, shellName, shellNow, shellRamp } from "./shells";
+import { carryRound, emptyBreech, freshShells, type ShellState, shellName, shellNow } from "./shells";
 
-interface SiegeState extends RoundState, ShellState, LoadingState {}
+interface SiegeState extends RoundState, ShellState, LoadingState, BraceState, ChargeState, SmokeState {}
 
 const LOADING_PACE = 0.6;
-const SHELL_LEVEL = 2;
-const CRASH = { radius: 44, power: 2.4, push: 160 } as const;
-const SHATTER = { power: 3, breaks: 2 } as const;
-const PYRE = { radius: 40, power: 1.2, burn: 2 } as const;
+const LAST_CUT = "cut2";
 
 const spec = (): StringSpec => {
   const heavy = roundsLeft() > 0 ? "cannon" : "bash";
@@ -52,6 +58,17 @@ function pressCore(): boolean {
   return start("brace");
 }
 
+function pressSkill(): boolean {
+  if (!batteryStands()) {
+    return start("mortar");
+  }
+  if (roundsLeft() < 1) {
+    refuseCore();
+    return true;
+  }
+  return start("battery");
+}
+
 function press(button: Button): boolean {
   switch (button) {
     case "light":
@@ -63,7 +80,7 @@ function press(button: Button): boolean {
     case "core":
       return pressCore();
     case "skill":
-      return start("mortar");
+      return pressSkill();
     case "burst":
       return spendBurst() && start("burst");
   }
@@ -72,95 +89,83 @@ function press(button: Button): boolean {
 function tick(dt: number): void {
   tickLoading(dt);
   tickBrace();
-  if (roundsLeft() === 0 && loadingFor() === null && !bracing() && hero.run?.id !== "burst") {
+  tickEngine();
+  tickCharges(dt);
+  tickSmoke(dt);
+  const busy = bracing() || firingOn() || hero.run?.id === "burst";
+  if (roundsLeft() === 0 && loadingFor() === null && !busy) {
     startLoading();
   }
 }
 
+function loadBreech(run: MoveRun): void {
+  emptyBreech();
+  run.n = takeRound() ? 1 : 0;
+  if (run.n > 0) {
+    carryRound();
+  }
+}
+
 function began(run: MoveRun): void {
-  if (run.id === "brace") {
-    beginBrace(run);
-  }
-  if (run.id === "beamFire" || run.id === "beamFull") {
-    fireBeam(run.n);
-  }
-  if (run.id === "execute" && riteRounds()) {
-    own<LoadingState>().loading = null;
-  }
-  if (run.id === "cannon" || run.id === "crash") {
-    run.n = takeRound() ? 1 : 0;
-  }
-}
-
-function ended(run: MoveRun): void {
-  if (run.id !== "crash" || !hero.ground || run.n === 0) {
-    return;
-  }
-  const hits = strikeAround(
-    hero.x,
-    hero.y - 10,
-    CRASH.radius,
-    { power: CRASH.power, breaks: 1, push: CRASH.push },
-    { kind: "heavy", move: "crash" },
-  );
-  applyShell(
-    hits.map((h) => h.foe),
-    SHELL_LEVEL,
-  );
-  slam(hero.x, hero.y, 64, shellRamp());
-}
-
-function shatter(hit: Landed): void {
-  hit.foe.frozen = 0;
-  const [x, y] = enemyCenter(hit.foe);
-  vfx({ kind: "book", book: "shards", x, y, ramp: shellRamp("ice"), size: 60, life: 0.3 });
-  strikeFoe(
-    hit.foe,
-    { power: SHATTER.power, breaks: SHATTER.breaks, weight: "crush" },
-    { kind: "core", move: "shatter" },
-  );
-}
-
-function landed(hit: Landed): void {
-  if (hit.kind !== "heavy") {
-    return;
-  }
-  if (hit.foe.frozen > 0 && tech("ca_si_ice") > 1 && !hit.killed) {
-    shatter(hit);
-  }
-  if (hit.move === "cannon" && hero.run?.id === "cannon" && hero.run.n > 0) {
-    applyShell([hit.foe], SHELL_LEVEL);
+  gunnerBegan(run);
+  switch (run.id) {
+    case "brace":
+      beginBrace(run);
+      break;
+    case "beamFire":
+    case "beamFull":
+      fireBeam(run.n);
+      break;
+    case "beamHold":
+      firePulse();
+      break;
+    case "cannon":
+    case "crash":
+      loadBreech(run);
+      break;
+    case "execute":
+      if (riteRounds()) {
+        own<LoadingState>().loading = null;
+      }
+      break;
   }
 }
 
-function felled(hit: Landed): void {
-  if (hit.foe.burn <= 0 || tech("ca_si_fire") < 2) {
-    return;
-  }
-  const [x, y] = enemyCenter(hit.foe);
-  vfx({ kind: "book", book: "flame", x, y, ramp: shellRamp("fire"), size: PYRE.radius * 2, life: 0.3 });
-  const hits = strikeAround(
-    x,
-    y,
-    PYRE.radius,
-    { power: PYRE.power, breaks: 0.5, push: 60 },
-    { kind: "core", move: "pyre", but: new Set([hit.foe]) },
-  );
-  for (const { foe } of hits) {
-    ignite(foe, PYRE.burn);
+function ended(run: MoveRun, cut: boolean): void {
+  endPulse(run, cut);
+  if (run.id === "crash" && hero.ground && run.n > 0) {
+    crash();
   }
 }
 
 export const SIEGE_GUNNER: HeroKit = {
   moves: SIEGE_MOVES,
-  own: (): SiegeState => ({ ...freshRounds(), ...freshShells(), ...freshLoading() }),
+  own: (): SiegeState => ({
+    ...freshRounds(),
+    ...freshShells(),
+    ...freshLoading(),
+    ...freshBrace(),
+    ...freshCharges(),
+    ...freshSmoke(),
+  }),
   press,
   tick,
   began,
   ended,
-  landed,
-  felled,
+  shape: (hit: HitSpec, run: MoveRun | null) => stepBlast(gunnerShape(hit, run), run),
+  landed(hit: Landed) {
+    gunnerLanded(hit, LAST_CUT);
+    shellLanded(hit);
+  },
+  felled(hit: Landed) {
+    pyre(hit);
+    feedEngine(hit);
+  },
   meets: braceMeets,
+  landedOnFloor: landWithRounds,
+  hidden: smoked,
+  alpha: smokeAlpha,
+  views: chargeViews,
   stands: () => (loadingFor() !== null && hero.state === "idle" ? { frame: "load" } : null),
   pace: () => (bracing() ? bracedPace() : loadingFor() !== null ? LOADING_PACE : 1),
   gauge: () => {

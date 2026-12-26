@@ -1,4 +1,4 @@
-import { ascended, start, tech } from "../../../combat";
+import { ascended, own, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { BlowAnswer, FoeBlow, MoveRun } from "../../../types/moves";
@@ -6,12 +6,19 @@ import { vfx } from "../../../vfx";
 import { chestY, muzzleX } from "../shared/aim";
 import { takeRound } from "../shared/rounds";
 import { FULL_LEVEL } from "./beam";
-import { shellRamp } from "./shells";
+import { carryRound, emptyBreech, shellRamp } from "./shells";
 
 const STEP = 0.4;
 const FULL_TIME = 1.2;
 const SOAK = 0.5;
 const GLOW_LIFE = 0.03;
+const COUNTER_WITHIN = 0.18;
+
+export interface BraceState {
+  answering: boolean;
+}
+
+export const freshBrace = (): BraceState => ({ answering: false });
 
 export const BRACE_FULL = FULL_TIME;
 
@@ -24,7 +31,11 @@ function stepUp(run: MoveRun): void {
 }
 
 export function beginBrace(run: MoveRun): void {
+  emptyBreech();
   run.n = takeRound() ? 1 : 0;
+  if (run.n > 0) {
+    carryRound();
+  }
 }
 
 function release(run: MoveRun): void {
@@ -33,11 +44,18 @@ function release(run: MoveRun): void {
 
 export function tickBrace(): void {
   const run = bracing();
+  const state = own<BraceState>();
+  if (state.answering) {
+    state.answering = false;
+    start("beamFull", { n: FULL_LEVEL, face: hero.face });
+    return;
+  }
   if (!run) {
     return;
   }
   const wanted = Math.min(FULL_LEVEL, 1 + Math.floor(run.t / STEP));
   if (run.n < wanted && takeRound()) {
+    carryRound();
     stepUp(run);
   }
   vfx({
@@ -63,6 +81,11 @@ export function braceMeets(blow: FoeBlow): BlowAnswer {
   }
   if (blow.red) {
     return ascended("ca_juggernaut") ? { kind: "soak", share: SOAK } : null;
+  }
+  const counters = tech("ca_si_counter");
+  if (counters > 0 && run.t <= COUNTER_WITHIN) {
+    own<BraceState>().answering = counters > 1;
+    return { kind: "counter" };
   }
   const filled = tech("ca_si_brace") > 1 ? FULL_LEVEL : Math.min(FULL_LEVEL, run.n + 1);
   while (run.n < filled) {
