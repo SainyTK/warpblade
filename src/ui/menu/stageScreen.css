@@ -120,9 +120,18 @@
     grid-template-rows: auto 1fr;
   }
   .stage-art {
-    min-height: 180px;
+    min-height: 144px;
     border-right: 0;
     border-bottom: 2px solid var(--line);
+  }
+  .stage-picture {
+    width: 384px;
+    height: 216px;
+  }
+  .stage-boss {
+    bottom: 27px;
+    max-height: 108px;
+    object-fit: contain;
   }
   .stage-info {
     align-content: start;
