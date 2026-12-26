@@ -564,6 +564,7 @@ A leg is a stretch of the stage clock played on any open stage (`LegPlan`): it s
 - **Expedition**: six legs of 50 s of clock each, played at x0.62 so a leg lasts about 80 s and the hero grows from level 1 to 30 over the journey.
   The goals are Hold (the clock), Hunt (three Rift gates), Duel (the mini boss) and Lord (the boss, always the sixth leg).
   Each door shows its stage, its goal and what it pays: a Pact, two techniques, mending or gold.
+  Foes drop x0.65 of their stage gold in an Expedition (`EXPEDITION.foeGold`), since its legs are short and crowded.
   The hero heals 20% between legs and the crystal keeps its cracks.
   After the sixth leg every further one plays the end of the clock with foes at x1.28 HP and x1.12 damage a leg.
   A journey is saved between legs and can be picked up again.

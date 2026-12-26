@@ -107,7 +107,7 @@ export function chooseDoor(index: number): Door | null {
   wearCarried(journey.carried);
   const depth = Math.max(0, journey.leg - EXPEDITION.legs);
   const { foeHp, foeDamage } = EXPEDITION.perDeepLeg;
-  setDepthRates({ foeHp: foeHp ** depth, foeDamage: foeDamage ** depth });
+  setDepthRates({ foeHp: foeHp ** depth, foeDamage: foeDamage ** depth, gold: EXPEDITION.foeGold });
   enterLeg(door.stage, expeditionLeg(journey.leg, door, journey.crystal), "");
   return door;
 }

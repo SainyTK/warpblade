@@ -11,6 +11,7 @@ export const EXPEDITION = {
   huntGates: 3,
   legMend: 0.2,
   mendPay: { hero: 0.6, crystal: 0.35 },
+  foeGold: 0.65,
   goldPay: 90,
   goldPerLeg: 15,
   perDeepLeg: { foeHp: 1.28, foeDamage: 1.12 },
