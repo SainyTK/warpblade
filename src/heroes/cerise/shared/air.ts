@@ -1,8 +1,10 @@
-import { bookAt, downHeld, ghostAt, slam, start, strikeAround } from "../../../combat";
+import { bookAt, doAt, downHeld, ghostAt, slam, start, strikeAround } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { MoveDef, MoveRun } from "../../../types/moves";
+import { airStabs, airTempo } from "./common";
 
 const SWOOP_SHOCK = { radius: 28, power: 1.1 } as const;
+const AIR_STABS_AT = 0.26;
 
 export interface AirLook {
   lungeWind: string;
@@ -63,6 +65,7 @@ export const airMoves = (look: AirLook): Record<string, MoveDef> => ({
     cues: [
       bookAt(0.1, { book: "thrust", ahead: 30, up: 18, size: 64, stretch: 1.7, life: 0.13 }),
       ...ghostAt(0.12, 0.17, 0.22),
+      doAt(AIR_STABS_AT, airStabs),
     ],
   },
   swoop: {
@@ -100,4 +103,4 @@ export function swoopLands(run: MoveRun): void {
   slam(hero.x + hero.face * 10, hero.y, 40);
 }
 
-export const pressAirHeavy = (): boolean => start(downHeld() ? "swoop" : "airLunge");
+export const pressAirHeavy = (): boolean => (downHeld() ? start("swoop") : start("airLunge", { n: airTempo() }));

@@ -6,6 +6,7 @@ import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import type { BlowAnswer, Button, FoeBlow, MoveDef } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { runFarther } from "./common";
 
 export interface RiposteState {
   met: Enemy | null;
@@ -56,9 +57,10 @@ function runThrough(): void {
     return;
   }
   const from = hero.x;
-  const to = moveHeroX(hero.x, hero.y, foe.x + hero.face * (enemyHalfWidth(foe) + BEHIND));
+  const behind = moveHeroX(hero.x, hero.y, foe.x + hero.face * (enemyHalfWidth(foe) + BEHIND));
   ghost(0.3);
   strikeFoe(foe, { ...RUN_THROUGH, weight: "heavy" }, { kind: "core", move: "runThrough", fromX: from });
+  const to = runFarther(foe, behind);
   hero.x = to;
   vfx({
     kind: "line",

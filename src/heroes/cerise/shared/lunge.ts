@@ -15,6 +15,7 @@ import {
 import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { FrameSpec, HitSpec, MoveCue, MoveDef, MoveRun } from "../../../types/moves";
+import { coupHolds, lungeBreaks, RETREAT_STABS, retreatStabs } from "./common";
 import { spendTempo, type TempoState, tempoOf } from "./tempo";
 
 const TAG = "lunge";
@@ -34,7 +35,7 @@ export interface LungeLook {
   most: number;
 }
 
-function stab(k: number): void {
+export function stab(k: number): void {
   strike(
     boxFrom(hero.x, hero.y, hero.face, STAB_BOX),
     { power: STAB.power, breaks: 0, push: STAB.push, weight: "light" },
@@ -70,15 +71,16 @@ function stabFrames(most: number): FrameSpec[] {
 }
 
 export function lungeMove(look: LungeLook): MoveDef {
+  const most = look.most + RETREAT_STABS;
   return {
     name: look.name,
     button: "heavy",
-    time: stabTime(look.most) + AFTER,
+    time: stabTime(most) + AFTER,
     cancel: STAB.first,
     frames: [
       { at: 0, frame: "lungeA", squash: [0.9, 1.08] },
       { at: DASH.from + 0.02, frame: "lungeB", squash: [1.28, 0.84] },
-      ...stabFrames(look.most),
+      ...stabFrames(most),
     ],
     motion: [{ at: DASH.from, until: DASH.to, vx: DASH_SPEED * look.reach }],
     hits: [{ at: BLOW_AT, until: DASH.to, box: [-6, -30, 30, -8], power: POWER.least, breaks: 1, push: 50, tag: TAG }],
@@ -87,7 +89,7 @@ export function lungeMove(look: LungeLook): MoveDef {
       dustAt(DASH.from, 5),
       bookAt(BLOW_AT - 0.01, { book: "thrust", ahead: 30, up: 18, size: 70, stretch: 1.8, life: 0.14 }),
       ...ghostAt(0.17, 0.21, 0.25),
-      ...Array.from({ length: look.most + 1 }, (_, k) => stabCue(k)),
+      ...Array.from({ length: most + 1 }, (_, k) => stabCue(k)),
     ],
   };
 }
@@ -96,7 +98,7 @@ export function lungeShape(spec: HitSpec, run: MoveRun | null): HitSpec {
   if (spec.tag !== TAG || !run) {
     return spec;
   }
-  return { ...spec, power: POWER.least + POWER.perTempo * run.n, breaks: 1 + run.n / 2 };
+  return { ...spec, power: POWER.least + POWER.perTempo * run.n, breaks: 1 + run.n / 2 + lungeBreaks(run) };
 }
 
 export function lungeMoves(look: LungeLook): Record<string, MoveDef> {
@@ -110,8 +112,11 @@ export const lungeId = (): string => (tech("ce_lunge") > 0 ? "lungeLong" : "lung
 
 export function pressLunge(id = lungeId()): boolean {
   const spent = tempoOf();
-  if (!start(id, { n: spent })) {
+  if (!start(id, { n: spent + retreatStabs() })) {
     return false;
+  }
+  if (coupHolds()) {
+    return true;
   }
   spendTempo();
   if (tech("ce_lunge") > 1 && spent > 0) {

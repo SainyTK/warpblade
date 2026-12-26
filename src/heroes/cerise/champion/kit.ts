@@ -1,9 +1,19 @@
-import { ascended, breakFoe, deny, downHeld, giveBurst, heal, spendBurst, start, tech } from "../../../combat";
+import { ascended, deny, downHeld, own, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
 import { pressAirHeavy, swoopLands } from "../shared/air";
 import { beatOpen } from "../shared/beat";
+import {
+  breakPhrase,
+  type CommonState,
+  commonBegan,
+  commonEnded,
+  commonLanded,
+  commonShape,
+  commonTick,
+  freshCommon,
+} from "../shared/common";
 import { type DanceState, freshDance, passBegan, passEnded, perfectStep } from "../shared/dance";
 import { lungeId, lungeShape, pressLunge } from "../shared/lunge";
 import { choose, choosing, freshRiposte, type RiposteState, riposte } from "../shared/riposte";
@@ -20,26 +30,28 @@ import {
   tickTempo,
 } from "../shared/tempo";
 import { pressChallenge } from "./challenge";
-import { freshLastDuel, inLastDuel, type LastDuelState, lastDuelReady, tickLastDuel } from "./lastDuel";
+import { daggerMeets } from "./dagger";
+import { type DebtState, freshDebt, noteStriker, runUpDebt } from "./debt";
+import { freshLastDuel, type LastDuelState, lastDuelReady, tickLastDuel } from "./lastDuel";
 import { CHAMPION_MOVES, CHAMPION_TEMPO, MEASURE } from "./moves";
-import {
-  againstRival,
-  foeAhead,
-  freshRival,
-  nameRival,
-  type RivalState,
-  rivalOf,
-  score,
-  strikeOnlookers,
-  tickRival,
-} from "./rival";
+import { landedOnRival } from "./onRival";
+import { freshQuarrel, type QuarrelState, tickQuarrel } from "./quarrel";
+import { againstRival, foeAhead, freshRival, nameRival, type RivalState, rivalOf, score, tickRival } from "./rival";
+import { freshUntouched, losePoise, type UntouchedState } from "./untouched";
 
-interface ChampionState extends TempoState, RiposteState, RivalState, LastDuelState, DanceState {}
+interface ChampionState
+  extends TempoState,
+    RiposteState,
+    RivalState,
+    LastDuelState,
+    DanceState,
+    CommonState,
+    DebtState,
+    QuarrelState,
+    UntouchedState {}
 
 const FAR = { least: 40, twice: 160, thrice: 240 } as const;
 const ARENA_SHARE = 0.5;
-const HONOUR_HEAL = 0.07;
-const LAST_MEASURE = "measure4On";
 
 function lungeAtRival(): string {
   const rival = rivalOf();
@@ -94,7 +106,8 @@ function press(button: Button): boolean {
 function meets(blow: FoeBlow): BlowAnswer {
   const rival = rivalOf();
   const against = rival !== null && blow.foe === rival;
-  const answer = riposte(blow, against);
+  const answer = riposte(blow, against) ?? daggerMeets(blow);
+  noteStriker(blow);
   if (answer?.kind === "counter" && against) {
     score();
     if (tech("ce_c_point") > 0) {
@@ -107,44 +120,27 @@ function meets(blow: FoeBlow): BlowAnswer {
   return answer;
 }
 
-const onBeat = (run: MoveRun | null): boolean => run?.def.button === "light" && run.id.endsWith("On");
-
-function landedOnRival(hit: Landed): void {
-  if (hit.kind === "light" || hit.kind === "heavy") {
-    strikeOnlookers(hit);
-  }
-  const run = hero.run;
-  if (hit.kind === "light" && onBeat(run) && hit.move === run?.id) {
-    if (tech("ce_c_measure") > 0) {
-      gainTempo(CHAMPION_TEMPO);
-    }
-    if (inLastDuel() || (run?.id === LAST_MEASURE && tech("ce_c_measure") > 1)) {
-      score();
-    }
-  }
-  if (hit.spec.tag === "lunge" && tech("ce_c_lunge") > 0) {
-    breakFoe(hit.foe, 1);
-  }
-  if (hit.kind === "execute" && tech("ce_c_honor") > 0) {
-    heal(HONOUR_HEAL);
-  }
-  if (hit.kind === "execute" && tech("ce_c_honor") > 1) {
-    giveBurst(100);
-  }
-}
-
 function landed(hit: Landed): void {
-  if (hit.foe === rivalOf()) {
+  commonLanded(hit);
+  if (hit.foe === own<ChampionState>().rival) {
     landedOnRival(hit);
   }
 }
 
+function hurt(damage: number): void {
+  tempoHurt();
+  breakPhrase();
+  runUpDebt(damage);
+  losePoise();
+}
+
 function ended(run: MoveRun): void {
   swoopLands(run);
+  commonEnded(run);
   passEnded(run, CHAMPION_TEMPO);
 }
 
-const shape = (spec: HitSpec, run: MoveRun | null): HitSpec => lungeShape(tempoShape(spec, run), run);
+const shape = (spec: HitSpec, run: MoveRun | null): HitSpec => lungeShape(tempoShape(commonShape(spec, run), run), run);
 
 export const CRIMSON_CHAMPION: HeroKit = {
   moves: CHAMPION_MOVES,
@@ -154,20 +150,29 @@ export const CRIMSON_CHAMPION: HeroKit = {
     ...freshRival(),
     ...freshLastDuel(),
     ...freshDance(),
+    ...freshCommon(),
+    ...freshDebt(),
+    ...freshQuarrel(),
+    ...freshUntouched(),
   }),
   press,
   tick(dt) {
     tickTempo(dt);
+    commonTick(dt);
+    tickQuarrel(dt);
     tickRival(dt);
     tickLastDuel(dt);
   },
-  began: passBegan,
+  began(run) {
+    passBegan(run);
+    commonBegan(run);
+  },
   ended,
   shape,
   against: againstRival,
   landed,
   meets,
-  hurt: tempoHurt,
+  hurt,
   perfect: () => perfectStep(CHAMPION_TEMPO),
   haste: tempoHaste,
   gauge: () => ({
