@@ -1,119 +1,46 @@
-import { addObject, ascended, formRamp, type HeroObject, objectsTagged, strikeAround, tech } from "../../../combat";
+import { addObject, ascended, type HeroObject, objectsTagged, tech } from "../../../combat";
 import { stageBounds } from "../../../game/adventure";
-import { enemyCenter } from "../../../game/enemies/enemy";
-import { game, hero } from "../../../game/state";
-import { shake } from "../../../game/world";
+import { hero } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import { approach } from "../../../utils/math";
 import { vfx } from "../../../vfx";
-import { WORLD_TAG } from "../shared/blows";
+import {
+  blind,
+  burstGreat,
+  cut,
+  drag,
+  GREAT,
+  puff,
+  STORM_HEIGHT,
+  type StormBody,
+  stormRadius,
+  TORNADO,
+} from "./stormWork";
 
 export const STORM_TAG = "zafir-storm";
 
-const TORNADO = {
-  radius: 24,
-  seconds: 6,
-  reach: 64,
-  drag: 90,
-  every: 0.3,
-  power: 0.45,
-  breaks: 0.15,
-  most: 2,
-  grow: 0.25,
-  biggest: 2,
-} as const;
-const GREAT = {
-  radius: 44,
-  seconds: 4,
-  reach: 120,
-  drag: 150,
-  every: 0.25,
-  power: 0.8,
-  breaks: 0.5,
-  endPower: 3.2,
-  endBreaks: 2,
-} as const;
-const STORM = { brake: 260, merge: 1.1, puffEvery: 0.18, height: 26, toss: -170, follow: 30, edge: 16 } as const;
+const STORM = { brake: 260, merge: 1.1, apart: 1.2, puffEvery: 0.18, follow: 30, edge: 16 } as const;
+const HEART_PACE = 130;
+const COMES_BACK = { below: 24, push: 280 } as const;
 
-export interface Storm extends HeroObject {
-  x: number;
-  y: number;
+export interface Storm extends HeroObject, StormBody {
   vx: number;
-  size: number;
   left: number;
-  great: boolean;
   carried: boolean;
   gone: boolean;
+  returns: boolean;
   fedBy: object | null;
   end(): void;
 }
 
 export const storms = (): Storm[] => (objectsTagged(STORM_TAG) as Storm[]).filter((s) => !s.gone);
 
-export const stormRadius = (s: Storm): number => (s.great ? GREAT.radius : TORNADO.radius * s.size);
-
 const mostStorms = (): number => TORNADO.most + (ascended("za_haboob") ? 1 : 0);
 
 export const insideStorm = (x: number): Storm | null =>
   storms().find((s) => Math.abs(s.x - x) <= stormRadius(s)) ?? null;
 
-function drag(s: Storm, dt: number): void {
-  const reach = (s.great ? GREAT.reach : TORNADO.reach) * (tech("za_sand_funnel") > 0 ? 2 : 1);
-  const speed = s.great ? GREAT.drag : TORNADO.drag;
-  for (const e of game.enemies) {
-    const [cx] = enemyCenter(e);
-    if (e.hp <= 0 || e.rank === "boss" || Math.abs(cx - s.x) > reach) {
-      continue;
-    }
-    const share = e.rank === "minion" ? 1 : 0.4;
-    e.x += Math.sign(s.x - cx) * Math.min(Math.abs(s.x - cx), speed * share * dt);
-  }
-}
-
-function cut(s: Storm): void {
-  const toss = tech("za_sand_funnel") > 1 ? STORM.toss : undefined;
-  strikeAround(
-    s.x,
-    s.y - STORM.height,
-    stormRadius(s),
-    {
-      power: s.great ? GREAT.power : TORNADO.power,
-      breaks: s.great ? GREAT.breaks : TORNADO.breaks,
-      weight: "light",
-      launch: toss,
-      tag: WORLD_TAG,
-    },
-    { kind: "core", move: s.great ? "greatStorm" : "tornado" },
-  );
-}
-
-function puff(s: Storm): void {
-  const ramp = formRamp();
-  const size = stormRadius(s) * 2.6;
-  vfx({ kind: "book", book: "tornado", x: s.x, y: s.y - size * 0.4, ramp, size, life: 0.4, layer: "back" });
-  if (s.great) {
-    vfx({ kind: "ring", x: s.x, y: s.y - STORM.height, ramp, radius: GREAT.radius, life: 0.3, bend: 0.4 });
-  }
-}
-
-function burstGreat(s: Storm): void {
-  strikeAround(
-    s.x,
-    s.y - STORM.height,
-    GREAT.radius * 1.3,
-    { power: GREAT.endPower, breaks: GREAT.endBreaks, launch: -240, push: 120, tag: WORLD_TAG },
-    { kind: "core", move: "greatStorm" },
-  );
-  const ramp = formRamp();
-  vfx({ kind: "book", book: "burstHeavy", x: s.x, y: s.y - STORM.height, ramp, size: 120, life: 0.3 });
-  vfx({ kind: "ring", x: s.x, y: s.y - STORM.height, ramp, radius: 70, life: 0.36, bend: 0.9 });
-  shake(0.22, 3);
-  sfx.boom();
-  if (tech("za_sand_glass") > 1) {
-    raiseStorm(s.x - GREAT.radius, s.y);
-    raiseStorm(s.x + GREAT.radius, s.y);
-  }
-}
+export const otherStorm = (from: Storm): Storm | null => storms().find((s) => s !== from) ?? null;
 
 function trim(): void {
   const small = storms().filter((s) => !s.great);
@@ -131,8 +58,10 @@ function merge(a: Storm, b: Storm): void {
     great.left += GREAT.seconds / 2;
     return;
   }
-  makeStorm(x, a.y, true);
-  vfx({ kind: "punch", x, y: a.y - STORM.height, zoom: 0.05, life: 0.3 });
+  const made = makeStorm(x, a.y, true);
+  made.vx = (a.vx + b.vx) / 2;
+  made.returns = a.returns || b.returns;
+  vfx({ kind: "punch", x, y: a.y - STORM_HEIGHT, zoom: 0.05, life: 0.3 });
   sfx.thunder();
 }
 
@@ -148,8 +77,40 @@ function meet(s: Storm): void {
   }
 }
 
+function crowded(s: Storm): boolean {
+  const gap = Math.abs(s.x - hero.x);
+  return storms().some(
+    (o) =>
+      o !== s && Math.abs(o.x - hero.x) < gap && Math.abs(o.x - s.x) < (stormRadius(s) + stormRadius(o)) * STORM.apart,
+  );
+}
+
+function drift(s: Storm, dt: number): void {
+  const { left, right } = stageBounds();
+  if (s.carried) {
+    s.x = hero.x;
+  } else if (s.follows) {
+    s.x = approach(s.x, hero.x, HEART_PACE * dt);
+  } else if (ascended("za_haboob") && s.vx === 0 && !crowded(s)) {
+    s.x = approach(s.x, hero.x, STORM.follow * dt);
+  }
+  s.x = Math.min(right - STORM.edge, Math.max(left + STORM.edge, s.x + s.vx * dt));
+  s.vx = approach(s.vx, 0, STORM.brake * dt);
+  if (s.returns && Math.abs(s.vx) < COMES_BACK.below) {
+    s.returns = false;
+    s.vx = Math.sign(hero.x - s.x) * COMES_BACK.push;
+  }
+}
+
+function endGreat(s: Storm): void {
+  burstGreat(s);
+  if (tech("za_sand_glass") > 1) {
+    raiseTornado(s.x - GREAT.radius, s.y);
+    raiseTornado(s.x + GREAT.radius, s.y);
+  }
+}
+
 function makeStorm(x: number, y: number, great: boolean): Storm {
-  const { left: wallLeft, right: wallRight } = stageBounds();
   let next = 0;
   let puffIn = 0;
   const storm: Storm = {
@@ -160,8 +121,10 @@ function makeStorm(x: number, y: number, great: boolean): Storm {
     size: 1,
     left: great ? GREAT.seconds * (tech("za_sand_glass") > 0 ? 2 : 1) : TORNADO.seconds,
     great,
+    follows: great && tech("za_sand_heart") > 0 && Math.abs(hero.x - x) <= GREAT.radius,
     carried: false,
     gone: false,
+    returns: false,
     fedBy: null,
     end() {
       storm.gone = true;
@@ -173,14 +136,9 @@ function makeStorm(x: number, y: number, great: boolean): Storm {
       storm.left -= dt;
       next -= dt;
       puffIn -= dt;
-      if (storm.carried) {
-        storm.x = hero.x;
-      } else if (ascended("za_haboob") && storm.vx === 0) {
-        storm.x = approach(storm.x, hero.x, STORM.follow * dt);
-      }
-      storm.x = Math.min(wallRight - STORM.edge, Math.max(wallLeft + STORM.edge, storm.x + storm.vx * dt));
-      storm.vx = approach(storm.vx, 0, STORM.brake * dt);
+      drift(storm, dt);
       drag(storm, dt);
+      blind(storm);
       if (next <= 0) {
         next = great ? GREAT.every : TORNADO.every;
         cut(storm);
@@ -193,23 +151,48 @@ function makeStorm(x: number, y: number, great: boolean): Storm {
       if (storm.left > 0 || storm.gone) {
         return !storm.gone;
       }
-      if (great) {
-        burstGreat(storm);
-      }
       storm.gone = true;
+      if (great) {
+        endGreat(storm);
+      }
       return false;
     },
   };
   return addObject(storm);
 }
 
-export function raiseStorm(x: number, y: number, trimmed = true): Storm {
+export function raiseTornado(x: number, y: number, trimmed = true): Storm {
   const storm = makeStorm(x, y, false);
   if (trimmed) {
     trim();
   }
   sfx.swingHeavy(0.7);
   return storm;
+}
+
+function raiseKhamsin(x: number, y: number): void {
+  for (const s of storms().filter((storm) => storm.great)) {
+    s.left = 0;
+  }
+  makeStorm(x, y, true);
+  sfx.thunder();
+}
+
+export function flingStorm(x: number, y: number): void {
+  if (ascended("za_khamsin")) {
+    raiseKhamsin(x, y);
+    return;
+  }
+  raiseTornado(x, y);
+}
+
+export function burstStorm(s: Storm): void {
+  if (s.great) {
+    s.gone = true;
+    endGreat(s);
+    return;
+  }
+  s.end();
 }
 
 export function growStorm(s: Storm, push: number): void {

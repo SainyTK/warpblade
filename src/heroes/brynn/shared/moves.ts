@@ -75,6 +75,21 @@ export const BRYNN_SHARED: Readonly<Record<string, MoveDef>> = {
     hits: [{ at: 0.12, until: 0.2, box: [-6, -44, 52, 16], power: 1.3, push: 60 }],
     cues: [slashAt(0.09, { radius: 46, from: 110, to: -80, width: 18 })],
   },
+  chop2: {
+    name: "Second Chop",
+    button: "light",
+    time: 0.44,
+    link: 0.32,
+    gravity: 0.35,
+    steer: 0.4,
+    lands: true,
+    frames: [
+      { at: 0, frame: "airA", squash: [0.9, 1.1] },
+      { at: 0.1, frame: "airB", squash: [1.18, 0.86] },
+    ],
+    hits: [{ at: 0.12, until: 0.2, box: [-10, -46, 54, 20], power: 1.6, push: 40 }],
+    cues: [slashAt(0.09, { radius: 50, from: 140, to: -100, width: 24 })],
+  },
   plunge: {
     name: "Plunge",
     button: "heavy",

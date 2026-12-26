@@ -6,6 +6,20 @@ import { siegeLineCues } from "./siegeLine";
 const HELD = 1.3;
 const CANNON_AT = 0.22;
 
+const mortar: MoveDef = {
+  name: "Mortar",
+  button: "skill",
+  energy: 40,
+  time: 0.5,
+  cancel: 0.32,
+  always: true,
+  frames: [
+    { at: 0, frame: "mortarA", squash: [0.92, 1.08] },
+    { at: 0.18, frame: "mortarB", squash: [1.14, 0.88] },
+  ],
+  cues: [doAt(0.18, fireMortar), dustAt(0.18, 6)],
+};
+
 export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
   cut1: {
     name: "Heavy cut",
@@ -149,19 +163,19 @@ export const SIEGE_MOVES: Readonly<Record<string, MoveDef>> = {
     always: true,
     frames: [{ at: 0, frame: "beamFull", squash: [1.3, 0.8] }],
   },
-  mortar: {
-    name: "Mortar",
-    button: "skill",
-    energy: 40,
-    time: 0.5,
-    cancel: 0.32,
+  beamHold: {
+    name: "Siege Engine",
+    button: "core",
+    time: 0.2,
+    cancel: 0.06,
+    link: 0.2,
+    gravity: 0.3,
+    turns: false,
     always: true,
-    frames: [
-      { at: 0, frame: "mortarA", squash: [0.92, 1.08] },
-      { at: 0.18, frame: "mortarB", squash: [1.14, 0.88] },
-    ],
-    cues: [doAt(0.18, fireMortar), dustAt(0.18, 6)],
+    frames: [{ at: 0, frame: "beamFull", squash: [1.12, 0.92] }],
   },
+  mortar,
+  battery: { ...mortar, name: "Grand Battery", energy: undefined },
   burst: {
     name: "Siege Line",
     button: "burst",

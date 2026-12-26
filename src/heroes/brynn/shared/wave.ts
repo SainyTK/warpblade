@@ -26,7 +26,7 @@ export interface WaveSpec {
   ended?(x: number, y: number): void;
 }
 
-function offFloor(x: number, y: number): boolean {
+export function offFloor(x: number, y: number): boolean {
   const { left, right } = stageBounds();
   return x <= left + EDGE || x >= right - EDGE || Math.abs(surfaceBelow(x, y - STEP_UP) - y) > STEP_UP;
 }

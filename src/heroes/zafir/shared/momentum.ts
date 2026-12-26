@@ -1,4 +1,4 @@
-import { own } from "../../../combat";
+import { own, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { GaugeView } from "../../../types/moves";
 import { clamp } from "../../../utils/math";
@@ -74,20 +74,24 @@ export function spendMomentum(amount: number): boolean {
   return true;
 }
 
+export const fillToNextMark = (): void => giveMomentum(nextMark() - state().momentum);
+
 export function setSpending(on: boolean): void {
   state().spending = on;
 }
 
+export const nextInRow = (dir: number): number => (dir === state().lastDir ? state().sameDir + 1 : 1);
+
 export function noteSpin(dir: number): boolean {
   const s = state();
   const turned = s.lastDir !== 0 && dir !== s.lastDir;
-  s.sameDir = dir === s.lastDir ? s.sameDir + 1 : 1;
+  s.sameDir = nextInRow(dir);
   s.lastDir = dir;
   if (turned) {
     giveMomentum(MOMENTUM.turn * Math.min(1, Math.abs(hero.x - s.turnX) / MOMENTUM.fullTurnAfter));
     s.turnX = hero.x;
   }
-  if (s.sameDir > MOMENTUM.repeatsAllowed) {
+  if (s.sameDir > MOMENTUM.repeatsAllowed && tech("za_road") === 0) {
     giveMomentum(-MOMENTUM.repeatLoss);
   }
   return turned;

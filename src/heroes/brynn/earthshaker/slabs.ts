@@ -1,4 +1,5 @@
 import { addObject, formRamp, type HeroObject, own, strike, tech } from "../../../combat";
+import { stageBounds } from "../../../game/adventure";
 import { enemyHalfWidth, walks } from "../../../game/enemies/enemy";
 import { lowerWard, raiseWard } from "../../../game/shotWards";
 import { character, game, hero } from "../../../game/state";
@@ -8,7 +9,10 @@ import type { Enemy } from "../../../types/enemy";
 import type { SpriteView } from "../../../types/stageView";
 import type { Box } from "../../../types/world";
 import { sheetId } from "../../../utils/forms";
+import { approach } from "../../../utils/math";
 import { vfx } from "../../../vfx";
+import { offFloor } from "../shared/wave";
+import { lureFoes, type Stone } from "./standingStones";
 
 const HALF = 8;
 const HEIGHT = 36;
@@ -19,11 +23,11 @@ const RISE_SECONDS = 0.1;
 export const SLAB_SCALE = 0.6;
 const LIFE = 6;
 const MOST = 3;
+const SLIDE = { brake: 460, ahead: 10 } as const;
 const RISE = { power: 1, breaks: 1, launch: -260 } as const;
 
-export interface Slab extends HeroObject {
-  x: number;
-  y: number;
+export interface Slab extends HeroObject, Stone {
+  vx: number;
   gone: boolean;
 }
 
@@ -48,7 +52,7 @@ function forget(slab: Slab): void {
   state.slabs = state.slabs.filter((s) => s !== slab);
 }
 
-function crumble(slab: Slab): void {
+export function crumble(slab: Slab): void {
   slab.gone = true;
   dust(slab.x, slab.y, 6);
 }
@@ -71,6 +75,20 @@ function holdBack(slab: Slab, e: Enemy): void {
   if (Math.sign(e.vx) === -side) {
     e.vx = 0;
   }
+}
+
+function slide(slab: Slab, dt: number): void {
+  if (slab.vx === 0) {
+    return;
+  }
+  const { left, right } = stageBounds();
+  const next = Math.min(right - HALF, Math.max(left + HALF, slab.x + slab.vx * dt));
+  if (offFloor(next + Math.sign(slab.vx) * SLIDE.ahead, slab.y)) {
+    slab.vx = 0;
+    return;
+  }
+  slab.x = next;
+  slab.vx = approach(slab.vx, 0, SLIDE.brake * dt);
 }
 
 function slabView(slab: Slab, age: number): SpriteView {
@@ -97,7 +115,7 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
   }
   let age = 0;
   const ward = {
-    at: () => ({ x, y: y - HEIGHT / 2 }),
+    at: () => ({ x: slab.x, y: y - HEIGHT / 2 }),
     radius: WARD,
     broke(bx: number, by: number) {
       vfx({ kind: "sparks", x: bx, y: by, ramp: formRamp(), count: 5, speed: 90, life: 0.18 });
@@ -106,10 +124,14 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
   const slab: Slab = {
     x,
     y,
+    vx: 0,
+    struckFrom: 0,
+    blows: 0,
     gone: false,
     tag: "slab",
     step(dt) {
       age += dt;
+      slide(slab, dt);
       for (const e of game.enemies) {
         if (!slab.gone) {
           holdBack(slab, e);
@@ -118,6 +140,7 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
       const over = slab.gone || age >= slabLife();
       if (over) {
         lowerWard(ward);
+        free();
         forget(slab);
         if (!slab.gone) {
           crumble(slab);
@@ -127,6 +150,7 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
     },
     views: () => [slabView(slab, age)],
   };
+  const free = lureFoes(slab);
   raiseWard(ward);
   state.slabs = [...state.slabs, slab];
   strike([x - HALF - 4, y - (tall ? TALL : HEIGHT), x + HALF + 4, y], RISE, { kind: "core", move: "slab" });

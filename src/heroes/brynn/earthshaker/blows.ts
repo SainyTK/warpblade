@@ -1,25 +1,25 @@
-import { ascended, boxFrom, formRamp, strikeAround, tech } from "../../../combat";
+import { ascended, formRamp, strikeAround, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import { dust, shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
-import { isTrue } from "../shared/charge";
-import { roarAround } from "../shared/roar";
+import { isTrue } from "../shared/chargeRelease";
 import { sendWave } from "../shared/wave";
-import { hurlSlab, smashSlab } from "./rock";
+import { smashSlab } from "./rock";
 import { raiseSlab, slabsIn, standingSlabs } from "./slabs";
 
 const WAVES = [
   { reach: 70, size: 12, power: 1.2, slab: false },
   { reach: 120, size: 16, power: 1.5, slab: true },
   { reach: 180, size: 20, power: 2, slab: true },
+  { reach: 340, size: 28, power: 3.4, slab: true },
 ] as const;
 const TRUE_REACH = 1.3;
 const HEART_GAP = 26;
 const HEAVE = { first: 40, gap: 30, count: 3 } as const;
-const ROAR = { radius: 74, power: 0.8 } as const;
-const TACKLES: ReadonlySet<string> = new Set(["tackle", "ram", "lift"]);
+const AHEAD = 26;
+const DEEP = 4;
 const WAVE_HALF = 10;
 
 const waveReach = (reach: number, clean: boolean): number =>
@@ -41,59 +41,31 @@ function heartOfTheMountain(x: number, y: number, face: number): void {
   raiseSlab(x + face * HEART_GAP, y);
 }
 
-export function releaseWave(tier: 1 | 2 | 3, run: MoveRun): void {
+export function releaseWave(tier: 1 | 2 | 3 | 4, run: MoveRun): void {
   const clean = isTrue(run.n);
   const wave = WAVES[tier - 1];
-  const face = hero.face;
   const slab = wave.slab || ascended("br_es_faults");
-  sendWave({
-    x: hero.x + face * 26,
-    y: hero.y,
-    face,
-    reach: waveReach(wave.reach, clean),
-    blow: { power: wave.power, breaks: 1, launch: tech("br_es_wave") > 1 ? -240 : -60, push: 60 },
-    options: { kind: "heavy", move: "wave" },
-    size: wave.size * (clean ? 1.3 : 1),
-    passes: (x, y) => smashOnLine(x, y, face),
-    ended(x, y) {
-      if (!slab) {
-        return;
-      }
-      raiseSlab(x, y);
-      if (tier === 3 && clean && tech("br_es_heart") > 0) {
-        heartOfTheMountain(x, y, face);
-      }
-    },
-  });
-}
-
-export function strikeSlabs(run: MoveRun): void {
-  for (const spec of run.def.hits ?? []) {
-    const kind = spec.kind ?? run.def.kind ?? run.def.button;
-    const live = run.t >= spec.at && run.t <= (spec.until ?? spec.at);
-    if (!live || kind === "light" || kind === "evade") {
-      continue;
-    }
-    for (const slab of slabsIn(boxFrom(hero.x, hero.y, hero.face, spec.box))) {
-      if (TACKLES.has(run.id)) {
-        hurlSlab(slab, hero.face);
-      } else {
-        smashSlab(slab, hero.face);
-      }
-    }
-  }
-}
-
-export function plungeSlabs(): void {
-  for (const slab of slabsIn([hero.x - 40, hero.y - 40, hero.x + 40, hero.y])) {
-    smashSlab(slab, Math.sign(slab.x - hero.x) || hero.face);
-  }
-}
-
-export function roarSlabs(): void {
-  roarAround(tech("br_roar") > 0 ? ROAR.radius * 1.5 : ROAR.radius, ROAR.power);
-  for (const slab of standingSlabs()) {
-    smashSlab(slab, Math.sign(slab.x - hero.x) || hero.face);
+  const faces = ascended("br_es_split") ? [hero.face, -hero.face] : [hero.face];
+  for (const face of faces) {
+    sendWave({
+      x: hero.x + face * AHEAD,
+      y: hero.y,
+      face,
+      reach: waveReach(wave.reach, clean),
+      blow: { power: wave.power, breaks: 1, launch: tech("br_es_wave") > 1 ? -240 : -60, push: 60, around: true },
+      options: { kind: "heavy", move: "wave" },
+      size: wave.size * (clean ? 1.3 : 1),
+      passes: (x, y) => smashOnLine(x, y, face),
+      ended(x, y) {
+        if (!slab) {
+          return;
+        }
+        raiseSlab(x, y);
+        if (tier >= 3 && clean && face === hero.face && tech("br_es_heart") > 0) {
+          heartOfTheMountain(x, y, face);
+        }
+      },
+    });
   }
 }
 
@@ -109,8 +81,8 @@ export function heave(): void {
   sfx.boom();
 }
 
-export function fault(run: MoveRun): void {
-  const clean = isTrue(run.n);
+export function fault(run: MoveRun, tier = 3): void {
+  const clean = isTrue(run.n) || tier === DEEP;
   const ramp = formRamp();
   const x = hero.x + hero.face * 40;
   strikeAround(

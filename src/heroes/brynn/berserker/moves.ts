@@ -3,7 +3,7 @@ import type { HitSpec, MoveDef } from "../../../types/moves";
 import { stanceMove } from "../shared/stance";
 import { bloodRoar, redWorld } from "./rites";
 
-const BLOOD_CRAWL = 0.5;
+export const BLOOD_CRAWL = 0.5;
 const WHIRL_EVERY = 0.12;
 const WHIRL_FRAMES = ["whirlA", "whirlB", "whirlC"] as const;
 
@@ -110,6 +110,17 @@ export const BLOOD_RELEASES: Readonly<Record<string, MoveDef>> = {
   },
   whirl: whirlMove(2),
   whirlLong: whirlMove(4),
+  cyclone: {
+    name: "Red Cyclone",
+    button: "heavy",
+    time: 0.24,
+    cancel: 0.04,
+    steer: 0.5,
+    always: true,
+    frames: WHIRL_FRAMES.map((frame, i) => ({ at: i * 0.08, frame, squash: [1.12, 0.9] as const })),
+    hits: [{ ...whirlHit(0, 0.23), power: 0.8, breaks: 0.3, push: 20 }],
+    cues: [slashAt(0.01, { radius: 56, from: 200, to: -160, width: 20, squash: 0.36, life: 0.2 })],
+  },
 };
 
 export const BLOOD_TOOLS: Readonly<Record<string, MoveDef>> = {

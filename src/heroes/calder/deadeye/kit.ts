@@ -2,7 +2,6 @@ import {
   ascended,
   downHeld,
   evade,
-  formRamp,
   heal,
   heldAhead,
   own,
@@ -11,23 +10,29 @@ import {
   type StringSpec,
   spendBurst,
   start,
-  strikeFoe,
   tech,
 } from "../../../combat";
 import { enemyCenter } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
-import type { BlowAnswer, Button, FoeBlow, Landed, MoveRun } from "../../../types/moves";
-import { vfx } from "../../../vfx";
+import type { Button, Landed, MoveRun } from "../../../types/moves";
+import { landWithRounds } from "../shared/fired";
+import { gunnerBegan, gunnerLanded, gunnerShape } from "../shared/gunner";
 import { riteRounds } from "../shared/rites";
 import { freshRounds, loadRounds, type RoundState, roundCap, roundsLeft, takeRound } from "../shared/rounds";
-import { bounce, coinsUp, tossCoin } from "./coin";
+import { blowSmoke, freshSmoke, type SmokeState, smokeAlpha, smoked, tickSmoke } from "../shared/smoke";
+import { cashIn } from "./cashIn";
+import { coinsUp, freshJuggle, holdBreath, type JuggleState, tossCoin } from "./coin";
 import { crossMarks } from "./crossfire";
+import { disarm } from "./disarm";
 import { freshMarks, type MarkState, markedFoes, markFoe, markViews, tickMarks } from "./marks";
 import { DEADEYE_MOVES } from "./moves";
-import { type DrawState, freshDraw, sinceShot } from "./pistol";
+import { type DrawState, freshDraw, longSight } from "./pistol";
+import { bounce } from "./ricochet";
 
-interface DeadeyeState extends RoundState, MarkState, DrawState {}
+interface DeadeyeState extends RoundState, MarkState, DrawState, SmokeState, JuggleState {}
+
+const LAST_CUT = "cut4";
 
 const spec = (): StringSpec => {
   const heavy = roundsLeft() > 0 ? "crossed" : "whip";
@@ -42,7 +47,6 @@ const spec = (): StringSpec => {
 
 const SLIDE_ROUNDS = 2;
 const LONG_SLIDE = 3;
-const DISARM = { after: 0.2, reach: 220 } as const;
 const NEAR_KILL = 70;
 const PISTOL_HEAL = 0.022;
 
@@ -74,6 +78,7 @@ function press(button: Button): boolean {
 }
 
 function began(run: MoveRun): void {
+  gunnerBegan(run);
   if (run.def.button === "evade") {
     loadRounds(tech("ca_de_slide") > 0 ? LONG_SLIDE : SLIDE_ROUNDS);
   }
@@ -81,12 +86,17 @@ function began(run: MoveRun): void {
     riteRounds();
   }
   if (run.id === "crossed") {
-    takeRound();
+    run.n = takeRound() ? 1 : 0;
+  }
+  if (run.id === "spin") {
+    blowSmoke();
   }
 }
 
 function landed(hit: Landed): void {
+  gunnerLanded(hit, LAST_CUT);
   if (hit.move === "crossed" && hit.kind === "heavy") {
+    cashIn(hit);
     markFoe(hit.foe, crossMarks());
   }
 }
@@ -98,7 +108,7 @@ function bounceOn(hit: Landed): void {
   if (!next) {
     return;
   }
-  bounce(enemyCenter(hit.foe), next, 1);
+  bounce(enemyCenter(hit.foe), next);
 }
 
 function felled(hit: Landed): void {
@@ -116,50 +126,41 @@ function felled(hit: Landed): void {
   if (ascended("ca_ricochet") && hit.move === "pistol") {
     bounceOn(hit);
   }
+  if (hit.move === "ricochet" && tech("ca_de_coin") > 1) {
+    tossCoin();
+  }
   if (ascended("ca_gambler")) {
     tossCoin();
   }
 }
 
-function meets(blow: FoeBlow): BlowAnswer {
-  const foe = blow.foe;
-  if (blow.red || !foe || sinceShot() > DISARM.after) {
-    return null;
-  }
-  const ahead = (foe.x - hero.x) * hero.face;
-  if (ahead < 0 || ahead > DISARM.reach) {
-    return null;
-  }
-  const [x, y] = enemyCenter(foe);
-  vfx({
-    kind: "sparks",
-    x,
-    y,
-    ramp: formRamp(),
-    count: 9,
-    face: -hero.face,
-    angle: 40,
-    spread: 120,
-    speed: 160,
-    life: 0.16,
-    length: 3,
-  });
-  strikeFoe(foe, { power: 0.6, push: 60 }, { kind: "core", move: "disarm" });
-  return { kind: "counter" };
-}
-
 export const DEADEYE: HeroKit = {
   moves: DEADEYE_MOVES,
-  own: (): DeadeyeState => ({ ...freshRounds(), ...freshMarks(), ...freshDraw() }),
+  own: (): DeadeyeState => ({
+    ...freshRounds(),
+    ...freshMarks(),
+    ...freshDraw(),
+    ...freshSmoke(),
+    ...freshJuggle(),
+  }),
   press,
   tick(dt) {
     own<DrawState>().clock += dt;
     tickMarks(dt);
+    tickSmoke(dt);
+    if (ascended("ca_breath")) {
+      holdBreath();
+    }
   },
   began,
+  shape: gunnerShape,
+  against: longSight,
   landed,
   felled,
-  meets,
+  meets: disarm,
+  landedOnFloor: landWithRounds,
+  hidden: smoked,
+  alpha: smokeAlpha,
   perfect() {
     if (tech("ca_de_slide") > 1) {
       loadRounds(roundCap());

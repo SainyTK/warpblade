@@ -4,7 +4,7 @@ import { dust, shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
-import { isTrue } from "../shared/charge";
+import { isTrue } from "../shared/chargeRelease";
 import { roarAround } from "../shared/roar";
 import { sendWave } from "../shared/wave";
 

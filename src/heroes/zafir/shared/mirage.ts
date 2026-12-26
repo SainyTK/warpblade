@@ -29,6 +29,7 @@ export interface Mirage extends HeroObject {
 export interface MirageLook {
   frame?: string;
   lure?: boolean;
+  draws?: boolean;
   onStruck?: (mirage: Mirage, foe: Enemy | null) => void;
   onEnd?: (mirage: Mirage) => void;
 }
@@ -102,7 +103,7 @@ export function leaveMirage(x: number, y: number, face: number, seconds: number,
     },
     views: () => [mirageView(mirage)],
   };
-  if (mirage.lure) {
+  if (mirage.lure || look.draws) {
     decoy = {
       x,
       y,

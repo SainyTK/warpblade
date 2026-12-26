@@ -6,6 +6,7 @@ import type { Landed, MoveRun } from "../../../types/moves";
 import type { Box } from "../../../types/world";
 import { vfx } from "../../../vfx";
 import { CHEST, muzzleX } from "../shared/aim";
+import { fired } from "../shared/fired";
 import { loadRounds, roundPower, roundsLeft, takeRound } from "../shared/rounds";
 import { muzzleAt, setOffIn } from "../shared/shot";
 import { gunshot } from "../shared/sounds";
@@ -72,7 +73,7 @@ function pull(foe: Enemy): void {
   });
   vfx({ kind: "ring", x, y, ramp, radius: 24, life: 0.18, bend: 0.4 });
   gunshot(0.8);
-  const blow = { power: BLAST.power, breaks: BLAST.breaks, push: BLAST.push };
+  const blow = fired({ power: BLAST.power, breaks: BLAST.breaks, push: BLAST.push });
   const first = strikeFoe(foe, blow, { kind: "core", move: "trigger", power });
   const rest = strike(
     behindBox(x, y),

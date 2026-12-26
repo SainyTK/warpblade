@@ -89,6 +89,96 @@
         "br_bb_glutton",
         "an overflowing goblet of glowing blood spilling red light"
       ]
+    ],
+    "sheet2": [
+      [
+        "br_horns",
+        "two huge curled ram horns ramming upward, a dark foe tossed into the air above them"
+      ],
+      [
+        "br_anvil",
+        "a heavy black anvil struck by a golden blade, bright sparks bursting"
+      ],
+      [
+        "br_stride",
+        "a pair of heavy armoured boots striding forward, a glowing greatsword dragged behind"
+      ],
+      [
+        "br_chop",
+        "two greatsword chops one above the other falling in the air, crossed arcs"
+      ],
+      [
+        "br_headsman",
+        "a huge headsman axe-like greatsword falling onto a chopping block, shockwaves both ways"
+      ],
+      [
+        "br_windup",
+        "a greatsword winding back in a full spiral arc, a glow gathering at the hilt"
+      ],
+      [
+        "br_es_stones",
+        "a ring of standing stones like Stonehenge glowing with amber runes"
+      ],
+      [
+        "br_es_cliff",
+        "an armoured figure diving off a cliff, two stone slabs rising at its sides"
+      ],
+      [
+        "br_es_choir",
+        "three stone faces singing in a row with open mouths, rings of sound"
+      ],
+      [
+        "br_es_shove",
+        "a stone slab sliding along the floor pushing small dark foes, speed lines behind"
+      ],
+      [
+        "br_es_boulder",
+        "one giant round boulder rolling, smaller stones stuck into it, dust behind"
+      ],
+      [
+        "br_es_drum",
+        "a great stone war drum struck by a hammer, the ground cracking under it"
+      ],
+      [
+        "br_bb_feast",
+        "a wolf leaping high into the air to bite, red moon behind it"
+      ],
+      [
+        "br_bb_corner",
+        "a snarling cornered wolf with its back to a wall, two red claw slashes in front"
+      ],
+      [
+        "br_bb_hunt",
+        "a wolf running at full speed along a trail of red drops"
+      ],
+      [
+        "br_bb_debt",
+        "a red heart half torn and half stitched together by a blade"
+      ],
+      [
+        "br_bb_jaws",
+        "enormous wolf jaws made of blood snapping shut, sharp teeth above and below"
+      ],
+      [
+        "br_bb_pulse",
+        "a glowing red heart with one bright heartbeat line through it"
+      ],
+      [
+        "br_es_split",
+        "the earth split open to the left and to the right from one hammer blow, two amber waves, radiant"
+      ],
+      [
+        "br_es_magnitude",
+        "four amber orbs in a row above a colossal greatsword cracking the whole world, blazing"
+      ],
+      [
+        "br_bb_cyclone",
+        "a blazing red cyclone of blades spinning, a dark figure at its centre"
+      ],
+      [
+        "br_bb_crown",
+        "a crown of blood red spikes floating and burning with red light"
+      ]
     ]
   }
 }

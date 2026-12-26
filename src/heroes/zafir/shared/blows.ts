@@ -3,6 +3,7 @@ import type { HitSpec, MoveRun } from "../../../types/moves";
 import { momentumPower, momentumShare } from "./momentum";
 
 export const WORLD_TAG = "zafir-world";
+export const PLAIN_TAG = "zafir-plain";
 
 const REACH = { least: 0.8, most: 1.3 } as const;
 const AGAIN = 0.08;

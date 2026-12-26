@@ -15,16 +15,20 @@ import {
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { Button, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import { fired, landWithRounds } from "../shared/fired";
+import { gunnerBegan, gunnerLanded, gunnerShape } from "../shared/gunner";
 import { riteRounds } from "../shared/rites";
 import { freshRounds, hotLeft, type RoundState, roundCap, roundPower, roundsLeft } from "../shared/rounds";
 import { setOffIn } from "../shared/shot";
+import { freshSmoke, type SmokeState, smokeAlpha, smoked, tickSmoke } from "../shared/smoke";
 import { CALDER_CUTS, CALDER_GUN } from "./moves";
 import { freshReload, judgeReload, RELOAD_RUN, type ReloadState, reloading, startReload, tickReload } from "./reload";
 import { HOT_STAB, spendStabRound } from "./shots";
 import { CUTS, cutLanded, freshTrigger, pressTrigger, type TriggerState, tickTrigger, windowOpen } from "./trigger";
 
-interface TriggerBladeState extends RoundState, ReloadState, TriggerState {}
+interface TriggerBladeState extends RoundState, ReloadState, TriggerState, SmokeState {}
 
+const LAST_CUT = "cut3";
 const STRIKE_LEFT = 0.17;
 const HOT_REACH = 1.9;
 const LONG_STAB = 1.5;
@@ -108,6 +112,7 @@ function bladeSetsOff(): void {
 function tick(dt: number): void {
   tickTrigger(dt, lateShot);
   tickReload(dt);
+  tickSmoke(dt);
   if (roundsLeft() === 0 && !reloading() && hero.run?.id !== "burst") {
     startReload();
   }
@@ -115,6 +120,7 @@ function tick(dt: number): void {
 }
 
 function began(run: MoveRun): void {
+  gunnerBegan(run);
   if (run.id === "stab" || run.id === "dive") {
     spendStabRound(run);
   }
@@ -132,13 +138,14 @@ function ended(run: MoveRun): void {
     hero.x,
     hero.y - 10,
     DROP_BLAST.radius,
-    { power: DROP_BLAST.power * power, breaks: 1, push: DROP_BLAST.push },
+    fired({ power: DROP_BLAST.power * power, breaks: 1, push: DROP_BLAST.push }),
     { kind: "heavy", move: "dive" },
   );
   slam(hero.x, hero.y, 56);
 }
 
-function shape(hit: HitSpec, run: MoveRun | null): HitSpec {
+function shape(drawn: HitSpec, run: MoveRun | null): HitSpec {
+  const hit = gunnerShape(drawn, run);
   if (run?.id !== "stab") {
     return hit;
   }
@@ -149,6 +156,7 @@ function shape(hit: HitSpec, run: MoveRun | null): HitSpec {
 }
 
 function landed(hit: Landed): void {
+  gunnerLanded(hit, LAST_CUT);
   if (hit.kind === "light" && hit.move && CUTS.has(hit.move)) {
     cutLanded(hit);
   }
@@ -156,13 +164,16 @@ function landed(hit: Landed): void {
 
 export const TRIGGER_BLADE: HeroKit = {
   moves: { ...CALDER_CUTS, ...CALDER_GUN },
-  own: (): TriggerBladeState => ({ ...freshRounds(), ...freshReload(), ...freshTrigger() }),
+  own: (): TriggerBladeState => ({ ...freshRounds(), ...freshReload(), ...freshTrigger(), ...freshSmoke() }),
   press,
   tick,
   began,
   ended,
   shape,
   landed,
+  landedOnFloor: landWithRounds,
+  hidden: smoked,
+  alpha: smokeAlpha,
   stands: () => (reloading() && hero.state === "idle" ? { frame: "reload" } : null),
   gauge: () => {
     const reload = reloading();

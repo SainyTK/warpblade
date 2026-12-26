@@ -1,41 +1,49 @@
-import { buttonHeld, evade, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
+import { buttonHeld, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveDef, MoveRun } from "../../../types/moves";
+import { airChops, driveDown } from "./airChop";
+import { anvil } from "./anvil";
 import {
   type ChargePlan,
   type ChargeState,
   chargeNow,
   charging,
-  endLift,
   freshCharge,
-  isTrue,
-  letGo,
-  liftCharge,
   lifting,
   primeCharge,
   tickCharge,
 } from "./charge";
+import { endLift, isTrue, letGo, liftCharge } from "./chargeRelease";
 import { FURY, type FuryState, freshFury, furyFull, furyGauge, giveFury, soakedGold, spendFury } from "./fury";
+import { headsman } from "./headsman";
+import { hornToss } from "./horns";
 import { plungeShock } from "./plunge";
+import { CRAWL } from "./stance";
+import { strideEvade, stridePace } from "./stride";
 import { swingReach } from "./swingReach";
 import { tackleCounter, tackleMove } from "./tackle";
 import { trueFlash, trueShape, trueWindow } from "./trueBlow";
+import { freshWindUp, unwind, type WindUpState, windUp } from "./windUp";
 
 const SOAKED = 0.5;
 const TIERS = [0.35, 0.8, 1.3] as const;
+const DEEP_TIERS = [...TIERS, 2] as const;
 const OVERHOLD = 0.6;
 const HOLD_FROM = 0.14;
 
 export interface HeavyBladeSpec {
   swings: readonly [string, string];
-  stances: ChargePlan["stances"];
-  releases: readonly [string, string, string];
+  stances: readonly string[];
+  releases: readonly string[];
   moves: Readonly<Record<string, MoveDef>>;
   skill: string;
   own?(): object;
+  deep?(): boolean;
+  released?(run: MoveRun): void;
+  shape?(hit: HitSpec, run: MoveRun): HitSpec;
   tick?(run: MoveRun | null): void;
-  plunged?(): void;
+  plunged?(jumps: number): void;
 }
 
 export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
@@ -43,7 +51,9 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     lights: spec.swings,
     enders: ["tackle"],
     heavy: "tackle",
-    airLights: ["chop"],
+    get airLights() {
+      return airChops();
+    },
     airHeavy: "plunge",
   };
   const plan: ChargePlan = {
@@ -51,7 +61,9 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     holdFrom: HOLD_FROM,
     stances: spec.stances,
     releases: [spec.swings[0], ...spec.releases],
-    tiers: TIERS,
+    get tiers() {
+      return spec.deep?.() ? DEEP_TIERS : TIERS;
+    },
     trueWindow,
     overhold: OVERHOLD,
   };
@@ -64,7 +76,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     if (charging(plan)) {
       return liftCharge(plan);
     }
-    return start(hero.ground ? tackleMove() : "plunge");
+    return hero.ground ? start(tackleMove()) : start("plunge", { n: hero.jumps });
   }
 
   function roar(): boolean {
@@ -82,7 +94,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
       case "heavy":
         return pressHeavy();
       case "evade":
-        return evade();
+        return strideEvade(plan);
       case "core":
         return roar();
       case "skill":
@@ -98,6 +110,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     }
     if (charging(plan) || lifting()) {
       soakedGold();
+      anvil(blow, plan);
       return { kind: "soak", share: SOAKED };
     }
     return tackleCounter();
@@ -107,10 +120,11 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     if (!run) {
       return hit;
     }
-    if (released(run) && isTrue(run.n)) {
-      return trueShape(hit);
+    if (released(run)) {
+      const shaped = isTrue(run.n) ? trueShape(hit) : hit;
+      return spec.shape?.(shaped, run) ?? shaped;
     }
-    return string.lights.includes(run.id) ? swingReach(hit) : hit;
+    return string.lights.includes(run.id) ? swingReach(hit) : hornToss(driveDown(hit, run), run);
   }
 
   function landed(hit: Landed): void {
@@ -118,6 +132,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     if (!run || hit.move !== run.id) {
       return;
     }
+    headsman(hit);
     if (released(run)) {
       giveFury(FURY.charged);
     }
@@ -125,6 +140,9 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
       return;
     }
     fed.add(run);
+    if (spec.swings.includes(run.id)) {
+      windUp(spec.swings.indexOf(run.id));
+    }
     if (released(run) && isTrue(run.n)) {
       giveFury(FURY.trueBlow);
     }
@@ -135,13 +153,13 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
 
   function ended(run: MoveRun, cut: boolean): void {
     if (run.id === "lift") {
-      endLift(plan, cut);
+      endLift(plan, run, cut);
     }
     if (run.id !== "plunge" || !hero.ground) {
       return;
     }
     plungeShock();
-    spec.plunged?.();
+    spec.plunged?.(run.n);
     if (tech("br_plunge") > 1 && buttonHeld("light")) {
       primeCharge(2);
       chargeNow(plan);
@@ -150,7 +168,10 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
 
   return {
     moves: spec.moves,
-    own: () => ({ ...freshCharge(), ...freshFury(), ...spec.own?.() }) satisfies ChargeState & FuryState,
+    own: () =>
+      ({ ...freshCharge(), ...freshFury(), ...freshWindUp(), ...spec.own?.() }) satisfies ChargeState &
+        FuryState &
+        WindUpState,
     press,
     release(button) {
       if (button === "light") {
@@ -165,14 +186,22 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
       spec.tick?.(hero.run);
     },
     began(run) {
-      if (released(run) && isTrue(run.n)) {
+      if (run.id === spec.swings[0]) {
+        unwind();
+      }
+      if (!released(run)) {
+        return;
+      }
+      if (isTrue(run.n)) {
         trueFlash();
       }
+      spec.released?.(run);
     },
     ended,
     shape,
     landed,
     meets,
+    pace: () => stridePace(plan, CRAWL),
     gauge: furyGauge,
   };
 }
