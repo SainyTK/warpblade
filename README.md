@@ -25,6 +25,9 @@ Throw such a sword, and its bearer follows it to wherever it lands.
 Kael is the last of the knights, and eight other sword fighters now carry blades with a crystal in them, from a duelist's rapier to a drifter's gun sword.
 Eight rifts have torn open across the land, each guarded by a lord that came through it, and behind them all waits the Abyss Citadel.
 
+When its last rift closes, the crystal turns and shows ten lands on the other side.
+Somewhere among them stands the first sword that was ever thrown.
+
 <p align="center">
   <img src="docs/media/gameplay.gif" alt="Gameplay, four heroes one after another: Cerise lunges through a row of blooming roses, Saya draws in one long line through a pack, Yun rains blue swords from the air, and Zafir leaves a tornado of sand behind him" width="100%">
 </p>
@@ -49,7 +52,24 @@ Levels come fast early and slow toward the top, since each level costs more expe
 | Blightroot Hollow | Rot Queen | Sporeheart | Rot Bloom: no hearts |
 | Abyss Citadel | Void Reaver | Abyss Sovereign | Black Sun: faster foes |
 
+The far side opens behind the Abyss Citadel.
+Every stage there has something of its own to strike: a bell, a mirror, a fallen star.
+
+| Stage | Mini boss | Boss | Twist | To strike |
+| --- | --- | --- | --- | --- |
+| Sunken Court | Tide Warden | The Drowned Queen | Deep Water: jumps float | Bells that send a tide |
+| Lantern Market | Drum Oni | Ninetail Matron | Festival Night: more foes, far more gold | Racks of fireworks |
+| Glass Dunes | Scarab Vizier | The Dune Tyrant | Long Noon: foes hit harder and fall sooner | Sun mirrors that sweep a beam |
+| Bone Orchard | Ossuary Hound | The Marrow King | Restless Dead: some of the slain stand up again | Grave bells that lay them down for good |
+| Brass Meridian | Clockwork Duelist | The Grand Automaton | Winding Up: foes speed up through every minute | The great clock |
+| Hollow Theatre | Masked Tenor | The String Master | Full House: three times the elites | Spotlights to fight in |
+| Starfall Crater | Comet Knight | The Star Eater | Thin Air: higher jumps, longer throws | Fallen stars that fly along the blow |
+| Mirrormere | Glass Twin | The Mirror Queen | Two of Each: elites come in pairs | Mirrors that throw shots back |
+| Amber Hive | Royal Guard | The Hive Mother | The Swarm: many more, weaker foes | Honey combs that slow the floor |
+| The First Rift | Oathless Shade | The First Knight | No Quarter: faster foes, no hearts | The swords of the old knights |
+
 The Sunlit Ruins open Storm Marsh and Cinder Foundry, the stages branch from there, and the Abyss Citadel opens once Veil Spires and Blightroot Hollow are both cleared.
+The far side branches the same way from the Sunken Court and the Lantern Market to The First Rift.
 Every stage holds the same foe strength and pace as the Sunlit Ruins over its 5 minutes; only its twist changes the rules.
 
 The hero starts beside the crystal, and the whole fight happens within about a screen and a half of it.
@@ -87,9 +107,15 @@ A mini boss is built to last 35 to 50 seconds and a boss 50 to 80, and the last 
 The crystal holds while its hero fights beside it, and suffers most while they are down.
 A fallen hero stands up again at the crystal: after 6 seconds the first time, and longer after each fall, up to 16 seconds.
 
-Clear the Abyss Citadel once and the story ends; the Codex keeps the ending for another look.
+Clear the Abyss Citadel once and the night ends; clear The First Rift and the story does.
+The Codex keeps both endings for another look.
+
+In the middle of a stage a **rift event** may come up, two in every run out of ten: a star to break, a thief with a sack of gold, an hour that runs too fast or barely at all, an anvil that takes gold for a technique.
 
 A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, and a reward of its own: one more reroll, skip or banish in every run.
+
+On any cleared stage you can also swear up to five of twelve **Vows**, such as Glass Oath (half your HP) or Angry Lords (bigger, angrier bosses).
+Each one pays more gold and Class Mastery.
 
 <table>
   <tr>
@@ -117,6 +143,17 @@ A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, a
     <td align="center">Spire Colossus, Veil Spires</td>
   </tr>
 </table>
+
+## Journeys
+
+- **Expedition.** Six legs through both worlds with one build.
+  After each leg you choose one of three doors by its stage, its goal and what it pays: a Pact, techniques, mending or gold.
+  The crystal keeps its cracks from leg to leg.
+  A **Pact** is a gift with a cost that holds until the end, and there are twenty-four of them.
+  After the sixth leg the way home is open, and so is the way deeper.
+- **Hall of Lords.** Every boss you have felled, one after another, at level 30 with a build you draft at the door.
+- **Daily Rift.** One stage, one hero and two Vows, the same for everyone that day. A row of days pays more.
+- **Practice.** Every hero and class is open on the training ground, before you own them.
 
 ## How a fight works
 
@@ -179,10 +216,13 @@ The other seven are for sale once each hero's goal is met.
 A run grows from level 1 to 30, and attack and HP rise with every level.
 Twelve levels open a choice of three cards: the class at 8, the ascension at 22, and ten techniques between level 3 and 28.
 A technique changes one of the hero's own moves, such as what a throw leaves behind or how far a string reaches, and has two ranks.
+A class has twenty-four of them to draw from, so two runs in one class can end as two different fighters.
+Some are **keystones**, dealt only while you hold the two techniques they tie together.
+Each class has four ascensions, and a run shows three.
 Every run starts with 2 rerolls, 2 skips and 1 banish to steer the cards.
 
 **Class Mastery** stays with you between runs.
-Every run in a class earns points toward five ranks:
+Every run in a class earns points toward ten ranks:
 
 | Rank | What it opens |
 | --- | --- |
@@ -190,6 +230,11 @@ Every run in a class earns points toward five ranks:
 | 3 | Starting a run in that class |
 | 4 | A technique of your choice at the start of every run in it |
 | 5 | The class's master colours |
+| 6 | The class's deep secret |
+| 7 | One more reroll in every run |
+| 8 | Grand colours |
+| 9 | That first technique comes at its second rank |
+| 10 | Grand Master |
 
 When a stage ends, the result screen shows your grade, time, level, foes defeated, damage, gold, best rank and the Mastery you earned, with your best run on that stage and the damage of every source.
 A fallen run keeps its gold.
@@ -216,9 +261,11 @@ From there, play the stage again, choose another stage, go back to the main menu
   Runs unlock Armory items through goals; each then costs gold that rises a little with every purchase, refunds in full and can be switched off.
 - **Unlocks.** A new save has Kael, Cerise and the Sunlit Ruins.
   Goals such as kills, bosses, executions, perfect evades and cleared stages open the other heroes, stages and Armory items, and the result screen shows the next goals.
-- **The Codex.** It lists the techniques and ascensions of every class and fills in as you find them.
+- **The Codex and the Bestiary.** The Codex lists the techniques and ascensions of every class and every Pact.
+  The Bestiary keeps a page for each of the 232 foes and bosses, filled in as you fell them.
 - **Achievements.** They track goals across runs, most pay coins, and a small banner slides down when one is earned.
   The Achievements page shows what each one asks (see [docs/achievements.md](docs/achievements.md)).
+- **Music.** Ten stages have a theme of their own, and the lords of the far side share one.
 - **Stage hazards.** Lava vents, falling icicles, wind gusts, poison pools, ink tides, mud vents, grave hands and rift tears, each warned before it strikes.
 - **Co-op for up to four.** Co-op on the start menu hosts a room in your browser, and friends join with its five-letter code or an invite link.
   Each player picks a hero, the same hero twice is fine, and a P1 to P4 tag in the player's colour floats over each hero.
@@ -256,7 +303,7 @@ Several fingers work at once, and a thumb can slide from one button to the next.
 Buttons dim while their move is not ready, and phones that support it give a short vibration on each press.
 The page holds still under your fingers: double taps, pinches and long presses never zoom, select text or open a menu.
 
-The game opens on a start menu with Start, Co-op, Armory, Achievements, Codex, Controls and Options.
+The game opens on a start menu with Start, Journeys, Practice, Co-op, Armory, Achievements, Codex, Bestiary, Controls and Options.
 Start opens the hero screen, then the stage screen, where a cleared stage can also be played in Hyper.
 Move through the menus with the arrow keys or `A` `D` `W` `S`, pick with `J` or `Enter`, and go back with `Esc`; the mouse and touch work too.
 Cards open when a level gives a choice: move with `A` `D`, learn with `J` or `Enter`, or press `1` to `3`.
@@ -291,8 +338,8 @@ node tools/sim/cli.ts --hero kael --form prism --stage prologue --bot thinker --
 ## How the pixels are made
 
 This game is also my sandbox for learning how to make pixel art and effects that look good.
-Every stage, every foe and boss and the HUD are drawn pixel by pixel at runtime.
-The heroes and their effects are painted sheets.
+The first ten stages, most of their foes and the HUD are drawn pixel by pixel at runtime.
+The heroes, their effects, and the foes and backdrops of the far side are painted sheets.
 
 The viewport is 320 by 180 art pixels, scaled up by a whole number so every pixel stays square.
 The frame itself is drawn at twice that, 640 by 360, so the heroes and the effects can carry detail half an art pixel fine.
@@ -308,6 +355,7 @@ A hero sheet starts as one key drawing of the class, made with an image model.
 Every other pose is drawn from that key so the design holds, on a flat green sheet of eight poses.
 `tools/heroArt` cuts the poses out, scales them to the pixel grid, reduces their colours and packs them into one sheet a class.
 `tools/vfxArt` does the same for the painted effects, which are grey and take their colour from the class.
+The foes and backdrops of the far side are painted the same way, from the descriptions in `tools/heroArt/foes` and `tools/heroArt/scenes`.
 
 The rules I took from the references, and where they show up:
 
@@ -338,17 +386,20 @@ src/
     coop/          the PeerJS links of a co-op room's host and guests, and the game stream
   store/           the player's options, the gold bank, the Armory, Class Mastery, unlocks and achievements kept between runs
   game/            the simulation: foes, damage, drops, growth and the run
+    journey/       the Expedition and the Hall of Lords: doors, legs, what is carried between them
+    events/        the ten rift events
+    devices/       things in a stage that answer a blow
     adventure/     a stage run: the Warp crystal, the clock, the sides foes come from, big foes, revives and hazards
     bossFight/     a boss's phases, script and staging
     coop/          a co-op room: the host's run with every player's hero, the host and guest sessions, player tags
-    enemies/       every foe's drawing and behavior, and the registry the game looks foes up in
+    enemies/       every foe's drawing and behavior, the registry the game looks foes up in, and the move engine of the far side's foes (moveset/)
   scene/           background, the backdrop around the stage, the order layers are drawn in, and the dissolve between looks
   labs/            the bare room for one hero and the effect lab
   site/            the patch notes page and its shared header and shell
   content/patches/ one JSON file per patch, read by the patch notes page
   ui/              HUD, cards, menus, keyboard input, touch controller, stage sizing
 tools/
-  heroArt/         draws, cuts and packs the hero sheets, portraits and technique icons
+  heroArt/         draws, cuts and packs the hero sheets, portraits, foes, backdrops and icons
   vfxArt/          draws and packs the painted effects
   sim/             plays stages without a screen, with bots of different skill
 docs/
@@ -370,7 +421,7 @@ Every sound effect and music loop comes from free CC0 packs.
 [public/audio/CREDITS.txt](public/audio/CREDITS.txt) lists the source file, pack, author and link for each one.
 
 - Sound effects: [The Essential Retro Video Game Sound Effects Collection](https://opengameart.org/content/512-sound-effects-8-bit-style) by Juhani Junkala, [Impact Sounds](https://kenney.nl/assets/impact-sounds), [Interface Sounds](https://kenney.nl/assets/interface-sounds) and [RPG Audio](https://kenney.nl/assets/rpg-audio) by Kenney, [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx), [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) and [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) by rubberduck, and the [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) by artisticdude.
-- Music: [4 Chiptunes (Adventure)](https://opengameart.org/content/4-chiptunes-adventure) and [5 Chiptunes (Action)](https://opengameart.org/content/5-chiptunes-action) by Juhani Junkala.
+- Music: [4 Chiptunes (Adventure)](https://opengameart.org/content/4-chiptunes-adventure), [5 Chiptunes (Action)](https://opengameart.org/content/5-chiptunes-action), the JRPG packs [Exploration](https://opengameart.org/content/jrpg-pack-1-exploration), [Evil](https://opengameart.org/content/jrpg-pack-3-evil) and [Action](https://opengameart.org/content/jrpg-pack-5-action), and [Boss Battle Music](https://opengameart.org/content/boss-battle-music), all by Juhani Junkala.
 
 ## References
 

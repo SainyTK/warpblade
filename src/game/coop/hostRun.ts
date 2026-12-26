@@ -3,6 +3,7 @@ import { ENEMIES } from "../../constants/enemies";
 import { W } from "../../constants/stage";
 import { track } from "../../services/analytics";
 import { recordFeat, startRunAchievements } from "../../store/achievements";
+import { clearBonds } from "../../store/bonds";
 import { ownLoadout } from "../../store/loadout";
 import { wearSecrets } from "../../store/mastery";
 import { addCoins, wearLevels } from "../../store/meta";
@@ -33,6 +34,7 @@ import {
 import { type CoopHooks, setCoopHooks } from "../coopHooks";
 import { feat } from "../feat";
 import { grantTools } from "../formStart";
+import { setJourney } from "../journey/state";
 import { answerPick, earnXp } from "../progress";
 import { resetRun } from "../run";
 import { stageOutcome } from "../runEnd";
@@ -125,6 +127,8 @@ export class HostRun implements CoopHooks {
     for (const seat of this.seats) {
       this.enter(seat);
       resetRun("");
+      clearBonds();
+      setJourney(null);
     }
     beginAdventure(choice.stage, choice.hyper);
     for (const seat of this.seats) {
