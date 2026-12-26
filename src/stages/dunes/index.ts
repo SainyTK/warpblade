@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
 import { hex } from "../../utils/color";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { dunesDevice } from "./device";
 import { dunesField } from "./layout";
 
@@ -14,7 +14,7 @@ export const dunes: StageDef = {
     ...rung(2, "dunejackal", "glassvulture"),
     ...rung(3, "sandshade"),
     ...rung(4, "cactusidol"),
-    ...rung(5, "sunpriest"),
+    ...supportRung(5, "sunpriest"),
     ...rung(6, "stinglancer"),
     ...rung(7, "mirageserpent"),
     ...rung(8, "sphinxgolem"),

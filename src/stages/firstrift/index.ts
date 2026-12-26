@@ -1,5 +1,5 @@
 import type { StageDef } from "../../types/campaign";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { SHADE_LIGHT } from "./colors";
 import { firstriftDevice } from "./device";
 import { firstriftField } from "./layout";
@@ -14,7 +14,7 @@ export const firstrift: StageDef = {
     ...rung(2, "fallenknight", "riftraven"),
     ...rung(3, "warparcher"),
     ...rung(4, "crystalwidow"),
-    ...rung(5, "bannerbearer"),
+    ...supportRung(5, "bannerbearer"),
     ...rung(6, "warpdancer"),
     ...rung(7, "crystaldrake"),
     ...rung(8, "oathgolem"),

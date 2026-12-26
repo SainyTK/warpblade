@@ -1,5 +1,5 @@
 import type { StageDef } from "../../types/campaign";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { ROYAL_LIGHT } from "./colors";
 import { hiveDevice } from "./device";
 import { hiveField } from "./layout";
@@ -15,7 +15,7 @@ export const hive: StageDef = {
     ...rung(3, "waxguard"),
     ...rung(4, "honeyslinger"),
     ...rung(5, "mantisduelist"),
-    ...rung(6, "pollenpriest"),
+    ...supportRung(6, "pollenpriest"),
     ...rung(7, "hornetlancer"),
     ...rung(8, "beetlejugger"),
   ],

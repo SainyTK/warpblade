@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
 import { hex } from "../../utils/color";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { sunkenDevice } from "./device";
 import { sunkenField } from "./layout";
 
@@ -15,7 +15,7 @@ export const sunken: StageDef = {
     ...rung(3, "pearlguard"),
     ...rung(4, "inkmonk"),
     ...rung(5, "spineroller"),
-    ...rung(6, "tidesinger"),
+    ...supportRung(6, "tidesinger"),
     ...rung(7, "eellancer"),
     ...rung(8, "anchorhulk"),
   ],

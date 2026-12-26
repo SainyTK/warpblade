@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
 import { hex } from "../../utils/color";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { lanternDevice } from "./device";
 import { lanternField } from "./layout";
 
@@ -14,7 +14,7 @@ export const lantern: StageDef = {
     ...rung(2, "kasaimp", "chochin"),
     ...rung(3, "bellydrummer"),
     ...rung(4, "foxdancer"),
-    ...rung(5, "maskvendor"),
+    ...supportRung(5, "maskvendor"),
     ...rung(6, "stiltreveler"),
     ...rung(7, "koistreamer"),
     ...rung(8, "lionparade"),

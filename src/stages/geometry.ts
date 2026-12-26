@@ -34,3 +34,8 @@ export type RungStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export const rung = (step: RungStep, ...foes: EnemyType[]): LadderFoe[] =>
   foes.map((foe) => ({ foe, level: LADDER_LEVELS[step - 1] }));
+
+const SUPPORTS_AT_ONCE = 2;
+
+export const supportRung = (step: RungStep, foe: EnemyType): LadderFoe[] =>
+  rung(step, foe).map((entry) => ({ ...entry, most: SUPPORTS_AT_ONCE }));

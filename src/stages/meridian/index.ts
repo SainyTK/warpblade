@@ -1,5 +1,5 @@
 import type { StageDef } from "../../types/campaign";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { meridianDevice } from "./device";
 import { LIGHTS } from "./inks";
 import { meridianField } from "./layout";
@@ -14,7 +14,7 @@ export const meridian: StageDef = {
     ...rung(2, "windupsoldier", "brassowl"),
     ...rung(3, "springjack"),
     ...rung(4, "boilerguard"),
-    ...rung(5, "arcdynamo"),
+    ...supportRung(5, "arcdynamo"),
     ...rung(6, "pendulumknight"),
     ...rung(7, "gyrosaw"),
     ...rung(8, "steamtitan"),

@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
 import { hex } from "../../utils/color";
-import { rung } from "../geometry";
+import { rung, supportRung } from "../geometry";
 import { craterDevice } from "./device";
 import { craterField } from "./layout";
 
@@ -16,7 +16,7 @@ export const crater: StageDef = {
     ...rung(4, "moonhopper"),
     ...rung(5, "nebulasquid"),
     ...rung(6, "starreader"),
-    ...rung(7, "orbitsentinel"),
+    ...supportRung(7, "orbitsentinel"),
     ...rung(8, "meteorgolem"),
   ],
   boss: "stareater",

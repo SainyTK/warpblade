@@ -19,6 +19,7 @@ import { FOE_ROOM } from "../../constants/formation";
 import { RIFT_GATE } from "../../constants/riftGate";
 import { SWARM_TOUGHNESS } from "../../constants/stageArc";
 import { sfx } from "../../services/audio";
+import type { LadderFoe } from "../../types/campaign";
 import type { DefenseSide } from "../../types/defense";
 import type { Enemy, EnemyType } from "../../types/enemy";
 import {
@@ -62,10 +63,24 @@ function rungLevel(run: Defense, level: number, back: number): number {
   return rungs[Math.min(back, rungs.length - 1)] ?? level;
 }
 
-export function ladderFoeFor(run: Defense, level: number, flies: boolean, back = 0): EnemyType {
+const standing = (foe: EnemyType): number => game.enemies.filter((e) => e.type === foe && e.hp > 0).length;
+
+const roomInLadder = (run: Defense, sent: readonly EnemyType[]): LadderFoe[] =>
+  run.stage.ladder.filter(
+    ({ foe, most }) => most === undefined || standing(foe) + sent.filter((other) => other === foe).length < most,
+  );
+
+export function ladderFoeFor(
+  run: Defense,
+  level: number,
+  flies: boolean,
+  back = 0,
+  sent: readonly EnemyType[] = [],
+): EnemyType {
   const at = rungLevel(run, level, back);
-  const fitting = ladderChoices(run.stage.ladder, at, (foe) => kindOf(foe).flies === flies);
-  const choices = fitting.length ? fitting : ladderChoices(run.stage.ladder, at);
+  const ladder = roomInLadder(run, sent);
+  const fitting = ladderChoices(ladder, at, (foe) => kindOf(foe).flies === flies);
+  const choices = fitting.length ? fitting : ladderChoices(ladder, at);
   return pickLadderFoe(choices, run.random.next());
 }
 
@@ -206,7 +221,10 @@ function sendPack(
   const style = SIDE_STYLE[side];
   const level = levelAtSecond(run.elapsed);
   const back = rungsBack ?? style.rungsBack;
-  const solo = Array.from({ length: soloSize }, () => ladderFoeFor(run, level, style.flies, back));
+  const solo: EnemyType[] = [];
+  while (solo.length < soloSize) {
+    solo.push(ladderFoeFor(run, level, style.flies, back, solo));
+  }
   const sent = coop()?.scaleFoes(solo) ?? solo;
   const chosen = sent.map(() => eliteNext(run, side));
   const twins = run.mods.elitePairs ? sent.filter((_, i) => chosen[i]) : [];
