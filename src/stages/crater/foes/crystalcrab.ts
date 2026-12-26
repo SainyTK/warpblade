@@ -1,22 +1,38 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
 import { hex } from "../../../utils/color";
 
+const never = (): boolean => false;
+
 export const crystalcrab = paintedFoe({
-  body: { half: 13, tall: 18 },
+  body: { half: 14, tall: 18 },
   role: "fighter",
-  light: hex("#b090ff"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: hex("#ff6ab0"),
+  gait: { style: "march", speed: 48, keep: 28, back: 12 },
   attacks: [
     {
-      id: "strike",
+      id: "snap",
       color: "gold",
-      reach: [0, 43],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
+      reach: [0, 44],
+      wind: 0.52,
+      lasts: 0.24,
+      rest: 0.5,
       cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -18, 39, 0], hit: 14 }],
+      pushes: [{ from: 0, to: 0.12, vx: 160 }],
+      strikes: [{ from: 0.02, to: 0.14, box: [4, -15, 26, 0], hit: 9 }],
+      then: "uppercut",
+    },
+    {
+      id: "uppercut",
+      color: "gold",
+      reach: [0, 44],
+      when: never,
+      wind: 0.62,
+      lasts: 0.3,
+      rest: 0.95,
+      cool: [1.8, 2.8],
+      tracks: true,
+      pushes: [{ from: 0, to: 0.12, vx: 130 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -38, 22, 0], hit: 11 }],
     },
   ],
 });

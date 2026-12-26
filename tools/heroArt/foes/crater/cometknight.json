@@ -1,0 +1,47 @@
+{
+  "look": "a tall lean knight in polished silver white armour with gold trim: a sleek pointed helmet shaped like a comet's head with a narrow glowing turquoise visor and a long plume of turquoise and white fire streaming back from it, a torn crimson scarf, long legs, and a very long silver lance whose tip is a burning turquoise star.",
+  "height": 132,
+  "air": ["dive", "rise"],
+  "sheets": {
+    "main": [
+      ["idle", "standing tall in profile, lance upright beside him, plume streaming back"],
+      ["walk1", "striding forward, left leg ahead, lance level and low"],
+      ["walk2", "striding forward, right leg ahead, lance level and low"],
+      ["wind", "deep lunge stance leaning back, lance drawn far behind with both hands, star tip near his shoulder"],
+      ["thrust", "a full forward lunge, lance thrust straight out to the right, back leg stretched"],
+      ["crouch", "crouched very low on one knee, lance planted, plume flaring, looking up, about to jump"],
+      ["dive", "diving down head first to the lower right, lance pointed down ahead of him, legs and plume trailing up behind"],
+      ["land", "landed on one knee, lance driven into the floor in front, scarf flying"]
+    ],
+    "more": [
+      ["sweepwind", "lance held back behind him at floor height, body twisted away"],
+      ["sweep", "lance swept through low to the front with one long arm, crouched"],
+      ["rise", "leaping straight up, lance pointing at the sky, body stretched long, feet off the floor"],
+      ["rush", "charging forward bent low behind his lance, plume long and straight behind"],
+      ["raise", "lance raised overhead in one hand, star tip blazing, other fist clenched, chest out"],
+      ["throw", "body turned after throwing the lance forward, throwing arm stretched to the right, no lance in his hand"],
+      ["recover", "bent over, leaning on his lance, plume small and dim"],
+      ["hurt", "knocked backward, helmet thrown back, one arm flung out"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "lunge": { "frames": ["thrust"] },
+    "strike": { "frames": ["thrust"] },
+    "sweep/wind": { "frames": ["sweepwind"] },
+    "sweep": { "frames": ["sweep"] },
+    "volley/wind": { "frames": ["raise"] },
+    "volley": { "frames": ["throw"] },
+    "charge": { "frames": ["crouch"] },
+    "leap": { "frames": ["rise", "dive"], "fps": 3.6 },
+    "hop": { "frames": ["land"] },
+    "burrow": { "frames": ["wind"] },
+    "beam": { "frames": ["dive"] },
+    "summon": { "frames": ["raise"] },
+    "shoot": { "frames": ["rush"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

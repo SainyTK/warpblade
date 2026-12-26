@@ -1,0 +1,10 @@
+{
+  "look": "a still silver lake at blue hour just after sunset, a lost lakeside palace and tall standing mirrors in silver frames sunk in the water, thin mist, everything calm and silent. Only cool colours: slate blue, steel blue, silver and navy, with one thin touch of rose light at the horizon. No green, no brown and no gold anywhere.",
+  "layers": {
+    "sky": "a clear blue hour sky, deep slate blue at the top falling to pale silver and a thin band of soft rose light low over the horizon, long flat clouds, one bright evening star, a thin crescent moon, and below the horizon in the lowest fifth the still lake reflecting the sky.",
+    "far": "hazy blue silver mountains and a distant white palace with slender towers and bridges on the far shore, long low islands with rows of slim slate blue cypress trees, tall in places and low in others, reaching at most half of the strip. No mirrors.",
+    "mid": "in dark steel blue shade: two tall leaning standing mirrors in carved silver frames showing pale blue sky, a ruined round lake pavilion with slender columns, bare slate blue weeping willows, a sunken stone stair, wide gaps between them.",
+    "near": "separate clumps with wide gaps between them: dense clumps of broad thick navy reed blades, blue lily pads with closed white lotus flowers, a leaning broken silver mirror frame, a small moored navy rowing boat, all low, at most a third of the strip, very dark navy. No thin stems, no cattails, nothing floating in the air. Nothing touches the left or right edge."
+  },
+  "tones": { "sky": 0.7, "far": 0.7, "mid": 0.5, "near": 0.4 }
+}

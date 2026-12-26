@@ -1,0 +1,26 @@
+{
+  "look": "a tall ghostly heron: ink black feathers with ragged edges, wide wings, a long curved neck, a very long sharp gold beak, a crimson crest of three long feathers, one glowing white eye and long thin legs trailing below.",
+  "height": 62,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying in place, wings raised high, neck curved in an S"],
+      ["fly2", "flying in place, wings pressed down, neck curved in an S"],
+      ["wind", "neck pulled back tight, beak pointing straight down, wings raised and spread wide above"],
+      ["dive", "plunging straight down like a spear, beak pointing down, neck straight, wings folded back upward"],
+      ["stuck", "beak stuck in the floor, body above it, wings drooping, legs bent"],
+      ["recover", "shaking its head, wings half open, feathers loose"],
+      ["hurt", "thrown backward, wings crossed, neck bent, feathers flying off"],
+      ["glide", "gliding to the right, wings flat and wide, neck stretched forward"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 4, "loop": true },
+    "drift": { "frames": ["fly1", "glide", "fly2", "glide"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dive"] },
+    "strike/recover": { "frames": ["stuck"] },
+    "recover": { "frames": ["stuck", "recover"], "fps": 2 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

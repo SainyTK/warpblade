@@ -1,0 +1,26 @@
+{
+  "look": "an old barn owl astrologer who stands like a man: round white heart shaped face, large amber eyes with small gold spectacles, a very tall pointed teal hat with gold stars, a long teal robe with wide sleeves and a gold hem, and a brass telescope as long as his body used as a staff.",
+  "height": 78,
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, telescope upright like a walking staff"],
+      ["walk1", "shuffling forward, telescope tapping ahead, robe swinging"],
+      ["walk2", "shuffling forward, telescope lifted, robe swinging back"],
+      ["wind", "one wing sleeve pulled back behind his head holding three glowing gold stars between the feathers, telescope in the other"],
+      ["throw", "wing sleeve swept forward to the right, open, leaning forward"],
+      ["gazewind", "telescope raised to his eye with both wings, pointing up at the sky, hat tipped back"],
+      ["gaze", "telescope thrust up to the sky in one wing, other wing pointing down at the floor in front, robe flying"],
+      ["hurt", "stumbling back, spectacles flying off, hat falling, feathers loose"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["throw"] },
+    "chart/wind": { "frames": ["gazewind"] },
+    "chart": { "frames": ["gaze"] },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

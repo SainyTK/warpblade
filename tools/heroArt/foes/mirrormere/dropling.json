@@ -1,0 +1,25 @@
+{
+  "look": "a small round creature made of one big water drop: bright aqua blue see through body with a white shine, a pink lotus petal worn as a pointed hat, two tiny round feet, black bead eyes and rosy cheeks.",
+  "height": 32,
+  "air": ["strike"],
+  "sheets": {
+    "main": [
+      ["idle", "standing, round and calm"],
+      ["walk1", "waddling, left foot forward, body leaning"],
+      ["walk2", "waddling, right foot forward, body leaning back"],
+      ["wind", "squashed low and wide, cheeks puffed full, leaning back"],
+      ["strike", "springing forward, body stretched long to the right, head first, mouth open"],
+      ["splat", "squashed flat on the floor like a puddle with a hat and eyes"],
+      ["recover", "sitting, hat crooked, swirly eyes"],
+      ["hurt", "body bent backward, drops flying off, hat lifting"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike", "splat"], "fps": 6 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

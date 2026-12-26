@@ -1,0 +1,43 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [201, 187, 113, 169, 68, 168],
+    [133, 358, 132, 167, 69, 166],
+    [266, 358, 129, 167, 79, 166],
+    [134, 527, 159, 163, 56, 162],
+    [79, 0, 129, 183, 79, 182],
+    [0, 693, 134, 158, 60, 156],
+    [315, 187, 136, 168, 72, 167],
+    [0, 527, 133, 165, 67, 164],
+    [327, 0, 109, 176, 68, 175],
+    [306, 693, 173, 133, 93, 132],
+    [294, 527, 194, 163, 93, 162],
+    [0, 0, 78, 186, 38, 185],
+    [209, 0, 117, 181, 69, 180],
+    [0, 187, 200, 170, 62, 169],
+    [135, 693, 170, 146, 89, 145],
+    [0, 358, 132, 168, 55, 167]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 4, "loop": true },
+    "walk": { "frames": [1, 0], "fps": 3, "loop": true },
+    "wind": { "frames": [2], "fps": 6, "loop": false },
+    "strike": { "frames": [3], "fps": 6, "loop": false },
+    "hop": { "frames": [5], "fps": 6, "loop": false },
+    "lunge": { "frames": [3], "fps": 6, "loop": false },
+    "summon": { "frames": [4], "fps": 6, "loop": false },
+    "shoot": { "frames": [6], "fps": 6, "loop": false },
+    "volley/wind": { "frames": [8], "fps": 6, "loop": false },
+    "volley": { "frames": [6], "fps": 6, "loop": false },
+    "whirl/wind": { "frames": [9], "fps": 6, "loop": false },
+    "whirl": { "frames": [10], "fps": 6, "loop": false },
+    "ray/wind": { "frames": [13], "fps": 6, "loop": false },
+    "ray": { "frames": [13], "fps": 6, "loop": false },
+    "charge": { "frames": [9], "fps": 6, "loop": false },
+    "leap": { "frames": [11], "fps": 6, "loop": false },
+    "beam": { "frames": [12], "fps": 6, "loop": false },
+    "volley/recover": { "frames": [12], "fps": 6, "loop": false },
+    "recover": { "frames": [15], "fps": 6, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

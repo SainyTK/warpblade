@@ -1,22 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
+import type { FoeAttack } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
+
+const never = (): boolean => false;
+
+const DASH = {
+  color: "gold",
+  lasts: 0.4,
+  cool: [1.9, 2.8],
+  pushes: [{ from: 0, to: 0.22, vx: 400 }],
+  strikes: [{ from: 0, to: 0.22, box: [-12, -26, 26, 0], hit: 10 }],
+} as const satisfies Partial<FoeAttack>;
 
 export const rippleblade = paintedFoe({
   body: { half: 8, tall: 32 },
   role: "fighter",
-  light: hex("#c0e4ff"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: hex("#ff7a70"),
+  gait: { style: "march", speed: 44, keep: 50, back: 30 },
   attacks: [
-    {
-      id: "strike",
-      color: "gold",
-      reach: [0, 38],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -32, 34, 0], hit: 14 }],
-    },
+    { ...DASH, id: "strike", reach: [16, 74], wind: 0.6, rest: 0.4, then: "again" },
+    { ...DASH, id: "again", reach: [0, 90], when: never, wind: 0.68, rest: 1.05, tracks: true },
   ],
 });

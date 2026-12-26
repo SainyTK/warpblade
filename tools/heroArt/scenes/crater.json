@@ -1,0 +1,10 @@
+{
+  "look": "the inside of a vast crater on a violet night where the sky itself has torn open: broken rock floats in the air, pits left by fallen stars glow amber and cyan, tall violet crystals grow from the cracks.",
+  "layers": {
+    "sky": "a deep violet and indigo night sky with a dense band of stars, a long jagged tear across the upper right where the sky has ripped open and cold magenta and blue nebula light pours out, a pale broken moon at the left, a few thin falling stars, darker and calmer toward the bottom.",
+    "far": "the hazy far rim of the crater in muted violet blue: jagged ridges, thin rock spires, a few big floating islands of rock with roots of stone hanging below them, tall in places and low in others, reaching at most two thirds of the strip.",
+    "mid": "dark indigo rock: tilted slabs, a broken old observatory dome with a bent brass telescope, tall clusters of violet crystal, a huge half buried fallen star of dark stone with dim amber cracks, wide gaps between them.",
+    "near": "separate clumps with wide gaps between them: low jagged black violet rocks, small crystal clusters, a smoking impact pit rim with a faint amber glow, a broken brass globe on a stand, all low, at most a third of the strip, very dark. Nothing touches the left or right edge."
+  },
+  "tones": { "sky": 0.86, "far": 0.8 }
+}

@@ -1,0 +1,49 @@
+{
+  "look": "a tall cruel elegant queen of mirrors: a black and silver ball gown whose long skirt is made of hanging silver mirror shards, a tall fan of broken mirror blades standing behind her head like a collar, silver white hair piled high under a crown of glass thorns, very pale skin, dark crimson lips, long crimson gloves, and a long silver sceptre topped with a round mirror.",
+  "height": 166,
+  "air": ["float"],
+  "sheets": {
+    "main": [
+      ["idle", "standing proud, sceptre upright beside her, chin raised"],
+      ["glide", "gliding forward, skirt trailing behind, sceptre tilted back"],
+      ["wind", "sceptre drawn far back behind her with both hands, body twisted"],
+      ["sweep", "sceptre swept through to the front at waist height, arm fully stretched to the right, skirt swinging"],
+      ["call", "both arms raised high and open, sceptre overhead, mirror blazing, hair rising"],
+      ["slam", "sceptre struck down on the floor in front with both hands, bent over it"],
+      ["cast", "one crimson glove stretched straight out to the right, open palm, sceptre held behind"],
+      ["hurt", "reeling backward, crown tilting, one glove across her face, shards falling from the skirt"]
+    ],
+    "more": [
+      ["gaze", "holding the round mirror of the sceptre close before her face, looking into it, other hand on her cheek"],
+      ["bow", "a deep mocking curtsey, skirt spread wide on the floor, head low, sceptre behind"],
+      ["whirl", "spinning, skirt of shards flying out wide and flat all around her, arms out"],
+      ["float", "rising in the air, skirt hanging long and pointed below, arms crossed over her chest, feet off the floor"],
+      ["laugh", "laughing with the back of her glove at her mouth, head thrown back"],
+      ["point", "sceptre levelled straight ahead to the right like a spear, its mirror shining"],
+      ["shatter", "on her knees, big cracks of white light across her gown, sceptre fallen"],
+      ["recover", "leaning tired on her sceptre, head bowed, hair falling loose"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["glide", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sweep"] },
+    "hop": { "frames": ["slam"] },
+    "lunge": { "frames": ["sweep"] },
+    "summon": { "frames": ["call"] },
+    "shoot": { "frames": ["cast"] },
+    "volley/wind": { "frames": ["gaze"] },
+    "volley": { "frames": ["cast"] },
+    "whirl/wind": { "frames": ["bow"] },
+    "whirl": { "frames": ["whirl"] },
+    "ray/wind": { "frames": ["point"] },
+    "ray": { "frames": ["point"] },
+    "charge": { "frames": ["bow"] },
+    "leap": { "frames": ["float"] },
+    "beam": { "frames": ["laugh"] },
+    "volley/recover": { "frames": ["laugh"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

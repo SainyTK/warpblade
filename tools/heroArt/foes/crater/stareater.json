@@ -1,0 +1,53 @@
+{
+  "look": "a colossal hunched beast that eats stars: pitch black hide scattered with tiny white stars like a night sky, a huge wide head like a toad with an enormous mouth full of golden light and crooked ivory teeth, four small orange eyes, a broken crown of four gold horns, pale bone plates along the back, long thick arms with ivory claws, short legs, and a round swollen belly that glows orange from the stars it swallowed.",
+  "height": 156,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "hunched on its feet, knuckles resting on the floor, mouth shut with light leaking out"],
+      ["walk1", "lumbering forward, left arm ahead on the floor"],
+      ["walk2", "lumbering forward, right arm ahead on the floor"],
+      ["wind", "one clawed arm raised far back above its shoulder, body reared up, teeth bared"],
+      ["swipe", "that arm swung down and forward, claws raking the floor in front, leaning in"],
+      ["inhale", "both hands braced on the floor, neck stretched forward to the right, mouth opened as wide as its whole head, throat blazing gold"],
+      ["gulp", "head thrown back, mouth shut, cheeks bulging, throat swollen and bright"],
+      ["hurt", "reeling back, one arm over its eyes, golden drool"]
+    ],
+    "more": [
+      ["spitwind", "chest swollen huge, head pulled back low between the shoulders, mouth closed and glowing at the seams"],
+      ["spit", "head thrust up and forward to the upper right, mouth wide open, belly squeezed in"],
+      ["crouch", "crouched flat like a frog about to jump, arms folded, belly on the floor"],
+      ["leap", "in the air, arms and legs spread wide, belly forward, mouth grinning"],
+      ["flop", "landed flat on its belly, arms spread on the floor, chin down"],
+      ["roar", "standing up tall on its short legs, arms spread wide, mouth open to the sky, horns shining"],
+      ["choke", "both hands clutching its throat, eyes popping, mouth stuck half open with light bursting out, leaning back"],
+      ["recover", "slumped sitting, tongue hanging out, belly dim, arms limp"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["swipe"] },
+    "swipe": { "frames": ["swipe"] },
+    "inhale/wind": { "frames": ["inhale"] },
+    "inhale": { "frames": ["inhale"] },
+    "volley/wind": { "frames": ["spitwind"] },
+    "volley": { "frames": ["spit"] },
+    "belly/wind": { "frames": ["crouch"] },
+    "belly": { "frames": ["leap"] },
+    "belly/recover": { "frames": ["flop"] },
+    "summon": { "frames": ["roar"] },
+    "charge": { "frames": ["crouch"] },
+    "leap": { "frames": ["leap"] },
+    "lunge": { "frames": ["flop"] },
+    "beam": { "frames": ["inhale"] },
+    "shoot": { "frames": ["spit"] },
+    "volley/recover": { "frames": ["recover"] },
+    "recover": { "frames": ["recover"] },
+    "choked/idle": { "frames": ["choke"] },
+    "hop": { "frames": ["gulp"] },
+    "dive": { "frames": ["spitwind"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

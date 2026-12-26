@@ -1,0 +1,27 @@
+{
+  "look": "a large dragonfly like a jewel: a long slim segmented body of polished black and gold, huge ruby red eyes, four long narrow crystal wings that show pink, amber and sky blue light, and a pointed clear crystal at the end of its tail.",
+  "height": 42,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering side view, wings raised, long tail straight behind"],
+      ["fly2", "hovering side view, wings lowered, long tail straight behind"],
+      ["wind", "body curled, tail drawn under it, head low, wings blurred back"],
+      ["dart", "shooting forward in a straight line, wings swept back, jaws open"],
+      ["beamwind", "tail curled up over its back like a scorpion so the tail crystal points forward to the right, crystal glowing white"],
+      ["beam", "same scorpion curl, tail crystal blazing, wings spread stiff, body braced"],
+      ["recover", "sagging, wings drooping, tail hanging down"],
+      ["hurt", "knocked backward, body bent, wings crumpled"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 12, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 12, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dart"] },
+    "ray/wind": { "frames": ["beamwind"] },
+    "ray": { "frames": ["beam"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "look": "a huge slow giant of dark lake water held inside broken grey stone armour: a round stone mask for a face with calm closed eyes, stone shoulders like small islands with a little bent red maple tree growing on one, a see through deep blue water belly with one bright orange koi fish swimming inside, and long heavy arms that end in stone fists.",
+  "height": 116,
+  "sheets": {
+    "main": [
+      ["idle", "standing heavy, arms hanging, koi in its belly"],
+      ["walk1", "wading forward, left leg ahead, right arm ahead"],
+      ["walk2", "wading forward, right leg ahead, left arm ahead"],
+      ["wind", "one long arm drawn far back behind at waist height, body twisted"],
+      ["swing", "that arm swung through to the front in a wide flat sweep, fist far to the right"],
+      ["slamwind", "both arms raised high over its head, belly stretched, mask tilted up"],
+      ["slam", "both fists smashed down on the floor in front, body bent over, water splashing from the joints"],
+      ["hurt", "leaning back, stone plates loose, water spilling, one arm up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["swing"] },
+    "slam/wind": { "frames": ["slamwind"] },
+    "slam": { "frames": ["slam"] },
+    "slam/recover": { "frames": ["slam"] },
+    "recover": { "frames": ["swing"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

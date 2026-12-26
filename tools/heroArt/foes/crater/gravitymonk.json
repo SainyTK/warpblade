@@ -1,0 +1,27 @@
+{
+  "look": "a thin old monk who floats cross legged in the air: saffron orange robe with black trim and one bare shoulder, grey stone coloured skin, bald head, closed eyes, a glowing white third eye on his brow, a belt of big prayer beads that are tiny planets in blue, red and gold, and a small pitch black sphere with a bright white ring floating over his palm.",
+  "height": 62,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["float1", "sitting cross legged, palms together, beads hanging"],
+      ["float2", "sitting cross legged, palms together, robe hem and beads lifted"],
+      ["orbwind", "one hand pulled back to his hip holding the black sphere, other hand forward, still cross legged"],
+      ["orb", "one arm stretched straight out to the right, open palm, pushing"],
+      ["wellwind", "both arms raised high over his head, the black sphere grown large between his hands, third eye blazing, beads flying in a circle"],
+      ["well", "both palms pressed straight down below him, body bent over, robe flying up"],
+      ["recover", "head bowed, arms hanging, beads loose"],
+      ["hurt", "knocked backward, legs uncrossed, arms flung out, mouth open"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["float1", "float2"], "fps": 3, "loop": true },
+    "drift": { "frames": ["float1", "float2"], "fps": 3, "loop": true },
+    "wind": { "frames": ["orbwind"] },
+    "strike": { "frames": ["orb"] },
+    "well/wind": { "frames": ["wellwind"] },
+    "well": { "frames": ["well"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

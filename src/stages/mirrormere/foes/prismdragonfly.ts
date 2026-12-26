@@ -1,24 +1,49 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
+import { fireBeam, paintedFoe } from "../../../game/enemies/moveset";
+import type { Beam } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
+import { PRISM } from "../colors";
+
+const RAY_WIND = 0.85;
+const RAY: Beam = {
+  from: [12, 10],
+  length: 170,
+  half: 3,
+  warn: RAY_WIND,
+  live: 0.5,
+  hit: 8,
+  ramp: PRISM,
+  sweep: [-1.25, -0.2],
+};
 
 export const prismdragonfly = paintedFoe({
-  body: { half: 15, tall: 16 },
+  body: { half: 14, tall: 15 },
   role: "flyer",
-  light: hex("#c0e4ff"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: hex("#ff9ac0"),
+  gait: { style: "float", speed: 118, height: 26, orbit: 92, bob: 7 },
   attacks: [
     {
       id: "strike",
       color: "gold",
-      reach: [0, 70],
+      reach: [30, 130],
+      lift: 90,
       wind: 0.5,
       lasts: 0.4,
-      rest: 0.6,
+      rest: 0.8,
       cool: [1.4, 2.2],
+      lean: -26,
+      pushes: [{ from: 0, to: 0.34, home: 330 }],
+      strikes: [{ from: 0, to: 0.34, box: [-8, -6, 16, 6], hit: 12 }],
+    },
+    {
+      id: "ray",
+      color: "red",
+      reach: [40, 150],
       lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-15, -8, 15, 8], hit: 11 }],
+      wind: RAY_WIND,
+      lasts: 0.6,
+      rest: 1,
+      cool: [8, 10],
+      warns: [{ at: 0, play: (e) => fireBeam(e, RAY) }],
     },
   ],
 });

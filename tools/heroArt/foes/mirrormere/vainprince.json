@@ -1,0 +1,26 @@
+{
+  "look": "a handsome vain prince: a peacock blue and gold embroidered long coat, a huge fan shaped collar of peacock feathers behind his head, curly golden hair, white tights, high heeled boots, a round gold hand mirror in his left hand and a thin silver rapier in his right.",
+  "height": 78,
+  "sheets": {
+    "main": [
+      ["idle", "posing with one hand on the hip, rapier resting on his shoulder"],
+      ["walk1", "strutting, left leg high and forward, nose in the air"],
+      ["walk2", "strutting, right leg high and forward, nose in the air"],
+      ["wind", "fencing stance leaning back, rapier arm bent far behind, mirror hand on the hip"],
+      ["thrust", "a long fencing lunge, rapier thrust straight out to the right"],
+      ["flash", "hand mirror thrust forward at arm's length, its glass blazing bright white, rapier behind him"],
+      ["admire", "holding the hand mirror close to his face and smiling at himself, fixing his hair, rapier lowered"],
+      ["hurt", "recoiling with a shocked face, hand on his cheek, mirror slipping, collar bent"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["thrust", "wind"], "fps": 7, "loop": true },
+    "dazzle/wind": { "frames": ["idle"] },
+    "dazzle": { "frames": ["flash"] },
+    "recover": { "frames": ["admire"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

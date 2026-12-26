@@ -1,0 +1,25 @@
+{
+  "look": "a small round flying beetle made of black charred rock: molten orange cracks glowing across its shell, two short wings made of orange and yellow fire, six tiny tucked legs, one big round pale yellow eye and two short pincers.",
+  "height": 30,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering, fire wings raised high"],
+      ["fly2", "hovering, fire wings pressed down"],
+      ["wind", "curled up tight, shell opened a little, cracks blazing white hot, wings folded back"],
+      ["dive", "diving forward head first, body stretched, pincers wide open, wings swept straight back"],
+      ["bite", "pincers snapped shut, body leaning forward"],
+      ["recover", "smoking, wings small and dim, eye half shut, legs hanging"],
+      ["hurt", "tumbling backward upside down, eye shut, legs out"],
+      ["turn", "hovering, looking up, wings level"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 9, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 9, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dive", "bite"], "fps": 5 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

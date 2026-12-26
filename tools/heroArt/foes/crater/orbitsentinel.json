@@ -1,0 +1,27 @@
+{
+  "look": "a heavy round shouldered knight in smooth white porcelain armour with brass joints: a round helmet like an old diving bell with one glowing blue eye slit, a wide flat brass ring floating around its waist like the ring of a planet, thick legs, a dark blue tabard with a gold sun, and a cratered iron moon the size of its helmet floating above its open right hand.",
+  "height": 80,
+  "sheets": {
+    "main": [
+      ["idle", "standing guard, iron moon held in front of its chest like a shield, ring level"],
+      ["walk1", "marching, left leg forward, moon in front"],
+      ["walk2", "marching, right leg forward, moon in front"],
+      ["wind", "moon swung far back behind and above the shoulder, body twisted, ring tilted"],
+      ["strike", "arm swung forward and down, moon smashed onto the floor in front, leaning hard"],
+      ["ringwind", "both hands gripping the brass ring held back at its side like a discus, knees bent"],
+      ["ring", "both arms flung forward after throwing, no ring at the waist, body stretched to the right"],
+      ["hurt", "knocked off balance backward, one foot up, moon falling, ring tilted"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "ring/wind": { "frames": ["ringwind"] },
+    "ring": { "frames": ["ring"] },
+    "ring/recover": { "frames": ["ring"] },
+    "recover": { "frames": ["strike"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

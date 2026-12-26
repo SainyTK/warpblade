@@ -1,22 +1,51 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
+import { floorBlast, floorWave, paintedFoe } from "../../../game/enemies/moveset";
+import { hero } from "../../../game/state";
+import type { Enemy } from "../../../types/enemy";
+import type { FloorBlast, FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
+import { STAR } from "../colors";
+
+const AIRTIME = 0.72;
+const SLAM: FloorBlast = { half: 17, tall: 16, warn: AIRTIME, live: 0.1, hit: 14, ramp: STAR };
+const QUAKE: FloorWave = { speed: 150, reach: 46, tall: 10, half: 5, hit: 7, ramp: STAR };
+
+function quake(e: Enemy): void {
+  floorWave(e, QUAKE, 1, 18);
+  floorWave(e, QUAKE, -1, 18);
+}
 
 export const moonhopper = paintedFoe({
-  body: { half: 10, tall: 30 },
+  body: { half: 9, tall: 32 },
   role: "fighter",
-  light: hex("#b090ff"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: hex("#fff0c0"),
+  gait: { style: "hop", speed: 92, rise: 190, every: 1.05, keep: 34 },
   attacks: [
     {
       id: "strike",
       color: "gold",
-      reach: [0, 40],
+      reach: [0, 44],
       wind: 0.6,
       lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -30, 36, 0], hit: 14 }],
+      rest: 0.75,
+      cool: [1.3, 2.2],
+      lean: -8,
+      pushes: [{ from: 0, to: 0.12, vx: 150 }],
+      strikes: [{ from: 0.02, to: 0.16, box: [0, -28, 31, -4], hit: 12 }],
+    },
+    {
+      id: "drop",
+      color: "red",
+      reach: [44, 150],
+      weight: 1,
+      wind: 0.55,
+      lasts: 0.9,
+      rest: 1.1,
+      cool: [3.8, 5.2],
+      leap: { height: 118, until: AIRTIME, ahead: -10 },
+      cues: [
+        { at: 0, play: (e) => floorBlast(e, hero.x, SLAM) },
+        { at: AIRTIME, play: quake },
+      ],
     },
   ],
 });

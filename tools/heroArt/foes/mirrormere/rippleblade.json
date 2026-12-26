@@ -1,0 +1,24 @@
+{
+  "look": "a slim masked sword dancer: a flowing coral red robe with long white sleeves and a wide gold sash, a smooth white porcelain mask with one blue tear painted under the eye, long black hair in a high ponytail, barefoot, holding one long thin curved silver sword.",
+  "height": 70,
+  "sheets": {
+    "main": [
+      ["idle", "standing on one leg like a dancer, sword held behind the back, sleeves hanging"],
+      ["walk1", "gliding step, left leg forward, sleeves trailing"],
+      ["walk2", "gliding step, right leg forward, sleeves trailing"],
+      ["wind", "crouched low, sword sheathed at the hip with one hand on the grip, body turned away, hair hanging"],
+      ["dash", "rushing forward bent low, sword swept out to the right in front, sleeves and hair flying straight back"],
+      ["end", "standing with back leg stretched, sword held far out behind after a cut, head bowed"],
+      ["recover", "kneeling on one knee, sword tip on the floor, breathing hard"],
+      ["hurt", "spun backward, mask tilted, sleeves whirling, off balance"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 7, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dash", "end"], "fps": 5 },
+    "recover": { "frames": ["end", "recover"], "fps": 3 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
