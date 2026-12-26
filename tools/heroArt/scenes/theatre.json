@@ -1,0 +1,12 @@
+{
+  "look": "a haunted grand opera house seen from its own stage, abandoned but still lit: crimson velvet, carved gilt, tiers of boxes, a vast dark auditorium, dust in the light of old lamps.",
+  "layers": {
+    "sky": "the dark hollow of a huge opera house auditorium, near black wine red at the top corners, a painted dome ceiling with a great dim crystal chandelier hanging in the middle, soft amber haze below, row upon row of empty seats fading into the gloom, faint dusty shafts of light.",
+    "far": "curved tiers of gilded theatre boxes and balconies with small warm wall lamps, tall carved columns with golden cherub masks, draped wine red curtains between them, hazy and dim, tall at the left and right and low in the middle, reaching at most two thirds of the strip.",
+    "mid": "backstage scenery in dark shade: heavy crimson velvet curtains tied with gold ropes, a painted wooden cutout moon and stars on a stand, flat wooden stage trees, a toppled gilded throne, ropes with sandbags hanging down, a giant cracked comedy mask, deep wine red and dull gold, muted and dark, with open gaps between the groups.",
+    "near": "separate clumps with wide gaps between them: a row of shell shaped footlights, a prop treasure chest, a stack of old trunks, a music stand with torn sheets, a fallen candelabra, coiled rope, all low, at most a third of the strip, very dark wine brown. Nothing touches the left or right edge."
+  },
+  "tones": {
+    "mid": 0.56
+  }
+}

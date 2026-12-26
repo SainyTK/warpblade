@@ -1,17 +1,32 @@
 import type { SceneDef } from "../../../scene/eras/sceneDef";
 import { paintedPalette } from "../../../scene/paintedPalette";
+import { hex } from "../../../utils/color";
+import farUrl from "./art/far.webp?url";
+import midUrl from "./art/mid.webp?url";
+import nearUrl from "./art/near.webp?url";
+import skyUrl from "./art/sky.webp?url";
+import { brassPlates } from "./floor";
+import { pipeLedge } from "./ledge";
+import { drawCityLight, drawCityWork } from "./life";
+import { drawSoot } from "./weather";
 
 export const meridianScene: SceneDef = {
   palette: paintedPalette({
-    sky: ["#06162c", "#0a2440", "#0e3654", "#144a66", "#1c6074", "#2a7c84"],
-    floor: { lip: "#d8f0e8", edge: "#8cc4bc", top: "#3f7f84", stone: "#28545f", mortar: "#14303c" },
-    growth: { moss: "#2f7a6a", tip: "#6cc89c", vine: "#2a5c58" },
+    sky: ["#1e1a48", "#3a2358", "#5c2f62", "#8a4060", "#b8584e", "#d8804a"],
+    floor: { lip: "#ffd89a", edge: "#b9803e", top: "#6c4a46", stone: "#40303e", mortar: "#170f1c" },
+    growth: { moss: "#2c1c24", tip: "#5a3c34", vine: "#5a3c40" },
     light: "#ffc070",
-    mist: "#9fdcd4",
+    mist: "#e8b8a0",
   }),
   stars: 0,
   windows: 0,
   braziers: 0,
-  mist: 0.5,
-  danger: { color: 0xa04060, most: 0.35 },
+  mist: 0.7,
+  danger: { color: hex("#c04030"), most: 0.3 },
+  painted: { sky: skyUrl, far: farUrl, mid: midUrl, near: nearUrl },
+  ground: brassPlates,
+  ledge: pipeLedge,
+  live: drawCityWork,
+  ambient: drawCityLight,
+  weather: drawSoot,
 };

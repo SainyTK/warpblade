@@ -1,0 +1,29 @@
+{
+  "look": "an undead circus strongman, enormous and top heavy: slate blue stone like skin, a gigantic chest and arms, tiny legs, a bald head with a huge curled black handlebar moustache and white glowing eyes, an orange and white striped leotard with a gold champion belt, laced boots, carrying a giant black iron barbell with two round ball weights.",
+  "height": 100,
+  "sheets": {
+    "main": [
+      ["idle", "standing proud, barbell held across his thighs in both hands, chest out"],
+      ["walk1", "a heavy stomp, left leg forward, barbell across his thighs"],
+      ["walk2", "a heavy stomp, right leg forward, barbell across his thighs"],
+      ["swing_wind", "barbell held by one end and drawn far back behind him, body twisted away"],
+      ["swing", "barbell swung out flat and far ahead of him in both hands, body stretched after it"],
+      ["roll_wind", "barbell lifted high over his head with both straight arms, knees bent, about to throw it down"],
+      ["roll", "bent forward, both empty hands pushed out low to the floor after bowling the barbell away, no barbell"],
+      ["hurt", "rocked back on his heels, belly out, one hand on his jaw, barbell slipping"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["swing_wind"] },
+    "swing/wind": { "frames": ["swing_wind"] },
+    "swing": { "frames": ["swing"] },
+    "roll/wind": { "frames": ["roll_wind"] },
+    "roll": { "frames": ["roll"] },
+    "swing/recover": { "frames": ["swing", "idle"], "fps": 2 },
+    "roll/recover": { "frames": ["roll", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

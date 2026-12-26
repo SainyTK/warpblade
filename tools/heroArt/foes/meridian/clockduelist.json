@@ -1,0 +1,45 @@
+{
+  "look": "The Clockwork Duelist, a tall elegant fencer automaton almost twice the height of a man: a midnight blue tailcoat with silver trim and long split tails, a high white collar, a smooth white porcelain mask with one painted black tear and glowing pale blue eyes, slicked silver hair, a round glowing ivory clock dial set in his open chest, thin silver jointed legs in dark blue boots, and two swords shaped like clock hands: a very long thin gold minute hand in his front hand and a short broad gold hour hand in his back hand.",
+  "height": 112,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "an upright fencing stance, long sword pointed forward and low, short sword behind his back"],
+      ["walk1", "gliding forward on the front foot, long sword pointed ahead"],
+      ["walk2", "gliding forward on the back foot, long sword pointed ahead"],
+      ["lunge_wind", "long sword drawn far back beside his head with the point ahead, weight on the back leg, other arm forward for balance"],
+      ["lunge", "a perfect deep fencing lunge, long sword fully stretched out ahead at chest height, back leg straight"],
+      ["cross_wind", "both swords crossed over his shoulders behind his head, chest open, dial glowing"],
+      ["cross", "both swords slashed down and outward in front of him, body bent forward"],
+      ["hurt", "reeling backward, mask cracked, swords flung wide, gears spilling from his chest"]
+    ],
+    "more": [
+      ["salute", "standing perfectly straight, long sword held upright in front of his mask in a salute, short sword at his side, dial blazing"],
+      ["tick", "a quick low stab, long sword driven down at the floor ahead, back arm raised"],
+      ["tock", "both swords driven down into the floor in front of him, down on one knee, coat tails flying up"],
+      ["leap", "high in the air, both swords raised overhead, legs tucked, coat tails spread, feet off the floor"],
+      ["wound", "arms spread wide to both sides, swords out like the hands of a clock, head back, dial blazing white"],
+      ["throw_wind", "short sword drawn back over his shoulder ready to throw, long sword pointed ahead"],
+      ["throw", "front arm crossed low, back arm flung forward with an open empty hand, short sword gone"],
+      ["bow", "exhausted, bent in a low bow, leaning on the long sword, dial dark"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["lunge_wind"] },
+    "lunge/wind": { "frames": ["lunge_wind"] },
+    "lunge": { "frames": ["lunge"] },
+    "cross/wind": { "frames": ["cross_wind"] },
+    "cross": { "frames": ["cross"] },
+    "throw/wind": { "frames": ["throw_wind"] },
+    "throw": { "frames": ["throw"] },
+    "charge": { "frames": ["salute"] },
+    "volley": { "frames": ["tick"] },
+    "beam": { "frames": ["tock"] },
+    "summon": { "frames": ["wound"] },
+    "leap": { "frames": ["leap"] },
+    "recover": { "frames": ["bow"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

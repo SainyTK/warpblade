@@ -1,0 +1,24 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [113, 0, 51, 77, 22, 36],
+    [165, 0, 54, 77, 24, 36],
+    [54, 0, 58, 82, 25, 40],
+    [388, 0, 73, 68, 28, 32],
+    [0, 0, 53, 84, 23, 42],
+    [220, 0, 62, 77, 30, 34],
+    [283, 0, 46, 72, 23, 33],
+    [330, 0, 57, 71, 31, 34]
+  ],
+  "clips": {
+    "idle": { "frames": [0, 1], "fps": 3, "loop": true },
+    "drift": { "frames": [0, 1], "fps": 3, "loop": true },
+    "wind": { "frames": [2], "fps": 6, "loop": false },
+    "note/wind": { "frames": [2], "fps": 6, "loop": false },
+    "note": { "frames": [3], "fps": 6, "loop": false },
+    "requiem/wind": { "frames": [4], "fps": 6, "loop": false },
+    "requiem": { "frames": [5], "fps": 6, "loop": false },
+    "recover": { "frames": [6], "fps": 6, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

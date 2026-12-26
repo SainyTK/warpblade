@@ -1,22 +1,47 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { floorBlast, paintedFoe } from "../../../game/enemies/moveset";
+import type { Enemy } from "../../../types/enemy";
+import type { FloorBlast } from "../../../types/foeMoves";
+import { FURNACE, LIGHTS } from "../inks";
+import { onFall } from "./onFall";
+import { steamCloud } from "./steam";
+
+const VENT_REACH = 34;
+const BOILER_BLAST: FloorBlast = { half: 30, tall: 44, warn: 1, live: 0.2, hit: 12, ramp: FURNACE };
+
+const boilerBlows = (e: Enemy): void => floorBlast(e, e.x, BOILER_BLAST);
 
 export const boilerguard = paintedFoe({
   body: { half: 13, tall: 34 },
   role: "guard",
-  light: hex("#ffc070"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: LIGHTS.furnace,
+  gait: { style: "march", speed: 24, keep: 32, back: 14 },
+  guards: true,
   attacks: [
     {
-      id: "strike",
+      id: "slam",
       color: "gold",
-      reach: [0, 43],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -34, 39, 0], hit: 14 }],
+      reach: [0, 44],
+      wind: 0.66,
+      lasts: 0.36,
+      rest: 0.8,
+      cool: [1.6, 2.6],
+      lean: -8,
+      pushes: [{ from: 0, to: 0.12, vx: 140 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [0, -30, 23, 0], hit: 13 }],
+    },
+    {
+      id: "vent",
+      color: "red",
+      reach: [0, 40],
+      weight: 0.8,
+      wind: 0.85,
+      lasts: 0.55,
+      rest: 1,
+      cool: [2.2, 3.2],
+      strikes: [{ from: 0, to: 0.36, box: [-VENT_REACH, -38, VENT_REACH, 0], hit: 16 }],
+      cues: [{ at: 0, play: (e) => steamCloud(e, VENT_REACH) }],
     },
   ],
+  always: (e) => onFall(e, boilerBlows),
+  more: { material: "armour" },
 });

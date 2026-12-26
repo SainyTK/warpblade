@@ -1,0 +1,28 @@
+{
+  "look": "a ghostly trapeze artist on a short trapeze: a slender acrobat in a rose pink and silver sequin costume with a split black and white face mask and a tall silver feather on the head, silver ribbons at the wrists, the trapeze is a gold bar on two short white ropes that fade out just above it.",
+  "height": 78,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "sitting on the trapeze bar, swinging gently forward, legs stretched ahead"],
+      ["fly2", "sitting on the trapeze bar, swinging gently back, legs tucked under"],
+      ["knife_wind", "standing on the trapeze bar, one hand on a rope, the other arm drawn back holding three silver knives"],
+      ["knife", "standing on the trapeze bar, one hand on a rope, the other arm flung ahead with an open empty hand"],
+      ["swing_wind", "hanging upside down by the knees from the bar, body pulled far back, both arms trailing behind"],
+      ["swing", "hanging by both hands from the bar, whole body stretched out flat, both feet kicked far ahead"],
+      ["recover", "hanging limp by one hand from the bar"],
+      ["hurt", "knocked backward off the bar, holding on with one hand, feather bent"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 2, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 2, "loop": true },
+    "wind": { "frames": ["knife_wind"] },
+    "knife/wind": { "frames": ["knife_wind"] },
+    "knife": { "frames": ["knife"] },
+    "swing/wind": { "frames": ["swing_wind"] },
+    "swing": { "frames": ["swing"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

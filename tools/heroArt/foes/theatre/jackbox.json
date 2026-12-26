@@ -1,0 +1,29 @@
+{
+  "look": "a haunted jack in the box: a big wooden toy box painted bright yellow with purple stars and gold corners, a purple lid on a hinge, a small crank on its side, and inside it a clown on a thick accordion spring neck: a white face, a wide toothy red grin, wild orange hair, a purple and white striped ruff.",
+  "height": 60,
+  "air": ["hop"],
+  "sheets": {
+    "main": [
+      ["idle", "lid open, the clown's head and ruff peeking out of the box, swaying, grinning"],
+      ["hop", "the box hopping in the air with the lid open, the clown leaning back, box off the floor"],
+      ["shut", "lid nearly shut, only two white eyes glowing in the dark gap"],
+      ["juggle_wind", "the clown risen tall on its spring, two white gloved hands holding three red and white balls up beside its head"],
+      ["juggle", "the clown leaning forward out of the box, both white gloved hands flung ahead, open and empty"],
+      ["pop_wind", "the clown risen very tall straight up on a fully stretched spring, head tipped back, mouth wide open"],
+      ["pop", "the long spring neck bent over in a high arch, the clown's huge head smashed face down on the floor far in front of the box"],
+      ["hurt", "the box tipped back on one corner, the clown thrown backward, spring twisted, hair flying"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["hop", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["juggle_wind"] },
+    "juggle/wind": { "frames": ["juggle_wind"] },
+    "juggle": { "frames": ["juggle"] },
+    "pop/wind": { "frames": ["pop_wind"] },
+    "pop": { "frames": ["pop"] },
+    "pop/recover": { "frames": ["pop", "shut"], "fps": 2 },
+    "recover": { "frames": ["shut"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

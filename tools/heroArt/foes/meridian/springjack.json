@@ -1,0 +1,28 @@
+{
+  "look": "a grinning clockwork jester who has no legs: from the waist down he is one thick shining steel coil spring that ends in a single round rubber foot. A tight costume in violet and sunflower yellow stripes, a white porcelain face with a wide painted grin, a two pointed violet hat with gold bells, thin jointed brass arms, a big scarlet boxing glove on his front hand.",
+  "height": 68,
+  "air": ["hop", "pounce"],
+  "sheets": {
+    "main": [
+      ["idle", "balancing upright on the spring, arms spread a little, glove held low"],
+      ["hop", "in the middle of a hop, spring stretched long under him, arms up, foot off the floor"],
+      ["punch_wind", "spring bent backward, body leaning far back, glove arm pulled all the way behind him"],
+      ["punch", "body leaning forward, glove arm shot straight ahead at chest height on a very long stretched thin spring, the scarlet glove far in front of him"],
+      ["pounce_wind", "spring squashed flat to the floor, body crouched down very low on top of it, face looking up, arms pressed to his sides"],
+      ["pounce", "high in the air, falling feet first, round foot pointing straight down on a stretched spring, arms thrown up, grinning"],
+      ["recover", "wobbling, spring bent sideways, arms hanging, head lolling"],
+      ["hurt", "bent over backward, spring twisted, hat bells flying"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["hop", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["punch_wind"] },
+    "punch/wind": { "frames": ["punch_wind"] },
+    "punch": { "frames": ["punch"] },
+    "pounce/wind": { "frames": ["pounce_wind"] },
+    "pounce": { "frames": ["pounce"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

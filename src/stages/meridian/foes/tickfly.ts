@@ -1,24 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { LIGHTS } from "../inks";
 
 export const tickfly = paintedFoe({
-  body: { half: 7, tall: 12 },
+  body: { half: 7, tall: 13 },
   role: "flyer",
-  light: hex("#ffc070"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: LIGHTS.sapphire,
+  gait: { style: "float", speed: 80, height: 20, orbit: 46, bob: 5 },
   attacks: [
     {
-      id: "strike",
+      id: "sting",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
-      lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
+      reach: [0, 74],
       lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-7, -6, 7, 6], hit: 11 }],
+      wind: 0.54,
+      lasts: 0.34,
+      rest: 0.7,
+      cool: [2, 3],
+      lean: -30,
+      pushes: [{ from: 0, to: 0.28, home: 240 }],
+      strikes: [{ from: 0, to: 0.28, box: [-4, -5, 13, 7], hit: 7 }],
     },
   ],
 });

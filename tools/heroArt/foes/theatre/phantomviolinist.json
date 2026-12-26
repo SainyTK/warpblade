@@ -1,0 +1,28 @@
+{
+  "look": "the ghost of a concert violinist: a slim floating woman of glowing pale aqua light with long white hair drifting upward, an elegant black concert gown that fades into mist below the knees, black gloves, a blindfold of white silk, playing a deep red violin with a long silver bow.",
+  "height": 74,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating upright, violin under her chin, bow drawn to the left, gown swaying"],
+      ["fly2", "floating upright, violin under her chin, bow drawn to the right, gown swaying"],
+      ["note_wind", "leaning back, violin at her chin, bow arm raised very high behind her"],
+      ["note", "leaning forward, violin at her chin, bow slashed out straight ahead"],
+      ["requiem_wind", "head bowed, hair rising straight up, violin held out in front, bow pressed on the strings, both arms trembling"],
+      ["requiem", "head thrown back, hair flying, bow swept down low to the floor, violin held high"],
+      ["recover", "drooping forward, violin and bow hanging at her sides, hair falling"],
+      ["hurt", "blown backward, violin clutched to her chest, bow lost"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "wind": { "frames": ["note_wind"] },
+    "note/wind": { "frames": ["note_wind"] },
+    "note": { "frames": ["note"] },
+    "requiem/wind": { "frames": ["requiem_wind"] },
+    "requiem": { "frames": ["requiem"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "look": "a big clockwork owl: a round barrel body of pale gold brass, overlapping wing feathers of turquoise enamel with white tips, two huge round goggle eyes of glowing amber glass, small gear ears, strong black iron talons.",
+  "height": 44,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying, wings raised high, talons empty and tucked in"],
+      ["fly2", "flying, wings beating down, talons empty and tucked in"],
+      ["drop_wind", "hovering upright, wings spread wide, both talons gripping a heavy black iron gear under its body, eyes looking straight down"],
+      ["drop", "hovering upright, wings spread wide, both talons open and empty, eyes looking straight down"],
+      ["swoop_wind", "rearing up and back, wings folded behind, talons drawn up in front, eyes wide"],
+      ["swoop", "swooping forward, body stretched, wings swept back, both open talons thrust far ahead"],
+      ["recover", "dazed, one wing drooping, one eye dark, a spring popping out of its head"],
+      ["hurt", "thrown backward, wings crumpled, feathers loose"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "wind": { "frames": ["swoop_wind"] },
+    "drop/wind": { "frames": ["drop_wind"] },
+    "drop": { "frames": ["drop"] },
+    "swoop/wind": { "frames": ["swoop_wind"] },
+    "swoop": { "frames": ["swoop"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

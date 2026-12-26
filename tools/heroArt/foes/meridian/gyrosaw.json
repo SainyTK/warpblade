@@ -1,0 +1,28 @@
+{
+  "look": "a flying gyroscope machine: three nested steel rings around a glowing hot magenta glass core with a single black slit pupil, the outer ring is a big circular saw blade with long bright silver teeth, tiny brass fins, no limbs.",
+  "height": 46,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["spin1", "hovering, the saw ring seen flat from the side as a full circle, inner rings crossed"],
+      ["spin2", "hovering, the saw ring turned by half a tooth, inner rings tilted the other way"],
+      ["dash_wind", "tilted back, the saw ring seen at an angle as an oval, core glaring forward"],
+      ["dash", "tilted far forward, the saw ring seen as a thin slanting oval cutting ahead, core blazing"],
+      ["grind_wind", "upright like a wheel, the saw ring a full circle, rings aligned, core blazing white, small orange sparks at the lowest teeth"],
+      ["grind", "upright like a wheel leaning forward, the saw ring a full circle, a bright spray of orange sparks thrown back from its lowest teeth"],
+      ["recover", "rings hanging loose at odd angles, core dim"],
+      ["hurt", "rings knocked apart, two teeth flying off, core flickering"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["spin1", "spin2"], "fps": 12, "loop": true },
+    "drift": { "frames": ["spin1", "spin2"], "fps": 12, "loop": true },
+    "wind": { "frames": ["dash_wind"] },
+    "dash/wind": { "frames": ["dash_wind"] },
+    "dash": { "frames": ["dash"] },
+    "grind/wind": { "frames": ["grind_wind"] },
+    "grind": { "frames": ["grind", "grind_wind"], "fps": 16, "loop": true },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

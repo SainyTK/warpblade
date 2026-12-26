@@ -1,0 +1,14 @@
+{
+  "look": "a vast clockwork city at dusk, wound up long ago and still ticking: soaring towers of dark copper and iron with gears the size of houses, pipes, chimneys, bridges, tall lit windows, thin steam in the warm evening light.",
+  "layers": {
+    "sky": "a wide dusk sky, deep indigo violet at the top melting through mauve and rose into a burning amber band at the horizon, long thin streaks of cloud lit from below, a huge pale sun setting behind the faint silhouette of a giant ring of gears, tiny airships and thin columns of steam far away.",
+    "far": "a hazy skyline of clock towers, domes, smokestacks and arched bridges in dusty mauve and rose brown, a few round clock faces glowing pale gold, giant half hidden gears between the towers, tall in places and low in others, reaching at most two thirds of the strip.",
+    "mid": "close machinery in dark plum and bronze shade: colossal toothed gear wheels on axles, thick riveted pipes with valves and gauges, a tall boiler tower, iron stairs and catwalks, hanging chains, small amber lit windows, muted and dark, with open gaps between the groups.",
+    "near": "separate clumps with wide gaps between them: a valve wheel on a bent pipe, a pile of broken gears, an iron street lamp stump, a small pressure tank with a gauge, coiled springs, all low, at most a third of the strip, very dark plum brown. Nothing touches the left or right edge."
+  },
+  "tones": {
+    "sky": 0.8,
+    "far": 0.7,
+    "mid": 0.56
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "look": "a huge pantomime stage monster, a lion dragon costume that walks by itself: an oversized carved wooden head painted white and gold with big round rolling eyes, curled horns and a hinged wooden jaw full of square painted teeth, a shaggy mane of bright orange paper strips, a long sagging body of patched turquoise cloth with cream scales, four stubby legs in curled gold slippers, a paper tail, loose stitches everywhere.",
+  "height": 100,
+  "air": ["charge"],
+  "sheets": {
+    "main": [
+      ["idle", "standing on four legs, head low, jaw closed, mane hanging"],
+      ["walk1", "trotting, front left and back right legs lifted, head bobbing up"],
+      ["walk2", "trotting, front right and back left legs lifted, head bobbing down"],
+      ["bite_wind", "head reared back high, wooden jaw hanging wide open, front legs braced"],
+      ["bite", "head shot forward and down, wooden jaw clamped shut far ahead, neck stretched"],
+      ["charge_wind", "crouched low on its front legs, rear end up, horns lowered, eyes spinning, one paw scraping the floor"],
+      ["charge", "galloping flat out, horns ahead, all four legs off the floor under it, mane and tail streaming back"],
+      ["hurt", "rearing back on its hind legs, stitches torn open showing straw, eyes crossed"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["bite_wind"] },
+    "bite/wind": { "frames": ["bite_wind"] },
+    "bite": { "frames": ["bite"] },
+    "charge/wind": { "frames": ["charge_wind"] },
+    "charge": { "frames": ["charge", "walk1"], "fps": 8, "loop": true },
+    "bite/recover": { "frames": ["bite", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

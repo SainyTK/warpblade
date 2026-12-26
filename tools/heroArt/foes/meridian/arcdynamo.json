@@ -1,0 +1,28 @@
+{
+  "look": "a walking lightning machine: a tall copper coil tower wound with bright orange copper wire, a round chrome ball on top with one glowing cyan eye in it, three thin spidery black iron legs, two short clamp arms with cyan sparking tips, white porcelain insulator rings.",
+  "height": 72,
+  "sheets": {
+    "main": [
+      ["idle", "standing on three legs, clamp arms hanging, eye glowing softly"],
+      ["walk1", "creeping forward, front leg reaching out"],
+      ["walk2", "creeping forward, back leg drawn in under the body"],
+      ["orb_wind", "both clamp arms raised together in front of the eye, holding a small crackling cyan ball between them"],
+      ["orb", "both clamp arms thrust straight ahead with the clamps open and empty, tower leaning forward"],
+      ["surge_wind", "legs spread wide and low, clamp arms raised straight up on both sides of the chrome ball, thin cyan arcs between the clamps and the ball"],
+      ["surge", "bent low, both clamp arms stabbed down into the floor in front, chrome ball blazing white"],
+      ["hurt", "reeling backward, two legs off the floor, arms flailing, eye dark"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["orb_wind"] },
+    "orb/wind": { "frames": ["orb_wind"] },
+    "orb": { "frames": ["orb"] },
+    "surge/wind": { "frames": ["surge_wind"] },
+    "surge": { "frames": ["surge"] },
+    "surge/recover": { "frames": ["surge", "idle"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

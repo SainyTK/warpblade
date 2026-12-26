@@ -1,0 +1,48 @@
+{
+  "look": "The String Master, a gigantic gaunt player of marionettes, three times the height of a man: a long thin body in a tattered tailcoat of black and ivory stripes with gold epaulettes and a high collar of black feathers, a tall crooked black top hat with a gold band, a cracked white porcelain face with one glowing red eye and a thin stitched smile, very long arms with huge spidery white fingers, glowing pale blue strings running from every fingertip, a belt hung with tiny lifeless wooden dolls, thin stilt like legs.",
+  "height": 176,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing hunched, long arms hanging in front with fingers twitching, short strings dangling from the fingertips"],
+      ["walk1", "a long creeping stilt step forward, one arm reaching ahead"],
+      ["walk2", "a long creeping stilt step forward with the other leg, the other arm reaching ahead"],
+      ["rake_wind", "one huge hand raised high behind his head with spidery fingers spread like claws, body leaning back"],
+      ["rake", "one huge hand raked down and far ahead across the floor, fingers spread, body bent forward"],
+      ["toss_wind", "one arm drawn far back holding a limp wooden doll on a bundle of blue strings, other arm forward"],
+      ["toss", "one arm whipped straight ahead, the wooden doll flying out at the end of long taut blue strings far in front of him"],
+      ["hurt", "reeling backward, hat tilting off, porcelain face cracking, arms thrown up, strings snapping"]
+    ],
+    "more": [
+      ["raise", "both long arms raised high above his hat holding a wooden cross bar in each hand, blue strings hanging down from them, head bowed"],
+      ["drop", "both arms snapped down to the sides, all fingers spread wide, strings taut to the floor"],
+      ["pull", "both arms crossed tight over his chest, fists clenched, strings pulled taut in toward him, leaning back"],
+      ["dance", "one arm high and one arm low, fingers dancing, two small wooden marionettes dangling and dancing on the strings in front of him"],
+      ["leap", "hauled up high into the air by his own strings, coat tails and arms spread like a spider, legs folded, feet off the floor"],
+      ["land", "crashed down in a low crouch, all ten fingers driven into the floor, coat tails flying up"],
+      ["point", "standing tall, one long arm pointing straight ahead with one finger, the other hand on his hat"],
+      ["limp", "hanging limp as if his own strings were cut, knees bent inward, arms dangling, head fallen on his chest"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 3, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["rake_wind"] },
+    "rake/wind": { "frames": ["rake_wind"] },
+    "rake": { "frames": ["rake"] },
+    "toss/wind": { "frames": ["toss_wind"] },
+    "toss": { "frames": ["toss", "point"], "fps": 8 },
+    "needles/wind": { "frames": ["point"] },
+    "needles": { "frames": ["point"] },
+    "troupe/wind": { "frames": ["dance"] },
+    "troupe": { "frames": ["dance"] },
+    "charge": { "frames": ["raise"] },
+    "volley": { "frames": ["drop"] },
+    "lunge": { "frames": ["pull"] },
+    "summon": { "frames": ["dance"] },
+    "leap": { "frames": ["leap"] },
+    "beam": { "frames": ["land"] },
+    "recover": { "frames": ["limp"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

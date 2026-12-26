@@ -1,0 +1,24 @@
+{
+  "look": "a mischievous walking gear: one thick round cog wheel of bright polished brass with eight chunky square teeth, a cherry red enamel hub with one big round white glass eye in its middle, two stubby black iron legs with round boots, no arms.",
+  "height": 32,
+  "sheets": {
+    "main": [
+      ["idle", "standing upright on both legs, eye looking ahead"],
+      ["walk1", "waddling, left boot forward, wheel tilted a little"],
+      ["walk2", "waddling, right boot forward, wheel tilted the other way"],
+      ["wind", "leaning far back, legs bent and tucked in close, eye squinting, about to roll"],
+      ["roll1", "rolling along the floor like a wheel, legs folded away and gone, eye narrowed"],
+      ["roll2", "rolling along the floor like a wheel, turned a quarter turn further, legs gone"],
+      ["recover", "sitting on the floor dizzy, legs stuck out in front, eye half shut"],
+      ["hurt", "tipped over backward, both boots in the air, eye squeezed shut"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 7, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "roll": { "frames": ["roll1", "roll2"], "fps": 14, "loop": true },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "look": "a nimble harlequin acrobat: a tight costume of bright teal and white diamonds, a black half mask over a pale face, a wide white ruff collar, a black two cornered hat with a gold pompon, thin black slippers, holding a flat gold slapstick paddle in one hand and a fan of white playing cards in the other.",
+  "height": 68,
+  "air": ["tumble"],
+  "sheets": {
+    "main": [
+      ["idle", "a sly theatrical stance, one hand on the hip, slapstick resting low"],
+      ["walk1", "a long tiptoe prance forward, knee high"],
+      ["tumble_wind", "crouched low, arms swept back, ready to spring"],
+      ["tumble", "curled up tight in a somersault in the air, seen from the side, feet off the floor"],
+      ["slap_wind", "twisted at the waist, gold slapstick drawn far back over the shoulder, front foot off the floor"],
+      ["slap", "gold slapstick swung through far ahead, whole body stretched after it"],
+      ["cards", "leaning back on one leg, front arm flicked straight ahead with an open hand, cards gone"],
+      ["hurt", "bent backward, hat flying, arms thrown up, mask askew"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["tumble_wind"] },
+    "tumble/wind": { "frames": ["tumble_wind"] },
+    "tumble": { "frames": ["tumble"] },
+    "slap/wind": { "frames": ["slap_wind"] },
+    "slap": { "frames": ["slap"] },
+    "cards/wind": { "frames": ["slap_wind"] },
+    "cards": { "frames": ["cards"] },
+    "recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

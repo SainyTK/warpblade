@@ -1,24 +1,38 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { LIGHTS } from "../inks";
+import { letGoOfGear } from "./looseGears";
 
 export const brassowl = paintedFoe({
-  body: { half: 10, tall: 18 },
+  body: { half: 11, tall: 20 },
   role: "flyer",
-  light: hex("#ffc070"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: LIGHTS.turquoise,
+  gait: { style: "float", speed: 74, height: 54, orbit: 6, bob: 4 },
   attacks: [
     {
-      id: "strike",
+      id: "drop",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
+      reach: [0, 14],
+      lift: 120,
+      weight: 2,
+      wind: 0.6,
       lasts: 0.4,
-      rest: 0.6,
+      rest: 0.5,
       cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-10, -9, 10, 9], hit: 11 }],
+      cues: [{ at: 0, play: letGoOfGear }],
+    },
+    {
+      id: "swoop",
+      color: "gold",
+      reach: [30, 110],
+      lift: 120,
+      wind: 0.56,
+      lasts: 0.5,
+      rest: 0.8,
+      cool: [1.6, 2.6],
+      lean: -26,
+      pushes: [{ from: 0, to: 0.42, home: 230 }],
+      strikes: [{ from: 0, to: 0.42, box: [-6, -8, 15, 11], hit: 12 }],
     },
   ],
+  more: { material: "armour" },
 });

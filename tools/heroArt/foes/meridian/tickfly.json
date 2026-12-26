@@ -1,0 +1,25 @@
+{
+  "look": "a clockwork dragonfly built around a silver pocket watch: the round white watch dial with black hands is its belly, two pairs of long sapphire blue stained glass wings, a small silver head with two round ruby red eyes, a thin jointed silver tail that ends in a long needle.",
+  "height": 32,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering, both pairs of wings raised high"],
+      ["fly2", "hovering, both pairs of wings swept low"],
+      ["wind", "hovering tilted back, tail curled up under the body with the needle pointed forward"],
+      ["sting", "diving forward stretched out flat, needle tail thrust far ahead under the head, wings swept back"],
+      ["sting2", "diving forward stretched out flat, wings straight up, needle ahead"],
+      ["recover", "drooping, wings limp, tail hanging straight down"],
+      ["hurt", "tumbling backward, wings bent, eyes dark"],
+      ["turn", "hovering, looking up, wings level"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "drift": { "frames": ["fly1", "turn", "fly2", "turn"], "fps": 14, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "sting": { "frames": ["sting", "sting2"], "fps": 16, "loop": true },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
