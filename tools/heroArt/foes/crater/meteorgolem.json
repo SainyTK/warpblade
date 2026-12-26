@@ -1,0 +1,27 @@
+{
+  "look": "a hulking golem of black volcanic rock: a burning meteor for a head with two white hot eyes, a molten orange core glowing in its chest through wide cracks, huge boulder fists that hang to the floor, short thick legs, and a cluster of pale blue ice crystals on one shoulder.",
+  "height": 112,
+  "sheets": {
+    "main": [
+      ["idle", "standing heavy, fists on the floor, core glowing"],
+      ["walk1", "stomping, left leg forward, right fist forward"],
+      ["walk2", "stomping, right leg forward, left fist forward"],
+      ["wind", "one boulder fist drawn far back behind at waist height, body twisted"],
+      ["swing", "that fist swung through to the front in a wide low hook, arm fully stretched right"],
+      ["slamwind", "both fists raised high overhead together, chest open, core blazing white"],
+      ["slam", "both fists smashed down on the floor in front, body bent over them"],
+      ["hurt", "leaning back, chunks loose, one arm across the chest, core flickering"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["swing"] },
+    "slam/wind": { "frames": ["slamwind"] },
+    "slam": { "frames": ["slam"] },
+    "slam/recover": { "frames": ["slam"] },
+    "recover": { "frames": ["swing"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

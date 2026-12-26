@@ -1,0 +1,25 @@
+{
+  "look": "a wide low crab with a deep navy blue shell, a crown of tall jagged hot pink and bright cyan crystals growing from its back, four sturdy pointed legs, one small claw at the back and one enormous front claw made of hot pink crystal, two round white eyes on short stalks.",
+  "height": 46,
+  "sheets": {
+    "main": [
+      ["idle", "resting on its legs, giant claw held in front, half open"],
+      ["walk1", "scuttling, front legs lifted, giant claw low"],
+      ["walk2", "scuttling, back legs lifted, giant claw low"],
+      ["wind", "giant claw pulled far back and up over the shell, wide open, body tilted back"],
+      ["snap1", "giant claw thrust far forward at low height, snapped shut"],
+      ["snap2", "giant claw swung up in an uppercut, wide open, front legs off the floor"],
+      ["recover", "claw resting heavy on the floor, eye stalks drooping"],
+      ["hurt", "tipped backward, legs in the air on one side, eyes shut"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 9, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["snap1"] },
+    "uppercut": { "frames": ["snap2"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

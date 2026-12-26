@@ -1,0 +1,27 @@
+{
+  "look": "a floating squid made of glowing nebula gas: a tall pointed mantle in hot pink that fades to coral orange, tiny white stars shining inside its body, two large golden eyes with slit pupils, and eight long curling tentacles in bright turquoise that hang below it.",
+  "height": 62,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating upright, tentacles hanging and spread wide like a skirt"],
+      ["fly2", "floating upright, tentacles drawn together, mantle puffed"],
+      ["whipwind", "tentacles all curled up tight high beside its head, body leaning back"],
+      ["whip", "tentacles lashed straight down and forward, long and stretched"],
+      ["inkwind", "mantle swollen round like a balloon, eyes squeezed, glowing bright"],
+      ["ink", "mantle squeezed thin, tentacles flung open upward, a funnel below pointing down"],
+      ["recover", "limp, tentacles hanging loose, eyes half shut"],
+      ["hurt", "bent sideways, tentacles scattered, eyes shut"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 3, "loop": true },
+    "wind": { "frames": ["whipwind"] },
+    "strike": { "frames": ["whip"] },
+    "ink/wind": { "frames": ["inkwind"] },
+    "ink": { "frames": ["ink"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

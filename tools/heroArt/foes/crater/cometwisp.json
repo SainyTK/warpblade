@@ -1,0 +1,25 @@
+{
+  "look": "a small flying sprite made of pale ice blue fire: a white hot round face with two dark slanted eyes and a mischievous grin, two little arms, and hair and body that stream back to the left into one long comet tail of white, blue and turquoise flame, a gold star on her brow.",
+  "height": 34,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating, tail waving upward behind her, arms open"],
+      ["fly2", "floating, tail waving downward behind her, arms open"],
+      ["wind", "curled into a tight bright ball of blue fire, only eyes showing, tail wound around her"],
+      ["dash", "flying flat to the right with both fists ahead, tail stretched long and straight behind"],
+      ["dash2", "flying flat to the right, spinning, tail in a long corkscrew behind"],
+      ["recover", "small and dim, tail short, out of breath, hands on knees"],
+      ["hurt", "blown backward, flame scattered, eyes shut"],
+      ["laugh", "laughing with a hand over her mouth, tail curled"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["dash", "dash2"], "fps": 12, "loop": true },
+    "recover": { "frames": ["recover", "laugh"], "fps": 3 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

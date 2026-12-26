@@ -1,0 +1,29 @@
+{
+  "look": "a tall moon rabbit warrior standing upright on two strong legs: cream white fur, two long ears with gold rings, a short red open jacket, baggy navy trousers tied at the ankle, a round gold crescent buckle, and a huge two handed wooden mallet banded with gold as long as its body.",
+  "height": 76,
+  "air": ["hop", "dive"],
+  "sheets": {
+    "main": [
+      ["idle", "standing ready, mallet over the shoulder, ears up"],
+      ["squat", "deep crouch before a jump, mallet low behind, ears flat"],
+      ["hop", "in the air, knees tucked, mallet trailing behind, ears streaming back"],
+      ["wind", "body twisted back, mallet drawn far behind at waist height with both hands"],
+      ["swing", "mallet swung flat through to the front at waist height, arms fully stretched right, body leaning forward"],
+      ["dive", "falling from the sky, mallet raised high overhead with both hands, legs tucked, fierce face"],
+      ["slam", "mallet smashed down on the floor in front, body bent low over it"],
+      ["hurt", "knocked back on one leg, mallet slipping, ears flying, eyes shut"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["squat", "hop"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["swing"] },
+    "drop/wind": { "frames": ["squat"] },
+    "drop": { "frames": ["dive"], "fps": 4 },
+    "drop/recover": { "frames": ["slam"] },
+    "recover": { "frames": ["swing"] },
+    "slam": { "frames": ["slam"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

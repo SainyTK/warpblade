@@ -1,17 +1,30 @@
 import type { SceneDef } from "../../../scene/eras/sceneDef";
 import { paintedPalette } from "../../../scene/paintedPalette";
+import { hex } from "../../../utils/color";
+import farUrl from "./art/far.webp?url";
+import midUrl from "./art/mid.webp?url";
+import nearUrl from "./art/near.webp?url";
+import skyUrl from "./art/sky.webp?url";
+import { floatingRock } from "./ledge";
+import { drawCraterLife, drawStarDust } from "./life";
+import { meteorRock } from "./rock";
 
 export const craterScene: SceneDef = {
   palette: paintedPalette({
-    sky: ["#06162c", "#0a2440", "#0e3654", "#144a66", "#1c6074", "#2a7c84"],
-    floor: { lip: "#d8f0e8", edge: "#8cc4bc", top: "#3f7f84", stone: "#28545f", mortar: "#14303c" },
-    growth: { moss: "#2f7a6a", tip: "#6cc89c", vine: "#2a5c58" },
+    sky: ["#0c0820", "#160e34", "#22164c", "#342064", "#4a2c7c", "#643c90"],
+    floor: { lip: "#d8c8ff", edge: "#8a74c0", top: "#524078", stone: "#33264f", mortar: "#150e28" },
+    growth: { moss: "#5a3c9c", tip: "#a884f0", vine: "#3a2c6c" },
     light: "#b090ff",
-    mist: "#9fdcd4",
+    mist: "#7c64b8",
   }),
   stars: 0,
   windows: 0,
   braziers: 0,
-  mist: 0.5,
-  danger: { color: 0xa04060, most: 0.35 },
+  mist: 0.35,
+  danger: { color: hex("#b04030"), most: 0.35 },
+  ground: meteorRock,
+  ledge: floatingRock,
+  painted: { sky: skyUrl, far: farUrl, mid: midUrl, near: nearUrl },
+  live: drawCraterLife,
+  weather: drawStarDust,
 };

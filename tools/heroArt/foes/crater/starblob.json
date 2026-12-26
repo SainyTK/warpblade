@@ -1,0 +1,25 @@
+{
+  "look": "a plump jelly creature shaped like a fat five pointed star with rounded points: glossy lemon yellow body that deepens to orange at the tips, the two lower points are its stubby feet, big round black eyes set far apart, a tiny open mouth, pink cheeks and a small white swirl on its belly.",
+  "height": 34,
+  "air": ["hop", "strike"],
+  "sheets": {
+    "main": [
+      ["idle", "standing upright, side points relaxed like short arms, cheerful"],
+      ["squat", "squashed low and wide, about to hop"],
+      ["hop", "in the air, body stretched tall and thin, feet dangling"],
+      ["wind", "leaning far back, belly puffed out, both side points raised high, angry eyes"],
+      ["strike", "belly flop forward, body stretched flat and horizontal to the right, side points spread, mouth wide open"],
+      ["flop", "lying flat on its belly on the floor, arms stretched ahead"],
+      ["recover", "sitting dizzy, swirly eyes, points drooping"],
+      ["hurt", "bent backward by a blow, eyes shut tight, one foot off the floor"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle", "squat"], "fps": 3, "loop": true },
+    "walk": { "frames": ["squat", "hop"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike", "flop"], "fps": 7 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
