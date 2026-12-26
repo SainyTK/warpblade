@@ -5,6 +5,7 @@ const heldColor = new Uint32Array(FN);
 const heldR = new Float32Array(N);
 const heldG = new Float32Array(N);
 const heldB = new Float32Array(N);
+const touched = new Uint8Array(N);
 
 const artIndex = (i: number): number => ((i / FW / RES) | 0) * W + (((i % FW) / RES) | 0);
 
@@ -19,17 +20,48 @@ export function holdLayer(): void {
   heldB.set(lightB);
 }
 
-export function markLayerChanges(mask: Uint8Array, spread: number): void {
+interface ArtBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+function touchedArt(): ArtBox | null {
+  const now = color;
+  const held = heldColor;
+  const box = { left: W, top: H, right: -1, bottom: -1 };
   for (let i = 0; i < FN; i++) {
-    if (color[i] === heldColor[i]) continue;
+    if (now[i] === held[i]) continue;
     const at = artIndex(i);
-    const ax = at % W;
-    const ay = (at / W) | 0;
-    const x0 = Math.max(0, ax - spread);
-    const x1 = Math.min(W - 1, ax + spread);
-    for (let y = Math.max(0, ay - spread), last = Math.min(H - 1, ay + spread); y <= last; y++) {
-      mask.fill(1, y * W + x0, y * W + x1 + 1);
+    if (touched[at]) continue;
+    touched[at] = 1;
+    const x = at % W;
+    const y = (at / W) | 0;
+    box.left = Math.min(box.left, x);
+    box.right = Math.max(box.right, x);
+    box.top = Math.min(box.top, y);
+    box.bottom = Math.max(box.bottom, y);
+  }
+  return box.right < 0 ? null : box;
+}
+
+export function markLayerChanges(mask: Uint8Array, spread: number): void {
+  const box = touchedArt();
+  if (!box) return;
+  for (let y = box.top; y <= box.bottom; y++) {
+    const first = Math.max(0, y - spread);
+    const last = Math.min(H - 1, y + spread);
+    for (let x = box.left; x <= box.right; x++) {
+      if (!touched[y * W + x]) continue;
+      let end = x;
+      while (end < box.right && touched[y * W + end + 1]) end++;
+      const from = Math.max(0, x - spread);
+      const to = Math.min(W - 1, end + spread) + 1;
+      for (let row = first; row <= last; row++) mask.fill(1, row * W + from, row * W + to);
+      x = end;
     }
+    touched.fill(0, y * W + box.left, y * W + box.right + 1);
   }
 }
 

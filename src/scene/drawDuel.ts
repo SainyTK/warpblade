@@ -17,9 +17,14 @@ const KEY = { half: 5, tall: 9 } as const;
 const beforeShots = new Uint32Array(FN);
 const shotPixels = new Uint8Array(FN);
 
-function changedEnough(i: number): boolean {
-  const now = color[i];
-  const was = beforeShots[i];
+interface PixelBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+function changedEnough(now: Color, was: Color): boolean {
   const change = Math.max(
     Math.abs(((now >> 16) & 255) - ((was >> 16) & 255)),
     Math.abs(((now >> 8) & 255) - ((was >> 8) & 255)),
@@ -38,18 +43,42 @@ function touchesShot(x: number, y: number): boolean {
   );
 }
 
+function markShots(): PixelBox | null {
+  const now = color;
+  const was = beforeShots;
+  const box = { left: FW, top: FH, right: -1, bottom: -1 };
+  for (let y = 0, i = 0; y < FH; y++) {
+    for (let x = 0; x < FW; x++, i++) {
+      if (now[i] === was[i] || !changedEnough(now[i], was[i])) {
+        continue;
+      }
+      shotPixels[i] = 1;
+      box.left = Math.min(box.left, x);
+      box.right = Math.max(box.right, x);
+      box.top = Math.min(box.top, y);
+      box.bottom = y;
+    }
+  }
+  return box.right < 0 ? null : box;
+}
+
 export function drawRedShots(draw: () => void): void {
   beforeShots.set(color);
   draw();
-  for (let i = 0; i < FN; i++) {
-    shotPixels[i] = changedEnough(i) ? 1 : 0;
+  const box = markShots();
+  if (!box) {
+    return;
   }
-  for (let y = 0; y < FH; y++) {
-    for (let x = 0; x < FW; x++) {
+  const { left, top, right, bottom } = box;
+  for (let y = Math.max(0, top - 1); y <= Math.min(FH - 1, bottom + 1); y++) {
+    for (let x = Math.max(0, left - 1); x <= Math.min(FW - 1, right + 1); x++) {
       if (shotPixels[y * FW + x] === 0 && touchesShot(x, y)) {
         color[y * FW + x] = DUEL_INK.red;
       }
     }
+  }
+  for (let y = top; y <= bottom; y++) {
+    shotPixels.fill(0, y * FW + left, y * FW + right + 1);
   }
 }
 

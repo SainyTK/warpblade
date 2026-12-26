@@ -116,47 +116,58 @@ The bots:
 - Both players go back to the crystal when it is struck, and learn each foe's timing from the blows that land.
 
 The tables come from the release build, each class played by its own bot, on seeds that no tuning used.
-The first stage ran three times a class and each later stage twice, 378 runs in all.
-Mash ran twice a class on the first stage and once on each later one, 216 runs.
+The first stage ran three times a class and each later stage twice, 738 runs in all.
+Mash ran once a class on every stage, 360 runs.
+Cards are dealt by the run's own random numbers, as in the game, so every seed plays another build.
 
-| Class | First stage | Falls there | Later stages | Falls there | Mash lost the first at |
+| Class | First stage | Falls there | Later stages | Falls there | Mash lost by |
 | --- | --- | --- | --- | --- | --- |
-| Kael, Rift Dancer | 100% | 2.0 | 100% | 1.5 | 1:40 |
-| Kael, Prism Knight | 100% | 1.3 | 61% | 3.4 | 2:03 |
-| Cerise, Rose Maestra | 100% | 3.0 | 100% | 2.6 | 1:54 |
-| Cerise, Crimson Champion | 67% | 0.7 | 72% | 2.6 | 1:53 |
-| Aldric, Lightwarden | 100% | 0.0 | 100% | 1.8 | 2:03 |
-| Aldric, Oathbreaker | 100% | 0.3 | 100% | 0.6 | 1:45 |
-| Vesper, Eclipse Dancer | 100% | 1.3 | 78% | 2.2 | 1:20 |
-| Vesper, Nightshade | 100% | 1.7 | 61% | 2.8 | 1:20 |
-| Saya, Petalblade | 100% | 1.7 | 100% | 1.2 | 1:37 |
-| Saya, Storm Ronin | 100% | 0.7 | 94% | 1.4 | 1:36 |
-| Yun, Sword Immortal | 100% | 1.3 | 83% | 1.9 | 1:34 |
-| Yun, Mirror Sage | 100% | 1.0 | 100% | 1.4 | 2:04 |
-| Brynn, Earthshaker | 100% | 0.7 | 100% | 2.0 | 1:56 |
-| Brynn, Blood Berserker | 100% | 0.0 | 100% | 0.2 | 1:38 |
-| Zafir, Sandcaller | 100% | 1.0 | 89% | 2.6 | 2:39 |
-| Zafir, Mirage Dancer | 100% | 2.0 | 72% | 3.2 | 1:46 |
-| Calder, Siege Gunner | 100% | 2.7 | 50% | 4.5 | 1:55 |
-| Calder, Deadeye | 100% | 1.0 | 61% | 3.4 | 1:50 |
+| Kael, Rift Dancer | 100% | 1.0 | 100% | 1.4 | 1:54 |
+| Kael, Prism Knight | 100% | 0.7 | 100% | 2.0 | 2:18 |
+| Cerise, Rose Maestra | 67% | 4.0 | 87% | 2.9 | 1:39 |
+| Cerise, Crimson Champion | 100% | 0.0 | 95% | 1.9 | 1:40 |
+| Aldric, Lightwarden | 100% | 0.3 | 100% | 1.6 | 2:04 |
+| Aldric, Oathbreaker | 100% | 0.7 | 100% | 1.0 | 1:49 |
+| Vesper, Eclipse Dancer | 100% | 0.0 | 97% | 1.1 | 1:37 |
+| Vesper, Nightshade | 100% | 1.0 | 89% | 1.6 | 1:46 |
+| Saya, Petalblade | 100% | 0.7 | 100% | 1.1 | 1:36 |
+| Saya, Storm Ronin | 100% | 0.0 | 97% | 0.8 | 1:40 |
+| Yun, Sword Immortal | 67% | 2.3 | 92% | 1.8 | 1:34 |
+| Yun, Mirror Sage | 100% | 0.0 | 92% | 1.3 | 1:59 |
+| Brynn, Earthshaker | 100% | 1.0 | 100% | 1.7 | 2:09 |
+| Brynn, Blood Berserker | 100% | 0.0 | 100% | 0.1 | 1:53 |
+| Zafir, Sandcaller | 100% | 1.3 | 95% | 1.9 | 2:20 |
+| Zafir, Mirage Dancer | 100% | 2.7 | 74% | 2.9 | 2:06 |
+| Calder, Siege Gunner | 100% | 2.3 | 74% | 4.0 | 1:49 |
+| Calder, Deadeye | 67% | 2.3 | 82% | 2.3 | 1:51 |
 
 | Stage | Good play clears | Falls | Classes that lost both runs | Mash lost by |
 | --- | --- | --- | --- | --- |
-| Storm Marsh | 92% | 1.9 | none | 2:58 |
-| Cinder Foundry | 72% | 3.0 | Nightshade, Sword Immortal | 2:12 |
-| Frostglass Caverns | 94% | 1.4 | none | 2:27 |
-| Thunderhead Skyway | 81% | 2.2 | Siege Gunner, Deadeye | 2:53 |
-| Drowned Archive | 92% | 1.7 | Eclipse Dancer | 2:56 |
-| Moonlit Ruins | 89% | 1.8 | none | 2:55 |
-| Veil Spires | 64% | 2.9 | Prism Knight, Crimson Champion, Nightshade, Mirage Dancer, Siege Gunner, Deadeye | 2:01 |
-| Blightroot Hollow | 89% | 2.9 | none | 2:14 |
-| Abyss Citadel | 89% | 1.6 | Prism Knight | 2:40 |
+| Storm Marsh | 92% | 1.8 | none | 2:20 |
+| Cinder Foundry | 83% | 2.8 | Mirage Dancer | 1:50 |
+| Frostglass Caverns | 94% | 1.1 | Deadeye | 1:26 |
+| Thunderhead Skyway | 97% | 1.9 | none | 1:37 |
+| Drowned Archive | 97% | 1.4 | none | 1:50 |
+| Moonlit Ruins | 92% | 1.5 | none | 2:07 |
+| Veil Spires | 81% | 2.6 | Siege Gunner, Deadeye | 1:29 |
+| Blightroot Hollow | 86% | 2.5 | Mirage Dancer, Siege Gunner | 1:37 |
+| Abyss Citadel | 94% | 1.6 | none | 1:53 |
+| Sunken Court | 89% | 1.5 | Siege Gunner | 2:00 |
+| Lantern Market | 100% | 1.0 | none | 1:56 |
+| Glass Dunes | 92% | 2.0 | none | 1:43 |
+| Bone Orchard | 100% | 1.9 | none | 1:54 |
+| Brass Meridian | 94% | 1.5 | none | 1:40 |
+| Hollow Theatre | 94% | 2.1 | none | 2:13 |
+| Starfall Crater | 100% | 1.2 | none | 2:07 |
+| Mirrormere | 97% | 1.6 | none | 1:58 |
+| Amber Hive | 92% | 1.7 | none | 1:57 |
+| The First Rift | 92% | 1.6 | Rose Maestra | 2:01 |
 
 Mash loses every run on every stage.
-On the Sunlit Ruins the 27 classes lose at 1:20 to 2:39 on average, and no run on a later stage lasted past 2:58.
-Good play clears 98% of first-stage runs and 85% of later ones.
+On the Sunlit Ruins the 18 classes lose at 1:16 to 2:40, and the longest run anywhere was a Lightwarden's on the Brass Meridian, lost at 4:46.
+Good play clears 94% of first-stage runs and 93% of later ones: 91% on the nine older stages and 95% on the ten of the far side.
+That is above the 75 to 90% target, since a class now has twice the techniques to build from.
 The stages share one foe strength, so the clear rate follows each stage's twist and foes; the Veil Spires are the hardest, with three times the elites.
 A fall costs the crystal about a fifth of its HP, so a fifth fall usually loses the stage.
-The casual bot clears 87% of first-stage runs, above its 35 to 55% target.
-On the Storm Marsh, the Frostglass Caverns, the Veil Spires and the Abyss Citadel together it clears 61%, where each hero's own bot clears 85%.
+The casual bot was last measured on 2.0.1: 87% of first-stage runs, above its 35 to 55% target, and 61% on the Storm Marsh, the Frostglass Caverns, the Veil Spires and the Abyss Citadel together.
 A base class that never advances may lose later stages; no real run stays in it.
