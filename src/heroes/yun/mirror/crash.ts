@@ -1,4 +1,4 @@
-import { breakFoe, formRamp, own, strikeFoe, tech } from "../../../combat";
+import { ascended, breakFoe, formRamp, own, strikeFoe, tech } from "../../../combat";
 import { stageBounds } from "../../../game/adventure";
 import { enemyBox, enemyCenter } from "../../../game/enemies/enemy";
 import { game, hero } from "../../../game/state";
@@ -6,6 +6,7 @@ import { boxHit, shake } from "../../../game/world";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import { vfx } from "../../../vfx";
+import { whirl } from "./whirlpool";
 
 const THROWN_SECONDS = 0.45;
 const CHAINED_SECONDS = 0.3;
@@ -14,11 +15,14 @@ const CHAIN_SECONDS = 2;
 export const CHAIN_MOST = 5;
 const CHAIN_BREAK_AT = 3;
 const WALL = 14;
+const SKIP = { speed: 300, stuckAfter: 0.1, stagger: 0.12 } as const;
 
 interface Flight {
   left: number;
   dir: number;
   chain: Set<Enemy>;
+  lastX: number;
+  stuck: number;
 }
 
 export interface CrashState {
@@ -36,7 +40,7 @@ export function throwFoe(foe: Enemy, dir: number, seconds = THROWN_SECONDS, chai
     return;
   }
   chain.add(foe);
-  own<CrashState>().thrown.set(foe, { left: seconds, dir: dir || hero.face, chain });
+  own<CrashState>().thrown.set(foe, { left: seconds, dir: dir || hero.face, chain, lastX: foe.x, stuck: 0 });
 }
 
 function count(chain: Set<Enemy>): void {
@@ -78,28 +82,49 @@ function crash(foe: Enemy, other: Enemy, flight: Flight): void {
     flight.chain.add(other);
   }
   count(flight.chain);
+  whirl([foe, other]);
 }
 
-function walled(foe: Enemy): boolean {
+const skips = (foe: Enemy): boolean => ascended("yu_skip") && foe.rank === "minion";
+
+function walled(foe: Enemy, flight: Flight): boolean {
   const { left, right } = stageBounds();
-  return tech("yu_mi_white") > 1 && (foe.x <= left + WALL || foe.x >= right - WALL);
+  const atEdge = foe.x <= left + WALL || foe.x >= right - WALL;
+  return (tech("yu_mi_white") > 1 && atEdge) || (skips(foe) && (atEdge || flight.stuck > SKIP.stuckAfter));
+}
+
+function flyOn(foe: Enemy, flight: Flight, dt: number): void {
+  if (!skips(foe)) {
+    flight.left -= dt;
+    return;
+  }
+  const moved = (foe.x - flight.lastX) * flight.dir;
+  flight.stuck = moved < SKIP.speed * dt * 0.2 ? flight.stuck + dt : 0;
+  flight.lastX = foe.x;
+  foe.vx = flight.dir * SKIP.speed;
+  foe.stagger = Math.max(foe.stagger, SKIP.stagger);
+}
+
+function crashIntoWall(foe: Enemy, flight: Flight): void {
+  const [x, y] = enemyCenter(foe);
+  burstAt(x, y);
+  strikeFoe(foe, { power: CRASH.power, breaks: CRASH.breaks }, { kind: "core", move: "crash" });
+  count(flight.chain);
+  whirl([foe]);
 }
 
 export function tickCrash(dt: number): void {
   const state = own<CrashState>();
   state.chainLeft = Math.max(0, state.chainLeft - dt);
   for (const [foe, flight] of state.thrown) {
-    flight.left -= dt;
+    flyOn(foe, flight, dt);
     if (foe.hp <= 0 || flight.left <= 0) {
       state.thrown.delete(foe);
       continue;
     }
-    if (walled(foe)) {
+    if (walled(foe, flight)) {
       state.thrown.delete(foe);
-      const [x, y] = enemyCenter(foe);
-      burstAt(x, y);
-      strikeFoe(foe, { power: CRASH.power, breaks: CRASH.breaks }, { kind: "core", move: "crash" });
-      count(flight.chain);
+      crashIntoWall(foe, flight);
       continue;
     }
     const body = enemyBox(foe);

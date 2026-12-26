@@ -1,9 +1,20 @@
 import { evade, own, pressHeavy, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
-import type { BlowAnswer, Button, FoeBlow, MoveRun } from "../../../types/moves";
+import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
+import {
+  type ArtsState,
+  artsBegan,
+  artsGain,
+  artsLanded,
+  feedFromHeight,
+  freshArts,
+  landStair,
+  leaveRobe,
+  pineMeets,
+  tickArts,
+} from "../shared/arts";
 import { leapAll, plantAt, recallAll } from "../shared/command";
-import type { FlyingSword, SwordCut } from "../shared/flyingSword";
 import { freshGlide, GLIDE_FALL, type GlideState, glideStance, landGlide, tickGlide } from "../shared/glide";
 import { freshGuard, type GuardState, guarding, type Ring, ringMeets, ringViews, tickRing } from "../shared/guard";
 import { lessonLanded } from "../shared/lastLesson";
@@ -11,13 +22,26 @@ import { pressSageCore, releaseSageCore } from "../shared/sageCore";
 import { PALM_MOVES, SWORD_HAND_MOVES } from "../shared/sageMoves";
 import { heavyString, lightString, type Sends } from "../shared/sageStrings";
 import { callable, freshSwords, type SwordState } from "../shared/swords";
+import type { FlyingSword, SwordCut } from "../shared/swordTypes";
 import { immortalCap, immortalHeld } from "./cap";
+import { beginCrossing, type CrossState, countCrossing, crossingGain, freshCross, nailedGain } from "./crossingRivers";
+import { freshRain, heavenCut, type RainState, tickRain } from "./heavenAndEarth";
 import { heavenRain } from "./heavenRain";
 import { IMMORTAL_MOVES } from "./moves";
+import { openLotus } from "./openLotus";
 import { freshRide, type RideState, rideFall, ridePace, rideStance, riding, tickRide } from "./ride";
 import { twinsPerPress } from "./twinSend";
+import { type ArrayState, freshArray, walkArray } from "./walkingArray";
 
-interface ImmortalState extends SwordState, GuardState, GlideState, RideState {
+interface ImmortalState
+  extends ArtsState,
+    SwordState,
+    GuardState,
+    GlideState,
+    RideState,
+    CrossState,
+    RainState,
+    ArrayState {
   circleLeft: number;
 }
 
@@ -43,14 +67,16 @@ const sends = (): Sends => ({
 });
 
 function shapeRecall(whole: boolean): (cut: SwordCut) => SwordCut {
-  return (cut) => ({
-    ...cut,
-    launch: tech("yu_im_tide") > 0 ? TIDE_LAUNCH : undefined,
-    breaks: (cut.breaks ?? 0) * (whole && tech("yu_im_host") > 1 ? 2 : 1),
-  });
+  return (cut) =>
+    heavenCut({
+      ...cut,
+      launch: tech("yu_im_tide") > 0 ? TIDE_LAUNCH : undefined,
+      breaks: (cut.breaks ?? 0) * (whole && tech("yu_im_host") > 1 ? 2 : 1),
+    });
 }
 
 function recall(run: MoveRun): void {
+  beginCrossing();
   const whole = immortalHeld() === 0 && callable().length >= immortalCap();
   const called = recallAll(run.fresh, {
     waitOf: (sword: FlyingSword) => (sword.high ? 0 : LOW_WAIT),
@@ -84,6 +110,7 @@ function press(button: Button): boolean {
 }
 
 function began(run: MoveRun): void {
+  artsBegan(run);
   if (run.id === "recall" || run.id === "recallAir" || run.id === "recallRide") {
     recall(run);
   }
@@ -99,6 +126,7 @@ function began(run: MoveRun): void {
 }
 
 function perfect(): void {
+  leaveRobe();
   if (tech("yu_im_wind") < 2) {
     return;
   }
@@ -111,6 +139,9 @@ function perfect(): void {
 function tick(dt: number): void {
   const state = own<ImmortalState>();
   state.circleLeft = Math.max(0, state.circleLeft - dt);
+  tickArts(dt);
+  tickRain(dt);
+  walkArray(dt);
   tickRide(dt);
   tickGlide(dt, immortalHeld());
   if (circling()) {
@@ -118,19 +149,46 @@ function tick(dt: number): void {
   }
 }
 
-const meets = (blow: FoeBlow): BlowAnswer => (circling() ? ringMeets(blow, ring()) : null);
+const meets = (blow: FoeBlow): BlowAnswer => (circling() ? ringMeets(blow, ring()) : null) ?? pineMeets(blow);
+
+function shape(spec: HitSpec): HitSpec {
+  own<ImmortalState>().blowTag = spec.tag;
+  return spec;
+}
+
+function landed(hit: Landed): void {
+  artsLanded(hit);
+  lessonLanded(hit);
+  countCrossing(hit);
+}
 
 export const SWORD_IMMORTAL: HeroKit = {
   moves: { ...SWORD_HAND_MOVES, ...IMMORTAL_MOVES, ...PALM_MOVES },
-  own: (): ImmortalState => ({ ...freshSwords(), ...freshGuard(), ...freshGlide(), ...freshRide(), circleLeft: 0 }),
+  own: (): ImmortalState => ({
+    ...freshArts(),
+    ...freshSwords(),
+    ...freshGuard(),
+    ...freshGlide(),
+    ...freshRide(),
+    ...freshCross(),
+    ...freshRain(),
+    ...freshArray(),
+    circleLeft: 0,
+  }),
   press,
-  release: releaseSageCore,
+  release: (button) => releaseSageCore(button, openLotus),
   tick,
   began,
   perfect,
-  landed: lessonLanded,
+  shape,
+  against: (foe) => artsGain() * crossingGain(foe) * nailedGain(foe),
+  landed,
+  felled: feedFromHeight,
   meets,
-  landedOnFloor: landGlide,
+  landedOnFloor() {
+    landGlide();
+    landStair();
+  },
   views: () => (circling() ? ringViews(ring()) : []),
   stands: () => rideStance() ?? glideStance(),
   pace: ridePace,

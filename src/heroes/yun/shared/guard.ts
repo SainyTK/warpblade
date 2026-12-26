@@ -5,6 +5,7 @@ import type { BlowAnswer, FoeBlow } from "../../../types/moves";
 import type { SpriteView } from "../../../types/stageView";
 import { sheetId } from "../../../utils/forms";
 import { vfx } from "../../../vfx";
+import { swordMight, swordSize } from "./greatSword";
 
 const CHEST = 17;
 const CUT_EVERY = 0.25;
@@ -41,7 +42,7 @@ export function tickRing(dt: number, ring: Ring): void {
     hero.x,
     hero.y - CHEST,
     ring.radius + 6,
-    { power: CUT_POWER * ring.swords, push: 40, weight: "light" },
+    { power: CUT_POWER * ring.swords * swordMight(), push: 40, weight: "light" },
     { kind: "light", move: "ring" },
   );
 }
@@ -81,6 +82,8 @@ export function ringViews(ring: Ring): SpriteView[] {
       x: hero.x + Math.cos(turn) * ring.radius,
       y: hero.y - CHEST + sin * ring.radius * FLAT,
       face: 1,
+      scaleX: swordSize(),
+      scaleY: swordSize(),
       angle: Math.atan2(-Math.cos(turn) * FLAT, -sin) * DEG,
       layer: sin > 0 ? "front" : "back",
     };

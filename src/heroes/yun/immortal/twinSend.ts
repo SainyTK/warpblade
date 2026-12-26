@@ -1,6 +1,7 @@
 import { ascended, tech } from "../../../combat";
 import { hero } from "../../../game/state";
 import { type SendLine, sendOne, sendRange } from "../shared/command";
+import { earthCut } from "./heavenAndEarth";
 import { riding } from "./ride";
 
 const HIGH = 16;
@@ -15,11 +16,21 @@ const STEEP: readonly (readonly [number, number])[] = [
   [0.2, 0.98],
 ];
 
-export const twinsPerPress = (): number => (ascended("yu_myriad") ? 3 : 2);
+export function twinsPerPress(): number {
+  if (ascended("yu_great")) {
+    return 1;
+  }
+  return ascended("yu_myriad") ? 3 : 2;
+}
 
 function groundLines(): SendLine[] {
-  const high: SendLine = { up: HIGH, range: sendRange() * (tech("yu_im_twin") > 1 ? LONG : 1) };
-  const low: SendLine = { up: LOW, cut: tech("yu_im_twin") > 0 ? { pin: PIN } : {} };
+  const far = sendRange() * (tech("yu_im_twin") > 1 ? LONG : 1);
+  const pinning = tech("yu_im_twin") > 0 ? { pin: PIN } : {};
+  if (ascended("yu_great")) {
+    return [{ range: far, cut: pinning }];
+  }
+  const high: SendLine = { up: HIGH, range: far };
+  const low: SendLine = { up: LOW, cut: pinning };
   return [high, low, {}].slice(0, twinsPerPress());
 }
 
@@ -37,6 +48,6 @@ function airLines(): SendLine[] {
 export function sendTwins(held: number): void {
   const lines = hero.ground ? groundLines() : airLines();
   for (const line of lines.slice(0, held)) {
-    sendOne(line);
+    sendOne({ ...line, cut: { ...line.cut, ...earthCut() } });
   }
 }

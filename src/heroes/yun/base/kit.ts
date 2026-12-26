@@ -1,6 +1,18 @@
 import { evade, pressHeavy, pressLight, spendBurst, start, tech } from "../../../combat";
 import type { HeroKit } from "../../../types/kit";
 import type { Button, MoveRun } from "../../../types/moves";
+import {
+  type ArtsState,
+  artsBegan,
+  artsGain,
+  artsLanded,
+  feedFromHeight,
+  freshArts,
+  landStair,
+  leaveRobe,
+  pineMeets,
+  tickArts,
+} from "../shared/arts";
 import { leapAll, recallAll } from "../shared/command";
 import { freshGlide, GLIDE_FALL, type GlideState, glideStance, landGlide, tickGlide } from "../shared/glide";
 import { freshGuard, type GuardState, guarding, type Ring, ringMeets, ringViews, tickRing } from "../shared/guard";
@@ -12,7 +24,7 @@ import { freshSwords, type SwordState, swordsIn } from "../shared/swords";
 import { SAGE_MOVES } from "./moves";
 import { rainOnFarthest } from "./rainOnSword";
 
-type SageState = SwordState & GuardState & GlideState;
+type SageState = ArtsState & SwordState & GuardState & GlideState;
 
 const SWORDS = 4;
 const RING_RADIUS = 26;
@@ -47,6 +59,7 @@ function press(button: Button): boolean {
 }
 
 function began(run: MoveRun): void {
+  artsBegan(run);
   if (run.id === "recall" || run.id === "recallAir") {
     recallAll(run.fresh);
   }
@@ -60,19 +73,29 @@ function began(run: MoveRun): void {
 
 export const SWORD_SAGE: HeroKit = {
   moves: { ...SWORD_HAND_MOVES, ...SAGE_MOVES, ...PALM_MOVES },
-  own: (): SageState => ({ ...freshSwords(), ...freshGuard(), ...freshGlide() }),
+  own: (): SageState => ({ ...freshArts(), ...freshSwords(), ...freshGuard(), ...freshGlide() }),
   press,
-  release: releaseSageCore,
+  release: (button) => releaseSageCore(button),
   tick(dt) {
+    tickArts(dt);
     tickGlide(dt, held());
     if (guarding()) {
       tickRing(dt, ring());
     }
   },
   began,
-  landed: lessonLanded,
-  meets: (blow) => (guarding() ? ringMeets(blow, ring()) : null),
-  landedOnFloor: landGlide,
+  against: artsGain,
+  landed(hit) {
+    artsLanded(hit);
+    lessonLanded(hit);
+  },
+  felled: feedFromHeight,
+  perfect: leaveRobe,
+  meets: (blow) => (guarding() ? ringMeets(blow, ring()) : null) ?? pineMeets(blow),
+  landedOnFloor() {
+    landGlide();
+    landStair();
+  },
   views: () => (guarding() ? ringViews(ring()) : []),
   stands: glideStance,
   guise: () => (held() > 0 ? "" : "bare"),

@@ -2,6 +2,7 @@ import { own, slam, strike, strikeAround, tech } from "../../../combat";
 import { isHeld } from "../../../game/input";
 import { hero } from "../../../game/state";
 import type { StandingFrame } from "../../../types/kit";
+import { swordMight } from "./greatSword";
 
 const CUT_EVERY = 0.3;
 const CUT_POWER = 0.35;
@@ -31,7 +32,7 @@ export function tickGlide(dt: number, swordsHeld: number): void {
   state.glideCut = CUT_EVERY;
   strike(
     [hero.x - 16, hero.y - 10, hero.x + 16, hero.y + 70],
-    { power: CUT_POWER * Math.max(1, swordsHeld), push: 20, weight: "light" },
+    { power: CUT_POWER * Math.max(1, swordsHeld) * swordMight(), push: 20, weight: "light" },
     { kind: "light", move: "glide" },
   );
 }
