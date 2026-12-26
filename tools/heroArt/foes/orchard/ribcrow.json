@@ -1,0 +1,27 @@
+{
+  "look": "a large ragged crow with ink blue feathers, its breast an open white ribcage with a glowing orange ember for a heart, thin bone legs with big claws, a long ivory beak, one round white eye.",
+  "height": 60,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying, wings raised high"],
+      ["fly2", "flying, wings pressed down"],
+      ["wind", "wings folded back, long beak aimed forward and down, ember blazing"],
+      ["strike", "diving forward like a spear, beak first, wings swept back"],
+      ["carry", "hovering upright, wings spread, holding a thick white bone in both claws under its body"],
+      ["drop", "hovering, claws open and empty, wings raised, beak open in a caw"],
+      ["recover", "flapping clumsily, beak hanging open, ember dim"],
+      ["hurt", "thrown backward, feathers ruffled, wings crumpled"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "drop/wind": { "frames": ["carry"] },
+    "drop": { "frames": ["drop"] },
+    "recover": { "frames": ["recover", "fly2"], "fps": 4 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

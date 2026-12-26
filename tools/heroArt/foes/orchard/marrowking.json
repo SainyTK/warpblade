@@ -1,0 +1,46 @@
+{
+  "look": "The Marrow King, a towering skeleton king three times the height of a man: a long ivory skull face with a braided beard of finger bones, burning orange eyes, a tall crown built of small skulls and golden antlers, a heavy royal robe of deep wine red velvet with a collar of black crow feathers, hanging open over a gilded ribcage where a small white bone sapling grows in place of the heart, a long sceptre that is a living white bone branch with pale pink blossoms.",
+  "height": 180,
+  "sheets": {
+    "main": [
+      ["idle", "standing proud, sceptre upright beside him, robe still"],
+      ["walk1", "striding forward, robe trailing, sceptre tilted back"],
+      ["wind", "sceptre drawn far back behind him with both hands, body twisted away"],
+      ["sweep", "sceptre swept forward low at full reach, robe whirling"],
+      ["plant", "bent forward, one great bone hand pushing down toward the floor with the fingers spread, sceptre held behind"],
+      ["harvest", "one bone hand pulled up high in a clenched fist, head thrown back, robe flaring"],
+      ["point", "one arm thrust forward, a bony finger pointing, sceptre held aside"],
+      ["hurt", "reeling backward, crown tilting, one arm across the ribs"]
+    ],
+    "more": [
+      ["walk2", "striding forward with the other foot ahead, robe swinging"],
+      ["raise", "sceptre lifted high overhead with both hands, back arched"],
+      ["slam", "sceptre driven down into the floor with both hands, body bent over it"],
+      ["doff", "crown lifted off his bald skull in one hand and drawn far back, ready to throw it"],
+      ["throw", "the crown gone from his bald skull, throwing arm flung fully forward, open hand"],
+      ["kneel", "down on one knee, leaning on the sceptre, head hanging"],
+      ["laugh", "head thrown back, jaw wide open, one hand on the ribs, laughing"],
+      ["call", "both arms spread low at his sides with palms up, slowly lifting, robe spread wide"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sweep"] },
+    "charge": { "frames": ["raise"] },
+    "volley": { "frames": ["plant"] },
+    "beam": { "frames": ["call"] },
+    "summon": { "frames": ["harvest"] },
+    "shoot": { "frames": ["laugh"] },
+    "slam/wind": { "frames": ["raise"] },
+    "slam": { "frames": ["slam"] },
+    "slam/recover": { "frames": ["slam"] },
+    "crown/wind": { "frames": ["doff"] },
+    "crown": { "frames": ["throw"] },
+    "call/wind": { "frames": ["call"] },
+    "call": { "frames": ["harvest"] },
+    "recover": { "frames": ["kneel"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

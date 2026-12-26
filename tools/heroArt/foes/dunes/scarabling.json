@@ -1,0 +1,24 @@
+{
+  "look": "a small round scarab beetle, as wide as it is tall: a polished cobalt blue shell split by a gold seam, a broad golden horn shaped like a rising sun disc on its brow, six short black legs, two big curious orange eyes.",
+  "height": 36,
+  "sheets": {
+    "main": [
+      ["idle", "standing on six legs, shell closed, horn level"],
+      ["walk1", "scurrying, front legs reaching forward, body tilted down"],
+      ["walk2", "scurrying, front legs under the body, body tilted up"],
+      ["wind", "reared up on its hind legs, horn lifted high, wing cases cracked open"],
+      ["strike", "butting forward with its whole body stretched low, sun horn thrust far ahead"],
+      ["recover", "horn stuck in the ground, rump in the air"],
+      ["hurt", "flipped onto its back, all six legs in the air"],
+      ["turn", "standing still, head raised, looking up"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle", "turn"], "fps": 2, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 10, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

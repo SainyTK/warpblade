@@ -1,0 +1,25 @@
+{
+  "look": "a small flying ivory skull with wide leathery violet bat wings growing from its temples, a stub of an orange burning candle melted on top of its head, sharp little teeth, hollow eyes with pink light inside.",
+  "height": 38,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "flying, wings up, jaw closed"],
+      ["fly2", "flying, wings down, jaw closed"],
+      ["wind", "pulled back, wings folded around the face, candle flame flaring tall"],
+      ["strike", "swooping forward, jaw wide open, wings swept back"],
+      ["snap", "jaw clamped shut, wings swept back, stretched forward"],
+      ["recover", "wobbling, wings limp, candle smoking"],
+      ["hurt", "spinning backward, jaw hanging loose"],
+      ["turn", "flying, looking down"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 8, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike", "snap"], "fps": 6 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

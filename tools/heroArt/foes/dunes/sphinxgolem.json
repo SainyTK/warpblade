@@ -1,0 +1,27 @@
+{
+  "look": "a massive walking sphinx of weathered pale sandstone: a broad lion body with heavy square paws, a solemn human face with a broken nose under a striped headcloth of lapis blue and gold, short stone wings folded on its back, bright cyan light shining from its eyes and from the cracks in its chest.",
+  "height": 108,
+  "sheets": {
+    "main": [
+      ["idle", "standing on four legs, head high, wings folded"],
+      ["walk1", "walking heavily, left front paw forward"],
+      ["walk2", "walking heavily, right front paw forward"],
+      ["wind", "one front paw raised high and drawn back beside its head, claws out"],
+      ["swat", "the paw swept forward and down at full reach, shoulders low"],
+      ["rear", "reared up on its hind legs, both front paws high in the air, stone wings spread open"],
+      ["crash", "both front paws slammed down on the floor, chest low, head bowed"],
+      ["hurt", "sagging to one side, head turned away, cracks shining"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["swat"] },
+    "crash/wind": { "frames": ["rear"] },
+    "crash": { "frames": ["rear", "crash"], "fps": 2.4 },
+    "recover": { "frames": ["swat", "idle"], "fps": 2 },
+    "crash/recover": { "frames": ["crash"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

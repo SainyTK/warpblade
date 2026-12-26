@@ -1,22 +1,37 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { NOON } from "../colors";
+import { shadedByNoon } from "./noonWard";
 
 export const stinglancer = paintedFoe({
-  body: { half: 16, tall: 30 },
+  body: { half: 18, tall: 36 },
   role: "fighter",
-  light: hex("#ffd45a"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: NOON,
+  gait: { style: "march", speed: 40, keep: 54, back: 34 },
   attacks: [
     {
-      id: "strike",
+      id: "thrust",
       color: "gold",
+      reach: [20, 68],
+      wind: 0.64,
+      lasts: 0.42,
+      rest: 0.75,
+      cool: [1.3, 2.1],
+      lean: -22,
+      pushes: [{ from: 0, to: 0.12, vx: 240 }],
+      strikes: [{ from: 0.02, to: 0.18, box: [10, -28, 49, -8], hit: 15 }],
+    },
+    {
+      id: "sting",
+      color: "red",
       reach: [0, 46],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -30, 42, 0], hit: 14 }],
+      weight: 0.8,
+      wind: 0.85,
+      lasts: 0.5,
+      rest: 1,
+      cool: [2, 3],
+      pushes: [{ from: 0, to: 0.1, vx: 90 }],
+      strikes: [{ from: 0.03, to: 0.2, box: [10, -52, 40, 0], hit: 18 }],
     },
   ],
+  more: { takes: shadedByNoon, material: "armour" },
 });

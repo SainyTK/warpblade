@@ -1,0 +1,27 @@
+{
+  "look": "a giant hooded cobra reared upright on one thick coil of its own body: violet scales that turn teal along the belly, a wide flared hood with a pattern like a burning eye in gold and rose, a thin gold crown, two long white fangs, narrow glowing white eyes.",
+  "height": 80,
+  "sheets": {
+    "main": [
+      ["idle", "reared upright on its coil, hood open, tongue out"],
+      ["sway1", "slithering forward, body leaning ahead, hood half folded"],
+      ["sway2", "slithering forward, body drawn up in a tight curve, hood half folded"],
+      ["wind", "neck drawn far back in an S curve, throat swollen, jaws shut"],
+      ["spit", "head thrown forward at the end of a stretched neck, jaws wide open, fangs out"],
+      ["stare", "risen to its full height, hood spread as wide as it goes, head tipped down, eyes blazing"],
+      ["gaze", "head lowered straight ahead, hood spread wide, eyes blazing at the level of a man's chest"],
+      ["hurt", "whipped backward, hood folded, jaws open in pain"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["sway1", "sway2"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["spit"] },
+    "gaze/wind": { "frames": ["stare"] },
+    "gaze": { "frames": ["gaze"] },
+    "recover": { "frames": ["idle"] },
+    "gaze/recover": { "frames": ["sway2"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "look": "a plump desert gnat that floats in the air: an opaque amber body with a round belly full of glowing crimson, four narrow pale blue wings, a long straight needle nose as long as its body, huge ruby red eyes, thin dangling legs.",
+  "height": 36,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating, wings up, legs dangling"],
+      ["fly2", "floating, wings down, legs dangling"],
+      ["wind", "pulled back and tilted up, needle nose raised high, crimson belly swollen and bright"],
+      ["strike", "darting forward flat as an arrow, needle nose straight ahead, wings swept back"],
+      ["strike2", "body stretched forward, needle nose pushed deep, legs trailing"],
+      ["recover", "drooping, belly heavy, wings limp, eyes half shut"],
+      ["hurt", "tumbling backward, legs and wings tangled"],
+      ["turn", "floating, needle nose turned down, looking below"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 12, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 12, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike", "strike2"], "fps": 8 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

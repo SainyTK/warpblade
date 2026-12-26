@@ -1,0 +1,27 @@
+{
+  "look": "a grave knight in dented dark steel armour with a closed visor and a tattered royal blue cape, riding a galloping skeleton horse with a burning blue mane and tail, holding a long jousting lance wrapped in a torn red pennant.",
+  "height": 122,
+  "sheets": {
+    "main": [
+      ["idle", "the horse standing, lance upright"],
+      ["trot1", "the horse trotting, left legs forward, lance upright"],
+      ["trot2", "the horse trotting, right legs forward, lance upright"],
+      ["wind", "the horse braced, the rider leaning back with the lance drawn far behind"],
+      ["thrust", "the horse braced, the lance stabbed forward at full reach, rider leaning far out"],
+      ["rear", "the horse reared up on its hind legs, lance held high"],
+      ["charge", "the horse at full gallop, body long and low, lance levelled straight ahead"],
+      ["hurt", "the horse stumbling, the rider thrown back in the saddle"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["trot1", "trot2"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["thrust"] },
+    "charge/wind": { "frames": ["rear"] },
+    "charge": { "frames": ["charge"] },
+    "recover": { "frames": ["thrust", "idle"], "fps": 3 },
+    "charge/recover": { "frames": ["idle"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

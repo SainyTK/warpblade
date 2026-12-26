@@ -1,0 +1,33 @@
+{
+  "look": "The Scarab Vizier, a very tall thin court vizier: long layered robes of midnight indigo with gold borders, a great golden scarab beetle sitting where his face should be like a mask, its spread golden wings forming a tall headdress, long pale hands with gold claws, two turquoise glass beetle wings folded behind his back like a cape, a long black staff whose gold crescent holds a small blazing sun.",
+  "height": 128,
+  "sheets": {
+    "main": [
+      ["idle", "standing tall and still, staff upright, one hand behind his back"],
+      ["walk", "gliding forward, robes trailing, staff tilted back"],
+      ["wind", "staff drawn far back behind him with both hands, body twisted away"],
+      ["sweep", "staff swept forward in a wide low arc at full reach, robes whirling"],
+      ["roll", "bent deep forward, both palms pushing along the floor in front of him as if rolling a ball, staff strapped to his back"],
+      ["raise", "staff held straight up overhead, the turquoise wings spread wide open"],
+      ["point", "one clawed hand thrust forward with the palm open, robe streaming back"],
+      ["hurt", "reeling backward, golden mask cracked, one arm across it"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sweep"] },
+    "scarabs": { "frames": ["point"] },
+    "wings/wind": { "frames": ["raise"] },
+    "wings": { "frames": ["point"] },
+    "brood/wind": { "frames": ["raise"] },
+    "brood": { "frames": ["sweep"] },
+    "charge": { "frames": ["raise"] },
+    "lunge": { "frames": ["roll"] },
+    "summon": { "frames": ["raise"] },
+    "volley": { "frames": ["point"] },
+    "recover": { "frames": ["sweep", "idle"], "fps": 2 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

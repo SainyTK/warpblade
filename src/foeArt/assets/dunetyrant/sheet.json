@@ -1,0 +1,42 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [154, 238, 135, 176, 58, 175],
+    [0, 730, 151, 125, 58, 124],
+    [0, 238, 153, 195, 59, 193],
+    [0, 856, 204, 95, 58, 94],
+    [361, 0, 128, 220, 58, 219],
+    [167, 434, 213, 145, 58, 144],
+    [205, 856, 196, 69, 58, 67],
+    [290, 238, 144, 167, 61, 165],
+    [152, 730, 187, 123, 94, 122],
+    [188, 952, 186, 46, 94, 45],
+    [0, 952, 187, 62, 94, 61],
+    [0, 0, 184, 237, 93, 235],
+    [0, 590, 216, 139, 103, 137],
+    [185, 0, 175, 233, 108, 232],
+    [217, 590, 203, 125, 93, 124],
+    [0, 434, 166, 155, 94, 154]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 6, "loop": false },
+    "walk": { "frames": [1, 0], "fps": 2, "loop": true },
+    "wind": { "frames": [2], "fps": 6, "loop": false },
+    "strike": { "frames": [3], "fps": 6, "loop": false },
+    "summon": { "frames": [4], "fps": 6, "loop": false },
+    "spew/wind": { "frames": [2], "fps": 6, "loop": false },
+    "spew": { "frames": [5], "fps": 6, "loop": false },
+    "surface/wind": { "frames": [8], "fps": 6, "loop": false },
+    "surface": { "frames": [9, 10, 9, 11], "fps": 4, "loop": false },
+    "surface/recover": { "frames": [0], "fps": 6, "loop": false },
+    "gulp/wind": { "frames": [4], "fps": 6, "loop": false },
+    "gulp": { "frames": [14, 14, 14, 14, 3], "fps": 5, "loop": false },
+    "burrow": { "frames": [8], "fps": 6, "loop": false },
+    "charge": { "frames": [9, 10], "fps": 8, "loop": true },
+    "hop": { "frames": [11], "fps": 6, "loop": false },
+    "leap": { "frames": [12], "fps": 6, "loop": false },
+    "dive": { "frames": [13], "fps": 6, "loop": false },
+    "recover": { "frames": [6], "fps": 6, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

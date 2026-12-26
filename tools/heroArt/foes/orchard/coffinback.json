@@ -1,0 +1,27 @@
+{
+  "look": "a hunched grave digger ghoul in a tall battered black top hat and a mustard yellow coat, grey blue skin, a long grinning jaw, a heavy dark brown coffin with brass corners strapped on its back, the coffin's lid with a brass skull on it held in front like a shield, a rusty shovel in the other hand.",
+  "height": 74,
+  "sheets": {
+    "main": [
+      ["idle", "standing guard behind the coffin lid, shovel low"],
+      ["walk1", "trudging, left foot forward, lid in front"],
+      ["walk2", "trudging, right foot forward, lid in front"],
+      ["wind", "shovel raised high behind the head, lid lowered, leaning back"],
+      ["strike", "shovel smashed down on the floor in front at full reach"],
+      ["ram", "charging forward behind the coffin lid, leaning hard, hat flying up"],
+      ["open", "bent over and panting, lid resting on the floor, the coffin on its back hanging open with two small white eyes inside"],
+      ["hurt", "knocked back, lid flung aside, hat falling off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "ram/wind": { "frames": ["idle"] },
+    "ram": { "frames": ["ram"] },
+    "recover": { "frames": ["strike", "idle"], "fps": 2 },
+    "ram/recover": { "frames": ["open"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

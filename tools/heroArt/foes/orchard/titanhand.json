@@ -1,0 +1,27 @@
+{
+  "look": "a giant's severed skeleton hand as big as a cart that walks on its fingertips like a spider: thick ivory finger bones with cracked knuckles, heavy golden rings with red gems on two fingers, a torn dark purple sleeve cuff with gold buttons at the raised wrist, one orange glowing eye set in the back of the hand.",
+  "height": 78,
+  "sheets": {
+    "main": [
+      ["idle", "standing on five fingertips, wrist raised behind"],
+      ["walk1", "creeping forward, two fingers lifted"],
+      ["walk2", "creeping forward, the other fingers lifted"],
+      ["wind", "low on the floor, the first finger bent back hard against the thumb, about to flick"],
+      ["flick", "the first finger snapped straight out forward at full reach"],
+      ["raise", "standing upright on its wrist, palm facing right, all fingers spread wide to the sky"],
+      ["slam", "palm slapped flat on the floor, fingers spread forward"],
+      ["hurt", "rolled on its side, fingers curled into a loose fist"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["flick"] },
+    "slam/wind": { "frames": ["raise"] },
+    "slam": { "frames": ["raise", "slam"], "fps": 2 },
+    "recover": { "frames": ["idle"] },
+    "slam/recover": { "frames": ["slam"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

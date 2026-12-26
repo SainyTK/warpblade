@@ -1,0 +1,15 @@
+{
+  "look": "an old orchard on a night without a moon, lit only by a faint pale green glow in the ground mist; its trees are giant bones, with trunks like spines and leg bones and branches like ribs and finger bones that bear small pale round fruit like skulls; crooked gravestones and low stone walls stand between the rows.",
+  "layers": {
+    "sky": "a starless night sky, black green at the top, melting into a dim misty pale green glow along the horizon, thin drifting layers of fog, far low hills set with tiny rows of bone trees, one ruined chapel with an open bell tower.",
+    "far": "a few tall bone trees in flat pale grey green, each with a thick trunk and four or five thick bare branches like finger bones, no thin twigs; the enormous arched ribcage of a buried giant standing between them like a gate, made of thick ribs; a low solid hill line with small gravestones along the bottom. Every shape is solid with a hard clean edge against the flat colour: no fog, no mist, no glow, no see-through parts. Low in some places, reaching at most two thirds of the strip.",
+    "mid": "three great bone trees standing close in dark green grey, thick trunks of stacked vertebrae, few heavy branches like curved ribs, no thin twigs, large pale round skull fruit growing directly on the branches in tight clusters, broad strips of torn cloth, a crumbling stone orchard wall with an open stone gateway, crooked gravestones, a sturdy wooden ladder leaning on a trunk, wicker baskets, in deep shade. Every shape is solid and thick with a hard clean edge against the flat colour, nothing thinner than a finger, no wire, no railings.",
+    "near": "separate clumps with wide gaps between them: leaning gravestones, dead grass, a half buried giant skull with roots through its eyes, a wheelbarrow full of bones, a broken fence, all low, at most a third of the strip, very dark green. Nothing touches the left or right edge."
+  },
+  "key": "magenta",
+  "tones": {
+    "sky": 1.0,
+    "far": 0.62,
+    "mid": 0.56
+  }
+}

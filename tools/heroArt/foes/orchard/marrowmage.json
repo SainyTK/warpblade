@@ -1,0 +1,26 @@
+{
+  "look": "a round little bone sorcerer: a fat ivory skull under a tall crooked violet wizard hat much too big for it, a midnight blue robe with a gold hem, stubby bone hands, a staff made of a giant's leg bone with a bright cyan flame on top.",
+  "height": 70,
+  "sheets": {
+    "main": [
+      ["idle", "standing, staff upright, hat drooping"],
+      ["walk", "waddling forward, robe swinging, staff tilted"],
+      ["wind", "staff pulled back with both hands, cyan flame swollen, body leaning away"],
+      ["cast", "staff thrust forward at full reach, one foot off the floor, hat blown back"],
+      ["raise", "staff held high overhead with both hands, robe lifting, jaw wide open"],
+      ["plant", "staff hammered down into the floor in front with both hands, body bent over it"],
+      ["recover", "leaning on the staff, exhausted, hat slipped over the eyes"],
+      ["hurt", "tumbling backward, hat flying off a bald skull"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cast"] },
+    "spikes/wind": { "frames": ["raise"] },
+    "spikes": { "frames": ["plant"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

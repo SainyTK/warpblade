@@ -31,9 +31,11 @@ export function asFoe<T>(act: () => T, foe: Enemy | null, color: Tell | null = f
   try {
     return scoped(act, foe, false, color);
   } finally {
-    for (let i = from; i < game.fx.length; i++) {
-      foeOwned.set(game.fx[i], foe);
-      foeTells.set(game.fx[i], color);
+    for (const effect of game.fx.slice(from)) {
+      if (!foeOwned.has(effect)) {
+        foeOwned.set(effect, foe);
+        foeTells.set(effect, color);
+      }
     }
   }
 }

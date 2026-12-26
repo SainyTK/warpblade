@@ -1,22 +1,65 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { callFoes, paintedFoe, shootFan } from "../../../game/enemies/moveset";
+import type { ShotSpec } from "../../../types/foeMoves";
+import { GLASS_RAMP, NOON } from "../colors";
+
+const SCARAB: ShotSpec = { look: { style: "petal", ramp: GLASS_RAMP, size: 4 }, speed: 155, hit: 10 };
+const SCARABS = 3;
+const FAN = 0.5;
 
 export const scarabvizier = paintedFoe({
-  body: { half: 14, tall: 48 },
+  body: { half: 13, tall: 60 },
   role: "brute",
-  light: hex("#ffd45a"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: NOON,
+  gait: { style: "march", speed: 30, keep: 58, back: 26 },
   attacks: [
     {
-      id: "strike",
+      id: "sweep",
       color: "gold",
-      reach: [0, 44],
-      wind: 0.6,
-      lasts: 0.35,
+      reach: [0, 66],
+      wind: 0.64,
+      lasts: 0.44,
+      rest: 0.7,
+      cool: [1, 1.7],
+      lean: -14,
+      pushes: [{ from: 0, to: 0.12, vx: 200 }],
+      strikes: [{ from: 0.03, to: 0.2, box: [2, -30, 46, 0], hit: 15 }],
+    },
+    {
+      id: "scarabs",
+      color: "gold",
+      reach: [60, 230],
+      wind: 0.62,
+      lasts: 0.4,
       rest: 0.6,
       cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -48, 40, 0], hit: 14 }],
+      cues: [{ at: 0.03, play: (e) => shootFan(e, SCARAB, [22, 34], SCARABS, FAN) }],
+    },
+    {
+      id: "wings",
+      color: "red",
+      reach: [40, 168],
+      phase: 2,
+      wind: 0.85,
+      lasts: 0.6,
+      rest: 1,
+      cool: [1.4, 2.2],
+      lean: -20,
+      pushes: [{ from: 0, to: 0.46, vx: 330 }],
+      strikes: [{ from: 0, to: 0.46, box: [-10, -42, 24, 0], hit: 16 }],
+    },
+    {
+      id: "brood",
+      color: "gold",
+      reach: [0, 40],
+      weight: 0.7,
+      phase: 2,
+      wind: 0.7,
+      lasts: 0.45,
+      rest: 0.9,
+      cool: [1.6, 2.4],
+      strikes: [{ from: 0, to: 0.16, box: [-34, -44, 34, 0], hit: 14 }],
+      cues: [{ at: 0.05, play: (e) => callFoes(e, { type: "scarabling", count: 2, spread: 46, most: 3 }) }],
     },
   ],
+  more: { material: "armour" },
 });

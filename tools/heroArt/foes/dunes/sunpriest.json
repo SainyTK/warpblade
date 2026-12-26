@@ -1,0 +1,27 @@
+{
+  "look": "a slender high priest of the noon: a pleated white robe with gold trim, a lapis blue falcon mask with a golden beak, a wide collar of red and gold jewels, bronze skin, a tall staff topped by a large burning golden sun disc.",
+  "height": 88,
+  "sheets": {
+    "main": [
+      ["idle", "standing straight, staff upright in one hand, the other hand open at the chest"],
+      ["walk", "walking forward with long calm steps, robe swinging, staff tilted"],
+      ["wind", "staff drawn back behind the shoulder with both hands, the sun disc blazing, body turned away"],
+      ["throw", "staff swung forward at full reach, body leaning into it, robe streaming back"],
+      ["pray", "staff lifted straight up to the sky with both hands, head thrown back, robe lifting"],
+      ["call", "one knee on the floor, the staff planted in front, the free hand pressed to the ground"],
+      ["bless", "arms spread wide, palms up, the staff floating upright behind him, sun disc glowing"],
+      ["hurt", "staggering backward, mask tilted, staff slipping from one hand"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["walk", "idle"], "fps": 4, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["throw"] },
+    "noon/wind": { "frames": ["pray"] },
+    "noon": { "frames": ["call", "call", "bless"], "fps": 3 },
+    "recover": { "frames": ["throw", "idle"], "fps": 3 },
+    "noon/recover": { "frames": ["call"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

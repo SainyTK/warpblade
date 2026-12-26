@@ -1,22 +1,52 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { paintedFoe, shoot } from "../../../game/enemies/moveset";
+import type { Enemy } from "../../../types/enemy";
+import type { FloorBlast, ShotSpec } from "../../../types/foeMoves";
+import { NOON, THORN_RAMP } from "../colors";
+import { burstsOnDeath } from "./lastBurst";
+import { shadedByNoon } from "./noonWard";
+
+const NEEDLE: ShotSpec = { look: { style: "needle", ramp: THORN_RAMP, size: 3.6 }, speed: 165, hit: 8, life: 0.75 };
+const LAST_BLOOM: FloorBlast = { half: 27, tall: 34, warn: 0.9, live: 0.14, hit: 11, ramp: THORN_RAMP };
+const NEEDLE_HEIGHT = 12;
+const LEVEL = 0;
+
+function throwNeedles(e: Enemy): void {
+  shoot(e, NEEDLE, [14, NEEDLE_HEIGHT], LEVEL);
+  shoot(e, NEEDLE, [-14, NEEDLE_HEIGHT], Math.PI);
+}
 
 export const cactusidol = paintedFoe({
-  body: { half: 10, tall: 34 },
+  body: { half: 11, tall: 34 },
   role: "guard",
-  light: hex("#ffd45a"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: NOON,
+  gait: { style: "march", speed: 22, keep: 30 },
+  guards: true,
   attacks: [
     {
-      id: "strike",
+      id: "punch",
       color: "gold",
-      reach: [0, 40],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
+      reach: [0, 38],
+      wind: 0.62,
+      lasts: 0.4,
+      rest: 0.85,
       cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -34, 36, 0], hit: 14 }],
+      lean: -8,
+      pushes: [{ from: 0, to: 0.1, vx: 100 }],
+      strikes: [{ from: 0.03, to: 0.18, box: [2, -26, 28, 0], hit: 15 }],
+    },
+    {
+      id: "needles",
+      color: "red",
+      reach: [0, 90],
+      weight: 0.7,
+      wind: 0.85,
+      lasts: 0.5,
+      rest: 1.1,
+      cool: [2.4, 3.4],
+      strikes: [{ from: 0, to: 0.16, box: [-26, -38, 26, 0], hit: 12 }],
+      cues: [{ at: 0.02, play: throwNeedles }],
     },
   ],
+  always: (e) => burstsOnDeath(e, LAST_BLOOM),
+  more: { takes: shadedByNoon },
 });

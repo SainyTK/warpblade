@@ -1,0 +1,31 @@
+{
+  "imagePixelsPerArtPixel": 2,
+  "frames": [
+    [0, 146, 164, 122, 84, 120],
+    [298, 0, 166, 123, 82, 122],
+    [0, 269, 178, 117, 93, 116],
+    [179, 269, 168, 114, 94, 113],
+    [0, 387, 174, 109, 104, 108],
+    [0, 0, 140, 145, 78, 144],
+    [165, 146, 175, 120, 88, 118],
+    [141, 0, 156, 123, 77, 122]
+  ],
+  "clips": {
+    "idle": { "frames": [0], "fps": 6, "loop": false },
+    "walk": { "frames": [2, 0], "fps": 4, "loop": true },
+    "wind": { "frames": [3], "fps": 6, "loop": false },
+    "strike": { "frames": [4], "fps": 6, "loop": false },
+    "ribs/wind": { "frames": [0], "fps": 6, "loop": false },
+    "ribs": { "frames": [5], "fps": 6, "loop": false },
+    "rush": { "frames": [1, 2], "fps": 8, "loop": true },
+    "howl/wind": { "frames": [5], "fps": 6, "loop": false },
+    "howl": { "frames": [5], "fps": 6, "loop": false },
+    "charge": { "frames": [3], "fps": 6, "loop": false },
+    "lunge": { "frames": [4], "fps": 6, "loop": false },
+    "leap": { "frames": [6], "fps": 6, "loop": false },
+    "summon": { "frames": [5], "fps": 6, "loop": false },
+    "volley": { "frames": [5], "fps": 6, "loop": false },
+    "recover": { "frames": [4, 0], "fps": 2, "loop": false },
+    "hurt": { "frames": [7], "fps": 6, "loop": false }
+  }
+}

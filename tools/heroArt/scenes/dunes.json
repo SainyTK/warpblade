@@ -1,0 +1,14 @@
+{
+  "look": "an endless desert at high noon whose dunes were melted into smooth glass, under a white sun that never moves; colossal statues of forgotten kings lie half buried in the glass, cracked and worn.",
+  "layers": {
+    "sky": "a hot clear sky, deep peacock blue at the top, fading through dusty turquoise to a band of hazy gold at the horizon, one white sun high and left of the centre with a thin halo ring and long faint rays, soft bands of heat haze, far smooth dunes as pale amber silhouettes.",
+    "far": "long smooth dunes of amber and honey coloured glass with sharp shining crests and faint reflections, the giant stone head of a crowned king buried up to the chin, a giant open stone hand rising from a dune, thin broken obelisks, all hazy; low in most places, reaching at most two thirds of the strip.",
+    "mid": "darker glass dunes in deep brown, rust and dusk blue with long mirror streaks, a toppled stone colossus lying on its side half buried, ruined temple gates with faded blue reliefs, leaning obelisks with golden tips, torn awnings of faded red cloth on poles, in warm brown shade.",
+    "near": "separate clumps with wide gaps between them: jagged shards of dark fused glass, a cracked giant stone foot, broken clay jars, dry thorn bushes, a horned animal skull, all low, at most a third of the strip, very dark brown. Nothing touches the left or right edge."
+  },
+  "tones": {
+    "sky": 0.88,
+    "far": 0.8,
+    "mid": 0.6
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "look": "a desert wraith swordsman: a tall pointed hood and flowing wrappings of bone white linen, a long crimson scarf, nothing but darkness and two bright cyan eyes inside the hood, two curved silver scimitars with gold hilts, its legs dissolving into a thick swirl of golden sand.",
+  "height": 68,
+  "sheets": {
+    "main": [
+      ["idle", "standing upright on its swirl of sand, both scimitars held low and wide"],
+      ["glide", "gliding forward, leaning hard, scarf and wrappings trailing behind"],
+      ["wind", "both scimitars crossed high behind the head, chest open, leaning back"],
+      ["cross", "both blades slashed forward and down at full reach, arms stretched far ahead"],
+      ["sink", "sunk to the waist in a heap of golden sand, blades folded on the chest, hood bowed"],
+      ["under", "almost gone: only a low wide heap of golden sand with two scimitar tips and the end of the crimson scarf sticking out"],
+      ["burst", "shooting up out of a heap of sand, body stretched tall, both scimitars thrust straight up overhead"],
+      ["hurt", "bent backward, wrappings torn open, one blade flung wide"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["glide", "idle"], "fps": 2, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cross"] },
+    "ambush/wind": { "frames": ["sink"] },
+    "ambush": { "frames": ["under", "burst"], "fps": 2 },
+    "recover": { "frames": ["cross", "idle"], "fps": 3 },
+    "ambush/recover": { "frames": ["burst", "idle"], "fps": 3 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

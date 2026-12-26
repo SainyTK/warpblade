@@ -1,0 +1,27 @@
+{
+  "look": "a scorpion centaur knight: the low deep crimson armoured body of a giant scorpion on jointed legs, a bronze armoured human torso with a horned helmet and a white horsehair plume, a very long lance with a pale glass tip, a thick segmented crimson tail arched over its back with a glowing teal stinger.",
+  "height": 100,
+  "sheets": {
+    "main": [
+      ["idle", "standing, lance held upright at its side, tail arched over the back"],
+      ["step1", "scuttling forward, front legs lifted, lance level"],
+      ["step2", "scuttling forward, middle legs lifted, lance level"],
+      ["wind", "lance drawn far back at the hip with both hands, torso twisted away, tail curled down behind"],
+      ["thrust", "lance thrust straight forward at full reach, torso stretched far ahead"],
+      ["coil", "torso bent low, lance held aside, the tail raised high and drawn back overhead like a whip"],
+      ["sting", "the tail whipped over its head, the teal stinger driven into the floor far in front"],
+      ["hurt", "legs splayed, torso thrown back, helmet askew"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"] },
+    "walk": { "frames": ["step1", "idle", "step2", "idle"], "fps": 8, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["thrust"] },
+    "sting/wind": { "frames": ["coil"] },
+    "sting": { "frames": ["sting"] },
+    "recover": { "frames": ["thrust", "idle"], "fps": 3 },
+    "sting/recover": { "frames": ["sting"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
