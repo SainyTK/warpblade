@@ -29,7 +29,7 @@ When its last rift closes, the crystal turns and shows ten lands on the other si
 Somewhere among them stands the first sword that was ever thrown.
 
 <p align="center">
-  <img src="docs/media/gameplay.gif" alt="Gameplay, four heroes one after another: Cerise lunges through a row of blooming roses, Saya draws in one long line through a pack, Yun rains blue swords from the air, and Zafir leaves a tornado of sand behind him" width="100%">
+  <img src="docs/media/gameplay.gif" alt="Gameplay on the far side, seven stages one after another: a desert under a fallen stone king, a drowned throne hall, a lantern fair, a theatre, a mirror lake, a crater under a broken moon, and a kneeling stone knight below a white rift" width="100%">
 </p>
 
 ## Stages
@@ -135,12 +135,28 @@ Each one pays more gold and Class Mastery.
     <td align="center">The Pagewyrm, Drowned Archive</td>
   </tr>
   <tr>
-    <td><img src="docs/media/stage-blight.png" alt="Calder the Deadeye fires beside the Warp crystal in Blightroot Hollow, among giant mushrooms"></td>
-    <td><img src="docs/media/stage-veil.png" alt="Vesper the Eclipse Dancer guards the crystal in Veil Spires under a ringed moon"></td>
+    <td><img src="docs/media/boss-drowned-queen.png" alt="The Drowned Queen raises her trident in the Sunken Court while a wave runs along the floor"></td>
+    <td><img src="docs/media/boss-ninetail.png" alt="Kael crosses his swords through the Ninetail Matron under the fireworks of the Lantern Market"></td>
   </tr>
   <tr>
-    <td align="center">Blightroot Hollow</td>
-    <td align="center">Spire Colossus, Veil Spires</td>
+    <td align="center">The Drowned Queen, Sunken Court</td>
+    <td align="center">Ninetail Matron, Lantern Market</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/boss-marrow-king.png" alt="The Marrow King lifts his staff in the Bone Orchard as a bone tree grows beside him"></td>
+    <td><img src="docs/media/boss-star-eater.png" alt="The Star Eater breathes in with a burning mouth in the Starfall Crater, a purple storm behind it"></td>
+  </tr>
+  <tr>
+    <td align="center">The Marrow King, Bone Orchard</td>
+    <td align="center">The Star Eater, Starfall Crater</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/stage-mirrormere.png" alt="Yun strikes a crowd of winged lancers in Mirrormere, and the lake shows the whole fight upside down"></td>
+    <td><img src="docs/media/stage-first-rift.png" alt="Kael fights beside a kneeling stone knight under the white light of The First Rift"></td>
+  </tr>
+  <tr>
+    <td align="center">Mirrormere</td>
+    <td align="center">The First Rift</td>
   </tr>
 </table>
 
