@@ -1,0 +1,912 @@
+{
+  "version": "3.0.0",
+  "kind": "big",
+  "date": "2026-12-26",
+  "title": "The Far Side",
+  "tagline": "Ten new stages, 120 new foes, twice the techniques, and three new ways to play: the Expedition, the Hall of Lords and the Daily Rift.",
+  "intro": "The Abyss Citadel used to be the end. You broke the last boss, the sun came up, and that was that. But the crystal always had another side, and this patch goes there. There is twice as much of nearly everything: stages, foes, techniques, ascensions, things to buy and things to earn. The fight itself is the one you know. Mashing still loses.",
+  "highlights": [
+    {
+      "title": "Ten new stages",
+      "text": "Clear the Abyss Citadel and the crystal turns. Behind it lie a drowned court, a night fair, a desert stuck at noon, a theatre that will not let its audience go, and six more. Each has a painted world, ten foes, a mini boss and a boss that live nowhere else, and something in the field worth striking.",
+      "media": {
+        "kind": "video",
+        "file": "far.mp4",
+        "poster": "far.png",
+        "alt": "Seven of the new stages one after another: a desert under a fallen stone king, a drowned throne hall, a lantern fair, a theatre stage, a mirror lake, a crater under a broken moon, and a kneeling stone knight below a white rift.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Expedition",
+      "text": "Six legs with one build. After each leg you choose between three doors by the stage behind it, the task and the pay. The crystal keeps its cracks from leg to leg, and a Pact gives you something great for a price you carry to the end. After the sixth leg you may go home, or deeper.",
+      "media": {
+        "kind": "image",
+        "file": "expedition.png",
+        "alt": "The first choice of an Expedition: three doors showing the Bone Orchard, the Drowned Archive and the Hollow Theatre, with their tasks and what they pay.",
+        "width": 1212,
+        "height": 682
+      }
+    },
+    {
+      "title": "The Hall of Lords",
+      "text": "Every boss you have ever felled, one after another, at level 30 and with a build you draft at the door. There are twenty of them now, and each fall cracks the crystal.",
+      "media": {
+        "kind": "video",
+        "file": "hall.mp4",
+        "poster": "hall.png",
+        "alt": "Six bosses in quick cuts: the Ninetail Matron, the Marrow King, the Grand Automaton, the Star Eater, the Dune Tyrant leaping over the hero, and the Hive Mother.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Twice the techniques",
+      "text": "Every class now draws from 24 techniques and four ascensions. Some of the new ones are keystones: they only appear when you hold the two techniques they join, and they turn both into something else.",
+      "media": {
+        "kind": "video",
+        "file": "twice.mp4",
+        "poster": "twice.png",
+        "alt": "Five heroes with new techniques: Kael tears a cross of violet light through a crowd, Yun sends two rows of flying swords, Cerise bursts a whole stage full of roses, Zafir spins through a storm, and Saya draws through a tide.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "Rift events",
+      "text": "Twice in every stage you play alone, the rift does something. A star falls and can be broken. A thief runs with a sack of gold. An hour goes by too fast, or barely at all. An anvil asks for your gold and gives you a stronger technique.",
+      "media": {
+        "kind": "video",
+        "file": "events.mp4",
+        "poster": "events.png",
+        "alt": "Red lightning strikes a library floor inside a marked ring, then the Sunlit Ruins turn rose red while Brynn breaks a crowd of slimes.",
+        "width": 640,
+        "height": 360
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stages",
+      "entries": [
+        {
+          "name": "Sunken Court",
+          "tag": "new",
+          "summary": "A throne city asleep under the sea, where jumps float.",
+          "context": "Water changes how long you are in the air, so we started the far side with it.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a bell and it sends a tide across the floor."
+            },
+            {
+              "kind": "note",
+              "text": "The Tide Warden locks the whole floor and leaves one gate open. Stand in it."
+            },
+            {
+              "kind": "note",
+              "text": "The Drowned Queen drives three prongs down, then raises the tide."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "sunken.mp4",
+            "poster": "sunken.png",
+            "alt": "Kael fights sea urchins and squid monks between sunken arches, then Saya faces the tall Drowned Queen as three spears of water rise.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Lantern Market",
+          "tag": "new",
+          "summary": "A night fair that never packs up. More foes, and far more gold.",
+          "context": "Every game needs one stage you go to when you want to be rich.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a rack of fireworks to fire it at the crowd."
+            },
+            {
+              "kind": "note",
+              "text": "The Drum Oni strikes on a beat you can hear."
+            },
+            {
+              "kind": "note",
+              "text": "The Ninetail Matron lights nine fires, and they fall in the order they were lit."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "lantern.mp4",
+            "poster": "lantern.png",
+            "alt": "Under fireworks and paper lanterns, Saya cuts through stilt walkers and masks, then Kael fights the Ninetail Matron among falling violet flames.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Glass Dunes",
+          "tag": "new",
+          "summary": "Noon has not moved here for a hundred years. Foes hit harder and fall sooner.",
+          "context": "A stage for players who would sooner strike first.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a sun mirror and it sweeps a beam along the floor."
+            },
+            {
+              "kind": "note",
+              "text": "The Sun Priest halves the harm done to foes near him, so reach him first."
+            },
+            {
+              "kind": "note",
+              "text": "The Dune Tyrant leaps clean over you. Stay under it and off the landing."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "dunes.mp4",
+            "poster": "dunes.png",
+            "alt": "Cerise fences among sun priests in front of a fallen stone king, then the Dune Tyrant, a crowned worm, arcs over Brynn.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Bone Orchard",
+          "tag": "new",
+          "summary": "Someone planted a war here, and it grew. Some of the slain stand up once more.",
+          "context": "The dead who rise burn green, so you can tell who has already had a turn.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a grave bell to lay the risen down for good."
+            },
+            {
+              "kind": "note",
+              "text": "The Ossuary Hound throws its bones, then pounces on them in order."
+            },
+            {
+              "kind": "note",
+              "text": "The Marrow King plants a tree wherever you stand, then bursts them all."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "orchard.mp4",
+            "poster": "orchard.png",
+            "alt": "Aldric guards against skeleton riders under trees hung with skulls, then Cerise fights the crowned Marrow King as bone trees sprout.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Brass Meridian",
+          "tag": "new",
+          "summary": "A city wound up long ago, still ticking. Foes speed up through every minute.",
+          "context": "The best moment to push is right after the minute turns.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a great clock while it stands at twelve and every foe slows down."
+            },
+            {
+              "kind": "note",
+              "text": "The Clockwork Duelist lights the floor in tiles, tick and then tock."
+            },
+            {
+              "kind": "note",
+              "text": "The Grand Automaton sweeps a clock hand over the floor. At twelve, only its feet are safe."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "meridian.mp4",
+            "poster": "meridian.png",
+            "alt": "Vesper fights springs and gears below a great wheel at sunset, then Aldric swings a burning greatsword at the Grand Automaton, a brass giant with a clock in its chest.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Hollow Theatre",
+          "tag": "new",
+          "summary": "The curtain rose, and nobody was allowed to leave. Three times the elites, and more gold.",
+          "context": "We wanted a stage where the light tells you where to stand.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a spotlight to swing it. A hero in its light hits 1.4 times as hard."
+            },
+            {
+              "kind": "note",
+              "text": "The Masked Tenor sings low notes to jump, high ones to stay under, and one to stand beside."
+            },
+            {
+              "kind": "note",
+              "text": "The String Master drops strings around you, then pulls them in."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "theatre.mp4",
+            "poster": "theatre.png",
+            "alt": "Calder shoots at jesters and strongmen on a red stage, then Vesper dodges the thin String Master as his strings fall.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Starfall Crater",
+          "tag": "new",
+          "summary": "The sky broke here, and something climbed out. Everyone jumps higher and flies farther.",
+          "context": "Launching a crowd was already fun. Here it goes twice as far.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Stars fall and stay where they land. Strike one and it flies through the crowd."
+            },
+            {
+              "kind": "note",
+              "text": "The Comet Knight falls where you stand. Step off, then jump the fire."
+            },
+            {
+              "kind": "note",
+              "text": "The Star Eater swallows stars and spits them back. Send one into its open mouth."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "crater.mp4",
+            "poster": "crater.png",
+            "alt": "Yun strikes at hammer rabbits under a broken moon, then Saya fights the Star Eater, a black beast with a burning belly.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Mirrormere",
+          "tag": "new",
+          "summary": "The lake remembers everyone who looked in. Elites always come in pairs.",
+          "context": "The whole fight is reflected in the water, and that is worth more than it looks.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a mirror and it throws shots back for six seconds."
+            },
+            {
+              "kind": "note",
+              "text": "The Glass Twin strikes on both sides of the glass at once."
+            },
+            {
+              "kind": "note",
+              "text": "The Mirror Queen hides among copies. Only the true one has a reflection."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "mirrormere.mp4",
+            "poster": "mirrormere.png",
+            "alt": "Yun fights winged lancers above their own reflections, then Saya faces two Mirror Queens and strikes the real one.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Amber Hive",
+          "tag": "new",
+          "summary": "Warm, golden, and humming with teeth. Far more foes, each one weaker.",
+          "context": "For the days when you want more things to hit at once.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a honeycomb to spill honey that slows every foe standing in it."
+            },
+            {
+              "kind": "note",
+              "text": "The Royal Guard strikes one side, then the other. Cross on the beat."
+            },
+            {
+              "kind": "note",
+              "text": "The Hive Mother fills cells with her brood. Smash them before they hatch."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "hive.mp4",
+            "poster": "hive.png",
+            "alt": "Brynn smashes a mantis in a hall of wax, then Yun flies around the winged Hive Mother and lands a volley of swords.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "The First Rift",
+          "tag": "new",
+          "summary": "Where the first sword was thrown. Faster foes, and no hearts.",
+          "context": "The story needed an end, and Kael needed to meet the one who threw first.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Strike a planted sword and it flies through the crowd."
+            },
+            {
+              "kind": "note",
+              "text": "Under a Banner Bearer the other foes turn to steel. Fell him first."
+            },
+            {
+              "kind": "note",
+              "text": "The First Knight throws his sword and arrives where it lands."
+            },
+            {
+              "kind": "note",
+              "text": "Clear it once to see how the story ends."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "firstrift.mp4",
+            "poster": "firstrift.png",
+            "alt": "Zafir spins through purple banners below a white rift, then Kael trades warps with the First Knight, an old man in white with a crystal arm.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Kael",
+          "tag": "buff",
+          "summary": "New ways to use the place where the sword is.",
+          "context": "The Prism Knight lost more often than any other class. Its evade was the shortest in the game, and it is a slow knight in a fast crowd.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Rift Reaping, a keystone: rifts leave scars, and your enders draw every scar in."
+            },
+            {
+              "kind": "note",
+              "text": "Second Self, an ascension: an image of you stands at each sword and strikes whenever you do."
+            },
+            {
+              "kind": "note",
+              "text": "Glass Chain, a keystone: a foe struck by splinters shatters too, and so on through the crowd."
+            },
+            {
+              "kind": "stat",
+              "label": "Prism Knight HP",
+              "before": "x1.25",
+              "after": "x1.75"
+            },
+            {
+              "kind": "stat",
+              "label": "Prism Knight attack",
+              "before": "x1.25",
+              "after": "x1.5"
+            },
+            {
+              "kind": "stat",
+              "label": "Prism Knight evade, safe for",
+              "before": "0.15 s",
+              "after": "0.23 s"
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "kael.mp4",
+            "poster": "kael.png",
+            "alt": "The Rift Dancer warps through a night market and tears a great cross of violet light through the crowd.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Cerise",
+          "tag": "new",
+          "summary": "More roses, and more reasons to stay on the beat.",
+          "context": "A duel should tempt you to take one more risk.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Rose Carousel, a keystone: an on-beat turn makes the roses near you bloom without losing them."
+            },
+            {
+              "kind": "note",
+              "text": "Duel to the Death, an ascension: every point makes you strike your rival harder until it falls."
+            },
+            {
+              "kind": "note",
+              "text": "Honour now pays out even when the execution kills the rival."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "cerise.mp4",
+            "poster": "cerise.png",
+            "alt": "The Rose Maestra covers a row of strongmen in roses on a theatre stage and makes them burst.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Aldric",
+          "tag": "new",
+          "summary": "Holy ground that joins up, and Wrath that drags foes in.",
+          "context": "He holds ground better than anyone, so we gave him more of it to hold.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Cathedral, a keystone: the ground between your hallowed patches is hallowed too."
+            },
+            {
+              "kind": "note",
+              "text": "Iron Harvest, a keystone: Wrath Quake first drags in everyone around you on chains."
+            },
+            {
+              "kind": "note",
+              "text": "A guard raised from a standing start can now be perfect. It never could before."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "aldric.mp4",
+            "poster": "aldric.png",
+            "alt": "The Lightwarden stands between pillars of light below a kneeling stone knight and turns a warrior's blow aside.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Vesper",
+          "tag": "new",
+          "summary": "A second sun, and a longer night.",
+          "context": "Both classes had one great moment. Now they have to choose which.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Second Sun, a keystone for the Eclipse Dancer."
+            },
+            {
+              "kind": "note",
+              "text": "Black Harvest, a keystone for the Nightshade."
+            },
+            {
+              "kind": "note",
+              "text": "Whirling Step now strikes twice at its first rank, as its card says."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "vesper.mp4",
+            "poster": "vesper.png",
+            "alt": "The Eclipse Dancer whirls between clockwork soldiers below a brass city as a clock face turns on the floor.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Saya",
+          "tag": "new",
+          "summary": "One draw can start the next.",
+          "context": "Letting go on the glint feels so good that we built more things on top of it.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Chain Blossom, a keystone for the Petalblade."
+            },
+            {
+              "kind": "note",
+              "text": "Running Storm, a keystone for the Storm Ronin."
+            },
+            {
+              "kind": "note",
+              "text": "Patient Storm, an ascension for those who can wait."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "saya.mp4",
+            "poster": "saya.png",
+            "alt": "The Petalblade throws a wave of petals through a drowned court and cuts a lantern fish out of the air.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Yun",
+          "tag": "new",
+          "summary": "More swords in the air than ever.",
+          "context": "We counted them once. It did not help.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Heaven and Earth, a keystone for the Sword Immortal."
+            },
+            {
+              "kind": "note",
+              "text": "Walking Array, an ascension: the sword array moves with you."
+            },
+            {
+              "kind": "note",
+              "text": "Great Whirlpool, a keystone for the Mirror Sage."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "yun.mp4",
+            "poster": "yun.png",
+            "alt": "The Sword Immortal rises above a hall of wax while two rows of blue swords wait below, then drops them on a mantis.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Brynn",
+          "tag": "new",
+          "summary": "Slabs that roll, and jaws made of blood.",
+          "context": "Everything she does is a wind-up, so the new cards pay for the wait.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Boulder Run, a keystone: a rolling slab takes every slab it meets along with it."
+            },
+            {
+              "kind": "note",
+              "text": "Magnitude, an ascension: hold past the third tier for a wave that crosses the whole screen."
+            },
+            {
+              "kind": "note",
+              "text": "Red Cyclone, an ascension: Blood Whirl spins until you let go."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "brynn.mp4",
+            "poster": "brynn.png",
+            "alt": "The Earthshaker lifts slabs out of a desert floor and swings at beetles in front of a fallen stone king.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Zafir",
+          "tag": "adjusted",
+          "summary": "Bigger storms, sharper mirages, and a little dizziness.",
+          "context": "He always came closest to winning on Attack alone. With some of the new cards he did, so now he has to stop for breath.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Storm Dancer, a keystone: a spin inside a storm strikes every foe in that storm."
+            },
+            {
+              "kind": "note",
+              "text": "Silver Thread, an ascension: a thread runs from mirage to mirage and cuts whoever touches it."
+            },
+            {
+              "kind": "note",
+              "text": "Tornadoes that meet now join into a great storm, as they always should have."
+            },
+            {
+              "kind": "note",
+              "text": "More than six spins in a row make him dizzy: he loses Momentum and leaves no mirages. Any kick, vault, cartwheel or bounce clears it."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "zafir.mp4",
+            "poster": "zafir.png",
+            "alt": "The Sandcaller spins through skeleton hands and riders in a bone orchard as sand storms rise around him.",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "name": "Calder",
+          "tag": "new",
+          "summary": "More to load, and more to do with an empty gun.",
+          "context": "Counting shots is the whole game, so now the last one matters most.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Siege Engine, a keystone: at full charge the beam fires on, a round at a time."
+            },
+            {
+              "kind": "note",
+              "text": "Akimbo, an ascension: every shot also fires the other way."
+            },
+            {
+              "kind": "note",
+              "text": "Last Round: fill the gun and empty it, and the last round hits two and a half times as hard."
+            }
+          ],
+          "media": {
+            "kind": "video",
+            "file": "calder.mp4",
+            "poster": "calder.png",
+            "alt": "The Deadeye slides under a hammer rabbit in a starlit crater and shoots both ways at once.",
+            "width": 640,
+            "height": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "foes",
+      "entries": [
+        {
+          "name": "120 new foes",
+          "tag": "new",
+          "summary": "Ten that march, a mini boss and a boss for each new stage.",
+          "context": "None of them is an old foe in new paint. Each one asks for its own answer.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Kinds of foe",
+              "before": "112",
+              "after": "232"
+            },
+            {
+              "kind": "note",
+              "text": "Some help the others: they mend, shield or drive them on. No more than two of a kind stand at once, so there is always one to reach."
+            },
+            {
+              "kind": "note",
+              "text": "Some have a last word: they burst, spill or break into smaller foes when they fall."
+            }
+          ]
+        },
+        {
+          "name": "Bestiary",
+          "tag": "new",
+          "summary": "Every foe you have met, with a line of advice.",
+          "context": "The advice is honest. The tone is not always kind.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Foes you have yet to meet are shown as a shadow."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "bestiary.png",
+            "alt": "A page of the Bestiary: the twelve foes of the Amber Hive, each with its picture, its role, a line of advice and how many were slain.",
+            "width": 1212,
+            "height": 682
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "entries": [
+        {
+          "name": "Pacts",
+          "tag": "new",
+          "summary": "Twenty-four gifts, each with a price.",
+          "context": "A choice is only interesting if you could regret it.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A door in an Expedition may pay with a Pact. You see three and take one."
+            },
+            {
+              "kind": "note",
+              "text": "Both the gift and the price last until the journey ends."
+            }
+          ]
+        },
+        {
+          "name": "Vows",
+          "tag": "new",
+          "summary": "Make a cleared stage harder, and be paid for it.",
+          "context": "Hyper is one step up. Vows are a staircase.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Swear up to five of twelve Vows on any stage you have cleared."
+            },
+            {
+              "kind": "note",
+              "text": "Each pays 10 to 25% more gold and Class Mastery."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "vows.png",
+            "alt": "The Vows screen: twelve vows such as Heavy Blows, Glass Oath and Angry Lords, each with what it pays.",
+            "width": 1212,
+            "height": 682
+          }
+        },
+        {
+          "name": "Daily Rift",
+          "tag": "new",
+          "summary": "One stage, one hero and two Vows, the same for everyone that day.",
+          "context": "A small reason to come back tomorrow.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The first clear of the day pays 120 gold, and 30 more for each day in a row, up to a week."
+            }
+          ]
+        },
+        {
+          "name": "The map",
+          "tag": "adjusted",
+          "summary": "Twenty stages, and pictures of all of them.",
+          "context": "The old ten open as they always did. The far side opens after the Abyss Citadel.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Stages",
+              "before": "10",
+              "after": "20"
+            },
+            {
+              "kind": "note",
+              "text": "Every stage card says what its twist is and what there is to strike."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "file": "map.png",
+            "alt": "The stage screen with twenty small pictures in two rows, and a large card for Mirrormere showing the Mirror Queen beside her lake.",
+            "width": 1212,
+            "height": 682
+          }
+        },
+        {
+          "name": "Class Mastery",
+          "tag": "adjusted",
+          "summary": "Ten ranks now.",
+          "context": "Five ranks went by too fast for the classes you love most.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Ranks",
+              "before": "5",
+              "after": "10"
+            },
+            {
+              "kind": "note",
+              "text": "The new ranks open a second secret technique, one more reroll, grand colours and a stronger start."
+            },
+            {
+              "kind": "note",
+              "text": "Choose which colours each class wears on the hero screen."
+            }
+          ]
+        },
+        {
+          "name": "Practice",
+          "tag": "new",
+          "summary": "Every hero and class on the training ground, before you own them.",
+          "context": "Nobody should have to buy a hero to find out how they feel.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Nothing is counted there."
+            }
+          ]
+        },
+        {
+          "name": "Something in the Hall",
+          "tag": "new",
+          "summary": "It has never looked away from anything that moved.",
+          "context": "We will say no more than that.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "It waits behind the last door, for those who have felled enough lords."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "entries": [
+        {
+          "name": "Armory",
+          "tag": "new",
+          "summary": "Fifteen more things to spend gold on.",
+          "context": "The new journeys pay well, and gold should have somewhere to go.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Items",
+              "before": "15",
+              "after": "30"
+            },
+            {
+              "kind": "note",
+              "text": "Among them: a fourth card in every technique pick, a third rift event, a sturdier crystal, and better pay for Vows."
+            }
+          ]
+        },
+        {
+          "name": "Achievements",
+          "tag": "new",
+          "summary": "91 to earn.",
+          "context": "One for nearly everything on this page.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Most of them pay gold."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "entries": [
+        {
+          "name": "The far side",
+          "tag": "new",
+          "summary": "Painted worlds, and foes drawn pose by pose.",
+          "context": "The old ten stages are drawn by code, line by line. For the new ones we picked up a brush.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Four painted layers pass behind each new stage, and the light in them is alive."
+            },
+            {
+              "kind": "note",
+              "text": "In Mirrormere, heroes, foes and blows are all reflected in the lake."
+            }
+          ]
+        },
+        {
+          "name": "Music",
+          "tag": "new",
+          "summary": "Eleven new tracks.",
+          "context": "Each new stage has a theme of its own, and the lords of the far side share one.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Tracks",
+              "before": "6",
+              "after": "17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Blows that should land twice",
+          "tag": "fix",
+          "summary": "Twin Fangs, Reversal and Whirling Step now do.",
+          "context": "A technique could change how hard a move hits and how far it reaches, but not how often.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "Kael, Zafir and Vesper each had one that promised a second strike and never gave it."
+            }
+          ]
+        },
+        {
+          "name": "Tells of a last breath",
+          "tag": "fix",
+          "summary": "A blow a foe leaves behind as it falls now shows its true colour.",
+          "context": "Some of them looked gold and could not be countered.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "If the floor lights up red where a foe fell, step back."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}
