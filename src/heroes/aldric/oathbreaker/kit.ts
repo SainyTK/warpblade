@@ -1,37 +1,33 @@
-import {
-  ascended,
-  evade,
-  heal,
-  pressHeavy,
-  pressLight,
-  type StringSpec,
-  spendBurst,
-  start,
-  tech,
-} from "../../../combat";
-import { hero, progress } from "../../../game/state";
+import { evade, heal, pressHeavy, pressLight, type StringSpec, spendBurst, start, tech } from "../../../combat";
+import { hero } from "../../../game/state";
 import type { HeroKit } from "../../../types/kit";
 import type { BlowAnswer, Button, FoeBlow, HitSpec, Landed, MoveRun } from "../../../types/moves";
-import { vfx } from "../../../vfx";
 import { type CallState, freshCall, tickCall } from "../shared/call";
+import {
+  answered,
+  type CommonState,
+  commonBegan,
+  commonEnded,
+  commonLanded,
+  commonShape,
+  commonTick,
+  freshCommon,
+  standFast,
+  vowShare,
+} from "../shared/common";
 import { plungeLands } from "../shared/plunge";
 import { landedShared, shapeShared } from "../shared/techniques";
 import { type BearState, bearing, bearPace, freshBear, meetBear, startBearing, tickBear } from "./bear";
+import { freshPrice, type PriceState, payInBlood } from "./bloodPrice";
+import { boilHaste, dropAnvil, fireShare, ironSkin, setAlight } from "./embers";
+import { dragIn, freshHarvest, type HarvestState } from "./harvest";
 import { OATHBREAKER_MOVES } from "./moves";
+import { freshPayback, type PaybackState } from "./payback";
 import { savagePower, savageReach } from "./savage";
-import {
-  freshWrath,
-  gainWrath,
-  spendAllWrath,
-  takeWrath,
-  tickWrath,
-  WRATH,
-  type WrathState,
-  wrathGauge,
-  wrathHeld,
-} from "./wrath";
+import { standUnbroken } from "./unbroken";
+import { freshWrath, gainWrath, takeWrath, tickWrath, WRATH, type WrathState, wrathGauge, wrathHeld } from "./wrath";
 
-type OathbreakerState = WrathState & BearState & CallState;
+type OathbreakerState = WrathState & BearState & CallState & CommonState & PaybackState & HarvestState & PriceState;
 
 const CALL = { reach: 110, around: true } as const;
 
@@ -50,7 +46,6 @@ const RUSHES: ReadonlySet<string> = new Set(["rush", "rushLong"]);
 const QUAKE = { holdFrom: 0.1, least: 15, kept: 0.5 } as const;
 const RUSH_TAKEN = 0.5;
 const HUNGER = { heal: 0.004, kill: 6 } as const;
-const UNBROKEN_HP = 0.15;
 
 const string = (): StringSpec => (wrathHeld() >= WRATH.mark ? FOUR : THREE);
 
@@ -72,6 +67,7 @@ function press(button: Button): boolean {
 }
 
 function tick(dt: number): void {
+  commonTick(dt);
   tickWrath(dt);
   tickBear(dt);
   tickCall(dt, bearing(), CALL);
@@ -91,22 +87,30 @@ function tick(dt: number): void {
 function meets(blow: FoeBlow): BlowAnswer {
   const borne = meetBear(blow);
   if (borne !== undefined) {
-    return borne;
+    return answered(borne);
   }
   if (hero.run && RUSHES.has(hero.run.id)) {
     return { kind: "soak", share: RUSH_TAKEN };
   }
-  return null;
+  return ironSkin(blow) ?? standFast(blow);
+}
+
+function began(run: MoveRun): void {
+  commonBegan(run);
+  payInBlood(run);
+  dragIn(run);
 }
 
 function ended(run: MoveRun): void {
+  commonEnded(run);
   if (run.id === "plunge" && hero.ground) {
     plungeLands();
+    dropAnvil();
   }
 }
 
 function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
-  const shaped = shapeShared(spec, run);
+  const shaped = shapeShared(commonShape(spec, run), run);
   if (run && RUSHES.has(run.id) && tech("al_ob_rush") > 1) {
     return { ...shaped, kind: "heavy", breaks: 1 };
   }
@@ -120,6 +124,8 @@ function shape(spec: HitSpec, run: MoveRun | null): HitSpec {
 
 function landed(hit: Landed): void {
   landedShared(hit);
+  commonLanded(hit);
+  setAlight(hit);
   if (hit.kind === "light" && wrathHeld() > 0 && tech("al_ob_hunger") > 0) {
     heal(HUNGER.heal);
   }
@@ -134,26 +140,28 @@ function felled(): void {
   }
 }
 
-function hurt(): void {
-  if (hero.hp > 0 || !ascended("al_unbroken") || wrathHeld() < WRATH.mark) {
-    return;
-  }
-  spendAllWrath();
-  hero.hp = progress.stats.hp * UNBROKEN_HP;
-  vfx({ kind: "impactFrame", life: 0.06 });
-}
-
 export const OATHBREAKER: HeroKit = {
   moves: OATHBREAKER_MOVES,
-  own: (): OathbreakerState => ({ ...freshWrath(), ...freshBear(), ...freshCall() }),
+  own: (): OathbreakerState => ({
+    ...freshWrath(),
+    ...freshBear(),
+    ...freshCall(),
+    ...freshCommon(),
+    ...freshPayback(),
+    ...freshHarvest(),
+    ...freshPrice(),
+  }),
   press,
   tick,
   meets,
+  began,
   ended,
   shape,
+  against: (foe) => vowShare() * fireShare(foe),
   landed,
   felled,
-  hurt,
+  hurt: standUnbroken,
   pace: bearPace,
+  haste: boilHaste,
   gauge: wrathGauge,
 };

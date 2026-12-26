@@ -3,19 +3,24 @@ import { hero } from "../../../game/state";
 import { shake } from "../../../game/world";
 import type { MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
+import { drinkQuake } from "./bloodPrice";
+import { harvestShare } from "./harvest";
 import { WRATH } from "./wrath";
 
 const QUAKE = { radius: 46, perWrath: 0.9, power: 1.6, powerPerWrath: 0.045, far: 1.4, launch: -200 } as const;
 
 export function quake(run: MoveRun): void {
-  const wrath = run.n;
+  drinkQuake(burstQuake(run.n, harvestShare()));
+}
+
+export function burstQuake(wrath: number, share = 1): number {
   const reach = (QUAKE.radius + QUAKE.perWrath * wrath) * (tech("al_ob_quake") > 0 ? QUAKE.far : 1);
-  strikeAround(
+  const hits = strikeAround(
     hero.x,
     hero.y - 8,
     reach,
     {
-      power: QUAKE.power + QUAKE.powerPerWrath * wrath,
+      power: (QUAKE.power + QUAKE.powerPerWrath * wrath) * share,
       breaks: 1 + Math.floor(wrath / 25),
       push: 120,
       launch: QUAKE.launch,
@@ -29,4 +34,5 @@ export function quake(run: MoveRun): void {
     vfx({ kind: "punch", x: hero.x, y: hero.y - 12, zoom: 0.06, life: 0.3 });
     shake(0.3, 4);
   }
+  return hits.length;
 }

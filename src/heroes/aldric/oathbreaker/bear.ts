@@ -1,10 +1,12 @@
-import { ascended, buttonHeld, cutRun, formRamp, heldDirection, own, start, strikeFoe, tech } from "../../../combat";
-import { hero } from "../../../game/state";
+import { ascended, cutRun, formRamp, heal, heldDirection, own, start, strikeFoe, tech } from "../../../combat";
+import { hero, progress } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { BlowAnswer, FoeBlow } from "../../../types/moves";
 import { vfx } from "../../../vfx";
 import { stoppable } from "../shared/front";
-import { gainWrath, wrathFor } from "./wrath";
+import { stillHeld } from "../shared/guard";
+import { noteBorne, payBack } from "./payback";
+import { gainWrath, WRATH, wrathFor } from "./wrath";
 
 const BEAR = "bear";
 const DEFY = { window: 0.2, rearm: 0.35, redTaken: 0.3 } as const;
@@ -13,6 +15,7 @@ const RED_WRATH = 1.5;
 const PACE = 0.85;
 const RECKONING = { power: 1, breaks: 1, push: 80 } as const;
 const CHEST = 18;
+const EDGE = { below: 1 / 3, heal: 0.2 } as const;
 
 export interface BearState {
   sinceBear: number;
@@ -33,7 +36,7 @@ export function tickBear(dt: number): void {
   const run = hero.run;
   if (run?.id !== BEAR) {
     state.sinceBear += dt;
-    if (!run && hero.ground && buttonHeld("core") && hero.state !== "hurt" && hero.state !== "dead") {
+    if (!run && hero.ground && stillHeld() && hero.state !== "hurt" && hero.state !== "dead") {
       start(BEAR, { n: 0 });
     }
     return;
@@ -42,6 +45,7 @@ export function tickBear(dt: number): void {
   if (!run.held && run.t > DEFY.window) {
     cutRun();
     hero.state = hero.ground ? "idle" : "air";
+    payBack();
     return;
   }
   const dir = heldDirection();
@@ -67,6 +71,18 @@ function emberFx(red: boolean): void {
   vfx({ kind: "book", book: "flame", x: hero.x, y: hero.y - CHEST, ramp: formRamp(), size: 30, life: 0.2 });
 }
 
+function defyDeath(): void {
+  const rank = tech("al_ob_edge");
+  if (rank === 0 || hero.hp >= progress.stats.hp * EDGE.below) {
+    return;
+  }
+  heal(EDGE.heal);
+  vfx({ kind: "book", book: "flame", x: hero.x, y: hero.y - CHEST, ramp: formRamp(), size: 70, life: 0.32 });
+  if (rank > 1) {
+    gainWrath(WRATH.full);
+  }
+}
+
 export function meetBear(blow: FoeBlow): BlowAnswer | undefined {
   const run = hero.run;
   if (run?.id !== BEAR) {
@@ -75,10 +91,13 @@ export function meetBear(blow: FoeBlow): BlowAnswer | undefined {
   const defiant = run.n === 1 && run.t <= DEFY.window;
   const red = !stoppable(blow);
   const spite = red && tech("al_ob_spite") > 0 ? 2 : 1;
-  gainWrath(wrathFor(blow) * (defiant ? 2 : 1) * (red ? RED_WRATH : 1) * spite);
+  const wrath = wrathFor(blow) * (defiant ? 2 : 1) * (red ? RED_WRATH : 1) * spite;
+  gainWrath(wrath);
+  noteBorne(wrath);
   emberFx(red);
   if (defiant && blow.foe && (!red || tech("al_ob_spite") > 1)) {
     start("defy");
+    defyDeath();
     return { kind: "counter" };
   }
   if (defiant && red) {

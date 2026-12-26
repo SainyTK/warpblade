@@ -1,4 +1,5 @@
-import { formRamp, giveBurst, heal, own, tech } from "../../../combat";
+import { ascended, formRamp, giveBurst, heal, own, tech } from "../../../combat";
+import { GROUND } from "../../../constants/stage";
 import { crystalView, mendCrystalBy } from "../../../game/adventure";
 import { fxRng, game, hero } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
@@ -29,11 +30,33 @@ interface Patch {
 
 export interface HallowState {
   patches: Patch[];
+  home: Patch | null;
+  naveGlowIn: number;
 }
 
-export const freshHallow = (): HallowState => ({ patches: [] });
+export const freshHallow = (): HallowState => ({ patches: [], home: null, naveGlowIn: 0 });
 
 const patches = (): Patch[] => own<HallowState>().patches;
+
+export const patchList = (): readonly Patch[] => patches();
+
+function nave(): Patch | null {
+  const [first] = patches();
+  const laid = patches().filter((p) => Math.abs(p.y - first.y) < HALLOW.stand);
+  if (tech("al_lw_nave") === 0 || laid.length < 2) {
+    return null;
+  }
+  const from = Math.min(...laid.map((p) => p.x - p.half));
+  const to = Math.max(...laid.map((p) => p.x + p.half));
+  const half = (to - from) / 2;
+  return { x: from + half, y: first.y, half, left: 0, glow: 0 };
+}
+
+function floors(): Patch[] {
+  const { home } = own<HallowState>();
+  const joined = nave();
+  return [...patches(), ...(home ? [home] : []), ...(joined ? [joined] : [])];
+}
 
 const most = (): number => HALLOW.most + (tech("al_lw_sanctum") > 1 ? 1 : 0);
 
@@ -51,7 +74,7 @@ export function layPatch(x: number, y: number, scale = 1): void {
   vfx({ kind: "ring", x, y: y - 2, ramp: formRamp(), radius: halfWidth(scale), life: 0.3, bend: 0.2 });
 }
 
-const patchAt = (x: number): Patch | undefined => patches().find((p) => Math.abs(x - p.x) <= p.half);
+const patchAt = (x: number): Patch | undefined => floors().find((p) => Math.abs(x - p.x) <= p.half);
 
 export const heroHallowed = (): boolean => {
   const patch = patchAt(hero.x);
@@ -93,21 +116,60 @@ function mendCrystal(dt: number): void {
   if (!crystal) {
     return;
   }
-  const near = patches().filter((p) => Math.abs(p.x - crystal.x) <= p.half + HALLOW.crystalReach).length;
+  const { home } = own<HallowState>();
+  const mending = tech("al_lw_home") > 1 && home !== null && Math.abs(hero.x - home.x) <= home.half ? 1 : 0;
+  const near = patches().filter((p) => Math.abs(p.x - crystal.x) <= p.half + HALLOW.crystalReach).length + mending;
   if (near > 0) {
     mendCrystalBy(HALLOW.crystalMend * near * dt);
   }
 }
 
+function shine(p: Patch, dt: number): void {
+  p.glow -= dt;
+  if (p.glow <= 0) {
+    p.glow = HALLOW.glowEvery;
+    glow(p);
+  }
+}
+
+function lightNave(dt: number): void {
+  const state = own<HallowState>();
+  state.naveGlowIn -= dt;
+  const joined = nave();
+  if (state.naveGlowIn <= 0 && joined) {
+    state.naveGlowIn = HALLOW.glowEvery;
+    glow(joined);
+  }
+}
+
+function tendHome(dt: number): void {
+  const state = own<HallowState>();
+  const crystal = crystalView();
+  if (tech("al_lw_home") === 0 || !crystal) {
+    state.home = null;
+    return;
+  }
+  state.home ??= { x: crystal.x, y: GROUND, half: 0, left: 0, glow: 0 };
+  state.home.half = halfWidth(1);
+  shine(state.home, dt);
+}
+
+function walkLast(): void {
+  const last = patches().at(-1);
+  if (last && ascended("al_pilgrim") && hero.ground) {
+    last.x = hero.x;
+    last.y = hero.y;
+  }
+}
+
 export function tickHallow(dt: number): void {
   const state = own<HallowState>();
+  walkLast();
+  tendHome(dt);
+  lightNave(dt);
   state.patches = state.patches.filter((p) => {
     p.left -= dt;
-    p.glow -= dt;
-    if (p.glow <= 0) {
-      p.glow = HALLOW.glowEvery;
-      glow(p);
-    }
+    shine(p, dt);
     return p.left > 0;
   });
   if (heroHallowed() && hero.state !== "dead") {
