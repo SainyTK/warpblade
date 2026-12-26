@@ -94,17 +94,14 @@ function coloursRow(c: CharacterDef, wear: (f: FormDef) => void): HTMLElement | 
       chip.type = "button";
       chip.dataset.nav = "";
       chip.style.setProperty("--job", f.look.accent);
-      const show = (): void => {
-        chip.textContent = `${f.name}: ${COLOURS_NAME[wornColours(c.id, f.id)]} colours`;
-      };
+      chip.textContent = `${f.name}: ${COLOURS_NAME[wornColours(c.id, f.id)]} colours`;
+      chip.addEventListener("focus", () => wear(f));
+      chip.addEventListener("pointerenter", () => wear(f));
       chip.addEventListener("click", () => {
+        chip.focus();
         const open = coloursOpen(c.id, f.id);
-        const next = open[(open.indexOf(wornColours(c.id, f.id)) + 1) % open.length];
-        wearColours(c.id, f.id, next);
-        show();
-        wear(f);
+        wearColours(c.id, f.id, open[(open.indexOf(wornColours(c.id, f.id)) + 1) % open.length]);
       });
-      show();
       return chip;
     }),
   );
