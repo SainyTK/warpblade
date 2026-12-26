@@ -1,0 +1,89 @@
+{
+  "look": "a serene octopus monk: a big bald pale lavender octopus head with half closed sleepy eyes, a short beard of curling tentacles, a saffron orange monk robe over one shoulder, a string of huge black prayer pearls around the neck, a giant calligraphy brush as tall as itself with a tip of dripping black ink, standing on four thick curling tentacles.",
+  "height": 78,
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing calmly, brush held upright beside it, one tentacle raised in prayer"
+      ],
+      [
+        "walk1",
+        "sliding forward on its tentacles, brush tilted back"
+      ],
+      [
+        "walk2",
+        "sliding forward, tentacles gathered together, robe swaying"
+      ],
+      [
+        "wind",
+        "head swollen big, cheeks puffed full, leaning back, brush lowered"
+      ],
+      [
+        "spit",
+        "spitting, head thrust forward, lips pursed into a tube, eyes wide"
+      ],
+      [
+        "raise",
+        "brush lifted high overhead with two tentacles, ink running down the handle"
+      ],
+      [
+        "stroke",
+        "bent low, painting a wide stroke on the floor in front with the brush"
+      ],
+      [
+        "hurt",
+        "recoiling, tentacles flung up, brush falling away"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "walk2"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "spit/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "spit": {
+      "frames": [
+        "spit"
+      ]
+    },
+    "stroke/wind": {
+      "frames": [
+        "raise"
+      ]
+    },
+    "stroke": {
+      "frames": [
+        "stroke"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "stroke",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

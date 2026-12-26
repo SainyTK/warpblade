@@ -1,0 +1,99 @@
+{
+  "look": "a huge hunched drowned deep-sea diver: a round brass diving helmet with a barred porthole glowing hot red, a bulging patched canvas suit in faded ochre yellow with thick ropes and barnacles, enormous gloved fists, lead boots, a broken air hose trailing behind, and a gigantic rusty iron ship anchor on a heavy chain wrapped around one arm.",
+  "height": 112,
+  "air": [
+    "leap"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing hunched, anchor resting on the floor beside him, chain in hand"
+      ],
+      [
+        "walk1",
+        "stomping forward, left boot ahead, dragging the anchor behind"
+      ],
+      [
+        "walk2",
+        "stomping forward, right boot ahead, dragging the anchor behind"
+      ],
+      [
+        "wind",
+        "twisted back, anchor swung far behind him at hip height with both hands"
+      ],
+      [
+        "swing",
+        "the anchor swung all the way forward on a short chain, arms extended, body leaning"
+      ],
+      [
+        "raise",
+        "anchor heaved high overhead with both arms, back arched, helmet glowing"
+      ],
+      [
+        "slam",
+        "anchor smashed down into the floor in front, body bent double over it"
+      ],
+      [
+        "hurt",
+        "staggering back, one hand on the helmet, steam bursting from the hose"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "swing/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "swing": {
+      "frames": [
+        "swing"
+      ]
+    },
+    "slam/wind": {
+      "frames": [
+        "raise"
+      ]
+    },
+    "slam": {
+      "frames": [
+        "slam"
+      ]
+    },
+    "recover": {
+      "frames": [
+        "swing",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "slam/recover": {
+      "frames": [
+        "slam"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

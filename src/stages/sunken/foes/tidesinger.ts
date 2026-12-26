@@ -1,24 +1,57 @@
-import { paintedFoe } from "../../../game/enemies/moveset";
+import { floorBlast, paintedFoe, shootFan } from "../../../game/enemies/moveset";
+import { hero } from "../../../game/state";
+import type { FloorBlast } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
+import { SONG, TIDE } from "../colors";
+import { mendCourt } from "./mendCourt";
+
+const GEYSER: FloorBlast = { half: 13, tall: 58, warn: 1, live: 0.22, hit: 14, ramp: TIDE };
+const GEYSERS = [-46, 0, 46] as const;
 
 export const tidesinger = paintedFoe({
-  body: { half: 9, tall: 30 },
+  body: { half: 9, tall: 34 },
   role: "caster",
-  light: hex("#7fe0d0"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: hex("#ffd98a"),
+  gait: { style: "float", speed: 56, height: 20, orbit: 112, bob: 6 },
   attacks: [
     {
-      id: "strike",
+      id: "strings",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
+      reach: [36, 200],
+      lift: 100,
+      wind: 0.62,
       lasts: 0.4,
       rest: 0.6,
-      cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-9, -15, 9, 15], hit: 11 }],
+      cool: [1.8, 2.8],
+      cues: [
+        {
+          at: 0.02,
+          play: (e) =>
+            shootFan(e, { look: { style: "needle", ramp: SONG, size: 4 }, speed: 150, hit: 9 }, [14, 4], 3, 0.44),
+        },
+      ],
+    },
+    {
+      id: "hymn",
+      color: "red",
+      reach: [0, 220],
+      lift: 120,
+      weight: 0.8,
+      wind: 1,
+      lasts: 0.7,
+      rest: 0.9,
+      cool: [4, 5.5],
+      warns: [
+        {
+          at: 0,
+          play: (e) => {
+            for (const aside of GEYSERS) {
+              floorBlast(e, hero.x + aside, GEYSER);
+            }
+          },
+        },
+      ],
+      cues: [{ at: 0.05, play: mendCourt }],
     },
   ],
 });

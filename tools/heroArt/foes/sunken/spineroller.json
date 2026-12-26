@@ -1,0 +1,106 @@
+{
+  "look": "a stubborn sea urchin beast: a round body covered in long thick glossy spines, deep crimson at the root and bright white at the tip, a small chubby cream coloured face with angry black eyebrows and a snaggle tooth peeking out in front, four stubby orange feet.",
+  "height": 50,
+  "air": [
+    "ball1",
+    "ball2"
+  ],
+  "sheets": {
+    "main": [
+      [
+        "idle",
+        "standing on its stubby feet, spines half raised, scowling"
+      ],
+      [
+        "walk1",
+        "waddling forward, left feet ahead, spines swaying back"
+      ],
+      [
+        "walk2",
+        "waddling forward, right feet ahead, spines swaying back"
+      ],
+      [
+        "wind",
+        "tucking its face down and rocking back on its hind feet, spines folding around it into a ball"
+      ],
+      [
+        "ball1",
+        "curled into a perfect round spiked ball, no face or feet visible, spines swirling clockwise"
+      ],
+      [
+        "ball2",
+        "the same round spiked ball turned by a quarter, spines swirling clockwise"
+      ],
+      [
+        "burst",
+        "reared up with every spine shot out straight and stiff in all directions, mouth open in a yell"
+      ],
+      [
+        "hurt",
+        "flipped on its back, soft pale belly showing, feet kicking"
+      ]
+    ]
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk1",
+        "idle",
+        "walk2",
+        "idle"
+      ],
+      "fps": 7,
+      "loop": true
+    },
+    "burst/wind": {
+      "frames": [
+        "idle",
+        "walk1"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "burst": {
+      "frames": [
+        "burst"
+      ]
+    },
+    "roll/wind": {
+      "frames": [
+        "wind"
+      ]
+    },
+    "roll": {
+      "frames": [
+        "ball1",
+        "ball2"
+      ],
+      "fps": 14,
+      "loop": true
+    },
+    "recover": {
+      "frames": [
+        "burst",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "roll/recover": {
+      "frames": [
+        "hurt"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt"
+      ]
+    }
+  }
+}

@@ -24,11 +24,16 @@ export const sunken: StageDef = {
     name: "Tide Warden",
     epithet: "Keeper of the Pearl Gate",
     base: "tidewarden",
-    light: hex("#7fe0d0"),
+    light: hex("#e8c8ff"),
     power: 1,
     adds: ["reefcutter", "choirjelly"],
   },
-  twist: { name: "Deep Water", text: "Jumps float, and so does everything thrown.", heroGravity: 0.72, throws: 1.25 },
+  twist: {
+    name: "Deep Water",
+    text: "Jumps float, and so does everything thrown. Strike a bell to send out a tide.",
+    heroGravity: 0.72,
+    throws: 1.25,
+  },
   areas: [sunkenField],
   hazard: sunkenDevice,
 };
