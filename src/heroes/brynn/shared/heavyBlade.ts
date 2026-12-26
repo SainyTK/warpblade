@@ -43,7 +43,7 @@ export interface HeavyBladeSpec {
   released?(run: MoveRun): void;
   shape?(hit: HitSpec, run: MoveRun): HitSpec;
   tick?(run: MoveRun | null): void;
-  plunged?(): void;
+  plunged?(jumps: number): void;
 }
 
 export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
@@ -76,7 +76,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
     if (charging(plan)) {
       return liftCharge(plan);
     }
-    return start(hero.ground ? tackleMove() : "plunge");
+    return hero.ground ? start(tackleMove()) : start("plunge", { n: hero.jumps });
   }
 
   function roar(): boolean {
@@ -159,7 +159,7 @@ export function heavyBladeKit(spec: HeavyBladeSpec): HeroKit {
       return;
     }
     plungeShock();
-    spec.plunged?.();
+    spec.plunged?.(run.n);
     if (tech("br_plunge") > 1 && buttonHeld("light")) {
       primeCharge(2);
       chargeNow(plan);

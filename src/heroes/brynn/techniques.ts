@@ -159,7 +159,10 @@ export const BRYNN_TECHNIQUES: readonly TechniqueDef[] = [
     name: "Standing Stones",
     move: "core",
     target: "Slabs",
-    ranks: ["Foes near a slab strike it before you or the crystal.", "A struck slab bursts over the foe that hit it."],
+    ranks: [
+      "Foes near a slab strike it before you or the crystal. It falls on the second blow.",
+      "A struck slab throws rock back at the foe that struck it.",
+    ],
   },
   {
     id: "br_es_cliff",
@@ -168,7 +171,7 @@ export const BRYNN_TECHNIQUES: readonly TechniqueDef[] = [
     move: "air",
     target: "Plunge",
     ranks: [
-      "A plunge that smashes no slab raises one on each side of you.",
+      "A plunge from your second jump that smashes no slab raises one on each side of you.",
       "Slabs that a plunge smashes throw rock both ways.",
     ],
   },

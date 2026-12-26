@@ -126,6 +126,7 @@ export function raiseSlab(x: number, y: number, tall = false): Slab {
     y,
     vx: 0,
     struckFrom: 0,
+    blows: 0,
     gone: false,
     tag: "slab",
     step(dt) {

@@ -9,6 +9,7 @@ import { type Slab, slabsIn } from "./slabs";
 const ROCK = { reach: 90, height: 54, power: 2.2, breaks: 2, push: 170, launch: -170 } as const;
 const CASCADE_DELAY = 0.08;
 const CHOIR_FURY = 7;
+const BACKWARD = 0.3;
 export const GROWN = { power: 0.5, burst: 0.25 } as const;
 
 const rockReach = (): number => ROCK.reach * (tech("br_es_rock") > 0 ? 2 : 1);
@@ -28,14 +29,14 @@ export function later(seconds: number, act: () => void): void {
   });
 }
 
-export function shatter(x: number, y: number, face: number, grown = 0): void {
+export function shatter(x: number, y: number, face: number, grown = 0, share = 1): void {
   const ramp = formRamp();
   const reach = rockReach() * (1 + GROWN.burst * grown);
   const box: Box = face > 0 ? [x, y - ROCK.height, x + reach, y] : [x - reach, y - ROCK.height, x, y];
   strike(
     box,
     {
-      power: ROCK.power * (1 + GROWN.power * grown),
+      power: ROCK.power * (1 + GROWN.power * grown) * share,
       breaks: rockBreaks(),
       push: ROCK.push,
       launch: ROCK.launch,
@@ -82,6 +83,6 @@ export function smashSlab(slab: Slab, face: number, bothWays = false): void {
   spendSlab(slab);
   shatter(slab.x, slab.y, face);
   if (bothWays) {
-    shatter(slab.x, slab.y, -face);
+    shatter(slab.x, slab.y, -face, 0, BACKWARD);
   }
 }

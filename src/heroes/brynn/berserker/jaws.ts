@@ -6,7 +6,7 @@ import type { Landed, MoveRun } from "../../../types/moves";
 import { vfx } from "../../../vfx";
 
 const BITTEN: ReadonlySet<string> = new Set(["evade", "evadeFar", "tackle", "ram", "lift"]);
-const BITE = { power: 1.2, breaks: 0.5, weight: "heavy" } as const;
+const BITE = { power: 0.9, breaks: 0.5, weight: "heavy" } as const;
 const BITES = { first: 0.09, gap: 0.13 } as const;
 const TEETH = { size: 34, apart: 15, close: 70, life: 0.16 } as const;
 

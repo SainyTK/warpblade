@@ -3,13 +3,14 @@ import { hero } from "../../../game/state";
 import type { MoveRun } from "../../../types/moves";
 import type { Box } from "../../../types/world";
 import { roarAround } from "../shared/roar";
-import { later, smashSlab } from "./rock";
+import { later, shatter, smashSlab } from "./rock";
 import { hurlSlab } from "./roll";
 import { crumble, raiseSlab, type Slab, slabsIn, standingSlabs } from "./slabs";
 
 const TACKLES: ReadonlySet<string> = new Set(["tackle", "ram", "lift"]);
 const ROAR = { radius: 74, long: 1.5, power: 0.8 } as const;
 const RISE_AGAIN = 0.4;
+const STURDY = 2;
 const CLIFF = { reach: 40, beside: 34 } as const;
 const SHOVE = { speed: 330, touching: 20 } as const;
 
@@ -56,29 +57,36 @@ function meetOnFloor(slab: Slab): void {
   smashSlab(other, face);
 }
 
+function takeBlow(slab: Slab): void {
+  const from = slab.struckFrom;
+  slab.struckFrom = 0;
+  slab.blows++;
+  if (tech("br_es_stones") > 1) {
+    shatter(slab.x, slab.y, from);
+  }
+  if (slab.blows >= STURDY) {
+    crumble(slab);
+  }
+}
+
 export function tendSlabs(): void {
   for (const slab of standingSlabs()) {
     if (slab.vx !== 0 && tech("br_es_shove") > 1) {
       meetOnFloor(slab);
     }
-    if (slab.struckFrom === 0 || slab.gone) {
-      continue;
-    }
-    if (tech("br_es_stones") > 1) {
-      smashSlab(slab, slab.struckFrom);
-    } else {
-      crumble(slab);
+    if (slab.struckFrom !== 0 && !slab.gone) {
+      takeBlow(slab);
     }
   }
 }
 
-export function plungeSlabs(): void {
+export function plungeSlabs(jumps: number): void {
   const met = slabsIn([hero.x - CLIFF.reach, hero.y - CLIFF.reach, hero.x + CLIFF.reach, hero.y]);
   const rank = tech("br_es_cliff");
   for (const slab of met) {
     smashSlab(slab, awayFromHero(slab), rank > 1);
   }
-  if (rank > 0 && met.length === 0) {
+  if (rank > 0 && jumps > 0 && met.length === 0) {
     raiseSlab(hero.x - CLIFF.beside, hero.y);
     raiseSlab(hero.x + CLIFF.beside, hero.y);
   }

@@ -7,6 +7,7 @@ export interface Stone {
   x: number;
   y: number;
   struckFrom: number;
+  blows: number;
 }
 
 const nothing = (): void => undefined;
