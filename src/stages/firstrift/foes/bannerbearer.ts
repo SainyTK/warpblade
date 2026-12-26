@@ -18,11 +18,17 @@ const comrades = (e: Enemy): Enemy[] =>
       o !== e &&
       o.hp > 0 &&
       o.rank === "minion" &&
+      o.type !== e.type &&
       !o.fodder &&
       !steeled(o) &&
       o.duel.broken <= 0 &&
       Math.abs(o.x - e.x) < RALLY.reach,
   );
+
+const anotherRallies = (e: Enemy): boolean =>
+  game.enemies.some((o) => o !== e && o.type === e.type && o.hp > 0 && o.duel.tell === "red");
+
+const mayRally = (e: Enemy): boolean => comrades(e).length > 0 && !anotherRallies(e);
 
 function rally(e: Enemy): void {
   for (const friend of comrades(e).slice(0, RALLY.most)) {
@@ -59,6 +65,7 @@ export const bannerbearer = paintedFoe({
       id: "rally",
       color: "red",
       reach: [0, 96],
+      when: mayRally,
       wind: 0.85,
       lasts: 0.5,
       rest: 1,
