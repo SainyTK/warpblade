@@ -29,7 +29,12 @@ export const crater: StageDef = {
     hp: 0.74,
     adds: ["crystalcrab", "cometwisp"],
   },
-  twist: { name: "Thin Air", text: "Everyone jumps higher and flies farther.", heroGravity: 0.8, throws: 1.45 },
+  twist: {
+    name: "Thin Air",
+    text: "Everyone jumps higher and flies farther. Strike a fallen star to send it at them.",
+    heroGravity: 0.8,
+    throws: 1.45,
+  },
   areas: [craterField],
   hazard: craterDevice,
 };

@@ -29,7 +29,11 @@ export const meridian: StageDef = {
     hp: 0.85,
     adds: ["windupsoldier", "tickfly"],
   },
-  twist: { name: "Winding Up", text: "Foes speed up through every minute, then wind down.", quickens: 0.3 },
+  twist: {
+    name: "Winding Up",
+    text: "Foes speed up through every minute. Strike a clock at twelve to slow them.",
+    quickens: 0.3,
+  },
   areas: [meridianField],
   hazard: meridianDevice,
 };

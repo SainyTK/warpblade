@@ -29,7 +29,12 @@ export const firstrift: StageDef = {
     hp: 0.85,
     adds: ["fallenknight", "swordwisp"],
   },
-  twist: { name: "No Quarter", text: "Faster foes, and no hearts.", foePace: 1.1, heartChance: 0 },
+  twist: {
+    name: "No Quarter",
+    text: "Faster foes, and no hearts. Strike a planted sword to send it through them.",
+    foePace: 1.1,
+    heartChance: 0,
+  },
   areas: [firstriftField],
   hazard: firstriftDevice,
 };

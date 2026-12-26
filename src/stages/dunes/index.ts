@@ -28,7 +28,12 @@ export const dunes: StageDef = {
     power: 1,
     adds: ["dunejackal", "glassvulture"],
   },
-  twist: { name: "Long Noon", text: "Foes hit harder and fall sooner.", foeDamage: 1.2, foeHp: 0.82 },
+  twist: {
+    name: "Long Noon",
+    text: "Foes hit harder and fall sooner. Strike a sun mirror to sweep a beam.",
+    foeDamage: 1.2,
+    foeHp: 0.82,
+  },
   areas: [dunesField],
   hazard: dunesDevice,
 };

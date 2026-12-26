@@ -29,7 +29,12 @@ export const theatre: StageDef = {
     hp: 0.65,
     adds: ["harlequin", "paperbat"],
   },
-  twist: { name: "Full House", text: "Three times the elites, and more gold.", eliteEvery: 6, coins: 1.3 },
+  twist: {
+    name: "Full House",
+    text: "Three times the elites, and more gold. Strike a spotlight, then fight in its light.",
+    eliteEvery: 6,
+    coins: 1.3,
+  },
   areas: [theatreField],
   hazard: theatreDevice,
 };

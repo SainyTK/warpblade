@@ -28,7 +28,13 @@ export const hive: StageDef = {
     power: 1,
     adds: ["stingersoldier", "workerbee"],
   },
-  twist: { name: "The Swarm", text: "Far more foes, each one weaker.", crowd: 1.55, foeHp: 0.7, foeDamage: 0.88 },
+  twist: {
+    name: "The Swarm",
+    text: "Far more foes, each one weaker. Strike a honeycomb to slow them in honey.",
+    crowd: 1.55,
+    foeHp: 0.7,
+    foeDamage: 0.88,
+  },
   areas: [hiveField],
   hazard: hiveDevice,
 };

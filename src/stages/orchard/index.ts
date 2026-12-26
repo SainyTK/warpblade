@@ -28,7 +28,12 @@ export const orchard: StageDef = {
     power: 1,
     adds: ["bonereaper", "skullbat"],
   },
-  twist: { name: "Restless Dead", text: "Some of the slain stand up once more.", rises: 0.22, foeHp: 0.9 },
+  twist: {
+    name: "Restless Dead",
+    text: "Some of the slain stand up once more. Strike a grave bell to lay them down.",
+    rises: 0.22,
+    foeHp: 0.9,
+  },
   areas: [orchardField],
   hazard: orchardDevice,
 };

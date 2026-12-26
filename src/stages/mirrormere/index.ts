@@ -29,7 +29,11 @@ export const mirrormere: StageDef = {
     hp: 0.72,
     adds: ["rippleblade", "glassbutterfly"],
   },
-  twist: { name: "Two of Each", text: "Elites always come in pairs.", elitePairs: true },
+  twist: {
+    name: "Two of Each",
+    text: "Elites always come in pairs. Strike a mirror to throw their shots back.",
+    elitePairs: true,
+  },
   areas: [mirrormereField],
   hazard: mirrormereDevice,
 };

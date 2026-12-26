@@ -110,7 +110,7 @@ A fallen hero stands up again at the crystal: after 6 seconds the first time, an
 Clear the Abyss Citadel once and the night ends; clear The First Rift and the story does.
 The Codex keeps both endings for another look.
 
-In the middle of a stage a **rift event** may come up, two in every run out of ten: a star to break, a thief with a sack of gold, an hour that runs too fast or barely at all, an anvil that takes gold for a technique.
+Twice in every stage you play alone, one of ten **rift events** comes up: a star to break, a thief with a sack of gold, an hour that runs too fast or barely at all, an anvil that takes gold for a technique.
 
 A cleared stage can be bought in Hyper with gold: faster foes, twice the gold, and a reward of its own: one more reroll, skip or banish in every run.
 
@@ -190,7 +190,7 @@ Foes answer back, so pressing Attack alone loses the stage:
 Nine heroes carry a blade with a warp crystal in it, and each one is played in its own way.
 A run starts in the hero's first class.
 At level 8 the hero advances into one of two classes, with a costume, a Core, a Skill and strings of its own.
-At level 22 that class ascends in one of two ways, and each ascension changes a rule of how it fights.
+At level 22 that class ascends in one of four ways, and each ascension changes a rule of how it fights.
 
 | Hero | How they fight | Classes |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ Every run in a class earns points toward ten ranks:
 | --- | --- |
 | 2 | The class's secret technique |
 | 3 | Starting a run in that class |
-| 4 | A technique of your choice at the start of every run in it |
+| 4 | One of the class's techniques at the start of every run in it |
 | 5 | The class's master colours |
 | 6 | The class's deep secret |
 | 7 | One more reroll in every run |
