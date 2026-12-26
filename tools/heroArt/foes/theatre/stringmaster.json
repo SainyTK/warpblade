@@ -31,7 +31,7 @@
     "rake/wind": { "frames": ["rake_wind"] },
     "rake": { "frames": ["rake"] },
     "toss/wind": { "frames": ["toss_wind"] },
-    "toss": { "frames": ["toss"] },
+    "toss": { "frames": ["toss", "point"], "fps": 8 },
     "needles/wind": { "frames": ["point"] },
     "needles": { "frames": ["point"] },
     "troupe/wind": { "frames": ["dance"] },

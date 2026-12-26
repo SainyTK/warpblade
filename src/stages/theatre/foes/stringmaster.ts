@@ -3,7 +3,9 @@ import { hero } from "../../../game/state";
 import type { Enemy } from "../../../types/enemy";
 import type { FloorBlast } from "../../../types/foeMoves";
 import { LIGHTS, STRING } from "../inks";
+import { throwDoll } from "./thrownDoll";
 
+const LETS_GO = 0.12;
 const TROUPE = { type: "stringling", count: 2, spread: 46, most: 4 } as const;
 const NEEDLE: FloorBlast = { half: 7, tall: 150, warn: 0.62, live: 0.14, hit: 15, ramp: STRING };
 const NEEDLES: Readonly<Record<1 | 2 | 3, number>> = { 1: 3, 2: 4, 3: 6 };
@@ -25,7 +27,7 @@ export const stringmaster = paintedFoe({
     {
       id: "rake",
       color: "gold",
-      reach: [0, 84],
+      reach: [0, 72],
       wind: 0.66,
       lasts: 0.42,
       rest: 0.7,
@@ -36,12 +38,12 @@ export const stringmaster = paintedFoe({
     {
       id: "toss",
       color: "gold",
-      reach: [60, 150],
+      reach: [70, 180],
       wind: 0.72,
-      lasts: 0.46,
+      lasts: 0.6,
       rest: 0.7,
       cool: [1.2, 2],
-      strikes: [{ from: 0.02, to: 0.2, box: [22, -64, 84, -20], hit: 15 }],
+      cues: [{ at: LETS_GO, play: throwDoll }],
     },
     {
       id: "needles",

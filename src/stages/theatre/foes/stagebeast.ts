@@ -34,7 +34,7 @@ export const stagebeast = paintedFoe({
     {
       id: "bite",
       color: "gold",
-      reach: [0, 72],
+      reach: [0, 58],
       wind: 0.7,
       lasts: 0.42,
       rest: 0.9,
