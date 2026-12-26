@@ -281,8 +281,8 @@ export const ZAFIR_TECHNIQUES: readonly TechniqueDef[] = [
     move: "light",
     target: "Turns",
     ranks: [
-      "The mirage of a turn spins on the way you were going and cuts what it meets.",
-      "It goes twice as far and drags foes along.",
+      "The mirage of a turn spins out the way you were going and back, and cuts what it meets.",
+      "It goes twice as far and brings foes back with it.",
     ],
   },
   {

@@ -12,7 +12,7 @@ import { later } from "./later";
 import { chestOf, drawCut } from "./look";
 
 const FROM = 3;
-const DIVE = { gap: 0.05, back: 0.24, beyond: 28, power: 1.1, breaks: 0.5, push: 20, half: 12, height: 60 } as const;
+const DIVE = { gap: 0.05, back: 0.24, beyond: 28, power: 0.95, breaks: 0.5, push: 20, half: 12, height: 60 } as const;
 const STAYS = 0.18;
 
 export interface FinaleState {

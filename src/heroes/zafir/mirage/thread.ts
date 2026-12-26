@@ -7,7 +7,7 @@ import { mirages } from "../shared/mirage";
 import { momentumPower } from "../shared/momentum";
 import { chestOf, drawCut, type Spot } from "./look";
 
-const THREAD = { every: 0.35, drawEvery: 0.06, power: 0.5, breaks: 0.15, push: 10, width: 1.5, steps: 24 } as const;
+const THREAD = { every: 0.6, drawEvery: 0.06, power: 0.95, breaks: 0.5, push: 10, width: 1.5, steps: 24 } as const;
 
 export interface ThreadState {
   cutIn: number;

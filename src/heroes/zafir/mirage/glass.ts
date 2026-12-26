@@ -5,7 +5,7 @@ import { PLAIN_TAG } from "../shared/blows";
 import type { Mirage } from "../shared/mirage";
 
 const CHEST = 18;
-const GLASS = { radius: 34, power: 1, breaks: 0.5, push: 60, size: 46 } as const;
+const GLASS = { radius: 34, power: 0.7, breaks: 0.5, push: 60, size: 46 } as const;
 
 function shards(m: Mirage): void {
   const y = m.y - CHEST;
