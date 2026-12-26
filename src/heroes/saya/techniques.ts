@@ -288,7 +288,7 @@ export const SAYA_TECHNIQUES: readonly TechniqueDef[] = [
     move: "light",
     target: "Kill chain",
     ranks: [
-      "When a chain ends, lightning falls around you, stronger for each kill in it.",
+      "A chain of two kills or more ends in lightning around you, stronger for each.",
       "A chain of five kills or more fills a fifth of the Burst meter.",
     ],
   },
