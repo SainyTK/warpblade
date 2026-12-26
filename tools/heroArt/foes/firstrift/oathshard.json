@@ -1,0 +1,25 @@
+{
+  "look": "a small haunted knight helmet of tarnished brass with a bright red plume and two glowing orange eyes in its visor, fixed on top of one broken sword blade that it hops on like a pogo stick, with two tiny steel gauntlets floating at its sides.",
+  "height": 40,
+  "air": ["hop", "poke"],
+  "sheets": {
+    "main": [
+      ["idle", "standing balanced on the point of its blade, gauntlets on its sides like hands on hips"],
+      ["squash", "pressed down low on its bent blade, about to hop, plume drooping"],
+      ["hop", "in the air above the floor, blade straight below it, plume flying up, gauntlets up"],
+      ["wind", "leaning far back, blade tip swung forward off the floor, gauntlets gripping the helmet, eyes blazing"],
+      ["poke", "flying forward with the blade tip pointing straight ahead to the right, helmet behind it"],
+      ["stuck", "blade stuck in the floor at a slant in front, helmet wobbling"],
+      ["recover", "helmet turned the wrong way round, gauntlets feeling for it"],
+      ["hurt", "knocked backward, visor open, plume torn"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["squash", "hop", "hop", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["poke", "stuck"], "fps": 5 },
+    "recover": { "frames": ["stuck", "recover"], "fps": 4 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "look": "a hunched hollow knight in rusted black iron plate, a torn blood-red cape, a faceless helmet with one glowing orange slit, blue-grey crystal growing out of its left shoulder and chest, dragging a huge notched greatsword.",
+  "height": 74,
+  "sheets": {
+    "main": [
+      ["idle", "slumped, both hands on the grip, greatsword point resting on the floor behind it"],
+      ["walk1", "a heavy dragging step, left leg forward, greatsword trailing behind on the floor"],
+      ["walk2", "a heavy dragging step, right leg forward, greatsword trailing behind on the floor"],
+      ["wind", "greatsword held straight up high overhead with both hands, chest open, one foot forward"],
+      ["strike", "greatsword crashed down flat on the floor in front, body bent over it"],
+      ["low", "half turned away, greatsword held back low behind the knee, ready to sweep"],
+      ["recover", "pulling at the greatsword stuck in the floor, one foot braced"],
+      ["hurt", "staggering backward, helmet thrown back, cape flying"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "look": "a plump cream-white bee larva the size of a small dog, soft ringed body, round smiling face with big shiny dark eyes and rosy cheeks, wearing a broken chunk of dark plum-brown honeycomb on its head and back like a helmet shell, six tiny stubby feet.",
+  "height": 32,
+  "sheets": {
+    "main": [
+      ["idle", "sitting upright on the floor, looking ahead, comb helmet sitting crooked"],
+      ["crawl1", "body stretched long and low like an inchworm, reaching forward"],
+      ["crawl2", "body arched up high in the middle like an inchworm, feet together"],
+      ["wind", "curled back into a tight ball, comb helmet lowered like a ram, eyes narrowed"],
+      ["bump", "launched forward headfirst, whole body stretched straight, comb helmet in front"],
+      ["land", "flat on its belly after the bump, face on the floor"],
+      ["recover", "sitting dazed, eyes as spirals, comb helmet slipped over one eye"],
+      ["hurt", "tumbling backward, belly up, little feet in the air"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["crawl1", "idle", "crawl2", "idle"], "fps": 6, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["bump", "land"], "fps": 5 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

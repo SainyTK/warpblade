@@ -1,22 +1,23 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { HIVE_LIGHT } from "../colors";
 
 export const combgrub = paintedFoe({
-  body: { half: 8, tall: 10 },
+  body: { half: 8, tall: 14 },
   role: "fighter",
-  light: hex("#ffc23d"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: HIVE_LIGHT,
+  gait: { style: "march", speed: 30, keep: 18 },
   attacks: [
     {
-      id: "strike",
+      id: "bump",
       color: "gold",
-      reach: [0, 38],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -10, 34, 0], hit: 14 }],
+      reach: [0, 34],
+      wind: 0.5,
+      lasts: 0.34,
+      rest: 0.7,
+      cool: [1.3, 2.2],
+      lean: -14,
+      pushes: [{ from: 0, to: 0.18, vx: 150 }],
+      strikes: [{ from: 0, to: 0.18, box: [-2, -13, 14, 0], hit: 8 }],
     },
   ],
 });

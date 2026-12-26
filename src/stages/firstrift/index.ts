@@ -1,6 +1,6 @@
 import type { StageDef } from "../../types/campaign";
-import { hex } from "../../utils/color";
 import { rung } from "../geometry";
+import { SHADE_LIGHT } from "./colors";
 import { firstriftDevice } from "./device";
 import { firstriftField } from "./layout";
 
@@ -24,11 +24,12 @@ export const firstrift: StageDef = {
     name: "Oathless Shade",
     epithet: "What the Rift Kept of Him",
     base: "oathlessshade",
-    light: hex("#9fd8ff"),
+    light: SHADE_LIGHT,
     power: 1,
+    hp: 0.85,
     adds: ["fallenknight", "swordwisp"],
   },
-  twist: { name: "No Quarter", text: "Faster foes, and no hearts.", foePace: 1.15, heartChance: 0 },
+  twist: { name: "No Quarter", text: "Faster foes, and no hearts.", foePace: 1.1, heartChance: 0 },
   areas: [firstriftField],
   hazard: firstriftDevice,
 };

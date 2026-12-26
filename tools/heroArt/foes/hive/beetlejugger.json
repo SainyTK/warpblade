@@ -1,0 +1,28 @@
+{
+  "look": "a gigantic rhinoceros beetle war beast, very wide and heavy, midnight blue domed shell with a violet sheen, a massive curved golden horn split in two at its tip, brass armour plates riveted along its shoulders, thick clawed legs, tiny furious red eyes.",
+  "height": 74,
+  "sheets": {
+    "main": [
+      ["idle", "standing on all legs, horn level, shell closed"],
+      ["walk1", "heavy walk, front left leg lifted"],
+      ["walk2", "heavy walk, front right leg lifted"],
+      ["scoop", "front lowered to the floor, golden horn pressed flat along the ground ahead, rear raised"],
+      ["toss", "front reared up, golden horn flung high to the sky, front legs off the floor"],
+      ["paw", "shell half open with small wings buzzing beneath, head down, one leg scraping the floor like a bull"],
+      ["charge", "running flat out, head down, horn straight ahead, all legs stretched"],
+      ["hurt", "tilted back on its rear legs, shell cracked, legs waving"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["scoop"] },
+    "strike": { "frames": ["toss"] },
+    "charge/wind": { "frames": ["paw"] },
+    "charge": { "frames": ["charge", "walk1"], "fps": 10, "loop": true },
+    "stomp/wind": { "frames": ["toss"] },
+    "stomp": { "frames": ["scoop"] },
+    "recover": { "frames": ["idle", "scoop"], "fps": 3, "loop": true },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

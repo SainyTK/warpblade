@@ -1,0 +1,25 @@
+{
+  "look": "a fat round drone bee with thick shaggy violet fur, brass flying goggles over big eyes, a worried little mouth, small pale wings far too short for it, hugging a big round glass jar of glowing orange honey with a lit fuse under its belly.",
+  "height": 50,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "hovering, wings up, hugging the honey jar with all its legs"],
+      ["fly2", "hovering, wings down, hugging the honey jar with all its legs"],
+      ["wind", "holding the jar out below itself with straight legs, fuse sparking, leaning over it to look down"],
+      ["drop", "legs wide open and empty, no jar, body bouncing upward, mouth open"],
+      ["empty1", "flying without the jar, wings up, legs dangling"],
+      ["empty2", "flying without the jar, wings down, legs dangling"],
+      ["recover", "sweating, wiping its goggles, no jar"],
+      ["hurt", "tumbling backward, juggling the honey jar in panic"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 14, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["drop", "empty1", "empty2"], "fps": 8 },
+    "recover": { "frames": ["empty1", "recover", "empty2", "recover"], "fps": 8, "loop": true },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "look": "a lean archer in a long burnt-orange hooded cloak with a grey bandaged face and one glowing violet eye, leather wraps, and a tall curved bow of white bone with violet crystal tips, arrows with glowing violet heads.",
+  "height": 76,
+  "sheets": {
+    "main": [
+      ["idle", "standing side on, bow held low, cloak hanging"],
+      ["walk1", "a quick low step, left leg forward, bow held low"],
+      ["walk2", "a quick low step, right leg forward, bow held low"],
+      ["draw", "bow raised level, arrow drawn fully back to the cheek, aiming straight ahead to the right"],
+      ["loose", "bow arm out straight, string just released, drawing hand flung back, no arrow"],
+      ["sky", "leaning back, bow aimed steeply up at the sky, arrow drawn fully back"],
+      ["warp", "crouched low wrapped in the cloak, edges of the cloak breaking into violet shards"],
+      ["hurt", "stumbling backward, hood thrown back, bow dropped to one side"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 8, "loop": true },
+    "wind": { "frames": ["draw"] },
+    "strike": { "frames": ["loose"] },
+    "rain/wind": { "frames": ["sky"] },
+    "rain": { "frames": ["loose"] },
+    "slip/wind": { "frames": ["warp"] },
+    "slip": { "frames": ["warp", "draw"], "fps": 5 },
+    "recover": { "frames": ["warp", "idle"], "fps": 4 },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

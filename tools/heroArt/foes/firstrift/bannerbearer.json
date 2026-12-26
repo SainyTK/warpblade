@@ -1,0 +1,26 @@
+{
+  "look": "a broad old knight in bright gold plate with a closed helmet and a long white beard falling out of it, a deep purple cape, carrying a tall iron pole with a huge torn deep purple banner that shows a gold sword.",
+  "height": 106,
+  "sheets": {
+    "main": [
+      ["idle", "standing proud, banner pole upright beside him, banner hanging"],
+      ["walk1", "marching, left leg forward, banner pole held upright"],
+      ["walk2", "marching, right leg forward, banner pole held upright"],
+      ["wind", "banner pole swung back behind his shoulder with both hands like an axe, banner trailing"],
+      ["sweep", "banner pole swept forward low in both hands, pole pointing ahead to the right, banner flying behind it"],
+      ["raise", "banner pole lifted off the floor high above his head in both hands, banner spread wide"],
+      ["plant", "banner pole driven into the floor in front, one knee down, banner blown wide open"],
+      ["hurt", "leaning back off balance, helmet turned aside, banner drooping"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sweep"] },
+    "rally/wind": { "frames": ["raise"] },
+    "rally": { "frames": ["plant"] },
+    "recover": { "frames": ["plant"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

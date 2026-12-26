@@ -1,0 +1,26 @@
+{
+  "look": "an orchid mantis duelist standing upright like a fencer, slender white and rose-pink body, legs and shoulders shaped like orchid petals, a cape of long pink petals, a small triangular head with big magenta eyes and thin antennae, and two long curved scythe arms with bright steel edges.",
+  "height": 82,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing very still and tall, both scythes folded in front of the chest as if in prayer"],
+      ["walk1", "a slow stalking step, left leg forward, scythes folded"],
+      ["walk2", "a slow stalking step, right leg forward, scythes folded"],
+      ["wind", "body coiled low, both scythes drawn far back behind it, cape lifting"],
+      ["cut", "a long low lunge, both scythes swept forward and crossed out in front at waist height"],
+      ["leap", "in the air, knees tucked, both scythes raised high overhead, cape spread"],
+      ["recover", "scythes stuck in the floor in front of it, bent over, head low"],
+      ["hurt", "knocked back, arms flung wide, petals scattering"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cut"] },
+    "pounce": { "frames": ["leap", "leap", "cut"], "fps": 5 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

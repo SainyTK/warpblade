@@ -1,8 +1,8 @@
 import { field, ledge } from "../geometry";
 
 export const hiveField = field(880, [
-  ledge(240, 300, 114),
-  ledge(330, 378, 96),
-  ledge(502, 550, 96),
-  ledge(580, 640, 114),
+  ledge(216, 280, 112),
+  ledge(324, 376, 90),
+  ledge(504, 556, 90),
+  ledge(600, 664, 112),
 ]);

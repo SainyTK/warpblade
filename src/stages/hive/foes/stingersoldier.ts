@@ -1,22 +1,22 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import type { FoeAttack } from "../../../types/foeMoves";
+import { STING_LIGHT } from "../colors";
+
+const stab = {
+  color: "gold",
+  lasts: 0.26,
+  pushes: [{ from: 0, to: 0.1, vx: 230 }],
+  strikes: [{ from: 0.01, to: 0.14, box: [4, -25, 37, -12], hit: 12 }],
+} satisfies Partial<FoeAttack>;
 
 export const stingersoldier = paintedFoe({
-  body: { half: 8, tall: 30 },
+  body: { half: 7, tall: 32 },
   role: "fighter",
-  light: hex("#ffc23d"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: STING_LIGHT,
+  gait: { style: "march", speed: 38, keep: 44, back: 26 },
   attacks: [
-    {
-      id: "strike",
-      color: "gold",
-      reach: [0, 38],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -30, 34, 0], hit: 14 }],
-    },
+    { ...stab, id: "first", reach: [12, 54], wind: 0.54, rest: 0.2, cool: [1.2, 2], lean: -16, then: "second" },
+    { ...stab, id: "second", reach: [0, 0], when: () => false, wind: 0.4, rest: 0.95, cool: [1.4, 2.2], lean: -10 },
   ],
+  more: { material: "armour" },
 });

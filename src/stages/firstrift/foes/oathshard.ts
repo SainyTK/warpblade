@@ -1,22 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { EMBER_LIGHT } from "../colors";
 
 export const oathshard = paintedFoe({
-  body: { half: 7, tall: 14 },
+  body: { half: 7, tall: 17 },
   role: "fighter",
-  light: hex("#9fd8ff"),
-  gait: { style: "march", speed: 30, keep: 26 },
+  light: EMBER_LIGHT,
+  gait: { style: "hop", speed: 74, rise: 128, every: 0.86, keep: 26 },
   attacks: [
     {
-      id: "strike",
+      id: "poke",
       color: "gold",
-      reach: [0, 37],
-      wind: 0.6,
-      lasts: 0.35,
-      rest: 0.6,
-      cool: [1.2, 2],
-      pushes: [{ from: 0, to: 0.12, vx: 90 }],
-      strikes: [{ from: 0.02, to: 0.16, box: [0, -14, 33, 0], hit: 14 }],
+      reach: [0, 44],
+      wind: 0.5,
+      lasts: 0.4,
+      rest: 0.7,
+      cool: [1.3, 2.2],
+      lean: -18,
+      pushes: [{ from: 0, to: 0.2, vx: 190 }],
+      strikes: [{ from: 0, to: 0.2, box: [-2, -14, 13, -1], hit: 7 }],
     },
   ],
+  more: { material: "armour" },
 });

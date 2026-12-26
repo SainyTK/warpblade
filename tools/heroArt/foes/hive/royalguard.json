@@ -1,0 +1,43 @@
+{
+  "look": "a towering hornet royal guard standing upright, broad shouldered, white lacquered plate armour trimmed in gold, a tall crested helmet shaped like a bee's face with three glowing red eyes, a long royal purple cape made of four folded insect wings, and a great halberd with a dark shaft and a huge six-sided blade of polished steel.",
+  "height": 128,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing at attention, halberd upright beside it, cape closed"],
+      ["walk", "a proud marching step, halberd over the shoulder"],
+      ["wind", "halberd drawn far back behind the body with both hands, waist twisted"],
+      ["sweep", "halberd swept wide and low in front, arms fully extended, cape flying out"],
+      ["salute", "halberd held straight up high in one hand, other fist on the chest, wings of the cape open"],
+      ["plant", "halberd shaft driven down into the floor with both hands, knees bent, head bowed"],
+      ["recover", "leaning on the halberd, breathing hard, cape hanging"],
+      ["hurt", "staggering backward, halberd slipping, one arm across the face"]
+    ],
+    "second": [
+      ["point", "standing side on, free arm pointing straight ahead as if giving an order, halberd held back"],
+      ["aim", "low stance, halberd levelled like a spear beside the hip, point forward, ready to thrust"],
+      ["lunge", "a huge lunge, halberd thrust straight out in front with both hands, back leg straight"],
+      ["leap", "in the air, four wings spread wide, halberd raised overhead"],
+      ["cleave", "landed, halberd chopped down into the floor in front, one knee down"],
+      ["block", "halberd held across the body as a bar, leaning into it"],
+      ["turn", "looking back over its shoulder, halberd pointing behind it to the left"],
+      ["kneel", "kneeling on one knee, halberd laid upright, head bowed"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk", "idle"], "fps": 3, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["sweep"] },
+    "lunge/wind": { "frames": ["aim"] },
+    "lunge": { "frames": ["lunge"] },
+    "drop/wind": { "frames": ["block"] },
+    "drop": { "frames": ["leap", "cleave"], "fps": 2 },
+    "summon": { "frames": ["salute"] },
+    "volley": { "frames": ["plant"] },
+    "charge": { "frames": ["point"] },
+    "shoot": { "frames": ["aim"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

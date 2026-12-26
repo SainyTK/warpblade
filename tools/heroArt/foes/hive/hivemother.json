@@ -1,0 +1,48 @@
+{
+  "look": "The Hive Mother, a colossal insect queen: the slender upper body of a regal queen in glossy black and ivory shell like an armoured gown, a long neck, a cold beautiful mask face with crimson many-sided eyes, a tall crown of dark gold hexagons, six thin clawed arms, two pairs of huge stained-glass wings in violet and rose, and behind her a gigantic heavy see-through amber abdomen with pale sleeping larvae curled inside it, ending in a long black stinger.",
+  "height": 176,
+  "air": ["leap"],
+  "sheets": {
+    "main": [
+      ["idle", "standing tall, upper body raised, hands folded, wings half folded, abdomen resting behind her"],
+      ["walk", "crawling forward, abdomen dragging behind, two arms reaching ahead"],
+      ["wind", "upper body reared back, all upper claws raised high behind her head, wings lifted"],
+      ["rake", "upper body thrown forward and down, claws raked across the floor in front of her"],
+      ["scream", "head thrown back, mouth open, all four wings spread to their full width, arms wide open"],
+      ["conduct", "one long arm raised high like a conductor, another pointing straight ahead, wings trembling"],
+      ["leap", "flying, wings spread wide, body curled, black stinger pointing down below her, feet off the floor"],
+      ["hurt", "reeling backward, crown tilting, arms across her face, wings crumpled"]
+    ],
+    "second": [
+      ["stingwind", "body raised, abdomen curled forward underneath her, stinger drawn back"],
+      ["sting", "abdomen curled fully under her, the long black stinger stabbed straight ahead along the floor to the right"],
+      ["lay", "sitting back heavily on her abdomen, hands on it tenderly, amber glowing bright from inside"],
+      ["spit", "neck stretched forward, mouth wide open, upper arms swept back"],
+      ["gust", "leaning forward, all four wings beaten hard forward in front of her"],
+      ["crash", "fallen belly first on the floor, wings flat, arms spread on the ground"],
+      ["rage", "standing tall, crown and eyes blazing crimson, claws open at her sides, wings raised like flames"],
+      ["weary", "bent over, two hands on the floor, wings hanging, head low"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "idle@2": { "frames": ["rage"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk", "idle"], "fps": 2, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["rake"] },
+    "sting/wind": { "frames": ["stingwind"] },
+    "sting": { "frames": ["sting"] },
+    "honey/wind": { "frames": ["wind"] },
+    "honey": { "frames": ["spit"] },
+    "lay/wind": { "frames": ["lay"] },
+    "lay": { "frames": ["lay"] },
+    "drop/wind": { "frames": ["scream"] },
+    "drop": { "frames": ["leap", "leap", "leap", "crash"], "fps": 5 },
+    "drop/recover": { "frames": ["crash"] },
+    "summon": { "frames": ["conduct"] },
+    "volley": { "frames": ["gust"] },
+    "charge": { "frames": ["scream"] },
+    "recover": { "frames": ["weary"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

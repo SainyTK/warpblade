@@ -1,0 +1,15 @@
+{
+  "look": "an endless pale field at the end of the world under one enormous rift in the night sky, thousands of old swords planted upright in white grass and ash like gravestones of forgotten knights, solemn, quiet and beautiful, only white, silver and deep blue.",
+  "layers": {
+    "sky": "a deep night blue sky with faint stars, and in the middle one enormous jagged vertical rift like a tear in the world, blazing white and pale blue in its upper half, thinning to a hair line as it nears the horizon, thin clouds drawn slowly round it in a wide ring, floating pieces of broken stone near its edges. The outer sides and the whole lower third are calm, dark slate blue mist.",
+    "far": "distant low hills bristling with countless tiny planted swords, ruined white arches, two colossal broken swords as tall as towers leaning against the sky, a far row of kneeling stone knights, all in hazy slate blue with thin pale rims of light, tall in places and low in others, reaching at most two thirds of the strip.",
+    "mid": "in the left quarter a great stone statue of a kneeling knight in a torn cloak resting both hands on his sword; in the right quarter a dead white tree hung with torn blue banners and one giant weathered greatsword planted at an angle; the whole middle half between them is low and open: only cracked white tomb slabs, small planted swords, a fallen pillar and white grass, at most a quarter of the strip high. Nothing is taller than two thirds of the strip, nothing is cut off at the top. All in deep slate blue shade.",
+    "near": "separate clumps with wide gaps between them: three old swords planted together with torn cloth tied to them, a fallen knight's helmet in tall pale grass, a cracked round shield leaning on a stone, a broken lance, all low, at most a third of the strip, very dark blue. Nothing touches the left or right edge."
+  },
+  "tones": {
+    "sky": 0.98,
+    "far": 0.72,
+    "mid": 0.5,
+    "near": 0.3
+  }
+}

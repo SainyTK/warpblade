@@ -1,24 +1,24 @@
 import { paintedFoe } from "../../../game/enemies/moveset";
-import { hex } from "../../../utils/color";
+import { OATH_LIGHT } from "../colors";
 
 export const swordwisp = paintedFoe({
-  body: { half: 7, tall: 18 },
+  body: { half: 7, tall: 17 },
   role: "flyer",
-  light: hex("#9fd8ff"),
-  gait: { style: "float", speed: 60, height: 22, orbit: 44, bob: 6 },
+  light: OATH_LIGHT,
+  gait: { style: "float", speed: 72, height: 16, orbit: 50, bob: 7 },
   attacks: [
     {
-      id: "strike",
+      id: "cut",
       color: "gold",
-      reach: [0, 70],
-      wind: 0.5,
-      lasts: 0.4,
-      rest: 0.6,
-      cool: [1.4, 2.2],
-      lift: 90,
-      lean: -20,
-      pushes: [{ from: 0, to: 0.34, home: 210 }],
-      strikes: [{ from: 0, to: 0.34, box: [-7, -9, 7, 9], hit: 11 }],
+      reach: [0, 74],
+      lift: 84,
+      wind: 0.54,
+      lasts: 0.42,
+      rest: 0.75,
+      cool: [1.7, 2.8],
+      lean: -26,
+      pushes: [{ from: 0, to: 0.32, home: 205 }],
+      strikes: [{ from: 0, to: 0.32, box: [-5, -8, 22, 9], hit: 7 }],
     },
   ],
 });

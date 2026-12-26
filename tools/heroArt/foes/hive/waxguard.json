@@ -1,0 +1,26 @@
+{
+  "look": "a stout knight made of melting ivory white candle wax, thick wax drips running off the shoulders and arms, a bucket-shaped helmet with two small bright blue flames for eyes and a candle wick burning with a blue flame on top, a tall six-sided tower shield of dark plum glass framed in white wax, and a short heavy bronze mace shaped like a candle snuffer bell.",
+  "height": 80,
+  "sheets": {
+    "main": [
+      ["idle", "standing guard, tall shield planted in front, mace low"],
+      ["walk1", "marching, left leg forward, shield held in front"],
+      ["walk2", "marching, right leg forward, shield held in front"],
+      ["wind", "shield lowered to the side, bronze mace raised high behind the head, leaning back"],
+      ["strike", "mace smashed down on the floor in front, body bent forward, shield behind"],
+      ["pour", "both hands tipping the shield forward like a tray, melted wax spilling off its front edge onto the floor, blue flame on its head flaring tall"],
+      ["recover", "sagging and half melted, shield hanging low, blue flame small"],
+      ["hurt", "knocked back, shield flung aside, blobs of wax flying off"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["idle"], "fps": 4, "loop": true },
+    "walk": { "frames": ["walk1", "idle", "walk2", "idle"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["strike"] },
+    "pour/wind": { "frames": ["wind", "pour"], "fps": 2 },
+    "pour": { "frames": ["pour"] },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}

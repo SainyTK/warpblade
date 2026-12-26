@@ -1,0 +1,25 @@
+{
+  "look": "a small ghost flame of deep crimson with a stern little white mask for a face, two thin smoky arms, clutching an old bronze sword that is twice its own size.",
+  "height": 46,
+  "floats": true,
+  "sheets": {
+    "main": [
+      ["fly1", "floating, sword resting on its shoulder, flame tail curling left"],
+      ["fly2", "floating, sword resting on its shoulder, flame tail curling right"],
+      ["wind", "sword raised behind its head with both arms, flame stretched thin, mask glaring"],
+      ["cut", "sword swung down in front, whole flame body pulled along behind the blade"],
+      ["through", "stretched out flat behind the sword, which points straight ahead to the right"],
+      ["recover", "small and dim, sword point hanging down heavily"],
+      ["hurt", "blown backward, mask cracked, sword slipping away"],
+      ["look", "floating, mask tilted, holding the sword upright before it"]
+    ]
+  },
+  "clips": {
+    "idle": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "drift": { "frames": ["fly1", "fly2"], "fps": 5, "loop": true },
+    "wind": { "frames": ["wind"] },
+    "strike": { "frames": ["cut", "through"], "fps": 8 },
+    "recover": { "frames": ["recover"] },
+    "hurt": { "frames": ["hurt"] }
+  }
+}
