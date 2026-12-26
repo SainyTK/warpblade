@@ -3,8 +3,6 @@ import type { Enemy } from "../../../types/enemy";
 import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { WATER } from "../colors";
-import { lastWave } from "./effects/lastWave";
-import { whenFallen } from "./effects/whenFallen";
 
 const SURGE: FloorWave = { speed: 150, reach: 140, tall: 13, half: 8, hit: 13, ramp: WATER };
 
@@ -43,5 +41,4 @@ export const lakegiant = paintedFoe({
       cues: [{ at: 0.02, play: surge }],
     },
   ],
-  always: (e) => whenFallen(e, lastWave),
 });

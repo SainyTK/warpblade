@@ -25,7 +25,7 @@ export const stareater = paintedFoe({
   body: { half: 26, tall: 66 },
   role: "brute",
   light: hex("#ffc860"),
-  gait: { style: "march", speed: 30, keep: 44 },
+  gait: { style: "march", speed: 34, keep: 44, back: 26 },
   attacks: [
     {
       id: "strike",

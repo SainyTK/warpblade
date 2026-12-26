@@ -2,7 +2,6 @@ import { GROUND } from "../../../../constants/stage";
 import { disc, glow, place } from "../../../../engine/frame";
 import { stageStrike } from "../../../../game/devices";
 import { floorBlast } from "../../../../game/enemies/moveset";
-import { asFoe } from "../../../../game/foeFx";
 import { game, lights } from "../../../../game/state";
 import { shake } from "../../../../game/world";
 import type { Enemy } from "../../../../types/enemy";
@@ -27,24 +26,18 @@ function drawCore(x: number, k: number, t: number): void {
 export function coreBlast(e: Enemy): void {
   const { x } = e;
   let t = 0;
-  asFoe(
-    () => {
-      floorBlast(e, x, BLAST);
-      game.fx.push({
-        update(dt) {
-          t += dt;
-          if (t < BLAST.warn) {
-            return true;
-          }
-          stageStrike([x - BLAST.half, GROUND - BLAST.tall, x + BLAST.half, GROUND], FOES, x);
-          lights.add(x, GROUND - 16, 100, MOLTEN[3], 1, 0.4);
-          shake(0.3, 4);
-          return false;
-        },
-        draw: () => drawCore(x, t / BLAST.warn, t),
-      });
+  floorBlast(e, x, BLAST);
+  game.fx.push({
+    update(dt) {
+      t += dt;
+      if (t < BLAST.warn) {
+        return true;
+      }
+      stageStrike([x - BLAST.half, GROUND - BLAST.tall, x + BLAST.half, GROUND], FOES, x);
+      lights.add(x, GROUND - 16, 100, MOLTEN[3], 1, 0.4);
+      shake(0.3, 4);
+      return false;
     },
-    e,
-    "red",
-  );
+    draw: () => drawCore(x, t / BLAST.warn, t),
+  });
 }

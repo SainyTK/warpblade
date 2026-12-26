@@ -41,7 +41,7 @@ export const moonhopper = paintedFoe({
       lasts: 0.9,
       rest: 1.1,
       cool: [2.4, 3.6],
-      leap: { height: 118, until: AIRTIME },
+      leap: { height: 118, until: AIRTIME, ahead: -10 },
       cues: [
         { at: 0, play: (e) => floorBlast(e, hero.x, SLAM) },
         { at: AIRTIME, play: quake },
