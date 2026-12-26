@@ -1,8 +1,7 @@
-import { floorBlast, paintedFoe } from "../../../game/enemies/moveset";
+import { floorBlast, onFall, paintedFoe } from "../../../game/enemies/moveset";
 import type { Enemy } from "../../../types/enemy";
 import type { FloorBlast } from "../../../types/foeMoves";
 import { FURNACE, LIGHTS } from "../inks";
-import { onFall } from "./onFall";
 import { steamCloud } from "./steam";
 
 const VENT_REACH = 34;

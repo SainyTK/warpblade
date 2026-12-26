@@ -2,7 +2,7 @@ import { clearPresses, releaseAll } from "../../game/input";
 import { setJourney } from "../../game/journey/state";
 import { restoreHeroChoice, startPractice } from "../../game/practice";
 import { resetRun } from "../../game/run";
-import { startRun } from "../../game/startRun";
+import { openingStage, startRun } from "../../game/startRun";
 import { game, hero } from "../../game/state";
 import { prepareStage } from "../../scene/prepareStage";
 import { forgetJourney } from "../../services/journeyStorage";
@@ -34,7 +34,7 @@ export async function startStage(choice: StageChoice): Promise<void> {
   entering = true;
   document.body.dataset.entering = "";
   try {
-    await prepareStage(choice.stage);
+    await prepareStage(openingStage(choice));
     startRun("", choice);
     leaveMenu();
   } finally {

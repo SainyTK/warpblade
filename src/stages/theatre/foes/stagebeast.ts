@@ -1,12 +1,11 @@
 import { GROUND } from "../../../constants/stage";
 import { clampStageX, summonFoe } from "../../../game/adventure";
-import { paintedFoe } from "../../../game/enemies/moveset";
+import { onFall, paintedFoe } from "../../../game/enemies/moveset";
 import { fxRng, game, particles } from "../../../game/state";
 import { sfx } from "../../../services/audio";
 import type { Enemy } from "../../../types/enemy";
 import { PK } from "../../../types/particle";
 import { LIGHTS, POWDER } from "../inks";
-import { onFall } from "./onFall";
 
 const CREW = { away: [-16, 16], xpShare: 0.2, scraps: 22 } as const;
 const GALLOP = { seconds: 0.68, speed: 244 } as const;

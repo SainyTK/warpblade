@@ -35,6 +35,9 @@ function runForm(): FormId {
 const playtestStage = (asked: string | null, fallback: StageId): StageId =>
   asked && asked in STAGES ? (asked as StageId) : fallback;
 
+export const openingStage = (next: StageChoice): StageId =>
+  playtestStage(readPlaytestStart()?.stage ?? null, next.stage);
+
 function seedDaily(key: string): void {
   const seed = dailySeed(key);
   fixStageSeed(seed);
@@ -58,7 +61,7 @@ export function startRun(banner: string, next: StageChoice = choice): void {
   startRunUnlocks();
   track("run_start", { hero: character.id, coop: false, stage: next.stage, hyper: next.hyper ? 1 : 0 });
   const playtest = readPlaytestStart();
-  beginAdventure(playtestStage(playtest?.stage ?? null, next.stage), next.hyper);
+  beginAdventure(openingStage(next), next.hyper);
   grantTools(foundTools());
   grantTools({ rerolls: masteryRerolls(character.id, runForm()) });
   startAdventureAt(playtest?.section ?? 1);

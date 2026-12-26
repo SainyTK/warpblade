@@ -1,8 +1,9 @@
-import { floorWave, paintedFoe } from "../../../game/enemies/moveset";
+import { floorWave, onFall, paintedFoe } from "../../../game/enemies/moveset";
 import type { Enemy } from "../../../types/enemy";
 import type { FloorWave } from "../../../types/foeMoves";
 import { hex } from "../../../utils/color";
 import { MOLTEN } from "../colors";
+import { coreBlast } from "./effects/coreBlast";
 
 const QUAKE: FloorWave = { speed: 165, reach: 92, tall: 12, half: 7, hit: 8, ramp: MOLTEN };
 
@@ -42,5 +43,6 @@ export const meteorgolem = paintedFoe({
       cues: [{ at: 0.02, play: quake }],
     },
   ],
+  always: (e) => onFall(e, coreBlast),
   more: { material: "armour" },
 });
