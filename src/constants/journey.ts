@@ -18,12 +18,13 @@ export const EXPEDITION = {
 } as const;
 
 export const LORDS = {
-  clock: 288,
+  clock: 228,
   least: 3,
-  fallCost: 1 / 3,
-  mend: 0.25,
+  fallCost: 1 / 4,
+  mend: 0.5,
   draft: ["class", "technique", "technique", "technique", "ascension", "technique", "technique", "technique"],
-  perLord: 0.05,
+  foeHp: { first: 0.65, more: 0.03 },
+  foeDamage: { first: 0.3, more: 0.035 },
 } as const;
 
 export const SECRET_LORD: EnemyType = "unblinking";

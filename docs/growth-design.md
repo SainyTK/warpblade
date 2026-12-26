@@ -569,7 +569,10 @@ A leg is a stretch of the stage clock played on any open stage (`LegPlan`): it s
   After the sixth leg every further one plays the end of the clock with foes at x1.28 HP and x1.12 damage a leg.
   A journey is saved between legs and can be picked up again.
 - **Hall of Lords**: every boss the player has slain, in a random order, at level 30 with eight picks before the first door and one after each lord.
-  No other foes come. A lord heals the hero 25%, and each fall costs a third of the crystal.
+  No other foes come. A felled lord heals the hero 50%, and each fall costs a quarter of the crystal.
+  Lords come at the strength they have in their own stage (`LORDS.clock`), and the doors climb from there: the first has x0.65 HP and x0.3 damage, and each door after it adds 0.03 and 0.035.
+  A blow never takes more than 30% of the hero's HP, so the climb is felt until about the tenth door.
+  In simulation good players fell 4 to 8 lords, and about a third still stood after eight.
 - **Daily Rift**: hero, stage and two Vows drawn from the date (`src/utils/daily.ts`), the same for everyone.
   The first clear of the day pays 120 gold and 30 more for each day in a row, up to a week.
 

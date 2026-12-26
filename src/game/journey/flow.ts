@@ -82,7 +82,9 @@ const stageOfLord = (boss: EnemyType) => STAGE_ORDER.find((stage) => STAGES[stag
 
 function enterLord(journey: Journey): void {
   const boss = journey.lords[journey.leg - 1];
-  setDepthRates({ foeHp: 1 + LORDS.perLord * (journey.leg - 1) });
+  const doors = journey.leg - 1;
+  const { foeHp, foeDamage } = LORDS;
+  setDepthRates({ foeHp: foeHp.first + foeHp.more * doors, foeDamage: foeDamage.first + foeDamage.more * doors });
   updateJourney({ phase: "fight" });
   enterLeg(stageOfLord(boss), lordLeg(boss, journey.crystal), `Door ${journey.leg}`);
 }
