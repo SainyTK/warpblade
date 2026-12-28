@@ -7,7 +7,7 @@ const STEPS_PER_PICTURE = 2;
 const LEAST_PICTURES = 2;
 const SECONDS = 40;
 const RUN_FRAMES = 12;
-const INTERRUPTS: ReadonlySet<string> = new Set(["hurt", "down", "turn", "launch"]);
+const INTERRUPTS: ReadonlySet<string> = new Set(["hurt", "down", "turn", "leap1"]);
 
 interface Shown {
   frame: string;

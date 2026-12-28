@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 
 from constants import COLS, OPAQUE
-from gait import Planted, place, plant
+from gait import Planted, figure_ratio, place, plant
 from image.cut import cut_cells
 from image.key import chroma_key
 from image.measure import Body, measure_body
@@ -35,6 +35,14 @@ class CutSheet:
         names = self.sheet.frames
         heights = [self.bodies[names.index(n)].height for n in self.sheet.measure.frames]
         return stand_height * self.sheet.measure.ratio / float(np.mean(heights))
+
+    def solid(self) -> list[np.ndarray]:
+        return [m & (self.rgba[..., 3] >= OPAQUE) for m in self.masks]
+
+    def size_beside(self, run: "CutSheet") -> float:
+        if run.planted is None:
+            raise ValueError(f"{run.sheet.name} is not a run")
+        return figure_ratio(run.planted.face, self.rgba, self.solid())
 
     def area(self) -> float:
         solid = self.rgba[..., 3] >= OPAQUE
@@ -79,7 +87,11 @@ class CutSheet:
 def planted_of(sheet: Sheet, rgba: np.ndarray, masks: list[np.ndarray]) -> Planted | None:
     if sheet.gait is None:
         return None
-    return plant(sheet.gait, sheet.board(), rgba, masks) if sheet.cycle else place(sheet.board(), rgba, masks)
+    return (
+        plant(sheet.gait, sheet.board(), rgba, masks)
+        if sheet.cycle
+        else place(sheet.moments, sheet.board(), rgba, masks)
+    )
 
 
 def cut_sheet(path: Path, sheet: Sheet) -> CutSheet:

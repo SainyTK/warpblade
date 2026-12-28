@@ -1,0 +1,147 @@
+{
+  "version": "3.1.0",
+  "kind": "big",
+  "date": "2026-12-28",
+  "title": "Sure Feet",
+  "tagline": "Every hero runs, stops, turns and jumps in new drawings, with feet that stay where they land. The fight itself is the same.",
+  "intro": "Heroes used to skate. Their feet slid under them, their shoulders never moved, and a stop or a turn flickered through pictures you could barely see. So we read how people really run, built a skeleton that moves that way for each hero, and drew every step again on top of it. Damage, speed, timing and controls are exactly as they were in 3.0.0.",
+  "highlights": [
+    {
+      "title": "Feet that stay put",
+      "text": "All 27 classes have a new run of twelve drawings. A foot lands, holds its spot while the hero passes over it, and pushes off. The shoulders turn against the hips, the head stays level, and the weapon swings a little later than the arm that carries it.",
+      "media": {
+        "kind": "video",
+        "file": "run.mp4",
+        "poster": "run.png",
+        "alt": "Kael running, stopping and turning, twice: the 3.0.0 version above with sliding feet, the new version below with planted feet and a trailing sword.",
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "title": "A jump from start to finish",
+      "text": "A jump was two drawings. It is now eight, from the last toe on the floor to legs reaching for the ground, and then three more to land. Capes and hair press down on the way up and lift on the way down.",
+      "media": {
+        "kind": "video",
+        "file": "cast.mp4",
+        "poster": "cast.png",
+        "alt": "All nine heroes running, turning, jumping and landing side by side.",
+        "width": 640,
+        "height": 360
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroes",
+      "entries": [
+        {
+          "name": "Running",
+          "tag": "rework",
+          "summary": "Your hero's feet no longer slide.",
+          "context": "The old run played at one fixed pace, so a planted foot slipped almost as far as the hero moved.",
+          "changes": [
+            {
+              "kind": "stat",
+              "label": "Drawings in a run",
+              "before": "8",
+              "after": "12"
+            },
+            {
+              "kind": "stat",
+              "label": "Slide of a planted foot, per drawing",
+              "before": "about 10 pixels",
+              "after": "under 1 pixel for most classes"
+            },
+            {
+              "kind": "note",
+              "text": "Steps follow the ground you cover, so a slowed or hurried hero still walks true."
+            },
+            {
+              "kind": "note",
+              "text": "A faster hero takes longer strides and stays in the air longer, and the legs no longer blur."
+            }
+          ]
+        },
+        {
+          "name": "Starting, stopping and turning",
+          "tag": "rework",
+          "summary": "Each one now has its own poses, and none of them flicker.",
+          "context": "A stop flashed a stray running picture, and a turn went through five pictures in a tenth of a second.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A run starts with a push from the back foot."
+            },
+            {
+              "kind": "note",
+              "text": "A stop skids, settles, then stands."
+            },
+            {
+              "kind": "note",
+              "text": "A turn plants a foot and pushes off low the other way."
+            },
+            {
+              "kind": "note",
+              "text": "Your hero still answers every key at once. Only the drawings changed."
+            }
+          ]
+        },
+        {
+          "name": "After a blow",
+          "tag": "adjusted",
+          "summary": "Heroes bring the weapon back before they stand still.",
+          "context": "Every blow used to jump straight from full stretch to the standing pose.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "When a string ends, the hero recovers for a moment. You can move, evade or strike through it as before."
+            }
+          ]
+        },
+        {
+          "name": "Standing",
+          "tag": "adjusted",
+          "summary": "Heroes breathe.",
+          "context": "The standing pose swapped between two pictures.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The chest sinks and rises, and the head follows a moment later."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugfixes",
+      "entries": [
+        {
+          "name": "Kael: Thousand Blades",
+          "tag": "fix",
+          "summary": "Kael no longer stands idle in the middle of his own Burst.",
+          "context": "The Burst asked for a drawing that did not exist.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "He now holds a surge of power while the cuts land, as Warp Knight and as Rift Dancer."
+            }
+          ]
+        },
+        {
+          "name": "Zafir: Fling",
+          "tag": "fix",
+          "summary": "The Mirage Dancer finishes the throw.",
+          "context": "The last part of the Fling showed the standing pose.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "The Fling now ends in a recovery."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feedback": []
+}

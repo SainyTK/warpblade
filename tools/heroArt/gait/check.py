@@ -97,13 +97,14 @@ def item_faults(poses: list[Pose], floor: float = 3.0) -> list[str]:
 
 
 def check_moments(gait: Gait) -> list[str]:
-    poses = [moment_pose(gait, m) for m in MOMENTS]
+    every = [m for moments in MOMENTS.values() for m in moments]
+    poses = [moment_pose(gait, m) for m in every]
     faults = [
         f"{m.name}: {f}"
-        for m, p in zip(MOMENTS, poses, strict=True)
+        for m, p in zip(every, poses, strict=True)
         for f in [*limit_faults([p]), *item_faults([p], 0.5)]
     ]
-    for moment, pose in zip(MOMENTS, poses, strict=True):
+    for moment, pose in zip(every, poses, strict=True):
         low = min(p[1] for leg in (pose.near_leg, pose.far_leg) for p in (leg.heel, leg.ball, leg.toe))
         if low < -0.8:
             faults.append(f"{moment.name}: a foot sinks {-low:.1f} below the floor")

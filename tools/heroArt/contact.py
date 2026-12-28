@@ -10,7 +10,11 @@ from image import Frame
 
 MARGIN = 12
 LABEL = 18
-STRIPS = {"run": [f"run{i}" for i in range(1, 9)], "idle": ["idle1", "idle2"]}
+STRIPS = {
+    "run": [f"run{i}" for i in range(1, 13)],
+    "leap": [f"leap{i}" for i in range(1, 9)],
+    "idle": ["idle1", "idle2"],
+}
 
 
 def zoomed(frame: Frame) -> Image.Image:

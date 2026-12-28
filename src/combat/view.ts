@@ -1,4 +1,4 @@
-import { BREATH } from "../constants/walk";
+import { BREATH, LEAP } from "../constants/walk";
 import { stageWon } from "../game/adventure";
 import { character, game, hero } from "../game/state";
 import type { Step } from "../types/hero";
@@ -59,8 +59,6 @@ const STEP_FRAMES: Partial<Record<Step, string>> = {
   turn: "turn",
   skid: "skid",
   land: "land",
-  rise: "rise",
-  fall: "fall",
 };
 
 const sinkAt = (seconds: number): number =>
@@ -70,7 +68,17 @@ function idleBody(): Body {
   return standing("idle1", { breath: { chest: sinkAt(game.t), head: sinkAt(game.t - BREATH.headLag) } });
 }
 
+function leapFrame(): number {
+  if (hero.vy < LEAP.until[0]) {
+    return hero.st < LEAP.launch ? 1 : 2;
+  }
+  return 2 + LEAP.until.filter((vy) => hero.vy >= vy).length;
+}
+
 function steppingBody(step: Step): Body {
+  if (step === "leap") {
+    return standing(`leap${leapFrame()}`);
+  }
   if (step === "run") {
     return standing(`run${1 + Math.floor(hero.stride * RUN_FRAMES)}`);
   }

@@ -5,6 +5,7 @@ from constants import (
     CYCLE_MOTION,
     KEY_LINE,
     KEY_SHEET,
+    MOMENT_INTROS,
     PORTRAIT_KEY_LINE,
     PORTRAIT_STYLE,
     POSE_GUIDE,
@@ -64,9 +65,8 @@ def moments_prompt(design: Design, sheet: Sheet) -> str:
     return "\n".join(
         [
             ASK,
-            "Prompt: A 2D fighting-game sprite sheet of ONE character: 8 in-between moments of starting, stopping, "
-            "jumping, landing and turning, seen from the side, facing RIGHT, on a perfectly flat pure green background "
-            "(#00FF00), landscape 3:2.",
+            f"Prompt: A 2D fighting-game sprite sheet of ONE character: {MOMENT_INTROS[sheet.intro]}, seen from the "
+            "side, facing RIGHT, on a perfectly flat pure green background (#00FF00), landscape 3:2.",
             f"{KEY_LINE} {identity(design)}",
             POSE_GUIDE.format(count=len(sheet.poses), rows=2),
             f"How the hands carry things, as in the run: {sheet.carry}",

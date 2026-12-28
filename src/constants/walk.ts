@@ -29,7 +29,6 @@ export const STEP_SECONDS = {
   settle: 0.1,
   turn: 0.055,
   pivot: 0.05,
-  launch: 0.055,
   touch: 0.04,
   land: 0.08,
   rebound: 0.09,
@@ -37,9 +36,11 @@ export const STEP_SECONDS = {
   recoverHigh: 0.11,
 } as const;
 
-export const STEP_SPEEDS = { moving: 15, turning: 40, sliding: 60, apex: 90, drop: 230 } as const;
+export const STEP_SPEEDS = { moving: 15, turning: 40, sliding: 60 } as const;
 
 export const STRIDE_FROM = { push: 0.25, contact: 0 } as const;
+
+export const LEAP = { launch: 0.055, until: [-190, -130, -20, 60, 150, 270] } as const;
 
 export const FLIGHT = { from: 1 / 3, share: 1 / 3, growth: 0.75 } as const;
 

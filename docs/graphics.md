@@ -67,7 +67,8 @@ Anything that does not move belongs in a layer, where it costs nothing more per 
 
 Every hero class is one sheet of drawings, `src/heroes/<hero>/art/<class>.webp`, with the place and the anchor of each frame in the `.json` beside it.
 `tools/heroArt` draws, cuts, scales and packs them.
-Which frame shows is decided in `src/combat/view.ts` from the move under way, and `src/view/sprites` draws it.
+Which frame shows is decided in `src/combat/view.ts` from the move under way, or from the step a free hero is in (`src/combat/footwork.ts`), and `src/view/sprites` draws it.
+A hero standing still breathes in the sprite shader: the rows above the waist sink by a pixel or two, and the head follows a moment later.
 A class at Mastery 5 wears its master colours: `src/utils/dyePixels.ts` turns the sheet's colours once, when it loads, by the dye in `src/constants/masterDyes.ts`, and leaves skin alone.
 The foes of the first ten stages are built from parts each time they are drawn, on a `detailCanvas` at image pixel detail (`src/engine/sprite.ts`), and some of them, with every foe of the far side, are painted sheets in `src/foeArt/assets/<foe>/`.
 A painted foe is described in `tools/heroArt/foes/<stage>/<foe>.json`, drawn, cut and packed by `uv run cli.py foe`, and loaded when a run needs it (`loadFoeArt`, `src/scene/prepareStage.ts`).

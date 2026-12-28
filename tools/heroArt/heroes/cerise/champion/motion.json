@@ -44,5 +44,9 @@
     "evade",
     "hurt",
     "down"
+  ],
+  "unused": [
+    "rise",
+    "fall"
   ]
 }

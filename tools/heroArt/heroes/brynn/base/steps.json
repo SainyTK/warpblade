@@ -1,3 +1,4 @@
 {
-  "moments": "run"
+  "moments": "steps",
+  "run": "run"
 }

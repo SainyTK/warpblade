@@ -45,5 +45,9 @@
     "bareHurt",
     "bareSkid",
     "bareTurn"
+  ],
+  "unused": [
+    "bareRise",
+    "bareFall"
   ]
 }

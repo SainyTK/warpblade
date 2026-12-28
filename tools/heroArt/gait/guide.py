@@ -16,7 +16,7 @@ from constants import (
 )
 from gait.body import HEAD, Leg, Point, Pose
 from gait.build import Gait
-from gait.moments import MOMENTS, moment_pose
+from gait.moments import Moment, moment_pose
 from gait.solve import Runner
 
 SMOOTH = 3
@@ -142,8 +142,8 @@ def cycle_board(gait: Gait) -> Board:
     return Board([runner.pose(i / CYCLE_FRAMES) for i in range(CYCLE_FRAMES)], CYCLE_GRID, CYCLE_FLOOR)
 
 
-def moment_board(gait: Gait) -> Board:
-    return Board([moment_pose(gait, m) for m in MOMENTS], (COLS, ROWS), MOMENT_FLOOR)
+def moment_board(gait: Gait, moments: list[Moment]) -> Board:
+    return Board([moment_pose(gait, m) for m in moments], (COLS, ROWS), MOMENT_FLOOR)
 
 
 def guide(board: Board) -> Image.Image:

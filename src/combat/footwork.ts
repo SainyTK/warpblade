@@ -9,9 +9,6 @@ import { kit } from "./form";
 import { heldDirection } from "./presses";
 
 const DEFAULT_STRIDE = 150;
-const LEAST_SECONDS = 0.034;
-const RISING: ReadonlySet<Step> = new Set(["launch", "rise", "apex"]);
-const AIRBORNE: ReadonlySet<Step> = new Set(["launch", "rise", "apex", "drop", "fall"]);
 const NEXT: Partial<Record<Step, Step>> = {
   start: "run",
   skid: "settle",
@@ -45,22 +42,12 @@ const strideShare = (travelled: number): number => {
 
 const lasts = (step: Step): number => (STEP_SECONDS as Partial<Record<Step, number>>)[step] ?? 0;
 
-function airStep(): Step {
-  if (hero.vy < -STEP_SPEEDS.apex) {
-    return hero.st < STEP_SECONDS.launch ? "launch" : "rise";
-  }
-  if (hero.vy <= STEP_SPEEDS.apex && RISING.has(hero.step)) {
-    return "apex";
-  }
-  return hero.vy < STEP_SPEEDS.drop ? "drop" : "fall";
-}
-
 function movingStep(dir: number): Step {
   const { step } = hero;
   if (step !== "pivot" && Math.sign(hero.vx) === -dir && Math.abs(hero.vx) > STEP_SPEEDS.turning) {
     return "turn";
   }
-  if (step === "run" || AIRBORNE.has(step)) {
+  if (step === "run" || step === "leap") {
     return "run";
   }
   return COMMITTED.has(step) ? step : "start";
@@ -68,7 +55,7 @@ function movingStep(dir: number): Step {
 
 function restingStep(): Step {
   const { step } = hero;
-  if (AIRBORNE.has(step)) {
+  if (step === "leap") {
     return hero.state === "land" ? "touch" : "rebound";
   }
   if (step === "run") {
@@ -88,7 +75,7 @@ function wantedStep(): Step {
     return "free";
   }
   if (!hero.ground) {
-    return airStep();
+    return "leap";
   }
   const dir = heldDirection();
   const going = Math.abs(hero.vx) > STEP_SPEEDS.moving || COMMITTED.has(hero.step);
@@ -97,7 +84,7 @@ function wantedStep(): Step {
 
 function take(step: Step): void {
   if (step === "run" && hero.step !== "run") {
-    hero.stride = AIRBORNE.has(hero.step) ? STRIDE_FROM.contact : STRIDE_FROM.push;
+    hero.stride = hero.step === "leap" ? STRIDE_FROM.contact : STRIDE_FROM.push;
   }
   hero.step = step;
   hero.stepFor = 0;
@@ -113,10 +100,9 @@ export function followThrough(def: MoveDef): void {
 export function stepFeet(dt: number, travelled: number): void {
   hero.stepFor += dt;
   const wanted = wantedStep();
-  const tooSoon = AIRBORNE.has(wanted) && AIRBORNE.has(hero.step) && hero.stepFor < LEAST_SECONDS;
-  if (wanted !== hero.step && !tooSoon) {
+  if (wanted !== hero.step) {
     take(wanted);
-  } else if (wanted === hero.step && NEXT[wanted] && hero.stepFor >= lasts(wanted)) {
+  } else if (NEXT[wanted] && hero.stepFor >= lasts(wanted)) {
     take(NEXT[wanted] as Step);
   }
   if (hero.step === "run") {

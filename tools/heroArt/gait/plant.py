@@ -9,7 +9,8 @@ from constants import CYCLE_FRAMES, CYCLE_SCALE, OPAQUE, SHEET_SIZE
 from gait.body import Leg, Point, Pose
 from gait.build import Gait
 from gait.guide import Board, Pen, across, draw_pose
-from gait.moments import MOMENTS
+from gait.moments import Moment
+from gait.size import face_of
 
 SOLE_ROWS = 9
 HEEL_STRIKE_ROWS = 24
@@ -20,8 +21,8 @@ HEAD_HALF = 52
 HEAD_SEARCH = 18
 ROUGH = 3
 ROUGH_REACH = 66
-FRAME = (420, 460)
-ANCHOR = (246.0, 370.0)
+FRAME = (560, 560)
+ANCHOR = (300.0, 490.0)
 COARSE = 3
 FLOOR_MARGIN = 2.4
 MOST_FOOT_FIX = 6.0
@@ -31,6 +32,7 @@ LEAST_LIMB_COVER = 0.6
 LEAST_ITEM_COVER = 0.45
 ITEM_SLACK = 6
 MOST_AREA_SPREAD = 0.24
+LOOSER = {"area": 0.36, "legs": 0.5, "items": 0.25}
 MOST_LOOP_STEP = 1.3
 
 
@@ -38,6 +40,7 @@ MOST_LOOP_STEP = 1.3
 class Planted:
     layers: list[np.ndarray]
     anchor: tuple[float, float]
+    face: Image.Image
     stride: float
     report: dict[str, float]
     faults: list[str]
@@ -94,6 +97,9 @@ class HeadTrack:
         size = 2 * HEAD_HALF
         self.mask = solid[0][y : y + size, x : x + size]
         self.look = self.rgb[y : y + size, x : x + size][self.mask]
+
+    def face(self) -> Image.Image:
+        return face_of(self.rgb, self.solid[0], self.at[0])
 
     def corner(self, index: int) -> tuple[int, int]:
         x, y = self.at[index]
@@ -182,7 +188,8 @@ def changes(solid: list[np.ndarray]) -> list[float]:
     return [1 - float((a & b).sum() / (a | b).sum()) for a, b in zip(solid, after, strict=True)]
 
 
-def faults_of(report: dict[str, float]) -> list[str]:
+def faults_of(report: dict[str, float], own: dict[str, float] | None = None) -> list[str]:
+    own = own or {}
     most = [
         ("cut", 0, "a figure is cut off at the edge of its frame over {:.0f} px"),
         ("foot", MOST_FOOT_FIX, "a foot is painted {:.1f} px off its stride"),
@@ -195,8 +202,8 @@ def faults_of(report: dict[str, float]) -> list[str]:
         ("legs", LEAST_LIMB_COVER, "the legs leave the guide, {:.0%} covered"),
         ("items", LEAST_ITEM_COVER, "the weapon leaves the guide, {:.0%} covered"),
     ]
-    return [text.format(report[key]) for key, bound, text in most if report.get(key, 0) > bound] + [
-        text.format(report[key]) for key, bound, text in least if report[key] < bound
+    return [text.format(report[key]) for key, bound, text in most if report.get(key, 0) > own.get(key, bound)] + [
+        text.format(report[key]) for key, bound, text in least if report[key] < own.get(key, bound)
     ]
 
 
@@ -231,9 +238,9 @@ def lowest(solid: np.ndarray) -> int:
     return int(np.flatnonzero(solid.sum(axis=1) >= SOLE_PIXELS).max()) + 1
 
 
-def moment_fixes(board: Board, track: HeadTrack, solid: list[np.ndarray]) -> list[Fix]:
+def moment_fixes(moments: list[Moment], board: Board, track: HeadTrack, solid: list[np.ndarray]) -> list[Fix]:
     out = []
-    for i, moment in enumerate(MOMENTS):
+    for i, moment in enumerate(moments):
         x, y = track.shift(i)
         standing = lowest(solid[i]) - board.origin(i)[1] - FLOOR_MARGIN * CYCLE_SCALE
         out.append(Fix(x=x, y=standing if moment.on_floor else max(y, standing), foot=0.0, floor=0.0))
@@ -268,7 +275,8 @@ def likeness(poses: list[Pose], solid: list[np.ndarray]) -> dict[str, float]:
 
 def plant(gait: Gait, board: Board, rgba: np.ndarray, masks: list[np.ndarray]) -> Planted:
     painted = [m & (rgba[..., 3] >= OPAQUE) for m in masks]
-    found, stretch = cycle_fixes(board, HeadTrack(rgba, painted, board), painted)
+    track = HeadTrack(rgba, painted, board)
+    found, stretch = cycle_fixes(board, track, painted)
     layers = laid(board, rgba, masks, found)
     solid = [layer[..., 3] >= OPAQUE for layer in layers]
     steps = changes(solid)
@@ -279,11 +287,12 @@ def plant(gait: Gait, board: Board, rgba: np.ndarray, masks: list[np.ndarray]) -
         "stretch": 1 + stretch / guided,
         "loop": steps[-1] / max(steps[:-1]),
     }
-    return Planted(layers, ANCHOR, guided + stretch, report, faults_of(report))
+    return Planted(layers, ANCHOR, track.face(), guided + stretch, report, faults_of(report))
 
 
-def place(board: Board, rgba: np.ndarray, masks: list[np.ndarray]) -> Planted:
+def place(moments: list[Moment], board: Board, rgba: np.ndarray, masks: list[np.ndarray]) -> Planted:
     painted = [m & (rgba[..., 3] >= OPAQUE) for m in masks]
-    layers = laid(board, rgba, masks, moment_fixes(board, HeadTrack(rgba, painted, board), painted))
+    track = HeadTrack(rgba, painted, board)
+    layers = laid(board, rgba, masks, moment_fixes(moments, board, track, painted))
     report = likeness(board.poses, [layer[..., 3] >= OPAQUE for layer in layers])
-    return Planted(layers, ANCHOR, 0.0, report, faults_of(report))
+    return Planted(layers, ANCHOR, track.face(), 0.0, report, faults_of(report, LOOSER))

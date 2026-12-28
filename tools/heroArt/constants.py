@@ -121,6 +121,11 @@ CYCLE_MOTION = (
     "root to tip, a little further in each frame, and the wave closes between frame 12 and frame 1."
 )
 
+MOMENT_INTROS = {
+    "steps": "8 in-between moments of starting, stopping, jumping, landing and turning",
+    "leap": "ONE jump in 8 frames, in order, from leaving the floor to just before landing",
+}
+
 SHEET_STYLE = (
     "Style: crisp high-detail pixel-art look with hard-edged cel shading, clean dark outline, strong silhouettes, "
     "about 3.3 heads tall, JRPG super-deformed action hero. No pure green anywhere on the character. No motion lines, "

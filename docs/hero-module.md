@@ -90,9 +90,35 @@ uv run cli.py pack <hero> <form>             # writes src/heroes/<hero>/art/<for
 uv run cli.py contact <hero> <form>          # a contact sheet at game size to look at
 ```
 
-Every form has a key sheet (the design reference every other sheet attaches), a motion sheet and a run sheet.
+Every form has a key sheet (the design reference every other sheet attaches), a motion sheet, a run sheet, a steps sheet and a leap sheet.
 Attack sheets are the hero's own: a wind-up frame and a strike frame for each blow at least.
 Loose items (a thrown sword, a shard) are poses that say "ONLY the ... by itself, no character", and are named in the `items` list of the sheet so they are anchored at their centre.
+
+### Running, stopping and jumping
+
+The run, steps and leap sheets are never described in words alone.
+`tools/heroArt/gait` solves a skeleton for every frame, draws it as a mannequin, and Codex paints the hero over that mannequin.
+
+- `run.json` holds the form's gait: a build (`swift`, `steady` or `heavy`), how each arm is carried, what the hands hold, and a sentence on what trails.
+  A build sets stride length, the share of the stride a foot is down, lean, bounce, knee and hip peaks, and how far the chest turns against the hips (`gait/build.py`).
+- A planted foot is placed by IK, so it stays where it landed until it pushes off. The other leg swings from the hip.
+- Shoulders, elbows, wrists and weapon follow each other a little later each time. The head stays level.
+- `steps.json` and `leap.json` name a set of moments in `gait/moments.py`: starting, settling, touching down, rebounding, turning, and one jump in eight frames.
+- A form that can lose its weapon has `bareRun.json`, `bareSteps.json` and `bareLeap.json` too.
+
+A painted sheet is laid back on its mannequin by the head, and only the legs are bent to put the sole on the solved stride (`gait/plant.py`).
+`pack` refuses a run whose joints pass human limits, whose frames jump, whose foot or weapon leaves the guide, or whose loop does not close, and writes the painted stride length to `src/heroes/strides.json`.
+Draw again when it refuses.
+
+```sh
+uv run cli.py strides [<hero>/<form> ...]   # measures the packed sheets: joints and planted feet
+node tools/sim/motion.ts <hero>/<form> ...  # plays the form and lists missing pictures and pictures that flash by
+```
+
+In the game `src/combat/footwork.ts` names the step a free hero is in, and gives each one a least time on screen.
+The stride moves by the ground covered, never by the clock, and a faster hero stays longer in the air.
+After a blow that could hurt, the hero passes through `recoverLow` or `recoverHigh` before standing still.
+None of this touches the fight: it is read only by the picture.
 
 ## Checking a kit
 

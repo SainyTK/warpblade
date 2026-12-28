@@ -5,7 +5,7 @@ from gait.build import Arm, Gait
 from gait.legs import ankle_over_ball, ankle_over_heel, bend_to, foot
 from gait.solve import Carry, upper_body
 
-LAUNCH = "launch"
+LAUNCH = "leap1"
 
 
 @dataclass(frozen=True)
@@ -32,13 +32,14 @@ class Moment:
     drag: float
     yaw: float
     look: str
+    shown: bool = True
 
     @property
     def on_floor(self) -> bool:
         return self.name == LAUNCH or isinstance(self.near, Plant) or isinstance(self.far, Plant)
 
 
-MOMENTS = [
+STEPS = [
     Moment(
         "start",
         (1, 27.5),
@@ -71,6 +72,7 @@ MOMENTS = [
         11,
         12,
         "just leaving the floor in a jump, the near leg stretched straight down, cloth and hair pressed down and back",
+        False,
     ),
     Moment(
         "apex",
@@ -82,6 +84,7 @@ MOMENTS = [
         0,
         -6,
         "weightless at the top of a jump, both knees tucked, cloth and hair floating",
+        False,
     ),
     Moment(
         "drop",
@@ -93,6 +96,7 @@ MOMENTS = [
         -13,
         -9,
         "starting to fall, legs unfolding toward the floor, cloth and hair lifting upward",
+        False,
     ),
     Moment(
         "touch",
@@ -128,6 +132,99 @@ MOMENTS = [
         "just turned around and pushing off low in the new direction, cloth and hair still whipping around behind",
     ),
 ]
+
+LEAP = [
+    Moment(
+        "leap1",
+        (1, 37.6),
+        12,
+        Hang(-13, 10, -58),
+        Hang(52, 74, -24),
+        10,
+        11,
+        12,
+        "the instant the near foot leaves the floor, near leg stretched straight down, cloth and hair pressed down",
+    ),
+    Moment(
+        "leap2",
+        (0, 37),
+        16,
+        Hang(-18, 28, -60),
+        Hang(68, 92, -28),
+        14,
+        9,
+        14,
+        "driving upward, the far knee high, the near leg trailing, cloth and hair streaming down",
+    ),
+    Moment(
+        "leap3",
+        (0, 36),
+        20,
+        Hang(8, 62, -50),
+        Hang(66, 96, -24),
+        18,
+        4,
+        6,
+        "slowing near the top, the near leg gathering under the body, cloth and hair losing their pull",
+    ),
+    Moment(
+        "leap4",
+        (0, 35),
+        24,
+        Hang(44, 96, -34),
+        Hang(52, 100, -28),
+        22,
+        0,
+        0,
+        "the very top of the jump, both knees tucked, cloth and hair floating",
+    ),
+    Moment(
+        "leap5",
+        (0, 35),
+        22,
+        Hang(58, 86, -16),
+        Hang(34, 84, -32),
+        26,
+        -5,
+        -5,
+        "tipping over the top, the near knee starting to open, cloth and hair beginning to lift",
+    ),
+    Moment(
+        "leap6",
+        (0, 35.5),
+        18,
+        Hang(50, 58, -6),
+        Hang(14, 60, -34),
+        32,
+        -10,
+        -8,
+        "starting to fall, legs unfolding, cloth and hair lifting upward",
+    ),
+    Moment(
+        "leap7",
+        (0, 36),
+        14,
+        Hang(34, 34, 0),
+        Hang(-2, 40, -38),
+        38,
+        -13,
+        -9,
+        "falling fast, legs reaching down, cloth and hair blown upward",
+    ),
+    Moment(
+        "leap8",
+        (0, 36.6),
+        12,
+        Hang(18, 14, 4),
+        Hang(-6, 26, -30),
+        40,
+        -14,
+        -8,
+        "just above the floor, legs almost straight and ready to land, cloth and hair flying straight up",
+    ),
+]
+
+MOMENTS = {"steps": STEPS, "leap": LEAP}
 
 
 def set_leg(stance: Plant | Hang, hip: Point) -> Leg:
