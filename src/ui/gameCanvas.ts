@@ -6,6 +6,7 @@ import { character, game } from "../game/state";
 import { renderScene } from "../scene/renderScene";
 import { scene } from "../scene/scenery";
 import { masterDye } from "../store/mastery";
+import type { FormId } from "../types/heroSheet";
 import type { SpriteView, VfxCue } from "../types/stageView";
 import { formsOf, sheetId } from "../utils/forms";
 import { clamp } from "../utils/math";
@@ -41,11 +42,22 @@ function playedSince(): number {
   return dt;
 }
 
+const loadForm = (form: FormId): Promise<void> =>
+  view.loadSheet(sheetId(character, form), masterDye(character.id, form));
+
+export async function loadHeroForm(form: FormId): Promise<void> {
+  try {
+    await loadForm(form);
+  } catch (error) {
+    console.warn(`The pictures of ${character.name} could not be loaded`, error);
+  }
+}
+
 function heroSprites(): SpriteView[] {
   const sprites: SpriteView[] = [];
   eachHero(() => {
     for (const form of formsOf(character)) {
-      void view.loadSheet(sheetId(character, form.id), masterDye(character.id, form.id));
+      void loadForm(form.id);
     }
     sprites.push(...heroViews());
   });

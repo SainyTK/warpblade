@@ -4,7 +4,6 @@ import { restoreHeroChoice, startPractice } from "../../game/practice";
 import { resetRun } from "../../game/run";
 import { openingStage, startRun } from "../../game/startRun";
 import { game, hero } from "../../game/state";
-import { prepareStage } from "../../scene/prepareStage";
 import { forgetJourney } from "../../services/journeyStorage";
 import { clearBonds } from "../../store/bonds";
 import { inRoom } from "../../store/coop";
@@ -12,6 +11,7 @@ import { endingIsFresh, endingSeen } from "../../store/ending";
 import type { StageChoice } from "../../types/campaign";
 import { byId } from "../dom";
 import { closeMenu, isMenuOpen, openMenu, showScreen } from "./menuState";
+import { prepareRun } from "./prepareRun";
 
 const canvas = byId<HTMLCanvasElement>("game");
 
@@ -34,7 +34,7 @@ export async function startStage(choice: StageChoice): Promise<void> {
   entering = true;
   document.body.dataset.entering = "";
   try {
-    await prepareStage(openingStage(choice));
+    await prepareRun(openingStage(choice));
     startRun("", choice);
     leaveMenu();
   } finally {

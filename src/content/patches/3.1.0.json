@@ -139,6 +139,18 @@
               "text": "The Fling now ends in a recovery."
             }
           ]
+        },
+        {
+          "name": "The first moments of a run",
+          "tag": "fix",
+          "summary": "Your hero is there from the start.",
+          "context": "On the first run after opening the game, the stage could begin before the hero's drawings had arrived.",
+          "changes": [
+            {
+              "kind": "note",
+              "text": "A run now waits for them, as it already did for the stage."
+            }
+          ]
         }
       ]
     }

@@ -14,6 +14,7 @@ import type { StageId } from "../../types/campaign";
 import type { EnemyType } from "../../types/enemy";
 import { leaveMenu } from "./menuActions";
 import { openMenu, showScreen } from "./menuState";
+import { prepareRun } from "./prepareRun";
 
 let entering = false;
 
@@ -65,7 +66,7 @@ export const takeDoor = (index: number): Promise<void> =>
     if (!door) {
       return;
     }
-    await prepareStage(door.stage);
+    await prepareRun(door.stage);
     chooseDoor(index);
     leaveMenu();
   });
