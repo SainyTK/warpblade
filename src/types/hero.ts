@@ -4,6 +4,26 @@ import type { Platform } from "./world";
 
 export type HeroState = "idle" | "run" | "air" | "land" | "act" | "hurt" | "dead";
 
+export type Step =
+  | "free"
+  | "still"
+  | "start"
+  | "run"
+  | "skid"
+  | "settle"
+  | "turn"
+  | "pivot"
+  | "launch"
+  | "rise"
+  | "apex"
+  | "drop"
+  | "fall"
+  | "touch"
+  | "land"
+  | "rebound"
+  | "recoverLow"
+  | "recoverHigh";
+
 export type DenyReason = "energy" | "burst" | "core";
 
 export interface RankState {
@@ -36,7 +56,9 @@ export interface Hero {
   evadeIn: number;
   slip: number;
   opening: number;
-  strideAt: number;
+  step: Step;
+  stepFor: number;
+  stride: number;
   hitCount: number;
   hitIdle: number;
   rank: RankState;

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from constants import COLS, FOOT_BAND, OPAQUE
+from constants import COLS, FOOT_BAND, OPAQUE, ROWS
 from foe.data import Foe, FoeSheet
 from image import Frame, chroma_key, cut_cells, harden, measure_body, shrink
 from services import raw_accepted
@@ -29,7 +29,7 @@ class FoeCut:
         self.foe = foe
         self.sheet = sheet
         self.rgba = keyed(raw_accepted(foe.folder, sheet.name), foe.key)
-        self.masks = cut_cells(self.rgba)
+        self.masks = cut_cells(self.rgba, (COLS, ROWS))
         self.solid = [m & (self.rgba[..., 3] >= OPAQUE) for m in self.masks]
         self.bodies = [measure_body(m) for m in self.masks]
 

@@ -14,9 +14,17 @@ uniform float uDissolve;
 uniform float uSeed;
 uniform float uAdd;
 uniform float uFill;
+uniform vec2 uBreath;
+uniform vec2 uBreathRows;
 in vec2 vLocal;
 ${HASH}
-float solid(ivec2 q) {
+ivec2 breathing(ivec2 q) {
+  float row = float(q.y);
+  float sink = row < uBreathRows.y + uBreath.y ? uBreath.y : (row < uBreathRows.x + uBreath.x ? uBreath.x : 0.0);
+  return q - ivec2(0, int(sink));
+}
+float solid(ivec2 at) {
+  ivec2 q = breathing(at);
   if (q.x < 0 || q.y < 0 || q.x >= int(uFrame.z) || q.y >= int(uFrame.w)) {
     return 0.0;
   }
@@ -40,7 +48,7 @@ void main() {
     outColor = shown(uRim);
     return;
   }
-  vec3 c = mix(texelFetch(uSheet, ivec2(uFrame.xy) + q, 0).rgb, uTint, uTintAmount);
+  vec3 c = mix(texelFetch(uSheet, ivec2(uFrame.xy) + breathing(q), 0).rgb, uTint, uTintAmount);
   if (uDissolve > 0.0 && n < uDissolve + 0.07) {
     c = uRimOn > 0.5 ? uRim : mix(uTint, vec3(1.0), 0.5);
   }

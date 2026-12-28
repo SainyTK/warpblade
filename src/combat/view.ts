@@ -1,6 +1,7 @@
-import { WALK } from "../constants/walk";
+import { BREATH } from "../constants/walk";
 import { stageWon } from "../game/adventure";
 import { character, game, hero } from "../game/state";
+import type { Step } from "../types/hero";
 import type { FrameSpec } from "../types/moves";
 import type { SpriteView } from "../types/stageView";
 import { hex } from "../utils/color";
@@ -8,17 +9,14 @@ import { sheetId } from "../utils/forms";
 import { clamp, lerp } from "../utils/math";
 import { form, kit } from "./form";
 import { heroObjects } from "./objects";
-import { heldDirection } from "./presses";
 
-const RUN_FRAMES = 8;
-const BREATH_SECONDS = 1.1;
+const RUN_FRAMES = 12;
 const SPRING_SECONDS = 0.13;
-const LEAN_AT_FULL_RUN = 3;
 const BLINKS_PER_SECOND = 14;
 const BLINK_ALPHA = 0.45;
 const HURT_FLASH_SECONDS = 0.12;
 const HURT_COLOR = hex("#ff5a5a");
-const LANDING_SQUASH = [1.12, 0.88] as const;
+const LANDING_SQUASH = [1.06, 0.94] as const;
 
 const spring = (since: number): number => 1 - clamp(since / SPRING_SECONDS) ** 0.6;
 
@@ -32,7 +30,10 @@ function currentFrame(frames: readonly FrameSpec[], t: number): FrameSpec {
   return current;
 }
 
-type Body = Pick<SpriteView, "frame" | "instead" | "angle" | "scaleX" | "scaleY"> & { dx: number; dy: number };
+type Body = Pick<SpriteView, "frame" | "instead" | "angle" | "scaleX" | "scaleY" | "breath"> & {
+  dx: number;
+  dy: number;
+};
 
 const standing = (frame: string, more: Partial<Body> = {}): Body => ({ frame, dx: 0, dy: 0, ...more });
 
@@ -53,28 +54,31 @@ function moveBody(): Body | null {
   };
 }
 
-const SKID_SPEED = 26;
 const WIN_AFTER = 0.6;
+const STEP_FRAMES: Partial<Record<Step, string>> = {
+  turn: "turn",
+  skid: "skid",
+  land: "land",
+  rise: "rise",
+  fall: "fall",
+};
 
-function brakeBody(): Body | null {
-  const dir = heldDirection();
-  if (hero.ground && dir !== 0 && Math.sign(hero.vx) === -dir && Math.abs(hero.vx) > SKID_SPEED) {
-    return standing("turn", { instead: "run2" });
-  }
-  if (hero.ground && dir === 0 && Math.abs(hero.vx) > SKID_SPEED) {
-    return standing("skid", { instead: "run2" });
-  }
-  return null;
-}
-
-function runBody(): Body {
-  const at = (((hero.strideAt / WALK.strideLength) % 1) + 1) % 1;
-  return standing(`run${1 + Math.floor(at * RUN_FRAMES)}`, { angle: 0 });
-}
+const sinkAt = (seconds: number): number =>
+  Math.round(((1 - Math.cos((seconds / BREATH.seconds) * Math.PI * 2)) / 2) * BREATH.sink);
 
 function idleBody(): Body {
-  const breath = Math.sin((game.t / BREATH_SECONDS) * Math.PI);
-  return standing(breath > 0.15 ? "idle2" : "idle1", { scaleY: 1 + breath * 0.008 });
+  return standing("idle1", { breath: { chest: sinkAt(game.t), head: sinkAt(game.t - BREATH.headLag) } });
+}
+
+function steppingBody(step: Step): Body {
+  if (step === "run") {
+    return standing(`run${1 + Math.floor(hero.stride * RUN_FRAMES)}`);
+  }
+  if (step === "land") {
+    const k = spring(hero.stepFor);
+    return standing("land", { scaleX: lerp(1, LANDING_SQUASH[0], k), scaleY: lerp(1, LANDING_SQUASH[1], k) });
+  }
+  return standing(STEP_FRAMES[step] ?? step);
 }
 
 function freeBody(): Body {
@@ -85,22 +89,7 @@ function freeBody(): Body {
   if (stageWon() && hero.ground && hero.st > WIN_AFTER) {
     return standing("win", { instead: "idle1" });
   }
-  const braking = brakeBody();
-  if (braking) {
-    return braking;
-  }
-  if (hero.state === "run") {
-    return runBody();
-  }
-  if (hero.state === "air") {
-    const lean = (hero.vx / WALK.run) * LEAN_AT_FULL_RUN * hero.face;
-    return standing(hero.vy < 0 ? "rise" : "fall", { angle: -lean });
-  }
-  if (hero.state === "land") {
-    const k = spring(hero.st);
-    return standing("land", { scaleX: lerp(1, LANDING_SQUASH[0], k), scaleY: lerp(1, LANDING_SQUASH[1], k) });
-  }
-  return idleBody();
+  return hero.step === "still" || hero.step === "free" ? idleBody() : steppingBody(hero.step);
 }
 
 function inGuise(shape: Body): Body {

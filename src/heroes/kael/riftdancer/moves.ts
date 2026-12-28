@@ -4,6 +4,7 @@ import { KAEL_AIR, KAEL_CORE, KAEL_HEAVIES } from "../base/moves";
 import { breakGround } from "../shared/common";
 
 const BREAKER_AT = 0.31;
+const { palm1: _first, palm2: _second, palmHeavy: _heavy, ...CORE } = KAEL_CORE;
 
 const cross = (at: number, radius: number, width: number) => [
   slashAt(at, { radius, from: 120, to: -50, width }),
@@ -113,7 +114,7 @@ const RIFT_STRINGS: Readonly<Record<string, MoveDef>> = {
 export const RIFT_MOVES: Readonly<Record<string, MoveDef>> = {
   ...RIFT_STRINGS,
   ...KAEL_AIR,
-  ...KAEL_CORE,
+  ...CORE,
   riftwalk: {
     ...KAEL_CORE.evade,
     name: "Rift Walk",

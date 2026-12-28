@@ -4,6 +4,7 @@ import { sfx } from "../services/audio";
 import type { Button, HitSpec, MoveDef, MoveRun } from "../types/moves";
 import { aftershock } from "./aftershock";
 import { afterHeavy } from "./bonds";
+import { followThrough } from "./footwork";
 import { kit } from "./form";
 import { deny, giveEnergy } from "./meters";
 import { heldDirection } from "./presses";
@@ -191,6 +192,7 @@ export function stepRun(dt: number): void {
   if (hero.run === run && run.t >= run.def.time) {
     hero.run = null;
     hero.state = hero.ground ? "idle" : "air";
+    followThrough(run.def);
     aftershock(run);
     if (run.def.button === "heavy") {
       afterHeavy();

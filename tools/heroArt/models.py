@@ -1,7 +1,18 @@
 import json
 from dataclasses import dataclass, field
 
-from constants import DATA, PORTRAIT_SHEET, STAND_HEIGHT, STAND_HEIGHTS
+from constants import (
+    COLS,
+    CYCLE_FRAMES,
+    CYCLE_GRID,
+    DATA,
+    PORTRAIT_SHEET,
+    ROWS,
+    RUN,
+    STAND_HEIGHT,
+    STAND_HEIGHTS,
+)
+from gait import MOMENTS, Board, Gait, cycle_board, gait_of, moment_board
 
 
 @dataclass(frozen=True)
@@ -51,6 +62,18 @@ class Sheet:
     grounded: list[str]
     items: list[str]
     measure: Measure | None
+    gait: Gait | None = None
+    cycle: bool = False
+    carry: str = ""
+
+    @property
+    def grid(self) -> tuple[int, int]:
+        return CYCLE_GRID if self.cycle else (COLS, ROWS)
+
+    def board(self) -> Board:
+        if self.gait is None:
+            raise ValueError(f"{self.name} has no gait")
+        return cycle_board(self.gait) if self.cycle else moment_board(self.gait)
 
     @property
     def portrait(self) -> bool:
@@ -71,17 +94,46 @@ def load_design(hero: str, form: str) -> Design:
     return Design(hero=load_hero(hero), form=form, **row)
 
 
+def moment_poses(prefix: str) -> list[Pose]:
+    names = [m.name if prefix == RUN else f"{prefix.removesuffix('Run')}{m.name.capitalize()}" for m in MOMENTS]
+    return [Pose(name=name, pose=m.look) for name, m in zip(names, MOMENTS, strict=True)]
+
+
+def load_moments(hero: str, form: str, sheet: str, run: str) -> Sheet:
+    whole = load_sheet(hero, form, run)
+    return Sheet(
+        name=sheet,
+        intro="",
+        poses=moment_poses(run),
+        refs=whole.refs,
+        grounded=[],
+        items=[],
+        measure=None,
+        gait=whole.gait,
+        carry=whole.carry,
+    )
+
+
 def load_sheet(hero: str, form: str, sheet: str) -> Sheet:
     row = json.loads((DATA / hero / form / f"{sheet}.json").read_text())
+    if "moments" in row:
+        return load_moments(hero, form, sheet, row["moments"])
     measure = row.get("measure")
+    cycle = row.get("cycle")
+    poses = [Pose(name=name, pose=pose) for name, pose in row.get("poses", [])]
+    if cycle:
+        poses = [Pose(name=f"{sheet}{i}", pose="") for i in range(1, CYCLE_FRAMES + 1)]
     return Sheet(
         name=sheet,
         intro=row.get("intro", ""),
-        poses=[Pose(name=name, pose=pose) for name, pose in row.get("poses", [])],
+        poses=poses,
         refs=row.get("refs", []),
         grounded=row.get("grounded", []),
         items=row.get("items", []),
         measure=Measure(frames=measure["frames"], ratio=measure["ratio"]) if measure else None,
+        gait=gait_of(cycle) if cycle else None,
+        cycle=bool(cycle),
+        carry=row.get("carry", ""),
     )
 
 

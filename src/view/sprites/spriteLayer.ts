@@ -1,4 +1,4 @@
-import { Mesh, type Scene, type Texture, Vector3, Vector4 } from "three";
+import { Mesh, type Scene, type Texture, Vector2, Vector3, Vector4 } from "three";
 import type { Color } from "../../types/color";
 import type { SpriteView } from "../../types/stageView";
 import { PASS } from "../constants";
@@ -38,11 +38,15 @@ const makeMaterial = () =>
     uSeed: { value: 0 },
     uAdd: { value: 0 },
     uFill: { value: 1 },
+    uBreath: { value: new Vector2() },
+    uBreathRows: { value: new Vector2() },
   });
 
 type SpriteMesh = Mesh<ReturnType<typeof unitQuad>, ReturnType<typeof makeMaterial>>;
 
 const FALLBACK_FRAME = "idle1";
+const WAIST_ROW = 0.56;
+const NECK_ROW = 0.36;
 
 export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
   const geometry = unitQuad();
@@ -77,6 +81,8 @@ export function spriteLayer(scene: Scene, sheets: Sheets): SpriteLayer {
       u.uFill.value = look ? look.fill : 1;
       u.uDissolve.value = sprite.dissolve ?? 0;
       u.uSeed.value = (frame.x * 7 + frame.y * 13) % 97;
+      u.uBreath.value.set(sprite.breath?.chest ?? 0, sprite.breath?.head ?? 0);
+      u.uBreathRows.value.set(frame.anchorY * WAIST_ROW, frame.anchorY * NECK_ROW);
       u.uAdd.value = !look && sprite.add ? 1 : 0;
       const w = frame.w + 2;
       const h = frame.h + 2;

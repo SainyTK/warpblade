@@ -4,6 +4,11 @@ export type ViewLayer = "back" | "body" | "front";
 
 export type VfxRamp = readonly [core: Color, light: Color, mid: Color, edge: Color];
 
+export interface Breath {
+  chest: number;
+  head: number;
+}
+
 export interface SpriteView {
   sheet: string;
   frame: string;
@@ -21,6 +26,7 @@ export interface SpriteView {
   rim?: Color;
   add?: boolean;
   dissolve?: number;
+  breath?: Breath;
 }
 
 export type VfxBook =

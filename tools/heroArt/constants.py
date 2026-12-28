@@ -5,6 +5,7 @@ ROOT = HERE.parents[1]
 DATA = HERE / "heroes"
 RAW = HERE / "raw"
 SHARED = Path.home() / "orca/workspaces/warpblade/art-raw"
+STRIDES = ROOT / "src/heroes/strides.json"
 GENERATED = Path.home() / ".codex/generated_images"
 FOES = HERE / "foes"
 SCENES = HERE / "scenes"
@@ -27,6 +28,14 @@ KEY_COLOURS = {"green": "green (#00FF00)", "magenta": "magenta (#FF00FF)"}
 
 COLS = 4
 ROWS = 2
+RUN = "run"
+SHEET_SIZE = (1536, 1024)
+CYCLE_FRAMES = 12
+CYCLE_GRID = (4, 3)
+CYCLE_SCALE = 3.2
+CELL_CENTRE = 0.56
+CYCLE_FLOOR = 0.86
+MOMENT_FLOOR = 0.8
 KEY_SHEET = "key"
 PORTRAIT_SHEET = "portrait"
 UNPACKED = (KEY_SHEET, PORTRAIT_SHEET)
@@ -87,6 +96,29 @@ SHEET_LAYOUT = (
     "Layout: landscape 3:2, perfectly flat pure green background (#00FF00), a strict grid of 4 columns and 2 rows, "
     "8 poses, one full body per cell, every pose facing RIGHT, the same body scale in every cell, feet on the same "
     "baseline inside each row, wide empty green space between poses, nothing touching or crossing a cell border."
+)
+
+CYCLE_LAYOUT = (
+    "Layout: landscape 3:2, perfectly flat pure green background (#00FF00), a strict grid of 4 columns and 3 rows, "
+    "12 poses, one full body per cell, every pose facing RIGHT, the same body size in every cell, wide empty green "
+    "space between poses, nothing touching or crossing a cell border."
+)
+
+POSE_GUIDE = (
+    "The SECOND attached image is the POSE GUIDE: {count} wooden mannequins in a strict grid of 4 columns and {rows} rows, in "
+    "reading order. Draw the character over every mannequin: one per cell, in the same cell, at the same place, the "
+    "same size and in the same pose. Trace the guide. The hips, both knees, both ankles, the angle of both feet, the "
+    "lean of the back, both shoulders, both elbows, both hands and the angle of the weapon land exactly where the "
+    "mannequin has them. Colour code of the guide: ORANGE is the NEAR leg, closest to the viewer, drawn in front. BLUE "
+    "is the FAR leg, drawn behind the near leg and one shade darker. RED is the NEAR arm, drawn in front of the body. "
+    "PURPLE is the FAR arm, drawn behind the body. YELLOW is what the hands hold. Never copy these colours, they only "
+    "tell the limbs apart, and leave no part of a mannequin showing."
+)
+
+CYCLE_MOTION = (
+    "The chest twists against the hips, so the shoulders turn a little from frame to frame as the guide shows. The head "
+    "stays level and looks ahead in every frame. Hair and loose cloth stream back and ripple in a wave that travels from "
+    "root to tip, a little further in each frame, and the wave closes between frame 12 and frame 1."
 )
 
 SHEET_STYLE = (

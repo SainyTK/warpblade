@@ -22,6 +22,7 @@ export interface PlayOptions {
   techniques?: readonly string[];
   ascension?: number;
   vows?: readonly string[];
+  watch?: () => void;
 }
 
 export interface PlayReport {
@@ -169,6 +170,7 @@ export function play(game: Game, options: PlayOptions): PlayReport {
     step.stepGame();
     age();
     steps++;
+    options.watch?.();
     const telling = state.game.enemies.filter(
       (foe: { x: number; duel: { tell: string | null } }) => foe.duel.tell && Math.abs(foe.x - state.hero.x) < ASK_REACH,
     ).length;

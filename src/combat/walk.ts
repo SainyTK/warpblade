@@ -9,6 +9,7 @@ import { sfx } from "../services/audio";
 import { hasTrait } from "../store/bonds";
 import type { MoveRun } from "../types/moves";
 import { approach } from "../utils/math";
+import { stepFeet } from "./footwork";
 import { form, kit } from "./form";
 import { heldDirection } from "./presses";
 import { cutRun, mayAct, moveDrives } from "./run";
@@ -165,8 +166,6 @@ export function walk(dt: number): void {
   steer(dt);
   const from = hero.x;
   travel(dt);
-  if (hero.ground) {
-    hero.strideAt += (hero.x - from) * hero.face;
-  }
   nameState();
+  stepFeet(dt, (hero.x - from) * hero.face);
 }

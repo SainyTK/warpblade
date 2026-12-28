@@ -25,8 +25,14 @@ function twin(move: MoveDef): MoveDef {
 
 const { moon: _moon, ...CORE } = DERVISH_CORE;
 
+const fling: MoveDef = {
+  ...DERVISH_HEAVIES.fling,
+  frames: DERVISH_HEAVIES.fling.frames.map((f) => (f.frame === "flingC" ? { ...f, frame: "recoverLow" } : f)),
+};
+
 export const MIRAGE_MOVES: Readonly<Record<string, MoveDef>> = {
   ...DERVISH_HEAVIES,
+  fling,
   ...CORE,
   spin1: twin(DERVISH_SPINS.spin1),
   spin2: twin(DERVISH_SPINS.spin2),

@@ -308,7 +308,7 @@ export const KAEL_CORE: Readonly<Record<string, MoveDef>> = {
     safe: [0, 1.7],
     frames: [
       { at: 0, frame: "burstA", squash: [0.9, 1.12] },
-      { at: 0.32, frame: "burstB" },
+      { at: 0.32, frame: "power", squash: [0.92, 1.1] },
       { at: 1.42, frame: "breakB", squash: [1.24, 0.82] },
     ],
     cues: thousandBladesCues(),

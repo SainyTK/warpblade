@@ -15,6 +15,7 @@ from scene import draw_scene, pack_scene
 from scene.data import load_scene
 from services import accept, accept_at, drafts
 from shared import draw_shared, pack_shared, shared_names
+from stride_check import check_strides
 
 
 def run_icons(args: argparse.Namespace) -> None:
@@ -104,6 +105,9 @@ def main() -> None:
     contact_cmd.add_argument("hero")
     contact_cmd.add_argument("form")
 
+    strides_cmd = commands.add_parser("strides", help="check every packed run for impossible joints and sliding feet")
+    strides_cmd.add_argument("forms", nargs="*", help="<hero>/<form>, all by default")
+
     icons_cmd = commands.add_parser("icons", help="draw, accept and pack the technique icons of a hero")
     icons_cmd.add_argument("action", choices=["prompt", "draw", "accept", "missing", "pack", "contact"])
     icons_cmd.add_argument("hero")
@@ -131,6 +135,10 @@ def main() -> None:
     shared_cmd.add_argument("--draft", type=Path)
 
     args = parser.parse_args()
+    if args.command == "strides":
+        faults = check_strides(args.forms)
+        print("\n".join(faults) or "No faults")
+        raise SystemExit(1 if faults else 0)
     if args.command == "shared":
         run_shared(args)
     if args.command == "foe":
